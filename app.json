@@ -1,0 +1,62 @@
+{
+  "pages": [
+    "packageA/pages/index/index",
+    "pages/index/index",
+    "pages/logs/logs",
+    "packageA/pages/user/user",
+    "packageA/pages/trends/trends",
+    "packageA/pages/evaluate/evaluate",
+    "pages/maternitySuite/maternitySuite",
+    "pages/monthlyDiet/monthlyDiet",
+    "components/bottom/bottom"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "",
+    "navigationBarTextStyle": "black",
+    "onReachBottomDistance": 50
+  },
+  "style": "v2",
+  "rendererOptions": {
+    "skyline": {
+      "defaultDisplayBlock": true,
+      "disableABTest": true,
+      "sdkVersionBegin": "3.0.0",
+      "sdkVersionEnd": "15.255.255"
+    }
+  },
+  "tabBar": {
+    "selectedColor": "#7E6DFC",
+    "color": "#b8b8b8",
+    "list": [
+      {
+        "pagePath": "packageA/pages/index/index",
+        "text": "主页",
+        "iconPath": "images/tabbar/ic_tab_首页_Unchecked@3x.png",
+        "selectedIconPath": "images/tabbar/ic_tab_首页_Selected@3x.png"
+      },
+      {
+        "pagePath": "packageA/pages/evaluate/evaluate",
+        "text": "评价",
+        "iconPath": "images/tabbar/ic_tab_评价_unchecked@3x.png",
+        "selectedIconPath": "images/tabbar/ic_tab_评价_Selected@3x.png"
+      },
+      {
+        "pagePath": "packageA/pages/trends/trends",
+        "text": "动态",
+        "iconPath": "images/tabbar/ic_tab_动态_unchecked@3x.png",
+        "selectedIconPath": "images/tabbar/ic_tab_动态_Selected@3x.png"
+      },
+      {
+        "pagePath": "packageA/pages/user/user",
+        "text": "我的",
+        "iconPath": "images/tabbar/ic_tab_我的_unchecked@3x.png",
+        "selectedIconPath": "images/tabbar/ic_tab_我的_Selected@3x.png"
+      }
+    ]
+  },
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

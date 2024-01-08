@@ -1,0 +1,108 @@
+// pages/maternitySuite/maternitySuite.js
+Page({
+
+  /**
+   * 页面的初始数据
+   */
+  data: {
+    selectList:['一房一厅','单间','两房一厅','三房一厅'],
+    showPopupWindow:true,
+    currentIndex: 0,
+    tabList:[
+      {
+        name:'全部',
+        img:''
+      },
+      {
+        name:'套房类型',
+        img:'../../images/icon/Vector 10.png'
+      },
+      {
+        name:'房间类型',
+        img:'../../images/icon/Vector 10.png'
+      },
+      {
+        name:'房间面积',
+        img:'../../images/icon/Vector 10.png'
+      }
+    ]
+  },
+
+  /**
+   * 生命周期函数--监听页面加载
+   */
+  onLoad(options) {
+    wx.getSystemInfo({
+      success: res => {
+        //转为rpx
+        let ch = (750 / res.screenWidth) * res.windowHeight - 80;
+        this.setData({
+          ch
+        })
+      },
+    })
+  },
+
+  /**
+   * 生命周期函数--监听页面初次渲染完成
+   */
+  onReady() {
+
+  },
+
+  /**
+   * 生命周期函数--监听页面显示
+   */
+  onShow() {
+
+  },
+
+  /**
+   * 生命周期函数--监听页面隐藏
+   */
+  onHide() {
+
+  },
+
+  /**
+   * 生命周期函数--监听页面卸载
+   */
+  onUnload() {
+
+  },
+
+  /**
+   * 页面相关事件处理函数--监听用户下拉动作
+   */
+  onPullDownRefresh() {
+
+  },
+
+  /**
+   * 页面上拉触底事件的处理函数
+   */
+  onReachBottom() {
+
+  },
+
+  /**
+   * 用户点击右上角分享
+   */
+  onShareAppMessage() {
+
+  },
+  //用户点击tab时调用
+  titleClick: function (e) {
+    console.log(e.currentTarget.dataset.index);
+      this.setData({
+        //拿到当前索引并动态改变
+        currentIndex: e.currentTarget.dataset.index,
+      })
+  },
+  backdrop(){
+    this.setData({
+      showPopupWindow:!this.data.showPopupWindow
+    })
+  },
+  bindPickerChange(){}
+})

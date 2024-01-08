@@ -1,0 +1,451 @@
+/* 轮播 */
+.u-wrp-bnr {
+  width: 100%;
+  height: 400rpx;
+  display: block;
+  position: relative;
+  background: #f0f0f0;
+  border-radius: 20rpx;
+}
+
+.u-img-slide {
+  width: 100%;
+  height: inherit;
+  /* 继承夫类的高 */
+}
+
+/* 分类栏目 */
+
+.content {
+  width: 100%;
+  height: 800rpx;
+}
+
+.cat-item {
+  display: flex;
+  background: #fff;
+  padding-top: 20rpx;
+  padding-bottom: 30rpx;
+  flex-wrap: wrap;
+  width: 97%;
+  margin: 15rpx auto;
+  border-radius: 8rpx;
+}
+
+.cat-item .item {
+  text-align: center;
+  width: 25%;
+  display: flex;
+  flex-direction: column;
+  margin: auto;
+  align-items: center;
+  margin: 10rpx 0;
+}
+
+.cat-item .item image {
+  width: 75rpx;
+  height: 75rpx;
+}
+
+.cat-item .item text {
+  font-size: 26rpx;
+  margin-top: 20rpx;
+}
+
+
+.parent {
+  position: relative;
+  margin-top: 40rpx;
+  border-radius: 20rpx;
+}
+
+swiper {
+  height: 400rpx;
+}
+
+swiper-item view {
+  height: 100%;
+}
+
+.red {
+  background-color: Pink;
+}
+
+.green {
+  background-color: PaleGreen;
+}
+
+.blue {
+  background-color: SkyBlue;
+}
+
+.dots {
+  position: absolute;
+  bottom: 30rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.dots view {
+  width: 15rpx;
+  height: 15rpx;
+  margin: 0 6rpx;
+  border-radius: 10rpx;
+  background-color: #cccccc;
+}
+
+.dots .active {
+  width: 60rpx;
+  background-color: #fff;
+  height: 15rpx;
+}
+
+/*顶部背景图*/
+.headBackground {
+  position: relative;
+  border-radius: 20rpx;
+}
+
+.headBackgroundImg {
+  width: 100%;
+  height: 500rpx;
+}
+.headmenulefts image{
+  width: 372rpx;
+  height: 248rpx;
+}
+
+.headtext {
+  position: absolute;
+  top: 180rpx;
+  left: 30rpx;
+}
+
+.headlabel1 {
+  font-size: 44rpx;
+  color: #fff;
+  font-weight: bold;
+}
+
+.headlabel2 {
+  display: flex;
+}
+
+.headlabel2 view {
+  padding: 8rpx 12rpx;
+  background: #fff;
+  border-radius: 10rpx;
+  color: #7E6DFC;
+  font-size: 24rpx;
+  font-weight: 600;
+  margin-right: 15rpx;
+  margin-top: 15rpx;
+}
+
+.headmenu {
+  position: absolute;
+  width: 96%;
+  height: 300rpx;
+  bottom: -140rpx;
+  margin-left: 2%;
+  background: linear-gradient(to bottom, #d3d0d0, #ffffff);
+  /*从红到白*/
+  border-radius: 30rpx;
+}
+
+.headmenu1 {
+  display: flex;
+  padding: 14rpx 14rpx 0 14rpx;
+}
+
+.headmenuleft {
+  width: 45%;
+  height: 230rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 24rpx 20rpx 20rpx 24rpx;
+  box-shadow: 0rpx 0rpx 6rpx rgba(178, 178, 178, 0.3);
+}
+
+.headmenuleftText1 {
+  font-weight: bold;
+  font-size: 30rpx;
+}
+
+.headmenuleftText2 {
+  padding: 20rpx 0;
+  font-size: 22rpx;
+  color: #2B3151;
+}
+
+.headmenuleftImg1 image {
+  width: 150rpx;
+  height: 150rpx;
+  padding-left: 44%;
+}
+
+.headmenuright {
+  width: 50%;
+  height: 300rpx;
+}
+
+.headmenutops image {
+  width: 322rpx;
+  height: 127rpx;
+}
+
+.headmenubottoms image {
+  width: 340rpx;
+  height: 127rpx;
+  margin-top: -15rpx;
+  margin-left: -20rpx;
+}
+
+.headmenubottom {
+  background: #fff;
+  height: 125rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 20rpx;
+  margin-top: 20rpx;
+  box-shadow: 0rpx 0rpx 6rpx rgba(178, 178, 178, 0.3);
+}
+
+.headmenutop {
+  background: #fff;
+  height: 125rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 20rpx;
+  box-shadow: 0rpx 0rpx 6rpx rgba(178, 178, 178, 0.3);
+}
+
+.headmenurightImg1 image {
+  width: 100rpx;
+  height: 120rpx;
+}
+
+.headmenutopLeft {
+  width: 60%;
+  text-align: left;
+  padding-left: 24rpx;
+}
+
+.headmenurightText1 {
+  font-weight: bold;
+  font-size: 30rpx;
+}
+
+.headmenutopRigth {
+  width: 40%;
+}
+
+.headmenurightText2 {
+  font-size: 22rpx;
+  color: #2B3151;
+  margin-top: 4rpx;
+}
+
+.tabImg image {
+  width: 100rpx;
+  height: 100rpx;
+}
+
+.headTab {
+  display: flex;
+  justify-content: space-around;
+  margin-top: -40rpx;
+}
+
+.headTab1 {
+  text-align: center;
+}
+
+.tabText {
+  font-size: 24rpx;
+}
+
+/*套餐*/
+.package {
+  margin-top: 40rpx;
+}
+
+.packageImg {
+  padding-left: 8rpx;
+}
+
+.packageImg image {
+  width: 20rpx;
+  height: 20rpx;
+}
+
+.packageText {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 40rpx 0;
+}
+
+.packageText1 {
+  font-weight: bold;
+  font-size: 38rpx;
+
+}
+
+.packageText2 {
+  display: flex;
+  color: #AAAAAA;
+  font-size: 28rpx;
+}
+
+.packageLeftImg {
+  width: 35%;
+}
+
+.packageLeftImg image {
+  width: 230rpx;
+  height: 230rpx;
+}
+
+.packageContent {
+  margin: 20rpx 0;
+  display: flex;
+}
+
+.packageLeft {
+  position: relative;
+}
+
+.packageText3 {
+  position: absolute;
+  top: 0rpx;
+  background: #908FF0;
+  color: #fff;
+  border-top-left-radius: 21rpx;
+  border-bottom-right-radius: 21rpx;
+  font-size: 20rpx;
+  padding: 6rpx 30rpx;
+}
+
+.packageRight {
+  margin-left: 20rpx;
+  width: 100%;
+}
+
+.packageRightText1 {
+  display: flex;
+  align-items: center;
+}
+
+.packageRightText2 {
+  background: #908FF0;
+  border-radius: 6rpx;
+  padding: 8rpx 26rpx;
+  color: #fff;
+  font-size: 20rpx;
+}
+
+.packageRightText3 {
+  font-size: 34rpx;
+  margin-left: 8rpx;
+}
+
+.packageRightText2_1 {
+  display: flex;
+  align-items: center;
+  margin-top: 15rpx;
+}
+
+.packageRightText2_2 {
+  border: 2rpx solid #908FF0;
+  border-radius: 40rpx;
+  width: 64rpx;
+  height: 30rpx;
+  color: #908FF0;
+  margin-right: 10rpx;
+  font-size: 24rpx;
+  text-align: center;
+  line-height: 30rpx;
+  padding: 4rpx 12rpx;
+}
+
+.packageRightText3_2 {
+  padding: 20rpx 0 15rpx 0;
+  color: #535F77;
+  font-size: 24rpx;
+}
+
+.packageRightText4_1 {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.packageRightText4_3 {
+  padding: 16rpx 32rpx;
+  background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #908FF0), color-stop(100%, #B391FF));
+  background: -webkit-linear-gradient(top, #908FF0 0%, #B391FF 100%);
+  background: -o-linear-gradient(top, #908FF0 0%, #B391FF 100%);
+  background: -ms-linear-gradient(top, #908FF0 0%, #B391FF 100%);
+  color: #fff;
+  border-radius: 50rpx;
+  font-size: 24rpx;
+}
+
+/*护理*/
+.nurseTab {
+  display: flex;
+  margin: 20rpx 0;
+  overflow: auto
+}
+
+.nurseTab1 {
+  text-align: center;
+  margin-right: 20rpx;
+}
+
+.nurseImg image {
+  width: 150rpx;
+  height: 150rpx;
+}
+
+.nurseText {
+  color: #333333;
+  font-size: 28rpx;
+}
+
+.nurseText1 {
+  color: #777777;
+  font-size: 24rpx;
+}
+
+/*品牌介绍*/
+.brand {
+  margin: 20rpx 0;
+}
+
+.brandImg image {
+  border-top-left-radius: 40rpx;
+  border-top-right-radius: 40rpx;
+  width: 100%;
+}
+
+.brandText2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15rpx 20rpx;
+  background: #fff;
+  border-bottom-left-radius: 40rpx;
+  border-bottom-right-radius: 40rpx;
+  box-shadow: 1rpx 2rpx 3rpx rgba(178, 178, 178, 0.3);
+}
+
+.brandText2_1 {
+  font-size: 30rpx;
+  color: #353B5B;
+}

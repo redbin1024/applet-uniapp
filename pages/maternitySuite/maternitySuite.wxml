@@ -1,0 +1,90 @@
+<view class="main">
+	<view class='title'>
+		<view class="{{index == currentIndex ? 'title-sel-selected' : 'title-sel'}}" wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick">
+			<picker bindchange="bindPickerChange" value="{{index}}" range="{{selectList}}" class="titleText">
+				<view class="{{index == currentIndex ? 'title-sel-selecteds' : ''}}">
+					{{item.name}}
+				<image src="{{item.img}}" mode="" style="width: 20rpx;height: 18rpx;" />
+				</view>
+			</picker>
+			<hr class="line-style" />
+		</view>
+	</view>
+	<view class="content">
+		<view class="listImg">
+			<image src="../../images/icon/微信图片_20240104155655.jpg" mode="" />
+		</view>
+		<view class="content1">
+			<view class="listContent1">
+				欧式豪华套房
+			</view>
+			<view class="listContent2">
+				<text>1房1厅</text>
+				<text>46㎡</text>
+				<text>朝南</text>
+			</view>
+			<view class="listContent3">
+				空间宽敞，装饰高档。卫生间干湿分离，配备智能马桶。电视采用80英寸超清蓝光屏。
+			</view>
+			<view class="listContent4">
+				<view>豪华舒适</view>
+				<view class="fgx"></view>
+				<view>家庭式</view>
+			</view>
+		</view>
+		<view class="content3">
+			<image src="../../images/icon/ic_home_更多_default@3x(1).png" mode="" style="width: 16rpx;height: 28rpx;" />
+		</view>
+	</view>
+	<view class="content">
+		<view class="listImg">
+			<image src="../../images/icon/微信图片_20240104155655.jpg" mode="" />
+		</view>
+		<view class="content1">
+			<view class="listContent1">
+				欧式豪华套房
+			</view>
+			<view class="listContent2">
+				<text>1房1厅</text>
+				<text>46㎡</text>
+				<text>朝南</text>
+			</view>
+			<view class="listContent3">
+				空间宽敞，装饰高档。卫生间干湿分离，配备智能马桶。电视采用80英寸超清蓝光屏。
+			</view>
+			<view class="listContent4">
+				<view>豪华舒适</view>
+				<view class="fgx"></view>
+				<view>家庭式</view>
+			</view>
+		</view>
+		<view class="content3">
+			<image src="../../images/icon/ic_home_更多_default@3x(1).png" mode="" style="width: 16rpx;height: 28rpx;" />
+		</view>
+	</view>
+  <bottom></bottom>
+	<view class="tag">
+		<view>
+			<image src="../../images/icon/Group 48097859.png" mode="" style="width: 118rpx;height: 118rpx;" />
+		</view>
+		<view>
+			<image src="../../images/icon/Group 48097860.png" mode="" style="width: 118rpx;height: 118rpx;" />
+		</view>
+	</view>
+</view>
+<!--下拉框-->
+<!-- <view class="backdrop" wx:if="{{showPopupWindow}}" bindtap="backdrop">
+	<view class="backdropContent">
+		<view class="section">
+			<view class="section__title">普通选择器</view>
+			<picker bindchange="bindPickerChange" value="{{index}}" range="{{array}}">
+				<view class="picker">
+					当前选择：{{array[index]}}
+				</view>
+			</picker>
+		</view>
+		<view class="confirm">
+			确定
+		</view>
+	</view>
+</view> -->

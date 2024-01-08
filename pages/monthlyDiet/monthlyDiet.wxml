@@ -1,0 +1,77 @@
+<view class="mains">
+<view class="main">
+	 <view class="headImg">
+		 <image src="../../images/icon/Rectangle 6643.png" mode=""/>
+	 </view>
+	 <view class="title">
+		月子膳食
+	 </view>
+	 <view class="content">
+		根据您的身体情况进行个性化定制月子餐，均衡营养搭配。天然绿色生态食材，三正餐三辅餐所用食材均来自健贝雅农场基地。
+	 </view>
+	 <view class="contentTabs">
+	 <view class="contentTab1">
+	 <view class="contentTab">
+		<view class="{{index == currentIndex ? 'title-sel-selected' : 'title-sel'}}" wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick">
+			{{item.name}}
+			<hr class="line-style" />
+		</view>
+	 </view>
+	 <view class="headImg" id="headImg">
+		 <image src="../../images/icon/Rectangle 6649.png" mode=""/>
+	 </view>
+	 <view class="titles">
+		主要功效
+	 </view>
+	 <view class="content">
+		膳食养生，科学调理 改善体质、内养外调、增加乳汁不仅有效预防月子病，还越吃越瘦。
+	 </view>
+	 <view class="titles">
+		主要食材
+	 </view>
+	 <view class="foodIngredient">
+		 <view class="foodIngredientImg">
+			 <image src="../../images/icon/Group 48097866.png" mode=""/>
+			 <view>
+				 鱼
+			 </view>
+		 </view>
+		 <view class="foodIngredientImg">
+			 <image src="../../images/icon/Group 48097867.png" mode=""/>
+			 <view>
+				西兰花
+			 </view>
+		 </view>
+		 <view class="foodIngredientImg">
+			 <image src="../../images/icon/Group 48097868.png" mode=""/>
+			 <view>
+				香菇
+			 </view>
+		 </view>
+		 <view class="foodIngredientImg">
+			 <image src="../../images/icon/Group 48097866.png" mode=""/>
+			 <view>
+				 鱼
+			 </view>
+		 </view>
+		 <view class="foodIngredientImg">
+			 <image src="../../images/icon/Group 48097866.png" mode=""/>
+			 <view>
+				 鱼
+			 </view>
+		 </view>
+		 <view class="foodIngredientImg">
+			 <image src="../../images/icon/Group 48097866.png" mode=""/>
+			 <view>
+				 鱼
+			 </view>
+		 </view>
+	 </view>
+	</view>
+	</view>
+</view>
+<bottom></bottom>
+	<view style="height: 200rpx;">
+		
+	</view>
+</view>

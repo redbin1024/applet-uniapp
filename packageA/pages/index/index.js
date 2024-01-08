@@ -1,0 +1,151 @@
+const axios = require('../../../utils/request.js');
+const api = require('../../../config/api.js');
+const app = getApp();
+Page({
+
+    /**
+     * 页面的初始数据
+     */
+    data: {
+    indicatorDots: true,
+    autoplay: true,
+    interval: 4000,
+    duration: 1000,
+       //轮播图的数组
+    backgroundArr: [
+      {
+        image: '../../../images/icon/微信图片_20240103165450.png',
+      },
+      {
+        image: '../../../images/icon/微信图片_20240103165457.png',
+      },
+      {
+        image: '../../../images/icon/微信图片_20240103165457.png',
+      },
+      {
+        image: '../../../images/icon/微信图片_20240103165457.png',
+      },
+    ],
+    //轮播图当前的下标
+    current: 0,
+      bannrUrl: [{
+        image: '../../../images/icon/u38.png',
+      },
+      {
+        image: '../../../images/icon/u39.png',
+      },
+      ],
+      navigationTab:[
+        {
+          name:'月子套房',
+          img:'../../../images/icon/c.png'
+        },
+        {
+          name:'月子套房',
+          img:'../../../images/icon/c.png'
+        },
+        {
+          name:'月子套房',
+          img:'../../../images/icon/c.png'
+        },
+        {
+          name:'月子套房',
+          img:'../../../images/icon/c.png'
+        },
+        {
+          name:'月子套房',
+          img:'../../../images/icon/c.png'
+        },
+        {
+          name:'月子套房',
+          img:'../../../images/icon/c.png'
+        },
+        {
+          name:'月子套房',
+          img:'../../../images/icon/c.png'
+        },
+        {
+          name:'月子套房',
+          img:'../../../images/icon/c.png'
+        }
+      ]
+    },
+
+    /**
+     * 生命周期函数--监听页面加载
+     */
+    onLoad: function (options) {
+
+    },
+
+    /**
+     * 生命周期函数--监听页面初次渲染完成
+     */
+    onReady: function () {
+
+    },
+
+    /**
+     * 生命周期函数--监听页面显示
+     */
+    onShow: function () {
+    // this.getPartnerList()
+    },
+
+    /**
+     * 生命周期函数--监听页面隐藏
+     */
+    onHide: function () {
+
+    },
+
+    /**
+     * 生命周期函数--监听页面卸载
+     */
+    onUnload: function () {
+
+    },
+
+    /**
+     * 页面相关事件处理函数--监听用户下拉动作
+     */
+    onPullDownRefresh: function () {
+
+    },
+
+    /**
+     * 页面上拉触底事件的处理函数
+     */
+    onReachBottom: function () {
+
+    },
+
+    /**
+     * 用户点击右上角分享
+     */
+    onShareAppMessage: function () {
+
+    },
+    getPartnerList() {
+        axios.post(api.dilatation_stationList).then(res => {
+          
+        })
+      },
+   //监听轮播图的下标
+   monitorCurrent: function (e) {
+    let current = e.detail.current;
+    this.setData({
+      current: current
+    })
+  },
+  maternitySuite(){//月子套房
+     wx.navigateTo({
+       url: '/pages/maternitySuite/maternitySuite',
+     })
+  },
+  monthlyDiet(){//月子膳食
+  wx.navigateTo({
+    url: '/pages/monthlyDiet/monthlyDiet',
+  })
+  }
+})

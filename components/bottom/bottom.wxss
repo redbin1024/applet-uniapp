@@ -1,0 +1,30 @@
+/*底部按钮*/
+.bottomCd{
+  width: 100%;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  justify-content: space-around;
+  background: #fff;
+  position: fixed;
+  bottom: 0;
+  padding: 30rpx 0;
+}
+.telephone{
+  color: #777777;
+  border-radius: 50rpx;
+  width: 300rpx;
+  height: 80rpx;
+  text-align: center;
+	line-height: 80rpx;
+	border:1rpx solid #777777;
+}
+.consult{
+  background: #7E6DFC;
+  color: #fff;
+  border-radius: 50rpx;
+  width: 300rpx;
+  height: 80rpx;
+  text-align: center;
+  line-height: 80rpx;
+}

@@ -1,0 +1,248 @@
+<view class="main">
+    <view class="headBackground">
+        <view>
+            <image src="../../../images/icon/微信图片_20240103164438.png" class="headBackgroundImg"></image>
+        </view>
+        <view class="headtext">
+            <view class="headlabel1">乖乖宝高端月子会所</view>
+            <view class="headlabel2">
+                <view>六年品质</view>
+                <view>五星级房间</view>
+            </view>
+        </view>
+        <view class="headmenu">
+            <view class="headmenu1">
+                <view class="headmenulefts" bindtap="maternitySuite">
+                    <image src="../../../images/icon/ic_home_月子套房_default@3x.png" mode="" />
+                </view>
+                <!-- <view class="headmenuleft" bindtap="maternitySuite">
+                    <view class="headmenuleftText1">月子套房</view>
+                    <view class="headmenuleftText2">专业舒适的房间</view>
+                    <view class="headmenuleftImg1">
+                        <image src="../../../images/icon/ic_home_月子套房_default@1x.png"></image>
+                    </view>
+                </view> -->
+                <view class="headmenuright">
+                    <view class="headmenuright1">
+                        <view class="headmenutops" bindtap="monthlyDiet">
+                            <image src="../../../images/icon/ic_home_月子膳食_default@3x.png" mode="" />
+                        </view>
+                        <view class="headmenubottoms">
+                            <image src="../../../images/icon/ic_home_护理团队_default@3x (1).png" mode="" />
+                        </view>
+                        <!-- <view class="headmenutop">
+                            <view class="headmenutopLeft">
+                                <view class="headmenurightText1">月子膳食</view>
+                                <view class="headmenurightText2">精选食材烹饪</view>
+                            </view>
+                            <view class="headmenutopRigth">
+                                <view class="headmenurightImg1">
+                                    <image src="../../../images/icon/ic_home_月子膳食_default@1x.png"></image>
+                                </view>
+                            </view>
+                        </view> -->
+                        <!-- <view class="headmenubottom">
+                            <view class="headmenutopLeft">
+                                <view class="headmenurightText1">护理团队</view>
+                                <view class="headmenurightText2">贴心专业服务</view>
+                            </view>
+                            <view class="headmenutopRigth">
+                                <view class="headmenurightImg1">
+                                    <image src="../../../images/icon/ic_home_护理团队_default@1x.png"></image>
+                                </view>
+                            </view>
+                        </view> -->
+                    </view>
+                    <view>
+
+                    </view>
+                </view>
+            </view>
+            <view class="headTab">
+                <view class="headTab1">
+                    <view class="tabImg">
+                        <image src="../../../images/icon/ic_home_产后康复_default@3x.png"></image>
+                    </view>
+                    <view class="tabText">产后康复</view>
+                </view>
+                <view class="headTab1">
+                    <view class="tabImg">
+                        <image src="../../../images/icon/ic_home_会所设施_default@3x.png"></image>
+                    </view>
+                    <view class="tabText">会所设施</view>
+                </view>
+                <view class="headTab1">
+                    <view class="tabImg">
+                        <image src="../../../images/icon/ic_home_孕期助手_default@3x.png"></image>
+                    </view>
+                    <view class="tabText">孕期助手</view>
+                </view>
+                <view class="headTab1">
+                    <view class="tabImg">
+                        <image src="../../../images/icon/ic_home_胎教音乐_default@3x.png"></image>
+                    </view>
+                    <view class="tabText">胎教音乐</view>
+                </view>
+            </view>
+            <view class="parent">
+                <!-- 轮播图 -->
+                <!-- <swiper bindchange="monitorCurrent" indicator-dots="{{indicatorDots}}" interval="{{interval}}" duration="{{duration}}" current="{{current}}" autoplay="{{autoplay}}">
+                    <block wx:for="{{backgroundArr}}" wx:key="*this">
+                        <swiper-item>
+                            <image src="{{item.image}}" class="u-wrp-bnr"></image>
+                        </swiper-item>
+                    </block>
+                </swiper> -->
+                <swiper indicator-dots="{{indicatorDots}}" interval="{{interval}}" duration="{{duration}}" autoplay="{{autoplay}}" indicator-color="#cccccc" indicator-active-color="#fff">
+                    <block wx:for="{{backgroundArr}}" wx:key="*this">
+                        <swiper-item>
+                            <image src="{{item.image}}" class="u-wrp-bnr"></image>
+                        </swiper-item>
+                    </block>
+                </swiper>
+                <!-- 自定义轮播图进度点 -->
+                <!-- <view class="dots">
+                    <block wx:for="{{backgroundArr}}" wx:for-index="index" wx:key="*this">
+                        <view class="{{current==index?'active':''}}"></view>
+                    </block>
+                </view> -->
+            </view>
+
+            <!--优惠套餐-->
+            <view class="package">
+                <view class="packageText">
+                    <view class="packageText1">优惠套餐</view>
+                    <view class="packageText2">
+                        <view>更多</view>
+                        <view class="packageImg">
+                            <image src="../../../images/icon/ic_home_更多_default.png"></image>
+                        </view>
+                    </view>
+                </view>
+                <view class="packageContent">
+                    <view class="packageLeft">
+                        <view class="packageLeftImg">
+                            <image src="../../../images/icon/微信图片_20240103174036.png"></image>
+                        </view>
+                        <view class="packageText3">限量五份</view>
+                    </view>
+                    <view class="packageRight">
+                        <view class="packageRightText1">
+                            <view class="packageRightText2">
+                                活动
+                            </view>
+                            <view class="packageRightText3">
+                                超值特惠
+                            </view>
+                        </view>
+                        <view class="packageRightText2_1">
+                            <view class="packageRightText2_2">
+                                46㎡
+                            </view>
+                            <view class="packageRightText2_2">
+                                朝南
+                            </view>
+                            <view class="packageRightText2_2">
+                                湖景
+                            </view>
+                        </view>
+                        <view class="packageRightText3_1">
+                            <view class="packageRightText3_2">
+                                28天 l 母婴同室护理 l 1对1护理
+                            </view>
+                        </view>
+                        <view class="packageRightText4_1">
+                            <view class="packageRightText4_2">
+                                <text style="color: #2B3151;font-size:22rpx">¥</text><text style="color:#FFA100;font-size:32rpx;font-weight: bold;">35241</text><text style="color: #2B3151;font-size:22rpx;padding-left: 4rpx;">元</text>
+                            </view>
+                            <view class="packageRightText4_3">
+                                详情了解
+                            </view>
+                        </view>
+                    </view>
+                </view>
+                <view class="packageText">
+                    <view class="packageText1">护理团队</view>
+                    <view class="packageText2">
+                        <view>更多</view>
+                        <view class="packageImg">
+                            <image src="../../../images/icon/ic_home_更多_default.png"></image>
+                        </view>
+                    </view>
+                </view>
+                <view class="nurseTab">
+                    <view class="nurseTab1">
+                        <view class="nurseImg">
+                            <image src="../../../images/icon/微信图片_20240104114953.png"></image>
+                        </view>
+                        <view class="nurseText">王沁轻</view>
+                        <view class="nurseText1">营养师</view>
+                    </view>
+                    <view class="nurseTab1">
+                        <view class="nurseImg">
+                            <image src="../../../images/icon/微信图片_20240104114953.png"></image>
+                        </view>
+                        <view class="nurseText">王沁轻</view>
+                        <view class="nurseText1">营养师</view>
+                    </view>
+                    <view class="nurseTab1">
+                        <view class="nurseImg">
+                            <image src="../../../images/icon/微信图片_20240104114953.png"></image>
+                        </view>
+                        <view class="nurseText">王沁轻</view>
+                        <view class="nurseText1">营养师</view>
+                    </view>
+                    <view class="nurseTab1">
+                        <view class="nurseImg">
+                            <image src="../../../images/icon/微信图片_20240104114953.png"></image>
+                        </view>
+                        <view class="nurseText">王沁轻</view>
+                        <view class="nurseText1">营养师</view>
+                    </view>
+                    <view class="nurseTab1">
+                        <view class="nurseImg">
+                            <image src="../../../images/icon/微信图片_20240104114953.png"></image>
+                        </view>
+                        <view class="nurseText">王沁轻</view>
+                        <view class="nurseText1">营养师</view>
+                    </view>
+                    <view class="nurseTab1">
+                        <view class="nurseImg">
+                            <image src="../../../images/icon/微信图片_20240104114953.png"></image>
+                        </view>
+                        <view class="nurseText">王沁轻</view>
+                        <view class="nurseText1">营养师</view>
+                    </view>
+                    <view class="nurseTab1">
+                        <view class="nurseImg">
+                            <image src="../../../images/icon/微信图片_20240104114953.png"></image>
+                        </view>
+                        <view class="nurseText">王沁轻</view>
+                        <view class="nurseText1">营养师</view>
+                    </view>
+                </view>
+                <view class="packageText">
+                    <view class="packageText1">品牌介绍</view>
+                    <view class="packageText2">
+                    </view>
+                </view>
+                <view class="brand">
+                    <view class="brandImg">
+                        <image src="../../../images/icon/微信图片_20240103164438.png" mode="" />
+                    </view>
+                    <view class="brandText2">
+                        <view class="brandText2_1">
+                            乖乖宝高端月子会所
+                        </view>
+                        <view class="packageRightText4_3">
+                            点击进入
+                        </view>
+                    </view>
+                </view>
+                <view style="height: 300rpx;">
+
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

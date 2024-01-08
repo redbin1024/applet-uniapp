@@ -1,0 +1,79 @@
+.mains{
+	background: #F8F9F9;
+}
+.main{
+	width: 96%;
+	margin: 20rpx auto;
+}
+.headImg image{
+	width: 100%;
+}
+.title{
+	font-size: 44rpx;
+	font-weight: bold;
+}
+.titles{
+	font-size: 32rpx;
+	font-weight: bold;
+	margin: 20rpx 0;
+}
+.content{
+	color: #777777;
+	font-size: 26rpx;
+	margin-top: 10rpx;
+}
+.contentTabs{
+	width: 100%;
+	background: #ffffff;
+	border-radius: 20rpx;
+	margin-top: 36rpx;
+}
+.contentTab1{
+	width: 94%;
+	margin: 0rpx auto;
+	padding: 24rpx 0;
+}
+.contentTab{
+	display: flex;
+	justify-content: space-around;
+	align-items: center;
+}
+/*tab*/
+.title-sel {
+  color: #333333;
+  font-size: 32rpx;
+  display: flex;
+  flex-direction: column;
+	align-items: center;
+	font-weight: bold;
+}
+.title-sel-selected{
+ color: #7E6DFC;
+ font-size: 32rpx;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ font-weight: bold;
+}
+.title-sel-selected .line-style{
+ background: #7E6DFC;
+ height: 6rpx;
+ width: 40rpx;
+ position: relative;
+ margin-top: 10rpx;
+}
+#headImg{
+	margin: 20rpx 0;
+}
+.foodIngredient{
+	display: flex;
+	width: 100%;
+	overflow-x: auto;
+}
+.foodIngredientImg{
+	text-align: center;
+}
+.foodIngredientImg image{
+	width: 160rpx;
+	height: 160rpx;
+}
