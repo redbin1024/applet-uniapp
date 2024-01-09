@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "bottom":"../../components/bottom/bottom"
+  },
+  "navigationBarTitleText": "套房详情"
+}

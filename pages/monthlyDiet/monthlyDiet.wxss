@@ -77,3 +77,12 @@
 	width: 160rpx;
 	height: 160rpx;
 }
+
+.tag{
+  position: fixed;
+  left: 10rpx;
+  bottom: 400rpx;
+}
+.tag view{
+  margin-bottom: 10rpx;
+}

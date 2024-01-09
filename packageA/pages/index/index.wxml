@@ -27,7 +27,7 @@
                         <view class="headmenutops" bindtap="monthlyDiet">
                             <image src="../../../images/icon/ic_home_月子膳食_default@3x.png" mode="" />
                         </view>
-                        <view class="headmenubottoms">
+                        <view class="headmenubottoms" bindtap="nurseryTeam">
                             <image src="../../../images/icon/ic_home_护理团队_default@3x (1).png" mode="" />
                         </view>
                         <!-- <view class="headmenutop">

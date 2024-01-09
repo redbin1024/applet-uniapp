@@ -1,0 +1,52 @@
+.main{
+	width: 96%;
+	margin: 0 auto;
+}
+.text{
+	font-size: 44rpx;
+	color: #333333;
+	font-weight: bold;
+	margin: 6rpx 0 36rpx 0;
+}
+.text1{
+	font-size: 30rpx;
+	font-size: #333333;
+	font-weight: bold;
+	margin: 0 0 20rpx 0;
+}
+.text3{
+	font-size: 24rpx;
+	color: #333333;
+	font-family: Medium;
+}
+.facility{
+	display: flex;
+	justify-content: space-between;
+	text-align: center;
+	margin: 0 0 56rpx 0;
+}
+.facilitys{
+	 display: flex;
+	 margin-bottom: 48rpx;
+}
+.facilityName{
+	text-align: center;
+	width: 15%;
+}
+.rule{
+	width: 1rpx;
+	background: #EBEBEB;
+	margin: 0 50rpx;
+}
+.facilityText{
+	display: flex;
+	flex-wrap: wrap;
+	width: 70%;
+}
+.facilityText view{
+	width: 33%;
+	padding: 12rpx 0 ;
+}
+.blank{
+	height: 150rpx;
+}

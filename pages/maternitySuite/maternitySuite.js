@@ -104,5 +104,10 @@ Page({
       showPopupWindow:!this.data.showPopupWindow
     })
   },
-  bindPickerChange(){}
+  bindPickerChange(){},
+  suiteDetails(){//套房详情
+    wx.navigateTo({
+      url: '/pages/suiteDetails/suiteDetails',
+    })
+  }
 })

@@ -1,0 +1,96 @@
+.mains{
+	background: #F8F9F9;
+	padding: 20rpx 0;
+}
+.main{
+	width: 96%;
+	margin: 0 auto;
+}
+.teamImg{
+	width: 25%;
+}
+.teamImg image{
+	width: 150rpx;
+	height: 150rpx;
+}
+.team{
+	display: flex;
+	padding: 20rpx 20rpx;
+	background: #ffffff;
+	border-radius: 20rpx;
+	margin-bottom: 20rpx;
+}
+.teamContent{
+	width: 70%;
+}
+.text1{
+	font-size: 34rpx;
+	color: #333333;
+	font-weight: bold;
+}
+.text2{
+	font-size: 24rpx;
+	font-weight: bold;
+	color: #ffffff;
+	height: 34rpx;
+	border-radius: 6rpx;
+	background: #FFAD8C;
+	margin:0 8rpx 0 12rpx;
+	padding: 4rpx 8rpx;
+}
+.text3 {
+	font-size: 24rpx;
+	font-weight: bold;
+	color: #ffffff;
+	height: 34rpx;
+	border-radius: 6rpx;
+	background: #B9A9FF;
+	padding: 4rpx 8rpx;
+}
+.text4{
+	color: #777777;
+	font-size: 24rpx;
+	font-family: Medium;
+	margin: 12rpx 0;
+}
+.introductory{
+  font-size: 24rpx;
+}
+.introductoryText{
+	color: #333333;
+	font-weight: bold;
+}
+.introductoryContent{
+	color: #777777;
+	font-family: Medium;
+}
+.evaluate{
+	display: flex;
+	margin-top: 16rpx;
+}
+.evaluateText{
+	font-size: 24rpx;
+	color: #7E6DFC;
+	font-weight: bold;
+}
+.evaluateFgx{
+	width: 1rpx;
+	height: 18rpx;
+	background: #EBEBEB;
+	margin: 0 15rpx;
+}
+.score image{
+	width: 166rpx;
+	height: 30rpx;
+}
+.blank{
+	height: 150rpx;
+}
+.tag{
+  position: fixed;
+  left: 10rpx;
+  bottom: 400rpx;
+}
+.tag view{
+  margin-bottom: 10rpx;
+}

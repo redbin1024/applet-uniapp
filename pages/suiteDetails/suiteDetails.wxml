@@ -1,0 +1,145 @@
+<view class="main">
+	 <view>
+		 <image src="../../images/icon/Rectangle 6643@3x.png" mode="" style="width: 100%;"/>
+	 </view>
+	 <view class="text">
+		温馨投影房
+	 </view>
+	 <view class="text1">
+		房型概览
+	 </view>
+	 <view class="facility">
+		 <view>
+			 <view>
+				 <image src="../../images/icon/面积-线 1@3x.png" mode="" style="width: 50rpx; height: 50rpx;"/>
+			 </view>
+			 <view class="text3">
+				26m²
+			 </view>
+		 </view>
+		 <view>
+			 <view>
+				 <image src="../../images/icon/楼层 (2) 1@3x.png" mode="" style="width: 50rpx; height: 50rpx;"/>
+			 </view>
+			 <view class="text3">
+				4-6层
+			 </view>
+		 </view>
+		 <view>
+			 <view>
+				 <image src="../../images/icon/WIFI 1@3x.png" mode="" style="width: 50rpx; height: 50rpx;"/>
+			 </view>
+			 <view class="text3">
+				Wi-Fi
+			 </view>
+		 </view>
+		 <view>
+			 <view>
+				 <image src="../../images/icon/窗户 1@3x.png" mode="" style="width: 50rpx; height: 50rpx;"/>
+			 </view>
+			 <view class="text3">
+				有窗
+			 </view>
+		 </view>
+		 <view>
+			 <view>
+				 <image src="../../images/icon/禁止吸烟 1@3x.png" mode="" style="width: 50rpx; height: 50rpx;"/>
+			 </view>
+			 <view class="text3">
+				禁止吸烟
+			 </view>
+		 </view>
+	 </view>
+	 <view class="facilitys">
+		 <view class="facilityName">
+			 <view>
+				  <image src="../../images/icon/洗浴用品 1@3x.png" mode="" style="width:50rpx;height: 50rpx;"/>
+			 </view>
+			 <view class="text3">
+				 洗浴用品
+			 </view>
+		 </view>
+		 <view class="rule"></view>
+		 <view class="facilityText">
+			 <view>牙刷</view>
+			 <view>沐浴露</view>
+			 <view>牙膏</view>
+			 <view>洗发水</view>
+			 <view>护发素</view>
+			 <view>剃须刀</view>
+		 </view>
+	 </view>
+	 <view class="facilitys">
+		 <view class="facilityName">
+			 <view>
+				  <image src="../../images/icon/客厅 1@3x.png" mode="" style="width:50rpx;height: 50rpx;"/>
+			 </view>
+			 <view class="text3">
+				客厅家具
+			 </view>
+		 </view>
+		 <view class="rule"></view>
+		 <view class="facilityText">
+			 <view>衣柜</view>
+			 <view>衣橱</view>
+			 <view>书桌</view>
+			 <view>茶几</view>
+			 <view>休闲椅</view>
+		 </view>
+	 </view>
+	 <view class="facilitys">
+		 <view class="facilityName">
+			 <view>
+				  <image src="../../images/icon/卫浴 (1) 1@3x.png" mode="" style="width:50rpx;height: 50rpx;"/>
+			 </view>
+			 <view class="text3">
+				卫浴设施
+			 </view>
+		 </view>
+		 <view class="rule"></view>
+		 <view class="facilityText">
+			 <view>私人浴室</view>
+			 <view>独卫</view>
+			 <view>吹风机</view>
+			 <view>浴巾</view>
+			 <view>全天热水</view>
+			 <view>毛巾</view>
+			 <view>拖鞋</view>
+		 </view>
+	 </view>
+	 <view class="facilitys">
+		 <view class="facilityName">
+			 <view>
+				  <image src="../../images/icon/w_科技-86 1@3x.png" mode="" style="width:50rpx;height: 50rpx;"/>
+			 </view>
+			 <view class="text3">
+				媒体科技
+			 </view>
+		 </view>
+		 <view class="rule"></view>
+		 <view class="facilityText">
+			 <view>智能客控</view>
+			 <view>电视机</view>
+			 <view>音响</view>
+			 <view>卫星频道</view>
+			 <view>有线频道</view>
+			 <view>智能门锁</view>
+		 </view>
+	 </view>
+	 <view class="facilitys">
+		 <view class="facilityName">
+			 <view>
+				  <image src="../../images/icon/景观设施 1@3x.png" mode="" style="width:50rpx;height: 50rpx;"/>
+			 </view>
+			 <view class="text3">
+				室外景观
+			 </view>
+		 </view>
+		 <view class="rule"></view>
+		 <view class="facilityText">
+			 <view>城景</view>
+		 </view>
+	 </view>
+</view>
+<view class="blank"></view>
+<bottom></bottom>

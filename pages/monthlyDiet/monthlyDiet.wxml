@@ -71,6 +71,14 @@
 	</view>
 </view>
 <bottom></bottom>
+<view class="tag">
+		<view>
+			<image src="../../images/icon/Group 48097859.png" mode="" style="width: 118rpx;height: 118rpx;" />
+		</view>
+		<view>
+			<image src="../../images/icon/Group 48097860.png" mode="" style="width: 118rpx;height: 118rpx;" />
+		</view>
+	</view>
 	<view style="height: 200rpx;">
 		
 	</view>

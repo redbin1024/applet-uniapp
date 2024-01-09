@@ -10,7 +10,7 @@
 			<hr class="line-style" />
 		</view>
 	</view>
-	<view class="content">
+	<view class="content" bindtap="suiteDetails">
 		<view class="listImg">
 			<image src="../../images/icon/微信图片_20240104155655.jpg" mode="" />
 		</view>

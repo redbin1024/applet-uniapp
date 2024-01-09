@@ -8,7 +8,10 @@
     "packageA/pages/evaluate/evaluate",
     "pages/maternitySuite/maternitySuite",
     "pages/monthlyDiet/monthlyDiet",
-    "components/bottom/bottom"
+    "components/bottom/bottom",
+    "pages/suiteDetails/suiteDetails",
+    "pages/nurseryTeam/nurseryTeam",
+    "pages/overflowSuiteDetails/overflowSuiteDetails"
   ],
   "window": {
     "backgroundTextStyle": "light",

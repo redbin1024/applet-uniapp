@@ -147,5 +147,10 @@ Page({
   wx.navigateTo({
     url: '/pages/monthlyDiet/monthlyDiet',
   })
+  },
+  nurseryTeam(){///护理团队
+    wx.navigateTo({
+      url: '/pages/nurseryTeam/nurseryTeam',
+    })
   }
 })

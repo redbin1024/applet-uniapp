@@ -1,0 +1,96 @@
+<view class="main">
+	<view class="head">
+		<view>
+			<image src="../../images/icon/Rectangle 6643@3x.png" mode="" style="width: 100%;" />
+		</view>
+		<view class="text">
+			温馨投影房
+		</view>
+		<view class="text1">
+			房型概览
+		</view>
+		<view class="facility">
+			<view>
+				<view>
+					<image src="../../images/icon/面积-线 1@3x.png" mode="" style="width: 50rpx; height: 50rpx;" />
+				</view>
+				<view class="text3">
+					26m²
+				</view>
+			</view>
+			<view>
+				<view>
+					<image src="../../images/icon/楼层 (2) 1@3x.png" mode="" style="width: 50rpx; height: 50rpx;" />
+				</view>
+				<view class="text3">
+					4-6层
+				</view>
+			</view>
+			<view>
+				<view>
+					<image src="../../images/icon/WIFI 1@3x.png" mode="" style="width: 50rpx; height: 50rpx;" />
+				</view>
+				<view class="text3">
+					Wi-Fi
+				</view>
+			</view>
+			<view>
+				<view>
+					<image src="../../images/icon/窗户 1@3x.png" mode="" style="width: 50rpx; height: 50rpx;" />
+				</view>
+				<view class="text3">
+					有窗
+				</view>
+			</view>
+			<view>
+				<view>
+					<image src="../../images/icon/禁止吸烟 1@3x.png" mode="" style="width: 50rpx; height: 50rpx;" />
+				</view>
+				<view class="text3">
+					禁止吸烟
+				</view>
+			</view>
+		</view>
+		<view class="facility1">
+			<view class="text3">查看全部设施</view>
+			<view class="facilityImg">
+				<image src="../../images/icon/Vector 9@3x.png" mode="" style="width: 24rpx; height: 12rpx;" />
+			</view>
+		</view>
+	</view>
+	<view class="content">
+		<view class="text1">
+			房型概览
+		</view>
+		<view class="contentIntroduce">
+			<view class="contentText1">
+				<view class="title1">该房型共1钟套餐</view>
+				<view class="title2">超值套餐</view>
+				<view class="title3">28天</view>
+			</view>
+			<view class="contentText2">
+				<view class="text4">
+					护理模式
+				</view>
+				<view class="contentRight">
+					<view class="contentText3">
+						咨询护理模式
+					</view>
+					<view>
+						<image src="../../images/icon/Vector 3981@3x.png" mode="" style="width: 8rpx;height: 18rpx;margin-left: 8rpx;"/>
+					</view>
+				</view>
+			</view>
+			<view class="contentText4">
+				<view class="title1">
+					陪护人员类型
+				</view>
+				<view class="contentText4_2">
+					月嫂
+				</view>
+			</view>
+		</view>
+	</view>
+</view>
+<view class="blank"></view>
+<bottom></bottom>
