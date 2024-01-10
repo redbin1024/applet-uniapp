@@ -11,7 +11,10 @@
     "components/bottom/bottom",
     "pages/suiteDetails/suiteDetails",
     "pages/nurseryTeam/nurseryTeam",
-    "pages/overflowSuiteDetails/overflowSuiteDetails"
+    "pages/overflowSuiteDetails/overflowSuiteDetails",
+    "pages/postbirthRecovery/postbirthRecovery",
+    "pages/obstetricDetails/obstetricDetails",
+    "packageA/pages/dynamic/dynamic"
   ],
   "window": {
     "backgroundTextStyle": "light",
@@ -36,26 +39,26 @@
       {
         "pagePath": "packageA/pages/index/index",
         "text": "主页",
-        "iconPath": "images/tabbar/ic_tab_首页_Unchecked@3x.png",
-        "selectedIconPath": "images/tabbar/ic_tab_首页_Selected@3x.png"
+        "iconPath": "images/tabbar/Frame 722@3x.png",
+        "selectedIconPath": "images/tabbar/Frame 722@3x (3).png"
       },
       {
         "pagePath": "packageA/pages/evaluate/evaluate",
-        "text": "评价",
-        "iconPath": "images/tabbar/ic_tab_评价_unchecked@3x.png",
-        "selectedIconPath": "images/tabbar/ic_tab_评价_Selected@3x.png"
+        "text": "宝妈说",
+        "iconPath": "images/tabbar/说事规则 1@3x.png",
+        "selectedIconPath": "images/tabbar/说事规则 1@3x (1).png"
       },
       {
-        "pagePath": "packageA/pages/trends/trends",
+        "pagePath": "packageA/pages/dynamic/dynamic",
         "text": "动态",
-        "iconPath": "images/tabbar/ic_tab_动态_unchecked@3x.png",
-        "selectedIconPath": "images/tabbar/ic_tab_动态_Selected@3x.png"
+        "iconPath": "images/tabbar/Frame 722@3x (1).png",
+        "selectedIconPath": "images/tabbar/Frame 722@3x (4).png"
       },
       {
         "pagePath": "packageA/pages/user/user",
         "text": "我的",
-        "iconPath": "images/tabbar/ic_tab_我的_unchecked@3x.png",
-        "selectedIconPath": "images/tabbar/ic_tab_我的_Selected@3x.png"
+        "iconPath": "images/tabbar/Frame 722@3x (2).png",
+        "selectedIconPath": "images/tabbar/Frame 722@3x (5).png"
       }
     ]
   },

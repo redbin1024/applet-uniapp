@@ -77,7 +77,7 @@
 						咨询护理模式
 					</view>
 					<view>
-						<image src="../../images/icon/Vector 3981@3x.png" mode="" style="width: 8rpx;height: 18rpx;margin-left: 8rpx;"/>
+						<image src="../../images/icon/Vector 3981@3x.png" mode="" style="width: 8rpx;height: 18rpx;margin-left: 8rpx;" />
 					</view>
 				</view>
 			</view>
@@ -87,6 +87,177 @@
 				</view>
 				<view class="contentText4_2">
 					月嫂
+				</view>
+			</view>
+			<view class="contentText4">
+				<view class="title1">
+					陪护人员配置
+				</view>
+				<view class="contentText4_2">
+					1对1护理
+				</view>
+			</view>
+			<view class="contentText4">
+				<view class="title1">
+					母婴照护模式
+				</view>
+				<view class="contentText4_2">
+					母婴同室护理
+				</view>
+			</view>
+			<view class="contentText2">
+				<view class="text4">
+					月子餐
+				</view>
+				<view class="contentRight">
+					<view class="contentText3">
+						咨询月子餐
+					</view>
+					<view>
+						<image src="../../images/icon/Vector 3981@3x.png" mode="" style="width: 8rpx;height: 18rpx;margin-left: 8rpx;" />
+					</view>
+				</view>
+			</view>
+			<view class="contentText4">
+				<view class="title1">
+					饮食模式
+				</view>
+				<view class="contentText4_2">
+					3餐3点
+				</view>
+			</view>
+			<view class="contentText4">
+				<view class="title1">
+					用餐标准
+				</view>
+				<view class="contentText4_2">
+					--
+				</view>
+			</view>
+			<view class="contentText2">
+				<view class="text4">
+					家人陪护
+				</view>
+				<view class="contentRight">
+					<!-- <view class="contentText3">
+						咨询月子餐
+					</view>
+					<view>
+						<image src="../../images/icon/Vector 3981@3x.png" mode="" style="width: 8rpx;height: 18rpx;margin-left: 8rpx;"/>
+					</view> -->
+				</view>
+			</view>
+			<view class="contentText4">
+				<view class="title1">
+					支持陪住
+				</view>
+				<view class="contentText4_2">
+					<image src="../../images/icon/Line 1@3x.png" mode="" style="width: 24rpx;height: 22rpx;" />
+				</view>
+			</view>
+			<view class="contentText4">
+				<view class="title1">
+					最多可陪住
+				</view>
+				<view class="contentText4_2">
+					1人
+				</view>
+			</view>
+			<view class="contentText4">
+				<view class="title1">
+					需要额外付费
+				</view>
+				<view class="contentText4_2">
+					<image src="../../images/icon/Group 48097897@3x.png" mode="" style="width: 24rpx;height: 22rpx;" />
+				</view>
+			</view>
+			<view class="contentText2">
+				<view class="text4">
+					妈妈护理
+				</view>
+				<view class="contentRight">
+					<view class="contentText3">
+						咨询妈妈护理
+					</view>
+					<view>
+						<image src="../../images/icon/Vector 3981@3x.png" mode="" style="width: 8rpx;height: 18rpx;margin-left: 8rpx;" />
+					</view>
+				</view>
+			</view>
+			<view class="contentText4">
+				<view class="title1">
+					专业科学妈妈护理
+				</view>
+				<view class="contentText4_2">
+					1次
+				</view>
+			</view>
+			<view class="contentText2">
+				<view class="text4">
+					宝宝护理
+				</view>
+				<view class="contentRight">
+					<!-- <view class="contentText3">
+						咨询妈妈护理
+					</view>
+					<view>
+						<image src="../../images/icon/Vector 3981@3x.png" mode="" style="width: 8rpx;height: 18rpx;margin-left: 8rpx;"/>
+					</view> -->
+				</view>
+			</view>
+			<view class="contentText4">
+				<view class="title1">
+					专业科学宝宝护理
+				</view>
+				<view class="contentText4_2">
+					1次
+				</view>
+			</view>
+			<view class="contentText2">
+				<view class="text4">
+					妈妈用品
+				</view>
+				<view class="contentRight">
+					<!-- <view class="contentText3">
+						咨询妈妈护理
+					</view>
+					<view>
+						<image src="../../images/icon/Vector 3981@3x.png" mode="" style="width: 8rpx;height: 18rpx;margin-left: 8rpx;"/>
+					</view> -->
+				</view>
+			</view>
+			<view class="contentText4">
+				<view class="title1">
+					高端品牌妈妈专用礼包
+				</view>
+				<view class="contentText4_2">
+					1
+				</view>
+			</view>
+		</view>
+	</view>
+	<view class="bottom">
+		<view class="shop">
+			门店地址
+		</view>
+		<view class="shopSite">
+			<view class="shopSiteName1">
+				<view class="shopSiteName">
+					艾尔高端月子会所
+				</view>
+				<view class="shopSiteImg">
+					<image src="../../images/icon/Subtract@3x.png" mode="" style="width: 22rpx;height: 24rpx;"/> 湖南省长沙市XX路XX街
+					XXX号
+				</view>
+			</view>
+			<view class="rule">
+			</view>
+			<view class="shopImg">
+				<view>
+					<image src="../../images/icon/Chat_alt_2_light@3x.png" mode="" style="width: 48rpx;height: 48rpx;"/>
+				</view>
+				<view>
+					<image src="../../images/icon/Phone_light@3x.png" mode="" style="width: 48rpx;height: 48rpx;"/>
 				</view>
 			</view>
 		</view>

@@ -1,0 +1,44 @@
+<view class="main">
+	<view class="contentList">
+		 <view class="content">
+			<view>
+				<image src="../../images/icon/Rectangle 6636@3x.png" mode="" style="width: 228rpx;height: 228rpx;"/>
+			</view>
+			<view class="contentRight">
+				<view class="title1">
+					[舒缓按摩]产后肩颈调理
+				</view>
+				<view class="title4">
+					<text class="title2">天然精油</text><text class="title3">个性化</text>
+				</view>
+				<view class="introductory">
+					<text class="introductoryText">简介：</text><text class="introductoryContent">我们根据每位新妈妈的身体状况和需求，量身定制按摩方案，确保服务效果最大化，满足个性化需求。</text>
+				</view>
+				<view class="bottom" bindtap="details">
+					详情
+				</view>
+			</view>
+		 </view>
+		 <view class="content">
+			<view>
+				<image src="../../images/icon/Rectangle 6636@3x.png" mode="" style="width: 228rpx;height: 228rpx;"/>
+			</view>
+			<view class="contentRight">
+				<view class="title1">
+					[舒缓按摩]产后肩颈调理
+				</view>
+				<view class="title4">
+					<text class="title2">天然精油</text><text class="title3">个性化</text>
+				</view>
+				<view class="introductory">
+					<text class="introductoryText">简介：</text><text class="introductoryContent">我们根据每位新妈妈的身体状况和需求，量身定制按摩方案，确保服务效果最大化，满足个性化需求。</text>
+				</view>
+				<view class="bottom">
+					详情
+				</view>
+			</view>
+		 </view>
+	</view>
+</view>
+<view class="blank"></view>
+<bottom></bottom>

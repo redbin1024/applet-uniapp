@@ -1,0 +1,69 @@
+.main{
+	background: #F8F9F9;
+}
+.contentList{
+	padding: 20rpx 24rpx;
+}
+.content{
+	background: #fff;
+	border-radius: 20rpx;
+	padding: 24rpx 24rpx;
+	display: flex;
+	margin-bottom: 20rpx;
+}
+.contentRight{
+	margin-left: 16rpx;
+}
+.title1{
+	color: #333333;
+	font-size: 34rpx;
+	font-weight: bold;
+}
+.title2{
+	font-size: 24rpx;
+	font-weight: bold;
+	color: #ffffff;
+	height: 34rpx;
+	border-radius: 6rpx;
+	background: #FFAD8C;
+	margin:0 8rpx 0 0;
+	padding: 4rpx 8rpx;
+}
+.title3 {
+	font-size: 24rpx;
+	font-weight: bold;
+	color: #ffffff;
+	height: 34rpx;
+	border-radius: 6rpx;
+	background: #B9A9FF;
+	padding: 4rpx 8rpx;
+}
+.title4{
+	margin: 8rpx 0 12rpx 0;
+}
+.introductory{
+	font-size: 24rpx;
+}
+.introductoryText{
+	color: #333333;
+	font-weight: bold;
+}
+.introductoryContent{
+	color: #777777;
+	font-family: Medium;
+}
+.bottom{
+	border-radius: 74rpx;
+	color: #ffffff;
+	font-size: 24rpx;
+	background: linear-gradient(to right,#908FF0,#B391FF);
+	width: 112rpx;
+	height: 50rpx;
+	text-align: center;
+	line-height: 50rpx;
+	margin-left: 70%;
+	margin-top: 8rpx;
+}
+.blank{
+	height: 150rpx;
+}

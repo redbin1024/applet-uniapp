@@ -87,6 +87,7 @@ background: #ECE8FF;
 }
 .contentRight{
 	display: flex;
+	align-items: center;
 }
 .contentText3{
 	color: #7E6DFC;
@@ -105,4 +106,38 @@ background: #ECE8FF;
 	color: #333333;
 	font-size: 24rpx;
 	font-family: Medium;
+}
+/*门店地址*/
+.bottom{
+	background: #ffffff;
+	padding: 20rpx 20rpx;
+}
+.shop{
+	font-size: 34rpx;
+	font-weight: bold;
+	color: #333333;
+}
+.rule{
+	width: 1rpx;
+	background: #EBEBEB;
+	margin-left: 20%;
+}
+.shopSite{
+	display: flex;
+	margin: 20rpx 0;
+}
+.shopImg{
+	display: flex;
+	width: 30%;
+	justify-content: center;
+	align-items: center;
+}
+.shopImg view{
+	padding: 0 14rpx;
+}
+.shopSiteImg{
+	margin-top: 8rpx;
+}
+.shopSiteName1{
+	width: 50%;
 }

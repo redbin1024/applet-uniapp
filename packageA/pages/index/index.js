@@ -7,6 +7,7 @@ Page({
      * 页面的初始数据
      */
     data: {
+      progressWidth:50,
     indicatorDots: true,
     autoplay: true,
     interval: 4000,
@@ -151,6 +152,16 @@ Page({
   nurseryTeam(){///护理团队
     wx.navigateTo({
       url: '/pages/nurseryTeam/nurseryTeam',
+    })
+  },
+  comboDetails(){//优惠套餐详情
+    wx.navigateTo({
+      url: '/pages/overflowSuiteDetails/overflowSuiteDetails',
+    })
+  },
+  postbirthRecovery(){//产后康复
+    wx.navigateTo({
+      url: '/pages/postbirthRecovery/postbirthRecovery',
     })
   }
 })

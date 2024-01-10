@@ -1,0 +1,40 @@
+<view class="main">
+	<view class="mains">
+		<view class="dynamicTitle">
+			<view>
+				<image src="../../../images/icon/Rectangle 6692@3x.png" mode="" style="width: 84rpx;height: 84rpx;" />
+			</view>
+			<view class="dynamicTitle1">
+				<view class="dynamicTitle1_1">
+					艾尔高端月子会所
+				</view>
+				<view class="dynamicTitle1_2">
+					在晨光中，我们为新妈妈们准备了丰富的早餐，确保她们摄取足够的营养，助力身体的恢复。看着她们和宝宝一起品尝美食，画面和谐又充满爱意。
+				</view>
+				<!-- 图片和视频 -->
+				<view class="img_box">
+					<view class="{{mediaList.length > 1 ? 'many_img' : ''}}">
+						<!-- 遍历 -->
+						<!-- 在这里判断图片的数量是单站还是四张，分别给不同样式，来实现，一排是两张还是三张 -->
+						<view wx:for="{{mediaList}}" wx:key="index" class="img_item {{mediaList.length == 1 ? 'one' : mediaList.length == 4 ? 'four' :mediaList.length == 2? 'many':'manys'}}">
+								<!-- 如果只有一张图片 bindload="oneImageLoad" 获取图片宽高，并计算宽高比，来判断图片的 mode 是 widthFix 还是 heightFix -->
+								<image wx:if="{{mediaList.length == 1}}" class="img" bindtap="previewImage" bindload="oneImageLoad" src="{{item.url}}" data-sources="{{mediaList}}" data-index="{{index}}" mode="{{isHeightMode ? 'heightFix' : 'widthFix'}}" style="height: {{isHeightMode ? '500rpx' : ''}}"></image>
+								<!-- 多张图片 一律使用 aspectFill 并固定宽高 -->
+								<image wx:else class="img" src="{{item.url}}" bindtap="previewImage" data-sources="{{mediaList}}" data-index="{{index}}" mode="aspectFill"></image>
+						</view>
+					</view>
+				</view>
+				<view class="dynamicTitle1_3">
+					<view class="dynamicTitle1_3_1">
+						12分钟前
+					</view>
+					<view>
+						<image src="../../../images/icon/ic_动态@3x.png" mode="" style="width: 42rpx;height: 22rpx;" />
+					</view>
+				</view>
+			</view>
+		</view>
+	</view>
+	<view class="fgx">
+	</view>
+</view>

@@ -10,6 +10,14 @@
                 <view>五星级房间</view>
             </view>
         </view>
+        <view class="activity">
+            <view class="activity_1">
+                <image src="../../../images/icon/Group 48097890@3x.png" mode="" style="width: 118rpx;height: 118rpx;" />
+            </view>
+            <view class="activity_2">
+                <image src="../../../images/icon/Group 48097891@3x.png" mode="" style="width: 118rpx;height: 118rpx;" />
+            </view>
+        </view>
         <view class="headmenu">
             <view class="headmenu1">
                 <view class="headmenulefts" bindtap="maternitySuite">
@@ -59,7 +67,7 @@
                 </view>
             </view>
             <view class="headTab">
-                <view class="headTab1">
+                <view class="headTab1" bindtap="postbirthRecovery"> 
                     <view class="tabImg">
                         <image src="../../../images/icon/ic_home_产后康复_default@3x.png"></image>
                     </view>
@@ -107,13 +115,101 @@
                     </block>
                 </view> -->
             </view>
-
+            <!--服务过程评价-->
+            <view class="packageText">
+                <view class="packageText1">服务过程评价</view>
+                <view class="packageText2">
+                    <view class="more">更多</view>
+                    <view class="packageImg">
+                        <image src="../../../images/icon/ic_home_更多_default.png"></image>
+                    </view>
+                </view>
+            </view>
+            <view class="evaluate">
+                <image src="../../../images/icon/Vector@3x.png" mode="" class="background" />
+                <view class="evaluateContent">
+                    <view class="evaluateContent1">
+                        <image src="../../../images/icon/Frame 48097893@3x.png" mode="" style="width: 30rpx;height: 30rpx;" />
+                        <view class="evaluateContent1_1">欧式豪华套房</view>
+                        <view class="evaluateContent1_2">/房间:206</view>
+                    </view>
+                    <view class="evaluateContent1">
+                        <image src="../../../images/icon/Group 48097907@3x.png" mode="" style="width: 30rpx;height: 30rpx;" />
+                        <view class="evaluateContent2_1">12.母婴护理师对母婴情况的了解程度？</view>
+                    </view>
+                    <view class="evaluateContent1">
+                        <image src="../../../images/icon/Group 48097908@3x.png" mode="" style="width:36rpx;height:36rpx" />
+                        <view class="evaluateContent2_1">非常满意，母婴护理师对我和宝宝的情况非常上心。</view>
+                    </view>
+                    <view class="evaluateImg">
+                        <view>
+                            <image src="../../../images/icon/Rectangle 6665@3x.png" mode="" style="width: 200rpx; height: 200rpx;" />
+                        </view>
+                        <view>
+                            <image src="../../../images/icon/Rectangle 6665@3x.png" mode="" style="width: 200rpx; height: 200rpx;" />
+                        </view>
+                        <view>
+                            <image src="../../../images/icon/Rectangle 6665@3x.png" mode="" style="width: 200rpx; height: 200rpx;" />
+                        </view>
+                    </view>
+                    <view class="percentage">
+                        50%
+                    </view>
+                    <view class='out'>
+                        <view class='in' style='width:{{progressWidth}}%'></view>
+                    </view>
+                    <view class="bottom">
+                        详情了解
+                    </view>
+                </view>
+            </view>
+            <!--服务过程评价-->
+            <view class="packageText">
+                <view class="packageText1">商家动态</view>
+                <view class="packageText2">
+                    <view class="more">更多</view>
+                    <view class="packageImg">
+                        <image src="../../../images/icon/ic_home_更多_default.png"></image>
+                    </view>
+                </view>
+            </view>
+            <view class="dynamic">
+                <view class="dynamicTitle">
+                    <view>
+                        <image src="../../../images/icon/Ellipse 4868@3x.png" mode="" style="width: 80rpx;height: 80rpx;" />
+                    </view>
+                    <view class="dynamicTitle_1">
+                        <view class="dynamicTitle_2">
+                            艾尔高端月子会所
+                        </view>
+                        <view class="dynamicTitle_3">
+                            12分钟前
+                        </view>
+                    </view>
+                </view>
+                <view class="dynamicTitle_4">
+                    在晨光中，我们为新妈妈们准备了丰富的早餐，确保她们摄取足够的营养，助力身体的恢复。看着她们和宝宝一起品尝美食，画面和谐又充满爱意。
+                </view>
+                <view class="dynamicTitle_5">
+                    <view>
+                        <image src="../../../images/icon/Rectangle 6688@3x.png" mode="" style="width: 408rpx;height: 350rpx;" />
+                    </view>
+                    <view class="dynamicTitleImg">
+                        <view class="dynamicTitleImg1">
+                            <image src="../../../images/icon/Rectangle 6689@3x.png" mode="" style="width: 234rpx;height: 168rpx;" />
+                        </view>
+                        <view class="dynamicTitleImg2">
+                            <image src="../../../images/icon/Rectangle 6690@3x.png" mode="" style="width:234rpx;height: 168rpx;" />
+                        </view>
+                    </view>
+                </view>
+            </view>
             <!--优惠套餐-->
             <view class="package">
                 <view class="packageText">
                     <view class="packageText1">优惠套餐</view>
                     <view class="packageText2">
-                        <view>更多</view>
+                        <view class="more">更多</view>
                         <view class="packageImg">
                             <image src="../../../images/icon/ic_home_更多_default.png"></image>
                         </view>
@@ -155,7 +251,7 @@
                             <view class="packageRightText4_2">
                                 <text style="color: #2B3151;font-size:22rpx">¥</text><text style="color:#FFA100;font-size:32rpx;font-weight: bold;">35241</text><text style="color: #2B3151;font-size:22rpx;padding-left: 4rpx;">元</text>
                             </view>
-                            <view class="packageRightText4_3">
+                            <view class="packageRightText4_3_1" bindtap="comboDetails">
                                 详情了解
                             </view>
                         </view>
@@ -164,7 +260,7 @@
                 <view class="packageText">
                     <view class="packageText1">护理团队</view>
                     <view class="packageText2">
-                        <view>更多</view>
+                        <view class="more">更多</view>
                         <view class="packageImg">
                             <image src="../../../images/icon/ic_home_更多_default.png"></image>
                         </view>
@@ -219,6 +315,73 @@
                         </view>
                         <view class="nurseText">王沁轻</view>
                         <view class="nurseText1">营养师</view>
+                    </view>
+                </view>
+                <!--月子膳食-->
+                <view class="packageText">
+                    <view class="packageText1">月子膳食</view>
+                    <view class="packageText2">
+                        <view class="more">更多</view>
+                        <view class="packageImg">
+                            <image src="../../../images/icon/ic_home_更多_default.png"></image>
+                        </view>
+                    </view>
+                </view>
+                <view class="food">
+                    <view class="food1">
+                        <view>
+                            <image src="../../../images/icon/Rectangle 6656@3x.png" mode="" style="width: 200rpx;height: 200rpx;"/>
+                        </view>
+                        <view class="food2">
+                            早餐
+                        </view>
+                        <view class="food3">
+                            营养均衡
+                        </view>
+                    </view>
+                    <view class="food1">
+                        <view>
+                            <image src="../../../images/icon/Rectangle 6657@3x.png" mode="" style="width: 200rpx;height: 200rpx;"/>
+                        </view>
+                        <view class="food2">
+                            午餐
+                        </view>
+                        <view class="food3">
+                            营养均衡
+                        </view>
+                    </view>
+                    <view class="food1">
+                        <view>
+                            <image src="../../../images/icon/Rectangle 6658@3x.png" mode="" style="width: 200rpx;height: 200rpx;"/>
+                        </view>
+                        <view class="food2">
+                            下午茶
+                        </view>
+                        <view class="food3">
+                            营养均衡
+                        </view>
+                    </view>
+                    <view class="food1">
+                        <view>
+                            <image src="../../../images/icon/Rectangle 6658@3x.png" mode="" style="width: 200rpx;height: 200rpx;"/>
+                        </view>
+                        <view class="food2">
+                            下午茶
+                        </view>
+                        <view class="food3">
+                            营养均衡
+                        </view>
+                    </view>
+                    <view class="food1">
+                        <view>
+                            <image src="../../../images/icon/Rectangle 6658@3x.png" mode="" style="width: 200rpx;height: 200rpx;"/>
+                        </view>
+                        <view class="food2">
+                            下午茶
+                        </view>
+                        <view class="food3">
+                            营养均衡
+                        </view>
                     </view>
                 </view>
                 <view class="packageText">
