@@ -18,9 +18,15 @@
 						<!-- 在这里判断图片的数量是单站还是四张，分别给不同样式，来实现，一排是两张还是三张 -->
 						<view wx:for="{{mediaList}}" wx:key="index" class="img_item {{mediaList.length == 1 ? 'one' : mediaList.length == 4 ? 'four' :mediaList.length == 2? 'many':'manys'}}">
 								<!-- 如果只有一张图片 bindload="oneImageLoad" 获取图片宽高，并计算宽高比，来判断图片的 mode 是 widthFix 还是 heightFix -->
+								<view class="video_box" wx:if="{{item.type == 2}}" style="width: {{width}}rpx;height: {{height}}rpx;">
+								<view class="video_marks" catchtap="previewImage" data-index="{{index}}" data-sources="{{mediaList}}"></view>
+								<video class="video" src="{{item.url}}" bindloadedmetadata="videometa" controls="{{false}}"></video>
+							</view>
+							<block wx:else>
 								<image wx:if="{{mediaList.length == 1}}" class="img" bindtap="previewImage" bindload="oneImageLoad" src="{{item.url}}" data-sources="{{mediaList}}" data-index="{{index}}" mode="{{isHeightMode ? 'heightFix' : 'widthFix'}}" style="height: {{isHeightMode ? '500rpx' : ''}}"></image>
 								<!-- 多张图片 一律使用 aspectFill 并固定宽高 -->
 								<image wx:else class="img" src="{{item.url}}" bindtap="previewImage" data-sources="{{mediaList}}" data-index="{{index}}" mode="aspectFill"></image>
+							</block>
 						</view>
 					</view>
 				</view>

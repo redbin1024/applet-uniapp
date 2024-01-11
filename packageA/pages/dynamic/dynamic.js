@@ -14,6 +14,10 @@ Page({
         type:1,
       },
       {
+        url:'../../../images/icon/WeChat_20240111141223.mp4',
+        type:2,
+      },
+      {
         url:'../../../images/icon/Rectangle 6693@3x (1).png'
       },
       {
@@ -98,6 +102,7 @@ Page({
   
   // 视频加载完成，改变视频的宽高
   videometa(e) {
+    console.log(e);
     var that = this;
     //获取系统信息
     wx.getSystemInfo({

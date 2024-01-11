@@ -8,7 +8,7 @@
             <view class="headlabel2">
                 <view>六年品质</view>
                 <view>五星级房间</view>
-            </view>
+            </view> 
         </view>
         <view class="activity">
             <view class="activity_1">
@@ -37,7 +37,7 @@
                         </view>
                         <view class="headmenubottoms" bindtap="nurseryTeam">
                             <image src="../../../images/icon/ic_home_护理团队_default@3x (1).png" mode="" />
-                        </view>
+                        </view>     
                         <!-- <view class="headmenutop">
                             <view class="headmenutopLeft">
                                 <view class="headmenurightText1">月子膳食</view>
