@@ -1,0 +1,58 @@
+<view class="main">
+	<view class="mains">
+		<view>
+			<scroll-view scroll-x="true" class="tab-h" scroll-left="{{scrollLeft}}">
+				<view class="tab-item {{currentTab==index?'active':''}}" data-current="{{index}}" bindtap="swichNav" wx:for="{{tabList}}" wx:key="index">{{item.name}}</view>
+			</scroll-view>
+			<swiper class="tab-content" current="{{currentTab}}" duration="300" bindchange="switchTab" style="height:{{winHeight}}rpx">
+				<swiper-item wx:for="{{[0,1,2,3,4,5,6,7]}}">
+					<scroll-view scroll-y="true" class="scoll-h">
+						<view class="content">
+							<view class="contents">
+								<view class="parent">
+									<!-- 轮播图 -->
+									<swiper bindchange="monitorCurrent" indicator-dots="{{false}}" circular="true" indicator-color="white" indicator-active-color="orange" current="{{current}}" autoplay="{{autoplay}}">
+										<block wx:for="{{backgroundArr}}" wx:key="*this">
+											<swiper-item>
+												<image src="{{item}}" mode="" style="width: 100%;height: 478rpx;"/>
+											</swiper-item>
+										</block>
+									</swiper>
+									<!-- 自定义轮播图进度点 -->
+									<view class="dots">{{current+1}}/{{backgroundArr.length}}</view>
+								</view>
+
+								<view class="contentText">
+									<view class="contentText1">艾尔高端会所接待大厅</view>
+									<view class="contentText2">
+										艾尔高端月子会所的接待大厅，是我们对优雅、舒适与专业护理的完美诠释。这里，每一位新妈妈都能感受到宾至如归的温馨与关怀。
+									</view>
+								</view>
+								<view class="site">
+									<view class="site_1">
+										<view>
+											<image src="../../images/icon/Subtract@3x.png" mode="" style="width: 22rpx;height: 24rpx;" />
+										</view>
+										<view class="siteText1">
+											湖南省长沙市XX路XX街 XXX号
+										</view>
+									</view>
+									<view class="site_2">
+										<view class="siteImg1">
+											<image src="../../images/icon/Chat_alt_2_light@3x.png" mode="" style="width: 48rpx;height: 48rpx;" />
+										</view>
+										<view class="siteImg2">
+											<image src="../../images/icon/Phone_light@3x.png" mode="" style="width: 48rpx;height: 48rpx;" />
+										</view>
+									</view>
+								</view>
+							</view>
+						</view>
+					</scroll-view>
+				</swiper-item>
+			</swiper>
+		</view>
+	</view>
+</view>
+<view class="blank"></view>
+<bottom></bottom>

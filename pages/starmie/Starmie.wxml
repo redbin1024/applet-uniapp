@@ -1,0 +1,40 @@
+<view>
+	<view class="head">
+		<view class="contentTab">
+			<view class="{{index == currentIndex ? 'title-sel-selected' : 'title-sel'}}" wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick">
+				{{item.name}}
+				<hr class="line-style" />
+			</view>
+		</view>
+		<view class="tabTitles">
+			<view class="tabTitle" wx:for="{{list}}">
+				<view class="tabTitle1">
+					环境很好
+				</view>
+				<view class="tabTitle2">
+					<view class="tabTitleImg">
+						<image src="../../images/icon/Group 48097911@3x.png" mode="" style="width: 20rpx;height:20rpx;" />
+					</view>
+					<view class="tabTitle3">
+						98人提到
+					</view>
+				</view>
+			</view>
+		</view>
+
+	</view>
+	<view class="content">
+		<view class="contents">
+			<view class="content1">
+				<view>
+					综合
+				</view>
+				<view class="fgx">
+				</view>
+				<view>
+					最新
+				</view>
+			</view>
+		</view>
+	</view>
+</view>

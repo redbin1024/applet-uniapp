@@ -1,0 +1,153 @@
+// pages/clubFacility/clubFacility.js
+Page({
+
+  /**
+   * 页面的初始数据
+   */
+  data: {
+    backgroundArr: ['../../images/icon/Rectangle 6710@3x.png', '../../images/icon/Chat_alt_2_light@3x.png', 'blue'],
+    //轮播图当前的下标
+    current: 0,
+    //是否自动播放轮播图
+    autoplay: false,
+    tabList:[
+      {
+        name:'接待大厅'
+      },
+      {
+        name:'产康室'
+      },
+      {
+        name:'瑜伽房'
+      },
+      {
+        name:'阳光房'
+      },  {
+        name:'接待大厅'
+      }
+    ],
+    winHeight:"",//窗口高度
+    currentTab:0, //预设当前项的值
+    scrollLeft:0, //tab标题的滚动条位置
+  },
+
+ // 滚动切换标签样式
+ switchTab:function(e){
+   console.log(e);
+  this.setData({
+      currentTab:e.detail.current
+  });
+  this.checkCor();
+},
+// 点击标题切换当前页时改变样式
+swichNav:function(e){
+  console.log(e);
+  var cur=e.target.dataset.current;
+  if(this.data.currentTaB==cur){return false;}
+  else{
+      this.setData({
+          currentTab:cur
+      })
+  }
+},
+//判断当前滚动超过一屏时，设置tab标题滚动条。
+checkCor:function(){
+if (this.data.currentTab>4){
+  this.setData({
+    scrollLeft:300
+  })
+}else{
+  this.setData({
+    scrollLeft:0
+  })
+}
+},
+onLoad: function() {  
+  var that = this; 
+  //  高度自适应
+  wx.getSystemInfo( {  
+      success: function( res ) {  
+          var clientHeight=res.windowHeight,
+              clientWidth=res.windowWidth,
+              rpxR=750/clientWidth;
+        var  calc=clientHeight*rpxR-180;
+          console.log(calc)
+          that.setData( {  
+              winHeight: calc  
+          });  
+      }  
+  });
+},  
+
+  /**
+   * 生命周期函数--监听页面初次渲染完成
+   */
+  onReady() {
+
+  },
+
+  /**
+   * 生命周期函数--监听页面显示
+   */
+  onShow() {
+    //开启轮播图
+    this.setData({
+      autoplay: true
+    })
+  },
+
+  /**
+   * 生命周期函数--监听页面隐藏
+   */
+  onHide() {
+  //关闭轮播图
+  this.setData({
+    autoplay: false
+  })
+  },
+
+  /**
+   * 生命周期函数--监听页面卸载
+   */
+  onUnload() {
+ //关闭轮播图
+ this.setData({
+  autoplay: false
+})
+  },
+
+  /**
+   * 页面相关事件处理函数--监听用户下拉动作
+   */
+  onPullDownRefresh() {
+
+  },
+
+  /**
+   * 页面上拉触底事件的处理函数
+   */
+  onReachBottom() {
+
+  },
+
+  /**
+   * 用户点击右上角分享
+   */
+  onShareAppMessage() {
+
+  },
+  tab(e){
+    let index=e.currentTarget.dataset.index
+    this.setData({
+      tabIndex:index
+    })
+  },
+    //监听轮播图的下标
+    monitorCurrent: function (e) {
+      // console.log(e.detail.current)
+      let current = e.detail.current;
+      this.setData({
+        current: current
+      })
+    },
+})

@@ -1,0 +1,117 @@
+.mains {
+	padding: 48rpx 0 48rpx 24rpx;
+	background: #F8F9F9;
+}
+.tab-h {
+	width: 100%;
+	box-sizing: border-box;
+	font-size: 34rpx;
+	white-space: nowrap;
+}
+
+.tab-item {
+	padding: 20rpx 32rpx;
+	display: inline-block;
+	color: #777777;
+	border-radius: 224rpx;
+	margin-right: 36rpx;
+ background: #EBEBEB;
+ font-size: 34rpx;
+}
+
+.tab-item.active {
+	color: #7E6DFC;
+	background: #b7b0eb;
+	padding: 20rpx 32rpx;
+	font-size: 34rpx;
+	font-weight: bold;
+}
+.tab-content{
+	margin-top: 48rpx;
+}
+.content{
+	 background: #ffffff;
+	 border-radius: 40rpx;
+	 width: 92%;
+}
+.contents{
+width: 92%;
+margin: 0 auto;
+padding: 32rpx 0;
+}
+.contentText{
+	margin: 68rpx 0 0 0;
+
+}
+.contentText1{
+	color: #333333;
+	font-size: 30rpx;
+	font-weight: bold;
+}
+.contentText2{
+	margin: 12rpx 0 162rpx 0;
+	font-size: 24rpx;
+	color: #777777;
+}
+.site{
+	display: flex;
+}
+.siteText1{
+	font-size: 24rpx;
+	color: #777777;
+	margin-left: 6rpx;
+	width: 80%;
+}
+.site_1{
+	display: flex;
+}
+.site_2{
+	display: flex;
+	width: 50%;
+	align-items: center;
+	justify-content: flex-end;
+}
+.siteImg1{
+	margin-right: 28rpx;
+}
+.blank{
+	height: 150rpx;
+}
+/*轮播图*/
+.parent {
+  position: relative;
+}
+
+swiper {
+  height: 478rpx;
+}
+
+swiper-item view {
+  height: 100%;
+}
+
+.red {
+  background-color: Pink;
+}
+
+.green {
+  background-color: PaleGreen;
+}
+
+.blue {
+  background-color: SkyBlue;
+}
+
+.dots {
+  position: absolute;
+  right: 20rpx;
+  bottom: 20rpx;
+  width: 70rpx;
+  height: 35rpx;
+  line-height: 35rpx;
+  text-align: center;
+  font-size: 24rpx;
+  border-radius: 20rpx;
+  background-color: rgba(0, 0, 0, 0.4);
+  color: #fff;
+}

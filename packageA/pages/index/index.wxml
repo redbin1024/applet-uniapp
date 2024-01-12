@@ -29,7 +29,7 @@
                     <view class="headmenuleftImg1">
                         <image src="../../../images/icon/ic_home_月子套房_default@1x.png"></image>
                     </view>
-                </view> -->
+                </view> --> 
                 <view class="headmenuright">
                     <view class="headmenuright1">
                         <view class="headmenutops" bindtap="monthlyDiet">

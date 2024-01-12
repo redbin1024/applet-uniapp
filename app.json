@@ -14,7 +14,9 @@
     "pages/overflowSuiteDetails/overflowSuiteDetails",
     "pages/postbirthRecovery/postbirthRecovery",
     "pages/obstetricDetails/obstetricDetails",
-    "packageA/pages/dynamic/dynamic"
+    "packageA/pages/dynamic/dynamic",
+    "pages/clubFacility/clubFacility",
+    "pages/starmie/Starmie"
   ],
   "window": {
     "backgroundTextStyle": "light",

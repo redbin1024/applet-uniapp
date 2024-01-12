@@ -1,0 +1,89 @@
+.head {
+	padding: 20rpx 24rpx 100rpx 24rpx;
+	background: linear-gradient(to top right, #908FF0, #B391FF);
+	border-top-left-radius: 20rpx;
+	border-top-right-radius: 20rpx;
+}
+
+/*tab*/
+.contentTab {
+	display: flex;
+	align-items: center;
+}
+
+.title-sel {
+	color: #fff;
+	font-size: 32rpx;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	font-weight: bold;
+	margin-right: 44rpx;
+	height: 50rpx;
+}
+
+.title-sel-selected {
+	color: #fff;
+	font-size: 32rpx;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	font-weight: bold;
+	margin-right: 44rpx;
+}
+
+.title-sel-selected .line-style {
+	background: #fff;
+	height: 6rpx;
+	width: 40rpx;
+	position: relative;
+	margin-top: 10rpx;
+}
+.tabTitle1{
+	color: #333333;
+	font-size: 24rpx;
+}
+.tabTitles{
+	display: flex;
+	text-align: center;
+	width: 100%;
+	flex-wrap: wrap;
+	justify-content: space-between;
+}
+.tabTitle {
+	padding: 12rpx 30rpx;
+	background: #fff; 
+	border-radius: 12rpx;
+	margin-top: 15rpx;
+}
+.tabTitle2{
+	display: flex;
+	align-items: center;
+}
+.tabTitleImg{
+	padding-right: 4rpx;
+}
+.tabTitle3{
+	font-size: 20rpx;
+	color: #705CFF;
+}
+
+.content{
+	position: absolute;
+	background: #fff;
+	border-top-left-radius: 40rpx;
+	border-top-right-radius: 40rpx;
+	top: 290rpx;
+	width: 100%;
+}
+.contents{
+	width: 94%;
+	margin: 24rpx auto;
+}
+.content1{
+	display: flex;
+}
+.fgx{
+	 width: 1rpx;
+	 background: #EBEBEB;
+}
