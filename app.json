@@ -16,7 +16,8 @@
     "pages/obstetricDetails/obstetricDetails",
     "packageA/pages/dynamic/dynamic",
     "pages/clubFacility/clubFacility",
-    "pages/starmie/Starmie"
+    "pages/starmie/Starmie",
+    "pages/evaluateDetails/evaluateDetails"
   ],
   "window": {
     "backgroundTextStyle": "light",

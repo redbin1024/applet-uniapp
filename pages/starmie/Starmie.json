@@ -1,4 +1,6 @@
 {
-  "usingComponents": {},
+  "usingComponents": {
+    "bottom":"../../components/bottom/bottom"
+  },
   "navigationBarTitleText": "宝妈评价"
 }

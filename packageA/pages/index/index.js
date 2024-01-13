@@ -163,5 +163,10 @@ Page({
     wx.navigateTo({
       url: '/pages/postbirthRecovery/postbirthRecovery',
     })
+  },
+  clubFacility(){//会所设施
+    wx.navigateTo({
+      url: '/pages/clubFacility/clubFacility',
+    })
   }
 })

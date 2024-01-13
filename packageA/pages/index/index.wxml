@@ -73,9 +73,9 @@
                     </view>
                     <view class="tabText">产后康复</view>
                 </view>
-                <view class="headTab1">
+                <view class="headTab1" bindtap="clubFacility">
                     <view class="tabImg">
-                        <image src="../../../images/icon/ic_home_会所设施_default@3x.png"></image>
+                         <image src="../../../images/icon/ic_home_会所设施_default@3x.png"></image>
                     </view>
                     <view class="tabText">会所设施</view>
                 </view>

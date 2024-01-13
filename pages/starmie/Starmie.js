@@ -5,6 +5,10 @@ Page({
    * 页面的初始数据
    */
   data: {
+    num:4,
+    one_1:'',
+    two_1:'',
+    levelIndex:0,
     list:[
       {
         name:'环境很好',
@@ -62,7 +66,10 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-
+    this.setData({
+      one_1:this.data.num,
+      two_1:5-this.data.num
+    })
   },
 
   /**
@@ -103,6 +110,12 @@ Page({
     let index=e.currentTarget.dataset.index
     this.setData({
       currentIndex:index
+    })
+  },
+  level(e){
+    let index=e.currentTarget.dataset.index
+    this.setData({
+      levelIndex:index
     })
   }
 })

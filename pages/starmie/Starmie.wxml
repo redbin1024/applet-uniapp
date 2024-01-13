@@ -7,7 +7,7 @@
 			</view>
 		</view>
 		<view class="tabTitles">
-			<view class="tabTitle" wx:for="{{list}}">
+			<view class="tabTitle" wx:for="{{list}}" wx:key="index">
 				<view class="tabTitle1">
 					环境很好
 				</view>
@@ -26,15 +26,52 @@
 	<view class="content">
 		<view class="contents">
 			<view class="content1">
-				<view>
+				<view class="{{levelIndex==0? 'levelTitle':'levelActive'}}" bindtap="level" data-index="0">
 					综合
 				</view>
 				<view class="fgx">
 				</view>
-				<view>
+				<view class="{{levelIndex==1? 'levelTitle':'levelActive'}}" bindtap="level" data-index="1">
 					最新
+				</view>
+			</view>
+			<!---->
+			<view class="content2">
+				<view class="content2_1">
+					<image src="../../images/icon/Ellipse 4874@3x.png" mode="" style="width: 110rpx;height: 110rpx;" />
+				</view>
+				<view class="content2_2">
+					<view class="contentText">
+						<view>
+							<view class="contentText1">用户3345J</view>
+							<view class="contentText2">"环境舒适，服务周到"</view>
+							<view class="star">
+								<block wx:for="{{one_1}}">
+									<image class="img" src="../../images/icon/Star 1@3x.png" mode="" />
+								</block>
+								<block wx:for="{{two_1}}">
+									<image class="img" src="../../images/icon/Star 1@3x.png" mode="" />
+								</block>
+							</view>
+						</view>
+						<view class="contentText3">2023年12月21日</view>
+					</view>
+					<view class="contentrText4">
+						服务态度方面，我真的要给月子会所的员工们点一个大大的赞！他们都非常热情、有耐心，时刻关注着我和宝宝的需求。在这里，我感受到了家人般的温暖和关爱。
+						性价比方面，我觉得月子会所的价格非常合理
+					</view>
+					<view class="full">
+						全文
+					</view>
+					<view>
+						<image src="../../images/icon/Rectangle 6724@3x.png" mode="" style="width: 180rpx;height: 180rpx;margin-right: 8rpx;"/>
+						<image src="../../images/icon/Rectangle 6725@3x.png" mode="" style="width: 180rpx;height: 180rpx;margin-right: 8rpx;"/>
+						<image src="../../images/icon/Rectangle 6726@3x.png" mode="" style="width: 180rpx;height: 180rpx;margin-right: 8rpx;"/>
+					</view>
 				</view>
 			</view>
 		</view>
 	</view>
 </view>
+<view class="blank"></view>
+<bottom></bottom>

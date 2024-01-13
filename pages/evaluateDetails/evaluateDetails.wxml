@@ -1,0 +1,58 @@
+<view class="main">
+<view class="content2">
+				<view class="content2_1">
+					<image src="../../images/icon/Ellipse 4874@3x.png" mode="" style="width: 110rpx;height: 110rpx;" />
+				</view>
+				<view class="content2_2">
+					<view class="contentText">
+						<view>
+							<view class="contentText1">用户3345J</view>
+							<view class="contentText2">"环境舒适，服务周到"</view>
+							<view class="star">
+								<block wx:for="{{one_1}}">
+									<image class="img" src="../../images/icon/Star 1@3x.png" mode="" />
+								</block>
+								<block wx:for="{{two_1}}">
+									<image class="img" src="../../images/icon/Star 1@3x.png" mode="" />
+								</block>
+							</view>
+						</view>
+						<view class="contentText3">2023年12月21日</view>
+					</view>
+					<view class="contentrText4">
+						服务态度方面，我真的要给月子会所的员工们点一个大大的赞！他们都非常热情、有耐心，时刻关注着我和宝宝的需求。在这里，我感受到了家人般的温暖和关爱。
+						性价比方面，我觉得月子会所的价格非常合理
+					</view>
+					<view class="full">
+						全文
+					</view>
+					<view>
+						<image src="../../images/icon/Rectangle 6724@3x.png" mode="" style="width: 180rpx;height: 180rpx;margin-right: 8rpx;"/>
+						<image src="../../images/icon/Rectangle 6725@3x.png" mode="" style="width: 180rpx;height: 180rpx;margin-right: 8rpx;"/>
+						<image src="../../images/icon/Rectangle 6726@3x.png" mode="" style="width: 180rpx;height: 180rpx;margin-right: 8rpx;"/>
+					</view>
+				</view>
+			</view>
+			<view class="navigation">
+				<view>
+					<image src="../../images/icon/Rectangle 6696@3x.png" mode="" style="width: 140rpx;height: 140rpx;"/>
+				</view>
+				<view class="navTitle5">
+					<view class="navTitle1">
+						艾尔高端月子会所
+					</view>
+					<view class="navTitle4">
+						<image src="../../images/icon/Subtract@3x.png" mode="" style="width: 22rpx;height: 24rpx;"/>
+						<text class="navTitle2">湖南省长沙市XX路XX街XXX号</text>
+					</view>
+				</view>
+				<view class="navTitle3">
+					 <view class="navImg">
+						 <image src="../../images/icon/Chat_alt_2_light@3x.png" mode="" style="width: 48rpx;height: 48rpx;"/>
+					 </view>
+					 <view>
+						 <image src="../../images/icon/Phone_light@3x.png" mode="" style="width: 48rpx;height: 48rpx;"/>
+					 </view>
+				</view>
+			</view>
+</view>

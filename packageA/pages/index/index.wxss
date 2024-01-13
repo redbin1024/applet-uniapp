@@ -488,7 +488,7 @@ swiper-item view {
   border-radius: 20rpx;
   padding: 0rpx 20rpx;
   position: relative;
-  box-shadow: 1rpx 1rpx 1rpx 1rpx rgba(0, 0, 0, 0.05);
+  box-shadow: 2rpx 2rpx 2rpx 2rpx hsla(0, 0%, 0%, 0.05);
   min-height: 485rpx;
 }
 .background {
@@ -556,7 +556,8 @@ swiper-item view {
   background: #fff;
   border-radius: 20rpx;
   padding: 24rpx 26rpx;
-  box-shadow: 1rpx 1rpx 1rpx 1rpx rgba(0, 0, 0, 0.05);
+  box-shadow: 2rpx 2rpx 2rpx 2rpx hsla(0, 0%, 0%, 0.05);
+
 }
 .dynamicTitle{
   display: flex;

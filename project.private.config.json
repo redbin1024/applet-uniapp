@@ -90,6 +90,13 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/evaluateDetails/evaluateDetails",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }
