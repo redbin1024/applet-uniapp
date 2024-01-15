@@ -15,16 +15,16 @@ Page({
        //轮播图的数组
     backgroundArr: [
       {
-        image: '../../../images/icon/微信图片_20240103165450.png',
+        image: 'http://47.106.72.143:9000/tools/files/1746800992419647490/download',
       },
       {
-        image: '../../../images/icon/微信图片_20240103165457.png',
+        image: 'http://47.106.72.143:9000/tools/files/1746801092873228289/download',
       },
       {
-        image: '../../../images/icon/微信图片_20240103165457.png',
+        image: 'http://47.106.72.143:9000/tools/files/1746801092873228289/download',
       },
       {
-        image: '../../../images/icon/微信图片_20240103165457.png',
+        image: 'http://47.106.72.143:9000/tools/files/1746801092873228289/download',
       },
     ],
     //轮播图当前的下标

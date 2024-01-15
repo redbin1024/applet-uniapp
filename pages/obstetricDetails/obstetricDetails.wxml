@@ -26,7 +26,7 @@
 		</view>
 	</view>
 	<view class="obstetricImg">
-		<image src="../../images/icon/Rectangle 6672@3x.png" mode="" style="width: 100%;height: 350rpx;"/>
+		<image src="http://47.106.72.143:9000/tools/files/1746797161514340354/download" mode="" style="width: 100%;height: 350rpx;"/>
 	</view>
 	<view class="headText3">
 		产康详情
@@ -112,7 +112,7 @@
 					艾尔高端月子会所
 				</view>
 				<view class="shopSiteImg">
-					<image src="../../images/icon/Subtract@3x.png" mode="" style="width: 22rpx;height: 24rpx;"/> 湖南省长沙市XX路XX街
+					<image src="http://47.106.72.143:9000/tools/files/1746798966981857282/download" mode="" style="width: 22rpx;height: 24rpx;"/> 湖南省长沙市XX路XX街
 					XXX号
 				</view>
 			</view>
@@ -120,10 +120,10 @@
 			</view>
 			<view class="shopImg">
 				<view>
-					<image src="../../images/icon/Chat_alt_2_light@3x.png" mode="" style="width: 48rpx;height: 48rpx;"/>
+					<image src="http://47.106.72.143:9000/tools/files/1746739786648940546/download" mode="" style="width: 48rpx;height: 48rpx;"/>
 				</view>
 				<view>
-					<image src="../../images/icon/Phone_light@3x.png" mode="" style="width: 48rpx;height: 48rpx;"/>
+					<image src="http://47.106.72.143:9000/tools/files/1746795561278312449/download" mode="" style="width: 48rpx;height: 48rpx;"/>
 				</view>
 			</view>
 		</view>

@@ -10,7 +10,7 @@ Page({
     width:'',
     mediaList:[
       {
-        url:'../../../images/icon/Rectangle 6695@3x.png',
+        url:'http://47.106.72.143:9000/tools/files/1746798009883627522/download',
         type:1,
       },
       {
@@ -18,10 +18,10 @@ Page({
         type:2,
       },
       {
-        url:'../../../images/icon/Rectangle 6693@3x (1).png'
+        url:'http://47.106.72.143:9000/tools/files/1746797843919212545/download'
       },
       {
-        url:'../../../images/icon/Rectangle 6693@3x (1).png'
+        url:'http://47.106.72.143:9000/tools/files/1746797843919212545/download'
       },
          {
         url:'https://lupic.cdn.bcebos.com/20220708/3087013573_14_600_429.jpg'

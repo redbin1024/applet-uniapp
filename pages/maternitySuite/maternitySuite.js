@@ -15,15 +15,15 @@ Page({
       },
       {
         name:'套房类型',
-        img:'../../images/icon/Vector 10.png'
+        img:'http://47.106.72.143:9000/tools/files/1746799380825444354/download'
       },
       {
         name:'房间类型',
-        img:'../../images/icon/Vector 10.png'
+        img:'http://47.106.72.143:9000/tools/files/1746799380825444354/download'
       },
       {
         name:'房间面积',
-        img:'../../images/icon/Vector 10.png'
+        img:'http://47.106.72.143:9000/tools/files/1746799380825444354/download'
       }
     ]
   },

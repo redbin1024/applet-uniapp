@@ -1,7 +1,7 @@
 <view class="main">
 	<view class="head">
 		<view>
-			<image src="../../images/icon/Rectangle 6643@3x.png" mode="" style="width: 100%;" />
+			<image src="http://47.106.72.143:9000/tools/files/1746796046848692225/download" mode="" style="width: 100%;" />
 		</view>
 		<view class="text">
 			温馨投影房
@@ -12,7 +12,7 @@
 		<view class="facility">
 			<view>
 				<view>
-					<image src="../../images/icon/面积-线 1@3x.png" mode="" style="width: 50rpx; height: 50rpx;" />
+					<image src="http://47.106.72.143:9000/tools/files/1746800773586030594/download" mode="" style="width: 50rpx; height: 50rpx;" />
 				</view>
 				<view class="text3">
 					26m²
@@ -20,7 +20,7 @@
 			</view>
 			<view>
 				<view>
-					<image src="../../images/icon/楼层 (2) 1@3x.png" mode="" style="width: 50rpx; height: 50rpx;" />
+					<image src="http://47.106.72.143:9000/tools/files/1746800665771446273/download" mode="" style="width: 50rpx; height: 50rpx;" />
 				</view>
 				<view class="text3">
 					4-6层
@@ -28,7 +28,7 @@
 			</view>
 			<view>
 				<view>
-					<image src="../../images/icon/WIFI 1@3x.png" mode="" style="width: 50rpx; height: 50rpx;" />
+					<image src="http://47.106.72.143:9000/tools/files/1746800017176858625/download" mode="" style="width: 50rpx; height: 50rpx;" />
 				</view>
 				<view class="text3">
 					Wi-Fi
@@ -36,7 +36,7 @@
 			</view>
 			<view>
 				<view>
-					<image src="../../images/icon/窗户 1@3x.png" mode="" style="width: 50rpx; height: 50rpx;" />
+					<image src="http://47.106.72.143:9000/tools/files/1746800153718231041/download" mode="" style="width: 50rpx; height: 50rpx;" />
 				</view>
 				<view class="text3">
 					有窗
@@ -44,7 +44,7 @@
 			</view>
 			<view>
 				<view>
-					<image src="../../images/icon/禁止吸烟 1@3x.png" mode="" style="width: 50rpx; height: 50rpx;" />
+					<image src="http://47.106.72.143:9000/tools/files/1746800334891192322/download" mode="" style="width: 50rpx; height: 50rpx;" />
 				</view>
 				<view class="text3">
 					禁止吸烟
@@ -53,9 +53,7 @@
 		</view>
 		<view class="facility1">
 			<view class="text3">查看全部设施</view>
-			<view class="facilityImg">
-				<image src="../../images/icon/Vector 9@3x.png" mode="" style="width: 24rpx; height: 12rpx;" />
-			</view>
+			<image src="http://47.106.72.143:9000/tools/files/1746799119402864642/download" mode="" style="width: 24rpx; height: 12rpx;"  class="facilityImg"/>
 		</view>
 	</view>
 	<view class="content">
@@ -76,9 +74,7 @@
 					<view class="contentText3">
 						咨询护理模式
 					</view>
-					<view>
-						<image src="../../images/icon/Vector 3981@3x.png" mode="" style="width: 8rpx;height: 18rpx;margin-left: 8rpx;" />
-					</view>
+						<image src="http://47.106.72.143:9000/tools/files/1746799541500841985/download" mode="" style="width: 8rpx;height: 18rpx;margin-left: 8rpx;" />
 				</view>
 			</view>
 			<view class="contentText4">
@@ -113,9 +109,7 @@
 					<view class="contentText3">
 						咨询月子餐
 					</view>
-					<view>
-						<image src="../../images/icon/Vector 3981@3x.png" mode="" style="width: 8rpx;height: 18rpx;margin-left: 8rpx;" />
-					</view>
+						<image src="http://47.106.72.143:9000/tools/files/1746799541500841985/download" mode="" style="width: 8rpx;height: 18rpx;margin-left: 8rpx;" />
 				</view>
 			</view>
 			<view class="contentText4">
@@ -143,7 +137,7 @@
 						咨询月子餐
 					</view>
 					<view>
-						<image src="../../images/icon/Vector 3981@3x.png" mode="" style="width: 8rpx;height: 18rpx;margin-left: 8rpx;"/>
+						<image src="http://47.106.72.143:9000/tools/files/1746799541500841985/download" mode="" style="width: 8rpx;height: 18rpx;margin-left: 8rpx;"/>
 					</view> -->
 				</view>
 			</view>
@@ -152,7 +146,7 @@
 					支持陪住
 				</view>
 				<view class="contentText4_2">
-					<image src="../../images/icon/Line 1@3x.png" mode="" style="width: 24rpx;height: 22rpx;" />
+					<image src="http://47.106.72.143:9000/tools/files/1746795384937189378/download" mode="" style="width: 24rpx;height: 22rpx;" />
 				</view>
 			</view>
 			<view class="contentText4">
@@ -168,7 +162,7 @@
 					需要额外付费
 				</view>
 				<view class="contentText4_2">
-					<image src="../../images/icon/Group 48097897@3x.png" mode="" style="width: 24rpx;height: 22rpx;" />
+					<image src="http://47.106.72.143:9000/tools/files/1746774742938972161/download" mode="" style="width: 24rpx;height: 22rpx;" />
 				</view>
 			</view>
 			<view class="contentText2">
@@ -179,9 +173,7 @@
 					<view class="contentText3">
 						咨询妈妈护理
 					</view>
-					<view>
-						<image src="../../images/icon/Vector 3981@3x.png" mode="" style="width: 8rpx;height: 18rpx;margin-left: 8rpx;" />
-					</view>
+						<image src="http://47.106.72.143:9000/tools/files/1746799541500841985/download" mode="" style="width: 8rpx;height: 18rpx;margin-left: 8rpx;" />
 				</view>
 			</view>
 			<view class="contentText4">
@@ -201,7 +193,7 @@
 						咨询妈妈护理
 					</view>
 					<view>
-						<image src="../../images/icon/Vector 3981@3x.png" mode="" style="width: 8rpx;height: 18rpx;margin-left: 8rpx;"/>
+						<image src="http://47.106.72.143:9000/tools/files/1746799541500841985/download" mode="" style="width: 8rpx;height: 18rpx;margin-left: 8rpx;"/>
 					</view> -->
 				</view>
 			</view>
@@ -222,7 +214,7 @@
 						咨询妈妈护理
 					</view>
 					<view>
-						<image src="../../images/icon/Vector 3981@3x.png" mode="" style="width: 8rpx;height: 18rpx;margin-left: 8rpx;"/>
+						<image src="http://47.106.72.143:9000/tools/files/1746799541500841985/download" mode="" style="width: 8rpx;height: 18rpx;margin-left: 8rpx;"/>
 					</view> -->
 				</view>
 			</view>
@@ -246,7 +238,7 @@
 					艾尔高端月子会所
 				</view>
 				<view class="shopSiteImg">
-					<image src="../../images/icon/Subtract@3x.png" mode="" style="width: 22rpx;height: 24rpx;"/> 湖南省长沙市XX路XX街
+					<image src="http://47.106.72.143:9000/tools/files/1746798966981857282/download" mode="" style="width: 22rpx;height: 24rpx;" /> 湖南省长沙市XX路XX街
 					XXX号
 				</view>
 			</view>
@@ -254,10 +246,10 @@
 			</view>
 			<view class="shopImg">
 				<view>
-					<image src="../../images/icon/Chat_alt_2_light@3x.png" mode="" style="width: 48rpx;height: 48rpx;"/>
+					<image src="http://47.106.72.143:9000/tools/files/1746739786648940546/download" mode="" style="width: 48rpx;height: 48rpx;" />
 				</view>
 				<view>
-					<image src="../../images/icon/Phone_light@3x.png" mode="" style="width: 48rpx;height: 48rpx;"/>
+					<image src="http://47.106.72.143:9000/tools/files/1746795561278312449/download" mode="" style="width: 48rpx;height: 48rpx;" />
 				</view>
 			</view>
 		</view>

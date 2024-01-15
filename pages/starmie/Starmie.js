@@ -13,27 +13,27 @@ Page({
       {
         name:'环境很好',
         title:"98人提到",
-        img:'../../images/icon/Group 48097911@3x.png'
+        img:'http://47.106.72.143:9000/tools/files/1746775448416710658/download'
       },
       {
         name:'环境很好',
         title:"98人提到",
-        img:'../../images/icon/Group 48097911@3x.png'
+        img:'http://47.106.72.143:9000/tools/files/1746775448416710658/download'
       },
       {
         name:'环境很好',
         title:"98人提到",
-        img:'../../images/icon/Group 48097911@3x.png'
+        img:'http://47.106.72.143:9000/tools/files/1746775448416710658/download'
       },
       {
         name:'环境很好',
         title:"98人提到",
-        img:'../../images/icon/Group 48097911@3x.png'
+        img:'http://47.106.72.143:9000/tools/files/1746775448416710658/download'
       },
       {
         name:'环境很好',
         title:"98人提到",
-        img:'../../images/icon/Group 48097911@3x.png'
+        img:'http://47.106.72.143:9000/tools/files/1746775448416710658/download'
       }
     ],
     currentIndex:0,

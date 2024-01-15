@@ -1,7 +1,7 @@
 <view class="mains">
 <view class="main">
 	 <view class="headImg">
-		 <image src="../../images/icon/Rectangle 6643.png" mode=""/>
+		 <image src="http://47.106.72.143:9000/tools/files/1746795922152034306/download" mode="" class="headImg"/>
 	 </view>
 	 <view class="title">
 		月子膳食
@@ -18,7 +18,7 @@
 		</view>
 	 </view>
 	 <view class="headImg" id="headImg">
-		 <image src="../../images/icon/Rectangle 6649.png" mode=""/>
+		 <image src="http://47.106.72.143:9000/tools/files/1746796238473859073/download" mode=""/>
 	 </view>
 	 <view class="titles">
 		主要功效
@@ -26,46 +26,15 @@
 	 <view class="content">
 		膳食养生，科学调理 改善体质、内养外调、增加乳汁不仅有效预防月子病，还越吃越瘦。
 	 </view>
-	 <view class="titles">
-		主要食材
+	</view>
+	</view>
+	<view class="title1">
+		资历证书
 	 </view>
-	 <view class="foodIngredient">
-		 <view class="foodIngredientImg">
-			 <image src="../../images/icon/Group 48097866.png" mode=""/>
-			 <view>
-				 鱼
-			 </view>
-		 </view>
-		 <view class="foodIngredientImg">
-			 <image src="../../images/icon/Group 48097867.png" mode=""/>
-			 <view>
-				西兰花
-			 </view>
-		 </view>
-		 <view class="foodIngredientImg">
-			 <image src="../../images/icon/Group 48097868.png" mode=""/>
-			 <view>
-				香菇
-			 </view>
-		 </view>
-		 <view class="foodIngredientImg">
-			 <image src="../../images/icon/Group 48097866.png" mode=""/>
-			 <view>
-				 鱼
-			 </view>
-		 </view>
-		 <view class="foodIngredientImg">
-			 <image src="../../images/icon/Group 48097866.png" mode=""/>
-			 <view>
-				 鱼
-			 </view>
-		 </view>
-		 <view class="foodIngredientImg">
-			 <image src="../../images/icon/Group 48097866.png" mode=""/>
-			 <view>
-				 鱼
-			 </view>
-		 </view>
+	 <view class="contentTabs">
+	 <view class="contentTab1">
+	 <view class="headImg" id="headImg">
+		 <image src="http://47.106.72.143:9000/tools/files/1746821794674315266/download" mode=""/>
 	 </view>
 	</view>
 	</view>
@@ -73,10 +42,10 @@
 <bottom></bottom>
 <view class="tag">
 		<view>
-			<image src="../../images/icon/Group 48097859.png" mode="" style="width: 118rpx;height: 118rpx;" />
+			<image src="http://47.106.72.143:9000/tools/files/1746773818078162946/download" mode="" style="width: 118rpx;height: 118rpx;" />
 		</view>
 		<view>
-			<image src="../../images/icon/Group 48097860.png" mode="" style="width: 118rpx;height: 118rpx;" />
+			<image src="http://47.106.72.143:9000/tools/files/1746774029768880130/download" mode="" style="width: 118rpx;height: 118rpx;" />
 		</view>
 	</view>
 	<view style="height: 200rpx;">

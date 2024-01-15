@@ -2,8 +2,8 @@
 	background: #F8F9F9;
 }
 .main{
-	width: 96%;
 	margin: 20rpx auto;
+	padding: 0 24rpx;
 }
 .headImg image{
 	width: 100%;
@@ -11,6 +11,7 @@
 .title{
 	font-size: 44rpx;
 	font-weight: bold;
+	color: hsla(0, 0%, 20%, 1);
 }
 .titles{
 	font-size: 32rpx;
@@ -61,6 +62,7 @@
  width: 40rpx;
  position: relative;
  margin-top: 10rpx;
+ border-radius: 20rpx;
 }
 #headImg{
 	margin: 20rpx 0;
@@ -85,4 +87,10 @@
 }
 .tag view{
   margin-bottom: 10rpx;
+}
+.title1{
+	color: hsla(0, 0%, 20%, 1);
+	font-size:34rpx;
+	font-weight: bold;
+	margin: 20rpx 0;
 }

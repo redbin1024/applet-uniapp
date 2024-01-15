@@ -1,7 +1,7 @@
 <view class="main">
     <view class="headBackground">
         <view>
-            <image src="../../../images/icon/微信图片_20240103164438.png" class="headBackgroundImg"></image>
+            <image src="http://47.106.72.143:9000/tools/files/1746800885641056257/download" class="headBackgroundImg"></image>
         </view>
         <view class="headtext">
             <view class="headlabel1">乖乖宝高端月子会所</view>
@@ -12,16 +12,16 @@
         </view>
         <view class="activity">
             <view class="activity_1">
-                <image src="../../../images/icon/Group 48097890@3x.png" mode="" style="width: 118rpx;height: 118rpx;" />
+                <image src="http://47.106.72.143:9000/tools/files/1746742532622020610/download" mode="" style="width: 118rpx;height: 118rpx;" />
             </view>
             <view class="activity_2">
-                <image src="../../../images/icon/Group 48097891@3x.png" mode="" style="width: 118rpx;height: 118rpx;" />
+                <image src="http://47.106.72.143:9000/tools/files/1746742741741629441/download" mode="" style="width: 118rpx;height: 118rpx;" />
             </view>
         </view>
         <view class="headmenu">
             <view class="headmenu1">
                 <view class="headmenulefts" bindtap="maternitySuite">
-                    <image src="../../../images/icon/ic_home_月子套房_default@3x.png" mode="" />
+                    <image src="http://47.106.72.143:9000/tools/files/1746777190722203650/download" mode="" />
                 </view>
                 <!-- <view class="headmenuleft" bindtap="maternitySuite">
                     <view class="headmenuleftText1">月子套房</view>
@@ -33,10 +33,10 @@
                 <view class="headmenuright">
                     <view class="headmenuright1">
                         <view class="headmenutops" bindtap="monthlyDiet">
-                            <image src="../../../images/icon/ic_home_月子膳食_default@3x.png" mode="" />
+                            <image src="http://47.106.72.143:9000/tools/files/1746777032571777025/download" mode="" />
                         </view>
                         <view class="headmenubottoms" bindtap="nurseryTeam">
-                            <image src="../../../images/icon/ic_home_护理团队_default@3x (1).png" mode="" />
+                            <image src="http://47.106.72.143:9000/tools/files/1746776502143315969/download" mode="" />
                         </view>     
                         <!-- <view class="headmenutop">
                             <view class="headmenutopLeft">
@@ -69,27 +69,27 @@
             <view class="headTab">
                 <view class="headTab1" bindtap="postbirthRecovery"> 
                     <view class="tabImg">
-                        <image src="../../../images/icon/ic_home_产后康复_default@3x.png"></image>
+                        <image src="http://47.106.72.143:9000/tools/files/1746775947022987266/download"></image>
                     </view>
                     <view class="tabText">产后康复</view>
                 </view>
                 <view class="headTab1" bindtap="clubFacility">
                     <view class="tabImg">
-                         <image src="../../../images/icon/ic_home_会所设施_default@3x.png"></image>
+                         <image src="http://47.106.72.143:9000/tools/files/1746776644565102593/download"></image>
                     </view>
                     <view class="tabText">会所设施</view>
                 </view>
                 <view class="headTab1">
-                    <view class="tabImg">
-                        <image src="../../../images/icon/ic_home_孕期助手_default@3x.png"></image>
+                    <view class="tabImg">   
+                        <image src="http://47.106.72.143:9000/tools/files/1746777367214321665/download"></image>
                     </view>
                     <view class="tabText">孕期助手</view>
                 </view>
                 <view class="headTab1">
                     <view class="tabImg">
-                        <image src="../../../images/icon/ic_home_胎教音乐_default@3x.png"></image>
+                        <image src="http://47.106.72.143:9000/tools/files/1746776793022492674/download"></image>
                     </view>
-                    <view class="tabText">胎教音乐</view>
+                    <view class="tabText">宝妈评价</view>
                 </view>
             </view>
             <view class="parent">
@@ -121,35 +121,35 @@
                 <view class="packageText2">
                     <view class="more">更多</view>
                     <view class="packageImg">
-                        <image src="../../../images/icon/ic_home_更多_default.png"></image>
+                        <image src="http://47.106.72.143:9000/tools/files/1746776094880591873/download"></image>
                     </view>
                 </view>
             </view>
             <view class="evaluate">
-                <image src="../../../images/icon/Vector@3x.png" mode="" class="background" />
+                <image src="http://47.106.72.143:9000/tools/files/1746799784921468929/download" mode="" class="background" />
                 <view class="evaluateContent">
                     <view class="evaluateContent1">
-                        <image src="../../../images/icon/Frame 48097893@3x.png" mode="" style="width: 30rpx;height: 30rpx;" />
+                        <image src="http://47.106.72.143:9000/tools/files/1746773599181631489/download" mode="" style="width: 30rpx;height: 30rpx;" />
                         <view class="evaluateContent1_1">欧式豪华套房</view>
                         <view class="evaluateContent1_2">/房间:206</view>
                     </view>
                     <view class="evaluateContent1">
-                        <image src="../../../images/icon/Group 48097907@3x.png" mode="" style="width: 30rpx;height: 30rpx;" />
+                        <image src="http://47.106.72.143:9000/tools/files/1746774854587150337/download" mode="" style="width: 30rpx;height: 30rpx;" />
                         <view class="evaluateContent2_1">12.母婴护理师对母婴情况的了解程度？</view>
                     </view>
                     <view class="evaluateContent1">
-                        <image src="../../../images/icon/Group 48097908@3x.png" mode="" style="width:36rpx;height:36rpx" />
+                        <image src="http://47.106.72.143:9000/tools/files/1746774997604528130/download" mode="" style="width:36rpx;height:36rpx" />
                         <view class="evaluateContent2_1">非常满意，母婴护理师对我和宝宝的情况非常上心。</view>
                     </view>
                     <view class="evaluateImg">
                         <view>
-                            <image src="../../../images/icon/Rectangle 6665@3x.png" mode="" style="width: 200rpx; height: 200rpx;" />
+                            <image src="http://47.106.72.143:9000/tools/files/1746796950318551041/download" mode="" style="width: 200rpx; height: 200rpx;" />
                         </view>
                         <view>
-                            <image src="../../../images/icon/Rectangle 6665@3x.png" mode="" style="width: 200rpx; height: 200rpx;" />
+                            <image src="http://47.106.72.143:9000/tools/files/1746796950318551041/download" mode="" style="width: 200rpx; height: 200rpx;" />
                         </view>
                         <view>
-                            <image src="../../../images/icon/Rectangle 6665@3x.png" mode="" style="width: 200rpx; height: 200rpx;" />
+                            <image src="http://47.106.72.143:9000/tools/files/1746796950318551041/download" mode="" style="width: 200rpx; height: 200rpx;" />
                         </view>
                     </view>
                     <view class="percentage">
@@ -169,14 +169,14 @@
                 <view class="packageText2">
                     <view class="more">更多</view>
                     <view class="packageImg">
-                        <image src="../../../images/icon/ic_home_更多_default.png"></image>
+                        <image src="http://47.106.72.143:9000/tools/files/1746776094880591873/download"></image>
                     </view>
                 </view>
             </view>
             <view class="dynamic">
                 <view class="dynamicTitle">
                     <view>
-                        <image src="../../../images/icon/Ellipse 4868@3x.png" mode="" style="width: 80rpx;height: 80rpx;" />
+                        <image src="http://47.106.72.143:9000/tools/files/1746743177970216961/download" mode="" style="width: 80rpx;height: 80rpx;" />
                     </view>
                     <view class="dynamicTitle_1">
                         <view class="dynamicTitle_2">
@@ -192,14 +192,14 @@
                 </view>
                 <view class="dynamicTitle_5">
                     <view>
-                        <image src="../../../images/icon/Rectangle 6688@3x.png" mode="" style="width: 408rpx;height: 350rpx;" />
+                        <image src="http://47.106.72.143:9000/tools/files/1746797270713044994/download" mode="" style="width: 408rpx;height: 350rpx;" />
                     </view>
                     <view class="dynamicTitleImg">
                         <view class="dynamicTitleImg1">
-                            <image src="../../../images/icon/Rectangle 6689@3x.png" mode="" style="width: 234rpx;height: 168rpx;" />
+                            <image src="http://47.106.72.143:9000/tools/files/1746797395447451649/download" mode="" style="width: 234rpx;height: 168rpx;" />
                         </view>
                         <view class="dynamicTitleImg2">
-                            <image src="../../../images/icon/Rectangle 6690@3x.png" mode="" style="width:234rpx;height: 168rpx;" />
+                            <image src="http://47.106.72.143:9000/tools/files/1746797508882403329/download" mode="" style="width:234rpx;height: 168rpx;" />
                         </view>
                     </view>
                 </view>
@@ -211,14 +211,14 @@
                     <view class="packageText2">
                         <view class="more">更多</view>
                         <view class="packageImg">
-                            <image src="../../../images/icon/ic_home_更多_default.png"></image>
+                            <image src="http://47.106.72.143:9000/tools/files/1746776094880591873/download"></image>
                         </view>
                     </view>
                 </view>
                 <view class="packageContent">
                     <view class="packageLeft">
                         <view class="packageLeftImg">
-                            <image src="../../../images/icon/微信图片_20240103174036.png"></image>
+                            <image src="http://47.106.72.143:9000/tools/files/1746801279003856898/download"></image>
                         </view>
                         <view class="packageText3">限量五份</view>
                     </view>
@@ -262,56 +262,56 @@
                     <view class="packageText2">
                         <view class="more">更多</view>
                         <view class="packageImg">
-                            <image src="../../../images/icon/ic_home_更多_default.png"></image>
+                            <image src="http://47.106.72.143:9000/tools/files/1746776094880591873/download"></image>
                         </view>
                     </view>
                 </view>
                 <view class="nurseTab">
                     <view class="nurseTab1">
                         <view class="nurseImg">
-                            <image src="../../../images/icon/微信图片_20240104114953.png"></image>
+                            <image src="http://47.106.72.143:9000/tools/files/1746801516665704450/download"></image>
                         </view>
                         <view class="nurseText">王沁轻</view>
                         <view class="nurseText1">营养师</view>
                     </view>
                     <view class="nurseTab1">
                         <view class="nurseImg">
-                            <image src="../../../images/icon/微信图片_20240104114953.png"></image>
+                            <image src="http://47.106.72.143:9000/tools/files/1746801516665704450/download"></image>
                         </view>
                         <view class="nurseText">王沁轻</view>
                         <view class="nurseText1">营养师</view>
                     </view>
                     <view class="nurseTab1">
                         <view class="nurseImg">
-                            <image src="../../../images/icon/微信图片_20240104114953.png"></image>
+                            <image src="http://47.106.72.143:9000/tools/files/1746801516665704450/download"></image>
                         </view>
                         <view class="nurseText">王沁轻</view>
                         <view class="nurseText1">营养师</view>
                     </view>
                     <view class="nurseTab1">
                         <view class="nurseImg">
-                            <image src="../../../images/icon/微信图片_20240104114953.png"></image>
+                            <image src="http://47.106.72.143:9000/tools/files/1746801516665704450/download"></image>
                         </view>
                         <view class="nurseText">王沁轻</view>
                         <view class="nurseText1">营养师</view>
                     </view>
                     <view class="nurseTab1">
                         <view class="nurseImg">
-                            <image src="../../../images/icon/微信图片_20240104114953.png"></image>
+                            <image src="http://47.106.72.143:9000/tools/files/1746801516665704450/download"></image>
                         </view>
                         <view class="nurseText">王沁轻</view>
                         <view class="nurseText1">营养师</view>
                     </view>
                     <view class="nurseTab1">
                         <view class="nurseImg">
-                            <image src="../../../images/icon/微信图片_20240104114953.png"></image>
+                            <image src="http://47.106.72.143:9000/tools/files/1746801516665704450/download"></image>
                         </view>
                         <view class="nurseText">王沁轻</view>
                         <view class="nurseText1">营养师</view>
                     </view>
                     <view class="nurseTab1">
                         <view class="nurseImg">
-                            <image src="../../../images/icon/微信图片_20240104114953.png"></image>
+                            <image src="http://47.106.72.143:9000/tools/files/1746801516665704450/download"></image>
                         </view>
                         <view class="nurseText">王沁轻</view>
                         <view class="nurseText1">营养师</view>
@@ -323,14 +323,14 @@
                     <view class="packageText2">
                         <view class="more">更多</view>
                         <view class="packageImg">
-                            <image src="../../../images/icon/ic_home_更多_default.png"></image>
+                            <image src="http://47.106.72.143:9000/tools/files/1746776094880591873/download"></image>
                         </view>
                     </view>
                 </view>
                 <view class="food">
                     <view class="food1">
                         <view>
-                            <image src="../../../images/icon/Rectangle 6656@3x.png" mode="" style="width: 200rpx;height: 200rpx;"/>
+                            <image src="http://47.106.72.143:9000/tools/files/1746796519689359361/download" mode="" style="width: 200rpx;height: 200rpx;"/>
                         </view>
                         <view class="food2">
                             早餐
@@ -341,7 +341,7 @@
                     </view>
                     <view class="food1">
                         <view>
-                            <image src="../../../images/icon/Rectangle 6657@3x.png" mode="" style="width: 200rpx;height: 200rpx;"/>
+                            <image src="http://47.106.72.143:9000/tools/files/1746796667291111426/download" mode="" style="width: 200rpx;height: 200rpx;"/>
                         </view>
                         <view class="food2">
                             午餐
@@ -352,7 +352,7 @@
                     </view>
                     <view class="food1">
                         <view>
-                            <image src="../../../images/icon/Rectangle 6658@3x.png" mode="" style="width: 200rpx;height: 200rpx;"/>
+                            <image src="http://47.106.72.143:9000/tools/files/1746796793258643458/download" mode="" style="width: 200rpx;height: 200rpx;"/>
                         </view>
                         <view class="food2">
                             下午茶
@@ -363,7 +363,7 @@
                     </view>
                     <view class="food1">
                         <view>
-                            <image src="../../../images/icon/Rectangle 6658@3x.png" mode="" style="width: 200rpx;height: 200rpx;"/>
+                            <image src="http://47.106.72.143:9000/tools/files/1746796793258643458/download" mode="" style="width: 200rpx;height: 200rpx;"/>
                         </view>
                         <view class="food2">
                             下午茶
@@ -374,7 +374,7 @@
                     </view>
                     <view class="food1">
                         <view>
-                            <image src="../../../images/icon/Rectangle 6658@3x.png" mode="" style="width: 200rpx;height: 200rpx;"/>
+                            <image src="http://47.106.72.143:9000/tools/files/1746796793258643458/download" mode="" style="width: 200rpx;height: 200rpx;"/>
                         </view>
                         <view class="food2">
                             下午茶
@@ -391,7 +391,7 @@
                 </view>
                 <view class="brand">
                     <view class="brandImg">
-                        <image src="../../../images/icon/微信图片_20240103164438.png" mode="" />
+                        <image src="http://47.106.72.143:9000/tools/files/1746800885641056257/download" mode="" />
                     </view>
                     <view class="brandText2">
                         <view class="brandText2_1">

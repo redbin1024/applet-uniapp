@@ -5,7 +5,7 @@ Page({
    * 页面的初始数据
    */
   data: {
-    backgroundArr: ['../../images/icon/Rectangle 6710@3x.png', '../../images/icon/Chat_alt_2_light@3x.png', 'blue'],
+    backgroundArr: ['http://47.106.72.143:9000/tools/files/1746798282601467906/download', 'http://47.106.72.143:9000/tools/files/1746739786648940546/download', 'blue'],
     //轮播图当前的下标
     current: 0,
     //是否自动播放轮播图

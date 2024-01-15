@@ -21,10 +21,11 @@
 
 .tab-item.active {
 	color: #7E6DFC;
-	background: #b7b0eb;
+	background: #E0DDF9;
 	padding: 20rpx 32rpx;
 	font-size: 34rpx;
 	font-weight: bold;
+	border:1rpx solid hsla(247, 96%, 71%, 1);
 }
 .tab-content{
 	margin-top: 48rpx;

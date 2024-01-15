@@ -94,3 +94,7 @@
 .tag view{
   margin-bottom: 10rpx;
 }
+.teamContent1{
+	display: flex;
+	align-items: center;
+}

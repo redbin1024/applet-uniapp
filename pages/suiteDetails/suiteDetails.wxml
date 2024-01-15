@@ -1,6 +1,6 @@
 <view class="main">
 	 <view>
-		 <image src="../../images/icon/Rectangle 6643@3x.png" mode="" style="width: 100%;"/>
+		 <image src="http://47.106.72.143:9000/tools/files/1746796046848692225/download" mode="" style="width: 100%;"/>
 	 </view>
 	 <view class="text">
 		温馨投影房
@@ -11,7 +11,7 @@
 	 <view class="facility">
 		 <view>
 			 <view>
-				 <image src="../../images/icon/面积-线 1@3x.png" mode="" style="width: 50rpx; height: 50rpx;"/>
+				 <image src="http://47.106.72.143:9000/tools/files/1746800773586030594/download" mode="" style="width: 50rpx; height: 50rpx;"/>
 			 </view>
 			 <view class="text3">
 				26m²
@@ -19,7 +19,7 @@
 		 </view>
 		 <view>
 			 <view>
-				 <image src="../../images/icon/楼层 (2) 1@3x.png" mode="" style="width: 50rpx; height: 50rpx;"/>
+				 <image src="http://47.106.72.143:9000/tools/files/1746800665771446273/download" mode="" style="width: 50rpx; height: 50rpx;"/>
 			 </view>
 			 <view class="text3">
 				4-6层
@@ -27,7 +27,7 @@
 		 </view>
 		 <view>
 			 <view>
-				 <image src="../../images/icon/WIFI 1@3x.png" mode="" style="width: 50rpx; height: 50rpx;"/>
+				 <image src="http://47.106.72.143:9000/tools/files/1746800017176858625/download" mode="" style="width: 50rpx; height: 50rpx;"/>
 			 </view>
 			 <view class="text3">
 				Wi-Fi
@@ -35,7 +35,7 @@
 		 </view>
 		 <view>
 			 <view>
-				 <image src="../../images/icon/窗户 1@3x.png" mode="" style="width: 50rpx; height: 50rpx;"/>
+				 <image src="http://47.106.72.143:9000/tools/files/1746800153718231041/download" mode="" style="width: 50rpx; height: 50rpx;"/>
 			 </view>
 			 <view class="text3">
 				有窗
@@ -43,7 +43,7 @@
 		 </view>
 		 <view>
 			 <view>
-				 <image src="../../images/icon/禁止吸烟 1@3x.png" mode="" style="width: 50rpx; height: 50rpx;"/>
+				 <image src="http://47.106.72.143:9000/tools/files/1746800334891192322/download" mode="" style="width: 50rpx; height: 50rpx;"/>
 			 </view>
 			 <view class="text3">
 				禁止吸烟
@@ -53,7 +53,7 @@
 	 <view class="facilitys">
 		 <view class="facilityName">
 			 <view>
-				  <image src="../../images/icon/洗浴用品 1@3x.png" mode="" style="width:50rpx;height: 50rpx;"/>
+				  <image src="http://47.106.72.143:9000/tools/files/1746802059542859778/download" mode="" style="width:50rpx;height: 50rpx;"/>
 			 </view>
 			 <view class="text3">
 				 洗浴用品
@@ -72,7 +72,7 @@
 	 <view class="facilitys">
 		 <view class="facilityName">
 			 <view>
-				  <image src="../../images/icon/客厅 1@3x.png" mode="" style="width:50rpx;height: 50rpx;"/>
+				  <image src="http://47.106.72.143:9000/tools/files/1746800551371804673/download" mode="" style="width:50rpx;height: 50rpx;"/>
 			 </view>
 			 <view class="text3">
 				客厅家具
@@ -90,7 +90,7 @@
 	 <view class="facilitys">
 		 <view class="facilityName">
 			 <view>
-				  <image src="../../images/icon/卫浴 (1) 1@3x.png" mode="" style="width:50rpx;height: 50rpx;"/>
+				  <image src="http://47.106.72.143:9000/tools/files/1746801948133756930/download" mode="" style="width:50rpx;height: 50rpx;"/>
 			 </view>
 			 <view class="text3">
 				卫浴设施
@@ -110,7 +110,7 @@
 	 <view class="facilitys">
 		 <view class="facilityName">
 			 <view>
-				  <image src="../../images/icon/w_科技-86 1@3x.png" mode="" style="width:50rpx;height: 50rpx;"/>
+				  <image src="http://47.106.72.143:9000/tools/files/1746799900126416897/download" mode="" style="width:50rpx;height: 50rpx;"/>
 			 </view>
 			 <view class="text3">
 				媒体科技
@@ -129,7 +129,7 @@
 	 <view class="facilitys">
 		 <view class="facilityName">
 			 <view>
-				  <image src="../../images/icon/景观设施 1@3x.png" mode="" style="width:50rpx;height: 50rpx;"/>
+				  <image src="http://47.106.72.143:9000/tools/files/1746800471369650177/download" mode="" style="width:50rpx;height: 50rpx;"/>
 			 </view>
 			 <view class="text3">
 				室外景观

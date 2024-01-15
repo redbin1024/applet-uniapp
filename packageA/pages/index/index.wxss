@@ -1,5 +1,8 @@
 
 /* 轮播 */
+.main{
+  background: #fff;
+}
 .u-wrp-bnr {
   width: 100%;
   height: 400rpx;
@@ -148,12 +151,14 @@ swiper-item view {
 .headmenu {
   position: absolute;
   width: 96%;
-  height: 300rpx;
-  bottom: -140rpx;
+  height: 430rpx;
+  bottom: -260rpx;
   margin-left: 2%;
-  background: linear-gradient(to bottom, #d3d0d0, #F8F9F9);
+  background:hsla(0, 0%, 100%, 0.6);
   /*从红到白*/
   border-radius: 30rpx;
+  border: 1rpx solid hsla(0, 0%, 100%, 1);
+  box-shadow: -8rpx -8rpx -8rpx hsla(0, 0%, 96%, 0.5);
 }
 
 .headmenu1 {
@@ -324,7 +329,7 @@ swiper-item view {
 
 .packageText3 {
   position: absolute;
-  top: 0rpx;
+  top: -2rpx;
   background: #908FF0;
   color: #fff;
   border-top-left-radius: 21rpx;
@@ -344,7 +349,10 @@ swiper-item view {
 }
 
 .packageRightText2 {
-  background: #908FF0;
+  background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #908FF0), color-stop(100%, #B391FF));
+  background: -webkit-linear-gradient(top, #908FF0 0%, #B391FF 100%);
+  background: -o-linear-gradient(top, #908FF0 0%, #B391FF 100%);
+  background: -ms-linear-gradient(top, #908FF0 0%, #B391FF 100%);
   border-radius: 6rpx;
   padding: 8rpx 26rpx;
   color: #fff;
@@ -384,7 +392,6 @@ swiper-item view {
 .packageRightText4_1 {
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
 }
 .packageRightText4_3_1{
   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #908FF0), color-stop(100%, #B391FF));
@@ -556,7 +563,7 @@ swiper-item view {
   background: #fff;
   border-radius: 20rpx;
   padding: 24rpx 26rpx;
-  box-shadow: 2rpx 2rpx 2rpx 2rpx hsla(0, 0%, 0%, 0.05);
+  /* box-shadow: 2rpx 2rpx 2rpx 2rpx hsla(0, 0%, 0%, 0.05); */
 
 }
 .dynamicTitle{
