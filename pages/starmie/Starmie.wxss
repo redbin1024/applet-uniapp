@@ -1,5 +1,5 @@
 .head {
-	padding: 20rpx 24rpx 100rpx 24rpx;
+	padding: 20rpx 0rpx 0 0rpx;
 	background: linear-gradient(to top right, #908FF0, #B391FF);
 	border-top-left-radius: 20rpx;
 	border-top-right-radius: 20rpx;
@@ -9,6 +9,7 @@
 .contentTab {
 	display: flex;
 	align-items: center;
+	padding: 0rpx 24rpx;
 }
 
 .title-sel {
@@ -19,7 +20,7 @@
 	align-items: center;
 	font-weight: bold;
 	margin-right: 44rpx;
-	height: 50rpx;
+	height: 60rpx;
 }
 
 .title-sel-selected {
@@ -38,6 +39,7 @@
 	width: 40rpx;
 	position: relative;
 	margin-top: 10rpx;
+	border-radius: 20rpx;
 }
 .tabTitle1{
 	color: #333333;
@@ -46,9 +48,9 @@
 .tabTitles{
 	display: flex;
 	text-align: center;
-	width: 100%;
 	flex-wrap: wrap;
 	justify-content: space-between;
+	margin: 0rpx 24rpx;
 }
 .tabTitle {
 	padding: 12rpx 30rpx;
@@ -69,12 +71,13 @@
 }
 
 .content{
-	position: absolute;
 	background: #fff;
 	border-top-left-radius: 40rpx;
 	border-top-right-radius: 40rpx;
-	top: 290rpx;
 	width: 100%;
+	overflow-y: auto;
+	margin-top: 16rpx;
+	height: 100vh;
 }
 .contents{
 	width: 94%;
@@ -82,7 +85,7 @@
 }
 .content1{
 	display: flex;
-	margin-bottom: 36rpx;
+	padding: 24rpx 0 36rpx 0;
 }
 .fgx{
 	 width: 1rpx;
@@ -109,6 +112,7 @@
 }
 .content2{
 	display: flex;
+	margin-bottom: 48rpx;
 }
 .content2_1{
 	width: 18%;
@@ -134,9 +138,20 @@
 	font-size:24rpx;
 	color: #AAAAAA ;
 }
+.contentrText5{
+	color: #333333;
+	font-size: 24rpx;
+}
 .contentrText4{
 	color: #333333;
 	font-size: 24rpx;
+	text-overflow: -o-ellipsis-lastline;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	display: -webkit-box;		
+	-webkit-line-clamp: 4;	
+	line-clamp: 4;					
+	-webkit-box-orient: vertical;	
 }
 .full{
 	margin: 8rpx 0 20rpx 0;
@@ -147,3 +162,5 @@
 .blank{
 	height: 150rpx;
 }
+
+

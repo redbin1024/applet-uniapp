@@ -9,7 +9,7 @@
 		<view class="tabTitles">
 			<view class="tabTitle" wx:for="{{list}}" wx:key="index">
 				<view class="tabTitle1">
-					环境很好
+					专业
 				</view>
 				<view class="tabTitle2">
 					<view class="tabTitleImg">
@@ -21,9 +21,7 @@
 				</view>
 			</view>
 		</view>
-
-	</view>
-	<view class="content">
+		<view class="content">
 		<view class="contents">
 			<view class="content1">
 				<view class="{{levelIndex==0? 'levelTitle':'levelActive'}}" bindtap="level" data-index="0">
@@ -56,7 +54,42 @@
 						</view>
 						<view class="contentText3">2023年12月21日</view>
 					</view>
-					<view class="contentrText4">
+					<view class="{{is_zk?'contentrText5':'contentrText4'}}" bindtap="evaluateDetails">
+						服务态度方面，我真的要给月子会所的员工们点一个大大的赞！他们都非常热情、有耐心，时刻关注着我和宝宝的需求。在这里，我感受到了家人般的温暖和关爱。
+						性价比方面，我觉得月子会所的价格非常合理	服务态度方面，我真的要给月子会所的员工们点一个大大的赞！他们都非常热情、有耐心，时刻关注着我和宝宝的需求。在这里，我感受到了家人般的温暖和关爱。
+						性价比方面，我觉得月子会所的价格非常合理
+					</view>
+					<view class="full"  bindtap='look'>
+						{{is_zk?'收起':'查看全文'}}
+					</view>
+					<view>
+						<image src="http://47.106.72.143:9000/tools/files/1746798421940441089/download" mode="" style="width: 180rpx;height: 180rpx;margin-right: 8rpx;"/>
+						<image src="http://47.106.72.143:9000/tools/files/1746798578639638530/download" mode="" style="width: 180rpx;height: 180rpx;margin-right: 8rpx;"/>
+						<image src="http://47.106.72.143:9000/tools/files/1746798691927789570/download" mode="" style="width: 180rpx;height: 180rpx;margin-right: 8rpx;"/>
+					</view>
+				</view>
+			</view>
+			<view class="content2">
+				<view class="content2_1">
+					<image src="http://47.106.72.143:9000/tools/files/1746743610470068226/download" mode="" style="width: 110rpx;height: 110rpx;" />
+				</view>
+				<view class="content2_2">
+					<view class="contentText">
+						<view>
+							<view class="contentText1">用户3345J</view>
+							<view class="contentText2">"环境舒适，服务周到"</view>
+							<view class="star">
+								<block wx:for="{{one_1}}">
+									<image class="img" src="http://47.106.72.143:9000/tools/files/1746798808571383809/download" mode="" />
+								</block>
+								<block wx:for="{{two_1}}">
+									<image class="img" src="http://47.106.72.143:9000/tools/files/1746798808571383809/download" mode="" />
+								</block>
+							</view>
+						</view>
+						<view class="contentText3">2023年12月21日</view>
+					</view>
+					<view class="contentrText4" bindtap="evaluateDetails">
 						服务态度方面，我真的要给月子会所的员工们点一个大大的赞！他们都非常热情、有耐心，时刻关注着我和宝宝的需求。在这里，我感受到了家人般的温暖和关爱。
 						性价比方面，我觉得月子会所的价格非常合理
 					</view>
@@ -72,6 +105,8 @@
 			</view>
 		</view>
 	</view>
+	</view>
+
 </view>
 <view class="blank"></view>
 <bottom></bottom>

@@ -38,6 +38,7 @@
 	width: 1rpx;
 	background: #EBEBEB;
 	margin: 0 50rpx;
+	min-height: 100rpx;
 }
 .facilityText{
 	display: flex;

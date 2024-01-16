@@ -1,7 +1,8 @@
 
 /* 轮播 */
 .main{
-  background: #fff;
+  background:hsla(180, 8%, 97%, 1);
+  min-height: 4000rpx;
 }
 .u-wrp-bnr {
   width: 100%;
@@ -150,10 +151,10 @@ swiper-item view {
 
 .headmenu {
   position: absolute;
-  width: 96%;
+  width: 94%;
   height: 430rpx;
   bottom: -260rpx;
-  margin-left: 2%;
+  margin-left: 3%;
   background:hsla(0, 0%, 100%, 0.6);
   /*从红到白*/
   border-radius: 30rpx;
@@ -367,9 +368,8 @@ swiper-item view {
 .packageRightText2_1 {
   display: flex;
   align-items: center;
-  margin-top: 15rpx;
+  margin-top: 16rpx;
 }
-
 .packageRightText2_2 {
   border: 2rpx solid #908FF0;
   border-radius: 40rpx;
@@ -392,6 +392,8 @@ swiper-item view {
 .packageRightText4_1 {
   display: flex;
   justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 24rpx;
 }
 .packageRightText4_3_1{
   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #908FF0), color-stop(100%, #B391FF));

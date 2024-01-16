@@ -168,5 +168,10 @@ Page({
     wx.navigateTo({
       url: '/pages/clubFacility/clubFacility',
     })
+  },
+  Starmie(){//宝妈评价
+    wx.navigateTo({
+      url: '/pages/starmie/Starmie',
+    })
   }
 })

@@ -27,6 +27,7 @@
 	font-size: 34rpx;
 	color: #333333;
 	font-weight: bold;
+	margin-top: 3rpx;
 }
 .text2{
 	font-size: 24rpx;

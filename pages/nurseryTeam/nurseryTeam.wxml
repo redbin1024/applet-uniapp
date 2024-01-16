@@ -3,45 +3,10 @@
   <view class="team">
 		<view class="teamImg"><image src="http://47.106.72.143:9000/tools/files/1746801516665704450/download"></image></view>
 		<view class="teamContent">
-			<view>
-				<text class="text1">王沁轻</text>
-				<text class="text2">个性化</text>
-				<text class="text3">经验丰富</text>
-			</view>
-			<view class="text4">
-				艾尔高端月子会所营养师
-			</view>
-			<view class="introductory">
-				<text class="introductoryText">简介：</text><text class="introductoryContent">王沁轻是一位经验丰富的营养师，专长于为产妇提供科学的月子营养饮食建议。她在月子会所工作多年，拥有丰富的实践经验和专业知识，能够根据产妇的身体状况和营养需求制定个性化的饮食计划。</text>
-			</view>
-			<view class="evaluate">
-				<view >
-				<view class="evaluateText">
-					用户评分：5.0分
-				</view>
-				<view class="score">
-					<image src="http://47.106.72.143:9000/tools/files/1746773107865055234/download" mode=""/>
-				</view>
-				</view>
-				<view class="evaluateFgx"></view>
-				<view class="evaluateText">
-				<view>
-				用户评分：5.0分
-				</view>
-				<view class="score">
-					<image src="http://47.106.72.143:9000/tools/files/1746773107865055234/download" mode=""/>
-				</view>
-				</view>
-			</view>
-		</view>
-	</view>	
-	<view class="team">
-		<view class="teamImg"><image src="http://47.106.72.143:9000/tools/files/1746801516665704450/download"></image></view>
-		<view class="teamContent">
-			<view>
-				<text class="text1">王沁轻</text>
-				<text class="text2">专业</text>
-				<text class="text3">资质认证</text>
+			<view class="teamContent1">
+				<view class="text1">王沁轻</view>
+				<view class="text2">专业</view>
+				<view class="text3">资质认证</view>
 			</view>
 			<view class="text4">
 				艾尔高端月子会所营养师
@@ -108,10 +73,10 @@
 	<view class="team">
 		<view class="teamImg"><image src="http://47.106.72.143:9000/tools/files/1746801516665704450/download"></image></view>
 		<view class="teamContent">
-			<view>
-				<text class="text1">王沁轻</text>
-				<text class="text2">专业</text>
-				<text class="text3">资质认证</text>
+			<view class="teamContent1">
+				<view class="text1">王沁轻</view>
+				<view class="text2">专业</view>
+				<view class="text3">资质认证</view>
 			</view>
 			<view class="text4">
 				艾尔高端月子会所营养师
@@ -143,10 +108,45 @@
 	<view class="team">
 		<view class="teamImg"><image src="http://47.106.72.143:9000/tools/files/1746801516665704450/download"></image></view>
 		<view class="teamContent">
-			<view>
-				<text class="text1">王沁轻</text>
-				<text class="text2">专业</text>
-				<text class="text3">资质认证</text>
+			<view class="teamContent1">
+				<view class="text1">王沁轻</view>
+				<view class="text2">专业</view>
+				<view class="text3">资质认证</view>
+			</view>
+			<view class="text4">
+				艾尔高端月子会所营养师
+			</view>
+			<view class="introductory">
+				<text class="introductoryText">简介：</text><text class="introductoryContent">王沁轻是一位经验丰富的营养师，专长于为产妇提供科学的月子营养饮食建议。她在月子会所工作多年，拥有丰富的实践经验和专业知识，能够根据产妇的身体状况和营养需求制定个性化的饮食计划。</text>
+			</view>
+			<view class="evaluate">
+				<view >
+				<view class="evaluateText">
+					用户评分：5.0分
+				</view>
+				<view class="score">
+					<image src="http://47.106.72.143:9000/tools/files/1746773107865055234/download" mode=""/>
+				</view>
+				</view>
+				<view class="evaluateFgx"></view>
+				<view class="evaluateText">
+				<view>
+				用户评分：5.0分
+				</view>
+				<view class="score">
+					<image src="http://47.106.72.143:9000/tools/files/1746773107865055234/download" mode=""/>
+				</view>
+				</view>
+			</view>
+		</view>
+	</view>	
+	<view class="team">
+		<view class="teamImg"><image src="http://47.106.72.143:9000/tools/files/1746801516665704450/download"></image></view>
+		<view class="teamContent">
+			<view class="teamContent1">
+				<view class="text1">王沁轻</view>
+				<view class="text2">专业</view>
+				<view class="text3">资质认证</view>
 			</view>
 			<view class="text4">
 				艾尔高端月子会所营养师
