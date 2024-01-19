@@ -1,9 +1,35 @@
-
-/* 轮播 */
-.main{
-  background:hsla(180, 8%, 97%, 1);
-  min-height: 4000rpx;
+.prosonal{
+  background: url(http://47.106.72.143:9000/tools/files/1746800885641056257/download) no-repeat;
+  background-size: 100% 478rpx;
 }
+.user{
+   display: flex;
+}
+.prosonal {
+  padding: 174rpx 24rpx 24rpx;
+}
+.balance-block{
+  margin-top: 34rpx;
+  background:hsla(0, 0%, 100%, 0.6);
+  /*从红到白*/
+  border-radius: 30rpx;
+  border: 1rpx solid hsla(0, 0%, 100%, 1);
+  box-shadow: -8rpx -8rpx -8rpx hsla(0, 0%, 96%, 0.5);
+  padding: 0 0 12rpx 0;
+}
+.headmenuright1{
+  display: flex;
+}
+.mains{
+  background: hsla(180, 8%, 97%, 1);
+}
+/* 轮播 */
+		
+.main{
+  background: url(http://47.106.72.143:9000/tools/files/1746742532622020610/download) no-repeat;
+  background-size: 100% auto;
+}
+
 .u-wrp-bnr {
   width: 100%;
   height: 400rpx;
@@ -23,6 +49,7 @@
 
 .content {
   width: 100%;
+
   height: 800rpx;
 }
 
@@ -59,8 +86,6 @@
 
 
 .parent {
-  position: relative;
-  margin-top: 40rpx;
   border-radius: 20rpx;
 }
 
@@ -107,25 +132,10 @@ swiper-item view {
   height: 15rpx;
 }
 
-/*顶部背景图*/
-.headBackground {
-  position: relative;
-  border-radius: 20rpx;
-}
-
-.headBackgroundImg {
-  width: 100%;
-  height: 500rpx;
-}
 .headmenulefts image{
   width: 372rpx;
   height: 248rpx;
-}
-
-.headtext {
-  position: absolute;
-  top: 180rpx;
-  left: 30rpx;
+  padding-left: 6rpx;
 }
 
 .headlabel1 {
@@ -149,31 +159,13 @@ swiper-item view {
   margin-top: 15rpx;
 }
 
-.headmenu {
-  position: absolute;
-  width: 94%;
-  height: 430rpx;
-  bottom: -260rpx;
-  margin-left: 3%;
-  background:hsla(0, 0%, 100%, 0.6);
-  /*从红到白*/
-  border-radius: 30rpx;
-  border: 1rpx solid hsla(0, 0%, 100%, 1);
-  box-shadow: -8rpx -8rpx -8rpx hsla(0, 0%, 96%, 0.5);
-}
-
-.headmenu1 {
-  display: flex;
-  padding: 14rpx 14rpx 0 14rpx;
-}
-
 .headmenuleft {
   width: 45%;
   height: 230rpx;
   background: #fff;
   border-radius: 20rpx;
   padding: 24rpx 20rpx 20rpx 24rpx;
-  box-shadow: 0rpx 0rpx 6rpx rgba(178, 178, 178, 0.3);
+  /* box-shadow: 0rpx 0rpx 6rpx rgba(178, 178, 178, 0.3); */
 }
 
 .headmenuleftText1 {
@@ -191,11 +183,6 @@ swiper-item view {
   width: 150rpx;
   height: 150rpx;
   padding-left: 44%;
-}
-
-.headmenuright {
-  width: 50%;
-  height: 300rpx;
 }
 
 .headmenutops image {
@@ -218,7 +205,7 @@ swiper-item view {
   align-items: center;
   border-radius: 20rpx;
   margin-top: 20rpx;
-  box-shadow: 0rpx 0rpx 6rpx rgba(178, 178, 178, 0.3);
+  /* box-shadow: 0rpx 0rpx 6rpx rgba(178, 178, 178, 0.3); */
 }
 
 .headmenutop {
@@ -228,7 +215,7 @@ swiper-item view {
   justify-content: center;
   align-items: center;
   border-radius: 20rpx;
-  box-shadow: 0rpx 0rpx 6rpx rgba(178, 178, 178, 0.3);
+  /* box-shadow: 0rpx 0rpx 6rpx rgba(178, 178, 178, 0.3); */
 }
 
 .headmenurightImg1 image {
@@ -265,7 +252,6 @@ swiper-item view {
 .headTab {
   display: flex;
   justify-content: space-around;
-  margin-top: -40rpx;
 }
 
 .headTab1 {
@@ -469,7 +455,7 @@ swiper-item view {
   background: #fff;
   border-bottom-left-radius: 40rpx;
   border-bottom-right-radius: 40rpx;
-  box-shadow: 1rpx 2rpx 3rpx rgba(178, 178, 178, 0.3);
+  /* box-shadow: 1rpx 2rpx 3rpx rgba(178, 178, 178, 0.3); */
 }
 
 .brandText2_1 {
@@ -479,9 +465,7 @@ swiper-item view {
 
 .activity{
   display: flex;
-  position: absolute;
-  top: 210rpx;
-  right: 28rpx;
+  margin-left: 50rpx;
 }
 .activity_1{
   margin-right: 16rpx;
@@ -495,15 +479,16 @@ swiper-item view {
 .evaluate{
   background: #fff;
   border-radius: 20rpx;
-  padding: 0rpx 20rpx;
   position: relative;
-  box-shadow: 2rpx 2rpx 2rpx 2rpx hsla(0, 0%, 0%, 0.05);
-  min-height: 485rpx;
+  /* box-shadow: 2rpx 2rpx 2rpx 2rpx hsla(0, 0%, 0%, 0.05); */
+  height: 33vh;
 }
 .background {
   width: 230rpx;
   height: 268rpx;
   margin-left: 65%;
+  background-image: url(http://47.106.72.143:9000/tools/files/1746799784921468929/download);
+  background-size: cover
 }
 .evaluateContent{
   position: absolute;
@@ -547,7 +532,6 @@ swiper-item view {
  margin: 4rpx 0 12rpx 0;
 }
 .in {height:100%;background-color:#7E6DFC;}
-
 .bottom{
 	border-radius: 74rpx;
 	color: #ffffff;
@@ -557,8 +541,7 @@ swiper-item view {
 	height: 50rpx;
 	text-align: center;
 	line-height: 50rpx;
-	margin-left: 83%;
-	margin-top: 8rpx;
+  margin-left: 83%;
 }
 /*商家动态*/
 .dynamic{
@@ -613,4 +596,15 @@ swiper-item view {
 .food3{
   color: #777777;
   font-size: 24rpx;
+}
+
+.blank{
+	height: 150rpx;
+}
+.content_1{
+  width: 100%;
+}
+.content1_1{
+  width: 94%;
+  margin: 0 auto;
 }

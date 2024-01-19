@@ -17,7 +17,7 @@
 					</view>
 					<view class="tabTitle3">
 						98人提到
-					</view>
+					</view>  
 				</view>
 			</view>
 		</view>
@@ -32,7 +32,7 @@
 				<view class="{{levelIndex==1? 'levelTitle':'levelActive'}}" bindtap="level" data-index="1">
 					最新
 				</view>
-			</view>
+			</view> 
 			<!---->
 			<view class="content2">
 				<view class="content2_1">
@@ -56,8 +56,6 @@
 					</view>
 					<view class="{{is_zk?'contentrText5':'contentrText4'}}" bindtap="evaluateDetails">
 						服务态度方面，我真的要给月子会所的员工们点一个大大的赞！他们都非常热情、有耐心，时刻关注着我和宝宝的需求。在这里，我感受到了家人般的温暖和关爱。
-						性价比方面，我觉得月子会所的价格非常合理	服务态度方面，我真的要给月子会所的员工们点一个大大的赞！他们都非常热情、有耐心，时刻关注着我和宝宝的需求。在这里，我感受到了家人般的温暖和关爱。
-						性价比方面，我觉得月子会所的价格非常合理
 					</view>
 					<view class="full"  bindtap='look'>
 						{{is_zk?'收起':'查看全文'}}
@@ -84,7 +82,7 @@
 								</block>
 								<block wx:for="{{two_1}}">
 									<image class="img" src="http://47.106.72.143:9000/tools/files/1746798808571383809/download" mode="" />
-								</block>
+								</block>   
 							</view>
 						</view>
 						<view class="contentText3">2023年12月21日</view>

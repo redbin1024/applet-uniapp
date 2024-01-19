@@ -140,6 +140,7 @@ Page({
     })
   },
   maternitySuite(){//月子套房
+    console.log('1111');
      wx.navigateTo({
        url: '/pages/maternitySuite/maternitySuite',
      })
