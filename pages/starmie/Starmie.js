@@ -92,6 +92,7 @@ Page({
       one_1:this.data.num,
       two_1:5-this.data.num
     })
+    this.ss()
   },
 
   /**
@@ -151,4 +152,14 @@ Page({
       is_zk: !that.data.is_zk
     })
   },
+  ss(){
+    let query = wx.createSelectorQuery();
+    query.select('.contentrText4').boundingClientRect(rect=>{
+      let clientHeight = rect.height;
+      let clientWidth = rect.width;
+      let ratio = 750 / clientWidth;
+      let height = clientHeight * ratio;
+      console.log(height);
+    }).exec();
+  }
 })
