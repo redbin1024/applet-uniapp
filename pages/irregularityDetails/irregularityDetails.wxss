@@ -1,0 +1,95 @@
+.main {
+	padding: 20rpx 24rpx;
+	background: hsla(0, 0%, 100%, 1);
+}
+
+.title {
+	display: flex;
+}
+
+.title1 {
+	color: hsla(0, 0%, 20%, 1);
+	font-size: 24rpx;
+	margin-left: 4rpx;
+}
+
+.name {
+	color: hsla(0, 0%, 20%, 1);
+	font-size: 44rpx;
+	font-weight: bold;
+	margin-top: 8rpx;
+}
+
+.title2 {
+	display: flex;
+	justify-content: space-between;
+	margin-top: 16rpx;
+	font-size: 24rpx;
+	color: hsla(0, 0%, 20%, 1);
+}
+
+.title2_1 {
+	display: flex;
+}
+
+.fgx {
+	width: 2rpx;
+	background: hsla(0, 0%, 92%, 1);
+	margin: 0 8rpx;
+}
+.img{
+	margin-top: 20rpx;
+}
+.evaluate{
+	display: flex;
+	font-size: 24rpx;
+	align-items: center;
+	margin-top: 12rpx;
+}
+.evaluateName{
+	color: hsla(0, 0%, 20%, 1);
+	margin-right: 8rpx;
+}
+.evaluateScore{
+	color: hsla(36, 100%, 50%, 1);
+}
+.detailsTitle{
+	color: hsla(0, 0%, 20%, 1);
+	font-size: 34rpx;
+	font-weight: bold;
+	margin-top: 24rpx;
+}
+.details{
+	margin-top: 20rpx;
+	border: 1rpx solid hsla(0, 0%, 92%, 1);
+}
+.details1{
+	display: flex;
+	justify-content: space-between;
+	padding: 24rpx 24rpx;
+	background: hsla(250, 100%, 95%, 1);
+	font-size: 24rpx;
+}
+.price{
+	display: flex;
+	color: hsla(0, 0%, 47%, 1);
+}
+.vegetableName{
+	color: hsla(0, 0%, 20%, 1);
+	font-weight: bold;
+}
+.detailsContent{
+	display: flex;
+	font-size: 24rpx;
+	margin-bottom: 24rpx;
+}
+.detailsContent_1{
+	color: hsla(0, 0%, 47%, 1);
+}
+.detailsContent_2{
+	margin-left: 40rpx;
+	color: hsla(0, 0%, 20%, 1);
+}
+.detailsContents{
+	padding: 24rpx 24rpx 0 24rpx;
+}

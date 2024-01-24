@@ -17,7 +17,9 @@
     "packageA/pages/dynamic/dynamic",
     "pages/clubFacility/clubFacility",
     "pages/starmie/Starmie",
-    "pages/evaluateDetails/evaluateDetails"
+    "pages/evaluateDetails/evaluateDetails",
+    "packageA/pages/motherSpeak/motherSpeak",
+    "pages/irregularityDetails/irregularityDetails"
   ],
   "window": {
     "backgroundTextStyle": "light",
@@ -46,7 +48,7 @@
         "selectedIconPath": "images/tabbar/Frame 722@3x (3).png"
       },
       {
-        "pagePath": "packageA/pages/evaluate/evaluate",
+        "pagePath": "packageA/pages/motherSpeak/motherSpeak",
         "text": "宝妈说",
         "iconPath": "images/tabbar/说事规则 1@3x.png",
         "selectedIconPath": "images/tabbar/说事规则 1@3x (1).png"

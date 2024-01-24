@@ -1,0 +1,185 @@
+<view class="main">
+	<view class="text">
+		宝妈动态
+	</view>
+	<view class="roll">
+		<view>
+			<image src="../../../images/icon/Ellipse 4874@3x (1).png" mode="" style="width: 120rpx;height: 120rpx;" />
+			<view class="rollText">
+				Ella
+			</view>
+		</view>
+		<view>
+			<image src="../../../images/icon/Ellipse 4874@3x (1).png" mode="" style="width: 120rpx;height: 120rpx;" />
+			<view class="rollText">
+				Ella
+			</view>
+		</view>
+		<view>
+			<image src="../../../images/icon/Ellipse 4874@3x (1).png" mode="" style="width: 120rpx;height: 120rpx;" />
+			<view class="rollText">
+				Ella
+			</view>
+		</view>
+		<view>
+			<image src="../../../images/icon/Ellipse 4874@3x (1).png" mode="" style="width: 120rpx;height: 120rpx;" />
+			<view class="rollText">
+				Ella
+			</view>
+		</view>
+		<view>
+			<image src="../../../images/icon/Ellipse 4874@3x (1).png" mode="" style="width: 120rpx;height: 120rpx;" />
+			<view class="rollText">
+				Ella
+			</view>
+		</view>
+		<view>
+			<image src="../../../images/icon/Ellipse 4874@3x (1).png" mode="" style="width: 120rpx;height: 120rpx;" />
+			<view class="rollText">
+				Ella
+			</view>
+		</view>
+
+		<view>
+			<image src="../../../images/icon/Ellipse 4874@3x (1).png" mode="" style="width: 120rpx;height: 120rpx;" />
+			<view class="rollText">
+				Ella
+			</view>
+		</view>
+	</view>
+	<view class="mains">
+		<view class="packageText">
+			<view class="packageText1">热门话题</view>
+			<view class="packageText2">
+				<view class="more">更多</view>
+				<view class="packageImg">
+					<image src="http://47.106.72.143:9000/tools/files/1746776094880591873/download" class="packageImgs"></image>
+				</view>
+			</view>
+		</view>
+		<view class="topic">
+			<view class="topic1">
+				<image src="../../../images/icon/Rectangle 6799@3x.png" mode="" class="topicImg" />
+				<view class="topic2">
+					<view class="topic1Text1">
+						<text class="topic1Text1_1">#</text><text class="topic1Text1_2">月子中心的美好时刻</text>
+					</view>
+					<view class="topic1Text2">
+						<text class="topic1Text2_1">简介：</text><text class="topic1Text2_2">每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。</text>
+					</view>
+					<view class="topic1Text3">
+						<image src="../../../images/icon/Ellipse 4916@3x.png" mode="" class="topic1Text3topic1Text3" />
+						<view class="topic1Text3_2">
+							<image src="../../../images/icon/多人 2@3x (1).png" mode="" style="width: 30rpx;height: 30rpx;margin-right: 4rpx;" />
+							<text class="topic1Text3_1 ">112人参与</text>
+						</view>
+					</view>
+				</view>
+				<view class="title">
+					热门
+				</view>
+			</view>
+		</view>
+		<view class="packageText">
+			<view class="packageText1">宝妈讨论</view>
+			<view class="packageText2">
+			</view>
+		</view>
+	</view>
+	<view class="discuss">
+	<view class="discus">
+		<view class="discuss1">
+			<view class="discuss1_1">
+				<image src="../../../images/icon/Ellipse 4919@3x.png" mode="" style="width: 80rpx;height: 80rpx;" />
+				<view class="discuss1_2">
+					<view class="discuss1_3">
+						牛奶倒了
+					</view>
+					<view class="discuss1_4">
+						<text>18小时前</text><text class="discussName">来自长沙</text>
+					</view>
+				</view>
+			</view>
+			<view class="discuss1_5">
+			<view>
+				<image src="../../../images/icon/Frame 48097987@3x.png" mode="" style="width: 40rpx;height: 40rpx;" />
+			</view>	
+				<view class="discussTitle">收藏</view>
+			</view>
+		</view>
+		<view class="discuss2">
+			<text class="discuss2_1">#关于产后抑郁你们怎么看 </text>
+			<text class="discuss2_2">产妇可以通过调整生活方式、改善饮食和睡眠习惯、增加运动和放松训练等方式来缓解压力和抑郁情绪。</text>
+		</view>
+		<view class="discuss3">
+			<image src="../../../images/icon/Rectangle 6787@3x.png" mode="" class="discuss3_1"/>
+			<image src="../../../images/icon/Rectangle 6787@3x.png" mode="" class="discuss3_1"/>
+		</view>
+	</view>
+		<view class="discuss4">
+		</view>
+		<view class="discuss5">
+			<view class="discuss5_1">
+				<image src="../../../images/icon/Out_light@3x.png" mode="" style="width: 26rpx;height: 26rpx;"/>
+				<view class="discuss5_2">分享(347)</view>
+			</view>
+			<view class="discuss5_1">
+				<image src="../../../images/icon/3.1 评论 1@3x.png" mode="" style="width: 26rpx;height: 26rpx;"/>
+				<view class="discuss5_2">评论(225)</view>
+			</view>
+			<view class="discuss5_1">
+				<image src="../../../images/icon//点赞 (2) 1@3x.png" mode="" style="width: 26rpx;height: 26rpx;"/>
+				<view class="discuss5_2">点赞(2412)</view>
+			</view>
+		</view>
+	</view>
+	<view class="discuss">
+	<view class="discus">
+		<view class="discuss1">
+			<view class="discuss1_1">
+				<image src="../../../images/icon/Ellipse 4919@3x.png" mode="" style="width: 80rpx;height: 80rpx;" />
+				<view class="discuss1_2">
+					<view class="discuss1_3">
+						牛奶倒了
+					</view>
+					<view class="discuss1_4">
+						<text>18小时前</text><text class="discussName">来自长沙</text>
+					</view>
+				</view>
+			</view>
+			<view class="discuss1_5">
+				<view>
+				<image src="../../../images/icon/Frame 48097987@3x.png" mode="" style="width: 40rpx;height: 40rpx;" />
+			</view>	
+				<view class="discussTitle">收藏</view>
+			</view>
+		</view>
+		<view class="discuss2">
+			<text class="discuss2_1">#关于产后抑郁你们怎么看 </text>
+			<text class="discuss2_2">产妇可以通过调整生活方式、改善饮食和睡眠习惯、增加运动和放松训练等方式来缓解压力和抑郁情绪。</text>
+		</view>
+		<view class="discuss3">
+			<image src="../../../images/icon/Rectangle 6787@3x.png" mode="" class="discuss3_1"/>
+			<image src="../../../images/icon/Rectangle 6787@3x.png" mode="" class="discuss3_1"/>
+		</view>
+	</view>
+		<view class="discuss4">
+		</view>
+		<view class="discuss5">
+			<view class="discuss5_1">
+				<image src="../../../images/icon/Out_light@3x.png" mode="" style="width: 26rpx;height: 26rpx;"/>
+				<view class="discuss5_2">分享(347)</view>
+			</view>
+			<view class="discuss5_1">
+				<image src="../../../images/icon/3.1 评论 1@3x.png" mode="" style="width: 26rpx;height: 26rpx;"/>
+				<view class="discuss5_2">评论(225)</view>
+			</view>
+			<view class="discuss5_1">
+				<image src="../../../images/icon//点赞 (2) 1@3x.png" mode="" style="width: 26rpx;height: 26rpx;"/>
+				<view class="discuss5_2">点赞(2412)</view>
+			</view>
+		</view>
+	</view>
+</view>
+<view class="blank"></view>
+<bottom></bottom>

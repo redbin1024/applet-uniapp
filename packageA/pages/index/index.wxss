@@ -568,7 +568,7 @@ swiper-item view {
 }
 .dynamicTitle_4{
   color: #333333;
-  font-size: 24rpx;
+  font-size: 28rpx;
 }
 .dynamicTitle_5{
   display: flex;
@@ -607,4 +607,56 @@ swiper-item view {
 .content1_1{
   width: 94%;
   margin: 0 auto;
+}
+/*宝妈说*/
+.preciousMother{
+  padding: 24rpx 24rpx;
+  background: #fff;
+  border-radius: 20rpx;
+}
+.mother1{
+  display: flex;
+}
+.mother1_2{
+  margin-left: 10rpx;
+}
+.mother1Text1{
+  color: hsla(0, 0%, 67%, 1);
+  font-size: 24rpx;
+  margin-top: 8rpx;
+}
+.mother1Text2{
+  color: hsla(26, 100%, 50%, 1);
+  font-size: 30rpx;
+}
+.mother1Text3{
+  background: hsla(40, 100%, 90%, 1);
+  color: hsla(15, 97%, 50%, 1);
+  border-radius: 10rpx;
+  padding: 4rpx 8rpx;
+}
+.mother2{
+  font-size: 28rpx;
+  color: hsla(0, 0%, 20%, 1);
+  margin: 16rpx 0 20rpx 0;
+}
+.motherImg image{
+  width: 220rpx;
+  height: 220rpx;
+}
+.motherImg image:nth-of-type(2){
+  margin-left: 20rpx;
+}
+.mother3{
+  font-size: 24rpx;
+  margin-top: 16rpx;
+}
+.mother3Text1{
+  color: hsla(247, 96%, 71%, 1);
+}
+.mother3Text2{
+  color: hsla(0, 0%, 47%, 1);
+}
+.mother3_1{
+  margin-bottom: 4rpx;
 }

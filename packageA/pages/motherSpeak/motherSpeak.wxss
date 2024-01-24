@@ -1,0 +1,240 @@
+.main {
+	background: hsla(180, 8%, 97%, 1);
+}
+
+.text {
+	color: hsla(0, 0%, 20%, 1);
+	font-size: 34rpx;
+	padding: 20rpx 24rpx;
+}
+
+.roll {
+	display: flex;
+	padding: 0rpx 24rpx;
+	overflow-x: auto;
+}
+
+.roll view {
+	margin-right: 42rpx;
+	text-align: right;
+}
+
+.rollText {
+	margin: 12rpx 0 20rpx 0;
+}
+
+.mains {
+	padding: 0 24rpx;
+}
+
+.text1 {
+	color: hsla(0, 0%, 20%, 1);
+	font-size: 34rpx;
+	padding: 20rpx 0rpx;
+}
+
+.packageText {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 20rpx 0;
+}
+
+.packageText1 {
+	font-size: 34rpx;
+	color: hsla(0, 0%, 20%, 1);
+}
+
+.packageText2 {
+	display: flex;
+	color: #AAAAAA;
+	font-size: 28rpx;
+	align-items: center;
+}
+
+.more {
+	font-size: 22rpx;
+	color: hsla(0, 0%, 67%, 1);
+}
+
+.packageImg {
+	padding-left: 8rpx;
+}
+
+.packageImgs{
+	width: 8rpx;
+	height: 18rpx;
+}
+
+.topic {
+	background: #ffffff;
+	border-radius: 20rpx;
+	padding: 16rpx 0;
+	position: relative;
+}
+
+.topic1 {
+	width: 96%;
+	display: flex;
+	align-items: flex-end;
+	margin: 0rpx auto;
+}
+.topic1Text1{
+	margin-bottom: 12rpx;
+	height: 42rpx;
+}
+.topic1Text1_1 {
+	color: hsla(247, 96%, 71%, 1);
+	font-size: 30rpx;
+	font-weight: bold;
+}
+
+.topic1Text1_2 {
+	color: hsla(0, 0%, 20%, 1);
+	font-size: 30rpx;
+}
+
+.topic1Text2 {
+	margin-right: 30rpx;
+	overflow: hidden;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	margin-bottom: 38rpx;
+	height: 68rpx;
+}
+
+.topicImg{
+	width:30%;
+	height: 200rpx;
+}
+.topic2{
+	width: 68%;
+	margin-left: 2%;
+}
+.topic1Text2{
+	line-height: 30rpx;
+}
+.topic1Text2_1 {
+	color: hsla(0, 0%, 20%, 1);
+	font-size: 24rpx;
+}
+
+.topic1Text2_2 {
+	color: hsla(0, 0%, 47%, 1);
+	font-size: 24rpx;
+}
+
+.topic1Text3 {
+	display: flex;
+	justify-content: space-between;
+	margin-right: 12rpx;
+}
+
+.topic1Text3_1 {
+	color: hsla(0, 0%, 67%, 1);
+	font-size: 24rpx;
+}
+
+.topic1Text3_2 {
+	display: flex;
+	align-items: center;
+}
+.topic1Text3topic1Text3{
+	width: 40rpx;
+	height: 40rpx;
+	border: none;
+}
+.title{
+	position: absolute;
+	right: 0;
+	top: 0;
+	background: hsla(44, 100%, 83%, 1);
+	color: hsla(7, 100%, 50%, 1);
+	border-top-right-radius: 20rpx;
+	border-bottom-left-radius: 20rpx;
+	width: 74rpx;
+	height: 44rpx;
+	text-align: center;
+	line-height: 44rpx;
+	font-size: 24rpx;
+}
+/*宝妈讨论*/
+.discuss{
+	background: #ffffff;
+	margin-bottom: 16rpx;
+}
+.discus{
+	padding: 24rpx 24rpx;
+}
+.discuss1{
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+.discuss1_1{
+	display: flex
+}
+.discuss1_2{
+	margin-left: 16rpx;
+}
+.discuss1_3{
+	color: hsla(26, 100%, 50%, 1);
+	font-size: 30rpx;
+}
+.discuss1_4{
+	font-size: 24rpx;
+	color: hsla(0, 0%, 67%, 1);
+	margin-top: 4rpx;
+}
+.discussName{
+	margin-left: 24rpx;
+}
+.discussTitle{
+	color: hsla(0, 0%, 47%, 1);
+	font-size: 24rpx;
+}
+.discuss2{
+	margin-top: 16rpx;
+	font-size: 28rpx;
+}
+.discuss2_1{
+	color: hsla(228, 25%, 48%, 1);
+}
+.discuss2_2{
+	color: hsla(0, 0%, 20%, 1);
+}
+.discuss3{
+	margin: 20rpx 0 24rpx 0;
+}
+.discuss3_1{
+	width: 220rpx;
+	height: 220rpx;
+	margin-right: 20rpx;
+}
+.discuss1_5{
+	display: flex;
+	align-items: center;
+}
+.discuss4{
+	width: 100%;
+	height: 1rpx;
+	background: hsla(0, 0%, 92%, 1);
+}
+.discuss5{
+	display: flex;
+	justify-content: space-around;
+	padding: 26rpx 0 32rpx 0;
+	color: hsla(0, 0%, 47%, 1);
+	font-size: 24rpx;
+}
+.discuss5_1{
+	display: flex;
+	align-items: center;
+}
+.discuss5_2{
+	margin-left: 4rpx;
+}
+.blank{
+	height: 150rpx;
+}

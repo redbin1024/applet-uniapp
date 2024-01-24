@@ -1,0 +1,78 @@
+<view class="main">
+	<view class="title">
+		<view>
+			<image src="../../images/icon/设施 1@3x.png" mode="" style="width: 30rpx;height:30rpx ;" />
+		</view>
+		<view class="title1">
+			艾尔高端月子会所
+		</view>
+	</view>
+	<view class="name">
+		猪肚包鸡
+	</view>
+	<view class="title2">
+		<view class="title2_1">
+			<view>
+				补中益气
+			</view>
+			<view class="fgx">
+			</view>
+			<view>
+				补肾益精
+			</view>
+		</view>
+		<view>
+			年售300+
+		</view>
+	</view>
+	<view class="img">
+		<image src="../../images/icon/Rectangle 6672@3x (1).png" mode="" style="width: 100%;height: 414rpx;" />
+	</view>
+	<view class="evaluate">
+		<view class="evaluateName">
+			评价
+		</view>
+		<image src="../../images/icon/Frame 48097925@3x.png" mode="" style="width: 200rpx;height: 40rpx;" />
+		<view class="evaluateScore">
+			100%
+		</view>
+	</view>
+	<view class="detailsTitle">
+		购买详情
+	</view>
+	<view class="details">
+		<view class="details1">
+			<view class="vegetableName">
+				猪肚包鸡
+			</view>
+			<view class="price">
+				<view>
+					一份
+				</view>
+				<view class="fgx">
+				</view>
+				<view>
+					58元
+				</view>
+			</view>
+		</view>
+		<view class="detailsContents">
+		<view class="detailsContent">
+			<view class="detailsContent_1">
+				购买分类
+			</view>
+			<view class="detailsContent_2">
+				月子餐
+			</view>
+		</view>
+		<view class="detailsContent">
+			<view class="detailsContent_1">
+				使用次数
+			</view>
+			<view class="detailsContent_2">
+				1次
+			</view>
+		</view>
+	</view>
+	</view>
+</view>
