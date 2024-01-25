@@ -5,7 +5,20 @@ Page({
    * 页面的初始数据
    */
   data: {
-
+    imgList:[
+      {
+        img:'http://47.106.72.143:9000/tools/files/1750417822270951425/download'
+      },
+      {
+        img:'http://47.106.72.143:9000/tools/files/1750417822270951425/download'
+      },
+      {
+        img:'http://47.106.72.143:9000/tools/files/1750417822270951425/download'
+      },
+      {
+        img:'http://47.106.72.143:9000/tools/files/1750417822270951425/download'
+      }
+    ]
   },
 
   /**
@@ -62,5 +75,15 @@ Page({
    */
   onShareAppMessage() {
 
+  },
+  topic(){//话题
+    wx.navigateTo({
+      url: '/pages/topic/topic',
+    })
+  },
+  comment(){//评论详情
+    wx.navigateTo({
+      url: '/pages/commentDetails/commentDetails',
+    })
   }
 })

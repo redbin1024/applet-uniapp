@@ -1,5 +1,7 @@
 {
-  "usingComponents": {},
+  "usingComponents": {
+    "bottom":"../../components/bottom/bottom"
+  },
   "navigationBarTitleText": "参康详情"
 
 }

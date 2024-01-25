@@ -174,5 +174,10 @@ Page({
     wx.navigateTo({
       url: '/pages/starmie/Starmie',
     })
+  },
+  distribution(){//配送服务
+    wx.navigateTo({
+      url: '/pages/irregularityDetails/irregularityDetails',
+    })
   }
 })

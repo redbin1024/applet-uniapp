@@ -19,7 +19,9 @@
     "pages/starmie/Starmie",
     "pages/evaluateDetails/evaluateDetails",
     "packageA/pages/motherSpeak/motherSpeak",
-    "pages/irregularityDetails/irregularityDetails"
+    "pages/irregularityDetails/irregularityDetails",
+    "pages/commentDetails/commentDetails",
+    "pages/topic/topic"
   ],
   "window": {
     "backgroundTextStyle": "light",

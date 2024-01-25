@@ -4,44 +4,44 @@
 	</view>
 	<view class="roll">
 		<view>
-			<image src="../../../images/icon/Ellipse 4874@3x (1).png" mode="" style="width: 120rpx;height: 120rpx;" />
+			<image src="http://47.106.72.143:9000/tools/files/1750417488085585921/download" mode="" style="width: 120rpx;height: 120rpx;" />
 			<view class="rollText">
 				Ella
 			</view>
 		</view>
 		<view>
-			<image src="../../../images/icon/Ellipse 4874@3x (1).png" mode="" style="width: 120rpx;height: 120rpx;" />
+			<image src="http://47.106.72.143:9000/tools/files/1750417488085585921/download" mode="" style="width: 120rpx;height: 120rpx;" />
 			<view class="rollText">
 				Ella
 			</view>
 		</view>
 		<view>
-			<image src="../../../images/icon/Ellipse 4874@3x (1).png" mode="" style="width: 120rpx;height: 120rpx;" />
+			<image src="http://47.106.72.143:9000/tools/files/1750417488085585921/download" mode="" style="width: 120rpx;height: 120rpx;" />
 			<view class="rollText">
 				Ella
 			</view>
 		</view>
 		<view>
-			<image src="../../../images/icon/Ellipse 4874@3x (1).png" mode="" style="width: 120rpx;height: 120rpx;" />
+			<image src="http://47.106.72.143:9000/tools/files/1750417488085585921/download" mode="" style="width: 120rpx;height: 120rpx;" />
 			<view class="rollText">
 				Ella
 			</view>
 		</view>
 		<view>
-			<image src="../../../images/icon/Ellipse 4874@3x (1).png" mode="" style="width: 120rpx;height: 120rpx;" />
+			<image src="http://47.106.72.143:9000/tools/files/1750417488085585921/download" mode="" style="width: 120rpx;height: 120rpx;" />
 			<view class="rollText">
 				Ella
 			</view>
 		</view>
 		<view>
-			<image src="../../../images/icon/Ellipse 4874@3x (1).png" mode="" style="width: 120rpx;height: 120rpx;" />
+			<image src="http://47.106.72.143:9000/tools/files/1750417488085585921/download" mode="" style="width: 120rpx;height: 120rpx;" />
 			<view class="rollText">
 				Ella
 			</view>
 		</view>
 
 		<view>
-			<image src="../../../images/icon/Ellipse 4874@3x (1).png" mode="" style="width: 120rpx;height: 120rpx;" />
+			<image src="http://47.106.72.143:9000/tools/files/1750417488085585921/download" mode="" style="width: 120rpx;height: 120rpx;" />
 			<view class="rollText">
 				Ella
 			</view>
@@ -57,9 +57,9 @@
 				</view>
 			</view>
 		</view>
-		<view class="topic">
+		<view class="topic" bindtap="topic">
 			<view class="topic1">
-				<image src="../../../images/icon/Rectangle 6799@3x.png" mode="" class="topicImg" />
+				<image src="http://47.106.72.143:9000/tools/files/1750419034328338434/download" mode="" class="topicImg" />
 				<view class="topic2">
 					<view class="topic1Text1">
 						<text class="topic1Text1_1">#</text><text class="topic1Text1_2">月子中心的美好时刻</text>
@@ -68,9 +68,9 @@
 						<text class="topic1Text2_1">简介：</text><text class="topic1Text2_2">每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。</text>
 					</view>
 					<view class="topic1Text3">
-						<image src="../../../images/icon/Ellipse 4916@3x.png" mode="" class="topic1Text3topic1Text3" />
+						<image wx:for="{{imgList}}" wx:key="index" src="{{item.img}}" class="topic1Text3topic1Text3" style='transform:translateX({{-index*55}}rpx)'></image>
 						<view class="topic1Text3_2">
-							<image src="../../../images/icon/多人 2@3x (1).png" mode="" style="width: 30rpx;height: 30rpx;margin-right: 4rpx;" />
+							<image src="http://47.106.72.143:9000/tools/files/1750419287001600002/download" mode="" style="width: 30rpx;height: 30rpx;margin-right: 4rpx;" />
 							<text class="topic1Text3_1 ">112人参与</text>
 						</view>
 					</view>
@@ -86,96 +86,96 @@
 			</view>
 		</view>
 	</view>
-	<view class="discuss">
-	<view class="discus">
-		<view class="discuss1">
-			<view class="discuss1_1">
-				<image src="../../../images/icon/Ellipse 4919@3x.png" mode="" style="width: 80rpx;height: 80rpx;" />
-				<view class="discuss1_2">
-					<view class="discuss1_3">
-						牛奶倒了
-					</view>
-					<view class="discuss1_4">
-						<text>18小时前</text><text class="discussName">来自长沙</text>
+	<view class="discuss" bindtap="comment">
+		<view class="discus">
+			<view class="discuss1">
+				<view class="discuss1_1">
+					<image src="http://47.106.72.143:9000/tools/files/1750417969419718657/download" mode="" style="width: 80rpx;height: 80rpx;" />
+					<view class="discuss1_2">
+						<view class="discuss1_3">
+							牛奶倒了
+						</view>
+						<view class="discuss1_4">
+							<text>18小时前</text><text class="discussName">来自长沙</text>
+						</view>
 					</view>
 				</view>
+				<view class="discuss1_5">
+					<view>
+						<image src="http://47.106.72.143:9000/tools/files/1750418415660109826/download" mode="" style="width: 40rpx;height: 40rpx;" />
+					</view>
+					<view class="discussTitle">收藏</view>
+				</view>
 			</view>
-			<view class="discuss1_5">
-			<view>
-				<image src="../../../images/icon/Frame 48097987@3x.png" mode="" style="width: 40rpx;height: 40rpx;" />
-			</view>	
-				<view class="discussTitle">收藏</view>
+			<view class="discuss2">
+				<text class="discuss2_1">#关于产后抑郁你们怎么看 </text>
+				<text class="discuss2_2">产妇可以通过调整生活方式、改善饮食和睡眠习惯、增加运动和放松训练等方式来缓解压力和抑郁情绪。</text>
+			</view>
+			<view class="discuss3">
+				<image src="http://47.106.72.143:9000/tools/files/1750418808385376258/download" mode="" class="discuss3_1" />
+				<image src="http://47.106.72.143:9000/tools/files/1750418808385376258/download" mode="" class="discuss3_1" />
 			</view>
 		</view>
-		<view class="discuss2">
-			<text class="discuss2_1">#关于产后抑郁你们怎么看 </text>
-			<text class="discuss2_2">产妇可以通过调整生活方式、改善饮食和睡眠习惯、增加运动和放松训练等方式来缓解压力和抑郁情绪。</text>
-		</view>
-		<view class="discuss3">
-			<image src="../../../images/icon/Rectangle 6787@3x.png" mode="" class="discuss3_1"/>
-			<image src="../../../images/icon/Rectangle 6787@3x.png" mode="" class="discuss3_1"/>
-		</view>
-	</view>
 		<view class="discuss4">
 		</view>
 		<view class="discuss5">
 			<view class="discuss5_1">
-				<image src="../../../images/icon/Out_light@3x.png" mode="" style="width: 26rpx;height: 26rpx;"/>
+				<image src="http://47.106.72.143:9000/tools/files/1750418627858337793/download" mode="" style="width: 26rpx;height: 26rpx;" />
 				<view class="discuss5_2">分享(347)</view>
 			</view>
 			<view class="discuss5_1">
-				<image src="../../../images/icon/3.1 评论 1@3x.png" mode="" style="width: 26rpx;height: 26rpx;"/>
+				<image src="http://47.106.72.143:9000/tools/files/1750416938388492290/download" mode="" style="width: 26rpx;height: 26rpx;" />
 				<view class="discuss5_2">评论(225)</view>
 			</view>
 			<view class="discuss5_1">
-				<image src="../../../images/icon//点赞 (2) 1@3x.png" mode="" style="width: 26rpx;height: 26rpx;"/>
+				<image src="http://47.106.72.143:9000/tools/files/1750419178155216897/download" mode="" style="width: 26rpx;height: 26rpx;" />
 				<view class="discuss5_2">点赞(2412)</view>
 			</view>
 		</view>
 	</view>
 	<view class="discuss">
-	<view class="discus">
-		<view class="discuss1">
-			<view class="discuss1_1">
-				<image src="../../../images/icon/Ellipse 4919@3x.png" mode="" style="width: 80rpx;height: 80rpx;" />
-				<view class="discuss1_2">
-					<view class="discuss1_3">
-						牛奶倒了
-					</view>
-					<view class="discuss1_4">
-						<text>18小时前</text><text class="discussName">来自长沙</text>
+		<view class="discus">
+			<view class="discuss1">
+				<view class="discuss1_1">
+					<image src="http://47.106.72.143:9000/tools/files/1750417969419718657/download" mode="" style="width: 80rpx;height: 80rpx;" />
+					<view class="discuss1_2">
+						<view class="discuss1_3">
+							牛奶倒了
+						</view>
+						<view class="discuss1_4">
+							<text>18小时前</text><text class="discussName">来自长沙</text>
+						</view>
 					</view>
 				</view>
+				<view class="discuss1_5">
+					<view>
+						<image src="http://47.106.72.143:9000/tools/files/1750418415660109826/download" mode="" style="width: 40rpx;height: 40rpx;" />
+					</view>
+					<view class="discussTitle">收藏</view>
+				</view>
 			</view>
-			<view class="discuss1_5">
-				<view>
-				<image src="../../../images/icon/Frame 48097987@3x.png" mode="" style="width: 40rpx;height: 40rpx;" />
-			</view>	
-				<view class="discussTitle">收藏</view>
+			<view class="discuss2">
+				<text class="discuss2_1">#关于产后抑郁你们怎么看 </text>
+				<text class="discuss2_2">产妇可以通过调整生活方式、改善饮食和睡眠习惯、增加运动和放松训练等方式来缓解压力和抑郁情绪。</text>
+			</view>
+			<view class="discuss3">
+				<image src="http://47.106.72.143:9000/tools/files/1750418808385376258/download" mode="" class="discuss3_1" />
+				<image src="http://47.106.72.143:9000/tools/files/1750418808385376258/download" mode="" class="discuss3_1" />
 			</view>
 		</view>
-		<view class="discuss2">
-			<text class="discuss2_1">#关于产后抑郁你们怎么看 </text>
-			<text class="discuss2_2">产妇可以通过调整生活方式、改善饮食和睡眠习惯、增加运动和放松训练等方式来缓解压力和抑郁情绪。</text>
-		</view>
-		<view class="discuss3">
-			<image src="../../../images/icon/Rectangle 6787@3x.png" mode="" class="discuss3_1"/>
-			<image src="../../../images/icon/Rectangle 6787@3x.png" mode="" class="discuss3_1"/>
-		</view>
-	</view>
 		<view class="discuss4">
 		</view>
 		<view class="discuss5">
 			<view class="discuss5_1">
-				<image src="../../../images/icon/Out_light@3x.png" mode="" style="width: 26rpx;height: 26rpx;"/>
+				<image src="http://47.106.72.143:9000/tools/files/1750418627858337793/download" mode="" style="width: 26rpx;height: 26rpx;" />
 				<view class="discuss5_2">分享(347)</view>
 			</view>
 			<view class="discuss5_1">
-				<image src="../../../images/icon/3.1 评论 1@3x.png" mode="" style="width: 26rpx;height: 26rpx;"/>
+				<image src="http://47.106.72.143:9000/tools/files/1750416938388492290/download" mode="" style="width: 26rpx;height: 26rpx;" />
 				<view class="discuss5_2">评论(225)</view>
 			</view>
 			<view class="discuss5_1">
-				<image src="../../../images/icon//点赞 (2) 1@3x.png" mode="" style="width: 26rpx;height: 26rpx;"/>
+				<image src="http://47.106.72.143:9000/tools/files/1750419178155216897/download" mode="" style="width: 26rpx;height: 26rpx;" />
 				<view class="discuss5_2">点赞(2412)</view>
 			</view>
 		</view>

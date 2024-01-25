@@ -1,0 +1,102 @@
+<view class="discus">
+	<view class="discuss1">
+		<view class="discuss1_1">
+			<image src="http://47.106.72.143:9000/tools/files/1750417969419718657/download" mode="" style="width: 80rpx;height: 80rpx;" />
+			<view class="discuss1_2">
+				<view class="discuss1_3">
+					牛奶倒了
+				</view>
+				<view class="discuss1_4">
+					<text>18小时前</text><text class="discussName">来自长沙</text>
+				</view>
+			</view>
+		</view>
+		<view class="discuss1_5">
+			<view>
+				<image src="http://47.106.72.143:9000/tools/files/1750418415660109826/download" mode="" style="width: 40rpx;height: 40rpx;" />
+			</view>
+			<view class="discussTitle">收藏</view>
+		</view>
+	</view>
+	<view class="discuss2">
+		<text class="discuss2_1">#关于产后抑郁你们怎么看 </text>
+		<text class="discuss2_2">产妇可以通过调整生活方式、改善饮食和睡眠习惯、增加运动和放松训练等方式来缓解压力和抑郁情绪。</text>
+	</view>
+	<view class="discuss3">
+		<image src="http://47.106.72.143:9000/tools/files/1750418808385376258/download" mode="" class="discuss3_1" />
+		<image src="http://47.106.72.143:9000/tools/files/1750418808385376258/download" mode="" class="discuss3_1" />
+	</view>
+	<view class="comment">
+		<view class="commentTitle">
+			评论
+		</view>
+		<view class="fgx">
+		</view>
+	</view>
+	<view class="tab">
+		<view wx:for="{{tabList}}" wx:key="index" class="{{tabIndex==index?'tabActive':'tabList'}}" bindtap="tab" data-index="{{index}}">
+			{{item.name}}
+		</view>
+	</view>
+	<view class="contentList">
+		<view class="discuss1">
+			<view class="discuss1_1">
+				<image src="http://47.106.72.143:9000/tools/files/1750417969419718657/download" mode="" style="width: 80rpx;height: 80rpx;" />
+				<view class="discuss1_2">
+					<view class="discuss1_3">
+						幻想家小祝...
+					</view>
+					<view class="discuss1_4">
+						<text>2023-12-24 15:24</text>
+					</view>
+				</view>
+			</view>
+			<view class="discuss1_5">
+				<view class="discuss1_6" id="discus1_6">
+					<view class="discuss1_7">
+						<image src="http://47.106.72.143:9000/tools/files/1750416938388492290/download" mode="" style="width: 26rpx;height: 26rpx;" />
+					</view>
+					<view class="discussTitle">回复</view>
+				</view>
+				<view class="discuss1_6">
+					<view class="discuss1_7">
+						<image src="http://47.106.72.143:9000/tools/files/1750419178155216897/download" mode="" style="width: 26rpx;height: 20px;" />
+					</view>
+					<view class="discussTitle">254</view>
+				</view>
+			</view>
+		</view>
+		<view class="contentList1">
+			<view class="contentList1_1">
+
+			</view>
+			<view class="contentList1_2">
+				产后抑郁的原因可能包括生物学因素、心理社会因素等。例如，生物学因素包括内分泌变化、遗传因素等；
+			</view>
+		</view>
+		<view class="contentList1">
+			<view class="contentList1_1">
+			</view>
+			<view class="contentList1_2">
+				<view class="contentList1_3">
+        <view class="contentList1_6">
+					<text class="contentList1_4">小Y：</text><text class="contentList1_5">希望我以后没有产后抑郁</text>
+				</view>
+				<view class="contentList1_6">
+					<text class="contentList1_4">小橘子：</text><text class="contentList1_5">我觉得说的对</text>
+				</view>
+				<view class="contentList1_6" id="contentList1_6">
+					 <image src="http://47.106.72.143:9000/tools/files/1750417243725434881/download" mode="" style="width: 40rpx;height: 40rpx;"/>
+					<view class="contentList1_4">查看剩余24条评论</view>
+				</view>
+				</view>
+			</view>
+		</view>
+	</view>
+</view>
+ 
+ 
+<view class="comments" style="bottom:{{bottomHeight}}px;">
+  <textarea class="textarea" show-confirm-bar="{{false}}" auto-height="true" auto-focus="true" cursor-spacing='0' adjust-position="{{false}}"  	 placeholder="来说点什么吧" maxlength="1000" value="{{content}}" bindfocus="bindfocus" bindinput="bindinput" bindblur="bindblur"></textarea>
+  <button type="primary" class="send_out" style="width: 100rpx;" disabled="{{content?false:true}}" bindtap="sendOut" >发送</button>
+</view>

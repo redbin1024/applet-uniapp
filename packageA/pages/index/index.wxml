@@ -50,7 +50,7 @@
 					</view>
 					<view class="tabText">宝妈评价</view>
 				</view>
-				<view class="headTab1" bindtap="Starmie">
+				<view class="headTab1" bindtap="distribution">
 					<view class="tabImg">
 						<image src="http://47.106.72.143:9000/tools/files/1747092279307866114/download"></image>
 					</view>
@@ -102,11 +102,11 @@
 			</view>
 			 <view class="preciousMother">
 				  <view class="mother1">
-						<image src="../../../images/icon/Ellipse 4896@3x.png" mode="" style="width: 80rpx;height: 80rpx;"/>
+						<image src="http://47.106.72.143:9000/tools/files/1750417709087657985/download" mode="" style="width: 80rpx;height: 80rpx;"/>
 						<view class="mother1_2">
 							<view>
 								<text class="mother1Text2">刘玉婷</text>
-								<image src="../../../images/icon/钻石png (1) 1@3x.png" mode="" style="width:40rpx;height:34rpx;margin-left: 8rpx;"/>
+								<image src="http://47.106.72.143:9000/tools/files/1750419496326729729/download" mode="" style="width:40rpx;height:34rpx;margin-left: 8rpx;"/>
 								<text class="mother1Text3">高级育婴师</text>
 							</view>
 							<view class="mother1Text1">
@@ -118,8 +118,8 @@
 						知道宝妈最近可能心情低落，所以特地为宝妈准备了一份惊喜！希望小小的举动能为宝妈带去些许的欢愉，宝妈开心，宝宝就开心。
 					</view>
 					<view class="motherImg">
-						<image src="../../../images/icon/Rectangle 6767@3x.png" mode=""/>
-						<image src="../../../images/icon/Rectangle 6773@3x.png" mode=""/>
+						<image src="http://47.106.72.143:9000/tools/files/1750418332956823554/download" mode=""/>
+						<image src="http://47.106.72.143:9000/tools/files/1750418708967788546/download" mode=""/>
 					</view>
 					<view>
 					<view class="mother3">
