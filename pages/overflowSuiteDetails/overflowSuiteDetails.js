@@ -5,7 +5,7 @@ Page({
    * 页面的初始数据
    */
   data: {
-
+    showFacility:false
   },
 
   /**
@@ -62,5 +62,10 @@ Page({
    */
   onShareAppMessage() {
 
+  },
+  logFacility(){
+    this.setData({
+      showFacility:!this.data.showFacility
+    })
   }
 })

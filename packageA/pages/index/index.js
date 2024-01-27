@@ -157,8 +157,9 @@ Page({
   },
   comboDetails(){//优惠套餐详情
     wx.navigateTo({
-      url: '/pages/overflowSuiteDetails/overflowSuiteDetails',
+      url: '/pages/discountPackage/discountPackage',
     })
+
   },
   postbirthRecovery(){//产后康复
     wx.navigateTo({
@@ -177,7 +178,7 @@ Page({
   },
   distribution(){//配送服务
     wx.navigateTo({
-      url: '/pages/irregularityDetails/irregularityDetails',
+      url: '/pages/distribution/distribution',
     })
   }
 })

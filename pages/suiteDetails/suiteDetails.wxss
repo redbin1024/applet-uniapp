@@ -2,6 +2,10 @@
 	margin: 0 auto;
 	padding: 0 24rpx;
 }
+.headImg{
+	width: 100%;
+	background: black;
+}
 .text{
 	font-size: 44rpx;
 	color: #333333;
@@ -21,14 +25,26 @@
 }
 .facility{
 	display: flex;
-	justify-content: space-between;
 	text-align: center;
-	margin: 0 0 56rpx 0;
+	flex-wrap: wrap;
+}
+.facility1{
+	margin: 0 0 28rpx 0;
+	width: 20%;
+}
+.weekly{
+	width: 20%;
+	margin: 28rpx 0 56rpx 0;
+	text-align: center;
 }
 .facilitys{
 	 display: flex;
 	 margin-bottom: 48rpx;
 	 align-items: center;
+}
+.facilityNames{
+	text-align: center;
+	width: 17%;
 }
 .facilityName{
 	text-align: center;

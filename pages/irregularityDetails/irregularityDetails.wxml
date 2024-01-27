@@ -94,7 +94,7 @@
 	</view>
 </view>
 <view class="blank"></view>
-<view class="bottom">
+<!-- <view class="bottom">
 	<view class="bottomLeft1">
 		<text>￥</text><text class="bottomLeft2">8500</text>
 	</view>
@@ -109,5 +109,5 @@
 			立即抢购
 		</view>
 	</view>
-</view>
-<!-- <bottom></bottom> -->
+</view> -->
+<bottom></bottom>

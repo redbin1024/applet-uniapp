@@ -21,7 +21,11 @@
     "packageA/pages/motherSpeak/motherSpeak",
     "pages/irregularityDetails/irregularityDetails",
     "pages/commentDetails/commentDetails",
-    "pages/topic/topic"
+    "pages/topic/topic",
+    "pages/dynamicDetails/dynamicDetails",
+    "pages/discountPackage/discountPackage",
+    "pages/distribution/distribution",
+    "pages/topicDetails/topicDetails"
   ],
   "window": {
     "backgroundTextStyle": "light",

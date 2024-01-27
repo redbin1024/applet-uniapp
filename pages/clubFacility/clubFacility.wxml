@@ -1,12 +1,12 @@
 <view class="main">
-	<view class="mains">
-		<view>
 			<scroll-view scroll-x="true" class="tab-h" scroll-left="{{scrollLeft}}">
 				<view class="tab-item {{currentTab==index?'active':''}}" data-current="{{index}}" bindtap="swichNav" wx:for="{{tabList}}" wx:key="index">{{item.name}}</view>
 			</scroll-view>
+	<view class="mains">
+		<view>
 			<swiper class="tab-content" current="{{currentTab}}" duration="300" bindchange="switchTab" style="height:{{winHeight}}rpx">
 				<swiper-item wx:for="{{[0,1,2,3,4,5,6,7]}}">
-					<scroll-view scroll-y="true" class="scoll-h">
+					<scroll-view scroll-y="false" class="scoll-h">
 						<view class="content">
 							<view class="contents">
 								<view class="parent">
@@ -37,14 +37,14 @@
 											湖南省长沙市XX路XX街 XXX号
 										</view>
 									</view>
-									<view class="site_2">
+									<!-- <view class="site_2">
 										<view class="siteImg1">
 											<image src="http://47.106.72.143:9000/tools/files/1746739786648940546/download" mode="" style="width: 48rpx;height: 48rpx;" />
 										</view>
 										<view class="siteImg2">
 											<image src="http://47.106.72.143:9000/tools/files/1746795561278312449/download" mode="" style="width: 48rpx;height: 48rpx;" />
 										</view>
-									</view>
+									</view> -->
 								</view>
 							</view>
 						</view>

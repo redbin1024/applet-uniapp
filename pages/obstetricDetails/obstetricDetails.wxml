@@ -116,7 +116,7 @@
 					XXX号
 				</view>
 			</view>
-			<view class="rule">
+			<!-- <view class="rule">
 			</view>
 			<view class="shopImg">
 				<view>
@@ -125,7 +125,7 @@
 				<view>
 					<image src="http://47.106.72.143:9000/tools/files/1746795561278312449/download" mode="" style="width: 48rpx;height: 48rpx;"/>
 				</view>
-			</view>
+			</view> -->
 		</view>
 	</view>
 	</view>

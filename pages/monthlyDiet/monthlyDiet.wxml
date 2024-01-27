@@ -1,46 +1,93 @@
 <view class="mains">
-<view class="main">
-	 <view class="headImg">
-		 <image src="http://47.106.72.143:9000/tools/files/1746795922152034306/download" mode="" class="headImg"/>
-	 </view>
-	 <view class="title">
-		月子膳食
-	 </view>
-	 <view class="content">
-		根据您的身体情况进行个性化定制月子餐，均衡营养搭配。天然绿色生态食材，三正餐三辅餐所用食材均来自健贝雅农场基地。
-	 </view>
-	 <view class="contentTabs">
-	 <view class="contentTab1">
-	 <view class="contentTab">
-		<view class="{{index == currentIndex ? 'title-sel-selected' : 'title-sel'}}" wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick">
-			{{item.name}}
-			<hr class="line-style" />
+	<view class="main">
+		<view class="parent">
+			<!-- 轮播图 -->
+			<swiper bindchange="monitorCurrent" indicator-dots="{{false}}" circular="true" indicator-color="white" indicator-active-color="orange" current="{{current}}" autoplay="{{autoplay}}" style="height: 342rpx;">
+				<block wx:for="{{backgroundArr}}" wx:key="*this">
+					<swiper-item>
+						<image src="{{item}}" mode="" style="width:100%;height: 342rpx;" />
+					</swiper-item>
+				</block>
+			</swiper>
+			<!-- 自定义轮播图进度点 -->
+			<view class="dots">{{current+1}}/{{backgroundArr.length}}</view>
 		</view>
-	 </view>
-	 <view class="headImg" id="headImg">
-		 <image src="http://47.106.72.143:9000/tools/files/1746796238473859073/download" mode=""/>
-	 </view>
-	 <view class="titles">
-		主要功效
-	 </view>
-	 <view class="content">
-		膳食养生，科学调理 改善体质、内养外调、增加乳汁不仅有效预防月子病，还越吃越瘦。
-	 </view>
+		<view class="title">
+			月子膳食
+		</view>
+		<view class="content">
+			根据您的身体情况进行个性化定制月子餐，均衡营养搭配。天然绿色生态食材，三正餐三辅餐所用食材均来自健贝雅农场基地。
+		</view>
+		<view class="contentTabs">
+			<view class="contentTab1">
+				<view class="contentTab">
+					<view class="{{index == currentIndex ? 'title-sel-selected' : 'title-sel'}}" wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick">
+						{{item.name}}
+						<hr class="line-style" />
+					</view>
+				</view>
+				 <view class="tabList">
+					 <view class="tabList1">
+						 <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240127/2e4ee7d2-f1f3-4cfe-b3ed-f8b907432519.png" mode="" style="width: 316rpx;height: 316rpx;"/>
+						 <view class="tabList1_1">
+							虫草花煲鸡
+						 </view>
+						 <view  class="tabList1_2">
+							有益肝肾 补精髓 止咳化痰
+						 </view>
+					 </view>
+					 <view class="tabList1">
+						 <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240127/2e4ee7d2-f1f3-4cfe-b3ed-f8b907432519.png" mode="" style="width: 316rpx;height: 316rpx;"/>
+						 <view class="tabList1_1">
+							虫草花煲鸡
+						 </view>
+						 <view  class="tabList1_2">
+							有益肝肾 补精髓 止咳化痰
+						 </view>
+					 </view>
+					 <view class="tabList1">
+						 <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240127/2e4ee7d2-f1f3-4cfe-b3ed-f8b907432519.png" mode="" style="width: 316rpx;height: 316rpx;"/>
+						 <view class="tabList1_1">
+							虫草花煲鸡
+						 </view>
+						 <view  class="tabList1_2">
+							有益肝肾 补精髓 止咳化痰
+						 </view>
+					 </view>
+					 <view class="tabList1">
+						 <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240127/2e4ee7d2-f1f3-4cfe-b3ed-f8b907432519.png" mode="" style="width: 316rpx;height: 316rpx;"/>
+						 <view class="tabList1_1">
+							虫草花煲鸡
+						 </view>
+						 <view  class="tabList1_2">
+							有益肝肾 补精髓 止咳化痰
+						 </view>
+					 </view>
+				 </view>
+				<!-- <view class="headImg" id="headImg">
+					<image src="http://47.106.72.143:9000/tools/files/1746796238473859073/download" mode="" />
+				</view> -->
+				<!-- <view class="titles">
+					主要功效
+				</view>
+				<view class="content">
+					膳食养生，科学调理 改善体质、内养外调、增加乳汁不仅有效预防月子病，还越吃越瘦。
+				</view> -->
+			</view>
+		</view>
+		<view class="title1">
+			资历证书
+		</view>
+		<view class="contentTabs">
+			<view class="contentTab1">
+				<view class="headImg" id="headImg">
+					<image src="http://47.106.72.143:9000/tools/files/1746821794674315266/download" mode="" />
+				</view>
+			</view>
+		</view>
 	</view>
-	</view>
-	<view class="title1">
-		资历证书
-	 </view>
-	 <view class="contentTabs">
-	 <view class="contentTab1">
-	 <view class="headImg" id="headImg">
-		 <image src="http://47.106.72.143:9000/tools/files/1746821794674315266/download" mode=""/>
-	 </view>
-	</view>
-	</view>
-</view>
-<bottom></bottom>
-<view class="tag">
+	<bottom></bottom>
+	<view class="tag">
 		<view>
 			<image src="http://47.106.72.143:9000/tools/files/1746773818078162946/download" mode="" style="width: 118rpx;height: 118rpx;" />
 		</view>
@@ -49,6 +96,6 @@
 		</view>
 	</view>
 	<view style="height: 200rpx;">
-		
+
 	</view>
 </view>

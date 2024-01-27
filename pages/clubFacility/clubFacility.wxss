@@ -1,6 +1,6 @@
-.mains {
-	padding: 48rpx 0 48rpx 24rpx;
+.main{
 	background: #F8F9F9;
+	padding: 40rpx 24rpx;
 }
 .tab-h {
 	width: 100%;
@@ -31,37 +31,32 @@
 	margin-top: 48rpx;
 }
 .content{
-	 background: #ffffff;
-	 border-radius: 40rpx;
-	 width: 92%;
 }
 .contents{
-width: 92%;
 margin: 0 auto;
 padding: 32rpx 0;
 }
 .contentText{
 	margin: 68rpx 0 0 0;
-
 }
 .contentText1{
 	color: #333333;
-	font-size: 30rpx;
+	font-size: 32rpx;
 	font-weight: bold;
 }
 .contentText2{
-	margin: 12rpx 0 162rpx 0;
-	font-size: 24rpx;
+	margin: 12rpx 0 182rpx 0;
+	font-size: 28rpx;
 	color: #777777;
 }
 .site{
 	display: flex;
 }
 .siteText1{
-	font-size: 24rpx;
+	font-size: 28rpx;
 	color: #777777;
 	margin-left: 6rpx;
-	width: 80%;
+	width: 100%;
 }
 .site_1{
 	display: flex;

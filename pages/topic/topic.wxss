@@ -71,16 +71,19 @@
 .topic1Text3_1 {
 	color: hsla(0, 0%, 67%, 1);
 	font-size: 24rpx;
+	position: absolute;
+	left: 100rpx;
 }
 
 .topic1Text3_2 {
 	display: flex;
 	align-items: center;
+	position: relative;
+	width: 60%;
 }
 .topic1Text3topic1Text3{
 	width: 40rpx;
 	height: 40rpx;
-	border: none;
 }
 .title{
 	position: absolute;

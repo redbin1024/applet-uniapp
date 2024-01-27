@@ -40,6 +40,7 @@
 .contentrText4{
 	color: #333333;
 	font-size: 24rpx;
+	margin-bottom: 20rpx;
 }
 .full{
 	margin: 8rpx 0 20rpx 0;

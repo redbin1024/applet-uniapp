@@ -1,0 +1,56 @@
+<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240127/cca26a05-d435-4557-ae33-affb0c93ccd7.png" mode="" style="width: 100%;height: 488rpx;"/>
+<view class="contentTab">
+	<view class="{{index == currentIndex ? 'title-sel-selected' : 'title-sel'}}" wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick">
+		{{item.name}}
+		<hr class="line-style" />
+	</view>
+</view>
+<view class="discuss" bindtap="comment">
+	<view class="discus">
+		<view class="discuss1">
+			<view class="discuss1_1">
+				<image src="http://47.106.72.143:9000/tools/files/1750417969419718657/download" mode="" style="width: 80rpx;height: 80rpx;" />
+				<view class="discuss1_2">
+					<view class="discuss1_3">
+						牛奶倒了
+					</view>
+					<view class="discuss1_4">
+						<text>18小时前</text><text class="discussName">来自长沙</text>
+					</view>
+				</view>
+			</view>
+			<view class="discuss1_5">
+				<view>
+					<image src="http://47.106.72.143:9000/tools/files/1750418415660109826/download" mode="" style="width: 40rpx;height: 40rpx;" />
+				</view>
+				<view class="discussTitle">收藏</view>
+			</view>
+		</view>
+		<view class="discuss2">
+			<text class="discuss2_1">#关于产后抑郁你们怎么看 </text>
+			<text class="discuss2_2">产妇可以通过调整生活方式、改善饮食和睡眠习惯、增加运动和放松训练等方式来缓解压力和抑郁情绪。</text>
+		</view>
+		<view class="discuss3">
+			<image src="http://47.106.72.143:9000/tools/files/1750418808385376258/download" mode="" class="discuss3_1" />
+			<image src="http://47.106.72.143:9000/tools/files/1750418808385376258/download" mode="" class="discuss3_1" />
+		</view>
+	</view>
+	<view class="discuss4">
+	</view>
+	<view class="discuss5">
+		<view class="discuss5_1">
+			<image src="http://47.106.72.143:9000/tools/files/1750418627858337793/download" mode="" style="width: 26rpx;height: 26rpx;" />
+			<view class="discuss5_2">分享(347)</view>
+		</view>
+		<view class="discuss5_1">
+			<image src="http://47.106.72.143:9000/tools/files/1750416938388492290/download" mode="" style="width: 26rpx;height: 26rpx;" />
+			<view class="discuss5_2">评论(225)</view>
+		</view>
+		<view class="discuss5_1">
+			<image src="http://47.106.72.143:9000/tools/files/1750419178155216897/download" mode="" style="width: 26rpx;height: 26rpx;" />
+			<view class="discuss5_2">点赞(2412)</view>
+		</view>
+	</view>
+</view>
+<view class="blank"></view>
+<bottom></bottom>

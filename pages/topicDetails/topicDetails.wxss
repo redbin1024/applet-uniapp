@@ -1,0 +1,111 @@
+.contentTab{
+	display: flex;
+	align-items: center;
+	padding: 24rpx 20rpx;
+}
+.title-sel-selected{
+	color: #333333;
+	font-size: 32rpx;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	font-weight: bold;
+	margin-right: 36rpx;
+ }
+ .title-sel-selected .line-style{
+	background: #7E6DFC;
+	height: 6rpx;
+	width: 40rpx;
+	position: relative;
+	margin-top: 10rpx;
+	border-radius: 20rpx;
+ }
+ .title-sel {
+  color: #AAAAAA;
+  font-size: 32rpx;
+  display: flex;
+  flex-direction: column;
+	align-items: center;
+	font-weight: bold;
+	height: 56rpx;
+	margin-right: 36rpx;
+}
+/*宝妈讨论*/
+.discuss{
+	background: #ffffff;
+	margin-bottom: 16rpx;
+}
+.discus{
+	padding: 24rpx 24rpx;
+}
+.discuss1{
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+.discuss1_1{
+	display: flex
+}
+.discuss1_2{
+	margin-left: 16rpx;
+}
+.discuss1_3{
+	color: hsla(26, 100%, 50%, 1);
+	font-size: 30rpx;
+}
+.discuss1_4{
+	font-size: 24rpx;
+	color: hsla(0, 0%, 67%, 1);
+	margin-top: 4rpx;
+}
+.discussName{
+	margin-left: 24rpx;
+}
+.discussTitle{
+	color: hsla(0, 0%, 47%, 1);
+	font-size: 24rpx;
+}
+.discuss2{
+	margin-top: 16rpx;
+	font-size: 28rpx;
+}
+.discuss2_1{
+	color: hsla(228, 25%, 48%, 1);
+}
+.discuss2_2{
+	color: hsla(0, 0%, 20%, 1);
+}
+.discuss3{
+	margin: 20rpx 0 24rpx 0;
+}
+.discuss3_1{
+	width: 220rpx;
+	height: 220rpx;
+	margin-right: 20rpx;
+}
+.discuss1_5{
+	display: flex;
+	align-items: center;
+}
+.discuss4{
+	width: 100%;
+	height: 1rpx;
+	background: hsla(0, 0%, 92%, 1);
+}
+.discuss5{
+	display: flex;
+	justify-content: space-around;
+	padding: 26rpx 0 32rpx 0;
+	color: hsla(0, 0%, 47%, 1);
+	font-size: 24rpx;
+}
+.discuss5_1{
+	display: flex;
+	align-items: center;
+}
+.discuss5_2{
+	margin-left: 4rpx;
+}
+.blank{
+	height: 150rpx;
+}

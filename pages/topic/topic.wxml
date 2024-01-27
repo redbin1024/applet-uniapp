@@ -1,54 +1,55 @@
 <view class="main">
-<view class="topic">
-			<view class="topic1">
-				<image src="http://47.106.72.143:9000/tools/files/1750419034328338434/download" mode="" class="topicImg" />
-				<view class="topic2">
-					<view class="topic1Text1">
-						<text class="topic1Text1_1">#</text><text class="topic1Text1_2">月子中心的美好时刻</text>
-					</view>
-					<view class="topic1Text2">
-						<text class="topic1Text2_1">简介：</text><text class="topic1Text2_2">每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。</text>
-					</view>
-					<view class="topic1Text3">
-						<view class="topic1Text3_2">
-							<image wx:for="{{imgList}}" wx:key="index" src="{{item.img}}" class="topic1Text3topic1Text3" style='transform:translateX({{-index*20}}rpx)'></image>
-							<text class="topic1Text3_1 ">99+人参与</text>
-						</view>
-						<view class="participation">
-							参与
-						</view>
-					</view>
+	<view class="topic">
+		<view class="topic1">
+			<image src="http://47.106.72.143:9000/tools/files/1750419034328338434/download" mode="" class="topicImg" />
+			<view class="topic2">
+				<view class="topic1Text1">
+					<text class="topic1Text1_1">#</text><text class="topic1Text1_2">月子中心的美好时刻</text>
 				</view>
-				<view class="title">
-					热门
+				<view class="topic1Text2">
+					<text class="topic1Text2_1">简介：</text><text class="topic1Text2_2">每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经 历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。</text>
+				</view>
+				<view class="topic1Text3">
+					<view class="topic1Text3_2">
+							<image wx:for="{{imgList}}" wx:key="index" src="{{item.img}}" class="topic1Text3topic1Text3" style='transform:translateX({{-index*20}}rpx)'>
+							</image>
+						<text class="topic1Text3_1">99+人参与</text>
+					</view>
+					<view class="participation">
+						参与
+					</view>
 				</view>
 			</view>
-		</view>
-		<view class="topic">
-			<view class="topic1">
-				<image src="http://47.106.72.143:9000/tools/files/1750419034328338434/download" mode="" class="topicImg" />
-				<view class="topic2">
-					<view class="topic1Text1">
-						<text class="topic1Text1_1">#</text><text class="topic1Text1_2">月子中心的美好时刻</text>
-					</view>
-					<view class="topic1Text2">
-						<text class="topic1Text2_1">简介：</text><text class="topic1Text2_2">每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。</text>
-					</view>
-					<view class="topic1Text3">
-						<view class="topic1Text3_2">
-							<image wx:for="{{imgList}}" wx:key="index" src="{{item.img}}" class="topic1Text3topic1Text3" style='transform:translateX({{-index*20}}rpx)'></image>
-							<text class="topic1Text3_1 ">99+人参与</text>
-						</view>
-						<view class="participation">
-							参与
-						</view>
-					</view>
-				</view>
-				<view class="title">
-					热门
-				</view>
+			<view class="title">
+				热门
 			</view>
 		</view>
+	</view>
+	<view class="topic">
+		<view class="topic1">
+			<image src="http://47.106.72.143:9000/tools/files/1750419034328338434/download" mode="" class="topicImg" />
+			<view class="topic2">
+				<view class="topic1Text1">
+					<text class="topic1Text1_1">#</text><text class="topic1Text1_2">月子中心的美好时刻</text>
+				</view>
+				<view class="topic1Text2">
+					<text class="topic1Text2_1">简介：</text><text class="topic1Text2_2">每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。</text>
+				</view>
+				<view class="topic1Text3">
+					<view class="topic1Text3_2">
+						<image wx:for="{{imgList}}" wx:key="index" src="{{item.img}}" class="topic1Text3topic1Text3" style='transform:translateX({{-index*20}}rpx)'></image>
+						<text class="topic1Text3_1 ">99+人参与</text>
+					</view>
+					<view class="participation">
+						参与
+					</view>
+				</view>
+			</view>
+			<view class="title">
+				热门
+			</view>
+		</view>
+	</view>
 </view>
 <view class="blank">
 </view>

@@ -5,7 +5,11 @@ Page({
    * 页面的初始数据
    */
   data: {
+    backgroundArr: ['http://47.106.72.143:9000/tools/files/1746798282601467906/download', 'http://47.106.72.143:9000/tools/files/1746739786648940546/download', 'blue'],
     currentIndex:0,
+    current: 0,
+    //是否自动播放轮播图
+    autoplay: false,
    tabList:[
      {
        name:'早餐'
@@ -26,7 +30,7 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+ 
   },
 
   /**
@@ -85,4 +89,12 @@ Page({
           currentIndex: e.currentTarget.dataset.index,
         })
     },
+        //监听轮播图的下标
+        monitorCurrent: function (e) {
+          // console.log(e.detail.current)
+          let current = e.detail.current;
+          this.setData({
+            current: current
+          })
+        },
 })

@@ -1,0 +1,99 @@
+<view class="main">
+	<view class='title'>
+		<view class="{{index == currentIndex ? 'title-sel-selected' : 'title-sel'}}" wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick">
+			<picker bindchange="bindPickerChange" value="{{index}}" range="{{selectList}}" class="titleText">
+				<view class="{{index == currentIndex ? 'title-sel-selecteds' : ''}}">
+					{{item.name}}
+					<image src="{{item.img}}" mode="" style="width: 20rpx;height: 18rpx;" />
+				</view>
+			</picker>
+			<hr class="line-style" />
+		</view>
+	</view>
+	<view class="packageContent">
+		<view class="packageLeft">
+			<view class="packageLeftImg">
+				<image src="http://47.106.72.143:9000/tools/files/1746801279003856898/download"></image>
+			</view>
+			<view class="packageText3">限量五份</view>
+		</view>
+		<view class="packageRight">
+			<view class="packageRightText1">
+				<!-- <view class="packageRightText2">
+					活动
+				</view> -->
+				<view class="packageRightText3">
+					超值特惠
+				</view>
+			</view>
+			<view class="packageRightText2_1">
+				<view class="packageRightText2_2">
+					46㎡
+				</view>
+				<view class="packageRightText2_2">
+					朝南
+				</view>
+				<view class="packageRightText2_2">
+					湖景
+				</view>
+			</view>
+			<view class="packageRightText3_1">
+				<view class="packageRightText3_2">
+					28天 l 母婴同室护理 l 1对1护理
+				</view>
+			</view>
+			<view class="packageRightText4_1">
+				<view class="packageRightText4_2">
+					<text style="color: #2B3151;font-size:24rpx">活动：</text><text style="color:#FFA100;font-size:32rpx;font-weight: bold;">3</text><text style="color: #2B3151;font-size:24rpx;padding-left: 8rpx;">天</text>
+				</view>
+				<view class="packageRightText4_3_1" bindtap="comboDetails">
+					详情了解
+				</view>
+			</view>
+		</view>
+	</view>
+	<view class="packageContent">
+		<view class="packageLeft">
+			<view class="packageLeftImg">
+				<image src="http://47.106.72.143:9000/tools/files/1746801279003856898/download"></image>
+			</view>
+			<view class="packageText3">限量五份</view>
+		</view>
+		<view class="packageRight">
+			<view class="packageRightText1">
+				<!-- <view class="packageRightText2">
+					活动
+				</view> -->
+				<view class="packageRightText3">
+					超值特惠
+				</view>
+			</view>
+			<view class="packageRightText2_1">
+				<view class="packageRightText2_2">
+					46㎡
+				</view>
+				<view class="packageRightText2_2">
+					朝南
+				</view>
+				<view class="packageRightText2_2">
+					湖景
+				</view>
+			</view>
+			<view class="packageRightText3_1">
+				<view class="packageRightText3_2">
+					28天 l 母婴同室护理 l 1对1护理
+				</view>
+			</view>
+			<view class="packageRightText4_1">
+				<view class="packageRightText4_2">
+					<text style="color: #2B3151;font-size:24rpx">活动：</text><text style="color:#FFA100;font-size:32rpx;font-weight: bold;">3</text><text style="color: #2B3151;font-size:24rpx;padding-left: 8rpx;">天</text>
+				</view>
+				<view class="packageRightText4_3_1" bindtap="comboDetails">
+					详情了解
+				</view>
+			</view>
+		</view>
+	</view>
+</view>
+<view class="blank"></view>
+<bottom></bottom>

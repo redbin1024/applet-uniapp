@@ -133,5 +133,10 @@ Page({
   oneImageLoad(e) {
     const { width , height } = e.detail
     height >= width && this.setData({ isHeightMode: true })
+  },
+  details(){//动态详情
+    wx.navigateTo({
+      url: '/pages/dynamicDetails/dynamicDetails',
+    })
   }
 })
