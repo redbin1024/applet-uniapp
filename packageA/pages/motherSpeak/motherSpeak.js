@@ -85,5 +85,10 @@ Page({
     wx.navigateTo({
       url: '/pages/commentDetails/commentDetails',
     })
+  },
+  community(){
+    wx.navigateTo({
+      url: '/pages/community/community',
+    })
   }
 })

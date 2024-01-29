@@ -1,0 +1,118 @@
+.main{
+	background: #F5F6FA;
+	height: 100vh;
+}
+.prosonal{
+  background: url(https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240129/18f7ac47-1a74-4810-8b9e-43052cdaeb22.png) no-repeat;
+  background-size: 100% 662rpx;
+}
+.prosonal {
+  padding: 216rpx 24rpx 24rpx;
+}
+.message{
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	color: #FFFFFF;
+}
+.message1{
+	display: flex;
+	align-items: center;
+
+}
+.message1_2{
+	margin-left: 16rpx;
+	color: 28rpx;
+}
+.message1_3{
+	font-size: 32rpx;
+	padding: 8rpx 40rpx;
+	border: 1rpx solid #FFFFFF;
+	border-radius: 98rpx;
+}
+.message1_4{
+	margin-top: 8rpx;
+}
+
+.sign{
+	background: #FFFFFF;
+	border-radius: 20rpx;
+	margin-top: 30rpx;
+	padding: 24rpx 24rpx 0 24rpx;
+}
+.title{
+	color: #333333;
+	font-size: 32rpx;
+}
+.sign1{
+	margin-top: 20rpx;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content:space-around;
+}
+.signAtive{
+	background: #7E6DFC;
+	color: #FFFFFF;
+	border-radius: 20rpx;
+	width: 140rpx;
+	text-align: center;
+	font-size: 28rpx;
+	font-weight: bold;
+	margin-bottom: 30rpx;
+	padding: 20rpx 0;
+}
+.signImg{
+	margin-top: 10rpx;
+}
+.sign1_1{
+	background: #F5F6FA;
+	border-radius: 20rpx;
+	width: 140rpx;
+	height: 150rpx;
+	line-height: 150rpx;
+	text-align: center;
+	color: #333333;
+	font-size: 28rpx;
+	font-weight: bold;
+	margin-bottom: 30rpx;
+}
+.sifnBtn{
+	margin: 20rpx auto;
+	text-align: center;
+	background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #7E6DFC), color-stop(100%,#6B57FF));
+  background: -webkit-linear-gradient(top, #7E6DFC 0%, #6B57FF 100%);
+  background: -o-linear-gradient(top,#7E6DFC 0%,  #6B57FF 100%);
+	background: -ms-linear-gradient(top, #7E6DFC 0%, #6B57FF 100%);
+	width: 376rpx;
+	height: 88rpx;
+	font-size: 34rpx;
+	color: #FFFFFF;
+	line-height: 88rpx;
+	border-radius: 108rpx;
+}
+.sign1_2{
+	width: 312rpx;
+	height: 150rpx;
+	background: #F5F6FA;
+	border-radius: 20rpx;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+.sign1_3{
+	width: 50%;
+	text-align: center;
+}
+.sign1_4{
+	width: 50%;
+}
+.sign1_3_1{
+	font-size: 28rpx;
+	color: #333333;
+	font-weight: bold;
+}
+.sign1_3_2{
+	font-size: 24rpx;
+	color: #777777;
+	margin-top: 10rpx;
+}

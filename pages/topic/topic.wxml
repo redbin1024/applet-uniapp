@@ -1,5 +1,5 @@
 <view class="main">
-	<view class="topic">
+	<view class="topic" bindtap="topic">
 		<view class="topic1">
 			<image src="http://47.106.72.143:9000/tools/files/1750419034328338434/download" mode="" class="topicImg" />
 			<view class="topic2">

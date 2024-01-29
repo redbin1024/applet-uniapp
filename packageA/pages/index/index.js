@@ -180,5 +180,10 @@ Page({
     wx.navigateTo({
       url: '/pages/distribution/distribution',
     })
+  },
+  sign(){//签到
+    wx.navigateTo({
+      url: '/pages/signIn/signIn',
+    })
   }
 })

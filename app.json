@@ -25,7 +25,9 @@
     "pages/dynamicDetails/dynamicDetails",
     "pages/discountPackage/discountPackage",
     "pages/distribution/distribution",
-    "pages/topicDetails/topicDetails"
+    "pages/topicDetails/topicDetails",
+    "pages/signIn/signIn",
+    "pages/community/community"
   ],
   "window": {
     "backgroundTextStyle": "light",

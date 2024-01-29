@@ -1,0 +1,51 @@
+<view class="main">
+	<view class="prosonal">
+	  <view class="message">
+			<view class="message1">
+				<view>
+					<image src="http://47.106.72.143:9000/tools/files/1750417488085585921/download" mode="" style="width: 100rpx;height: 100rpx;"/>
+				</view>
+				<view class="message1_2">
+					<view>
+						已连续签到1天
+					</view>
+					<view class="message1_4">
+						连续签到七天获得免费福利
+					</view>
+				</view>
+			</view>
+			<view  class="message1_3">
+				1天
+			</view>
+		</view>
+		<view class="sign">
+			 <view class="title">
+				连续签到得好礼
+			 </view>
+			 <view class="sign1">
+				  <view class="{{item.check?'signAtive':'sign1_1'}}" wx:for="{{tabList}}" wx:key="index" bindtap="tab" data-index="{{index}}">
+					<view>
+						{{item.text}}
+					</view>
+						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240129/75ab1863-f607-42a3-b20b-578ee17892db.png" mode="" style="width: 62rpx;height: 54rpx;" class="signImg" wx:if="{{item.check}}"/>
+					</view>
+					<view class="sign1_2">
+						 <view class="sign1_3">
+							 <view class="sign1_3_1">
+								1月2日
+							 </view>
+							 <view class="sign1_3_2">
+								神秘好礼
+							 </view>
+						 </view>
+						 <view class="sign1_4">
+							 <image src="../../images/icon/3D活动促销直播电商营销公众号次图 2@3x.png" mode="" style="width: 136rpx;height: 136rpx;"/>
+						 </view>
+					</view>
+			 </view>
+		</view>
+		<view class="sifnBtn">
+			立即签到
+		</view>
+	</view>
+</view>
