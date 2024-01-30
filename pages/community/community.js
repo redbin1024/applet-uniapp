@@ -98,5 +98,10 @@ Page({
     this.setData({
       tabIndex:index
     })
+  },
+  next(){
+    wx.navigateBack({
+      delta: 1
+    });
   }
 })

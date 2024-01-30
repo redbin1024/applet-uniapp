@@ -8,6 +8,17 @@
 .prosonal {
   padding: 174rpx 24rpx 24rpx;
 }
+.image-group {
+  width: 100%;
+  overflow: hidden;
+  background: #fff;
+  white-space: nowrap; 
+}
+.item_list {
+  width: 760rpx;
+  margin-right: 23rpx;
+  display: inline-block;
+}
 .balance-block{
   margin-top: 34rpx;
   background:hsla(0, 0%, 100%, 0.6);
@@ -609,6 +620,25 @@ swiper-item view {
   margin: 0 auto;
 }
 /*宝妈说*/
+.scoll-h{
+  padding-bottom: 100rpx;
+}
+.headContent{
+  display: flex;
+  background: #7E6DFC;
+  border-top-left-radius: 20rpx;
+  border-top-right-radius: 20rpx;
+  padding: 0rpx 20rpx;
+  justify-content: space-between;
+  align-items: center;
+}
+.headContent1{
+  display: flex;
+  align-items: center;
+  color: #ffffff;
+  font-size: 28rpx;
+  font-weight: bold;
+}
 .preciousMother{
   padding: 24rpx 24rpx;
   background: #fff;

@@ -13,6 +13,20 @@ Page({
       {
         name:'最新'
       }
+    ],
+    imgList:[
+      {
+        img:'http://47.106.72.143:9000/tools/files/1750417822270951425/download'
+      },
+      {
+        img:'http://47.106.72.143:9000/tools/files/1750417822270951425/download'
+      },
+      {
+        img:'http://47.106.72.143:9000/tools/files/1750417822270951425/download'
+      },
+      {
+        img:'http://47.106.72.143:9000/tools/files/1750417822270951425/download'
+      }
     ]
   },
 
@@ -79,4 +93,9 @@ Page({
           currentIndex: e.currentTarget.dataset.index,
         })
     },
+    next(){
+      wx.navigateBack({
+        delta: 1
+      });
+    }
 })

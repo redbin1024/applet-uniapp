@@ -1,6 +1,20 @@
 .main {
 	background: #F8F9F9;
 }
+.next{
+	display: flex;
+	position: fixed;
+	top:120rpx;
+	width: 100%;
+}
+.headImg{
+	width: 41%;
+}
+.headTitle{
+	font-size: 34rpx;
+	color: #333333;
+	font-weight: bold;
+}
 .mains{
   background: url(https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240129/7670640b-a0e7-4e4d-a06c-14f2115b17d8.png) no-repeat;
   background-size: 100% 478rpx;
@@ -105,6 +119,7 @@
 	color: #333333;
 }
 /*宝妈说*/
+
 .preciousMothers{
 	padding: 24rpx 24rpx;
   background: #fff;

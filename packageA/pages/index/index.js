@@ -7,6 +7,7 @@ Page({
      * 页面的初始数据
      */
     data: {
+      swHeight:'',
       progressWidth:50,
     indicatorDots: true,
     autoplay: true,
@@ -76,7 +77,16 @@ Page({
      * 生命周期函数--监听页面加载
      */
     onLoad: function (options) {
-
+      let that=this
+      var query = wx.createSelectorQuery();
+      query.select('.preciousMother').boundingClientRect()		//dong是要计算盒子的高度
+      query.exec(function (res) {
+        console.log(res);  
+        console.log(res[0].height);
+        that.setData({
+          swHeight:res[0].height   //这里拿到的是px
+        })
+      })
     },
 
     /**

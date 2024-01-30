@@ -1,7 +1,75 @@
+.main{
+	background: url(https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240127/cca26a05-d435-4557-ae33-affb0c93ccd7.png) no-repeat;
+  background-size: 100% 468rpx;
+}
+.main{
+	padding: 174rpx 24rpx 24rpx;
+}
+.next{
+	display: flex;
+	position: fixed;
+	top:120rpx;
+	width: 100%;
+}
+.headImg{
+	width: 41%;
+}
+.headTitle{
+	font-size: 34rpx;
+	color: #FFFFFF;
+	font-weight: bold;
+}
+.headTitle1{
+	display: flex;
+	align-items: center;
+	margin-top: 56rpx;
+}
+.headTitle1_1{
+	color: #ffffff;
+	font-size: 32rpx;
+	font-weight: bold;
+	margin-left: 16rpx;
+}
+.topic1Text3 {
+	display: flex;
+	justify-content: space-between;
+	margin-right: 12rpx;
+	width: 100%;
+	align-items: center;
+}
+.topicImg{
+	width: 50%;
+	display: flex;
+	align-items: center;
+}
+
+.topic1Text3_1 {
+	color: #FFFFFF;
+	font-size: 24rpx;
+	margin: 34rpx 0 30rpx 0; 
+}
+
+.topic1Text3_2 {
+	display: flex;
+	align-items: center;
+}
+.topic1Text3topic1Text3{
+	width: 40rpx;
+	height: 40rpx;
+	border: none;
+}
+.subscription{
+	color: #ffffff;
+	padding: 8rpx 28rpx;
+	background: #7E6DFC;
+	border-radius: 8rpx;
+	font-size: 28rpx;
+}
 .contentTab{
 	display: flex;
 	align-items: center;
 	padding: 24rpx 20rpx;
+	margin-top: 20rpx;
 }
 .title-sel-selected{
 	color: #333333;
