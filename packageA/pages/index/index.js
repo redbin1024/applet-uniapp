@@ -7,7 +7,22 @@ Page({
      * 页面的初始数据
      */
     data: {
-      swHeight:'',
+      scollList:[0,1],
+      imgList:[
+        {
+          img:'http://47.106.72.143:9000/tools/files/1750417822270951425/download'
+        },
+        {
+          img:'http://47.106.72.143:9000/tools/files/1750417822270951425/download'
+        },
+        {
+          img:'http://47.106.72.143:9000/tools/files/1750417822270951425/download'
+        },
+        {
+          img:'http://47.106.72.143:9000/tools/files/1750417822270951425/download'
+        }
+      ],
+      swHeight:297,
       progressWidth:50,
     indicatorDots: true,
     autoplay: true,
@@ -77,16 +92,16 @@ Page({
      * 生命周期函数--监听页面加载
      */
     onLoad: function (options) {
-      let that=this
-      var query = wx.createSelectorQuery();
-      query.select('.preciousMother').boundingClientRect()		//dong是要计算盒子的高度
-      query.exec(function (res) {
-        console.log(res);  
-        console.log(res[0].height);
-        that.setData({
-          swHeight:res[0].height   //这里拿到的是px
-        })
-      })
+      // let that=this
+      // var query = wx.createSelectorQuery();
+      // query.select('.scoll0').boundingClientRect()		//dong是要计算盒子的高度
+      // query.exec(function (res) {
+      //   console.log(res);  
+      //   console.log(res[0].height);
+      //   that.setData({
+      //     swHeight:res[0].height //这里拿到的是px
+      //   })
+      // })
     },
 
     /**
@@ -195,5 +210,33 @@ Page({
     wx.navigateTo({
       url: '/pages/signIn/signIn',
     })
+  },
+  switchTab(e){
+    let that=this
+    let current=e.detail.current
+    that.setData({
+      current:current
+    })
+    if (current==0) {
+      var query = wx.createSelectorQuery();
+      query.select('.scoll0').boundingClientRect()		//dong是要计算盒子的高度
+      query.exec(function (res) {
+        console.log(res);  
+        console.log(res[0].height);
+        that.setData({
+          swHeight:res[0].height   //这里拿到的是px
+        })
+      })
+    }else{
+      var query = wx.createSelectorQuery();
+      query.select('.scoll1').boundingClientRect()		//dong是要计算盒子的高度
+      query.exec(function (res) {
+        console.log(res);  
+        console.log(res[0].height);
+        that.setData({
+          swHeight:res[0].height   //这里拿到的是px
+        })
+      })
+    }
   }
 })

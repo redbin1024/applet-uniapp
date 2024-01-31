@@ -13,6 +13,7 @@
 }
 .contentRight{
 	margin-left: 16rpx;
+	height: 228rpx;
 }
 .title1{
 	color: #333333;
@@ -43,14 +44,21 @@
 }
 .introductory{
 	font-size: 24rpx;
+	overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-height: 28rpx;
 }
 .introductoryText{
 	color: #333333;
 	font-weight: bold;
+	
 }
 .introductoryContent{
 	color: #777777;
 	font-family: Medium;
+	line-height: 30rpx;
 }
 .bottom{
 	border-radius: 74rpx;
@@ -63,6 +71,7 @@
 	line-height: 50rpx;
 	margin-left: 70%;
 	margin-top: 8rpx;
+	margin-bottom: 0;
 }
 .blank{
 	height: 150rpx;

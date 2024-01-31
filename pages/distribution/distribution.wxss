@@ -59,6 +59,7 @@
 .postpartum3{
 	color: #FF9900;
 	font-size: 24rpx;
+	font-weight: bold;
 }
 .postpartum4{
 	background: #7E6DFC;
