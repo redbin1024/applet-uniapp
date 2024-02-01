@@ -69,7 +69,7 @@
 	height: 50rpx;
 	text-align: center;
 	line-height: 50rpx;
-	margin-left: 70%;
+	margin-left: 73%;
 	margin-top: 8rpx;
 	margin-bottom: 0;
 }

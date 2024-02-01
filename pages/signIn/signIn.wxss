@@ -2,6 +2,31 @@
 	background: #F5F6FA;
 	height: 100vh;
 }
+.next{
+	display: flex;
+	position: fixed;
+	top:120rpx;
+	width: 100%;
+}
+.headImg{
+	width: 38%;
+}
+.headTitle{
+	font-size: 34rpx;
+	color: #FFFFFF;
+	font-weight: bold;
+}
+.headTitle1{
+	display: flex;
+	align-items: center;
+	margin-top: 56rpx;
+}
+.headTitle1_1{
+	color: #ffffff;
+	font-size: 32rpx;
+	font-weight: bold;
+	margin-left: 16rpx;
+}
 .prosonal{
   background: url(https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240129/18f7ac47-1a74-4810-8b9e-43052cdaeb22.png) no-repeat;
   background-size: 100% 662rpx;
@@ -27,7 +52,7 @@
 .message1_3{
 	font-size: 32rpx;
 	padding: 8rpx 40rpx;
-	border: 1rpx solid #FFFFFF;
+	border: 2rpx solid #ffffff;
 	border-radius: 98rpx;
 }
 .message1_4{

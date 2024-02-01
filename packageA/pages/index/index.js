@@ -212,31 +212,11 @@ Page({
     })
   },
   switchTab(e){
+    console.log(e);
     let that=this
     let current=e.detail.current
     that.setData({
       current:current
     })
-    if (current==0) {
-      var query = wx.createSelectorQuery();
-      query.select('.scoll0').boundingClientRect()		//dong是要计算盒子的高度
-      query.exec(function (res) {
-        console.log(res);  
-        console.log(res[0].height);
-        that.setData({
-          swHeight:res[0].height   //这里拿到的是px
-        })
-      })
-    }else{
-      var query = wx.createSelectorQuery();
-      query.select('.scoll1').boundingClientRect()		//dong是要计算盒子的高度
-      query.exec(function (res) {
-        console.log(res);  
-        console.log(res[0].height);
-        that.setData({
-          swHeight:res[0].height   //这里拿到的是px
-        })
-      })
-    }
   }
 })

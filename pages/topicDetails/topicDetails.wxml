@@ -1,7 +1,7 @@
 <view class="main">
 	<view class="next">
 		<view class="headImg" bindtap="next">
-			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240130/17c0991e-4cbe-43ff-92f4-98b01a305624.png" mode="" style="width: 18rpx;height: 34rpx;" />
+			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240201/183e1847-20bc-461e-aecf-444fe898e91f.png" mode="" style="width: 18rpx;height: 34rpx;" />
 		</view>
 		<view class="headTitle">
 			话题详情

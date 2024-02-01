@@ -16,7 +16,7 @@
 			</view>
 			<view class="postpartum2">
 				<view class="postpartum3">
-					￥8500
+					 <text class="title">￥</text> <text class="price">8500</text> 
 				</view>
 				<view class="postpartum4">
 					咨询
@@ -30,7 +30,7 @@
 			</view>
 			<view class="postpartum2">
 				<view class="postpartum3">
-					￥8500
+					<text class="title">￥</text> <text class="price">8500</text> 
 				</view>
 				<view class="postpartum4">
 					咨询
@@ -44,7 +44,7 @@
 			</view>
 			<view class="postpartum2">
 				<view class="postpartum3">
-					￥8500
+					<text class="title">￥</text> <text class="price">8500</text> 
 				</view>
 				<view class="postpartum4">
 					咨询
@@ -58,7 +58,7 @@
 			</view>
 			<view class="postpartum2">
 				<view class="postpartum3">
-					￥8500
+					<text class="title">￥</text> <text class="price">8500</text> 
 				</view>
 				<view class="postpartum4">
 					咨询

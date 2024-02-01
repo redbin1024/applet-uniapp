@@ -104,7 +104,7 @@
 	margin-bottom: 16rpx;
 }
 .discus{
-	padding: 24rpx 24rpx;
+	padding: 24rpx 24rpx 0 24rpx;
 }
 .discuss1{
 	display: flex;

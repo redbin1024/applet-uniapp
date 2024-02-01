@@ -58,8 +58,13 @@
 }
 .postpartum3{
 	color: #FF9900;
-	font-size: 24rpx;
 	font-weight: bold;
+}
+.title{
+	font-size: 24rpx;
+}
+.price{
+ font-size: 36rpx;
 }
 .postpartum4{
 	background: #7E6DFC;

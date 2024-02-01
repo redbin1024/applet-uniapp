@@ -12,15 +12,13 @@
 					专业
 				</view>
 				<view class="tabTitle2">
-					<view class="tabTitleImg">
-						<image src="http://47.106.72.143:9000/tools/files/1746775448416710658/download" mode="" style="width: 20rpx;height:20rpx;" />
-					</view>
+						<image src="http://47.106.72.143:9000/tools/files/1746775448416710658/download" mode="" class="tabTitleImg" style="width: 20rpx;height:20rpx;" />
 					<view class="tabTitle3"> 
 						98人提到
 					</view>   
 				</view>
-			</view>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        `
 		</view> 
+	</view> 
 		<view class="content">
 		<view class="contents">
 			<view class="content1">

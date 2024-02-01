@@ -50,17 +50,17 @@
 					</view>
 					<view class="tabText">宝妈评价</view>
 				</view>
-				<view class="headTab1" bindtap="distribution">
-					<view class="tabImg">
-						<image src="http://47.106.72.143:9000/tools/files/1747092279307866114/download"></image>
-					</view>
-					<view class="tabText">配送服务</view>
-				</view>
 				<view class="headTab1">
 					<view class="tabImg">
 						<image src="http://47.106.72.143:9000/tools/files/1746777367214321665/download"></image>
 					</view>
 					<view class="tabText">孕期助手</view>
+				</view>
+				<view class="headTab1" bindtap="distribution">
+					<view class="tabImg">
+						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240201/0ba27945-22d5-4d81-a67f-efbde78b3e3a.png"></image>
+					</view>
+					<view class="tabText">配送服务</view>
 				</view>
 			</view>
 		</view>
@@ -76,7 +76,7 @@
                         </swiper-item>
                     </block>
                 </swiper> -->
-				<swiper indicator-dots="{{indicatorDots}}" interval="{{interval}}" duration="{{duration}}" autoplay="{{autoplay}}" indicator-color="#cccccc" indicator-active-color="#fff">
+				<swiper indicator-dots="{{indicatorDots}}" interval="{{interval}}" duration="{{duration}}" autoplay="{{autoplay}}" indicator-color="#cccccc" indicator-active-color="#fff" class="swipper1">
 					<block wx:for="{{backgroundArr}}" wx:key="*this">
 						<swiper-item>
 							<image src="{{item.image}}" class="u-wrp-bnr"></image>
@@ -92,7 +92,7 @@
 			</view>
 			<!--宝妈说-->
 			<view class="packageText">
-				<view class="packageText1">宝妈说</view>
+				<view class="packageText1">宝妈社区</view>
 				<view class="packageText2">
 					<view class="more">更多</view>
 					<view class="packageImg">
@@ -100,6 +100,91 @@
 					</view>
 				</view>
 			</view>
+			<view class="scrollList">
+				<swiper class="swipper2" current="{{currentTab}}" bindchange="switchTab">
+					<swiper-item>
+						<view class="headContent">
+							<view class="headContent1">
+								<view>
+								热门话题
+								</view>
+								<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240130/84b6bf26-e4d6-4e3d-b83c-57155c90ce3a.png" mode="" style="width: 10rpx;height: 20rpx;margin-left: 8rpx;" />
+							</view>
+							<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240130/612aa9bb-8f06-4037-9a04-7c361032f77e.png" mode="" style="width: 84rpx;height: 84rpx;" />
+						</view>
+						<view class="swiperItem">
+							<view class="hotTopic" wx:for="{{[1,2,3]}}">
+								<image src="http://47.106.72.143:9000/tools/files/1750419034328338434/download" mode="" style="width:27%;height:100%;" />
+								<view class="hotTopic1">
+									<view class="hotTopic2">
+										<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240131/9be06163-c7f4-4dad-8d3e-e0207370a79b.png" mode="" style="width: 28rpx;height: 24rpx;" />
+										<view class="hotTopic2_1">
+											月子中心的美好时刻
+										</view>
+									</view>
+									<view class="hotTopic3">
+										<text class="hotTopic3_1">简介：</text> <text class="hotTopic3_2">每一位宝妈都经历了一段珍贵而难，当宝妈们沉浸在母爱的喜悦中，享受着新生宝宝带来的新奇与幸福。</text>
+									</view>
+									<view class="hotTopic4">
+										<image wx:for="{{imgList}}" wx:key="index" src="{{item.img}}" class="topic1Text3topic1Text3" style='transform:translateX({{-index*18}}rpx)'></image>
+										<text class="topic1Text3_1 ">112人参与</text>
+									</view>
+								</view>
+							</view>
+						</view>
+					</swiper-item>
+					<swiper-item>
+						<view class="headContent">
+							<view class="headContent1">
+								<view>
+									宝妈动态
+								</view>
+								<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240130/84b6bf26-e4d6-4e3d-b83c-57155c90ce3a.png" mode="" style="width: 10rpx;height: 20rpx;margin-left: 8rpx;" />
+							</view>
+							<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240130/612aa9bb-8f06-4037-9a04-7c361032f77e.png" mode="" style="width: 84rpx;height: 84rpx;" />
+						</view>
+						<view class="swiperItem">
+								<view class="preciousMothers">
+									<view class="mother1">
+										<image src="http://47.106.72.143:9000/tools/files/1750417709087657985/download" mode="" style="width: 80rpx;height: 80rpx;" />
+										<view class="mother1_2">
+											<view>
+												<text class="mother1Text2">刘玉婷</text>
+												<image src="http://47.106.72.143:9000/tools/files/1750419496326729729/download" mode="" style="width:40rpx;height:34rpx;margin-left: 8rpx;" />
+												<text class="mother1Text3">高级育婴师</text>
+											</view>
+											<view class="mother1Text1">
+												艾尔高端月子会所
+											</view>
+										</view>
+									</view>
+									<view class="mother2">
+										知道宝妈最近可能心情低落，所以特地为宝妈准备了一份惊喜！希望小小的举动能为宝妈带去些许的欢愉，宝妈开心，宝宝就开心。
+									</view>
+									<view class="motherImg">
+										<image src="http://47.106.72.143:9000/tools/files/1750418332956823554/download" mode=""  class="motherImg1"/>
+										<image src="http://47.106.72.143:9000/tools/files/1750418708967788546/download" mode=""  class="motherImg1"/>
+										<image src="http://47.106.72.143:9000/tools/files/1750418708967788546/download" mode=""  class="motherImg1"/>
+									</view>
+								</view>
+						</view>
+					</swiper-item>
+				</swiper>
+			</view>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 			<!-- <scroll-view class="image-group" scroll-x="true">
 			<view class="item_list ">
 				<view class="preciousMother">
@@ -169,7 +254,7 @@
 			 </view>
 			</view>
 			</scroll-view> -->
-		
+
 
 			<!--服务过程评价-->
 			<!-- <view class="packageText">
@@ -232,9 +317,7 @@
 			</view>
 			<view class="dynamic">
 				<view class="dynamicTitle">
-					<view>
-						<image src="http://47.106.72.143:9000/tools/files/1746743177970216961/download" mode="" style="width: 80rpx;height: 80rpx;" />
-					</view>
+					<image src="http://47.106.72.143:9000/tools/files/1746743177970216961/download" mode="" style="width: 80rpx;height: 80rpx;" />
 					<view class="dynamicTitle_1">
 						<view class="dynamicTitle_2">
 							艾尔高端月子会所

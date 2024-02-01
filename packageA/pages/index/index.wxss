@@ -108,14 +108,9 @@
   border-radius: 20rpx;
 }
 
-swiper {
+.swipper1 {
   height: 400rpx;
 }
-
-swiper-item view {
-  height: 100%;
-}
-
 .red {
   background-color: Pink;
 }
@@ -601,6 +596,7 @@ swiper-item view {
 
 .dynamicTitle {
   display: flex;
+  height: 80rpx;
 }
 
 .dynamicTitle_1 {
@@ -616,11 +612,14 @@ swiper-item view {
 .dynamicTitle_3 {
   font-size: 24rpx;
   color: #777777;
+  padding-top: 12rpx;
 }
+
 
 .dynamicTitle_4 {
   color: #333333;
   font-size: 28rpx;
+  margin-top: 16rpx;
 }
 
 .dynamicTitle_5 {
@@ -693,7 +692,7 @@ swiper-item view {
   padding: 0rpx 20rpx 20rpx 20rpx;
 }
 .preciousMothers {
-  padding: 20rpx 20rpx;
+  padding: 20rpx 0rpx;
 }
 .swiperContent{
   background: #ffffff;
@@ -743,6 +742,9 @@ swiper-item view {
 }
 .motherImg image:nth-of-type(3) {
   margin-left: 20rpx;
+}
+.motherImg1{
+  border-radius: 4rpx;
 }
 
 .mother3 {
@@ -880,7 +882,7 @@ swiper-item view {
 .hotTopic {
   display: flex;
   margin-top: 20rpx;
-  border: 1rpx solid red;
+  height: 140rpx;
 }
 
 .hotTopic1 {
@@ -896,6 +898,7 @@ swiper-item view {
 .hotTopic2_1 {
   color: #333333;
   font-size: 28rpx;
+  font-weight: bold;
 }
 
 .hotTopic3 {
@@ -916,9 +919,10 @@ swiper-item view {
   font-size: 24rpx;
 }
 .hotTopic4{
-  margin-top: 14rpx;
+  margin-top: 15rpx;
   display: flex;
   align-items: center;
+  position: relative;
 }
 .topic1Text3topic1Text3 {
   width: 40rpx;
@@ -927,5 +931,21 @@ swiper-item view {
 .topic1Text3_1 {
   color: hsla(0, 0%, 67%, 1);
   font-size: 24rpx;
+  position: absolute;
+  left: 20%;
 }
+.headContent{
+  height: 80rpx;
+}
+.swiperItem{
+  height: 514rpx;
+  background: #ffffff;
+  padding: 0rpx 20rpx;
+  border-bottom-right-radius: 20rpx;
+  border-bottom-left-radius: 20rpx;
+}
+.swipper2{
+  height: 594rpx;
+}
+
 

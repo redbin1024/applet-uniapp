@@ -2,5 +2,5 @@
   "usingComponents": {
     "bottom":"../../../components/bottom/bottom"
   },
-  "navigationBarTitleText": "宝妈说"
+  "navigationStyle": "custom"
 }

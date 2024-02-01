@@ -1,7 +1,27 @@
 .main {
 	background: hsla(180, 8%, 97%, 1);
 }
-
+.next{
+	display: flex;
+	position: fixed;
+	top:120rpx;
+	width: 100%;
+}
+.headImg{
+	width: 40%;
+}
+.headTitle{
+	font-size: 34rpx;
+	color: #333333;
+	font-weight: bold;
+}
+.mainss{
+  background: url(https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240129/7670640b-a0e7-4e4d-a06c-14f2115b17d8.png) no-repeat;
+  background-size: 100% 478rpx;
+}
+.mainss {
+  padding: 174rpx 24rpx 24rpx;
+}
 .text {
 	color: hsla(0, 0%, 20%, 1);
 	font-size: 34rpx;
@@ -13,10 +33,12 @@
 	padding: 0rpx 24rpx;
 	overflow-x: auto;
 }
-
-.roll view {
+ .motherImg{
+	 width: 120rpx;
+	 text-align: center;
+ }
+.motherImg{
 	margin-right: 42rpx;
-	text-align: right;
 }
 
 .rollText {
@@ -43,6 +65,7 @@
 .packageText1 {
 	font-size: 34rpx;
 	color: hsla(0, 0%, 20%, 1);
+	font-weight: bold;
 }
 
 .packageText2 {
@@ -165,7 +188,7 @@
 	margin-bottom: 16rpx;
 }
 .discus{
-	padding: 24rpx 24rpx;
+	padding: 24rpx 24rpx 0 24rpx;
 }
 .discuss1{
 	display: flex;
