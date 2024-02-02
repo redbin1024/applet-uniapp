@@ -5,6 +5,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    navIndex:0,
     endure:[1,2,3,4,5,6,7,8,9],
     tabIndex:0,
        tabList:[
@@ -103,5 +104,11 @@ Page({
     wx.navigateBack({
       delta: 1
     });
+  },
+  swichNav(e){
+    let index=e.currentTarget.dataset.index
+    this.setData({
+      navIndex:index
+    })
   }
 })

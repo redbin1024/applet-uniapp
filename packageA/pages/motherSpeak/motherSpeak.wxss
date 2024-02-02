@@ -6,10 +6,12 @@
 	position: fixed;
 	top:120rpx;
 	width: 100%;
+	justify-content: center;
+	z-index: 10000;
 }
-.headImg{
+/* .headImg{
 	width: 40%;
-}
+} */
 .headTitle{
 	font-size: 34rpx;
 	color: #333333;
@@ -20,7 +22,7 @@
   background-size: 100% 478rpx;
 }
 .mainss {
-  padding: 174rpx 24rpx 24rpx;
+  padding: 174rpx 0rpx 0rpx;
 }
 .text {
 	color: hsla(0, 0%, 20%, 1);
@@ -36,10 +38,8 @@
  .motherImg{
 	 width: 120rpx;
 	 text-align: center;
- }
-.motherImg{
 	margin-right: 42rpx;
-}
+ }
 
 .rollText {
 	margin: 12rpx 0 20rpx 0;
@@ -233,6 +233,12 @@
 .discuss3_1{
 	width: 220rpx;
 	height: 220rpx;
+	
+}
+.discuss3 image:nth-of-type(1){
+	margin-right: 20rpx;
+}
+.discuss3 image:nth-of-type(2){
 	margin-right: 20rpx;
 }
 .discuss1_5{

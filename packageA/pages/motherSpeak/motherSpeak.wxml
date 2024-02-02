@@ -5,7 +5,7 @@
 	
 		</view>
 			<view class="headTitle">
-				宝妈说
+				宝妈社区
 			</view>
 		</view>
 	<view class="text">
@@ -123,6 +123,7 @@
 			<view class="discuss3">
 				<image src="http://47.106.72.143:9000/tools/files/1750418808385376258/download" mode="" class="discuss3_1" />
 				<image src="http://47.106.72.143:9000/tools/files/1750418808385376258/download" mode="" class="discuss3_1" />
+				<image src="http://47.106.72.143:9000/tools/files/1750418808385376258/download" mode="" class="discuss3_1" />
 			</view>
 		</view>
 		<view class="discuss4">
@@ -168,6 +169,7 @@
 				<text class="discuss2_2">产妇可以通过调整生活方式、改善饮食和睡眠习惯、增加运动和放松训练等方式来缓解压力和抑郁情绪。</text>
 			</view>
 			<view class="discuss3">
+				<image src="http://47.106.72.143:9000/tools/files/1750418808385376258/download" mode="" class="discuss3_1" />
 				<image src="http://47.106.72.143:9000/tools/files/1750418808385376258/download" mode="" class="discuss3_1" />
 				<image src="http://47.106.72.143:9000/tools/files/1750418808385376258/download" mode="" class="discuss3_1" />
 			</view>
