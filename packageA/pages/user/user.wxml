@@ -1,119 +1,62 @@
-<!--pages/user/user.wxml-->
-<view class='container'>
-  <!-- 用户信息 -->
-  <view class='userinfo'>
-    <view class='userinfo-avatar'>
-      <open-data type="userAvatarUrl"></open-data>
-    </view>
-    <view class='userinfo-name'>
-      <open-data type="userNickName"></open-data>
-    </view>
+<view class="mains">
+	<view class="prosonal">
+      <view class="headContent">
+        <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Ellipse%204874%403x.png" mode="" style="width:154rpx;height: 154rpx;"/>
+        <view class="headTitle">
+          <view class="headTitle1">Ella</view>
+          <view class="headTitle2">艾尔高端月子会所</view>
+          <view class="headTitle3">欧式豪华套房206</view>
+        </view>
+      </view>
+      <view class="sign">
+         <view class="sign1">
+           <view class="sign1_1">
+            已经连续签到 <text class="sign1_3">3</text> 天
+           </view>
+           <view class="sign1_2">
+             去签到
+           </view>
+         </view>
+         <view class="sign2">
+           <view class="{{item.check?'active':'sign2_1'}}" wx:for="{{signList}}" wx:key="index">
+             {{item.time}}
+           </view>
+         </view>
+      </view>
+      <view class="next">
+        <view class="next1">
+           <view class="next2" bindtap="dynamic">
+             <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/%E5%8A%A8%E6%80%81%20%282%29%201%403x.png" mode="" style="width: 40rpx;height: 40rpx;"/>
+             <view class="next2_1">
+               我的动态
+             </view>
+           </view>
+           <view>
+             <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/ic_home_%E6%9B%B4%E5%A4%9A_default%403x.png" mode="" style="width: 12rpx;height: 22rpx;"/>
+           </view>
+         </view>
+         <view class="next1">
+           <view class="next2">
+             <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Vector%403x%20%283%29.png" mode="" style="width: 40rpx;height: 40rpx;"/>
+             <view class="next2_1">
+               我的收藏
+             </view>
+           </view>
+           <view>
+             <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/ic_home_%E6%9B%B4%E5%A4%9A_default%403x.png" mode="" style="width: 12rpx;height: 22rpx;"/>
+           </view>
+         </view>
+         <view class="next1">
+           <view class="next2">
+             <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Group%2048098045%403x.png" mode="" style="width: 40rpx;height: 40rpx;"/>
+             <view class="next2_1">
+              我的消息
+             </view>
+           </view>
+           <view>
+             <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/ic_home_%E6%9B%B4%E5%A4%9A_default%403x.png" mode="" style="width: 12rpx;height: 22rpx;"/>
+           </view>
+         </view>
+      </view>
+	</view>
   </view>
-  <view class='list-cont'>
-    <!-- 订单状态 -->
-    <view class='total-order'>
-      <view class='order-tit'>
-        <text style='font-weight:bold'>我的订单</text>
-        <view class='checkmore' bindtap='toOrderListPage' data-sts="0">
-          <text>查看全部 </text>
-          <text class='arrowhead'></text>
-        </view>
-      </view>
-      <view class='procedure'>
-        <view class='items' bindtap='toOrderListPage' data-sts="1">
-          <image src='http://47.106.72.143:9000/tools/files/1746800773586030594/download'></image>
-          <text>待支付</text>
-          <text class='num-badge' wx:if="{{orderAmount.unPay>0}}">{{orderAmount.unPay}}</text>
-        </view>
-        <view class='items' bindtap='toOrderListPage' data-sts="2">
-          <image src='http://47.106.72.143:9000/tools/files/1746800773586030594/download'></image>
-          <text>待发货</text>
-          <text class='num-badge' wx:if="{{orderAmount.payed>0}}">{{orderAmount.payed}}</text>
-        </view>
-        <view class='items' bindtap='toOrderListPage' data-sts="3">
-          <image src='http://47.106.72.143:9000/tools/files/1746800773586030594/download'></image>
-          <text>待收货</text>
-          <text class='num-badge' wx:if="{{orderAmount.consignment>0}}">{{orderAmount.consignment}}</text>
-        </view>
-        <view class='items' bindtap='toOrderListPage' data-sts="5">
-          <image src='http://47.106.72.143:9000/tools/files/1746800773586030594/download'></image>
-          <text>已完成</text>
-        </view>
-      </view>
-      <view class='procedure'>
-        <view class='items' bindtap='toOrderListPage' data-sts="1">
-          <image src='http://47.106.72.143:9000/tools/files/1746800773586030594/download'></image>
-          <text>待支付</text>
-          <text class='num-badge' wx:if="{{orderAmount.unPay>0}}">{{orderAmount.unPay}}</text>
-        </view>
-        <view class='items' bindtap='toOrderListPage' data-sts="2">
-          <image src='http://47.106.72.143:9000/tools/files/1746800773586030594/download'></image>
-          <text>待发货1</text>
-          <text class='num-badge' wx:if="{{orderAmount.payed>0}}">{{orderAmount.payed}}</text>
-        </view>
-        <view class='items' bindtap='toOrderListPage' data-sts="3">
-          <image src='http://47.106.72.143:9000/tools/files/1746800773586030594/download'></image>
-          <text>待收货</text>
-          <text class='num-badge' wx:if="{{orderAmount.consignment>0}}">{{orderAmount.consignment}}</text>
-        </view>
-        <view class='items' bindtap='toOrderListPage' data-sts="5">
-          <image src='http://47.106.72.143:9000/tools/files/1746800773586030594/download'></image>
-          <text>已完成22221</text>
-        </view>
-      </view>
-    </view>
-    <!--end 订单状态 -->
-    <view class="prod-col">
-      <view class="col-item" bindtap='myCollectionHandle'>
-        <view class="num">{{collectionCount}}</view>
-        <view class="tit">我的收藏</view>
-      </view>
-      <view class="col-item">
-        <view class="num">5</view>
-        <view class="tit">我的消息</view>
-      </view>
-      <view class="col-item">
-        <view class="num">3</view>
-        <view class="tit">我的足迹</view>
-      </view>
-    </view>
-
-    <view class='my-menu'>
-      <view class='memu-item' bindtap='toDistCenter'>
-        <view class="i-name">
-          <image src='../../../images/icon/promotion.png'></image>
-          <text>分销中心</text>
-        </view>
-        <view class='arrowhead'></view>
-      </view>
-      <view class='memu-item' bindtap='toCouponCenter'>
-        <view class="i-name">
-          <image src='../../../images/icon/getCoupon.png'></image>
-          <text>领券中心</text>
-        </view>
-        <view class='arrowhead'></view>
-      </view>
-      <view class='memu-item' bindtap='toMyCouponPage'>
-        <view class="i-name">
-          <image src='../../../images/icon/myCoupon.png'></image>
-          <text>我的优惠券</text>
-        </view>
-        <view class='arrowhead'></view>
-      </view>
-      <view class='memu-item' bindtap='toAddressList'>
-        <view class="i-name">
-          <image src='../../../images/icon/myAddr.png'></image>
-          <text>收货地址</text>
-        </view>
-        <view class='arrowhead'></view>
-      </view>
-    </view>
-    <!--end 列表项 -->
-  </view>
-  <view class="log-out" bindtap="logout" wx:if="isAuthInfo">
-    <view class="log-out-n">
-      <text>退出登录</text>
-    </view>
-  </view>
-
-</view>

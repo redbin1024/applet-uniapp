@@ -5,9 +5,35 @@ Page({
    * 页面的初始数据
    */
   data: {
-    orderAmount: '',
-    sts: '',
-    collectionCount: 0
+    signList:[{
+      time:'1月1日',
+      check:true
+    },
+    {
+      time:'1月2日',
+      check:true
+    },
+    {
+      time:'1月3日',
+      check:true
+    },
+    {
+      time:'1月4日',
+      check:false
+    },
+    {
+      time:'1月5日',
+      check:false
+    },
+    {
+      time:'1月6日',
+      check:false
+    },
+    {
+      time:'1月7日',
+      check:false
+    },
+  ],
   },
 
   /**
@@ -64,26 +90,16 @@ Page({
   onShareAppMessage: function() {
 
   },
-
-  toDistCenter: function () {
-    wx.showToast({
-      icon: "none",
-      title: '该功能未开源'
+  signTab(e){
+    let index=e.currentTarget.dataset.index
+    this.setData({
+      tabIndex:index
     })
   },
-
-  toCouponCenter: function() {
-    wx.showToast({
-      icon: "none",
-      title: '该功能未开源'
+  dynamic(){//我的动态
+    wx.navigateTo({
+      url: '/pages/dynamic/dynamic',
     })
-  },
-
-  toMyCouponPage: function() {
-    wx.showToast({
-      icon: "none",
-      title: '该功能未开源'
-    })
-  },
+  }
 
 })

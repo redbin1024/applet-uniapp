@@ -1,7 +1,4 @@
 {
   "usingComponents": {},
-  "backgroundTextStyle": "dark",
-  "navigationBarTextStyle": "black",
-  "enablePullDownRefresh": true,
-  "navigationBarTitleText": "我的"
+  "navigationStyle": "custom"
 }

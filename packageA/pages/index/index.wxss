@@ -2,7 +2,7 @@
   background: url(http://47.106.72.143:9000/tools/files/1746800885641056257/download) no-repeat;
   background-size: 100% 478rpx;
 }
-
+ 
 .user {
   display: flex;
 }
