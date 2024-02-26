@@ -28,7 +28,9 @@
     "pages/topicDetails/topicDetails",
     "pages/signIn/signIn",
     "pages/community/community",
-    "pages/dynamic/dynamic"
+    "pages/dynamic/dynamic",
+    "pages/myMessage/myMessage",
+    "pages/myFavorite/myFavorite"
   ],
   "window": {
     "backgroundTextStyle": "light",

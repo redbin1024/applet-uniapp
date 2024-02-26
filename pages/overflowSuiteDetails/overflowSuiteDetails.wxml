@@ -10,6 +10,88 @@
 			房型概览
 		</view>
 		<view class="facility">
+		<view class="facility1">
+			<view>
+				<image src="http://47.106.72.143:9000/tools/files/1746800665771446273/download" mode="" style="width: 50rpx; height: 50rpx;" />
+			</view>
+			<view class="text3">
+				4-6层
+			</view>
+		</view>
+		<view class="facility1">
+			<view>
+				<image src="http://47.106.72.143:9000/tools/files/1746800773586030594/download" mode="" style="width: 50rpx; height: 50rpx;" />
+			</view>
+			<view class="text3">
+				26m²
+			</view>
+		</view>
+		<view class="facility1">
+			<view>
+				<image src="http://47.106.72.143:9000/tools/files/1746800665771446273/download" mode="" style="width: 50rpx; height: 50rpx;" />
+			</view>
+			<view class="text3">
+				朝南
+			</view>
+		</view>
+		<view class="facility1">
+			<view>
+				<image src="http://47.106.72.143:9000/tools/files/1746800153718231041/download" mode="" style="width: 50rpx; height: 50rpx;" />
+			</view>
+			<view class="text3">
+				有窗
+			</view>
+		</view>
+		<view class="facility1">
+			<view>
+				<image src="http://47.106.72.143:9000/tools/files/1746800334891192322/download" mode="" style="width: 50rpx; height: 50rpx;" />
+			</view>
+			<view class="text3">
+				禁止吸烟
+			</view>
+		</view>
+		<view class="facility1">
+			<view>
+				<image src="http://47.106.72.143:9000/tools/files/1746800773586030594/download" mode="" style="width: 50rpx; height: 50rpx;" />
+			</view>
+			<view class="text3">
+				标准间
+			</view>
+		</view>
+		<view class="facility1">
+			<view>
+				<image src="http://47.106.72.143:9000/tools/files/1746800017176858625/download" mode="" style="width: 50rpx; height: 50rpx;" />
+			</view>
+			<view class="text3">
+				Wi-Fi
+			</view>
+		</view>
+		<view class="facility1">
+			<view>
+				<image src="http://47.106.72.143:9000/tools/files/1746800017176858625/download" mode="" style="width: 50rpx; height: 50rpx;" />
+			</view>
+			<view class="text3">
+				1.5米大床
+			</view>
+		</view>
+		<view class="facility1">
+			<view>
+				<image src="http://47.106.72.143:9000/tools/files/1746800153718231041/download" mode="" style="width: 50rpx; height: 50rpx;" />
+			</view>
+			<view class="text3">
+				每天消毒
+			</view>
+		</view>
+		<view class="facility1">
+			<view>
+				<image src="http://47.106.72.143:9000/tools/files/1746800334891192322/download" mode="" style="width: 50rpx; height: 50rpx;" />
+			</view>
+			<view class="text3">
+				每天打扫
+			</view>
+		</view>
+	</view>
+		<!-- <view class="facility">
 			<view>
 				<view>
 					<image src="http://47.106.72.143:9000/tools/files/1746800773586030594/download" mode="" style="width: 50rpx; height: 50rpx;" />
@@ -50,7 +132,7 @@
 					禁止吸烟
 				</view>
 			</view>
-		</view>
+		</view> -->
 		<view wx:if="{{showFacility}}">
 		<view class="facilitys">
 		<view class="facilityName">

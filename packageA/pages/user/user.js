@@ -100,6 +100,21 @@ Page({
     wx.navigateTo({
       url: '/pages/dynamic/dynamic',
     })
+  },
+  myMessage(){//我的信息
+    wx.navigateTo({
+      url: '/pages/myMessage/myMessage',
+    })
+  },
+  myFavorite(){//我的收藏
+    wx.navigateTo({
+      url: '/pages/myFavorite/myFavorite',
+    })
+  },
+  sign(){//去签到
+    wx.navigateTo({
+      url: '/pages/signIn/signIn',
+    })
   }
-
+  
 })

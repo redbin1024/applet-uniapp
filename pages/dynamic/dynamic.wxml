@@ -1,5 +1,5 @@
 <view class="main">
-	<view class="content">
+	<view class="content" wx:for="{{[1,2,3]}}">
 		<view class="headContent">
 			<view class="headContent1">
 				<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Ellipse%204874%403x.png" mode="" style="width:80rpx;height: 80rpx;" />
@@ -36,7 +36,7 @@
 				</view>
 			</view>
 			</view>
-			<view>
+			<view class="content3_5">
 				<image wx:for="{{imgList}}" wx:key="index" src="{{item.img}}" class="topic1Text3topic1Text3" style='transform:translateX({{-index*20}}rpx)'></image>
 			</view>
 		</view>

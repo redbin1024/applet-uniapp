@@ -272,6 +272,20 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/myMessage/myMessage",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/myFavorite/myFavorite",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

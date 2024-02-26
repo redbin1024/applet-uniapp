@@ -74,7 +74,11 @@
 	margin: 12rpx 0;
 }
 .introductory{
-  font-size: 24rpx;
+	font-size: 24rpx;
+	overflow: hidden;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
 }
 .introductoryText{
 	color: #333333;

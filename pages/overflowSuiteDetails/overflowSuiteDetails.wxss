@@ -27,18 +27,17 @@
 }
 .facility{
 	display: flex;
-	justify-content: space-between;
 	text-align: center;
-	margin: 0 0 56rpx 0;
+	flex-wrap: wrap;
+}
+.facility1{
+	margin: 0 0 28rpx 0;
+	width: 20%;
 }
 .blank{
 	height: 150rpx;
 }
-.facility1{
-	display: flex;
-	justify-content: center;
-	align-items: center;
-}
+
 
 .facilityImg{
 	margin-left: 8rpx;

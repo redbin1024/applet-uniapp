@@ -10,7 +10,12 @@
 	font-size: 44rpx;
 	color: #333333;
 	font-weight: bold;
-	margin: 6rpx 0 36rpx 0;
+	margin: 6rpx 0 8rpx 0;
+}
+.text2{
+	color: #777777;
+	font-size: 28rpx;
+	margin-bottom: 20rpx;
 }
 .text1{
 	font-size: 30rpx;

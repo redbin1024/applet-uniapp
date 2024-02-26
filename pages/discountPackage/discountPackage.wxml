@@ -44,7 +44,7 @@
 			</view>
 			<view class="packageRightText4_1">
 				<view class="packageRightText4_2">
-					<text style="color: #2B3151;font-size:24rpx">活动：</text><text style="color:#FFA100;font-size:32rpx;font-weight: bold;">3</text><text style="color: #2B3151;font-size:24rpx;padding-left: 8rpx;">天</text>
+					<text style="color: #2B3151;font-size:24rpx">活动：</text><text style="color:#FFA100;font-size:32rpx;font-weight: bold;">3</text><text style="color: #2B3151;font-size:24rpx;padding-left: 8rpx;">份</text>
 				</view>
 				<view class="packageRightText4_3_1" bindtap="comboDetails">
 					详情了解

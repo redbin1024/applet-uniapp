@@ -1,0 +1,73 @@
+<view>
+	<view class="contentTab">
+		<view class="{{index == currentIndex ? 'title-sel-selected' : 'title-sel'}}" wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick">
+			{{item.name}}
+			<hr class="line-style" />
+		</view>
+	</view>
+	<view class="content" wx:if="{{currentIndex==0}}">
+		<view class="head">
+			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Ellipse%204874%403x.png" mode="" style="width:80rpx;height: 80rpx;"/>
+			<view class="heads">
+			<view class="head1">
+			  <view class="head1_1">
+					刘宇婷
+				</view>
+				<view class="head1_2">
+					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/5b82ebb2-4d5c-43ae-83b8-f4621e4f3336.png" mode="" style="width: 40rpx;height: 34rpx;" class="head1Img"/>
+					<view class="head1_3">高级育婴师</view>
+				</view>
+			</view>
+			<view class="head2">18分钟前</view>
+		</view>
+		</view>
+		<view class="content1">
+			<text class="content1_1">评论了我：</text><text class="content1_2">宝宝真的很懂事</text>
+		</view>
+		<view class="content2">
+		<image src="http://47.106.72.143:9000/tools/files/1746796519689359361/download" mode="" style="width: 140rpx;height: 140rpx;"/>
+		<view class="content2_2">
+			自从住进月子会所后真的省了不少的心，也可以好好休息了，刘姐对宝宝是真的很好，很感动也很开心。
+		</view>
+		</view>
+		<view class="content3">
+			<view class="content3_1">
+			   我的评论：其实产后抑郁没有那么可怕，大家找顶顶顶顶
+			</view>
+		</view>
+	</view>
+	<view class="content" wx:if="{{currentIndex==1}}">
+		<view class="head">
+			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Ellipse%204874%403x.png" mode="" style="width:80rpx;height: 80rpx;"/>
+			<view class="heads">
+			<view class="head1">
+			  <view class="head1_1">
+					刘宇婷
+				</view>
+				<view class="head1_2">
+					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/5b82ebb2-4d5c-43ae-83b8-f4621e4f3336.png" mode="" style="width: 40rpx;height: 34rpx;" class="head1Img"/>
+					<view class="head1_3">高级育婴师</view>
+				</view>
+			</view>
+			<view class="head2">18分钟前</view>
+		</view>
+		</view>
+		<view class="content1_8">
+		<image src="http://47.106.72.143:9000/tools/files/1750419178155216897/download" mode="" style="width: 24rpx;height: 24rpx;"/>
+		<view class="content1_9">
+			赞了您的动态
+		</view>
+		</view>
+		<view class="content2">
+		<image src="http://47.106.72.143:9000/tools/files/1746796519689359361/download" mode="" style="width: 140rpx;height: 140rpx;"/>
+		<view class="content2_2">
+			自从住进月子会所后真的省了不少的心，也可以好好休息了，刘姐对宝宝是真的很好，很感动也很开心。
+		</view>
+		</view>
+		<view class="content3">
+			<view class="content3_1">
+			   我的评论：其实产后抑郁没有那么可怕，大家找顶顶顶顶
+			</view>
+		</view>
+	</view>
+</view>
