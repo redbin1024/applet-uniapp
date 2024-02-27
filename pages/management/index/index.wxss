@@ -1,0 +1,104 @@
+.main{
+	background: #F8F9F9;
+	height: 100vh;
+}
+/*tab*/
+.contentTab {
+	display: flex;
+	padding: 20rpx 24rpx;
+	margin-top: 10rpx;
+	justify-content: space-around;
+	background: #ffffff;
+}
+
+.title-sel-selected {
+	color: #3F6FFF;
+	font-size: 32rpx;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	font-weight: bold;
+	margin-right: 36rpx;
+}
+
+.title-sel-selected .line-style {
+	background: #3F6FFF;
+	height: 6rpx;
+	width: 60rpx;
+	position: relative;
+	top: 24rpx;
+	border-radius: 20rpx;
+}
+
+.title-sel {
+	color: #777777;
+	font-size: 32rpx;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	font-weight: bold;
+	height: 56rpx;
+	margin-right: 36rpx;
+}
+.tabcontent{
+	display: flex;
+}
+.tabcontent_1{
+	margin-left: 20rpx;
+}
+/*列表*/
+.content{
+	padding: 30rpx 24rpx;
+}
+.content1{
+	background: #ffffff;
+	padding: 24rpx 24rpx;
+	border-radius: 20rpx;
+	position: relative;
+}
+.contentTitle{
+	color: #333333;
+	font-size: 32rpx;
+}
+.contentTitle1{
+	position: absolute;
+	right: 0;
+	top: 0;
+	background: #0BBD71;
+	color: #ffffff;
+	font-size: 28rpx;
+	padding: 14rpx 36rpx;
+	border-bottom-left-radius: 45rpx;
+	border-top-right-radius: 20rpx;
+}
+.fgx{
+	background: #EBEBEB;
+	height: 1rpx;
+	margin: 24rpx 0 20rpx 0;
+}
+.contentTitle2{
+	display: flex;
+}
+.contentTitle6{
+	font-size: 28rpx;
+	margin-left: 20rpx;
+}
+.contentTitle3{
+	color: #777777;
+}
+.contentTitle4{
+color: #333333;
+}
+.contentTitle5{
+	color: #0BBD71;
+}
+.contentTitle8{
+	margin-top: 30rpx;
+}
+.contentTitle9{
+	margin-top: 30rpx;
+}
+
+
+
+

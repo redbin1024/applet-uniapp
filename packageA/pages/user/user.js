@@ -115,6 +115,16 @@ Page({
     wx.navigateTo({
       url: '/pages/signIn/signIn',
     })
+  },
+  management(){
+    wx.navigateTo({
+      url: '/pages/management/index/index',
+    })
+  },
+  clientEnd(){
+    wx.navigateTo({
+      url: '/pages/clientEnd/dynamic/dynamic',
+    })
   }
   
 })

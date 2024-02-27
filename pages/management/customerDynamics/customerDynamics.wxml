@@ -1,0 +1,34 @@
+<view class="main">
+	<view class="discuss" wx:for="{{[1,2,3]}}">
+		<view class="discus">
+			<view class="discuss1">
+				<view class="discuss1_1">
+					<image src="http://47.106.72.143:9000/tools/files/1750417969419718657/download" mode="" style="width: 80rpx;height: 80rpx;" />
+					<view class="discuss1_2">
+						<view class="discuss1_3">
+							<view class="discuss1_3_1">
+								Ella
+							</view>
+							<view class="head1_2">
+							  宝妈
+							</view>
+						</view>
+						<view class="discuss1_4">
+							艾尔高端月子会所
+						</view>
+					</view>
+				</view>
+				<view class="discuss1_5">
+					欧式豪华套房206
+				</view>
+			</view>
+			<view class="discuss2">
+				自从住进月子会所后真的省了不少的心，也可以好好休息了，刘姐对宝宝是真的很好，很感动也很开心。			</view>
+			<view class="discuss3">
+				<image src="http://47.106.72.143:9000/tools/files/1750418808385376258/download" mode="" class="discuss3_1" />
+				<image src="http://47.106.72.143:9000/tools/files/1750418808385376258/download" mode="" class="discuss3_1" />
+				<image src="http://47.106.72.143:9000/tools/files/1750418808385376258/download" mode="" class="discuss3_1" />
+			</view>
+		</view>
+	</view>
+</view>

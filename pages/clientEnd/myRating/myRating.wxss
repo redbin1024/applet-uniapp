@@ -1,0 +1,34 @@
+.main{
+	background: #F8F9F9;
+	padding: 20rpx 24rpx
+}
+.content{
+	padding: 24rpx 24rpx;
+	background: #ffff;
+	border-radius: 20rpx;
+}
+.title{
+	color: #333333;
+	font-size: 34rpx;
+}
+.img{
+	width: 90rpx;
+	height: 90rpx;
+	border-radius: 20rpx;
+}
+.head{
+	display: flex;
+	margin-top: 20rpx;
+}
+.head1{
+	margin-left: 12rpx;
+}
+.head1_1{
+	color: #333333;
+	font-size: 30rpx;
+}
+.head1_2{
+	color: #777777;
+	font-size: 28rpx;
+	margin-top: 8rpx;
+}

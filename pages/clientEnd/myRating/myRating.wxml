@@ -1,0 +1,18 @@
+<view class="main">
+	 <view class="content">
+		  <view class="title">
+				您对她满意吗？
+			</view>
+			<view class="head">
+				<image src="http://47.106.72.143:9000/tools/files/1746797585579446273/download" mode="" class="img"/>
+				<view class="head1">
+					<view class="head1_1">
+						刘宇婷
+					</view>
+					<view class="head1_2">
+						艾尔高端月子中心高级育婴师
+					</view>
+				</view>
+			</view>
+	 </view>
+</view>

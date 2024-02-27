@@ -30,7 +30,15 @@
     "pages/community/community",
     "pages/dynamic/dynamic",
     "pages/myMessage/myMessage",
-    "pages/myFavorite/myFavorite"
+    "pages/myFavorite/myFavorite",
+    "pages/management/index/index",
+    "pages/management/backlog/backlog",
+    "pages/management/complaint/complaint",
+    "pages/management/my/my",
+    "pages/management/staffDynamic/staffDynamic",
+    "pages/management/customerDynamics/customerDynamics",
+    "pages/clientEnd/dynamic/dynamic",
+    "pages/clientEnd/myRating/myRating"
   ],
   "window": {
     "backgroundTextStyle": "light",

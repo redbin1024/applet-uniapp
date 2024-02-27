@@ -1,0 +1,46 @@
+<view class="main">
+	<view class="headImg">
+		<view class="headTitle">
+			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Ellipse%204874%403x.png" mode="" style="width: 110rpx;height: 110rpx;" />
+			<view class="headTitle1">
+				<view class="name">
+					程文浩
+				</view>
+				<view class="time">
+					艾尔高端月子会所店长
+				</view>
+			</view>
+		</view>
+		<view class="status">
+			<view class="status1" wx:for="{{[1,2,3]}}">
+				<view>
+					<view class="figure">
+						199
+					</view>
+					<view class="statusName">
+						待处理 {{index}}
+					</view>
+				</view>
+				<view class="fgx" wx:if="{{index==0||index==1}}">
+				</view>
+			</view>
+		</view>
+		<view class="next">
+			<view class="next2" bindtap="staffDynamic">
+          <view class="next1">
+						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/%E5%8A%A8%E6%80%81%20%282%29%201%403x%20%281%29.png" mode="" style="width: 56rpx;height: 56rpx;"/>
+						<view class="nextName">员工动态</view>
+					</view>
+					 <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Iconly%EF%BC%8FLight%EF%BC%8FArrow%20-%20Right%202%403x.png" mode="" style="width: 40rpx;height: 40rpx;"/>
+			</view>
+			<view class="next2" id="next2">
+          <view class="next1">
+						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/%E5%8A%A8%E6%80%81-%E5%AE%A2%E6%88%B7%E5%8A%A8%E6%80%81%2812_12%29%201%403x.png" mode="" style="width: 56rpx;height: 56rpx;"/>
+						<view class="nextName">客户动态</view>
+					</view>
+					 <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Iconly%EF%BC%8FLight%EF%BC%8FArrow%20-%20Right%202%403x.png" mode="" style="width: 40rpx;height: 40rpx;"/>
+			</view>
+		</view>
+	</view>
+
+</view>

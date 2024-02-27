@@ -1,0 +1,103 @@
+.main {
+	background: #F8F9F9;
+}
+
+/*tab*/
+.tab-h {
+	height: 84rpx;
+	width: 100%;
+	box-sizing: border-box;
+	overflow: hidden;
+	line-height: 84rpx;
+	background: #F7F7F7;
+	font-size: 16px;
+	white-space: nowrap;
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 99;
+}
+
+.tab-item {
+	margin: 0 36rpx;
+	display: inline-block;
+	color: #777777;
+	font-size: 32rpx;
+}
+
+.tab-item.active {
+	color:#3F6FFF;
+	position: relative;
+	font-size: 32rpx;
+}
+
+.tab-item.active:after {
+	content: "";
+	display: block;
+	height: 8rpx;
+	width: 52rpx;
+	background: #4675F9;
+	position: absolute;
+	bottom: 5rpx;
+	left: 35rpx;
+	border-radius: 16rpx;
+}
+.tabcontent {
+	display: flex;
+}
+
+.tabcontent_1 {
+	margin-left: 20rpx;
+}
+
+/*列表*/
+.content {
+	padding: 30rpx 24rpx;
+	margin-top: 100rpx;
+}
+
+.content1 {
+	background: #ffffff;
+	padding: 24rpx 24rpx;
+	border-radius: 20rpx;
+	position: relative;
+	margin-bottom: 20rpx;
+}
+
+.contentTitle {
+	color: #333333;
+	font-size: 32rpx;
+}
+
+.contentTitle1 {
+	position: absolute;
+	right: 0;
+	top: 0;
+	background: #0BBD71;
+	color: #ffffff;
+	font-size: 28rpx;
+	padding: 14rpx 36rpx;
+	border-bottom-left-radius: 45rpx;
+	border-top-right-radius: 20rpx;
+}
+
+.fgx {
+	background: #EBEBEB;
+	height: 1rpx;
+	margin: 24rpx 0 20rpx 0;
+}
+
+.content2 {
+	overflow: hidden;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 1;
+	color: #333333;
+	font-size: 28rpx;
+}
+
+.content3 {
+	color: #333333;
+	font-size: 28rpx;
+	margin-top: 32rpx;
+}
