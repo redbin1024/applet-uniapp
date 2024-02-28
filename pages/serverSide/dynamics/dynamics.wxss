@@ -1,0 +1,31 @@
+.main{
+	padding: 20rpx 24rpx;
+}
+.head{
+	display: flex;
+	justify-content: space-between;
+}
+.cancel{
+	color: #333333;
+	font-size: 28rpx;
+}
+.publish{
+	width: 96rpx;
+	text-align: center;
+	height: 56rpx;
+	line-height: 56rpx;
+	background: #7E6DFC;
+	color: #ffffff;
+	border-radius: 10rpx;
+	font-size: 28rpx;
+}
+.textarea{
+	margin-top: 48rpx;
+}
+.uploading{
+	display: flex;
+	flex-wrap: wrap;
+}
+.uploadingImg{
+	margin-right: 20rpx;
+}

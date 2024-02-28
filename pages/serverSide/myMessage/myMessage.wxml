@@ -1,0 +1,38 @@
+<view class="main">
+	<view class="content">
+		 <view class="content1" wx:for="{{[1,2]}}" wx:key="index">
+			<view class="head">
+				<image src="http://47.106.72.143:9000/tools/files/1746797585579446273/download" mode="" class="img"/>
+				<view class="head1">
+						<view class="discuss1_3">
+							<view>
+								刘宇婷
+							</view>
+							<view class="head1_2">
+								<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/5b82ebb2-4d5c-43ae-83b8-f4621e4f3336.png" mode="" style="width: 40rpx;height: 34rpx;" class="head1Img" />
+								<view class="head1_3">高级育婴师</view>
+							</view>
+						</view>
+					<view class="head1_4">
+						12分钟前
+					</view>
+				</view>
+			</view>
+			<view class="comment2">
+				宝妈您好好休息就好！
+			</view>
+			<view class="comment">
+				<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/%E7%82%B9%E8%B5%9E%20%282%29%201%403x%20%282%29.png" mode="" style="width: 26rpx;height: 26rpx;"/>
+				<view class="comment1">
+					赞了您的动态
+				</view>
+			</view>
+			<view class="content2">
+				<image src="http://47.106.72.143:9000/tools/files/1750418332956823554/download" mode="" style="width: 140rpx;height: 140rpx;"/>
+				<view class="content2_3">
+				<text class="content2_1">Ella：</text> <text class="content2_2">自从住进月子会所后真...</text> 
+				</view>
+			</view>
+		 </view>
+	</view>
+</view>

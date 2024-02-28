@@ -38,7 +38,17 @@
     "pages/management/staffDynamic/staffDynamic",
     "pages/management/customerDynamics/customerDynamics",
     "pages/clientEnd/dynamic/dynamic",
-    "pages/clientEnd/myRating/myRating"
+    "pages/clientEnd/myRating/myRating",
+    "pages/clientEnd/myMessage/myMessage",
+    "pages/clientEnd/dynamics/dynamics",
+    "pages/clientEnd/my/my",
+    "pages/serverSide/dynamic/dynamic",
+    "pages/serverSide/my/my",
+    "pages/serverSide/dynamics/dynamics",
+    "pages/serverSide/myMessage/myMessage",
+    "pages/serverSide/historicalDynamics/historicalDynamics",
+    "pages/management/suiteDetails/suiteDetails",
+    "pages/nurseryTeamDetails/nurseryTeamDetails"
   ],
   "window": {
     "backgroundTextStyle": "light",

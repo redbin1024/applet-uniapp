@@ -62,5 +62,10 @@ Page({
    */
   onShareAppMessage() {
 
+  },
+  nurseryTeamDetails(){
+    wx.navigateTo({
+      url: '/pages/nurseryTeamDetails/nurseryTeamDetails',
+    })
   }
 })

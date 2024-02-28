@@ -122,3 +122,32 @@
 	display: flex;
 	align-items: center;
 }
+
+
+.discuss1_3{
+	display: flex;
+	font-size: 30rpx;
+	align-items: center;
+}
+.head1_2 {
+	display: flex;
+	position: relative;
+	margin-left: 16rpx;
+}
+
+.head1_3 {
+	background: #FFEECC;
+	padding: 0 8rpx 0 30rpx;
+	border-radius: 10rpx;
+	color: #FB4105;
+	font-size: 24rpx;
+	height: 34rpx;
+}
+.heaad1_4{
+	color: #FF6E00;
+}
+
+.head1Img {
+	position: absolute;
+	left: -10rpx;
+}

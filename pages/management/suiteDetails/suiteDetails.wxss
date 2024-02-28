@@ -1,0 +1,159 @@
+.main{
+	background: #F8F9F9;
+	padding: 20rpx 24rpx;
+}
+.head{
+	display: flex;
+	justify-content: space-between;
+}
+.headRigth{
+	width: 340rpx;
+	height: 340rpx;
+	background: #ffff;
+	border-radius: 20rpx;
+	padding: 24rpx 24rpx;
+}
+.suiteDetails{
+	margin-top: 20rpx;
+	padding: 24rpx 24rpx;
+	background: #ffff;
+	border-radius: 20rpx;
+}
+.suiteDetails1{
+	display: flex;
+	align-items: center;
+	margin-bottom: 42rpx;
+}
+.fgx{
+	width: 12rpx;
+	height: 36rpx;
+	background: #3F6FFF;
+	border-radius: 28rpx;
+}
+.title{
+	color: #000000;
+	font-size: 32rpx;
+	margin-left: 12rpx;
+}
+.list{
+	display: flex;
+	margin-bottom: 32rpx;
+}
+.title1{
+	color: #777777;
+	font-size: 28rpx;
+}
+.title2{
+	display: flex;
+	color: #333333;
+	font-size: 28rpx;
+	flex-wrap: wrap;
+	margin-left: 16rpx;
+}
+.title3{
+	background: #ffeded;
+	width: 76rpx;
+	height: 44rpx;
+	color: #F84343;
+	font-size: 28rpx;
+	text-align: center;
+	line-height: 44rpx;
+	border-radius: 6rpx;
+	margin-left: 16rpx;
+}
+
+
+.discuss{
+	background: #ffffff;
+	margin-bottom: 16rpx;
+	border-radius: 20rpx;
+}
+.discuss1{
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+.discuss1_1{
+	display: flex
+}
+.discuss1_2{
+	margin-left: 16rpx;
+}
+.discuss1_3{
+	color: hsla(26, 100%, 50%, 1);
+	font-size: 30rpx;
+	display: flex;
+}
+.discuss1_4{
+	font-size: 24rpx;
+	color: hsla(0, 0%, 67%, 1);
+	margin-top: 4rpx;
+}
+.discussName{
+	margin-left: 24rpx;
+}
+.discussTitle{
+	color: hsla(0, 0%, 47%, 1);
+	font-size: 24rpx;
+}
+.discuss2{
+	margin-top: 16rpx;
+	font-size: 28rpx;
+	color: #333333;
+	font-size: 28rpx;
+}
+.discuss2_1{
+	color: hsla(228, 25%, 48%, 1);
+}
+.discuss2_2{
+	color: hsla(0, 0%, 20%, 1);
+}
+.discuss3{
+	margin: 20rpx 0 24rpx 0;
+}
+.discuss3_1{
+	width: 200rpx;
+	height: 200rpx;
+	
+}
+.discuss3 image:nth-of-type(1){
+	margin-right: 20rpx;
+}
+.discuss3 image:nth-of-type(2){
+	margin-right: 20rpx;
+}
+.discuss1_5{
+	display: flex;
+	align-items: flex-end;
+	font-size: 24rpx;
+	color: #aaaaaa;
+}
+.head1_2 {
+	display: flex;
+	position: relative;
+	margin-left: 16rpx;
+}
+
+.head1_3 {
+	background: #FFEECC;
+	padding: 0 8rpx 0 30rpx;
+	border-radius: 10rpx;
+	color: #FB4105;
+	font-size: 24rpx;
+	height: 34rpx;
+}
+
+.head1Img {
+	position: absolute;
+	left: -10rpx;
+}
+.head1_4{
+	background: #7E6DFC;
+	color: #ffff;
+	font-size: 24rpx;
+	width: 72rpx;
+	height: 34rpx;
+	text-align: center;
+	line-height: 34rpx;
+	border-radius: 4rpx;
+}

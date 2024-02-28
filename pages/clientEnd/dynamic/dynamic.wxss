@@ -39,6 +39,7 @@
 	margin-top: 12px;
 	display: flex;
 	justify-content: space-between;
+	position: relative;
 }
 .dynamicTitle1_3_1{
 	font-size: 24rpx;
@@ -155,4 +156,39 @@
 .dynamic{
 	 color: #FFFFFF;
 	 font-size: 32rpx;
+}
+
+
+.like{
+	display: flex;
+	background: #4C4C4C;
+	width: 326rpx;
+	height: 72rpx;
+	align-items: center;
+	color: #ffffff;
+	font-size: 26rpx;
+	border-radius: 10rpx;
+	position: absolute;
+	top: -10rpx;
+	right: 50rpx;
+}
+.like1{
+	display: flex;
+	align-items: center;
+	width: 50%;
+	justify-content: center;
+}
+.like2{
+	display: flex;
+	align-items: center;
+	width: 50%;
+	justify-content: center;
+}
+.like1_1{
+	margin-left: 4rpx;
+}
+.fgxs{
+	width: 1rpx;
+	height: 40rpx;
+	background: #333333;
 }

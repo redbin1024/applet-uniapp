@@ -1,0 +1,106 @@
+<view class="main">
+	<view class="head">
+		<image src="http://47.106.72.143:9000/tools/files/1750418332956823554/download" mode="" style="width: 340rpx;height: 340rpx;border-radius: 10rpx;" />
+		<view class="headRigth">
+			<view class="suiteDetails1">
+				<view class="fgx">
+				</view>
+				<view class="title">
+					入住进度
+				</view>
+			</view>
+		</view>
+	</view>
+	<view class="suiteDetails">
+		<view class="suiteDetails1">
+			<view class="fgx">
+			</view>
+			<view class="title">
+				套房情况
+			</view>
+		</view>
+		<view class="list">
+			<view class="title1">
+				套房类型:
+			</view>
+			<view class="title2">
+				欧式豪华套房
+			</view>
+		</view>
+		<view class="list">
+			<view class="title1">
+				套房位置:
+			</view>
+			<view class="title2">
+				欧式豪华套房206
+			</view>
+		</view>
+		<view class="list">
+			<view class="title1">
+				入住人员:
+			</view>
+			<view class="title2">
+				刘妈妈
+			</view>
+		</view>
+		<view class="list">
+			<view class="title1">
+				套房服务:
+			</view>
+			<view class="title2">
+				刘宇婷、赵诗洁、秦昭慧、王沁轻、张丽玲
+			</view>
+		</view>
+		<view class="list">
+			<view class="title1">
+				套房情况:
+			</view>
+			<view class="title3">
+				极差
+			</view>
+		</view>
+	</view>
+	<view class="suiteDetails">
+		<view class="suiteDetails1">
+			<view class="fgx">
+			</view>
+			<view class="title">
+				套房动态
+			</view>
+		</view>
+		<view class="discuss" wx:for="{{[1,2,3]}}">
+			<view class="discus">
+				<view class="discuss1">
+					<view class="discuss1_1">
+						<image src="http://47.106.72.143:9000/tools/files/1750417969419718657/download" mode="" style="width: 80rpx;height: 80rpx;" />
+						<view class="discuss1_2">
+							<view class="discuss1_3">
+								<view>
+									刘宇婷
+								</view>
+								<view class="head1_2">
+									<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/5b82ebb2-4d5c-43ae-83b8-f4621e4f3336.png" mode="" style="width: 40rpx;height: 34rpx;" class="head1Img" />
+									<view class="head1_3">高级育婴师</view>
+								</view>
+								<view class="head1_4">
+									 宝妈
+								</view>
+							</view>
+							<view class="discuss1_4">
+								艾尔高端月子会所
+							</view>
+						</view>
+					</view>
+				</view>
+				<view class="discuss2">
+					知道宝妈最近可能心情低落，所以特地为宝妈准备了一份惊喜！希望小小的举动能为宝妈带去些许的欢愉，宝妈开心，宝宝就开心。
+				</view>
+				<view class="discuss3">
+					<image src="http://47.106.72.143:9000/tools/files/1750418808385376258/download" mode="" class="discuss3_1" />
+					<image src="http://47.106.72.143:9000/tools/files/1750418808385376258/download" mode="" class="discuss3_1" />
+					<image src="http://47.106.72.143:9000/tools/files/1750418808385376258/download" mode="" class="discuss3_1" />
+				</view>
+			</view>
+		</view>
+	</view>
+</view>

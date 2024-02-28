@@ -85,4 +85,9 @@ Page({
             currentIndex: e.currentTarget.dataset.index,
           })
       },
+      next(){
+        wx.navigateTo({
+          url: '/pages/management/suiteDetails/suiteDetails',
+        })
+      }
 })

@@ -5,7 +5,59 @@ Page({
    * 页面的初始数据
    */
   data: {
-
+    evaluateIndex:-1,
+    evaluateTitleIndex:-1,
+      list:[
+        {
+          img:'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/happy%403x%20%282%29.png',
+          img1:'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/happy%403x%20%281%29.png',
+          title:'满意'
+        },
+        {
+          img:'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Group%2048098032%403x%20%281%29.png',
+          img1:'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Group%2048098032%403x.png',
+          title:'一般'
+        },
+        {
+          img:'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Sad%403x%20%282%29.png',
+          img1:'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Sad%403x%20%281%29.png',
+          title:'不满意'
+        },
+      ],
+      listTitle:[
+        {
+          name:'细心',
+          check:false
+        },
+        {
+          name:'有责任感',
+          check:false
+        },
+        {
+          name:'做事靠谱',
+          check:false
+        },
+        {
+          name:'可信赖',
+          check:false
+        },
+        {
+          name:'耐心细致',
+          check:false
+        },
+        {
+          name:'热情友好',
+          check:false
+        },
+        {
+          name:'专业护理',
+          check:false
+        },
+        {
+          name:'情感支持',
+          check:false
+        }
+      ]
   },
 
   /**
@@ -62,5 +114,17 @@ Page({
    */
   onShareAppMessage() {
 
+  },
+  evaluate(e){
+    let index=e.currentTarget.dataset.index
+    this.setData({
+      evaluateIndex:index
+    })
+  },
+  evaluateTitle(e){
+    let index=e.currentTarget.dataset.index
+    this.setData({
+      [`listTitle[${index}].check`]: !this.data.listTitle[index].check
+    })
   }
 })

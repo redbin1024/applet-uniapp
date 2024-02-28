@@ -1,0 +1,194 @@
+.prosonal {
+  background: url(https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Rectangle%206595%403x.png) no-repeat;
+  background-size: 100% 678rpx;
+}
+.prosonal {
+  padding: 580rpx 24rpx 24rpx;
+}
+.head{
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+}
+.title{
+	color: #ffffff;
+	font-size: 34rpx;
+	margin-right: 12rpx;
+}
+
+.mains{
+	margin: 24rpx 24rpx 0 24rpx;
+}
+.dynamicTitle{
+	display: flex;
+}
+.dynamicTitle1{
+	margin-left: 20rpx;
+}
+.dynamicTitle1_1{
+	font-size:30rpx ;
+	color: #5B6799;
+	font-weight: bold;
+}
+.dynamicTitle1_2{
+	margin-top: 4rpx;
+	font-size: 28rpx;
+	color: #333333;
+}
+.dynamicTitle1_3{
+	margin-top: 12px;
+	display: flex;
+	justify-content: space-between;
+	position: relative;
+}
+.dynamicTitle1_3_1{
+	font-size: 24rpx;
+	color: #777777;
+}
+.fgx{
+	width: 100%;
+	height: 1rpx;
+	background: #EBEBEB;
+}
+.img_box {
+  margin-top: 20rpx;
+  padding-left: 4rpx;
+}
+.img_box .many_img {
+  display: flex;
+  justify-self: start;
+  flex-wrap: wrap;
+}
+.img_item.four {
+  width: 198rpx;
+  height: 198rpx;
+  margin-right: 16rpx;
+  margin-bottom: 16rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+.img_item.four image {
+  width: 100%;
+  height: 100%;
+}
+.img_item.four:nth-child(2n) {
+  margin-right: 30rpx;
+}
+.img_item.manys {
+  width: 186rpx;
+  height: 186rpx;
+  margin-right: 10rpx;
+  margin-bottom: 10rpx;
+  border-radius: 10rpx;
+  overflow: hidden;
+}
+.img_item.manys image {
+  width: 100%;
+  height: 100%;
+}
+.img_item.many{
+	width: 240rpx;
+  height: 240rpx;
+  margin-right: 10rpx;
+  margin-bottom: 10rpx;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.img_item.many image {
+  width: 100%;
+  height: 100%;
+}
+.img_item.many:nth-child(3n) {
+  margin-right: 0;
+}
+.message{
+	background: #EBEBEB;
+	border-radius: 4rpx;
+	font-size: 24rpx;
+	padding: 4rpx 8rpx;
+	margin: 15rpx 0 24rpx 0;
+}
+.messageName{
+	color: #5B6799;
+}
+.messageTitle{
+	color: #777777;
+}
+.discuss1_3{
+	display: flex;
+	color: #5B6799;
+	font-size: 30rpx;
+}
+.head1_2 {
+	display: flex;
+	position: relative;
+	margin-left: 16rpx;
+}
+
+.head1_3 {
+	background: #FFEECC;
+	padding: 0 8rpx 0 30rpx;
+	border-radius: 10rpx;
+	color: #FB4105;
+	font-size: 24rpx;
+	height: 34rpx;
+}
+
+.head1Img {
+	position: absolute;
+	left: -10rpx;
+}
+
+.dynamic{
+	background: #7E6DFC;
+	width: 198rpx;
+	height: 84rpx;
+	text-align: center;
+	line-height: 84rpx;
+	border-radius: 110rpx;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	position: fixed;
+	bottom: 100rpx;
+	left: 40%;
+}
+.dynamic{
+	 color: #FFFFFF;
+	 font-size: 32rpx;
+}
+
+
+.like{
+	display: flex;
+	background: #4C4C4C;
+	width: 326rpx;
+	height: 72rpx;
+	align-items: center;
+	color: #ffffff;
+	font-size: 26rpx;
+	border-radius: 10rpx;
+	position: absolute;
+	top: -10rpx;
+	right: 50rpx;
+}
+.like1{
+	display: flex;
+	align-items: center;
+	width: 50%;
+	justify-content: center;
+}
+.like2{
+	display: flex;
+	align-items: center;
+	width: 50%;
+	justify-content: center;
+}
+.like1_1{
+	margin-left: 4rpx;
+}
+.fgxs{
+	width: 1rpx;
+	height: 40rpx;
+	background: #333333;
+}

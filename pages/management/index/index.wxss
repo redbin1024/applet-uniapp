@@ -6,9 +6,12 @@
 .contentTab {
 	display: flex;
 	padding: 20rpx 24rpx;
-	margin-top: 10rpx;
 	justify-content: space-around;
 	background: #ffffff;
+	position: fixed;
+	top: 0;
+	z-index: 1000;
+	width: 100%;
 }
 
 .title-sel-selected {
@@ -49,12 +52,14 @@
 /*列表*/
 .content{
 	padding: 30rpx 24rpx;
+	margin-top: 88rpx;
 }
 .content1{
 	background: #ffffff;
 	padding: 24rpx 24rpx;
 	border-radius: 20rpx;
 	position: relative;
+	margin-bottom: 20rpx;
 }
 .contentTitle{
 	color: #333333;

@@ -14,5 +14,24 @@
 					</view>
 				</view>
 			</view>
+			<view class="evaluate">
+				<view wx:for="{{list}}" wx:key="index"  bindtap="evaluate" data-index="{{index}}" class="{{evaluateIndex==index?'evaluate1':'evaluateActia'}}"> 
+				<image src="{{evaluateIndex==index?item.img1:item.img}}" mode="" style="width: 50rpx;height: 50rpx;"/>
+					<view class="evaluate2">
+						{{item.title}}
+					</view>
+				</view>
+			</view>
+			<view class="evaluateTitle">
+				<view wx:for="{{listTitle}}" wx:key="index" class="{{item.check?'evaluateTitle1':'evaluateTitle2'}}" bindtap="evaluateTitle" data-index="{{index}}">
+					  {{item.name}}
+				</view>
+			</view>
+			<textarea value="" placeholder="来对他说点什么吧" class="textarea"/>
+	 </view>
+	 <view class="btn">
+		 <view class="add">
+			 提交
+		 </view>
 	 </view>
 </view>

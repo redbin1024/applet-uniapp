@@ -1,0 +1,19 @@
+<view class="main">
+	 <view class="title">
+		2023年
+	 </view>
+	 <view class="list" wx:for="{{[1,2,3]}}">
+		 <view class="title1">
+			1月16日
+		 </view>
+		 <image src="http://47.106.72.143:9000/tools/files/1750418332956823554/download" mode=""  class="img"/>
+		 <view class="title2">
+			 <view class="title3">
+				今天的月子早餐包括高蛋白的蛋、奶、粥，新鲜蔬菜和水果，滋补的汤品，以及坚果和干果。这些食物既营养丰富又清淡可口，充分考虑了新妈妈的身体恢复需求。
+			 </view>
+			 <view class="delBtn">
+				 删除
+			 </view>
+		 </view>
+	 </view>
+</view>
