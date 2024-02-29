@@ -11,7 +11,7 @@
 	height: 340rpx;
 	background: #ffff;
 	border-radius: 20rpx;
-	padding: 24rpx 24rpx;
+	position: relative;
 }
 .suiteDetails{
 	margin-top: 20rpx;
@@ -20,9 +20,14 @@
 	border-radius: 20rpx;
 }
 .suiteDetails1{
-	display: flex;
-	align-items: center;
 	margin-bottom: 42rpx;
+}
+.suiteDetails2{
+	display: flex;
+	width: 55%;
+	height: 80rpx;
+	align-items: center;
+	justify-content: center;
 }
 .fgx{
 	width: 12rpx;
@@ -157,3 +162,8 @@
 	line-height: 34rpx;
 	border-radius: 4rpx;
 }
+canvas{
+	height: 214rpx;
+	width:214rpx;
+ }
+
