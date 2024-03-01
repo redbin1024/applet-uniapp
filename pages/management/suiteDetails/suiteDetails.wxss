@@ -163,7 +163,8 @@
 	border-radius: 4rpx;
 }
 canvas{
-	height: 214rpx;
-	width:214rpx;
+	height: 314rpx;
+	width:314rpx;
+	margin-top: -40rpx;
  }
 

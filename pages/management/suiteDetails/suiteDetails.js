@@ -9,9 +9,9 @@ Page({
     conunt:28
   },
 
-  /**
+ /**
    * 生命周期函数--监听页面加载
-   */
+   */ 
   onLoad(options) {
     new wxCharts({
       animation: true,
@@ -26,7 +26,7 @@ Page({
       title: {
           name: this.data.sum+'/'+this.data.conunt+'天',
           color: '#7cb5ec',
-          fontSize: 20
+          fontSize: 15
       },
       series: [{
           name: '成交量1',
@@ -40,8 +40,8 @@ Page({
            color: '#EBEBEB',
       }],
       disablePieStroke: true,
-      width: 200,
-      height: 180,
+      width: 170,
+      height: 170,
       dataLabel: false,
       legend: false,
       padding: 0

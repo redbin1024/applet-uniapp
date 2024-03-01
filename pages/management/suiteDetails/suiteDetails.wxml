@@ -11,7 +11,7 @@
 					</view>
 				</view>
 				<view class="canv">
-				<canvas canvas-id="ringCanvas"></canvas>
+				<canvas canvas-id="ringCanvas" class=""></canvas>
 				</view>
 			</view>
 		</view>

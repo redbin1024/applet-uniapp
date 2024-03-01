@@ -20,11 +20,12 @@
 			</view>
 			<view class="fgx"></view>
 			<view class="contentTitle2">
-				<view>
-					<image src="http://47.106.72.143:9000/tools/files/1746801839337705474/download" mode="" style="width: 170rpx;height: 170rpx;border-radius: 10rpx;" />
-				</view>
 				<view class="contentTitle6">
-					<view class="contentTitle7">
+					<view>
+						<image src="http://47.106.72.143:9000/tools/files/1746801839337705474/download" mode="" style="width: 170rpx;height: 170rpx;border-radius: 10rpx;" />
+					</view>
+					<view class="contentTitle10">
+						<view class="contentTitle7">
 						<text class="contentTitle3">入住人员：</text><text class="contentTitle4">刘妈妈</text>
 					</view>
 					<view class="contentTitle8">
@@ -32,6 +33,15 @@
 					</view>
 					<view class="contentTitle9">
 						<text class="contentTitle3">房间情况：</text><text class="contentTitle5">良好</text>
+					</view>
+					</view>
+				</view>
+				<!-- <view class="canv">
+				<canvas canvas-id="ringCanvas"></canvas>
+				</view> -->
+				<view class="progress-box">
+					<view class="inside-per" style="width:{{conunt}}%">
+						{{conunt}}%
 					</view>
 				</view>
 			</view>

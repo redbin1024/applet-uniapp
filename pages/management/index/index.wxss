@@ -1,7 +1,8 @@
-.main{
+.main {
 	background: #F8F9F9;
 	height: 100vh;
 }
+
 /*tab*/
 .contentTab {
 	display: flex;
@@ -43,29 +44,35 @@
 	height: 56rpx;
 	margin-right: 36rpx;
 }
-.tabcontent{
+
+.tabcontent {
 	display: flex;
 }
-.tabcontent_1{
+
+.tabcontent_1 {
 	margin-left: 20rpx;
 }
+
 /*列表*/
-.content{
+.content {
 	padding: 30rpx 24rpx;
 	margin-top: 88rpx;
 }
-.content1{
+
+.content1 {
 	background: #ffffff;
 	padding: 24rpx 24rpx;
 	border-radius: 20rpx;
 	position: relative;
 	margin-bottom: 20rpx;
 }
-.contentTitle{
+
+.contentTitle {
 	color: #333333;
 	font-size: 32rpx;
 }
-.contentTitle1{
+
+.contentTitle1 {
 	position: absolute;
 	right: 0;
 	top: 0;
@@ -76,34 +83,69 @@
 	border-bottom-left-radius: 45rpx;
 	border-top-right-radius: 20rpx;
 }
-.fgx{
+
+.fgx {
 	background: #EBEBEB;
 	height: 1rpx;
 	margin: 24rpx 0 20rpx 0;
 }
-.contentTitle2{
+
+.contentTitle2 {
 	display: flex;
+	justify-content: space-between;
+	align-items: center;
 }
-.contentTitle6{
+
+.contentTitle6 {
+	display: flex;
 	font-size: 28rpx;
+}
+.contentTitle10{
 	margin-left: 20rpx;
 }
-.contentTitle3{
+
+.contentTitle3 {
 	color: #777777;
 }
-.contentTitle4{
-color: #333333;
+
+.contentTitle4 {
+	color: #333333;
 }
-.contentTitle5{
+
+.contentTitle5 {
 	color: #0BBD71;
 }
-.contentTitle8{
+
+.contentTitle8 {
 	margin-top: 30rpx;
 }
-.contentTitle9{
+
+.contentTitle9 {
 	margin-top: 30rpx;
 }
 
+.canv {
+	width: 154rpx;
+	height: 154rpx;
+}
 
-
-
+canvas {
+	height: 260rpx;
+	width: 260rpx;
+	margin-top: -80rpx;
+}
+.progress-box{
+	width: 204rpx;
+	height: 40rpx;
+	border-radius: 100rpx;
+	text-align: center;
+	line-height: 40rpx;
+	color: #ffffff;
+	background: #EBEBEB;
+}
+.progress-box .inside-per{
+	height:  40rpx;
+	border-top-left-radius: 70rpx;
+	border-bottom-left-radius: 70rpx;
+	background: #0BBD71;
+}
