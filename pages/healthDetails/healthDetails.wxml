@@ -1,0 +1,145 @@
+<view class="main">
+	<view class="head">
+		<view class="title">
+			<view>
+				<image src="http://47.106.72.143:9000/tools/files/1750419409114566657/download" mode="" style="width: 30rpx;height:30rpx ;" />
+			</view>
+			<view class="title1">
+				艾尔高端月子会所
+			</view>
+		</view>
+		<view class="salesVolume">
+			年售300+
+		</view>
+	</view>
+
+	<!-- <view class="name">
+		月子膳食28天(产后院外月子专用)
+	</view> -->
+	<!-- <view class="title2">
+		<view class="title2_1">
+			<view>
+				补中益气
+			</view>
+			<view class="fgx">
+			</view>
+			<view>
+				补肾益精
+			</view>
+		</view>
+		<view>
+			年售300+
+		</view>
+	</view> -->
+
+	<view class="img">
+		<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/ed0282c9-8872-471d-88f0-3214f2e91bc2.jpg" mode="" style="width: 100%;height: 414rpx;" />
+	</view>
+	<view class="title5">
+		28天月嫂到家
+	</view>
+	<view class="title6">
+		我们的月嫂具备丰富的育儿经验和专业知识，能够提供全方位的照顾，包括喂养、换尿布、安抚哭闹等。此外，我们还将为您提供专业的月子护理，确保您在产后恢复期间得到精心照顾。
+	</view>
+	<view class="evaluate">
+		<view class="evaluateName">
+			评价
+		</view>
+		<image src="http://47.106.72.143:9000/tools/files/1750418127779860482/download" mode="" style="width: 200rpx;height: 40rpx;" />
+		<view class="evaluateScore">
+			100%
+		</view>
+	</view>
+	<view class="detailsTitle">
+		购买详情
+	</view>
+	<view class="details">
+		<view class="details1">
+			<view class="vegetableName">
+				26天月嫂到家
+			</view>
+			<view class="price">
+				<view>
+					一次
+				</view>
+				<view class="fgx">
+				</view>
+				<view>
+					26天
+				</view>
+			</view>
+		</view>
+		<view class="detailsContents">
+			<view class="detailsContent">
+				<view class="detailsContent_1">
+					购买分类
+				</view>
+				<view class="detailsContent_2">
+					月嫂到家服务
+				</view>
+			</view>
+			<view class="detailsContent">
+				<view class="detailsContent_1">
+					使用次数
+				</view>
+				<view class="detailsContent_2">
+					1次
+				</view>
+			</view>
+		</view>
+	</view>
+	<view class="fgxs">
+	</view>
+	<!-- <view class="title3">
+		服务方式
+	</view>
+	<view class="title3" id="title3">
+		五公里内免费送上门
+	</view>
+	<view class="fgxs">
+	</view> -->
+	<!-- <view class="priceShow">
+		<view>
+		</view>
+		<view>
+			<text class="priceTitle">总价</text><text class="priceTitle1">8500元</text>
+		</view>
+	</view> -->
+	<view class="priceShow">
+		<view>
+		</view>
+		<view>
+			<text class="priceTitle">服务方式</text><text class="priceTitle1">可上门</text>
+		</view>
+	</view>
+	<view class="image-text">
+		<view class="leftFgx">
+		</view>
+		<view class="charactersTitle">
+			图文详情
+		</view>
+		<view class="rightFgx">
+		</view>
+	</view>
+	<view class="textImg">
+		<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/ed0282c9-8872-471d-88f0-3214f2e91bc2.jpg" mode="" style="width: 100%;" />
+	</view>
+</view>
+<view class="blank"></view>
+<!-- <view class="bottom">
+	<view class="bottomLeft1">
+		<text>￥</text><text class="bottomLeft2">8500</text>
+	</view>
+	<view class="bottomRight">
+		<view class="bottomRigh3">
+			<image src="http://47.106.72.143:9000/tools/files/1750417372930969602/download" mode="" style="width: 48rpx;height: 48rpx;" />
+			<view class="bottomRight2">
+				咨询
+			</view>
+		</view>
+		<view class="bottomRight1">
+			立即抢购
+		</view>
+	</view>
+</view> -->
+<bottom></bottom>

@@ -48,7 +48,11 @@
     "pages/serverSide/myMessage/myMessage",
     "pages/serverSide/historicalDynamics/historicalDynamics",
     "pages/management/suiteDetails/suiteDetails",
-    "pages/nurseryTeamDetails/nurseryTeamDetails"
+    "pages/nurseryTeamDetails/nurseryTeamDetails",
+    "pages/healthDetails/healthDetails",
+    "pages/myOrder/myOrder",
+    "pages/orderDetails/orderDetails",
+    "pages/evaluate/evaluate"
   ],
   "window": {
     "backgroundTextStyle": "light",

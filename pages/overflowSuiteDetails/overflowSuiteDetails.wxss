@@ -37,6 +37,11 @@
 .blank{
 	height: 150rpx;
 }
+.logFacility{
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
 
 
 .facilityImg{
@@ -170,4 +175,19 @@ background: #ECE8FF;
 .facilityText view{
 	width: 33%;
 	padding: 12rpx 0 ;
+}
+
+
+.headText7{
+	text-align: right;
+	margin-bottom: 16rpx;
+}
+.headText7_1{
+	color: #333333;
+	font-size: 28rpx;
+	margin-right: 40rpx;
+}
+.headText7_2{
+	color: #FF7A00;
+	font-size: 34rpx;
 }

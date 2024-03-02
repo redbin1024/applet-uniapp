@@ -1,0 +1,61 @@
+<view class="contentTab">
+	<view class="{{index == currentIndex ? 'title-sel-selected' : 'title-sel'}}" wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick">
+		{{item.name}}
+		<hr class="line-style" />
+	</view>
+</view>
+<view class="main">
+	<view class="content" bindtap="orderDetails">
+	<view class="head">
+		<view class="title">
+			<image src="http://47.106.72.143:9000/tools/files/1750419409114566657/download" mode="" style="width: 30rpx;height:30rpx ;" />
+			<view class="title1">
+				艾尔高端月子会所
+			</view>
+		</view>
+		<view class="status">
+			已退款
+		</view>
+	</view>
+	
+		<view class="content1">
+			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240127/2e4ee7d2-f1f3-4cfe-b3ed-f8b907432519.png" mode="" style="width: 160rpx;height: 160rpx;" />
+			<view class="content2">
+				<view class="content1_1">
+					<view class="contentTitle1">
+						月子膳食试吃
+					</view>
+					<view class="contentTitle1">
+						￥99
+					</view>
+				</view>
+				<view class="contetn1_2">
+					<view class="content1_3">
+						<view class="contentTitle3">
+							补中益气
+						</view>
+						<view class="fgx">
+						</view>
+						<view class="contentTitle4">
+							补肾益精
+						</view>
+					</view>
+					<view class="contentTitle5">
+						X1
+					</view>
+				</view>
+			</view>
+		</view>
+		<view class="btn">
+			<view class="refund" wx:if="{{currentIndex==1}}">
+				退款
+			</view>
+			<view class="use" wx:if="{{currentIndex==1}}">
+				使用
+			</view>
+			<view class="evaluate" wx:if="{{currentIndex==2}}" bindtap="evaluate">
+				评价
+			</view>
+		</view>
+	</view>
+</view>

@@ -76,6 +76,30 @@
 			</view>
 		</view>
 		<view class="title1">
+			膳食套餐
+		</view>
+		<view class="food" wx:for="{{[1,2,3]}}">
+			<view>
+				<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240127/2e4ee7d2-f1f3-4cfe-b3ed-f8b907432519.png" mode="" style="width: 200rpx;height: 200rpx;border-radius: 10rpx;"/>
+			</view>
+			<view class="food2">
+				<view class="foodTitle2">
+					月子膳食28天
+				</view>
+				<view class="foodTitle">
+					<view class="foodTitle1">补中益气</view><view class="fgx"></view><view class="foodTitle1">补肾益精</view>
+				</view>
+				<view class="price">
+					<view class="price1">
+						￥18500
+					</view>
+					<view class="priceBtn" bindtap="priceBtn">
+						咨询
+					</view>
+				</view>
+			</view>
+		</view>
+		<view class="title1">
 			资历证书
 		</view>
 		<view class="contentTabs">

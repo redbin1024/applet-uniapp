@@ -75,6 +75,16 @@
 			</view>
 		</view>
 	</view>
+	<view class="fgxs">
+	</view>
+	<view class="title3">
+		服务方式
+	</view>
+	<view class="title3" id="title3">
+		五公里内免费送上门
+	</view>
+	<view class="fgxs">
+	</view>
 	<view class="priceShow">
 		<view>
 		</view>
@@ -82,16 +92,18 @@
 			<text class="priceTitle">总价</text><text class="priceTitle1">8500元</text>
 		</view>
 	</view>
-	<view class="fgxs">
+	<view class="image-text">
+		<view class="leftFgx">
+		</view>
+		<view class="charactersTitle">
+			图文详情
+		</view>
+		<view class="rightFgx">
+		</view>
 	</view>
-	<view class="title3">
-		服务方式
-	</view>
-	<view class="title3" id="title3">
-		送货到家
-	</view>
-	<view class="fgxs">
-	</view>
+	 <view class="textImg">
+		 <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/ed0282c9-8872-471d-88f0-3214f2e91bc2.jpg" mode="" style="width: 100%;" />
+	 </view>
 </view>
 <view class="blank"></view>
 <!-- <view class="bottom">

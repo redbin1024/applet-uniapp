@@ -204,3 +204,18 @@
 .blank{
   height: 150rpx;
 }
+
+.introductory1_1{
+	color: #2B3151;
+	font-size: 22rpx;
+}
+.introductory1_2{
+	color: #FF7A00;
+	font-size: 32rpx;
+	margin-left: 4rpx;
+}
+.introductory1_3{
+	color: #2B3151;
+	font-size: 22rpx;
+	margin-left: 4rpx;
+}

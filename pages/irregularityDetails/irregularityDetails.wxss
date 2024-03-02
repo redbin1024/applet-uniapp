@@ -175,3 +175,26 @@
 .blank{
 	height:280rpx;
 }
+.image-text{
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.leftFgx{
+	width: 40rpx;
+	height: 2rpx;
+	background: #EBEBEB;
+}
+.rightFgx{
+	width: 40rpx;
+	height: 2rpx;
+	background: #EBEBEB;
+}
+.charactersTitle{
+	color: #333333;
+	font-size: 28rpx;
+	margin: 0 20rpx;
+}
+.textImg{
+	margin-top: 20rpx;
+}

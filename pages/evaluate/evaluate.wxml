@@ -1,0 +1,45 @@
+<view class="main">
+	<view class="content">
+		<view class="title">
+			您对商品满意吗？
+		</view>
+		<view class="content1">
+			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240127/2e4ee7d2-f1f3-4cfe-b3ed-f8b907432519.png" mode="" style="width: 90rpx;height: 90rpx;" />
+			<view class="content1_1">
+				<view class="content1_2">
+					[舒缓按摩]产后肩颈调理
+				</view>
+				<view class="content1_3">
+					<view class="contentTitle3">
+						天然精油
+					</view>
+					<view class="fgx">
+					</view>
+					<view class="contentTitle4">
+						专业按摩师
+					</view>
+				</view>
+			</view>
+		</view>
+		<view class="star-pos">
+			<view class="starTitle">
+				总体
+			</view>
+			<image class='stars' bindtap="changeColor" data-index='0' data-no="{{item}}" wx:for="{{stardata}}" src="{{flag[0]>=item? 'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Star%201%403x%20%283%29.png':'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Star%201%403x%20%282%29.png'}}" />
+			<view style='margin-left: 30rpx;'>{{startext[0]}}</view>
+		</view>
+		<view class="tabList">
+			<view wx:for="{{tabList}}" wx:key="index" class="tab {{item.check?'active':''}}" bindtap="tab" data-index="{{index}}">
+				{{item.name}}
+			</view>
+		</view>
+		<view class="content2">
+			<textarea value="告诉商家，激励我们做的更好" style="color: #AAAAAA;" />
+		</view>
+	</view>
+	<view class="adds">
+		<view class="add">
+			提交
+		</view>
+	</view>
+</view>

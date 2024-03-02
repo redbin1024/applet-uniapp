@@ -1,46 +1,85 @@
+<view class="contentTab">
+	<view class="{{index == currentIndex ? 'title-sel-selected' : 'title-sel'}}" wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick">
+		{{item.name}}
+		<hr class="line-style" />
+	</view>
+</view>
 <view class="main">
-	<view class="title">
+
+	<!-- <view class="title">
 		界面收藏
-	</view>
-	<view class="content" wx:for="{{Interface}}" wx:key="index" >
-	<view class="content_2">
-		<image src="http://47.106.72.143:9000/tools/files/1750419034328338434/download" mode="" style="width: 140rpx;height: 140rpx;"/>
-		<view class="content_1">
-			<view class="contentTitle1">月子套房</view>
-			<view class="contentTitle2">套房</view>
-			<view class="contentTitle3">收藏时间：2023年12月21日</view>
+	</view> -->
+	<view wx:if="{{currentIndex==0}}">
+	<view class="content" wx:for="{{Interface}}" wx:key="index">
+		<view class="content_2">
+			<image src="http://47.106.72.143:9000/tools/files/1750419034328338434/download" mode="" style="width: 140rpx;height: 140rpx;" />
+			<view class="content_1">
+				<view class="contentTitle1">月子套房</view>
+				<view class="contentTitle2">套房</view>
+				<view class="contentTitle3">收藏时间：2023年12月21日</view>
+			</view>
 		</view>
-	</view>
-		<image src="http://47.106.72.143:9000/tools/files/1746776094880591873/download" mode="" style="width: 8rpx;height: 18rpx;"/>
+		<image src="http://47.106.72.143:9000/tools/files/1746776094880591873/download" mode="" style="width: 8rpx;height: 18rpx;" />
 	</view>
 	<view class="facility1" bindtap="logFacility">
-			<view class="text3">{{showFacility?'收起':'展开'}}</view>
-			<image src="{{showFacility?'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240127/80aa2ca5-069f-477b-91a0-de6f9da90750.png':'http://47.106.72.143:9000/tools/files/1746799119402864642/download'}}" mode="" style="width: 24rpx; height: 12rpx;"  class="facilityImg"/>
-		</view>
-	<view class="title1">
+		<view class="text3">{{showFacility?'收起':'展开'}}</view>
+		<image src="{{showFacility?'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240127/80aa2ca5-069f-477b-91a0-de6f9da90750.png':'http://47.106.72.143:9000/tools/files/1746799119402864642/download'}}" mode="" style="width: 24rpx; height: 12rpx;" class="facilityImg" />
+	</view>
+</view>
+	<!-- <view class="title1">
 		动态收藏
-	</view>
+	</view> -->
+	<view wx:if="{{currentIndex==1}}">
 	<view class="content" wx:for="{{[1,2,3]}}" wx:key="index">
-	<view class="content2">
-		<image src="http://47.106.72.143:9000/tools/files/1750419034328338434/download" mode="" style="width: 190rpx;height: 190rpx;"/>
-		<view class="content2_1">
-			<view class="contentTitle2_1">
-			  <image src="http://47.106.72.143:9000/tools/files/1750417822270951425/download" mode="" style="width: 36rpx;height: 36rpx;"/>
-				<view class="contentTitle2_4">
-					刘宇婷
+		<view class="content2">
+			<image src="http://47.106.72.143:9000/tools/files/1750419034328338434/download" mode="" style="width: 190rpx;height: 190rpx;" />
+			<view class="content2_1">
+				<view class="contentTitle2_1">
+					<image src="http://47.106.72.143:9000/tools/files/1750417822270951425/download" mode="" style="width: 36rpx;height: 36rpx;" />
+					<view class="contentTitle2_4">
+						刘宇婷
+					</view>
+				</view>
+				<view class="contentTitle2_2">
+					<view class="contentTitle2_6">
+						宝妈社区
+					</view>
+					<view class="contentTitle2_6">
+						高级育婴师
+					</view>
+				</view>
+				<view class="contentTitle2_3">知道宝妈最近可能心情低落，所以特地为宝妈准备了一份惊喜！希望小小的举动能为宝妈带去些许的欢愉，宝妈开心，宝宝就开心。</view>
+			</view>
+		</view>
+		<image src="http://47.106.72.143:9000/tools/files/1746776094880591873/download" mode="" style="width: 8rpx;height: 18rpx;" />
+	</view>
+</view>
+<view wx:if="{{currentIndex==2}}">
+	<view class="topic" wx:for="{{[1,2,3,4]}}">
+		<view class="topic1">
+			<image src="http://47.106.72.143:9000/tools/files/1750419034328338434/download" mode="" class="topicImg" />
+			<view class="topic2">
+				<view class="topic1Text1">
+					<text class="topic1Text1_1">#</text><text class="topic1Text1_2">月子中心的美好时刻</text>
+				</view>
+				<view class="topic1Text2">
+					<text class="topic1Text2_1">简介：</text><text class="topic1Text2_2">每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经 历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。</text>
+				</view>
+				<view class="topic1Text3">
+					<view class="topic1Text3_2">
+							<image wx:for="{{imgList}}" wx:key="index" src="{{item.img}}" class="topic1Text3topic1Text3" style='transform:translateX({{-index*20}}rpx)'>
+							</image>
+						<text class="topic1Text3_1">99+人参与</text>
+					</view>
+					<!-- <view class="participation">
+						参与
+					</view> -->
 				</view>
 			</view>
-			<view class="contentTitle2_2" >
-				<view class="contentTitle2_6">
-					宝妈社区
-				</view>
-				<view class="contentTitle2_6">
-					高级育婴师
-				</view>
-			</view>
-			<view class="contentTitle2_3">知道宝妈最近可能心情低落，所以特地为宝妈准备了一份惊喜！希望小小的举动能为宝妈带去些许的欢愉，宝妈开心，宝宝就开心。</view>
+			<!-- <view class="title">
+				热门
+			</view> -->
 		</view>
 	</view>
-		<image src="http://47.106.72.143:9000/tools/files/1746776094880591873/download" mode="" style="width: 8rpx;height: 18rpx;"/>
-	</view>
+</view>
 </view>

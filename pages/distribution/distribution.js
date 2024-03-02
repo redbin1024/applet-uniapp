@@ -67,5 +67,10 @@ Page({
     wx.navigateTo({
       url: '/pages/irregularityDetails/irregularityDetails',
     })
+  },
+  consult(){
+    wx.navigateTo({
+      url: '/pages/healthDetails/healthDetails',
+    })
   }
 })

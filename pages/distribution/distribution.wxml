@@ -1,5 +1,5 @@
 <view class="main">
-	<view class="packageText">
+	<!-- <view class="packageText">
 		<view class="packageText1">月子餐</view>
 		<view class="packageText2">
 			<view class="more">更多</view>
@@ -7,8 +7,8 @@
 				<image src="http://47.106.72.143:9000/tools/files/1746776094880591873/download"></image>
 			</view>
 		</view>
-	</view>
-	<view class="postpartums">
+	</view> -->
+	<!-- <view class="postpartums">
 		<view class="postpartum" bindtap="postpartum">
 			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240127/058f0bca-8fdf-42d3-8e73-1b37439277e9.png" mode="" style="width: 340rpx;height: 340rpx;"/>
 			<view class="postpartum1">
@@ -65,8 +65,8 @@
 				</view>
 			</view>
 		</view>
-	</view>
-	<view class="packageText" id="packageText">
+	</view> -->
+	<!-- <view class="packageText" id="packageText">
 		<view class="packageText1">上门月嫂</view>
 		<view class="packageText2">
 			<view class="more">更多</view>
@@ -74,7 +74,7 @@
 				<image src="http://47.106.72.143:9000/tools/files/1746776094880591873/download"></image>
 			</view>
 		</view>
-	</view>
+	</view> -->
 	<view class="postpartumDoula">
 	 <view class="postpartumDoula3">
 		<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240127/1359360c-966d-4906-9c7f-9277ee28a672.png" mode="" style="width: 184rpx;height: 254rpx;" class="postpartumDoulaImg"/>
@@ -88,7 +88,7 @@
 			 </view>
 			 <view class="postpartumDoula2">
 				 <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240127/909c4ac1-efa0-498d-b43b-eed4b50dd8b9.png" mode="" style="width: 200rpx;height: 40rpx;"/>
-				 <view class="postpartumDoula2_1">
+				 <view class="postpartumDoula2_1" bindtap="consult">
 					 咨询
 				 </view>
 			 </view>
@@ -107,7 +107,7 @@
 			 </view>
 			 <view class="postpartumDoula2">
 				 <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240127/909c4ac1-efa0-498d-b43b-eed4b50dd8b9.png" mode="" style="width: 200rpx;height: 40rpx;"/>
-				 <view class="postpartumDoula2_1">
+				 <view class="postpartumDoula2_1" bindtap="consult">
 					 咨询
 				 </view>
 			 </view>

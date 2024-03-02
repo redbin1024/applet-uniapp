@@ -2,6 +2,6 @@
   "usingComponents": {
     "bottom":"../../components/bottom/bottom"
   },
-  "navigationBarTitleText": "参康详情"
+  "navigationBarTitleText": "膳食"
 
 }

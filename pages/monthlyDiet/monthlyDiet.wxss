@@ -132,3 +132,55 @@
   background-color: rgba(0, 0, 0, 0.4);
   color: #fff;
 }
+/*膳食套餐*/
+.food{
+	background: #ffffff;
+	padding: 24rpx 24rpx;
+	border-radius: 20rpx;
+	display: flex;
+	margin-bottom: 20rpx;
+	height: 200rpx;
+}
+.foodTitle{
+	display: flex;
+	align-items: center;
+	margin-top: 16rpx;
+}
+.foodTitle1{
+	color: #AAAAAA;
+	font-size: 24rpx;
+}
+.foodTitle2{
+	font-size: 30rpx;
+	color: #333333;
+}
+.fgx{
+	width: 2rpx;
+	height: 20rpx;
+	background: #EBEBEB;
+	margin: 0 8rpx;
+}
+.food2{
+	margin-left: 24rpx;
+	width: 430rpx;
+	text-align-last: auto;
+}
+.price{
+	display: flex;
+	justify-content:space-between;
+	margin-top: 22rpx;
+}
+.price1{
+	color: #FF7A00;
+	font-size: 32rpx;
+}
+.priceBtn{
+	border-radius: 54rpx;
+	width: 136rpx;
+	height: 56rpx;
+	text-align: center;
+	line-height: 56rpx;
+	background: #7E6DFC;
+	color: #FFFFFF;
+	font-size: 28rpx;
+}

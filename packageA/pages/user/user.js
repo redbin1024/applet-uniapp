@@ -125,6 +125,11 @@ Page({
     wx.navigateTo({
       url: '/pages/clientEnd/dynamic/dynamic',
     })
+  },
+  myOrder(){//我的订单
+    wx.navigateTo({
+      url: '/pages/myOrder/myOrder',
+    })
   }
   
 })

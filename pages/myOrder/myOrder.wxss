@@ -1,0 +1,127 @@
+/*tab*/
+.contentTab{
+	display: flex;
+	justify-content: space-around;
+	align-items: center;
+	background: #ffffff;
+	padding: 20rpx 0 4rpx 0;
+}
+.title-sel {
+  color: #AAAAAA;
+  font-size: 32rpx;
+  display: flex;
+  flex-direction: column;
+	align-items: center;
+	font-weight: bold;
+	height: 56rpx;
+}
+.title-sel-selected{
+ color: #7E6DFC;
+ font-size: 32rpx;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ font-weight: bold;
+}
+.title-sel-selected .line-style{
+ background: #7E6DFC;
+ height: 6rpx;
+ width: 40rpx;
+ position: relative;
+ margin-top: 10rpx;
+ border-radius: 20rpx;
+}
+
+.main{
+	background: #F8F9F9;
+	padding: 20rpx 24rpx;
+}
+.content{
+	background: #ffffff;
+	padding: 24rpx 24rpx;
+	border-radius: 20rpx;
+}
+.title{
+	display: flex;
+	align-items: center;
+}
+.title1{
+	color: #333333;
+	font-size: 24rpx;
+	margin-left: 8rpx;
+}
+.content1{
+	display: flex;
+	margin-top: 20rpx;
+}
+.content2{
+	margin-left: 16rpx;
+	width: 478rpx;
+}
+.content1_1{
+	display: flex;
+	justify-content: space-between;
+}
+.contetn1_2{
+	display: flex;
+	justify-content: space-between;
+	margin-top: 16rpx;
+}
+.content1_3{
+	display: flex;
+}
+.contentTitle1{
+	color: #333333;
+	font-size: 30rpx;
+}
+.content1_3{
+	color: #AAAAAA;
+	font-size: 24rpx;
+}
+.contentTitle5{
+	color: #AAAAAA;
+	font-size: 28rpx;
+}
+.head{
+	display: flex;
+	justify-content: space-between;
+	color: #AAAAAA;
+	font-size: 24rpx;
+}
+.btn{
+	display: flex;
+	justify-content: flex-end;
+	margin-top: 12rpx;
+}
+.refund{
+	width: 120rpx;
+	height: 64rpx;
+	line-height: 64rpx;
+	text-align: center;
+	border: 2rpx solid #EBEBEB;
+	border-radius: 8rpx;
+	color: #333333;
+	font-size: 28rpx;
+}
+.use{
+	width: 120rpx;
+	height: 64rpx;
+	line-height: 64rpx;
+	text-align: center;
+	background: #7E6DFC;
+	border-radius: 8rpx;
+	color: #ffffff;
+	font-size: 28rpx;
+	margin-left: 32rpx;
+}
+.evaluate{
+	width: 120rpx;
+	height: 64rpx;
+	line-height: 64rpx;
+	text-align: center;
+	border: 2rpx solid #EBEBEB;
+	border-radius: 52rpx;
+	color: #333333;
+	font-size: 28rpx;
+	margin-left: 32rpx;
+}

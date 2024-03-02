@@ -118,6 +118,19 @@
 	height: 1rpx;
 	background: #EBEBEB;
 }
+.headText7{
+	text-align: right;
+	margin-bottom: 16rpx;
+}
+.headText7_1{
+	color: #333333;
+	font-size: 28rpx;
+	margin-right: 40rpx;
+}
+.headText7_2{
+	color: #FF7A00;
+	font-size: 34rpx;
+}
 /*门店地址*/
 .bottom{
 	background: #ffffff;

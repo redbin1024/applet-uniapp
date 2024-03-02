@@ -99,3 +99,141 @@
 	color: #5B6799;
 	font-size: 24rpx;
 }
+/*tab*/
+.contentTab{
+	display: flex;
+	justify-content: space-around;
+	align-items: center;
+	background: #ffffff;
+	padding: 20rpx 0 4rpx 0;
+}
+.title-sel {
+  color: #333333;
+  font-size: 32rpx;
+  display: flex;
+  flex-direction: column;
+	align-items: center;
+	font-weight: bold;
+	height: 56rpx;
+}
+.title-sel-selected{
+ color: #7E6DFC;
+ font-size: 32rpx;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ font-weight: bold;
+}
+.title-sel-selected .line-style{
+ background: #7E6DFC;
+ height: 6rpx;
+ width: 40rpx;
+ position: relative;
+ margin-top: 10rpx;
+ border-radius: 20rpx;
+}
+/*话题*/
+.topic {
+	background: #ffffff;
+	border-radius: 20rpx;
+	padding: 16rpx 0;
+	position: relative;
+	margin-bottom: 20rpx;
+}
+
+.topic1 {
+	width: 96%;
+	display: flex;
+	align-items: flex-end;
+	margin: 0rpx auto;
+}
+.topic1Text1{
+	margin-bottom: 12rpx;
+	height: 42rpx;
+}
+.topic1Text1_1 {
+	color: hsla(247, 96%, 71%, 1);
+	font-size: 30rpx;
+	font-weight: bold;
+}
+
+.topic1Text1_2 {
+	color: hsla(0, 0%, 20%, 1);
+	font-size: 30rpx;
+}
+
+.topic1Text2 {
+	margin-right: 30rpx;
+	overflow: hidden;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	margin-bottom: 38rpx;
+	height: 68rpx;
+}
+
+.topicImg{
+	width:30%;
+	height: 200rpx;
+}
+.topic2{
+	width: 68%;
+	margin-left: 2%;
+}
+.topic1Text2{
+	line-height: 30rpx;
+}
+.topic1Text2_1 {
+	color: hsla(0, 0%, 20%, 1);
+	font-size: 24rpx;
+}
+
+.topic1Text2_2 {
+	color: hsla(0, 0%, 47%, 1);
+	font-size: 24rpx;
+}
+
+.topic1Text3 {
+	display: flex;
+	justify-content: space-between;
+	margin-right: 12rpx;
+}
+
+.topic1Text3_1 {
+	color: hsla(0, 0%, 67%, 1);
+	font-size: 24rpx;
+	position: absolute;
+	left:40%;
+}
+
+.topic1Text3_2 {
+	display: flex;
+	align-items: center;
+	position: relative;
+	width: 60%;
+}
+.topic1Text3topic1Text3{
+	width: 40rpx;
+	height: 40rpx;
+}
+.title{
+	position: absolute;
+	right: 0;
+	top: 0;
+	background: hsla(44, 100%, 83%, 1);
+	color: hsla(7, 100%, 50%, 1);
+	border-top-right-radius: 20rpx;
+	border-bottom-left-radius: 20rpx;
+	width: 74rpx;
+	height: 44rpx;
+	text-align: center;
+	line-height: 44rpx;
+	font-size: 24rpx;
+}
+.participation{
+	padding: 6rpx 24rpx;
+	background: hsla(247, 96%, 71%, 1);
+	color: #ffffff;
+	border-radius: 68rpx;
+	font-size: 24rpx;
+}

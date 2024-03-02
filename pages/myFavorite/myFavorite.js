@@ -6,7 +6,34 @@ Page({
    */
   data: {
     showFacility:false,
-    Interface:[1,2,3]
+    Interface:[1,2,3],
+    currentIndex:2,
+    tabList:[
+      {
+        name:'界面'
+      },
+      {
+        name:'动态'
+      },
+      {
+        name:'话题'
+      }
+    ],
+    imgList:[
+      {
+        img:'http://47.106.72.143:9000/tools/files/1750417822270951425/download'
+      },
+      {
+        img:'http://47.106.72.143:9000/tools/files/1750417822270951425/download'
+      },
+      {
+        img:'http://47.106.72.143:9000/tools/files/1750417822270951425/download'
+      },
+      {
+        img:'http://47.106.72.143:9000/tools/files/1750417822270951425/download'
+      },
+    
+    ]
   },
 
   /**
@@ -68,5 +95,13 @@ Page({
     this.setData({
       showFacility:!this.data.showFacility
     })
-  }
+  },
+    //用户点击tab时调用
+    titleClick: function (e) {
+      console.log(e.currentTarget.dataset.index);
+        this.setData({
+          //拿到当前索引并动态改变
+          currentIndex: e.currentTarget.dataset.index,
+        })
+    },
 })

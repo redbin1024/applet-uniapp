@@ -100,6 +100,9 @@
 		<view class="headText5">
 	   <text class="headText5_1">服务方式：</text>	<text class="headText5_2">仅到店</text>	
 		</view>
+		<view class="headText7">
+	   <text class="headText7_1">总价</text>	<text class="headText7_2">8500元</text>	
+		</view>
 		<view class="headText6">
 		</view>
 		<view class="bottom">

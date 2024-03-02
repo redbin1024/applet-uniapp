@@ -97,4 +97,9 @@ Page({
             current: current
           })
         },
+        priceBtn(){
+          wx.navigateTo({
+            url: '/pages/irregularityDetails/irregularityDetails',
+          })
+        }
 })
