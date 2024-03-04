@@ -127,5 +127,10 @@ tab(e){
   this.setData({
     [`tabList[${index}].check`]: !this.data.tabList[index].check
   })
+},
+add(){
+  wx.navigateTo({
+    url: '/pages/evaluates/evaluates',
+  })
 }
 })

@@ -47,10 +47,10 @@
 			</view>
 		</view>
 		<view class="btn">
-			<view class="refund" wx:if="{{currentIndex==1}}">
+			<view class="refund" wx:if="{{currentIndex==1}}" bindtap="refund">
 				退款
 			</view>
-			<view class="use" wx:if="{{currentIndex==1}}">
+			<view class="use" wx:if="{{currentIndex==1}}" bindtap="orderDetails">
 				使用
 			</view>
 			<view class="evaluate" wx:if="{{currentIndex==2}}" bindtap="evaluate">

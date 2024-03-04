@@ -5,7 +5,7 @@ Page({
    * 页面的初始数据
    */
   data: {
-    currentIndex:0,
+    currentIndex:1,
     tabList:[
       {
         name:'全部'
@@ -85,14 +85,32 @@ Page({
         currentIndex: e.currentTarget.dataset.index,
       })
   },
-  orderDetails(){//订单详情
-    wx.navigateTo({
-      url: '/pages/orderDetails/orderDetails',
-    })
-  },
+  // orderDetails(){//订单详情
+  //   wx.navigateTo({
+  //     url: '/pages/orderDetails/orderDetails',
+  //   })
+  // },
   evaluate(){//我的评价
     wx.navigateTo({
       url: '/pages/evaluate/evaluate',
+    })
+  },
+  refund(){//退款
+    wx.showModal({
+      title: '确认退款',
+      content: '您确定要进行退款吗？',
+      cancelText: "否", //默认是“取消”
+     confirmText: "是", //默认是“确定”
+      success: function (res) {
+        if (res.confirm) { //这里是点击了确定以后
+          console.log('用户点击确定')
+          wx.navigateTo({
+            url: '/pages/refundOrder/refundOrder',
+          })
+        } else { //这里是点击了取消以后
+          console.log('用户点击取消')
+        }
+      }
     })
   }
 })

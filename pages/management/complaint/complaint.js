@@ -5,7 +5,28 @@ Page({
    * 页面的初始数据
    */
   data: {
-    currentTab:-1
+    evaluateIndex:-1,
+    currentTab:-1,
+    quotation:{
+      show:false
+    },
+    list:[
+      {
+        img:'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/happy%403x%20%282%29.png',
+        img1:'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/happy%403x%20%281%29.png',
+        title:'满意'
+      },
+      {
+        img:'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Group%2048098032%403x%20%281%29.png',
+        img1:'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Group%2048098032%403x.png',
+        title:'一般'
+      },
+      {
+        img:'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Sad%403x%20%282%29.png',
+        img1:'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Sad%403x%20%281%29.png',
+        title:'不满意'
+      },
+    ],
   },
 
   /**
@@ -68,5 +89,33 @@ Page({
       //拿到当前索引并动态改变
       currentTab: e.currentTarget.dataset.index,
     })
-  }
+  },
+  dialogOff(){
+    this.setData({
+      'quotation.show':!this.data.quotation.show
+    })
+  },
+  useful(){
+    wx.showActionSheet({
+      itemList: ['A', 'B', 'C'],
+      success: function (res) {
+        if (!res.cancel) {
+          console.log(res)//这里是点击了那个按钮的下标
+        }
+ 
+      }
+ 
+    })
+  },
+  dialogOff(){
+    this.setData({
+      'quotation.show':false
+    })
+  },
+  evaluate(e){
+    let index=e.currentTarget.dataset.index
+    this.setData({
+      evaluateIndex:index
+    })
+  },
 })

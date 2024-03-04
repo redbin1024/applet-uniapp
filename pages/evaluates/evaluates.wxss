@@ -1,0 +1,26 @@
+.main{
+	background: #F8F9F9;
+	padding: 20rpx 24rpx;
+}
+.head{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+.headTitle{
+	font-size: 28rpx;
+	color: #333333;
+}
+.evaluates{
+	background: #ffffff;
+	border-radius: 20rpx;
+	margin-top: 20rpx;
+	padding: 28rpx 24rpx;
+	display: flex;
+	align-items: center;
+}
+.stars {
+	width: 40rpx;
+	height: 40rpx;
+	margin-left: 16rpx;
+}

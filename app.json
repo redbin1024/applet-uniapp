@@ -52,7 +52,9 @@
     "pages/healthDetails/healthDetails",
     "pages/myOrder/myOrder",
     "pages/orderDetails/orderDetails",
-    "pages/evaluate/evaluate"
+    "pages/evaluate/evaluate",
+    "pages/evaluates/evaluates",
+    "pages/refundOrder/refundOrder"
   ],
   "window": {
     "backgroundTextStyle": "light",

@@ -35,10 +35,21 @@
 		</view>
 		<view class="content2">
 			<textarea value="告诉商家，激励我们做的更好" style="color: #AAAAAA;" />
+			<view class="uploading">
+				 <view class="uploadings">
+					  <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/insta%403x.png" mode="" style="width: 48rpx;height: 48rpx;"/>
+						<view class="addImg">
+							添加照片
+						</view>
+				 </view>
+				 <view>
+				 <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240127/2e4ee7d2-f1f3-4cfe-b3ed-f8b907432519.png" mode="" style="width: 140rpx;height: 140rpx;" class="uploadingImg" wx:for="{{[1,2,3,4,5]}}"/>
+				 </view>
+			</view>
 		</view>
 	</view>
 	<view class="adds">
-		<view class="add">
+		<view class="add" bindtap="add">
 			提交
 		</view>
 	</view>
