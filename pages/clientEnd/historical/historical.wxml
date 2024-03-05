@@ -1,0 +1,135 @@
+<view class="main">
+	<view>
+	<view class="time">
+		2024年12月21日
+	</view>
+	<view class="content">
+		<view class="title">
+			您对她满意吗？
+		</view>
+		<view>
+		<view class="head">
+			<image src="http://47.106.72.143:9000/tools/files/1746797585579446273/download" mode="" class="img" />
+			<view class="head1">
+				<view class="head1_1">
+					刘宇婷
+				</view>
+				<view class="head1_2">
+					艾尔高端月子中心高级育婴师
+				</view>
+			</view>
+		</view>
+		<view class="evaluate">
+			<view wx:for="{{list}}" wx:key="index" bindtap="evaluate" data-index="{{index}}" class="{{evaluateIndex==index?'evaluate1':'evaluateActia'}}">
+				<image src="{{evaluateIndex==index?item.img1:item.img}}" mode="" style="width: 50rpx;height: 50rpx;" />
+				<view class="evaluate2">
+					{{item.title}}
+				</view>
+			</view>
+		</view>
+		<view class="evaluateTitle">
+			<view wx:for="{{listTitle}}" wx:key="index" class="{{item.check?'evaluateTitle1':'evaluateTitle2'}}" bindtap="evaluateTitle" data-index="{{index}}">
+				{{item.name}}
+			</view>
+		</view>
+		<textarea value="" placeholder="来对他说点什么吧" class="textarea" />
+	</view>
+	<view>
+		<view class="head">
+			<image src="http://47.106.72.143:9000/tools/files/1746797585579446273/download" mode="" class="img" />
+			<view class="head1">
+				<view class="head1_1">
+					刘宇婷
+				</view>
+				<view class="head1_2">
+					艾尔高端月子中心高级育婴师
+				</view>
+			</view>
+		</view>
+		<view class="evaluate">
+			<view wx:for="{{list}}" wx:key="index" bindtap="evaluate" data-index="{{index}}" class="{{evaluateIndex==index?'evaluate1':'evaluateActia'}}">
+				<image src="{{evaluateIndex==index?item.img1:item.img}}" mode="" style="width: 50rpx;height: 50rpx;" />
+				<view class="evaluate2">
+					{{item.title}}
+				</view>
+			</view>
+		</view>
+		<view class="evaluateTitle">
+			<view wx:for="{{listTitle}}" wx:key="index" class="{{item.check?'evaluateTitle1':'evaluateTitle2'}}" bindtap="evaluateTitle" data-index="{{index}}">
+				{{item.name}}
+			</view>
+		</view>
+		<textarea value="" placeholder="来对他说点什么吧" class="textarea" />
+	</view>
+	</view>
+	</view>
+	<view>
+	<view class="time">
+		2024年12月21日
+	</view>
+	<view class="content">
+		<view class="title">
+			您对她满意吗？
+		</view>
+		<view>
+		<view class="head">
+			<image src="http://47.106.72.143:9000/tools/files/1746797585579446273/download" mode="" class="img" />
+			<view class="head1">
+				<view class="head1_1">
+					刘宇婷
+				</view>
+				<view class="head1_2">
+					艾尔高端月子中心高级育婴师
+				</view>
+			</view>
+		</view>
+		<view class="evaluate">
+			<view wx:for="{{list}}" wx:key="index" bindtap="evaluate" data-index="{{index}}" class="{{evaluateIndex==index?'evaluate1':'evaluateActia'}}">
+				<image src="{{evaluateIndex==index?item.img1:item.img}}" mode="" style="width: 50rpx;height: 50rpx;" />
+				<view class="evaluate2">
+					{{item.title}}
+				</view>
+			</view>
+		</view>
+		<view class="evaluateTitle">
+			<view wx:for="{{listTitle}}" wx:key="index" class="{{item.check?'evaluateTitle1':'evaluateTitle2'}}" bindtap="evaluateTitle" data-index="{{index}}">
+				{{item.name}}
+			</view>
+		</view>
+		<textarea value="" placeholder="来对他说点什么吧" class="textarea" />
+	</view>
+	<view>
+		<view class="head">
+			<image src="http://47.106.72.143:9000/tools/files/1746797585579446273/download" mode="" class="img" />
+			<view class="head1">
+				<view class="head1_1">
+					刘宇婷
+				</view>
+				<view class="head1_2">
+					艾尔高端月子中心高级育婴师
+				</view>
+			</view>
+		</view>
+		<view class="evaluate">
+			<view wx:for="{{list}}" wx:key="index" bindtap="evaluate" data-index="{{index}}" class="{{evaluateIndex==index?'evaluate1':'evaluateActia'}}">
+				<image src="{{evaluateIndex==index?item.img1:item.img}}" mode="" style="width: 50rpx;height: 50rpx;" />
+				<view class="evaluate2">
+					{{item.title}}
+				</view>
+			</view>
+		</view>
+		<view class="evaluateTitle">
+			<view wx:for="{{listTitle}}" wx:key="index" class="{{item.check?'evaluateTitle1':'evaluateTitle2'}}" bindtap="evaluateTitle" data-index="{{index}}">
+				{{item.name}}
+			</view>
+		</view>
+		<textarea value="" placeholder="来对他说点什么吧" class="textarea" />
+	</view>
+	</view>
+	</view>
+	<!-- <view class="btn">
+		 <view class="add">
+			 提交
+		 </view>
+	 </view> -->
+</view>

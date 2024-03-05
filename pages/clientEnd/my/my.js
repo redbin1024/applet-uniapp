@@ -62,5 +62,19 @@ Page({
    */
   onShareAppMessage() {
 
+  },
+  myRating(){//我的评价
+    wx.navigateTo({
+      url: '/pages/clientEnd/myRating/myRating',
+    })
+  },
+  myMessage(){//我的消息
+    wx.navigateTo({
+      url: '/pages/clientEnd/myMessageList/myMessageList',
+    })
+  }, historical(){//历史评价
+    wx.navigateTo({
+      url: '/pages/clientEnd/historical/historical',
+    })
   }
 })

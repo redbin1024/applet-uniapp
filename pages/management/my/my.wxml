@@ -26,7 +26,14 @@
 			</view>
 		</view>
 		<view class="next">
-			<view class="next2" bindtap="staffDynamic">
+			<view class="next2" id="next2" bindtap="myMessage">
+          <view class="next1">
+						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/%E5%8A%A8%E6%80%81-%E5%AE%A2%E6%88%B7%E5%8A%A8%E6%80%81%2812_12%29%201%403x.png" mode="" style="width: 56rpx;height: 56rpx;"/>
+						<view class="nextName">我的消息</view>
+					</view>
+					 <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Iconly%EF%BC%8FLight%EF%BC%8FArrow%20-%20Right%202%403x.png" mode="" style="width: 40rpx;height: 40rpx;"/>
+			</view>
+			<!-- <view class="next2" bindtap="staffDynamic">
           <view class="next1">
 						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/%E5%8A%A8%E6%80%81%20%282%29%201%403x%20%281%29.png" mode="" style="width: 56rpx;height: 56rpx;"/>
 						<view class="nextName">员工动态</view>
@@ -39,7 +46,7 @@
 						<view class="nextName">客户动态</view>
 					</view>
 					 <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Iconly%EF%BC%8FLight%EF%BC%8FArrow%20-%20Right%202%403x.png" mode="" style="width: 40rpx;height: 40rpx;"/>
-			</view>
+			</view> -->
 		</view>
 	</view>
 

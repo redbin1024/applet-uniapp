@@ -54,7 +54,13 @@
     "pages/orderDetails/orderDetails",
     "pages/evaluate/evaluate",
     "pages/evaluates/evaluates",
-    "pages/refundOrder/refundOrder"
+    "pages/refundOrder/refundOrder",
+    "pages/management/myMessage/myMessage",
+    "pages/clientEnd/historical/historical",
+    "pages/clientEnd/myMessageList/myMessageList",
+    "pages/clientEnd/like/like",
+    "pages/clientEnd/comment/comment",
+    "pages/clientEnd/club/club"
   ],
   "window": {
     "backgroundTextStyle": "light",

@@ -72,5 +72,11 @@ Page({
     wx.navigateTo({
       url: '/pages/management/customerDynamics/customerDynamics',
     })
+  },
+  myMessage(){//我的消息
+    wx.navigateTo({
+      url: '/pages/management/myMessage/myMessage',
+    })
+
   }
 })

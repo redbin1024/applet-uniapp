@@ -11,7 +11,7 @@
 			</view>
 		</view>
 		<view class="next">
-			<view class="next1">
+			<view class="next1" bindtap="myRating">
 				<view class="next2">
 					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/%E8%AF%84%E5%88%86%20%281%29%201%403x.png" alt="" style="width: 56rpx;height: 56rpx;"/>
 					<view class="nextTitle">
@@ -20,7 +20,16 @@
 				</view>
 				<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Iconly%EF%BC%8FLight%EF%BC%8FArrow%20-%20Right%202%403x.png" alt="" style="width: 40rpx;height: 40rpx;"/>
 			</view>
-			<view class="next1">
+			<view class="next1" bindtap="historical">
+				<view class="next2">
+					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/%E6%B6%88%E6%81%AF%201%403x.png" alt="" style="width: 56rpx;height: 56rpx;"/>
+					<view class="nextTitle">
+						历史评价
+					</view>
+				</view>
+				<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Iconly%EF%BC%8FLight%EF%BC%8FArrow%20-%20Right%202%403x.png" alt="" style="width: 40rpx;height: 40rpx;"/>
+			</view>
+			<view class="next1" bindtap="myMessage">
 				<view class="next2">
 					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/%E6%B6%88%E6%81%AF%201%403x.png" alt="" style="width: 56rpx;height: 56rpx;"/>
 					<view class="nextTitle">

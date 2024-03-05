@@ -1,0 +1,30 @@
+<view class="main">
+<view wx:for="{{[1,2]}}" class="cont">
+	<view class="time">
+		21：19
+	</view>
+	<view class="content">
+	<view>
+		<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Vector%403x%20%284%29.png" mode="" style="width: 100rpx;height: 100rpx;"/>
+	</view>	
+		<view class="container">
+        <view class="wrapper">
+            <view class="msg">
+							我们非常重视您的投诉，并已经开始对此事进行深入调查。请放心，我们将全力以赴查明问题的根源，并尽快提出解决方案。
+            </view>
+        </view>
+		</view>
+	</view>
+	<view class="title">
+		对此次投诉处理是否满意？
+	</view>
+	<view class="evaluate">
+			<view wx:for="{{list}}" wx:key="index" bindtap="evaluate" data-index="{{index}}" class="{{evaluateIndex==index?'evaluate1':'evaluateActia'}}">
+				<image src="{{evaluateIndex==index?item.img1:item.img}}" mode="" style="width: 50rpx;height: 50rpx;" />
+				<view class="evaluate2">
+					{{item.title}}
+				</view>
+			</view>
+		</view>
+</view>
+</view>
