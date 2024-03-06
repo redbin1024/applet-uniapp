@@ -1,3 +1,6 @@
 {
-  "usingComponents": {}
+  "usingComponents": {
+    "tab":"../../../components/custom-tab-bar/index"
+  },
+  "navigationBarTitleText": "首页"
 }

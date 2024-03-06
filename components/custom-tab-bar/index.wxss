@@ -1,0 +1,34 @@
+
+.tabbar image{
+  width: 32rpx;
+  height: 38rpx;
+  display: block;
+  margin: 0 auto 10rpx;
+}
+.title{
+  font-size: 20rpx;
+}
+.cu-bar{
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  color: #000 !important;
+  background-color: #fff;
+  display: flex;
+  justify-content: space-around;
+}
+.adAction image{
+  width: 80rpx;
+  height: 80rpx;
+  vertical-align: middle;
+  position: relative;
+  top: -20rpx;
+}
+.adAction text{
+  position: relative;
+  top: -20rpx;
+}
+.text-active{
+  color: #3b86eb;
+}

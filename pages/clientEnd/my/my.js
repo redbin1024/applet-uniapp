@@ -5,7 +5,24 @@ Page({
    * 页面的初始数据
    */
   data: {
-
+    selected: 1,//默认选中首页
+    color: "#777777",
+    selectedColor: "#7E6DFC",
+    backgroundColor: "#ffffff",
+    list: [
+      {
+        pagePath: "/pages/clientEnd/dynamic/dynamic",
+        iconPath: "https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Frame%20722%403x%20%2812%29.png",
+        selectedIconPath: "https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Frame%20722%403x%20%2814%29.png",
+        text: "动态"
+      },
+      {
+        pagePath: "/pages/clientEnd/my/my",
+        iconPath: "https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Frame%20722%403x%20%2813%29.png",
+        selectedIconPath: "https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Frame%20722%403x%20%2815%29.png",
+        text: "我的"
+      },
+    ],
   },
 
   /**
@@ -76,5 +93,15 @@ Page({
     wx.navigateTo({
       url: '/pages/clientEnd/historical/historical',
     })
-  }
+  },
+  nav(e) {
+    const data = e.currentTarget.dataset
+    const url = data.path
+    if (url){
+      wx.redirectTo({
+        url:url,
+      })
+     
+    }
+  },
 })

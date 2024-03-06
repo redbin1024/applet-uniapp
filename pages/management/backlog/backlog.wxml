@@ -27,3 +27,11 @@
 		</view>
 	</view>
 </view>
+<view class="cu-bar tabbar bg-white">
+  <block wx:for="{{list}}" wx:key="{{item.pagePath}}">
+    <view class="text-active {{item.isSpecial?'adAction':''}}" bindtap="nav" data-path="{{item.pagePath}}" data-index="{{index}}" style="color:{{selected === index ? selectedColor : color}}">
+      <image src="{{selected === index ? item.selectedIconPath : item.iconPath}}" class="tabImg" mode="aspectFit"></image>
+      <view class="tabTitle">{{item.text}}{{phone}}</view>
+    </view>
+  </block>
+</view>

@@ -150,7 +150,7 @@
 	justify-content: center;
 	align-items: center;
 	position: fixed;
-	bottom: 100rpx;
+	bottom: 150rpx;
 	left: 40%;
 }
 .dynamic{
@@ -191,4 +191,32 @@
 	width: 1rpx;
 	height: 40rpx;
 	background: #333333;
+}
+
+
+.tabbar image{
+  display: block;
+	margin: 0 auto 0rpx;
+}
+.tabTitle{
+  font-size: 20rpx;
+}
+.cu-bar{
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  color: #000 !important;
+  background-color: #fff;
+  display: flex;
+	justify-content: space-around;
+	padding: 14rpx 0;
+}
+.tabImg{
+	width: 50rpx;
+	height: 50rpx;
+}
+.text-active{
+	color: #3b86eb;
+	text-align: center;
 }

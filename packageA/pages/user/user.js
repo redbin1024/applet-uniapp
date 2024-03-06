@@ -126,6 +126,11 @@ Page({
       url: '/pages/clientEnd/dynamic/dynamic',
     })
   },
+  serverSide(){
+    wx.navigateTo({
+      url: '/pages/serverSide/dynamic/dynamic',
+    })
+  },
   myOrder(){//我的订单
     wx.navigateTo({
       url: '/pages/myOrder/myOrder',

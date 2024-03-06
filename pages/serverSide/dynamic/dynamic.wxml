@@ -81,10 +81,18 @@
 	<view style="height: 150rpx;">
 		
 	</view>
-	<view class="dynamic">
+	<view class="dynamic" bindtap="dynamic">
 		<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Group%2048098013%403x.png" mode="" style="width: 22rpx;height: 22rpx;margin-right: 8rpx;"/>
 		<view class="dynamic1">
 			发动态
 		</view>
 	</view>
+</view>
+<view class="cu-bar tabbar bg-white">
+  <block wx:for="{{list}}" wx:key="{{item.pagePath}}">
+    <view class="text-active {{item.isSpecial?'adAction':''}}" bindtap="nav" data-path="{{item.pagePath}}" data-index="{{index}}" style="color:{{selected === index ? selectedColor : color}}">
+      <image src="{{selected === index ? item.selectedIconPath : item.iconPath}}" class="tabImg" mode="aspectFit"></image>
+      <view class="tabTitle">{{item.text}}{{phone}}</view>
+    </view>
+  </block>
 </view>
