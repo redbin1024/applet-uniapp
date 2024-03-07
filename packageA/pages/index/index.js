@@ -218,5 +218,10 @@ Page({
     that.setData({
       current:current
     })
+  },
+  introduction(){//品牌介绍
+   wx.navigateTo({
+     url: '/pages/introduction/introduction',
+   })
   }
 })

@@ -141,3 +141,71 @@
 	color: #777777;
 	margin-top: 10rpx;
 }
+
+.popUp{
+	position: fixed;
+	top:0;
+	right:0;
+	bottom:0;
+	left:0;
+	background-color: rgba(0,0,0,0.2);
+	z-index:99;
+}
+.popUp1{
+	width: 630rpx;
+	height: 750rpx;
+	border-radius: 60rpx;
+	background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #FFF5DB), color-stop(100%, #FEFCF7));
+  background: -webkit-linear-gradient(top, #FFF5DB 0%, #FEFCF7 100%);
+  background: -o-linear-gradient(top, #FFF5DB 0%, #FEFCF7 100%);
+	background: -ms-linear-gradient(top, #FFF5DB 0%, #FEFCF7 100%);
+	position: absolute;
+	z-index: 100;
+	top:478rpx;
+	left: 60rpx;
+	text-align: center;
+}
+.popTitle1{
+	color: #333333;
+	font-size: 44rpx;
+	font-weight: bold;
+	margin-top: 110rpx;
+}
+.popTitle2{
+	color: #AAAAAA;
+	font-size: 28rpx;
+	margin-top: 8rpx;
+}
+.popImg{
+	position: absolute;
+	top: -160rpx;
+	left: 124rpx;
+}
+.price{
+	display: flex;
+	margin-top: 16rpx;
+	align-items: center;
+	justify-content: center;
+}
+.price1{
+	color: #333333;
+	font-size: 28rpx;
+}
+.price2{
+	color: #FF7A00;
+	font-size: 42rpx;
+	font-weight: bold;
+}
+.getBtn{
+	width: 424rpx;
+	height: 80rpx;
+	text-align: center;
+	line-height: 80rpx;
+	color: #ffffff;
+	background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #908FF0), color-stop(100%, #B391FF));
+  background: -webkit-linear-gradient(top, #908FF0 0%, #B391FF 100%);
+  background: -o-linear-gradient(top, #908FF0 0%, #B391FF 100%);
+	background: -ms-linear-gradient(top, #908FF0 0%, #B391FF 100%);
+	border-radius: 50rpx;
+	margin: 48rpx auto;
+}

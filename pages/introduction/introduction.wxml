@@ -1,0 +1,11 @@
+<view class="main">
+	 <view class="prosonal">
+		 <view class="content">
+			  <text class="title">艾尔高端月子会所</text>
+				<view class="title1">本会所坐落于长沙市开福区万达广场旁，总建筑面积达3000多平米，温馨月子房一户一阳光，清新惬意，优雅舒适，居住环境低调奢华，高档完善的母婴专护配套设备一应俱全。</view>
+				<view>
+					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Rectangle%206595%403x%20%281%29.png" mode="" style="width:100%;height: 374rpx;border-radius: 20rpx;margin-bottom: 20rpx;"/>
+				</view>
+		 </view>
+	 </view>
+</view>

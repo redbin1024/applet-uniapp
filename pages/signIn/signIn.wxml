@@ -58,3 +58,28 @@
 		</view>
 	</view>
 </view>
+<view class="popUp">
+	 <view class="popUp1">
+	 <view class="popImg">
+	 <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Group%2048098321%403x.png" mode="" style="width: 394rpx;height: 266rpx;"/>
+	 </view>
+		   <view class="popTitle1">
+				恭喜获得
+			 </view>
+			 <view class="popTitle2">
+				产后康复礼包一份
+			 </view>
+			 <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Rectangle%207082%403x.png" mode="" style="width: 284rpx;height: 284rpx;margin-top: 16rpx;"/>
+			 <view class="price">
+				 <view class="price1">
+					价值：
+				 </view>
+				 <view class="price2">
+					￥199元
+				 </view>
+			 </view>
+			 <view class="getBtn">
+				立即领取
+			 </view>
+	 </view>
+</view>

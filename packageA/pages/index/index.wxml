@@ -58,9 +58,9 @@
 				</view>
 				<view class="headTab1" bindtap="distribution">
 					<view class="tabImg">
-						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240201/0ba27945-22d5-4d81-a67f-efbde78b3e3a.png"></image>
+						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/%E6%9C%8D%E5%8A%A1%201%403x%20%281%29.png"></image>
 					</view>
-					<view class="tabText">配送服务</view>
+					<view class="tabText">移动月嫂</view>
 				</view>
 			</view>
 		</view>
@@ -537,7 +537,7 @@
 						<view class="brandText2_1">
 							乖乖宝高端月子会所
 						</view>
-						<view class="packageRightText4_3">
+						<view class="packageRightText4_3" bindtap="introduction">
 							点击进入
 						</view>
 					</view>

@@ -62,7 +62,10 @@
     "pages/clientEnd/comment/comment",
     "pages/clientEnd/club/club",
     "pages/management/dynamic/dynamic",
-    "pages/management/dynamics/dynamics"
+    "pages/management/dynamics/dynamics",
+    "pages/coupon/coupon",
+    "pages/couponDetails/couponDetails",
+    "pages/introduction/introduction"
   ],
   "window": {
     "backgroundTextStyle": "light",

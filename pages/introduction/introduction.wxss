@@ -1,0 +1,23 @@
+.prosonal {
+  background: url(https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Rectangle%206595%403x%20%281%29.png) no-repeat;
+  background-size: 100% 478rpx;
+}
+.prosonal {
+  padding: 394rpx 0rpx 0rpx;
+}
+.content{
+	background: #ffffff;
+	border-top-left-radius: 80rpx;
+	border-top-right-radius: 80rpx;
+	padding: 52rpx 24rpx;
+}
+.title{
+	color: #333333;
+	font-size: 36rpx;
+	font-weight: bold;
+}
+.title1{
+	color: #777777;
+	font-size: 28rpx;
+	margin: 20rpx 0;
+}

@@ -135,6 +135,11 @@ Page({
     wx.navigateTo({
       url: '/pages/myOrder/myOrder',
     })
+  },
+  coupon(){//优惠劵
+    wx.navigateTo({
+      url: '/pages/coupon/coupon',
+    })
   }
   
 })

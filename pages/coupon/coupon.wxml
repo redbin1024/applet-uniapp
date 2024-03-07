@@ -1,0 +1,47 @@
+<view class="main">
+	<view class="content" wx:for="{{[1,2,3]}}" bindtap="couponDetails">
+	<view class="content2">
+		<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Rectangle%207084%403x.png" mode="" style="width: 160rpx;height: 160rpx;" />
+		<view class="content1">
+			<view class="content_1">
+				<view>
+					<view class="content_2">
+						宝宝游泳优惠券
+					</view>
+					<view class="content_3">
+						有效期至2024年12月21日
+					</view>
+				</view>
+				<view>
+					<text class="content_4">￥</text><text class="content_5">30</text>
+				</view>
+			</view>
+			<view class="content_6">
+				<view class="content_7" bindtap="pullDownShow">
+					<view class="content_8">
+						使用规则
+					</view>
+					<image src="{{pullDown?'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/ic_home_%E6%9B%B4%E5%A4%9A_default%403x%20%283%29.png':'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/ic_home_%E6%9B%B4%E5%A4%9A_default%403x%20%282%29.png'}}" mode="" style="width: 20rpx;height: 10rpx;" />
+				</view>
+				<view class="content_9">
+					去使用
+				</view>
+			</view>
+		</view>
+	</view>
+		<view class="content3" wx:if="{{pullDown}}">
+			<view>
+				(1)仅限在线支付使用，且下单时收货人联系电话需要与账号绑定的手机号一致；
+			</view>
+			<view>
+				(2)红包有品类及金额限制，需要在对应品类下且满足限制金额后才可使用;
+			</view>
+			<view>
+				(3)每个红包只能使用一次，不能叠加或拆分使用；
+			</view>
+			<view>
+				(4)到店自取订单不可使用；
+			</view>
+		</view>
+	</view>
+</view>

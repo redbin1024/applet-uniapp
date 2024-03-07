@@ -1,0 +1,46 @@
+<view class="main">
+	<view class="head">
+		<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Time_light%403x.png" mode="" style="width: 70rpx;height: 70rpx;" />
+		<view class="headTitle">
+			待到店使用
+		</view>
+	</view>
+	<view class="content">
+		<view class="content1">
+			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Rectangle%207084%403x.png" mode="" style="width: 160rpx;height: 160rpx;" />
+			<view class="content2">
+				<view class="content1_3">
+					宝宝游泳优惠券
+			</view>
+			<view class="content1_1">
+				有效期至2024年12月21日
+			</view>
+			<view class="content1_3">
+				￥99
+			</view>
+			</view>
+		</view>
+		<view class="content1_4">
+			X <text class="sum">1</text>
+		</view>
+	</view>
+	<view class="cancel">
+		 <view class="cancelTitle">
+			我的券码
+		 </view>
+		 <view class="cancel1">
+			22 2584 125
+		 </view>
+		 <view class="cancel2">
+			22 2584 125
+		 </view>
+		 <view class="status">
+			 <view class="status1">
+				订单状态：
+			 </view>
+			 <view>
+				未核销
+			 </view>
+		 </view>
+	</view>
+</view>
