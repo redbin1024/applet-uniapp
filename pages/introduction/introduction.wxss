@@ -21,3 +21,15 @@
 	font-size: 28rpx;
 	margin: 20rpx 0;
 }
+.blank{
+	height: 150rpx;
+}
+
+.tag{
+  position: fixed;
+  left: 10rpx;
+  bottom: 400rpx;
+}
+.tag view{
+  margin-bottom: 10rpx;
+}
