@@ -5,12 +5,16 @@ function get(url, data = {}, head = 'json') {
   function post(url, data = {}, head = 'json') {
     return request(url, data, head, 'POST')
   }
+  function put(url, data = {}, head = 'json') {
+    return request(url, data, head, 'PUT')
+  }
   
   function getHeader(head) {
     let data = {
-      'content-type': head=='json'?'application/json':'application/x-www-form-urlencoded'
+      'content-type': head=='json'?'application/json':'application/x-www-form-urlencoded',
+      'Clientid': '428a8310cd442757ae699df5d894f051',
     }
-    if (wx.getStorageSync('token')) data['Authorization'] = wx.getStorageSync('token')
+    if (wx.getStorageSync('token')) data['Authorization'] = "Bearer "+wx.getStorageSync('token')
     return data
   }
   
@@ -34,16 +38,16 @@ function get(url, data = {}, head = 'json') {
               })
             }else if(res.data.errorCode !== 0&&res.data.errorCode !== 200){
               resolve(res)
-              wx.showModal({
-                title: '提示',
-                content: res.data.msg || '',
-                showCancel: false,
-                confirmText: "确定",
-                confirmColor: "#57BB69",
-                success:function(res){
-                  // ;
-                }
-              })
+              // wx.showModal({
+              //   title: '提示',
+              //   content: res.data.msg || '',
+              //   showCancel: false,
+              //   confirmText: "确定",
+              //   confirmColor: "#57BB69",
+              //   success:function(res){
+              //     // ;
+              //   }
+              // })
               
             }else{
               resolve(res);
@@ -91,5 +95,6 @@ function get(url, data = {}, head = 'json') {
   module.exports = {
     request,
     get,
-    post
+    post,
+    put
   }

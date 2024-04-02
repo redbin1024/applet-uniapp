@@ -1,8 +1,10 @@
 .prosonal {
-  background: url(http://47.106.72.143:9000/tools/files/1746800885641056257/download) no-repeat;
   background-size: 100% 478rpx;
 }
- 
+ .site{
+   font-size: 24rpx;
+   color: #FFFFFF;
+ }
 .user {
   display: flex;
 }
@@ -927,6 +929,7 @@
 .topic1Text3topic1Text3 {
   width: 40rpx;
   height: 40rpx;
+  border-radius: 100rpx;
 }
 .topic1Text3_1 {
   color: hsla(0, 0%, 67%, 1);

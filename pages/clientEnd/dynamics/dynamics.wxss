@@ -25,7 +25,17 @@
 .uploading{
 	display: flex;
 	flex-wrap: wrap;
+	position: relative;
 }
 .uploadingImg{
 	margin-right: 20rpx;
+	position: relative;
 }
+
+
+
+.imgCancel{
+	position: absolute;
+	top: 0rpx;
+	right: 0rpx;
+	}

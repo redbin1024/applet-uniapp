@@ -31,7 +31,7 @@ App({
 					if (res.code) {
 						//发起网络请求
 						wx.request({
-							url: 'http://localhost:8080/auth/wxMaLogin',
+							url: 'http://192.168.1.6:8080/auth/login_wx',
 							method: 'POST',
 							data: {
 								code: res.code,
@@ -42,6 +42,9 @@ App({
 							},
 							success: (response) => {
 								console.log("登录信息", response)
+								if(response.data.code==202){
+									wx.setStorageSync('token',response.data.data.access_token)
+								}
 							}
 						})
 					} else {

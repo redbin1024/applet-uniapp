@@ -9,6 +9,9 @@ Page({
 	 * 页面的初始数据
 	 */
 	data: {
+		clubHomeList:'',//查询会所主页信息
+		hotList:[],//热门话题列表
+		communityRecordList:[],//查询宝妈社区动态列表
 		scollList: [0, 1],
 		imgList: [{
 				img: 'http://47.106.72.143:9000/tools/files/1750417822270951425/download'
@@ -31,19 +34,7 @@ Page({
 		interval: 4000,
 		duration: 1000,
 		//轮播图的数组
-		backgroundArr: [{
-				image: 'http://47.106.72.143:9000/tools/files/1746800992419647490/download',
-			},
-			{
-				image: 'http://47.106.72.143:9000/tools/files/1746801092873228289/download',
-			},
-			{
-				image: 'http://47.106.72.143:9000/tools/files/1746801092873228289/download',
-			},
-			{
-				image: 'http://47.106.72.143:9000/tools/files/1746801092873228289/download',
-			},
-		],
+		backgroundArr: [],
 		//轮播图当前的下标
 		current: 0,
 		bannrUrl: [{
@@ -93,40 +84,7 @@ Page({
 	 * 生命周期函数--监听页面加载
 	 */
 	onLoad: function(options) {
-
-		// let that=this
-		// var query = wx.createSelectorQuery();
-		// query.select('.scoll0').boundingClientRect()		//dong是要计算盒子的高度
-		// query.exec(function (res) {
-		//   console.log(res);  
-		//   console.log(res[0].height);
-		//   that.setData({
-		//     swHeight:res[0].height //这里拿到的是px
-		//   })
-		// })
-		// wx.login({
-		//   success (res) {
-		// 	  console.log("code===",res.code);
-		// 	if (res.code) {
-		// 	  //发起网络请求
-		// 	  wx.request({
-		// 		url: 'http://localhost:8080/auth/wxMaLogin',
-		// 		method: 'POST',
-		// 		data: {
-		// 		  code: res.code,
-		// 		  appid: 'wx69ea94f1b7b242c8',
-		// 		  clientId: '428a8310cd442757ae699df5d894f051',
-		// 		  grantType: 'xcx',
-		// 		  tenantId: '000000'
-		// 		}
-		// 	  })
-		// 	} else {
-		// 	  console.log('登录失败！' + res.errMsg)
-		// 	}
-		//   }
-		// })
-
-		// this.getUserInfo();
+     
 	},
 
 	/**
@@ -140,7 +98,27 @@ Page({
 	 * 生命周期函数--监听页面显示
 	 */
 	onShow: function() {
-		// this.getPartnerList()
+	this.clubHome()//查询会所主页信息
+	this.hotList()// 热门话题列表
+	this.	communityRecord()//查询宝妈社区动态列表
+	this.postPage()//分页查询会所动态列表
+	wx.getLocation({
+		success: res => {
+			console.log('11111111111111');
+				console.log("位置信息：" + res.latitude);
+				this.setData({
+						myLoacltion: res,
+						startPoint: {
+								name: "我的位置",
+								latitude: res.latitude,
+								longitude: res.longitude
+						},
+
+				})  
+
+		},
+
+})
 	},
 
 	/**
@@ -177,9 +155,80 @@ Page({
 	onShareAppMessage: function() {
 
 	},
-	getPartnerList() {
-		axios.post(api.dilatation_stationList).then(res => {
-
+	postPage(){//分页查询会所动态列表
+		let left=this
+		let data={
+			pageSize:1,
+			pageNum:1
+		}
+		axios.get(api.postPage,data).then(res => {
+				if(res.data.code==200){
+				  left.setData({
+						communityRecordList:res.data.data.rows[0],
+					})
+				}else{
+					wx.showToast({
+						title: res.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+	},
+	communityRecord(){//查询宝妈社区动态列表
+		let left=this
+		let data={
+			pageSize:1,
+			pageNum:1
+		}
+		axios.get(api.communityRecord,data).then(res => {
+				if(res.data.code==200){
+				  left.setData({
+						communityRecordList:res.data.data.rows[0],
+					})
+				}else{
+					wx.showToast({
+						title: res.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+	},
+	hotList(){// 热门话题列表
+		let left=this
+		let data={
+			limit:3
+		}
+		axios.get(api.hotList,data).then(res => {
+				if(res.data.code==200){
+				  left.setData({
+						hotList:res.data.data,
+					})
+				}else{
+					wx.showToast({
+						title: res.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+	},
+	clubHome() {//查询会所主页信息
+		let left=this
+		axios.get(api.clubHome).then(res => {
+				if(res.data.code==200){
+				  left.setData({
+						clubHomeList:res.data.data,
+						backgroundArr:res.data.data.clubActivityAreaPhotos
+					})
+				}else{
+					wx.showToast({
+						title: res.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
 		})
 	},
 	//监听轮播图的下标

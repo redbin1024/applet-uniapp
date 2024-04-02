@@ -30,7 +30,7 @@ const clientConfig ={
 //测试环境配置
 const test = {
     //链接配置
-    baseUrl: 'http://47.106.72.143:9000/',
+    baseUrl: 'http://192.168.1.6:8080/',
     BaseUrl: 'https://testsss.xlvren.com/',
     base_Url: 'https://testsss.xlvren.com/',
     toshopConfig:grayToshopConfig

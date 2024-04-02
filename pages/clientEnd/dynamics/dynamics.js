@@ -1,11 +1,15 @@
 // pages/clientEnd/dynamics/dynamics.js
+const axios = require('../../../utils/request.js');
+const api = require('../../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
-
+    content:'',//动态内容
+    contentPhotos:[],//动态图片
+ pjimg: [],
   },
 
   /**
@@ -63,4 +67,133 @@ Page({
   onShareAppMessage() {
 
   },
+ 
+  // 上传图片
+  chooseImg: function (e) {
+
+    var that = this;
+    var contentPhotos = this.data.contentPhotos;
+    if (contentPhotos.length >= 30) {
+      this.setData({
+        lenMore: 1
+      });
+      setTimeout(function () {
+        that.setData({
+          lenMore: 0
+        });
+      }, 2500);
+      wx.showToast({
+        icon: 'none',
+        title: '最多上传30张图片',
+      })
+      return false;
+    }
+    wx.chooseImage({
+      // count: 1, // 默认9
+      sizeType: ['compressed'], // 可以指定是原图还是压缩图，默认二者都有
+      sourceType: ['album', 'camera'], // 可以指定来源是相册还是相机，默认二者都有
+      success: function (res) {
+        var tempFilePaths = res.tempFilePaths;
+        var contentPhotos = that.data.contentPhotos;
+        let picNum = tempFilePaths.length
+        console.log(picNum);
+        if (picNum > 0) {
+          wx.showLoading({
+            title: '图片上传中',
+          })
+          that.setData({
+            imgNum: 3
+          })
+
+        }
+        for (var i = 0; i < tempFilePaths.length; i++) {
+          console.log('11111111111');
+          if (contentPhotos.length >= 30) {
+            that.setData({
+              contentPhotos: contentPhotos
+            });
+            return false;
+          } else {
+            contentPhotos.push(tempFilePaths[i]);
+            wx.uploadFile({
+              filePath: tempFilePaths[i],
+              name: 'images',
+              url: api.uploadOSS,
+              formData: {},
+              header: {
+                "Content-Type": "multipart/form-data",
+                "Authorization": wx.getStorageSync('token'),
+                "Accept-Encoding": 'gzip',
+              },
+              success: function (rests) {
+                wx.hideLoading()
+                let data = JSON.parse(rests.data).data
+                let datas = that.data.pjimg
+                datas.push(data)
+                that.setData({
+                  pjimg: datas
+                })
+                picNum--;
+                if (picNum == 0) {
+                  setTimeout(function () {
+                    wx.hideLoading()
+                    that.setData({
+                      imgNum: 1
+                    })
+                  }, 1000)
+                }
+              }
+            })
+          }
+        }
+
+        // 返回选定照片的本地文件路径列表，tempFilePath可以作为img标签的src属性显示图片
+
+        that.setData({
+          contentPhotos: contentPhotos
+        });
+      }
+    });
+  },
+    // 删除图片
+    deleteImg: function (e) {
+      var contentPhotos = this.data.contentPhotos;
+      var index = e.currentTarget.dataset.index;
+      contentPhotos.splice(index, 1);
+      this.setData({
+        contentPhotos: contentPhotos,
+      　　})
+    },
+    publish(){//发布
+      let left=this
+       if(left.data.content==''){
+        wx.showToast({
+          title: '请填写发布内容',
+          icon: 'none',
+          duration: 3000//持续的时间
+        })
+        return
+       }
+       let data={
+        content:left.data.content
+       }
+       if(left.data.contentPhotos.length>0){
+         data.contentPhotos=left.data.contentPhotos
+       }
+       axios.put(api.feedPostAdd,data).then(res => {
+        if(res.data.code==200){
+          wx.showToast({
+            title: res.msg,
+            icon: 'none',
+            duration: 2000//持续的时间
+          })
+        }else{
+          wx.showToast({
+            title: res.msg,
+            icon: 'none',
+            duration: 2000//持续的时间
+          })
+        }
+    })
+    }
 })

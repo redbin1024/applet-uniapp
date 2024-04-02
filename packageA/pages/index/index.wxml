@@ -1,58 +1,60 @@
-<view class="mains">
-	<view class="prosonal">
+<view class="mains" bindgetphonenumber="getPhoneNumber">
+	<view class="prosonal" style="background: url({{clubHomeList.clubBackgroundPhotos[0]}}) no-repeat; background-size: 100% 478rpx;">
 		<view class="user">
 			<view class="headtext">
-				<view class="headlabel1">乖乖宝高端月子会所</view>
+				<view class="headlabel1">{{clubHomeList.clubName}}</view>
 				<view class="headlabel2">
-					<view>六年品质</view>
-					<view>五星级房间</view>
+					<view wx:for="{{clubHomeList.clubTagNames}}" wx:key="index">{{item}}</view>
+				</view>
+				<view class="site">
+					{{clubHomeList.locationCity}}{{clubHomeList.locationAddress}}
 				</view>
 			</view>
 			<view class="activity">
 				<view class="activity_1" bindtap="sign">
-					<image src="http://47.106.72.143:9000/tools/files/1746742532622020610/download" mode="" style="width: 118rpx;height: 118rpx;" />
+					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/ca4f3649-bea2-4acd-a4a9-6164eab57510.png" mode="" style="width: 118rpx;height: 118rpx;" />
 				</view>
 				<view class="activity_2">
-					<image src="http://47.106.72.143:9000/tools/files/1746742741741629441/download" mode="" style="width: 118rpx;height: 118rpx;" />
+					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/582864e5-555a-4c5a-9290-05665e3179d1.png" mode="" style="width: 118rpx;height: 118rpx;" />
 				</view>
 			</view>
 		</view>
 		<view class="balance-block">
 			<view class="headmenuright1">
 				<view class="headmenulefts" bindtap="maternitySuite">
-					<image src="http://47.106.72.143:9000/tools/files/1746777190722203650/download" mode="" />
+					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/4640382f-1b61-437a-9c40-e47393b75a4f.png" mode="" />
 				</view>
 				<view>
 					<view class="headmenutops" bindtap="monthlyDiet">
-						<image src="http://47.106.72.143:9000/tools/files/1746777032571777025/download" mode="" />
+						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/348ed420-52a3-4ee8-8e36-04bac82d0467.png" mode="" />
 					</view>
 					<view class="headmenubottoms" bindtap="nurseryTeam">
-						<image src="http://47.106.72.143:9000/tools/files/1746776502143315969/download" mode="" />
+						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/1d1c93d0-78f0-49c8-9dac-d9717160a1a3.png" mode="" />
 					</view>
 				</view>
 			</view>
 			<view class="headTab">
 				<view class="headTab1" bindtap="postbirthRecovery">
 					<view class="tabImg">
-						<image src="http://47.106.72.143:9000/tools/files/1746775947022987266/download"></image>
+						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/b3043b58-6874-4456-b441-b63f32e27ac5.png"></image>
 					</view>
 					<view class="tabText">产后康复</view>
 				</view>
 				<view class="headTab1" bindtap="clubFacility">
 					<view class="tabImg">
-						<image src="http://47.106.72.143:9000/tools/files/1746776644565102593/download"></image>
+						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/65da4230-4722-4275-a590-7f5cf71caaa5.png"></image>
 					</view>
 					<view class="tabText">会所设施</view>
 				</view>
 				<view class="headTab1" bindtap="Starmie">
 					<view class="tabImg">
-						<image src="http://47.106.72.143:9000/tools/files/1747092279307866114/download"></image>
+						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240116/effe8fd7-da93-4ec8-a52e-c5a5a5edd8d7.png"></image>
 					</view>
 					<view class="tabText">宝妈评价</view>
 				</view>
 				<view class="headTab1">
 					<view class="tabImg">
-						<image src="http://47.106.72.143:9000/tools/files/1746777367214321665/download"></image>
+						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/2a747eb0-39d9-43c0-952e-939811ae7ddb.png"></image>
 					</view>
 					<view class="tabText">孕期助手</view>
 				</view>
@@ -79,7 +81,7 @@
 				<swiper indicator-dots="{{indicatorDots}}" interval="{{interval}}" duration="{{duration}}" autoplay="{{autoplay}}" indicator-color="#cccccc" indicator-active-color="#fff" class="swipper1">
 					<block wx:for="{{backgroundArr}}" wx:key="*this">
 						<swiper-item>
-							<image src="{{item.image}}" class="u-wrp-bnr"></image>
+							<image src="{{item}}" class="u-wrp-bnr"></image>
 						</swiper-item>
 					</block>
 				</swiper>
@@ -96,7 +98,7 @@
 				<view class="packageText2">
 					<view class="more">更多</view>
 					<view class="packageImg">
-						<image src="http://47.106.72.143:9000/tools/files/1746776094880591873/download"></image>
+						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png"></image>
 					</view>
 				</view>
 			</view>
@@ -113,21 +115,21 @@
 							<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240130/612aa9bb-8f06-4037-9a04-7c361032f77e.png" mode="" style="width: 84rpx;height: 84rpx;" />
 						</view>
 						<view class="swiperItem">
-							<view class="hotTopic" wx:for="{{[1,2,3]}}">
-								<image src="http://47.106.72.143:9000/tools/files/1750419034328338434/download" mode="" style="width:27%;height:100%;" />
+							<view class="hotTopic" wx:for="{{hotList}}" wx:key="index" wx:for-item="dayItem">
+								<image src="{{dayItem.topicPhotos}}" mode="" style="width:27%;height:100%;" />
 								<view class="hotTopic1">
 									<view class="hotTopic2">
 										<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240131/9be06163-c7f4-4dad-8d3e-e0207370a79b.png" mode="" style="width: 28rpx;height: 24rpx;" />
 										<view class="hotTopic2_1">
-											月子中心的美好时刻
+											{{dayItem.topicName}}
 										</view>
 									</view>
 									<view class="hotTopic3">
-										<text class="hotTopic3_1">简介：</text> <text class="hotTopic3_2">每一位宝妈都经历了一段珍贵而难，当宝妈们沉浸在母爱的喜悦中，享受着新生宝宝带来的新奇与幸福。</text>
+										<text class="hotTopic3_1">简介：</text> <text class="hotTopic3_2">{{dayItem.topicDescription}}</text>
 									</view>
 									<view class="hotTopic4">
-										<image wx:for="{{imgList}}" wx:key="index" src="{{item.img}}" class="topic1Text3topic1Text3" style='transform:translateX({{-index*18}}rpx)'></image>
-										<text class="topic1Text3_1 ">112人参与</text>
+										<image wx:for="{{dayItem.userList}}" wx:key="index" src="{{item.avatar}}" class="topic1Text3topic1Text3" style='transform:translateX({{-index*18}}rpx)'></image>
+										<text class="topic1Text3_1 ">{{dayItem.postNum}}人参与</text>
 									</view>
 								</view>
 							</view>
@@ -146,11 +148,11 @@
 						<view class="swiperItem">
 								<view class="preciousMothers">
 									<view class="mother1">
-										<image src="http://47.106.72.143:9000/tools/files/1750417709087657985/download" mode="" style="width: 80rpx;height: 80rpx;" />
+										<image src="{{communityRecordList.avatar}}" mode="" style="width: 80rpx;height: 80rpx;border-radius: 100rpx;" />
 										<view class="mother1_2">
 											<view>
-												<text class="mother1Text2">刘玉婷</text>
-												<image src="http://47.106.72.143:9000/tools/files/1750419496326729729/download" mode="" style="width:40rpx;height:34rpx;margin-left: 8rpx;" />
+												<text class="mother1Text2">{{communityRecordList.nickname}}</text>
+												<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/5b82ebb2-4d5c-43ae-83b8-f4621e4f3336.png" mode="" style="width:40rpx;height:34rpx;margin-left: 8rpx;" />
 												<text class="mother1Text3">高级育婴师</text>
 											</view>
 											<view class="mother1Text1">
@@ -159,12 +161,10 @@
 										</view>
 									</view>
 									<view class="mother2">
-										知道宝妈最近可能心情低落，所以特地为宝妈准备了一份惊喜！希望小小的举动能为宝妈带去些许的欢愉，宝妈开心，宝宝就开心。
+										{{communityRecordList.content}}
 									</view>
 									<view class="motherImg">
-										<image src="http://47.106.72.143:9000/tools/files/1750418332956823554/download" mode=""  class="motherImg1"/>
-										<image src="http://47.106.72.143:9000/tools/files/1750418708967788546/download" mode=""  class="motherImg1"/>
-										<image src="http://47.106.72.143:9000/tools/files/1750418708967788546/download" mode=""  class="motherImg1"/>
+										<image src="{{item}}" mode=""  class="motherImg1" wx:for="{{communityRecordList.imageUrl}}" wx:key="index" wx:if="{{index<=2}}"/>
 									</view>
 								</view>
 						</view>
@@ -311,7 +311,7 @@
 				<view class="packageText2">
 					<view class="more">更多</view>
 					<view class="packageImg">
-						<image src="http://47.106.72.143:9000/tools/files/1746776094880591873/download"></image>
+						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png"></image>
 					</view>
 				</view>
 			</view>
@@ -351,7 +351,7 @@
 					<view class="packageText2">
 						<view class="more">更多</view>
 						<view class="packageImg">
-							<image src="http://47.106.72.143:9000/tools/files/1746776094880591873/download"></image>
+							<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png"></image>
 						</view>
 					</view>
 				</view>
@@ -402,7 +402,7 @@
 					<view class="packageText2">
 						<view class="more">更多</view>
 						<view class="packageImg">
-							<image src="http://47.106.72.143:9000/tools/files/1746776094880591873/download"></image>
+							<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png"></image>
 						</view>
 					</view>
 				</view>
@@ -463,7 +463,7 @@
 					<view class="packageText2">
 						<view class="more">更多</view>
 						<view class="packageImg">
-							<image src="http://47.106.72.143:9000/tools/files/1746776094880591873/download"></image>
+							<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png"></image>
 						</view>
 					</view>
 				</view>
@@ -553,7 +553,6 @@
 						获取手机号
 					</button>
 					<input type="nickname" class="weui-input" placeholder="请输入昵称"/>
-
 				</view>
 			</view>
 		</view>
