@@ -1,10 +1,13 @@
 // pages/clientEnd/myRating/myRating.js
+const axios = require('../../../utils/request.js');
+const api = require('../../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
+    listData:[],
     evaluateIndex:-1,
     evaluateTitleIndex:-1,
       list:[
@@ -78,7 +81,7 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-
+   this.getList()
   },
 
   /**
@@ -122,9 +125,39 @@ Page({
     })
   },
   evaluateTitle(e){
+    let listData=this.data.listData
     let index=e.currentTarget.dataset.index
+    let i=e.currentTarget.dataset.i
     this.setData({
-      [`listTitle[${index}].check`]: !this.data.listTitle[index].check
+      [`listData[${index}].listTitle[${i}].check`]: !this.data.listData[index].listTitle[i].check
     })
-  }
+    console.log(this.data.listData[index].listTitle[i].check);
+  },
+  getList(){//列表
+    let left=this
+   axios.get(api.staffList).then(res => {
+     if(res.data.code==200){
+       wx.showToast({
+         title: res.data.msg,
+         icon: 'none',
+         duration: 2000//持续的时间
+       })
+       let data=res.data.data
+       data.forEach(item=>{
+          item.list=left.data.list
+          item.listTitle=left.data.listTitle
+       })
+       console.log(data);
+       left.setData({
+         listData:data
+       })
+     }else{
+       wx.showToast({
+         title: res.data.msg,
+         icon: 'none',
+         duration: 2000//持续的时间
+       })
+     }
+ })
+ },
 })

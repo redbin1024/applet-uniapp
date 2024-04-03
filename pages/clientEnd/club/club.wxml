@@ -1,7 +1,7 @@
 <view class="main">
-<view wx:for="{{[1,2]}}" class="cont">
+<view wx:for="{{listData}}" class="cont" wx:key="index" wx:for-item="item">
 	<view class="time">
-		21：19
+		{{item.createTime}}
 	</view>
 	<view class="content">
 	<view>
@@ -10,19 +10,19 @@
 		<view class="container">
         <view class="wrapper">
             <view class="msg">
-							我们非常重视您的投诉，并已经开始对此事进行深入调查。请放心，我们将全力以赴查明问题的根源，并尽快提出解决方案。
+							{{item.content}}
             </view>
         </view>
 		</view>
 	</view>
-	<view class="title">
+	<view class="title" wx:if="{{item.type==0&&!item.status}}">
 		对此次投诉处理是否满意？
 	</view>
-	<view class="evaluate">
-			<view wx:for="{{list}}" wx:key="index" bindtap="evaluate" data-index="{{index}}" class="{{evaluateIndex==index?'evaluate1':'evaluateActia'}}">
-				<image src="{{evaluateIndex==index?item.img1:item.img}}" mode="" style="width: 50rpx;height: 50rpx;" />
+	<view class="evaluate" wx:if="{{item.type==0&&!item.status}}">
+			<view wx:for="{{list}}" wx:key="index" wx:for-item="res" bindtap="evaluate" data-index="{{index}}" data-level="{{res.level}}" data-todoid="{{item.todoId}}" class="{{evaluateIndex==index?'evaluate1':'evaluateActia'}}">
+				<image src="{{evaluateIndex==index?res.img1:res.img}}" mode="" style="width: 50rpx;height: 50rpx;" />
 				<view class="evaluate2">
-					{{item.title}}
+					{{res.title}}
 				</view>
 			</view>
 		</view>

@@ -183,17 +183,32 @@ Page({
        axios.put(api.feedPostAdd,data).then(res => {
         if(res.data.code==200){
           wx.showToast({
-            title: res.msg,
+            title: res.data.msg,
             icon: 'none',
             duration: 2000//持续的时间
           })
+          setTimeout(()=>{
+            wx.navigateBack({
+              delta: 1
+            })
+          },3000)
         }else{
           wx.showToast({
-            title: res.msg,
+            title: res.data.msg,
             icon: 'none',
             duration: 2000//持续的时间
           })
         }
     })
+    },
+    searchInput(e){//输入框获取值
+      this.setData({
+        content: e.detail.value
+      })
+    },
+    cancel(){//取消
+      wx.navigateBack({
+        delta: 1
+      })
     }
 })

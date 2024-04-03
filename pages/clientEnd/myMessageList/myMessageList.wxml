@@ -21,15 +21,15 @@
 	 </view>
 	 <view class="fgx">
 	 </view>
-	  <view class="list1" bindtap="club">
+	  <view class="list1" bindtap="club" wx:for="{{listData}}" wx:key="index">
 			 <view class="list1_1">
 				 <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Vector%403x%20%284%29.png" mode="" style="width: 100rpx;height: 100rpx;"/>
 				 <view class="list1_2">
 					 <view>
-						艾尔高端月子会所
+						{{item.clubName}}
 					 </view>
 					 <view class="list1_3">
-						我们非常重视您的投诉，并已经开始对此事进行深入调查。请放心，我们将全力以赴查明问题的根源，并尽快提出解决方案。
+						{{item.content}}
 					 </view>
 				 </view>
 			 </view>

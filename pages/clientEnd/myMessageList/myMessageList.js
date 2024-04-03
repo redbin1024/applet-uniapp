@@ -1,11 +1,13 @@
 // pages/clientEnd/myMessageList/myMessageList.js
+const axios = require('../../../utils/request.js');
+const api = require('../../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
-
+    listData:[]
   },
 
   /**
@@ -26,7 +28,7 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-
+    this.getList()
   },
 
   /**
@@ -65,17 +67,38 @@ Page({
   },
   like(){//点赞
     wx.navigateTo({
-      url: '/pages/clientEnd/like/like',
+      url: '/pages/clientEnd/like/like?type='+'LIKES',
     })
   },
   comment(){//评论
     wx.navigateTo({
-      url: '/pages/clientEnd/comment/comment',
+      url: '/pages/clientEnd/comment/comment?type='+'COMMENT',
     })
   },
   club(){
     wx.navigateTo({
       url: '/pages/clientEnd/club/club',
     })
-  }
+  },
+  getList(){//列表
+    let left=this
+   axios.get(api.messageList).then(res => {
+     if(res.data.code==200){
+       wx.showToast({
+         title: res.data.msg,
+         icon: 'none',
+         duration: 2000//持续的时间
+       })
+       left.setData({
+         listData:res.data.data
+       })
+     }else{
+       wx.showToast({
+         title: res.data.msg,
+         icon: 'none',
+         duration: 2000//持续的时间
+       })
+     }
+ })
+ },
 })

@@ -1,10 +1,22 @@
 // pages/clientEnd/dynamic/dynamic.js
+const axios = require('../../../utils/request.js');
+const api = require('../../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
+    userList:'',
+    postId:'',
+    inputMessage:'',
+    showInput:false,
+    likeShow:false,
+    listData:[],
+    from:{
+      pageSize:100,
+      pageNum:1
+    },
     selected: 0,//默认选中首页
     color: "#777777",
     selectedColor: "#7E6DFC",
@@ -63,7 +75,8 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-
+    this.getList()
+    this.userInfo()
   },
 
   /**
@@ -100,9 +113,6 @@ Page({
   onShareAppMessage() {
 
   },
-  like(){
-
-  },
   nav(e) {
     const data = e.currentTarget.dataset
     const url = data.path
@@ -117,6 +127,155 @@ Page({
     wx.navigateTo({
       url: '/pages/clientEnd/dynamics/dynamics',
     })
+  },
+  getList(){//列表
+     let left=this
+    axios.get(api.feedPostPage,left.data.from).then(res => {
+      if(res.data.code==200){
+        wx.showToast({
+          title: res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+        let data=res.data.rows
+        data.forEach(item => {
+          item.show=false
+        });
+        left.setData({
+          listData:data
+        })
+      }else{
+        wx.showToast({
+          title: res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+      }
+  })
+  },
+  like(e){
+    let listData=this.data.listData
+      let index=e.currentTarget.dataset.index
+      let postid=e.currentTarget.dataset.postid
+      this.setData({
+        [`listData[${index}].show`]:!listData[index].show,
+        postId:postid
+      })
+  },
+  // overallLike(){
+  //   let listData=this.data.listData
+  //   listData.forEach(item => {
+  //     if(item.show){
+  //       item.show=!item.show
+  //     }
+  //   });
+  //   this.setData({
+  //     listData:listData
+  //   })
+  // }
+  //点击出现输入框
+  showInput() {
+    let listData=this.data.listData
+    listData.forEach(item => {
+      if(item.show){
+        item.show=!item.show
+      }
+    });
+    this.setData({
+      listData:listData
+    })
+    this.setData({
+      showInput: true
+    })
+  },
+  //隐藏输入框
+  onHideInput() {
+    this.setData({
+      showInput: false
+    })
+  },
+  // 评论输入框
+  bindInputMsg(e){
+    this.setData({
+      inputMessage: e.detail.value.replace(/\s+/g, '')
+    })
+  },
+  // confirm-type="send" 键盘底部发送按钮触发函数
+  sendTextMsg(e){
+  },
+  send(){//发送
+    let left=this
+    let data={
+      postId:left.data.postId,
+      comment:left.data.inputMessage
+    }
+    axios.post(api.feedPostComment,data).then(res => {
+      if(res.data.code==200){
+        wx.showToast({
+          title: res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+        this.getList()
+      }else{
+        wx.showToast({
+          title: res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+      }
+  })
+  },
+  upvote(){//点赞
+    let left=this
+    let listData=this.data.listData
+    listData.forEach(item => {
+      if(item.show){
+        item.show=!item.show
+      }
+    });
+    this.setData({
+      listData:listData
+    })
+    let data={
+      postId:left.data.postId,
+    }
+    axios.get(api.feedPostLikes,data).then(res => {
+      if(res.data.code==200){
+        wx.showToast({
+          title: res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+        this.getList()
+      }else{
+        wx.showToast({
+          title: res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+      }
+  })
+  },
+  userInfo(){//获取登录用户信息
+    let left=this
+    axios.get(api.userInfo).then(res => {
+      if(res.data.code==200){
+        wx.showToast({
+          title: res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+        left.setData({
+          userList:res.data.data
+        })
+      }else{
+        wx.showToast({
+          title: res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+      }
+  })
   }
-  
 })
