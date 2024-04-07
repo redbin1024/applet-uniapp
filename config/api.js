@@ -14,6 +14,16 @@ module.exports = {
   hotList: baseUrl + 'mp/topic/hot_list',// 热门话题列表
   communityRecord: baseUrl + 'mp/community/record',// 查询宝妈社区动态列表
   postPage: baseUrl + 'mp/club/post_page',// 分页查询会所动态列表
+  packagePage: baseUrl + 'mp/package/page',// 查询优惠套餐列表
+  staffPage: baseUrl + 'mp/staff/page',// 查询护理团队列表
+  mealList: baseUrl + 'mp/meal/item_list',// 查询月子餐列表 主页月子餐
+  homeBrand: baseUrl + 'mp/club/home_brand',//查询会所品牌介绍
+  suitePage: baseUrl + 'mp/suite/page',//查询月子套房列表
+  suiteInfo: baseUrl + 'mp/suite/info',//查询月子套房信息
+  infoMerchants: baseUrl + 'mp/meal/info/merchants',//查询月子膳食信息
+  getItemList: baseUrl + 'mp/meal/get_item_list',//查询菜品列表
+  productDeliveryPage: baseUrl + 'mp/meal/product_delivery/page',//查询膳食套餐列表
+  productDelivery: baseUrl + 'mp/meal/product_delivery',//查询膳食套餐列表
 
   //客户端
   feedPostAdd: baseUrl + 'mp/feed_post/add',// 动态发布

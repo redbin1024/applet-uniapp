@@ -1,18 +1,26 @@
 // pages/irregularityDetails/irregularityDetails.js
+const axios = require('../../utils/request.js');
+const api = require('../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
-
+    productType:'',
+    productDeliveryList:''
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+    let deliveryId=options.deliveryId
+    let productType=options.productType
+    this.setData({
+      productType:productType
+    })
+    this.productDelivery(deliveryId)//查询膳食套餐详情
   },
 
   /**
@@ -62,5 +70,24 @@ Page({
    */
   onShareAppMessage() {
 
-  }
+  },
+  productDelivery(deliveryId){//查询月子餐列表 主页月子餐
+		let left=this
+		let data={
+			deliveryId:deliveryId
+		}
+		axios.get(api.productDelivery,data).then(res => {
+				if(res.data.code==200){
+				  left.setData({
+						productDeliveryList:res.data.data,
+					})
+				}else{
+					wx.showToast({
+						title: res.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+	},
 })

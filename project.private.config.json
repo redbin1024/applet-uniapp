@@ -658,6 +658,55 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/maternitySuite/maternitySuite",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/suiteDetails/suiteDetails",
+          "query": "suiteId=47",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/monthlyDiet/monthlyDiet",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/irregularityDetails/irregularityDetails",
+          "query": "deliveryId=1776903449342967810&productType=1",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/irregularityDetails/irregularityDetails",
+          "query": "deliveryId=1776903449342967810&productType=0",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/irregularityDetails/irregularityDetails",
+          "query": "deliveryId=1776903449342967810&productType=1",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/irregularityDetails/irregularityDetails",
+          "query": "deliveryId=1776903449342967810&productType=0",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

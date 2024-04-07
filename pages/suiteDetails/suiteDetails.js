@@ -1,17 +1,21 @@
 // pages/suiteDetails/suiteDetails.js
+const axios = require('../../utils/request.js');
+const api = require('../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
+    suiteInfoList:''
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+      let suiteId=options.suiteId
+      this.suiteInfo(suiteId)
   },
 
   /**
@@ -61,5 +65,23 @@ Page({
    */
   onShareAppMessage() {
 
-  }
+  },
+  suiteInfo(suiteId){//查询月子餐列表 主页月子餐
+		let left=this
+		let data={suiteId:suiteId,
+		}
+		axios.get(api.suiteInfo,data).then(res => {
+				if(res.data.code==200){
+				  left.setData({
+						suiteInfoList:res.data.data,
+					})
+				}else{
+					wx.showToast({
+						title: res.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+	},
 })

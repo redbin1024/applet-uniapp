@@ -10,13 +10,13 @@
 			<hr class="line-style" />
 		</view>
 	</view> -->
-	<view class="content" bindtap="suiteDetails">
+	<view class="content" bindtap="suiteDetails" data-suiteid="{{item.suiteId}}" wx:for="{{suitePageList}}" wx:key="index">
 		<view class="listImg">
-			<image src="http://47.106.72.143:9000/tools/files/1746801839337705474/download" mode="" />
+			<image src="{{item.suitePhotos[0]}}" mode="" />
 		</view>
 		<view class="content1">
 			<view class="listContent1">
-				欧式豪华套房
+				{{item.roomName}}
 			</view>
 			<view class="listContent2">
 				<text>1房1厅</text>
@@ -24,77 +24,26 @@
 				<text>朝南</text>
 			</view>
 			<view class="listContent3">
-				空间宽敞，装饰高档。卫生间干湿分离，配备智能马桶。电视采用80英寸超清蓝光屏。
+				{{item.description}}
 			</view>
-			<view class="listContent4">
-				<view>豪华舒适</view>
-				<view class="fgx"></view>
-				<view>家庭式</view>
+			<view class="listContent4" >
+			<view class="listContent5"  wx:for="{{item.tag}}" wx:for-index="i" wx:key="i" wx:for-item="res">
+				<view>{{res}}</view>
+				<view class="fgx" wx:if="{{i != item.tag.length - 1}}"></view>
 			</view>
-		</view>
-		<view class="content3">
-			<image src="http://47.106.72.143:9000/tools/files/1746776312288145409/download" mode="" style="width: 16rpx;height: 28rpx;" />
-		</view>
-	</view>
-	<view class="content">
-		<view class="listImg">
-			<image src="http://47.106.72.143:9000/tools/files/1746801839337705474/download" mode="" />
-		</view>
-		<view class="content1">
-			<view class="listContent1">
-				欧式豪华套房
-			</view>
-			<view class="listContent2">
-				<text>1房1厅</text>
-				<text>46㎡</text>
-				<text>朝南</text>
-			</view>
-			<view class="listContent3">
-				空间宽敞，装饰高档。卫生间干湿分离，配备智能马桶。电视采用80英寸超清蓝光屏。
-			</view>
-			<view class="listContent4">
-				<view>豪华舒适</view>
-				<view class="fgx"></view>
-				<view>家庭式</view>
 			</view>
 		</view>
 		<view class="content3">
-			<image src="http://47.106.72.143:9000/tools/files/1746776312288145409/download" mode="" style="width: 16rpx;height: 28rpx;" />
-		</view>
-	</view>
-	<view class="content">
-		<view class="listImg">
-			<image src="http://47.106.72.143:9000/tools/files/1746801839337705474/download" mode="" />
-		</view>
-		<view class="content1">
-			<view class="listContent1">
-				欧式豪华套房
-			</view>
-			<view class="listContent2">
-				<text>1房1厅</text>
-				<text>46㎡</text>
-				<text>朝南</text>
-			</view>
-			<view class="listContent3">
-				空间宽敞，装饰高档。卫生间干湿分离，配备智能马桶。电视采用80英寸超清蓝光屏。
-			</view>
-			<view class="listContent4">
-				<view>豪华舒适</view>
-				<view class="fgx"></view>
-				<view>家庭式</view>
-			</view>
-		</view>
-		<view class="content3">
-			<image src="http://47.106.72.143:9000/tools/files/1746776312288145409/download" mode="" style="width: 16rpx;height: 28rpx;" />
+			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/ced896aa-fd34-4637-a3d5-e1d02b174256.png" mode="" style="width: 16rpx;height: 28rpx;" />
 		</view>
 	</view>
   <bottom></bottom>
 	<view class="tag">
 		<view>
-			<image src="http://47.106.72.143:9000/tools/files/1746773818078162946/download" mode="" style="width: 118rpx;height: 118rpx;" />
+			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/1896701e-aa88-4619-8521-8a498b5e22c5.png" mode="" style="width: 118rpx;height: 118rpx;" />
 		</view>
 		<view>
-			<image src="http://47.106.72.143:9000/tools/files/1746774029768880130/download" mode="" style="width: 118rpx;height: 118rpx;" />
+			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/8a35145f-a9e0-402c-be52-deb8f1a40d3a.png" mode="" style="width: 118rpx;height: 118rpx;" />
 		</view>
 	</view>
 </view>

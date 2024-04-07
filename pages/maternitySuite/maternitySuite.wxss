@@ -66,7 +66,7 @@
 .listImg image{
   width: 228rpx;
   height: 228rpx;
-  border-radius: 20rpx;
+  border-radius: 10rpx;
 }
 .content1{
   width: 55%;
@@ -106,6 +106,10 @@
   color: #AAAAAA;
   margin-top: 16rpx;
   font-size: 24rpx;
+}
+.listContent5{
+  display: flex;
+  align-items: center;
 }
 .fgx{
   width: 1rpx;

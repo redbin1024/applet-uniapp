@@ -138,6 +138,7 @@
 
 #title3 {
 	margin-bottom: 20rpx;
+	margin-left: 30rpx;
 }
 
 .bottom {
@@ -197,4 +198,18 @@
 }
 .textImg{
 	margin-top: 20rpx;
+}
+.purchases{
+	display: flex;
+	justify-content: flex-end;
+}
+.purchase{
+	background: #FF7A00;
+	border-radius: 54rpx;
+   color: #ffffff;
+width: 136rpx;
+height: 56rpx;
+text-align: center;
+line-height: 56rpx;
+font-size: 28rpx;
 }

@@ -4,6 +4,12 @@
  .site{
    font-size: 24rpx;
    color: #FFFFFF;
+   display: flex;
+   align-items: center;
+   margin-top: 12rpx;
+ }
+ .sites{
+   margin: 0 8rpx 0 8rpx;
  }
 .user {
   display: flex;
@@ -12,7 +18,9 @@
 .prosonal {
   padding: 174rpx 24rpx 24rpx;
 }
-
+.headtext{
+  width: 100%;
+}
 .image-group {
   width: 100%;
   overflow: hidden;
@@ -319,8 +327,9 @@
 }
 
 .packageLeftImg image {
-  width: 230rpx;
-  height: 230rpx;
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 20px;
 }
 
 .packageContent {
@@ -444,6 +453,7 @@
 .nurseImg image {
   width: 150rpx;
   height: 150rpx;
+  border-radius: 100rpx;
 }
 
 .nurseText {

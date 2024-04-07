@@ -12,6 +12,11 @@ Page({
 		clubHomeList:'',//查询会所主页信息
 		hotList:[],//热门话题列表
 		communityRecordList:[],//查询宝妈社区动态列表
+		postPageList:[],//分页查询会所动态列表
+		packagePageList:[],//查询优惠套餐列表
+		staffPageList:[],//查询护理团队列表
+		mealList:[],//查询月子餐列表 主页月子餐
+		homeBrand:'',//查询会所品牌介绍
 		scollList: [0, 1],
 		imgList: [{
 				img: 'http://47.106.72.143:9000/tools/files/1750417822270951425/download'
@@ -102,7 +107,11 @@ Page({
 	this.hotList()// 热门话题列表
 	this.	communityRecord()//查询宝妈社区动态列表
 	this.postPage()//分页查询会所动态列表
-	wx.getLocation({
+	this.packagePage()//查询优惠套餐列表
+	this.staffPage()//查询护理团队列表
+	this.mealList()//查询月子餐列表 主页月子餐
+	this.homeBrand()//查询会所品牌介绍
+		wx.getLocation({
 		success: res => {
 			console.log('11111111111111');
 				console.log("位置信息：" + res.latitude);
@@ -155,6 +164,82 @@ Page({
 	onShareAppMessage: function() {
 
 	},
+	homeBrand(){//查询会所品牌介绍
+		let left=this
+		axios.get(api.homeBrand).then(res => {
+				if(res.data.code==200){
+				  left.setData({
+						homeBrand:res.data.data,
+					})
+				}else{
+					wx.showToast({
+						title: res.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+	},
+	mealList(){//查询月子餐列表 主页月子餐
+		let left=this
+		let data={
+			pageSize:1,
+			pageNum:100
+		}
+		axios.get(api.mealList,data).then(res => {
+				if(res.data.code==200){
+				  left.setData({
+						mealList:res.data.rows,
+					})
+				}else{
+					wx.showToast({
+						title: res.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+	},
+	staffPage(){//查询护理团队列表
+		let left=this
+		let data={
+			pageSize:1,
+			pageNum:100
+		}
+		axios.get(api.staffPage,data).then(res => {
+				if(res.data.code==200){
+				  left.setData({
+						staffPageList:res.data.rows,
+					})
+				}else{
+					wx.showToast({
+						title: res.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+	},
+	packagePage(){//查询优惠套餐列表
+		let left=this
+		let data={
+			pageSize:1,
+			pageNum:10
+		}
+		axios.get(api.packagePage,data).then(res => {
+				if(res.data.code==200){
+				  left.setData({
+						packagePageList:res.data.rows,
+					})
+				}else{
+					wx.showToast({
+						title: res.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+	},
 	postPage(){//分页查询会所动态列表
 		let left=this
 		let data={
@@ -164,7 +249,7 @@ Page({
 		axios.get(api.postPage,data).then(res => {
 				if(res.data.code==200){
 				  left.setData({
-						communityRecordList:res.data.data.rows[0],
+						postPageList:res.data.rows[0],
 					})
 				}else{
 					wx.showToast({
@@ -184,7 +269,7 @@ Page({
 		axios.get(api.communityRecord,data).then(res => {
 				if(res.data.code==200){
 				  left.setData({
-						communityRecordList:res.data.data.rows[0],
+						communityRecordList:res.data.rows[0],
 					})
 				}else{
 					wx.showToast({

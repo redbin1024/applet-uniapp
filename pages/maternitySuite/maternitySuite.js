@@ -1,10 +1,13 @@
 // pages/maternitySuite/maternitySuite.js
+const axios = require('../../utils/request.js');
+const api = require('../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
+    suitePageList:[],
     selectList:['一房一厅','单间','两房一厅','三房一厅'],
     showPopupWindow:true,
     currentIndex: 0,
@@ -54,8 +57,8 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-
-  },
+   this.suitePage()//查询月子套房列表
+  }, 
 
   /**
    * 生命周期函数--监听页面隐藏
@@ -105,9 +108,30 @@ Page({
     })
   },
   bindPickerChange(){},
-  suiteDetails(){//套房详情
+  suiteDetails(e){//套房详情
+    let suiteId=e.currentTarget.dataset.suiteid
     wx.navigateTo({
-      url: '/pages/suiteDetails/suiteDetails',
+      url: '/pages/suiteDetails/suiteDetails?suiteId='+suiteId,
     })
-  }
+  },
+  suitePage(){//查询月子餐列表 主页月子餐
+		let left=this
+		let data={
+			pageSize:1,
+			pageNum:100
+		}
+		axios.get(api.suitePage,data).then(res => {
+				if(res.data.code==200){
+				  left.setData({
+						suitePageList:res.data.data.rows,
+					})
+				}else{
+					wx.showToast({
+						title: res.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+	},
 })

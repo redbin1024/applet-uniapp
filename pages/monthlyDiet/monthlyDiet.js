@@ -1,10 +1,16 @@
 // pages/monthlyDiet/monthlyDiet.js
+const axios = require('../../utils/request.js');
+const api = require('../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
+    category:'早餐',//菜品类别
+    infoMerchantsList:'',//查询月子膳食信息
+    itemList:[],//查询菜品列表
+    productDeliveryPageList:[],//查询膳食套餐列表
     backgroundArr: ['http://47.106.72.143:9000/tools/files/1746798282601467906/download', 'http://47.106.72.143:9000/tools/files/1746739786648940546/download', 'blue'],
     currentIndex:0,
     current: 0,
@@ -44,7 +50,9 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-
+   this.infoMerchants()//查询月子膳食信息
+   this.getItemList()//查询菜品列表
+   this.productDeliveryPage()//查询膳食套餐列表
   },
 
   /**
@@ -81,13 +89,71 @@ Page({
   onShareAppMessage() {
 
   },
+  productDeliveryPage(){//查询膳食套餐列表
+    let left=this
+    let data={
+      pageSize:100,
+      pageNum:1,
+    }
+		axios.get(api.productDeliveryPage,data).then(res => {
+				if(res.data.code==200){
+				  left.setData({
+						productDeliveryPageList:res.data.data.rows,
+					})
+				}else{
+					wx.showToast({
+						title: res.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+  } ,
+  getItemList(){//查询菜品列表
+    let left=this
+    let data={
+      pageSize:4,
+      pageNum:1,
+      category:left.data.category
+    }
+		axios.get(api.getItemList,data).then(res => {
+				if(res.data.code==200){
+				  left.setData({
+						itemList:res.data.data,
+					})
+				}else{
+					wx.showToast({
+						title: res.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+  },
+  infoMerchants(){//查询月子膳食信息
+		let left=this
+		axios.get(api.infoMerchants).then(res => {
+				if(res.data.code==200){
+				  left.setData({
+						infoMerchantsList:res.data.data,
+					})
+				}else{
+					wx.showToast({
+						title: res.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+  },
     //用户点击tab时调用
     titleClick: function (e) {
-      console.log(e.currentTarget.dataset.index);
         this.setData({
           //拿到当前索引并动态改变
           currentIndex: e.currentTarget.dataset.index,
+          category:e.currentTarget.dataset.name
         })
+        this.getItemList()
     },
         //监听轮播图的下标
         monitorCurrent: function (e) {
@@ -97,9 +163,18 @@ Page({
             current: current
           })
         },
-        priceBtn(){
+        priceBtn(e){//咨询
+          let deliveryId=e.currentTarget.dataset.deliveryid
+          let productType=e.currentTarget.dataset.producttype
           wx.navigateTo({
-            url: '/pages/irregularityDetails/irregularityDetails',
+            url: '/pages/irregularityDetails/irregularityDetails?deliveryId='+deliveryId+'&productType='+productType,
+          })
+        },
+        purchase(e){//购买
+          let deliveryId=e.currentTarget.dataset.deliveryid
+          let productType=e.currentTarget.dataset.producttype
+          wx.navigateTo({
+            url: '/pages/irregularityDetails/irregularityDetails?deliveryId='+deliveryId+'&productType='+productType,
           })
         }
 })

@@ -4,7 +4,6 @@
 }
 .headImg{
 	width: 100%;
-	background: black;
 }
 .text{
 	font-size: 44rpx;
@@ -69,6 +68,8 @@
 .facilityText view{
 	width: 33%;
 	padding: 12rpx 0 ;
+	font-size: 24rpx;
+	color: #333333;
 }
 .blank{
 	height: 150rpx;

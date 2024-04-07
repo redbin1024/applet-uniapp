@@ -131,7 +131,6 @@ Page({
     this.setData({
       [`listData[${index}].listTitle[${i}].check`]: !this.data.listData[index].listTitle[i].check
     })
-    console.log(this.data.listData[index].listTitle[i].check);
   },
   getList(){//列表
     let left=this

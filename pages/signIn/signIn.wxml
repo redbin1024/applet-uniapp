@@ -58,7 +58,7 @@
 		</view>
 	</view>
 </view>
-<view class="popUp">
+<view class="popUp" wx:if="{{getShow}}">
 	 <view class="popUp1">
 	 <view class="popImg">
 	 <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Group%2048098321%403x.png" mode="" style="width: 394rpx;height: 266rpx;"/>

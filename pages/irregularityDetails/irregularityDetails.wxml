@@ -1,16 +1,16 @@
 <view class="main">
-	<view class="title">
+	<view class="title" wx:if="{{productType==0}}">
 		<view>
-			<image src="http://47.106.72.143:9000/tools/files/1750419409114566657/download" mode="" style="width: 30rpx;height:30rpx ;" />
+			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/4b7b868e-ef4c-4c9d-a9f1-31611af2b269.png" mode="" style="width: 30rpx;height:30rpx ;" />
 		</view>
 		<view class="title1">
 			艾尔高端月子会所
 		</view>
 	</view>
-	<view class="name">
+	<view class="name" wx:if="{{productType==1}}">
 		月子膳食28天(产后院外月子专用)
 	</view>
-	<view class="title2">
+	<view class="title2" wx:if="{{productType==1}}">
 		<view class="title2_1">
 			<view>
 				补中益气
@@ -21,26 +21,29 @@
 				补肾益精
 			</view>
 		</view>
-		<view>
+		<!-- <view>
 			年售300+
-		</view>
+		</view> -->
 	</view>
 	<view class="img">
 		<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/ed0282c9-8872-471d-88f0-3214f2e91bc2.jpg" mode="" style="width: 100%;height: 414rpx;" />
 	</view>
-	<view class="evaluate">
-		<view class="evaluateName">
+	<view class="name" wx:if="{{productType==0}}">
+		月子膳食28天(产后院外月子专用)
+	</view>
+	<view class="evaluate" wx:if="{{productType==0}}">
+		<!-- <view class="evaluateName">
 			评价
-		</view>
-		<image src="http://47.106.72.143:9000/tools/files/1750418127779860482/download" mode="" style="width: 200rpx;height: 40rpx;" />
+		</view> -->
+		<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/32176a19-6046-4019-badf-27e6f6666c22.png" mode="" style="width: 200rpx;height: 40rpx;" />
 		<view class="evaluateScore">
-			100%
+			5.0
 		</view>
 	</view>
-	<view class="detailsTitle">
+	<view class="detailsTitle"  wx:if="{{productType==1}}">
 		购买详情
 	</view>
-	<view class="details">
+	<view class="details"  wx:if="{{productType==1}}">
 		<view class="details1">
 			<view class="vegetableName">
 				猪肚包鸡
@@ -73,24 +76,33 @@
 					1次
 				</view>
 			</view>
+			
 		</view>
 	</view>
-	<view class="fgxs">
+	<view class="fgxs"  wx:if="{{productType==1}}">
 	</view>
-	<view class="title3">
-		服务方式
+	<view class="title3" wx:if="{{productType==0}}">
+		服务方式：可上门
 	</view>
-	<view class="title3" id="title3">
+	<view class="title3" id="title3" wx:if="{{productType==1}}">
+		服务方式：到店使用
+	</view>
+	<!-- <view class="title3" id="title3">
 		五公里内免费送上门
+	</view> -->
+	<view class="fgxs"  wx:if="{{productType==1}}">
 	</view>
-	<view class="fgxs">
-	</view>
-	<view class="priceShow">
+	<view class="priceShow" wx:if="{{productType==1}}">
 		<view>
 		</view>
 		<view>
 			<text class="priceTitle">总价</text><text class="priceTitle1">8500元</text>
 		</view>
+	</view>
+	<view class="purchases"  wx:if="{{productType==1}}">
+		<view class="purchase">
+		购买
+	</view>
 	</view>
 	<view class="image-text">
 		<view class="leftFgx">
@@ -122,4 +134,4 @@
 		</view>
 	</view>
 </view> -->
-<bottom></bottom>
+<bottom  wx:if="{{productType==0}}"></bottom>

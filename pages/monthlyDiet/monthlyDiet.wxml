@@ -3,64 +3,37 @@
 		<view class="parent">
 			<!-- 轮播图 -->
 			<swiper bindchange="monitorCurrent" indicator-dots="{{false}}" circular="true" indicator-color="white" indicator-active-color="orange" current="{{current}}" autoplay="{{autoplay}}" style="height: 342rpx;">
-				<block wx:for="{{backgroundArr}}" wx:key="*this">
+				<block wx:for="{{infoMerchantsList.mealPhotos}}" wx:key="*this">
 					<swiper-item>
 						<image src="{{item}}" mode="" style="width:100%;height: 342rpx;" />
 					</swiper-item>
 				</block>
 			</swiper>
 			<!-- 自定义轮播图进度点 -->
-			<view class="dots">{{current+1}}/{{backgroundArr.length}}</view>
+			<view class="dots">{{current+1}}/{{infoMerchantsList.mealPhotos.length}}</view>
 		</view>
 		<view class="title">
 			月子膳食
 		</view>
 		<view class="content">
-			根据您的身体情况进行个性化定制月子餐，均衡营养搭配。天然绿色生态食材，三正餐三辅餐所用食材均来自健贝雅农场基地。
+			{{infoMerchantsList.mealDescription}}
 		</view>
 		<view class="contentTabs">
 			<view class="contentTab1">
 				<view class="contentTab">
-					<view class="{{index == currentIndex ? 'title-sel-selected' : 'title-sel'}}" wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick">
+					<view class="{{index == currentIndex ? 'title-sel-selected' : 'title-sel'}}" wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick" data-name="{{item.name}}">
 						{{item.name}}
 						<hr class="line-style" />
 					</view>
 				</view>
 				 <view class="tabList">
-					 <view class="tabList1">
-						 <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240127/2e4ee7d2-f1f3-4cfe-b3ed-f8b907432519.png" mode="" style="width: 316rpx;height: 316rpx;"/>
+					 <view class="tabList1" wx:for="{{itemList}}" wx:key="index"> 
+						 <image src="{{item.photos[0]}}" mode="" style="width: 316rpx;height: 316rpx;"/>
 						 <view class="tabList1_1">
-							虫草花煲鸡
+							{{item.dishName}}
 						 </view>
 						 <view  class="tabList1_2">
-							有益肝肾 补精髓 止咳化痰
-						 </view>
-					 </view>
-					 <view class="tabList1">
-						 <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240127/2e4ee7d2-f1f3-4cfe-b3ed-f8b907432519.png" mode="" style="width: 316rpx;height: 316rpx;"/>
-						 <view class="tabList1_1">
-							虫草花煲鸡
-						 </view>
-						 <view  class="tabList1_2">
-							有益肝肾 补精髓 止咳化痰
-						 </view>
-					 </view>
-					 <view class="tabList1">
-						 <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240127/2e4ee7d2-f1f3-4cfe-b3ed-f8b907432519.png" mode="" style="width: 316rpx;height: 316rpx;"/>
-						 <view class="tabList1_1">
-							虫草花煲鸡
-						 </view>
-						 <view  class="tabList1_2">
-							有益肝肾 补精髓 止咳化痰
-						 </view>
-					 </view>
-					 <view class="tabList1">
-						 <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240127/2e4ee7d2-f1f3-4cfe-b3ed-f8b907432519.png" mode="" style="width: 316rpx;height: 316rpx;"/>
-						 <view class="tabList1_1">
-							虫草花煲鸡
-						 </view>
-						 <view  class="tabList1_2">
-							有益肝肾 补精髓 止咳化痰
+						{{item.dishDescription}}
 						 </view>
 					 </view>
 				 </view>
@@ -78,23 +51,26 @@
 		<view class="title1">
 			膳食套餐
 		</view>
-		<view class="food" wx:for="{{[1,2,3]}}">
+		<view class="food" wx:for="{{productDeliveryPageList}}" wx:key="index">
 			<view>
-				<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240127/2e4ee7d2-f1f3-4cfe-b3ed-f8b907432519.png" mode="" style="width: 200rpx;height: 200rpx;border-radius: 10rpx;"/>
+				<image src="{{item.productPhotoUrl[0]}}" mode="" style="width: 200rpx;height: 200rpx;border-radius: 10rpx;"/>
 			</view>
 			<view class="food2">
 				<view class="foodTitle2">
-					月子膳食28天
+					{{item.productName}}
 				</view>
-				<view class="foodTitle">
+				<!-- <view class="foodTitle">
 					<view class="foodTitle1">补中益气</view><view class="fgx"></view><view class="foodTitle1">补肾益精</view>
-				</view>
+				</view> -->
 				<view class="price">
 					<view class="price1">
-						￥18500
+						￥{{item.productPrice}}
 					</view>
-					<view class="priceBtn" bindtap="priceBtn">
+					<view class="priceBtn" bindtap="priceBtn" wx:if="{{item.productType==0}}" data-deliveryid="{{item.deliveryId}}" data-producttype="{{item.productType}}">
 						咨询
+					</view>
+					<view class="priceBtns" bindtap="purchase" wx:if="{{item.productType==1}}" data-deliveryid="{{item.deliveryId}}" data-producttype="{{item.productType}}">
+						购买
 					</view>
 				</view>
 			</view>
@@ -105,7 +81,7 @@
 		<view class="contentTabs">
 			<view class="contentTab1">
 				<view class="headImg" id="headImg">
-					<image src="http://47.106.72.143:9000/tools/files/1746821794674315266/download" mode="" />
+					<image src="{{infoMerchantsList.certificateUrl[0]}}" mode="" />
 				</view>
 			</view>
 		</view>

@@ -7,7 +7,6 @@
 }
 .headImg image{
 	width: 100%;
-	background: black;
 }
 .title{
 	font-size: 44rpx;
@@ -173,6 +172,8 @@
 .price1{
 	color: #FF7A00;
 	font-size: 32rpx;
+	width: 50%;
+	overflow: hidden;
 }
 .priceBtn{
 	border-radius: 54rpx;
@@ -181,6 +182,16 @@
 	text-align: center;
 	line-height: 56rpx;
 	background: #7E6DFC;
+	color: #FFFFFF;
+	font-size: 28rpx;
+}
+.priceBtns{
+	border-radius: 54rpx;
+	width: 136rpx;
+	height: 56rpx;
+	text-align: center;
+	line-height: 56rpx;
+	background: #FF7A00;
 	color: #FFFFFF;
 	font-size: 28rpx;
 }
