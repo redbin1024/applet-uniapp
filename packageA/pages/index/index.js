@@ -339,9 +339,10 @@ Page({
 			url: '/pages/nurseryTeam/nurseryTeam',
 		})
 	},
-	comboDetails() { //优惠套餐详情
+	comboDetails(e) { //优惠套餐详情
+		let packageId=e.currentTarget.dataset.packageid
 		wx.navigateTo({
-			url: '/pages/discountPackage/discountPackage',
+			url: '/pages/overflowSuiteDetails/overflowSuiteDetails?packageId='+packageId,
 		})
 
 	},
@@ -383,7 +384,48 @@ Page({
 			url: '/pages/introduction/introduction',
 		})
 	},
-	
+	topic(){//热门话题
+		wx.navigateTo({
+			url: '/pages/topic/topic',
+		})
+	},
+	motherSpeak(){//宝妈动态
+		wx.switchTab({
+			url: '/packageA/pages/motherSpeak/motherSpeak',
+		})
+	},
+	discountPackage(){//优惠套餐
+		wx.navigateTo({
+			url: '/pages/discountPackage/discountPackage',
+		})
+	},
+	nurseryTeam(){//护理团队
+		wx.navigateTo({
+			url: '/pages/nurseryTeam/nurseryTeam',
+		})
+	},
+	nurseryTeamDetails(e){//护理团队详情
+		let staffId=e.currentTarget.dataset.staffid
+		wx.navigateTo({
+			url: '/pages/nurseryTeamDetails/nurseryTeamDetails?staffId='+staffId,
+		})
+	},
+	monthlyDiet(){//月子膳食
+		wx.navigateTo({
+			url: '/pages/monthlyDiet/monthlyDiet',
+		})
+	},
+	dynamic(){//商家动态
+		wx.switchTab({
+			url: '/packageA/pages/dynamic/dynamic',
+		})
+	},
+	dynamicDetails(e){//商家动态详情
+		let postId=e.currentTarget.dataset.postid
+		wx.navigateTo({
+			url: '/pages/dynamicDetails/dynamicDetails?postId='+postId,
+		})
+	},
 	/**
 	 * 用户头像
 	 * @param {Object} e

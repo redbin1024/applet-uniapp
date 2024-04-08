@@ -20,7 +20,7 @@
 	align-items: center;
 	font-weight: bold;
 	margin-right: 44rpx;
-	height: 60rpx;
+	height: 56rpx;
 }
 
 .title-sel-selected {
@@ -45,6 +45,13 @@
 	color: #333333;
 	font-size: 24rpx;
 	padding-top: 12rpx;
+	text-align: center;
+}
+.activeTabTitle1{
+	color: #7E6DFC;
+	font-size: 24rpx;
+	padding-top: 12rpx;
+	text-align: center;
 }
 .tabTitles{
 	display: flex;
@@ -60,6 +67,7 @@
 	width: 162rpx;
 	height: 92rpx;
 }
+
 .tabTitle2{
 	display: flex;
 	align-items: center;
@@ -137,6 +145,7 @@
 .contentText2{
 	color: #777777;
 	font-size: 24rpx;
+	display: flex;
 }
 .contentText3{
 	font-size:24rpx;
@@ -167,4 +176,17 @@
 	height: 150rpx;
 }
 
+.facility1{
+	display: flex;
+	align-items: center;
+	margin-top: 20rpx;
+}
+
+.facilityImg{
+	margin-left: 8rpx;
+}
+.text3{
+	color: #5B6799;
+	font-size: 24rpx;
+}
 

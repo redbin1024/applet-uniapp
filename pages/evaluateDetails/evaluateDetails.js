@@ -1,18 +1,24 @@
 // pages/evaluateDetails/evaluateDetails.js
+const axios = require('../../utils/request.js');
+const api = require('../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
-
+    reviewInfoList:'',
+    clubInfo:''
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+    this.reviewInfo(options.reviewId)
+    this.setData({
+      clubInfo:wx.getStorageSync('clubInfo')
+    })
   },
 
   /**
@@ -62,5 +68,24 @@ Page({
    */
   onShareAppMessage() {
 
-  }
+  },
+  reviewInfo(reviewId){//查询商家总体评价详情
+    let left=this
+    let data={
+      reviewId:reviewId
+    }
+		axios.get(api.reviewInfo,data).then(res => {
+				if(res.data.code==200){
+				  left.setData({
+						reviewInfoList:res.data.data,
+					})
+				}else{
+					wx.showToast({
+						title: res.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+  },
 })

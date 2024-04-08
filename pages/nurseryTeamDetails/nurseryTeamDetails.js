@@ -1,18 +1,25 @@
 // pages/nurseryTeamDetails/nurseryTeamDetails.js
+const axios = require('../../utils/request.js');
+const api = require('../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
-
+    staffInfoList:'',
+    clubName:'',
+    userPageList:[]
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+    this.staffInfo(options.staffId)//查询护理团队详情
+    this.setData({
+      clubName:wx.getStorageSync('clubName')
+    })
   },
 
   /**
@@ -26,7 +33,7 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-
+   
   },
 
   /**
@@ -62,5 +69,46 @@ Page({
    */
   onShareAppMessage() {
 
+  },
+  staffInfo(staffId){//查询护理团队详情
+		let left=this
+		let data={
+			staffId:staffId
+		}
+		axios.get(api.staffInfo,data).then(res => {
+				if(res.data.code==200){
+				  left.setData({
+						staffInfoList:res.data.data,
+          })
+          left.feedPostUserPage(res.data.data.userId)//查询指定用户朋友圈列表
+				}else{
+					wx.showToast({
+						title: res.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+  },
+  feedPostUserPage(userId){//查询指定用户朋友圈列表
+    let left=this
+		let data={
+      pageSize:1000,
+      pageNum:1,
+			clientId:userId
+		}
+		axios.get(api.feedPostUserPage,data).then(res => {
+				if(res.data.code==200){
+				  left.setData({
+						userPageList:res.data.rows,
+					})
+				}else{
+					wx.showToast({
+						title: res.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
   }
 })

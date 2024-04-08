@@ -11,7 +11,7 @@
 					<view class="sites">
 						{{clubHomeList.locationCity}}{{clubHomeList.locationAddress}}
 					</view>
-					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png" style="width: 8rpx;height: 18rpx;"></image>
+					<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/08/d0b0288e7eb241afab5419544c4580c6png" style="width: 8rpx;height: 18rpx;"></image>
 				</view>
 			</view>
 			<view class="activity">
@@ -109,7 +109,7 @@
 			<view class="scrollList">
 				<swiper class="swipper2" current="{{currentTab}}" bindchange="switchTab">
 					<swiper-item>
-						<view class="headContent">
+						<view class="headContent" bindtap="topic">
 							<view class="headContent1">
 								<view>
 								热门话题
@@ -140,7 +140,7 @@
 						</view>
 					</swiper-item>
 					<swiper-item>
-						<view class="headContent">
+						<view class="headContent" bindtap="motherSpeak">
 							<view class="headContent1">
 								<view>
 									宝妈动态
@@ -310,7 +310,7 @@
 				</view>
 			</view> -->
 			<!--服务过程评价-->
-			<view class="packageText">
+			<view class="packageText" bindtap="dynamic">
 				<view class="packageText1">商家动态</view>
 				<view class="packageText2">
 					<view class="more">更多</view>
@@ -319,7 +319,7 @@
 					</view>
 				</view>
 			</view>
-			<view class="dynamic">
+			<view class="dynamic" bindtap="dynamicDetails" data-postid="{{postPageList.postId}}">
 				<view class="dynamicTitle">
 					<image src="{{postPageList.avatar}}" mode="" style="width: 80rpx;height: 80rpx;" />
 					<view class="dynamicTitle_1">
@@ -349,7 +349,7 @@
 			</view>
 			<!--优惠套餐-->
 			<view class="package">
-				<view class="packageText">
+				<view class="packageText" bindtap="discountPackage">
 					<view class="packageText1">优惠套餐</view>
 					<view class="packageText2">
 						<view class="more">更多</view>
@@ -388,13 +388,13 @@
 							<view class="packageRightText4_2">
 								<text style="color: #2B3151;font-size:24rpx">¥</text><text style="color:#FFA100;font-size:32rpx;font-weight: bold;margin-left: 4rpx;">{{item.packagePrice}}</text><text style="color: #2B3151;font-size:24rpx;padding-left: 8rpx;">元</text>
 							</view>
-							<view class="packageRightText4_3_1" bindtap="comboDetails">
+							<view class="packageRightText4_3_1" bindtap="comboDetails" data-packageid="{{item.packageId}}">
 								详情了解
 							</view>
 						</view>
 					</view>
 				</view>
-				<view class="packageText">
+				<view class="packageText" bindtap="nurseryTeam">
 					<view class="packageText1">护理团队</view>
 					<view class="packageText2">
 						<view class="more">更多</view>
@@ -404,7 +404,7 @@
 					</view>
 				</view>
 				<view class="nurseTab">
-					<view class="nurseTab1" wx:for="{{staffPageList}}" wx:key="index">
+					<view class="nurseTab1" wx:for="{{staffPageList}}" wx:key="index" bindtap="nurseryTeamDetails" data-staffid="{{item.staffId}}">
 						<view class="nurseImg">
 							<image src="{{item.staffPhotos[0]}}"></image>
 						</view>
@@ -413,7 +413,7 @@
 					</view>
 				</view>
 				<!--月子膳食-->
-				<view class="packageText">
+				<view class="packageText" bindtap="monthlyDiet">
 					<view class="packageText1">月子膳食</view>
 					<view class="packageText2">
 						<view class="more">更多</view>

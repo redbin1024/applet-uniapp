@@ -126,7 +126,6 @@
 
 .priceShow {
 	display: flex;
-	justify-content: flex-end;
 	padding: 24rpx 0 40rpx 0;
 }
 
@@ -139,12 +138,13 @@
 .priceTitle {
 	color: hsla(0, 0%, 20%, 1);
 	font-size: 28rpx;
-	margin-right: 60rpx;
+	margin-right: 30rpx;
 }
 
 .priceTitle1 {
-	color: hsla(29, 100%, 50%, 1);
-	font-size: 34rpx;
+	/* color: hsla(29, 100%, 50%, 1); */
+	font-size:28rpx;
+	color: #333333;
 }
 
 .title3 {

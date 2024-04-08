@@ -10,7 +10,7 @@
 	<view class="name" wx:if="{{productType==1}}">
 		月子膳食28天(产后院外月子专用)
 	</view>
-	<view class="title2" wx:if="{{productType==1}}">
+	<!-- <view class="title2" wx:if="{{productType==1}}">
 		<view class="title2_1">
 			<view>
 				补中益气
@@ -21,15 +21,15 @@
 				补肾益精
 			</view>
 		</view>
-		<!-- <view>
+		<view>
 			年售300+
-		</view> -->
-	</view>
+		</view>
+	</view> -->
 	<view class="img">
-		<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/ed0282c9-8872-471d-88f0-3214f2e91bc2.jpg" mode="" style="width: 100%;height: 414rpx;" />
+		<image src="{{productDeliveryList.productPhotoUrl[0]}}" mode="" style="width: 100%;height: 414rpx;" />
 	</view>
 	<view class="name" wx:if="{{productType==0}}">
-		月子膳食28天(产后院外月子专用)
+	{{productDeliveryList.productName}}
 	</view>
 	<view class="evaluate" wx:if="{{productType==0}}">
 		<!-- <view class="evaluateName">
@@ -46,16 +46,16 @@
 	<view class="details"  wx:if="{{productType==1}}">
 		<view class="details1">
 			<view class="vegetableName">
-				猪肚包鸡
+				月子膳食试吃
 			</view>
 			<view class="price">
 				<view>
-					一份
+					1份
 				</view>
 				<view class="fgx">
 				</view>
 				<view>
-					8500元
+					{{productDeliveryList.productPrice}}元
 				</view>
 			</view>
 		</view>
@@ -96,7 +96,7 @@
 		<view>
 		</view>
 		<view>
-			<text class="priceTitle">总价</text><text class="priceTitle1">8500元</text>
+			<text class="priceTitle">总价</text><text class="priceTitle1">{{productDeliveryList.productPrice}}元</text>
 		</view>
 	</view>
 	<view class="purchases"  wx:if="{{productType==1}}">
@@ -114,7 +114,7 @@
 		</view>
 	</view>
 	 <view class="textImg">
-		 <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/ed0282c9-8872-471d-88f0-3214f2e91bc2.jpg" mode="" style="width: 100%;" />
+		 <image src="{{item}}" mode="" style="width: 100%;" wx:for="{{productDeliveryList.productDetails}}" wx:key="index"/>
 	 </view>
 </view>
 <view class="blank"></view>

@@ -1,10 +1,13 @@
 // packageA/pages/dynamic/dynamic.js
+const axios = require('../../../utils/request.js');
+const api = require('../../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
+    feedPostInfoList:'',
     isHeightMode:false,
     height:'',
     width:'',
@@ -34,7 +37,7 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+    this.feedPostInfo(options.postId)//查询动态详情
   },
 
   /**
@@ -133,5 +136,24 @@ Page({
   oneImageLoad(e) {
     const { width , height } = e.detail
     height >= width && this.setData({ isHeightMode: true })
-  }
+  },
+  feedPostInfo(postId){//查询动态详情
+		let left=this
+		let data={
+			postId:postId,
+		}
+		axios.get(api.feedPostInfo,data).then(res => {
+				if(res.data.code==200){
+				  left.setData({
+            feedPostInfoList:res.data.data,
+					})
+				}else{
+					wx.showToast({
+						title: res.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+	},
 })

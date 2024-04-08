@@ -1,5 +1,6 @@
 // app.js
 const api = require('./config/api.js');
+const axios = require('./utils/request.js');
 App({
 	onLaunch() {
 		// 展示本地存储能力
@@ -44,9 +45,13 @@ App({
 							success: (response) => {
 								console.log("登录信息", response)
 								if(response.data.code==202){
+									that.clubName()
+									that.clubInfo()
 									wx.setStorageSync('token',response.data.data.access_token)
 								}
 								if(response.data.code==200){
+									that.clubName()
+									that.clubInfo()
 									wx.setStorageSync('token',response.data.data.access_token)
 								}
 							}
@@ -60,4 +65,30 @@ App({
 		}
 
 	},
+	clubName:function() {
+		axios.get(api.clubName).then(res => {
+			if(res.data.code==200){
+				wx.setStorageSync('clubName',res.data.data)
+			}else{
+				wx.showToast({
+					title: res.msg,
+					icon: 'none',
+					duration: 2000//持续的时间
+				})
+			}
+	})
+	},
+	clubInfo:function() {
+		axios.get(api.clubInfo).then(res => {
+			if(res.data.code==200){
+				wx.setStorageSync('clubInfo',res.data.data)
+			}else{
+				wx.showToast({
+					title: res.msg,
+					icon: 'none',
+					duration: 2000//持续的时间
+				})
+			}
+	})
+	}
 })

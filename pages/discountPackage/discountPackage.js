@@ -1,10 +1,13 @@
 // pages/discountPackage/discountPackage.js
+const axios = require('../../utils/request.js');
+const api = require('../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
+    packagePageList:[],
     currentIndex: 0,
     tabList:[
       {
@@ -44,7 +47,7 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-
+    this.packagePage()//查询优惠套餐列表
   },
 
   /**
@@ -89,9 +92,30 @@ Page({
           currentIndex: e.currentTarget.dataset.index,
         })
     },
-    comboDetails(){
+    comboDetails(e){
+      let packageId=e.currentTarget.dataset.packageid
     wx.navigateTo({
-      url: '/pages/overflowSuiteDetails/overflowSuiteDetails',
+      url: '/pages/overflowSuiteDetails/overflowSuiteDetails?packageId='+packageId,
     })
-    }
+    },
+    packagePage(){//查询优惠套餐列表
+      let left=this
+      let data={
+        pageSize:1000,
+        pageNum:1
+      }
+      axios.get(api.packagePage,data).then(res => {
+          if(res.data.code==200){
+            left.setData({
+              packagePageList:res.data.rows,
+            })
+          }else{
+            wx.showToast({
+              title: res.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+      })
+    },
 })

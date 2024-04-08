@@ -1,15 +1,21 @@
 // pages/starmie/Starmie.js
+const axios = require('../../utils/request.js');
+const api = require('../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
+    showFacility:false,
+    tag:'',
+    reviewTagList:[],
+    reviewList:[],
     is_zk:false,
     num:4,
     one_1:'',
     two_1:'',
-    levelIndex:0,
+    levelIndex:1,
     list:[
       {
         name:'专业',
@@ -92,7 +98,9 @@ Page({
       one_1:this.data.num,
       two_1:5-this.data.num
     })
-    this.ss()
+    // this.ss()
+    this. reviewTagList()//查询商家总体评价标签列表
+    this.reviewList()
   },
 
   /**
@@ -140,16 +148,19 @@ Page({
     this.setData({
       levelIndex:index
     })
+    this.reviewList()
   },
-  evaluateDetails(){//评价详情
+  evaluateDetails(e){//评价详情
+    let reviewId=e.currentTarget.dataset.reviewid
     wx.navigateTo({
-      url: '/pages/evaluateDetails/evaluateDetails',
+      url: '/pages/evaluateDetails/evaluateDetails?reviewId='+reviewId,
     })
   },
-  look:function(){
-    var that = this 
-    that.setData({
-      is_zk: !that.data.is_zk
+  logFacility(e){
+    let reviewList=this.data.reviewList
+    let index=e.currentTarget.dataset.index
+    this.setData({
+      [`reviewList[${index}].showFacility`]:!reviewList[index].showFacility
     })
   },
   ss(){
@@ -161,5 +172,57 @@ Page({
       let height = clientHeight * ratio;
       console.log(height);
     }).exec();
+  },
+  reviewTagList(){//查询商家总体评价标签列表
+    let left=this
+		axios.get(api.reviewTagList).then(res => {
+				if(res.data.code==200){
+				  left.setData({
+						reviewTagList:res.data.data,
+					})
+				}else{
+					wx.showToast({
+						title: res.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+  },
+  reviewList(){//查询商家总体评价列表
+    let left=this
+    let data={
+      pageSize:1000,
+      pageNum:1,
+      orderType:left.data.levelIndex
+    }
+    if(left.data.tag){
+      data.tag=left.data.tag
+    }
+		axios.get(api.reviewList,data).then(res => {
+				if(res.data.code==200){
+          let list=res.data.data
+          list.forEach(item => {
+            item.showFacility=false
+          });
+				  left.setData({
+						reviewList:list,
+					})
+				}else{
+					wx.showToast({
+						title: res.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+  },
+  tab(e){
+    console.log('q111111');
+    let tag=e.currentTarget.dataset.item
+    this.setData({
+      tag:tag
+    })
+    this.reviewList()
   }
 })

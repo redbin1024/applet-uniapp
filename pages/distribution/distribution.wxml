@@ -75,39 +75,20 @@
 			</view>
 		</view>
 	</view> -->
-	<view class="postpartumDoula">
+	<view class="postpartumDoula" wx:for="{{mobileNannyList}}" wx:key="index">
 	 <view class="postpartumDoula3">
-		<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240127/1359360c-966d-4906-9c7f-9277ee28a672.png" mode="" style="width: 184rpx;height: 254rpx;" class="postpartumDoulaImg"/>
+		<image src="{{item.nursePhotoUrl}}" mode="" style="width: 184rpx;height: 254rpx;" class="postpartumDoulaImg"/>
 	 </view>
 		 <view class="postpartumDoula1">
 			 <view class="postpartumDoula1_1">
-				 26天月嫂到家
+				 {{item.packageName}}
 			 </view>
 			 <view class="postpartumDoula1_2">
-				<text class="postpartumDoula1_3">简介：</text> <text class="postpartumDoula1_4">我们的月嫂具备丰富的育儿经验和专业知识，能够提供全方位的照顾，包括喂养、换尿布、安抚哭闹等。此外，我们还将为您提供专业的月子护理，确保您在产后恢复期间得到精心照顾。</text> 
+				<text class="postpartumDoula1_3">简介：</text> <text class="postpartumDoula1_4">{{item.nurseProfile}}</text> 
 			 </view>
 			 <view class="postpartumDoula2">
 				 <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240127/909c4ac1-efa0-498d-b43b-eed4b50dd8b9.png" mode="" style="width: 200rpx;height: 40rpx;"/>
-				 <view class="postpartumDoula2_1" bindtap="consult">
-					 咨询
-				 </view>
-			 </view>
-		 </view>
-	</view>
-	<view class="postpartumDoula">
-	 <view class="postpartumDoula3">
-		<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240127/1359360c-966d-4906-9c7f-9277ee28a672.png" mode="" style="width: 184rpx;height: 254rpx;" class="postpartumDoulaImg"/>
-	 </view>
-		 <view class="postpartumDoula1">
-			 <view class="postpartumDoula1_1">
-				 26天月嫂到家
-			 </view>
-			 <view class="postpartumDoula1_2">
-				<text class="postpartumDoula1_3">简介：</text> <text class="postpartumDoula1_4">我们的月嫂具备丰富的育儿经验和专业知识，能够提供全方位的照顾，包括喂养、换尿布、安抚哭闹等。此外，我们还将为您提供专业的月子护理，确保您在产后恢复期间得到精心照顾。</text> 
-			 </view>
-			 <view class="postpartumDoula2">
-				 <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240127/909c4ac1-efa0-498d-b43b-eed4b50dd8b9.png" mode="" style="width: 200rpx;height: 40rpx;"/>
-				 <view class="postpartumDoula2_1" bindtap="consult">
+				 <view class="postpartumDoula2_1" bindtap="consult" data-nurseid="{{item.nurseId}}">
 					 咨询
 				 </view>
 			 </view>

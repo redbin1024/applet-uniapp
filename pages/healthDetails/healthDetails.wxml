@@ -2,15 +2,15 @@
 	<view class="head">
 		<view class="title">
 			<view>
-				<image src="http://47.106.72.143:9000/tools/files/1750419409114566657/download" mode="" style="width: 30rpx;height:30rpx ;" />
+				<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/4b7b868e-ef4c-4c9d-a9f1-31611af2b269.png" mode="" style="width: 30rpx;height:30rpx ;" />
 			</view>
 			<view class="title1">
-				艾尔高端月子会所
+				{{clubName}}
 			</view>
 		</view>
-		<view class="salesVolume">
+		<!-- <view class="salesVolume">
 			年售300+
-		</view>
+		</view> -->
 	</view>
 
 	<!-- <view class="name">
@@ -33,27 +33,27 @@
 	</view> -->
 
 	<view class="img">
-		<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/ed0282c9-8872-471d-88f0-3214f2e91bc2.jpg" mode="" style="width: 100%;height: 414rpx;" />
+		<image src="{{mobileNannyInfoList.nursePhotoUrl[0]}}" mode="" style="width: 100%;height: 414rpx;" />
 	</view>
 	<view class="title5">
-		28天月嫂到家
+		{{mobileNannyInfoList.packageName}}
 	</view>
 	<view class="title6">
-		我们的月嫂具备丰富的育儿经验和专业知识，能够提供全方位的照顾，包括喂养、换尿布、安抚哭闹等。此外，我们还将为您提供专业的月子护理，确保您在产后恢复期间得到精心照顾。
+	{{mobileNannyInfoList.nurseProfile}}
 	</view>
 	<view class="evaluate">
-		<view class="evaluateName">
+		<!-- <view class="evaluateName">
 			评价
-		</view>
-		<image src="http://47.106.72.143:9000/tools/files/1750418127779860482/download" mode="" style="width: 200rpx;height: 40rpx;" />
+		</view> -->
+		<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/32176a19-6046-4019-badf-27e6f6666c22.png" mode="" style="width: 200rpx;height: 40rpx;" />
 		<view class="evaluateScore">
-			100%
+			5.0
 		</view>
 	</view>
-	<view class="detailsTitle">
+	<!-- <view class="detailsTitle">
 		购买详情
-	</view>
-	<view class="details">
+	</view> -->
+	<!-- <view class="details">
 		<view class="details1">
 			<view class="vegetableName">
 				26天月嫂到家
@@ -87,9 +87,9 @@
 				</view>
 			</view>
 		</view>
-	</view>
-	<view class="fgxs">
-	</view>
+	</view> -->
+	<!-- <view class="fgxs">
+	</view> -->
 	<!-- <view class="title3">
 		服务方式
 	</view>
@@ -107,9 +107,7 @@
 	</view> -->
 	<view class="priceShow">
 		<view>
-		</view>
-		<view>
-			<text class="priceTitle">服务方式</text><text class="priceTitle1">可上门</text>
+			<text class="priceTitle">服务方式:</text><text class="priceTitle1">可上门</text>
 		</view>
 	</view>
 	<view class="image-text">
@@ -122,7 +120,7 @@
 		</view>
 	</view>
 	<view class="textImg">
-		<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/ed0282c9-8872-471d-88f0-3214f2e91bc2.jpg" mode="" style="width: 100%;" />
+		<image src="{{item}}" mode="" style="width: 100%;" wx:for="{{mobileNannyInfoList.description}}" wx:key="index"/>
 	</view>
 </view>
 <view class="blank"></view>

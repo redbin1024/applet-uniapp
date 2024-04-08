@@ -1,10 +1,13 @@
 // packageA/pages/dynamic/dynamic.js
+const axios = require('../../../utils/request.js');
+const api = require('../../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
+    postPageList:[],
     isHeightMode:false,
     height:'',
     width:'',
@@ -48,7 +51,7 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-
+    this.postPage()//分页查询会所动态列表
   },
 
   /**
@@ -134,9 +137,30 @@ Page({
     const { width , height } = e.detail
     height >= width && this.setData({ isHeightMode: true })
   },
-  details(){//动态详情
+  details(e){//动态详情
+    let postId=e.currentTarget.dataset.postid
     wx.navigateTo({
-      url: '/pages/dynamicDetails/dynamicDetails',
+      url: '/pages/dynamicDetails/dynamicDetails?postId='+postId,
     })
-  }
+  },
+  postPage(){//分页查询会所动态列表
+		let left=this
+		let data={
+			pageSize:1,
+			pageNum:100
+		}
+		axios.get(api.postPage,data).then(res => {
+				if(res.data.code==200){
+				  left.setData({
+            postPageList:res.data.rows,
+					})
+				}else{
+					wx.showToast({
+						title: res.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+	},
 })

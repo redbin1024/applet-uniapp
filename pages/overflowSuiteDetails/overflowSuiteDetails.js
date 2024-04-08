@@ -1,18 +1,21 @@
 // pages/overflowSuiteDetails/overflowSuiteDetails.js
+const axios = require('../../utils/request.js');
+const api = require('../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
-    showFacility:false
+    showFacility:false,
+    packageInfoList:''
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+  this.packageInfo(options.packageId)//查询优惠套餐详情
   },
 
   /**
@@ -67,5 +70,24 @@ Page({
     this.setData({
       showFacility:!this.data.showFacility
     })
-  }
+  },
+  packageInfo(packageId){//查询优惠套餐详情
+    let left=this
+    let data={
+      packageId:packageId,
+    }
+    axios.get(api.packageInfo,data).then(res => {
+        if(res.data.code==200){
+          left.setData({
+            packageInfoList:res.data.data
+          })
+        }else{
+          wx.showToast({
+            title: res.msg,
+            icon: 'none',
+            duration: 2000//持续的时间
+          })
+        }
+    })
+  },
 })

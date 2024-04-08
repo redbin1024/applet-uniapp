@@ -2,16 +2,256 @@
 <view class="mainss">
 	<view class="next">
 		<view class="headImg" >
-	
 		</view>
 			<view class="headTitle">
 				宝妈社区
 			</view>
 		</view>
-	<view class="text">
-		宝妈动态
+		<view class="tab">
+		 <view class="{{tabIndex==1?'tabActivLeft':'tabs'}}" bindtap="tabLeft">
+			热门话题
+		 </view>
+		 <view class="{{tabIndex==2?'tabActivRight':'tabs'}}" bindtap="tabRight">
+			宝妈动态
+		 </view>
 	</view>
-	<view class="roll">`
+  <view class="backContentLeft" wx:if="{{tabIndex==1}}"> 
+		<view class="topic" bindtap="topic" wx:for="{{hotList}}" wx:key="index">
+			<view class="topic1" >
+				<image src="{{item.topicPhotos[0]}}" mode="" class="topicImg" />
+				<view class="topic2">
+					<view class="topic1Text1">
+						<text class="topic1Text1_1">#</text><text class="topic1Text1_2">{{item.topicName}}</text>
+					</view>
+					<view class="topic1Text2">
+						<text class="topic1Text2_1">简介：</text><text class="topic1Text2_2">{{item.topicDescription}}</text>
+					</view>
+					<view class="topic1Text3">
+						<image wx:for="{{item.userList}}" wx:for-item="res" wx:for-index="i" wx:key="i" src="{{res.avatar}}" class="topic1Text3topic1Text3" style='transform:translateX({{-index*0}}rpx)'></image>
+						<view class="topic1Text3_2">
+							<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/328f8e35-a207-4845-b987-71ca8fd2c79c.png" mode="" style="width: 30rpx;height: 30rpx;margin-right: 4rpx;" />
+							<text class="topic1Text3_1 ">{{item.postNum}}人参与</text>
+						</view>
+					</view>
+				</view>
+				<view class="title">
+					热门
+				</view>
+			</view>
+		</view>
+	<view class="packageText">
+		<view class="packageText1"></view>
+		<view class="packageText2">
+			<view class="more">更多</view>
+			<view class="packageImg">
+				<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png" class="packageImgs"></image>
+			</view>
+		</view>
+	</view>
+	<view class="packageText">
+		<view class="packageText1">社区互动</view>
+		<view class="packageText2">
+		</view>
+	</view>
+<view class="discuss" bindtap="comment" wx:for="{{communityRecord}}" wx:key="index">
+	<view class="discus">
+		<view class="discuss1">
+			<view class="discuss1_1">
+				<image src="{{item.avatar}}" mode="" style="width: 80rpx;height: 80rpx;" />
+				<view class="discuss1_2">
+					<view class="discuss1_3">
+						{{item.nickname}}
+					</view>
+					<view class="discuss1_4">
+						<text>{{item.hisTimeStr}}</text><text class="discussName">{{ittem.postIp}}</text>
+					</view>
+				</view>
+			</view>
+			<view class="discuss1_5">
+				<view>
+					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/df02f978-dfcb-4856-9570-6abbe0351957.png" mode="" style="width: 40rpx;height: 40rpx;" />
+				</view>
+				<view class="discussTitle">收藏</view>
+			</view>
+		</view>
+		<view class="discuss2">
+			<text class="discuss2_1">#{{ittem.topicName}} </text>
+			<text class="discuss2_2">{{item.content}}</text>
+		</view>
+		<view class="discuss3">
+			<image src="{{res}}" mode="" class="discuss3_1" wx:for="{{item.imageUrl}}" wx:for-item="res" wx:for-index="i" wx:key="i"/>
+		</view>
+	</view>
+	<view class="discuss4">
+	</view>
+	<view class="discuss5">
+		<view class="discuss5_1">
+			<image src="http://47.106.72.143:9000/tools/files/1750418627858337793/download" mode="" style="width: 26rpx;height: 26rpx;" />
+			<view class="discuss5_2">分享({{item.shareNum}})</view>
+		</view>
+		<view class="discuss5_1">
+			<image src="http://47.106.72.143:9000/tools/files/1750416938388492290/download" mode="" style="width: 26rpx;height: 26rpx;" />
+			<view class="discuss5_2">评论({{ittem.commentNum}})</view>
+		</view>
+		<view class="discuss5_1">
+			<image src="http://47.106.72.143:9000/tools/files/1750419178155216897/download" mode="" style="width: 26rpx;height: 26rpx;" />
+			<view class="discuss5_2">点赞({{item.likeNum}})</view>
+		</view>
+	</view>
+</view>
+
+	</view>
+
+
+	<view class="backContentRight" wx:if="{{tabIndex==2}}"> 
+		<view class="roll">
+			<view class="rollImg" wx:for="{{arriveUserList}}" wx:key="index" bindtap="user" data-userid="{{item.userId}}">
+				<image src="{{item.avatar}}" mode="" style="width: 120rpx;height: 120rpx;border-radius: 100rpx;" />
+				<view class="rollText">
+					{{item.nickname}}
+				</view>
+			</view>
+		</view>
+		<view class="tabList">
+			<scroll-view scroll-x="true" class="tab-h" scroll-left="{{scrollLeft}}">
+				<view class="tab-item {{tabIndex==index?'border-triangle-bottom':''}}" data-current="{{index}}" bindtap="swichNav" wx:for="{{dayList}}" wx:key="index">{{item.dayName}}</view>
+			</scroll-view>
+		</view>
+		<view class="endure1">
+			<view class="endure" wx:for="{{endure}}" wx:key="index">
+				<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240129/5deb02a8-a939-496c-b67b-7d766e4c5c43.png" mode="" style="width: 250rpx;height: 200rpx;" />
+				<view class="endureTitle">
+					<view>
+						早餐
+					</view>
+					<view>
+						营养均衡
+					</view>
+				</view>
+			</view>
+		</view>
+		<view class="preciousMother">
+			<view class="mother1">
+				<image src="http://47.106.72.143:9000/tools/files/1750417709087657985/download" mode="" style="width: 80rpx;height: 80rpx;" />
+				<view class="mother1_2">
+					<view>
+						<text class="mother1Text2">刘玉婷</text>
+						<image src="http://47.106.72.143:9000/tools/files/1750419496326729729/download" mode="" style="width:40rpx;height:34rpx;margin-left: 8rpx;" />
+						<text class="mother1Text3">高级育婴师</text>
+					</view>
+					<view class="mother1Text1">
+						艾尔高端月子会所
+					</view>
+				</view>
+				
+			</view>
+			<view class="mother2">
+				知道宝妈最近可能心情低落，所以特地为宝妈准备了一份惊喜！希望小小的举动能为宝妈带去些许的欢愉，宝妈开心，宝宝就开心。
+			</view>
+			<view class="motherImg">
+				<image src="http://47.106.72.143:9000/tools/files/1750418332956823554/download" mode="" />
+				<image src="http://47.106.72.143:9000/tools/files/1750418708967788546/download" mode="" />
+				<image src="http://47.106.72.143:9000/tools/files/1750418708967788546/download" mode="" />
+			</view>
+			<view  class="comment1">
+				<view class="comment2">
+				<text class="mmcomment">宝妈评论:</text><text class="mmcomments">谢谢刘姐，真的很开心</text>
+				</view>
+				<view class="commentss">
+				<text class="mmcomment">宝妈评论:</text><text class="mmcomments">谢谢刘姐，真的很开心</text>
+				</view>
+			</view>
+			<view>
+				<view class="discuss4">
+				</view>
+				<view class="discuss5">
+					<view class="discuss5_1">
+						<image src="http://47.106.72.143:9000/tools/files/1750418627858337793/download" mode="" style="width: 26rpx;height: 26rpx;" />
+						<view class="discuss5_2">分享(347)</view>
+					</view>
+					<view class="discuss5_1">
+						<image src="http://47.106.72.143:9000/tools/files/1750416938388492290/download" mode="" style="width: 26rpx;height: 26rpx;" />
+						<view class="discuss5_2">评论(225)</view>
+					</view>
+					<view class="discuss5_1">
+						<image src="http://47.106.72.143:9000/tools/files/1750419178155216897/download" mode="" style="width: 26rpx;height: 26rpx;" />
+						<view class="discuss5_2">点赞(2412)</view>
+					</view>
+				</view>
+			</view>
+		</view>
+		<view class="preciousMother">
+			<view class="mother1">
+				<image src="http://47.106.72.143:9000/tools/files/1750417709087657985/download" mode="" style="width: 80rpx;height: 80rpx;" />
+				<view class="mother1_2">
+					<view>
+						<text class="mother1Text2">刘玉婷</text>
+						<image src="http://47.106.72.143:9000/tools/files/1750419496326729729/download" mode="" style="width:40rpx;height:34rpx;margin-left: 8rpx;" />
+						<text class="mother1Text3">高级育婴师</text>
+					</view>
+					<view class="mother1Text1">
+						艾尔高端月子会所
+					</view>
+				</view>
+			</view>
+			<view class="mother2">
+				知道宝妈最近可能心情低落，所以特地为宝妈准备了一份惊喜！希望小小的举动能为宝妈带去些许的欢愉，宝妈开心，宝宝就开心。
+			</view>
+			<view class="motherImg">
+				<image src="http://47.106.72.143:9000/tools/files/1750418332956823554/download" mode="" />
+				<image src="http://47.106.72.143:9000/tools/files/1750418708967788546/download" mode="" />
+				<image src="http://47.106.72.143:9000/tools/files/1750418708967788546/download" mode="" />
+			</view>
+			<view>
+				<view class="discuss4">
+				</view>
+				<view class="discuss5">
+					<view class="discuss5_1">
+						<image src="http://47.106.72.143:9000/tools/files/1750418627858337793/download" mode="" style="width: 26rpx;height: 26rpx;" />
+						<view class="discuss5_2">分享(347)</view>
+					</view>
+					<view class="discuss5_1">
+						<image src="http://47.106.72.143:9000/tools/files/1750416938388492290/download" mode="" style="width: 26rpx;height: 26rpx;" />
+						<view class="discuss5_2">评论(225)</view>
+					</view>
+					<view class="discuss5_1">
+						<image src="http://47.106.72.143:9000/tools/files/1750419178155216897/download" mode="" style="width: 26rpx;height: 26rpx;" />
+						<view class="discuss5_2">点赞(2412)</view>
+					</view>
+				</view>
+			</view>
+		</view>
+		<view class="text">
+			妈妈评分
+		</view>
+		<view class="preciousMothers">
+			<view class="mother1">
+				<image src="http://47.106.72.143:9000/tools/files/1750417709087657985/download" mode="" style="width: 80rpx;height: 80rpx;" />
+				<view class="mother1_2">
+					<view>
+						<text class="mother1Text2">刘玉婷</text>
+						<image src="http://47.106.72.143:9000/tools/files/1750419496326729729/download" mode="" style="width:40rpx;height:34rpx;margin-left: 8rpx;" />
+						<text class="mother1Text3">高级育婴师</text>
+					</view>
+					<view class="mother1Text1">
+						艾尔高端月子会所
+					</view>
+				</view>
+			</view>
+			<view class="score">
+				<view class="score1">
+					宝妈给她的标签：
+				</view>
+				<view class="score2">
+					细心
+				</view>
+			</view>
+			<view class="score3">
+				“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”
+			</view>
+		</view>
+	</view>
+	<!-- <view class="roll">`
 		<view class="motherImg" bindtap="community">
 			<image src="http://47.106.72.143:9000/tools/files/1750417488085585921/download" mode="" style="width: 120rpx;height: 120rpx;" />
 			<view class="rollText">
@@ -55,141 +295,8 @@
 				Ella
 			</view>
 		</view>
-	</view>
-	<view class="mains">
-		<view class="packageText">
-			<view class="packageText1">热门话题</view>
-			<view class="packageText2">
-				<view class="more">更多</view>
-				<view class="packageImg">
-					<image src="http://47.106.72.143:9000/tools/files/1746776094880591873/download" class="packageImgs"></image>
-				</view>
-			</view>
-		</view>
-		<view class="topic" bindtap="topic">
-			<view class="topic1">
-				<image src="http://47.106.72.143:9000/tools/files/1750419034328338434/download" mode="" class="topicImg" />
-				<view class="topic2">
-					<view class="topic1Text1">
-						<text class="topic1Text1_1">#</text><text class="topic1Text1_2">月子中心的美好时刻</text>
-					</view>
-					<view class="topic1Text2">
-						<text class="topic1Text2_1">简介：</text><text class="topic1Text2_2">每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。</text>
-					</view>
-					<view class="topic1Text3">
-						<image wx:for="{{imgList}}" wx:key="index" src="{{item.img}}" class="topic1Text3topic1Text3" style='transform:translateX({{-index*55}}rpx)'></image>
-						<view class="topic1Text3_2">
-							<image src="http://47.106.72.143:9000/tools/files/1750419287001600002/download" mode="" style="width: 30rpx;height: 30rpx;margin-right: 4rpx;" />
-							<text class="topic1Text3_1 ">112人参与</text>
-						</view>
-					</view>
-				</view>
-				<view class="title">
-					热门
-				</view>
-			</view>
-		</view>
-		<view class="packageText">
-			<view class="packageText1">宝妈讨论</view>
-			<view class="packageText2">
-			</view>
-		</view>
-	</view>
-	<view class="discuss" bindtap="comment">
-		<view class="discus">
-			<view class="discuss1">
-				<view class="discuss1_1">
-					<image src="http://47.106.72.143:9000/tools/files/1750417969419718657/download" mode="" style="width: 80rpx;height: 80rpx;" />
-					<view class="discuss1_2">
-						<view class="discuss1_3">
-							牛奶倒了
-						</view>
-						<view class="discuss1_4">
-							<text>18小时前</text><text class="discussName">来自长沙</text>
-						</view>
-					</view>
-				</view>
-				<view class="discuss1_5">
-					<view>
-						<image src="http://47.106.72.143:9000/tools/files/1750418415660109826/download" mode="" style="width: 40rpx;height: 40rpx;" />
-					</view>
-					<view class="discussTitle">收藏</view>
-				</view>
-			</view>
-			<view class="discuss2">
-				<text class="discuss2_1">#关于产后抑郁你们怎么看 </text>
-				<text class="discuss2_2">产妇可以通过调整生活方式、改善饮食和睡眠习惯、增加运动和放松训练等方式来缓解压力和抑郁情绪。</text>
-			</view>
-			<view class="discuss3">
-				<image src="http://47.106.72.143:9000/tools/files/1750418808385376258/download" mode="" class="discuss3_1" />
-				<image src="http://47.106.72.143:9000/tools/files/1750418808385376258/download" mode="" class="discuss3_1" />
-				<image src="http://47.106.72.143:9000/tools/files/1750418808385376258/download" mode="" class="discuss3_1" />
-			</view>
-		</view>
-		<view class="discuss4">
-		</view>
-		<view class="discuss5">
-			<view class="discuss5_1">
-				<image src="http://47.106.72.143:9000/tools/files/1750418627858337793/download" mode="" style="width: 26rpx;height: 26rpx;" />
-				<view class="discuss5_2">分享(347)</view>
-			</view>
-			<view class="discuss5_1">
-				<image src="http://47.106.72.143:9000/tools/files/1750416938388492290/download" mode="" style="width: 26rpx;height: 26rpx;" />
-				<view class="discuss5_2">评论(225)</view>
-			</view>
-			<view class="discuss5_1">
-				<image src="http://47.106.72.143:9000/tools/files/1750419178155216897/download" mode="" style="width: 26rpx;height: 26rpx;" />
-				<view class="discuss5_2">点赞(2412)</view>
-			</view>
-		</view>
-	</view>
-	<view class="discuss">
-		<view class="discus">
-			<view class="discuss1">
-				<view class="discuss1_1">
-					<image src="http://47.106.72.143:9000/tools/files/1750417969419718657/download" mode="" style="width: 80rpx;height: 80rpx;" />
-					<view class="discuss1_2">
-						<view class="discuss1_3">
-							牛奶倒了
-						</view>
-						<view class="discuss1_4">
-							<text>18小时前</text><text class="discussName">来自长沙</text>
-						</view>
-					</view>
-				</view>
-				<view class="discuss1_5">
-					<view>
-						<image src="http://47.106.72.143:9000/tools/files/1750418415660109826/download" mode="" style="width: 40rpx;height: 40rpx;" />
-					</view>
-					<view class="discussTitle">收藏</view>
-				</view>
-			</view>
-			<view class="discuss2">
-				<text class="discuss2_1">#关于产后抑郁你们怎么看 </text>
-				<text class="discuss2_2">产妇可以通过调整生活方式、改善饮食和睡眠习惯、增加运动和放松训练等方式来缓解压力和抑郁情绪。</text>
-			</view>
-			<view class="discuss3">
-				<image src="http://47.106.72.143:9000/tools/files/1750418808385376258/download" mode="" class="discuss3_1" />
-				<image src="http://47.106.72.143:9000/tools/files/1750418808385376258/download" mode="" class="discuss3_1" />
-				<image src="http://47.106.72.143:9000/tools/files/1750418808385376258/download" mode="" class="discuss3_1" />
-			</view>
-		</view>
-		<view class="discuss4">
-		</view>
-		<view class="discuss5">
-			<view class="discuss5_1">
-				<image src="http://47.106.72.143:9000/tools/files/1750418627858337793/download" mode="" style="width: 26rpx;height: 26rpx;" />
-				<view class="discuss5_2">分享(347)</view>
-			</view>
-			<view class="discuss5_1">
-				<image src="http://47.106.72.143:9000/tools/files/1750416938388492290/download" mode="" style="width: 26rpx;height: 26rpx;" />
-				<view class="discuss5_2">评论(225)</view>
-			</view>
-			<view class="discuss5_1">
-				<image src="http://47.106.72.143:9000/tools/files/1750419178155216897/download" mode="" style="width: 26rpx;height: 26rpx;" />
-				<view class="discuss5_2">点赞(2412)</view>
-			</view>
-		</view>
-	</view>
+	</view> -->
+
+
 </view>
 </view>

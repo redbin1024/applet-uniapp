@@ -1,22 +1,58 @@
 // pages/motherSpeak/motherSpeak.js
+const axios = require('../../../utils/request.js');
+const api = require('../../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
+    hotList:[],
+    communityRecord:[],
+    arriveUserList:[],
+    dayList:[],
+    tabIndex:2,
+    tabList:[
+      {
+        name:'第1天'
+      },
+      {
+       name:'第2天'
+     },
+     {
+       name:'第3天'
+     },
+     {
+       name:'第4天'
+     },
+     {
+       name:'第5天'
+     },
+     {
+       name:'第6天'
+     },
+     {
+       name:'第7天'
+     },
+     {
+       name:'第8天'
+     },
+     {
+       name:'第9天'
+     }
+    ],
     imgList:[
       {
-        img:'http://47.106.72.143:9000/tools/files/1750417822270951425/download'
+        img:'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/328f8e35-a207-4845-b987-71ca8fd2c79c.png'
       },
       {
-        img:'http://47.106.72.143:9000/tools/files/1750417822270951425/download'
+        img:'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/328f8e35-a207-4845-b987-71ca8fd2c79c.png'
       },
       {
-        img:'http://47.106.72.143:9000/tools/files/1750417822270951425/download'
+        img:'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/328f8e35-a207-4845-b987-71ca8fd2c79c.png'
       },
       {
-        img:'http://47.106.72.143:9000/tools/files/1750417822270951425/download'
+        img:'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/328f8e35-a207-4845-b987-71ca8fd2c79c.png'
       }
     ]
   },
@@ -25,7 +61,10 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+    if(this.data.tabIndex==1){
+      this.hotList()
+      this.communityRecord()
+    }
   },
 
   /**
@@ -90,5 +129,98 @@ Page({
     wx.navigateTo({
       url: '/pages/community/community',
     })
+  },
+  tabLeft(){
+    this.setData({
+      tabIndex:1
+    })
+    this.hotList()
+    this.communityRecord()
+  },
+  tabRight(){
+    this.setData({
+      tabIndex:2
+    })
+    this.arriveUserList()
+  },
+  communityRecord(){//查询宝妈社区动态列表
+    let left=this
+    let data={
+      pageSize:1000,
+      pageNum:1
+    }
+		axios.get(api.communityRecord,data).then(res => {
+				if(res.data.code==200){
+				  left.setData({
+						communityRecord:res.data.data.rows,
+					})
+				}else{
+					wx.showToast({
+						title: res.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+  },
+  hotList(){//热门话题列表
+    let left=this
+    let data={
+      pageSize:1000,
+      pageNum:1
+    }
+		axios.get(api.hotList,data).then(res => {
+				if(res.data.code==200){
+				  left.setData({
+						hotList:res.data.data,
+          })
+				}else{
+					wx.showToast({
+						title: res.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+  },
+  arriveUserList(){//查询已到店入住客户列表
+    let left=this
+		axios.get(api.arriveUserList).then(res => {
+				if(res.data.code==200){
+				  left.setData({
+						arriveUserList:res.data.data,
+          })
+          
+				}else{
+					wx.showToast({
+						title: res.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+  },
+  user(e){
+   let userId=e.currentTarget.dataset.userid
+   this.dayList(userId)
+  },
+  dayList(userId){//查询客户入住天数列表
+    let left=this
+    let data={
+      userId:userId
+    }
+		axios.get(api.dayList,data).then(res => {
+				if(res.data.code==200){
+				  left.setData({
+						dayList:res.data.data,
+					})
+				}else{
+					wx.showToast({
+						title: res.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
   }
 })

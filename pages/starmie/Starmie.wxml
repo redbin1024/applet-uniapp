@@ -1,20 +1,20 @@
 <view>
 	<view class="head">
 		<view class="contentTab">
-			<view class="{{index == currentIndex ? 'title-sel-selected' : 'title-sel'}}" wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick">
+			<view class="{{index == currentIndex ? 'title-sel-selected' : 'title-sel'}}" wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick" >
 				{{item.name}}
 				<hr class="line-style" />
 			</view>
 		</view>
 		<view class="tabTitles">
-			<view class="tabTitle" wx:for="{{list}}" wx:key="index">
-				<view class="tabTitle1">
-					专业
+			<view class="tabTitle" wx:for="{{reviewTagList}}" wx:key="index" bindtap="tab" data-item="{{item.item}}">
+				<view class="{{tag==item.item?'activeTabTitle1':'tabTitle1'}}">
+					{{item.item}}
 				</view>
 				<view class="tabTitle2">
-						<image src="http://47.106.72.143:9000/tools/files/1746775448416710658/download" mode="" class="tabTitleImg" style="width: 20rpx;height:20rpx;" />
+						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/0b0d821a-34f4-44ae-b7c6-ef86fb01e034.png" mode="" class="tabTitleImg" style="width: 20rpx;height:20rpx;" />
 					<view class="tabTitle3"> 
-						98人提到
+					{{item.count}}人提到
 					</view>   
 				</view>
 		</view> 
@@ -22,79 +22,46 @@
 		<view class="content">
 		<view class="contents">
 			<view class="content1">
-				<view class="{{levelIndex==0? 'levelTitle':'levelActive'}}" bindtap="level" data-index="0">
+				<view class="{{levelIndex==1? 'levelTitle':'levelActive'}}" bindtap="level" data-index="1">
 					综合
 				</view>
 				<view class="fgx">
 				</view>
-				<view class="{{levelIndex==1? 'levelTitle':'levelActive'}}" bindtap="level" data-index="1">
+				<view class="{{levelIndex==2? 'levelTitle':'levelActive'}}" bindtap="level" data-index="2">
 					最新
 				</view>
 			</view> 
 			<!---->
-			<view class="content2">
+			<view class="content2" wx:for="{{reviewList}}" wx:key="index" bindtap="evaluateDetails" data-reviewid="{{item.reviewId}}">
 				<view class="content2_1">
-					<image src="http://47.106.72.143:9000/tools/files/1746743610470068226/download" mode="" style="width: 110rpx;height: 110rpx;" />
+					<image src="{{item.photos[0]}}" mode="" style="width: 110rpx;height: 110rpx;" />
 				</view>
 				<view class="content2_2">
 					<view class="contentText">
 						<view>
-							<view class="contentText1">用户3345J</view>
-							<view class="contentText2">"环境舒适，服务周到"</view>
+							<view class="contentText1">{{item.nickname}}</view>
+							<view class="contentText2" >
+							 <view wx:for="{{item.tag}}" wx:for-index="i" wx:for-item="res" wx:key="i">
+								{{res}}
+							 </view>
+							</view>
 							<view class="star">
-								<block wx:for="{{one_1}}">
-									<image class="img" src="http://47.106.72.143:9000/tools/files/1746798808571383809/download" mode="" />
-								</block>
-								<block wx:for="{{two_1}}">
-									<image class="img" src="http://47.106.72.143:9000/tools/files/1746798808571383809/download" mode="" />
+								<block wx:for="{{item.overallRating}}" wx:for-index="g" wx:key="g">
+									<image class="img" src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/ec065130-933a-4d8d-b0f3-0cbb95280fb2.png" mode="" />
 								</block>
 							</view>
 						</view>
-						<view class="contentText3">2023年12月21日</view>
+						<view class="contentText3">{{item.createTime}}</view>
 					</view>
-					<view class="{{is_zk?'contentrText5':'contentrText4'}}" bindtap="evaluateDetails">
-						服务态度方面，我真的要给月子会所的员工们点一个大大的赞！他们都非常热情、有耐心，时刻关注着我和宝宝的需
+					<view class="{{item.showFacility?'contentrText5':'contentrText4'}}" >
+						{{item.content}}
 					</view>
-					<view class="full"  bindtap='look'>
-						{{is_zk?'收起':'查看全文'}}
-					</view>
+					<view class="facility1" bindtap="logFacility" data-index="{{index}}">
+		<view class="text3">{{item.showFacility?'收起':'全文'}}</view>
+		<image src="{{item.showFacility?'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240127/80aa2ca5-069f-477b-91a0-de6f9da90750.png':'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/80019de2-4c63-462a-8b0d-ce652c8004c6.png'}}" mode="" style="width: 24rpx; height: 12rpx;" class="facilityImg" />
+	</view>
 					<view>
-						<image src="http://47.106.72.143:9000/tools/files/1746798421940441089/download" mode="" style="width: 180rpx;height: 180rpx;margin-right: 8rpx;"/>
-						<image src="http://47.106.72.143:9000/tools/files/1746798578639638530/download" mode="" style="width: 180rpx;height: 180rpx;margin-right: 8rpx;"/>
-						<image src="http://47.106.72.143:9000/tools/files/1746798691927789570/download" mode="" style="width: 180rpx;height: 180rpx;margin-right: 8rpx;"/>
-					</view>
-				</view>
-			</view>
-			<view class="content2">
-				<view class="content2_1">
-					<image src="http://47.106.72.143:9000/tools/files/1746743610470068226/download" mode="" style="width: 110rpx;height: 110rpx;" />
-				</view>
-				<view class="content2_2">
-					<view class="contentText">
-						<view>
-							<view class="contentText1">用户3345J</view>
-							<view class="contentText2">"环境舒适，服务周到"</view>
-							<view class="star">
-								<block wx:for="{{one_1}}">
-									<image class="img" src="http://47.106.72.143:9000/tools/files/1746798808571383809/download" mode="" />
-								</block>
-								<block wx:for="{{two_1}}">
-									<image class="img" src="http://47.106.72.143:9000/tools/files/1746798808571383809/download" mode="" />
-								</block>   
-							</view>
-						</view>
-						<view class="contentText3">2023年12月21日</view>
-					</view>
-					<view class="contentrText4" bindtap="evaluateDetails">
-						服务态度方面，我真的要给月子会所的员工们点一个大大的赞！他们都非常热情、有耐心，时刻关注着我和宝宝的需求。在这里，我感受到了家人般的温暖和关爱。性价比方面，我觉得月子会所的价格非常合理性价比方面，我觉得月子会所的价格非常合理性价比方面，我觉得月子会所的价格非常合理性价比方面，我觉得月子会所的价格非常合理性价比方面，我觉得月子会所的价格非常合理性价比方面，我觉得月子会所的价格非常合理性价比方面，我觉得月子会所的价格非常合理性价比方面，我觉得月子会所的价格非常合理性价比方面，我觉得月子会所的价格非常合理性价比方面，我觉得月子会所的价格非常合理
-					</view>
-					<view class="full">
-						全文
-					</view>
-					<view>
-						<image src="http://47.106.72.143:9000/tools/files/1746798421940441089/download" mode="" style="width: 180rpx;height: 180rpx;margin-right: 8rpx;"/>
-						<image src="http://47.106.72.143:9000/tools/files/1746798578639638530/download" mode="" style="width: 180rpx;height: 180rpx;margin-right: 8rpx;"/>
-						<image src="http://47.106.72.143:9000/tools/files/1746798691927789570/download" mode="" style="width: 180rpx;height: 180rpx;margin-right: 8rpx;"/>
+						<image src="{{e}}" mode="" style="width: 180rpx;height: 180rpx;margin-right: 8rpx;" wx:for="{{item.photos}}"  wx:for-index="j" wx:for-item="e" wx:key="j"/>
 					</view>
 				</view>
 			</view>

@@ -1,8 +1,8 @@
 <view class="mains">
 	<view class="main">
-		<view class="team" bindtap="nurseryTeamDetails" wx:for="{{[1,2,3,4,5]}}">
+		<view class="team" bindtap="nurseryTeamDetails" wx:for="{{staffPageList}}" wx:key="index" data-staffid="{{item.staffId}}">
 			<view class="teamImg">
-				<image src="http://47.106.72.143:9000/tools/files/1746801516665704450/download"></image>
+				<image src="{{item.staffPhotos}}"></image>
 			</view>
 			<view class="teamContent">
 				<!-- <view class="teamContent1">
@@ -13,26 +13,25 @@
 				<view class="teamContent1">
 					<view class="teamContent1">
 					<view class="discuss1_3">
-						<view class="text1">王沁轻</view>
+						<view class="text1">{{item.staffName}}</view>
 						<view class="head1_2">
 							<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/5b82ebb2-4d5c-43ae-83b8-f4621e4f3336.png" mode="" style="width: 40rpx;height: 34rpx;" class="head1Img" />
-							<view class="head1_3">高级育婴师</view>
+							<view class="head1_3">{{item.staffPost}}</view>
 						</view>
 					</view>
 				</view>
 				</view>
 				<view class="text4">
-					艾尔高端月子会所营养师
+					{{clubName}}{{item.staffPost}}
 				</view>
 				<view class="experience">
-					<text class="experience1">从业年限：</text><text class="experience2">10年</text><text class="experience1">服务人员数量：</text><text class="experience2">1204人</text>
+					<text class="experience1">从业年限：</text><text class="experience2">{{item.yearsEmployment}}</text><text class="experience1">服务人员数量：</text><text class="experience2">{{item.serviceNum}}人</text>
 				</view>
 				<view class="introductory">
-					<text class="introductoryText">简介：</text><text class="introductoryContent">王沁轻是一位经验丰富的营养师，专长于为产妇提供科学的月子营养饮食建议。她在月子会所工作多年，拥有丰富的实践经验和专业知识，能够根据产妇的身体状况和营养需求制定个性化的饮食计划。</text>
+					<text class="introductoryText">简介：</text><text class="introductoryContent">{{item.staffDesc}}</text>
 				</view>
 				<view class="teamContent1">
-					<view class="text2">专业</view>
-					<view class="text3">资质认证</view>
+					<view class="text2" wx:for="{{item.tag}}" wx:for-item="res" wx:for-index="i" wx:key="i">{{res}}</view>
 				</view>
 				<!-- <view class="evaluate">
 				<view >

@@ -1,54 +1,52 @@
 <view class="main">
 <view class="content2">
 				<view class="content2_1">
-					<image src="http://47.106.72.143:9000/tools/files/1746743610470068226/download" mode="" style="width: 110rpx;height: 110rpx;" />
+					<image src="{{reviewInfoList.avatar}}" mode="" style="width: 110rpx;height: 110rpx; border-radius: 100rpx;" />
 				</view>
 				<view class="content2_2">
 					<view class="contentText">
 						<view>
-							<view class="contentText1">用户3345J</view>
-							<view class="contentText2">"环境舒适，服务周到"</view>
+							<view class="contentText1">{{reviewInfoList.nickname}}</view>
+							<view class="contentText2">
+								<view wx:for="{{reviewInfoList.tag}}" wx:for-index="i" wx:for-item="res" wx:key="i">
+								{{res}}
+							 </view>
+							</view>
 							<view class="star">
-								<block wx:for="{{one_1}}">
-									<image class="img" src="http://47.106.72.143:9000/tools/files/1746798808571383809/download" mode="" />
-								</block>
-								<block wx:for="{{two_1}}">
-									<image class="img" src="http://47.106.72.143:9000/tools/files/1746798808571383809/download" mode="" />
+								<block wx:for="{{reviewInfoList.overallRating}}" wx:for-index="g" wx:key="g">
+									<image class="img" src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/ec065130-933a-4d8d-b0f3-0cbb95280fb2.png" mode="" />
 								</block>
 							</view>
 						</view>
-						<view class="contentText3">2023年12月21日</view>
+						<view class="contentText3">{{reviewInfoList.createTime}}</view>
 					</view>
 					<view class="contentrText4">
-						服务态度方面，我真的要给月子会所的员工们点一个大大的赞！他们都非常热情、有耐心，时刻关注着我和宝宝的需求。在这里，我感受到了家人般的温暖和关爱。
-						性价比方面，我觉得月子会所的价格非常合理
+					{{reviewInfoList.content}}
 					</view>
 					<view>
-						<image src="http://47.106.72.143:9000/tools/files/1746798421940441089/download" mode="" style="width: 180rpx;height: 180rpx;margin-right: 8rpx;"/>
-						<image src="http://47.106.72.143:9000/tools/files/1746798578639638530/download" mode="" style="width: 180rpx;height: 180rpx;margin-right: 8rpx;"/>
-						<image src="http://47.106.72.143:9000/tools/files/1746798691927789570/download" mode="" style="width: 180rpx;height: 180rpx;margin-right: 8rpx;"/>
+						<image src="{{e}}" mode="" style="width: 180rpx;height: 180rpx;margin-right: 8rpx;" wx:for="{{reviewInfoList.photos}}"  wx:for-index="j" wx:for-item="e" wx:key="j"/>
 					</view>
 				</view>
 			</view>
 			<view class="navigation">
 				<view>
-					<image src="http://47.106.72.143:9000/tools/files/1746798088455524354/download" mode="" style="width: 140rpx;height: 140rpx;"/>
+					<image src="{{clubInfo.clubBackgroundPhotos}}" mode="" style="width: 140rpx;height: 140rpx;border-radius: 10rpx;"/>
 				</view>
 				<view class="navTitle5">
 					<view class="navTitle1">
-						艾尔高端月子会所
+						{{clubInfo.clubName}}
 					</view>
 					<view class="navTitle4">
-						<image src="http://47.106.72.143:9000/tools/files/1746798966981857282/download" mode="" style="width: 22rpx;height: 24rpx;"/>
-						<text class="navTitle2">湖南省长沙市XX路XX街XXX号</text>
+						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/1db01911-1eb0-4f0e-8562-ad483dcfb837.png" mode="" style="width: 22rpx;height: 24rpx;"/>
+						<text class="navTitle2">{{clubInfo.locationCity}}{{clubInfo.locationAddress}}</text>
 					</view>
 				</view>
 				<view class="navTitle3">
 					 <view class="navImg">
-						 <image src="http://47.106.72.143:9000/tools/files/1746739786648940546/download" mode="" style="width: 48rpx;height: 48rpx;"/>
+						 <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/f116b4a1-48c8-43e8-8923-0e4251c0c624.png" mode="" style="width: 48rpx;height: 48rpx;"/>
 					 </view>
 					 <view>
-						 <image src="http://47.106.72.143:9000/tools/files/1746795561278312449/download" mode="" style="width: 48rpx;height: 48rpx;"/>
+						 <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/dcfd9cc7-dddb-459b-b3c7-c3413214ceab.png" mode="" style="width: 48rpx;height: 48rpx;"/>
 					 </view>
 				</view>
 			</view>

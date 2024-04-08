@@ -1,11 +1,13 @@
 // pages/distribution/distribution.js
+const axios = require('../../utils/request.js');
+const api = require('../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
-
+    mobileNannyList:[]
   },
 
   /**
@@ -26,7 +28,7 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-
+   this.mobileNannyPage()//分页查询移动月嫂列表
   },
 
   /**
@@ -68,9 +70,30 @@ Page({
       url: '/pages/irregularityDetails/irregularityDetails',
     })
   },
-  consult(){
+  consult(e){
+    let nurseId=e.currentTarget.dataset.nurseid
     wx.navigateTo({
-      url: '/pages/healthDetails/healthDetails',
+      url: '/pages/healthDetails/healthDetails?nurseId='+nurseId,
     })
-  }
+  },
+  mobileNannyPage(){//分页查询移动月嫂列表
+    let left=this
+    let data={
+      pageSize:1000,
+      pageNum:1
+    }
+		axios.get(api.mobileNannyPage,data).then(res => {
+				if(res.data.code==200){
+				  left.setData({
+						mobileNannyList:res.data.rows,
+					})
+				}else{
+					wx.showToast({
+						title: res.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+  },
 })

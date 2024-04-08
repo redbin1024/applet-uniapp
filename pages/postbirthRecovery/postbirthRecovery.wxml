@@ -1,49 +1,28 @@
 <view class="main">
 	<view class="contentList">
-		<view class="content">
+		<view class="content" wx:for="{{postpartumRecoveryPageList}}" wx:key="index">
 			<view>
-				<image src="http://47.106.72.143:9000/tools/files/1746795773577203713/download" mode="" style="width: 228rpx;height: 228rpx;" />
+				<image src="{{item.displayPhotos[0]}}" mode="" style="width: 228rpx;height: 228rpx;" />
 			</view>
 			<view class="contentRight">
 				<view class="title1">
-					[舒缓按摩]产后肩颈调理
+					{{item.projectName}}
 				</view>
 				<view class="title4">
-					<text class="title2">天然精油</text><text class="title3">个性化</text>
+					<text class="title2" wx:for="{{item.tag}}" wx:for-item="res" wx:for-index="i" wx:key="i">{{res}}</text>
 				</view>
 				<view class="introductory">
-					<text class="introductoryText">简介：</text><text class="introductoryContent">我们根据每位新妈妈的身体状况和需求，量身定制按摩方案，确保服务效果最大化，满足个性化需求。</text>
+					<text class="introductoryText">简介：</text><text class="introductoryContent">{{item.description}}</text>
 				</view>
 				 <view class="introductory1">
 					 <view>
-						<text class="introductory1_1">¥</text> <text class="introductory1_2">8500</text> <text class="introductory1_3">元</text>
+						<text class="introductory1_1">¥</text> <text class="introductory1_2">{{item.price}}</text> <text class="introductory1_3">元</text>
 					 </view>
-					 <view class="bottom" bindtap="details">
+					 <!-- <view class="bottom" bindtap="details">
 						详情
-					</view>
-				 </view>
-			</view>
-		</view>
-		<view class="content">
-			<view>
-				<image src="http://47.106.72.143:9000/tools/files/1746795773577203713/download" mode="" style="width: 228rpx;height: 228rpx;" />
-			</view>
-			<view class="contentRight">
-				<view class="title1">
-					[舒缓按摩]产后肩颈调理
-				</view>
-				<view class="title4">
-					<text class="title2">天然精油</text><text class="title3">个性化</text>
-				</view>
-				<view class="introductory">
-					<text class="introductoryText">简介：</text><text class="introductoryContent">我们根据每位新妈妈的身体状况和需求，量身定制按摩方案，确保服务效果最大化，满足个性化需求。</text>
-				</view>
-				<view class="introductory1">
-					 <view>
-						<text class="introductory1_1">¥</text> <text class="introductory1_2">8500</text> <text class="introductory1_3">元</text>
-					 </view>
-					 <view class="bottom" bindtap="details">
-						详情
+					</view> -->
+					<view class="purchase" bindtap="details" data-projectid="{{item.projectId}}">
+						购买
 					</view>
 				 </view>
 			</view>

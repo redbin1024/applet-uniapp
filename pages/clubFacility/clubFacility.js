@@ -1,10 +1,13 @@
 // pages/clubFacility/clubFacility.js
+const axios = require('../../utils/request.js');
+const api = require('../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
+    facilitiesList:[],//查询会所设施列表
     backgroundArr: ['http://47.106.72.143:9000/tools/files/1746798282601467906/download', 'http://47.106.72.143:9000/tools/files/1746739786648940546/download', 'blue'],
     //轮播图当前的下标
     current: 0,
@@ -90,6 +93,7 @@ onLoad: function() {
    * 生命周期函数--监听页面显示
    */
   onShow() {
+    this.facilitiesList()//查询会所设施列表
     //开启轮播图
     this.setData({
       autoplay: true
@@ -143,6 +147,22 @@ onLoad: function() {
       let current = e.detail.current;
       this.setData({
         current: current
+      })
+    },
+    facilitiesList(){//查询会所设施列表
+      let left=this
+      axios.get(api.facilitiesList).then(res => {
+          if(res.data.code==200){
+            left.setData({
+              facilitiesList:res.data.data,
+            })
+          }else{
+            wx.showToast({
+              title: res.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
       })
     },
 })

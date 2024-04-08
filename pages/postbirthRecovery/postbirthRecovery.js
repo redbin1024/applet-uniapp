@@ -1,11 +1,13 @@
 // pages/postbirthRecovery/postbirthRecovery.js
+const axios = require('../../utils/request.js');
+const api = require('../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
-
+    postpartumRecoveryPageList:[]
   },
 
   /**
@@ -26,7 +28,7 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-
+     this.postpartumRecoveryPage()//分页查询产后康复项目列表
   },
 
   /**
@@ -63,9 +65,30 @@ Page({
   onShareAppMessage() {
 
   },
-  details(){//产康详情
+  details(e){//产康详情
+    let projectId=e.currentTarget.dataset.projectid
     wx.navigateTo({
-      url: '/pages/obstetricDetails/obstetricDetails',
+      url: '/pages/obstetricDetails/obstetricDetails?projectId='+projectId,
     })
+  },
+  postpartumRecoveryPage(){//分页查询产后康复项目列表
+    let left=this
+		let data={
+      pageSize:1000,
+      pageNum:1,
+		}
+		axios.get(api.postpartumRecoveryPage,data).then(res => {
+				if(res.data.code==200){
+				  left.setData({
+						postpartumRecoveryPageList:res.data.rows,
+					})
+				}else{
+					wx.showToast({
+						title: res.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
   }
 })
