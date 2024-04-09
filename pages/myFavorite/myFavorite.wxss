@@ -40,6 +40,7 @@
 .contentTitle3{
 	color: #AAAAAA;
 	font-size: 28rpx;
+	margin-top: 10rpx;
 }
 /*动态收藏*/
 .title1{
@@ -215,6 +216,7 @@
 .topic1Text3topic1Text3{
 	width: 40rpx;
 	height: 40rpx;
+	border-radius: 100rpx;
 }
 .title{
 	position: absolute;
@@ -236,4 +238,7 @@
 	color: #ffffff;
 	border-radius: 68rpx;
 	font-size: 24rpx;
+}
+.titles{
+	margin-bottom: 15rpx;
 }

@@ -70,11 +70,11 @@
 					<view class="discuss5_2">分享({{item.likesCount}})</view>
 				</view> -->
 				<view class="discuss5_1">
-					<image src="http://47.106.72.143:9000/tools/files/1750416938388492290/download" mode="" style="width: 26rpx;height: 26rpx;" />
+					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/bac59985-fa99-4d0a-a9bd-e216fd0635c4.png" mode="" style="width: 26rpx;height: 26rpx;" />
 					<view class="discuss5_2">评论({{item.commentsCount}})</view>
 				</view>
 				<view class="discuss5_1">
-					<image src="http://47.106.72.143:9000/tools/files/1750419178155216897/download" mode="" style="width: 26rpx;height: 26rpx;" />
+					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/058cf0f5-7185-4671-961c-ee263c166795.png" mode="" style="width: 26rpx;height: 26rpx;" />
 					<view class="discuss5_2">点赞({{item.likesCount}})</view>
 				</view>
 			</view>

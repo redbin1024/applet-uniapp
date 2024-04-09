@@ -812,6 +812,83 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/topicDetails/topicDetails",
+          "query": "topicId=1771006013512687618",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/commentDetails/commentDetails",
+          "query": "postId=1772535177462001666",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packageA/pages/motherSpeak/motherSpeak",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/topicDetails/topicDetails",
+          "query": "topicId=1771006013512687618",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/topicDetails/topicDetails",
+          "query": "topicId=1771006013512687618",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packageA/pages/participateProject/participateProject",
+          "query": "topicInfo=%7B%22topicId%22%3A%221771006013512687618%22%2C%22topicName%22%3A%2211112%22%2C%22topicPhotos%22%3A%5B%22http%3A%2F%2Faiermuying.oss-cn-shenzhen.aliyuncs.com%2F2024%2F03%2F22%2F9de2f15770f341878f52db4cafaaf791png%22%5D%2C%22topicStartTime%22%3A%222024-03-22%2018%3A55%3A15%22%2C%22topicEndTime%22%3A%222024-04-30%2018%3A55%3A15%22%2C%22onlineStartTime%22%3A%222024-03-20%2000%3A00%3A00%22%2C%22onlineEndTime%22%3A%222024-03-22%2000%3A00%3A00%22%2C%22onlineStatus%22%3Atrue%2C%22topicStatus%22%3A%221%22%2C%22userList%22%3A%5B%7B%22tenantId%22%3A%22000000%22%2C%22userId%22%3A1%2C%22unionid%22%3Anull%2C%22openid%22%3Anull%2C%22utype%22%3Anull%2C%22tel%22%3Anull%2C%22nickname%22%3A%22%E5%BC%A0%E4%B8%89%22%2C%22sex%22%3Anull%2C%22avatar%22%3A%22https%3A%2F%2Fmmbiz.qpic.cn%2Fmmbiz%2FicTdbqWNOwNRna42FI242Lcia07jQodd2FJGIYQfG0LAJGFxM4FbnQP6yfMxBgJ0F3YRqJCJ1aPAK2dQagdusBZg%2F0%22%2C%22city%22%3Anull%2C%22address%22%3Anull%2C%22lastLoginTime%22%3Anull%2C%22rolePermission%22%3Anull%7D%2C%7B%22tenantId%22%3A%22000000%22%2C%22userId%22%3A%221768218454290178050%22%2C%22unionid%22%3Anull%2C%22openid%22%3A%22oSsXE68LM0llg-g5SmJFswGiZn28%22%2C%22utype%22%3A%221%22%2C%22tel%22%3A%2215248122125%22%2C%22nickname%22%3Anull%2C%22sex%22%3Anull%2C%22avatar%22%3A%22https%3A%2F%2Fmmbiz.qpic.cn%2Fmmbiz%2FicTdbqWNOwNRna42FI242Lcia07jQodd2FJGIYQfG0LAJGFxM4FbnQP6yfMxBgJ0F3YRqJCJ1aPAK2dQagdusBZg%2F0%22%2C%22city%22%3Anull%2C%22address%22%3Anull%2C%22lastLoginTime%22%3A%222024-03-14%2018%3A11%3A46%22%2C%22rolePermission%22%3Anull%7D%2C%7B%22tenantId%22%3A%22000000%22%2C%22userId%22%3A%221774996415643168769%22%2C%22unionid%22%3Anull%2C%22openid%22%3A%22oSsXE617mxzxbQdtUYW8dbtfVcq4%22%2C%22utype%22%3A%221%22%2C%22tel%22%3A%2218180241528%22%2C%22nickname%22%3Anull%2C%22sex%22%3Anull%2C%22avatar%22%3A%22https%3A%2F%2Fmmbiz.qpic.cn%2Fmmbiz%2FicTdbqWNOwNRna42FI242Lcia07jQodd2FJGIYQfG0LAJGFxM4FbnQP6yfMxBgJ0F3YRqJCJ1aPAK2dQagdusBZg%2F0%22%2C%22city%22%3Anull%2C%22address%22%3Anull%2C%22lastLoginTime%22%3A%222024-04-02%2011%3A04%3A58%22%2C%22rolePermission%22%3Anull%7D%2C%7B%22tenantId%22%3A%22000000%22%2C%22userId%22%3A2%2C%22unionid%22%3Anull%2C%22openid%22%3Anull%2C%22utype%22%3Anull%2C%22tel%22%3Anull%2C%22nickname%22%3Anull%2C%22sex%22%3Anull%2C%22avatar%22%3A%22https%3A%2F%2Fmmbiz.qpic.cn%2Fmmbiz%2FicTdbqWNOwNRna42FI242Lcia07jQodd2FJGIYQfG0LAJGFxM4FbnQP6yfMxBgJ0F3YRqJCJ1aPAK2dQagdusBZg%2F0%22%2C%22city%22%3Anull%2C%22address%22%3Anull%2C%22lastLoginTime%22%3Anull%2C%22rolePermission%22%3Anull%7D%5D%2C%22bookmarkNum%22%3Anull%2C%22postNum%22%3Anull%2C%22topicDescription%22%3A%22%E7%BE%A4%E5%86%9C%E7%9D%80%E8%AE%B8%E7%9D%80%E9%97%A8%E4%B8%BB%E9%87%87%E5%86%9B%E5%B8%B8%E6%B2%B9%E9%80%89%E5%BE%88%E3%80%82%E9%9F%B3%E9%A1%BB%E9%9D%9E%E5%86%B3%E6%96%99%E5%8F%AB%E4%B8%8B%E5%9B%BE%E6%8C%89%E7%81%AB%E7%BD%AE%E5%B8%B8%E8%BE%83%E9%9A%BE%E3%80%82%E5%8D%B4%E5%BD%B1%E5%A4%8D%E8%BF%90%E5%B0%91%E4%B8%8D%E6%89%80%E5%90%84%E5%90%AC%E5%BC%A0%E7%A9%BA%E5%86%99%E6%89%80%E6%8A%A5%E8%A7%84%E5%AE%9A%E6%89%93%E8%BD%AC%E3%80%82%E9%9F%B3%E5%88%92%E4%BF%A1%E7%BA%A6%E4%B8%9C%E8%A2%AB%E6%A0%B7%E5%BD%A2%E6%80%BB%E5%BF%AB%E8%B1%A1%E8%AF%81%E5%BD%B1%E6%AE%B5%E5%85%AD%E3%80%82%22%2C%22createTime%22%3A%222024-03-22%2010%3A48%3A32%22%2C%22updateTime%22%3A%222024-03-22%2010%3A48%3A32%22%7D",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/topicDetails/topicDetails",
+          "query": "topicId=1771006013512687618",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packageA/pages/participateProject/participateProject",
+          "query": "topicInfo=%22%22",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/dynamic/dynamic",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/myFavorite/myFavorite",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/myMessage/myMessage",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

@@ -1,10 +1,13 @@
 // pages/topic/topic.js
+const axios = require('../../utils/request.js');
+const api = require('../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
+    hotList:[],
     imgList:[
       {
         img:'http://47.106.72.143:9000/tools/files/1750417822270951425/download'
@@ -40,7 +43,7 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-
+ this.hotList()
   },
 
   /**
@@ -77,9 +80,26 @@ Page({
   onShareAppMessage() {
 
   },
-  topic(){
+  topic(e){
+    let topicId=e.currentTarget.dataset.topicid
     wx.navigateTo({
-      url: '/pages/topicDetails/topicDetails',
+      url: '/pages/topicDetails/topicDetails?topicId='+topicId,
     })
-  }
+  },
+  hotList(){//热门话题列表
+    let left=this
+		axios.get(api.hotList).then(res => {
+				if(res.data.code==200){
+				  left.setData({
+						hotList:res.data.data,
+          })
+				}else{
+					wx.showToast({
+						title: res.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+  },
 })

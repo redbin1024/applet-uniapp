@@ -43,6 +43,12 @@
 
 .rollText {
 	margin: 12rpx 0 20rpx 0;
+	color: #333333;
+}
+.rollTextActive{
+	margin: 12rpx 0 20rpx 0;
+	color: #7E6DFC;
+	font-weight: 600;
 }
 
 .mains {
@@ -241,6 +247,7 @@
 }
 .discuss3 image{
 	margin-left: 15rpx;
+	margin-bottom: 15rpx;
 }
 
 
@@ -480,26 +487,32 @@
   background: hsla(40, 100%, 90%, 1);
   color: hsla(15, 97%, 50%, 1);
   border-radius: 10rpx;
-  padding: 4rpx 8rpx;
+	padding: 4rpx 8rpx;
+	font-size: 24rpx;
+	font-weight: bold;
 }
 .mother2{
   font-size: 28rpx;
   color: hsla(0, 0%, 20%, 1);
   margin: 16rpx 0 20rpx 0;
 }
-.motherImg{
+.motherImgs{
 	margin: 20rpx 0 24rpx 0;
+	display: flex;
+	flex-wrap: wrap;
 }
-.motherImg image{
+.motherImgs image{
   width: 220rpx;
-  height: 220rpx;
+	height: 220rpx;
+	margin-left: 10rpx;
+	margin-bottom: 15rpx;
 }
-.motherImg image:nth-of-type(1){
+/* .motherImg image:nth-of-type(1){
   margin-right: 20rpx;
 }
 .motherImg image:nth-of-type(2){
   margin-right: 20rpx;
-}
+} */
 .discuss4{
 	width: 100%;
 	height: 1rpx;
@@ -536,6 +549,7 @@
 	background: #B0B0FF;
 	font-size: 24rpx;
 	border-radius: 4rpx;
+	margin-right: 10rpx;
 }
 .score3{
 	color: #777777;
@@ -558,4 +572,25 @@
 .comment1{
 	margin: 24rpx 0;
 	font-size: 24rpx;
+}
+
+
+.head1_2 {
+	display: flex;
+	position: relative;
+	margin-left: 16rpx;
+}
+
+.head1_3 {
+	background: #FFEECC;
+	padding: 0 8rpx 0 30rpx;
+	border-radius: 10rpx;
+	color: #FB4105;
+	font-size: 24rpx;
+	height: 34rpx;
+}
+
+.head1Img {
+	position: absolute;
+	left: -10rpx;
 }

@@ -65,7 +65,8 @@
     "pages/management/dynamics/dynamics",
     "pages/coupon/coupon",
     "pages/couponDetails/couponDetails",
-    "pages/introduction/introduction"
+    "pages/introduction/introduction",
+    "packageA/pages/participateProject/participateProject"
   ],
   "window": {
     "backgroundTextStyle": "light",

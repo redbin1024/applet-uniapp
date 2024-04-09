@@ -1,19 +1,18 @@
 <view class="main">
-	<view class="topic" bindtap="topic">
+	<view class="topic" bindtap="topic" wx:for="{{hotList}}" wx:key="index" data-topicid="{{item.topicId}}">
 		<view class="topic1">
-			<image src="http://47.106.72.143:9000/tools/files/1750419034328338434/download" mode="" class="topicImg" />
+			<image src="{{item.topicPhotos[0]}}" mode="" class="topicImg" />
 			<view class="topic2">
 				<view class="topic1Text1">
-					<text class="topic1Text1_1">#</text><text class="topic1Text1_2">月子中心的美好时刻</text>
+					<text class="topic1Text1_1">#</text><text class="topic1Text1_2">{{item.topicName}}</text>
 				</view>
 				<view class="topic1Text2">
-					<text class="topic1Text2_1">简介：</text><text class="topic1Text2_2">每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。每一位宝妈都经 历了一段珍贵而难忘的时光。每一位宝妈都经历了一段珍贵而难忘的时光。</text>
+					<text class="topic1Text2_1">简介：</text><text class="topic1Text2_2">{{item.topicDescription}}</text>
 				</view>
 				<view class="topic1Text3">
 					<view class="topic1Text3_2">
-							<image wx:for="{{imgList}}" wx:key="index" src="{{item.img}}" class="topic1Text3topic1Text3" style='transform:translateX({{-index*20}}rpx)'>
-							</image>
-						<text class="topic1Text3_1">99+人参与</text>
+							<image wx:for="{{item.userList}}" wx:for-item="res" wx:for-index="i" wx:key="i" src="{{res.avatar}}" class="topic1Text3topic1Text3" style='transform:translateX({{-index*20}}rpx)'></image>
+						<text class="topic1Text3_1">{{item.postNum}}+人参与</text>
 					</view>
 					<view class="participation">
 						参与

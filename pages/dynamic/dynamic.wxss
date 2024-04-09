@@ -77,4 +77,5 @@
 .topic1Text3topic1Text3{
 	width: 60rpx;
 	height: 60rpx;
+	border-radius: 100rpx;
 }

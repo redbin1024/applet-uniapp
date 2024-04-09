@@ -8,54 +8,53 @@
 		</view>
 	</view>
 	<view class="headTitle1">
-		<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240130/1cb3e62e-0be3-4ecd-9fbc-4ae8d9cb772d.png" mode="" style="width:130rpx;height: 130rpx;" />
+		<image src="{{topicInfo.topicPhotos[0]}}" mode="" style="width:130rpx;height: 130rpx;" />
 		<view class="headTitle1_1">
-			#关于产后抑郁你们怎么看
+			#{{topicInfo.topicName}}
 		</view>
 	</view>
 	<view class="topic1Text3">
 		<view class="topicImg">
-			<image wx:for="{{imgList}}" wx:key="index" src="{{item.img}}" class="topic1Text3topic1Text3" style='transform:translateX({{-index*15}}rpx)'></image>
-		<view class="topic1Text3_1 ">112人参与</view>
+			<image wx:for="{{topicInfo.userList}}" wx:key="index" src="{{item.avatar}}" class="topic1Text3topic1Text3" style='transform:translateX({{-index*15}}rpx)'></image>
+		<view class="topic1Text3_1 ">{{topicInfo.postNum}}人参与</view>
 		</view>
 		<view class="subscription">
 			订阅
 		</view>
 	</view>
 	<view class="contentTab">
-		<view class="{{index == currentIndex ? 'title-sel-selected' : 'title-sel'}}" wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick">
+		<view class="{{index+1 == currentIndex ? 'title-sel-selected' : 'title-sel'}}" wx:for="{{tabList}}" wx:key="index" data-index="{{index+1}}" bindtap="titleClick">
 			{{item.name}}
 			<hr class="line-style" />
 		</view>
 	</view>
-	<view class="discuss" bindtap="comment">
+	<view class="discuss" bindtap="comment" wx:for="{{communityRecord}}" wx:key="index" data-postid="{{item.postId}}">
 		<view class="discus">
 			<view class="discuss1">
 				<view class="discuss1_1">
-					<image src="http://47.106.72.143:9000/tools/files/1750417969419718657/download" mode="" style="width: 80rpx;height: 80rpx;" />
+					<image src="{{item.avatar}}" mode="" style="width: 80rpx;height: 80rpx ;border-radius: 100rpx;" />
 					<view class="discuss1_2">
 						<view class="discuss1_3">
-							牛奶倒了
+							{{item.nickname}}
 						</view>
 						<view class="discuss1_4">
-							<text>18小时前</text><text class="discussName">来自长沙</text>
+							<text>{{item.hisTimeStr}}</text><text class="discussName">{{item.postIp}}</text>
 						</view>
 					</view>
 				</view>
 				<view class="discuss1_5">
 					<view>
-						<image src="http://47.106.72.143:9000/tools/files/1750418415660109826/download" mode="" style="width: 40rpx;height: 40rpx;" />
+						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/df02f978-dfcb-4856-9570-6abbe0351957.png" mode="" style="width: 40rpx;height: 40rpx;" />
 					</view>
 					<view class="discussTitle">收藏</view>
 				</view>
 			</view>
 			<view class="discuss2">
-				<text class="discuss2_1">#关于产后抑郁你们怎么看 </text>
-				<text class="discuss2_2">产妇可以通过调整生活方式、改善饮食和睡眠习惯、增加运动和放松训练等方式来缓解压力和抑郁情绪。</text>
+				<text class="discuss2_1">#{{item.topicName}} </text>
+				<text class="discuss2_2">{{item.content}}</text>
 			</view>
 			<view class="discuss3">
-				<image src="http://47.106.72.143:9000/tools/files/1750418808385376258/download" mode="" class="discuss3_1" />
-				<image src="http://47.106.72.143:9000/tools/files/1750418808385376258/download" mode="" class="discuss3_1" />
+				<image src="{{res}}" mode="" class="discuss3_1" wx:for="{{item.imageUrl}}" wx:for-item="res" wx:for-index="i" wx:key="i"/>
 			</view>
 		</view>
 		<view class="discuss4">
@@ -63,66 +62,25 @@
 		<view class="discuss5">
 			<view class="discuss5_1">
 				<image src="http://47.106.72.143:9000/tools/files/1750418627858337793/download" mode="" style="width: 26rpx;height: 26rpx;" />
-				<view class="discuss5_2">分享(347)</view>
+				<view class="discuss5_2">分享({{item.shareNum}})</view>
 			</view>
 			<view class="discuss5_1">
-				<image src="http://47.106.72.143:9000/tools/files/1750416938388492290/download" mode="" style="width: 26rpx;height: 26rpx;" />
-				<view class="discuss5_2">评论(225)</view>
+				<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/bac59985-fa99-4d0a-a9bd-e216fd0635c4.png" mode="" style="width: 26rpx;height: 26rpx;" />
+				<view class="discuss5_2">评论({{item.commentNum}})</view>
 			</view>
 			<view class="discuss5_1">
-				<image src="http://47.106.72.143:9000/tools/files/1750419178155216897/download" mode="" style="width: 26rpx;height: 26rpx;" />
-				<view class="discuss5_2">点赞(2412)</view>
-			</view>
-		</view>
-	</view>
-	<view class="discuss" bindtap="comment">
-		<view class="discus">
-			<view class="discuss1">
-				<view class="discuss1_1">
-					<image src="http://47.106.72.143:9000/tools/files/1750417969419718657/download" mode="" style="width: 80rpx;height: 80rpx;" />
-					<view class="discuss1_2">
-						<view class="discuss1_3">
-							牛奶倒了
-						</view>
-						<view class="discuss1_4">
-							<text>18小时前</text><text class="discussName">来自长沙</text>
-						</view>
-					</view>
-				</view>
-				<view class="discuss1_5">
-					<view>
-						<image src="http://47.106.72.143:9000/tools/files/1750418415660109826/download" mode="" style="width: 40rpx;height: 40rpx;" />
-					</view>
-					<view class="discussTitle">收藏</view>
-				</view>
-			</view>
-			<view class="discuss2">
-				<text class="discuss2_1">#关于产后抑郁你们怎么看 </text>
-				<text class="discuss2_2">产妇可以通过调整生活方式、改善饮食和睡眠习惯、增加运动和放松训练等方式来缓解压力和抑郁情绪。</text>
-			</view>
-			<view class="discuss3">
-				<image src="http://47.106.72.143:9000/tools/files/1750418808385376258/download" mode="" class="discuss3_1" />
-				<image src="http://47.106.72.143:9000/tools/files/1750418808385376258/download" mode="" class="discuss3_1" />
-			</view>
-		</view>
-		<view class="discuss4">
-		</view>
-		<view class="discuss5">
-			<view class="discuss5_1">
-				<image src="http://47.106.72.143:9000/tools/files/1750418627858337793/download" mode="" style="width: 26rpx;height: 26rpx;" />
-				<view class="discuss5_2">分享(347)</view>
-			</view>
-			<view class="discuss5_1">
-				<image src="http://47.106.72.143:9000/tools/files/1750416938388492290/download" mode="" style="width: 26rpx;height: 26rpx;" />
-				<view class="discuss5_2">评论(225)</view>
-			</view>
-			<view class="discuss5_1">
-				<image src="http://47.106.72.143:9000/tools/files/1750419178155216897/download" mode="" style="width: 26rpx;height: 26rpx;" />
-				<view class="discuss5_2">点赞(2412)</view>
+				<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/058cf0f5-7185-4671-961c-ee263c166795.png" mode="" style="width: 26rpx;height: 26rpx;" />
+				<view class="discuss5_2">点赞({{item.likeNum}})</view>
 			</view>
 		</view>
 	</view>
 </view>
 
 <view class="blank"></view>
-<bottom></bottom>
+<!-- <bottom></bottom> -->
+<view class="dynamic" bindtap="dynamic">
+		<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Group%2048098013%403x.png" mode="" style="width: 22rpx;height: 22rpx;margin-right: 8rpx;"/>
+		<view class="dynamic1">
+			参与话题
+		</view>
+	</view>

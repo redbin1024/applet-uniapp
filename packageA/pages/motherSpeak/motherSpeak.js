@@ -7,11 +7,18 @@ Page({
    * 页面的初始数据
    */
   data: {
+    roomFeedbackList:[],
+    clubName:'',
+    userPageList:[],
+    date:'',
+    userId:'',
+    dayIndex:0,
+    userIndex:0,
     hotList:[],
     communityRecord:[],
     arriveUserList:[],
     dayList:[],
-    tabIndex:2,
+    tabIndex:1,
     tabList:[
       {
         name:'第1天'
@@ -65,6 +72,9 @@ Page({
       this.hotList()
       this.communityRecord()
     }
+    this.setData({
+      clubName:wx.getStorageSync('clubName')
+    })
   },
 
   /**
@@ -120,9 +130,10 @@ Page({
       url: '/pages/topic/topic',
     })
   },
-  comment(){//评论详情
+  comment(e){//评论详情
+    let postId=e.currentTarget.dataset.postid
     wx.navigateTo({
-      url: '/pages/commentDetails/commentDetails',
+      url: '/pages/commentDetails/commentDetails?postId='+postId,
     })
   },
   community(){
@@ -166,8 +177,7 @@ Page({
   hotList(){//热门话题列表
     let left=this
     let data={
-      pageSize:1000,
-      pageNum:1
+      limit:2,
     }
 		axios.get(api.hotList,data).then(res => {
 				if(res.data.code==200){
@@ -188,9 +198,10 @@ Page({
 		axios.get(api.arriveUserList).then(res => {
 				if(res.data.code==200){
 				  left.setData({
-						arriveUserList:res.data.data,
+            arriveUserList:res.data.data,
+            userId:res.data.data[0].userId
           })
-          
+          left.dayList()
 				}else{
 					wx.showToast({
 						title: res.msg,
@@ -202,17 +213,57 @@ Page({
   },
   user(e){
    let userId=e.currentTarget.dataset.userid
-   this.dayList(userId)
+   let index=e.currentTarget.dataset.index
+   this,this.setData({
+    userIndex:index,
+    userId:userId
+   })
+   this.dayList()
+   this.feedPostUserPage()
   },
-  dayList(userId){//查询客户入住天数列表
+  dayList(){//查询客户入住天数列表
     let left=this
     let data={
-      userId:userId
+      userId:left.data.userId
     }
 		axios.get(api.dayList,data).then(res => {
 				if(res.data.code==200){
 				  left.setData({
-						dayList:res.data.data,
+            dayList:res.data.data,
+            date:res.data.data[0].date
+          })
+          left.feedPostUserPage()
+   left.roomFeedbackList()
+				}else{
+					wx.showToast({
+						title: res.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+  },
+  swichNav(e){
+    let current=e.currentTarget.dataset.current
+    let date=e.currentTarget.dataset.date
+    this.setData({
+      dayIndex:current,
+      date:date
+    })
+    this.feedPostUserPage()
+  },
+  feedPostUserPage(){//查询指定用户朋友圈列表
+    let left=this
+		let data={
+      pageSize:1000,
+      pageNum:1,
+      userId:left.data.userId,
+      date:left.data.date
+		}
+		axios.get(api.feedPostUserPage,data).then(res => {
+				if(res.data.code==200){
+				  left.setData({
+						userPageList:res.data.rows,
 					})
 				}else{
 					wx.showToast({
@@ -222,5 +273,32 @@ Page({
 					})
 				}
 		})
+  } ,
+  roomFeedbackList(){//查询指定用户评价列表
+    let left=this
+		let data={
+      pageSize:1000,
+      pageNum:1,
+      userId:left.data.userId,
+		}
+		axios.get(api.roomFeedbackList,data).then(res => {
+				if(res.data.code==200){
+				  left.setData({
+						roomFeedbackList:res.data.data.rows,
+					})
+				}else{
+					wx.showToast({
+						title: res.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+  },
+  topicDetails(e){
+    let topicId=e.currentTarget.dataset.topicid
+    wx.navigateTo({
+      url: '/pages/topicDetails/topicDetails?topicId='+topicId,
+    })
   }
 })

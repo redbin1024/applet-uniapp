@@ -16,7 +16,7 @@
 		 </view>
 	</view>
   <view class="backContentLeft" wx:if="{{tabIndex==1}}"> 
-		<view class="topic" bindtap="topic" wx:for="{{hotList}}" wx:key="index">
+		<view class="topic" bindtap="topicDetails"  wx:for="{{hotList}}" wx:key="index" data-topicid="{{item.topicId}}"> 
 			<view class="topic1" >
 				<image src="{{item.topicPhotos[0]}}" mode="" class="topicImg" />
 				<view class="topic2">
@@ -41,8 +41,8 @@
 		</view>
 	<view class="packageText">
 		<view class="packageText1"></view>
-		<view class="packageText2">
-			<view class="more">更多</view>
+		<view class="packageText2" bindtap="topic">
+			<view class="more">更多话题</view>
 			<view class="packageImg">
 				<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png" class="packageImgs"></image>
 			</view>
@@ -53,7 +53,7 @@
 		<view class="packageText2">
 		</view>
 	</view>
-<view class="discuss" bindtap="comment" wx:for="{{communityRecord}}" wx:key="index">
+<view class="discuss" bindtap="comment" data-postid="{{item.postId}}" wx:for="{{communityRecord}}" wx:key="index">
 	<view class="discus">
 		<view class="discuss1">
 			<view class="discuss1_1">
@@ -90,11 +90,11 @@
 			<view class="discuss5_2">分享({{item.shareNum}})</view>
 		</view>
 		<view class="discuss5_1">
-			<image src="http://47.106.72.143:9000/tools/files/1750416938388492290/download" mode="" style="width: 26rpx;height: 26rpx;" />
+			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/bac59985-fa99-4d0a-a9bd-e216fd0635c4.png" mode="" style="width: 26rpx;height: 26rpx;" />
 			<view class="discuss5_2">评论({{ittem.commentNum}})</view>
 		</view>
 		<view class="discuss5_1">
-			<image src="http://47.106.72.143:9000/tools/files/1750419178155216897/download" mode="" style="width: 26rpx;height: 26rpx;" />
+			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/058cf0f5-7185-4671-961c-ee263c166795.png" mode="" style="width: 26rpx;height: 26rpx;" />
 			<view class="discuss5_2">点赞({{item.likeNum}})</view>
 		</view>
 	</view>
@@ -105,19 +105,19 @@
 
 	<view class="backContentRight" wx:if="{{tabIndex==2}}"> 
 		<view class="roll">
-			<view class="rollImg" wx:for="{{arriveUserList}}" wx:key="index" bindtap="user" data-userid="{{item.userId}}">
+			<view class="rollImg" wx:for="{{arriveUserList}}" wx:key="index" bindtap="user" data-userid="{{item.userId}}" data-index="{{index}}">
 				<image src="{{item.avatar}}" mode="" style="width: 120rpx;height: 120rpx;border-radius: 100rpx;" />
-				<view class="rollText">
+				<view class="{{index==userIndex?'rollTextActive':'rollText'}}">
 					{{item.nickname}}
 				</view>
 			</view>
 		</view>
 		<view class="tabList">
 			<scroll-view scroll-x="true" class="tab-h" scroll-left="{{scrollLeft}}">
-				<view class="tab-item {{tabIndex==index?'border-triangle-bottom':''}}" data-current="{{index}}" bindtap="swichNav" wx:for="{{dayList}}" wx:key="index">{{item.dayName}}</view>
+				<view class="tab-item {{dayIndex==index?'border-triangle-bottom':''}}" data-current="{{index}}" bindtap="swichNav" data-date="{{item.date}}" wx:for="{{dayList}}" wx:key="index">{{item.dayName}}</view>
 			</scroll-view>
 		</view>
-		<view class="endure1">
+		<!-- <view class="endure1">
 			<view class="endure" wx:for="{{endure}}" wx:key="index">
 				<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240129/5deb02a8-a939-496c-b67b-7d766e4c5c43.png" mode="" style="width: 250rpx;height: 200rpx;" />
 				<view class="endureTitle">
@@ -129,94 +129,51 @@
 					</view>
 				</view>
 			</view>
-		</view>
-		<view class="preciousMother">
+		</view> -->
+		<view class="preciousMother" wx:for="{{userPageList}}" wx:key="index"> 
 			<view class="mother1">
-				<image src="http://47.106.72.143:9000/tools/files/1750417709087657985/download" mode="" style="width: 80rpx;height: 80rpx;" />
+				<image src="{{item.avatar}}" mode="" style="width: 80rpx;height: 80rpx;border-radius: 100rpx;" />
 				<view class="mother1_2">
-					<view>
-						<text class="mother1Text2">刘玉婷</text>
-						<image src="http://47.106.72.143:9000/tools/files/1750419496326729729/download" mode="" style="width:40rpx;height:34rpx;margin-left: 8rpx;" />
-						<text class="mother1Text3">高级育婴师</text>
+					<view style="display: flex;">
+						<view class="mother1Text2">{{item.nickname}}</view>
+						<view class="head1_2">
+					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/5b82ebb2-4d5c-43ae-83b8-f4621e4f3336.png" mode="" style="width: 40rpx;height: 34rpx;" class="head1Img"/>
+					<view class="head1_3">{{item.staffPost}}</view>
+				</view>
+
 					</view>
 					<view class="mother1Text1">
-						艾尔高端月子会所
+						{{clubName}}
 					</view>
 				</view>
 				
 			</view>
 			<view class="mother2">
-				知道宝妈最近可能心情低落，所以特地为宝妈准备了一份惊喜！希望小小的举动能为宝妈带去些许的欢愉，宝妈开心，宝宝就开心。
+				{{ittem.content}}
 			</view>
-			<view class="motherImg">
-				<image src="http://47.106.72.143:9000/tools/files/1750418332956823554/download" mode="" />
-				<image src="http://47.106.72.143:9000/tools/files/1750418708967788546/download" mode="" />
-				<image src="http://47.106.72.143:9000/tools/files/1750418708967788546/download" mode="" />
+			<view class="motherImgs">
+				<image src="{{res}}" mode="" wx:for="{{item.contentPhotos}}" wx:for-item="res" wx:for-index="i" wx:key="i"/>
 			</view>
 			<view  class="comment1">
-				<view class="comment2">
-				<text class="mmcomment">宝妈评论:</text><text class="mmcomments">谢谢刘姐，真的很开心</text>
-				</view>
-				<view class="commentss">
-				<text class="mmcomment">宝妈评论:</text><text class="mmcomments">谢谢刘姐，真的很开心</text>
+				<view class="comment2" wx:for="{{item.comments}}" wx:for-item="e" wx:for-index="j" wx:key="j">
+				<text class="mmcomment">{{e.nickname}}:</text><text class="mmcomments">{{e.comment}}</text>
 				</view>
 			</view>
 			<view>
 				<view class="discuss4">
 				</view>
 				<view class="discuss5">
-					<view class="discuss5_1">
+					<!-- <view class="discuss5_1">
 						<image src="http://47.106.72.143:9000/tools/files/1750418627858337793/download" mode="" style="width: 26rpx;height: 26rpx;" />
 						<view class="discuss5_2">分享(347)</view>
+					</view> -->
+					<view class="discuss5_1">
+						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/bac59985-fa99-4d0a-a9bd-e216fd0635c4.png" mode="" style="width: 26rpx;height: 26rpx;" />
+						<view class="discuss5_2">评论({{item.commentsCount}})</view>
 					</view>
 					<view class="discuss5_1">
-						<image src="http://47.106.72.143:9000/tools/files/1750416938388492290/download" mode="" style="width: 26rpx;height: 26rpx;" />
-						<view class="discuss5_2">评论(225)</view>
-					</view>
-					<view class="discuss5_1">
-						<image src="http://47.106.72.143:9000/tools/files/1750419178155216897/download" mode="" style="width: 26rpx;height: 26rpx;" />
-						<view class="discuss5_2">点赞(2412)</view>
-					</view>
-				</view>
-			</view>
-		</view>
-		<view class="preciousMother">
-			<view class="mother1">
-				<image src="http://47.106.72.143:9000/tools/files/1750417709087657985/download" mode="" style="width: 80rpx;height: 80rpx;" />
-				<view class="mother1_2">
-					<view>
-						<text class="mother1Text2">刘玉婷</text>
-						<image src="http://47.106.72.143:9000/tools/files/1750419496326729729/download" mode="" style="width:40rpx;height:34rpx;margin-left: 8rpx;" />
-						<text class="mother1Text3">高级育婴师</text>
-					</view>
-					<view class="mother1Text1">
-						艾尔高端月子会所
-					</view>
-				</view>
-			</view>
-			<view class="mother2">
-				知道宝妈最近可能心情低落，所以特地为宝妈准备了一份惊喜！希望小小的举动能为宝妈带去些许的欢愉，宝妈开心，宝宝就开心。
-			</view>
-			<view class="motherImg">
-				<image src="http://47.106.72.143:9000/tools/files/1750418332956823554/download" mode="" />
-				<image src="http://47.106.72.143:9000/tools/files/1750418708967788546/download" mode="" />
-				<image src="http://47.106.72.143:9000/tools/files/1750418708967788546/download" mode="" />
-			</view>
-			<view>
-				<view class="discuss4">
-				</view>
-				<view class="discuss5">
-					<view class="discuss5_1">
-						<image src="http://47.106.72.143:9000/tools/files/1750418627858337793/download" mode="" style="width: 26rpx;height: 26rpx;" />
-						<view class="discuss5_2">分享(347)</view>
-					</view>
-					<view class="discuss5_1">
-						<image src="http://47.106.72.143:9000/tools/files/1750416938388492290/download" mode="" style="width: 26rpx;height: 26rpx;" />
-						<view class="discuss5_2">评论(225)</view>
-					</view>
-					<view class="discuss5_1">
-						<image src="http://47.106.72.143:9000/tools/files/1750419178155216897/download" mode="" style="width: 26rpx;height: 26rpx;" />
-						<view class="discuss5_2">点赞(2412)</view>
+						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/058cf0f5-7185-4671-961c-ee263c166795.png" mode="" style="width: 26rpx;height: 26rpx;" />
+						<view class="discuss5_2">点赞({{item.likesCount}})</view>
 					</view>
 				</view>
 			</view>
@@ -224,17 +181,19 @@
 		<view class="text">
 			妈妈评分
 		</view>
-		<view class="preciousMothers">
+		<view class="preciousMothers" wx:for="{{roomFeedbackList}}" wx:key="index">
 			<view class="mother1">
-				<image src="http://47.106.72.143:9000/tools/files/1750417709087657985/download" mode="" style="width: 80rpx;height: 80rpx;" />
+				<image src="{{item.avatar}}" mode="" style="width: 80rpx;height: 80rpx;border-radius: 100rpx;" />
 				<view class="mother1_2">
-					<view>
-						<text class="mother1Text2">刘玉婷</text>
-						<image src="http://47.106.72.143:9000/tools/files/1750419496326729729/download" mode="" style="width:40rpx;height:34rpx;margin-left: 8rpx;" />
-						<text class="mother1Text3">高级育婴师</text>
+					<view style="display: flex;">
+						<view class="mother1Text2">{{item.nickname}}</view>
+						<view class="head1_2">
+					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/5b82ebb2-4d5c-43ae-83b8-f4621e4f3336.png" mode="" style="width: 40rpx;height: 34rpx;" class="head1Img"/>
+					<view class="head1_3">{{item.staffPost}}</view>
+				</view>
 					</view>
 					<view class="mother1Text1">
-						艾尔高端月子会所
+						{{item.clubName}}
 					</view>
 				</view>
 			</view>
@@ -242,12 +201,12 @@
 				<view class="score1">
 					宝妈给她的标签：
 				</view>
-				<view class="score2">
-					细心
+				<view class="score2" wx:for="{{item.tags}}" wx:for-item="res" wx:for-index="i" wx:key="i">
+					{{res}}
 				</view>
 			</view>
 			<view class="score3">
-				“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”“赵姐真的是今天很辛苦了，她为了我的健康做了很多事情”
+			  {{item.content}}
 			</view>
 		</view>
 	</view>

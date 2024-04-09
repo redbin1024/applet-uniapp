@@ -1,11 +1,11 @@
 <view class="main">
-	<view class="content" wx:for="{{[1,2,3]}}">
+	<view class="content" wx:for="{{communityHistory}}" wx:key="index">
 		<view class="headContent">
 			<view class="headContent1">
-				<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Ellipse%204874%403x.png" mode="" style="width:80rpx;height: 80rpx;" />
+				<image src="{{item.avatar}}" mode="" style="width:80rpx;height: 80rpx;border-radius: 100rpx;" />
 				<view class="headTitle">
-					<view class="headTitle1">Ella</view>
-					<view class="headTitle2">12分钟前</view>
+					<view class="headTitle1">{{item.nickname}}</view>
+					<view class="headTitle2">{{item.hisTimeStr}}</view>
 				</view>
 			</view>
 			<view class="headContent2">
@@ -14,30 +14,28 @@
 			</view>
 		</view>
 		<view class="content1">
-			自从住进月子会所后真的省了不少的心，也可以好好休息了，刘姐对宝宝是真的很好，很感动也很开心。
+			{{item.content}}
 		</view>
 		<view class="content2">
-			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Rectangle%206725%403x.png" mode="" style="width: 200rpx;height: 200rpx;border-radius: 4rpx;"/>
-			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Rectangle%206725%403x.png" mode="" style="width: 200rpx;height: 200rpx;border-radius: 4rpx;"/>
-			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Rectangle%206725%403x.png" mode="" style="width: 200rpx;height: 200rpx;border-radius: 4rpx;"/>
+			<image src="{{res}}" mode="" style="width: 200rpx;height: 200rpx;border-radius: 4rpx;" wx:for="{{item.imageUrl}}" wx:for-item="res" wx:for-index="i" wx:key="i"/>
 		</view>
 		<view class="content3">
 			<view class="content3_1">
 			<view class="content3_2">
 				<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/comment_fill%403x.png" mode="" style="width: 48rpx;height: 48rpx;"/>
 				<view class="content3_4">
-					225
+					{{item.bookmarkNum}}
 				</view>
 			</view>
 			<view class="content3_3">
 				<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Favorite_fill%403x.png" mode="" style="width: 48rpx;height: 48rpx;"/>
 				<view class="content3_4">
-					225
+					{{ittem.likeNum}}
 				</view>
 			</view>
 			</view>
 			<view class="content3_5">
-				<image wx:for="{{imgList}}" wx:key="index" src="{{item.img}}" class="topic1Text3topic1Text3" style='transform:translateX({{-index*20}}rpx)'></image>
+				<image wx:for="{{item.commentList}}" wx:for-item="e" wx:for-index="j" wx:key="j" src="{{e.avatar}}" class="topic1Text3topic1Text3" style='transform:translateX({{-index*20}}rpx)'></image>
 			</view>
 		</view>
 	</view>

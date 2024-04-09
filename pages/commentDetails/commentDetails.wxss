@@ -56,7 +56,7 @@
 .discuss3_1 {
 	width: 220rpx;
 	height: 220rpx;
-	margin-right: 20rpx;
+	margin-right: 5rpx;
 }
 
 .discuss1_5 {

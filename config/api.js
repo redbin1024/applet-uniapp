@@ -39,8 +39,24 @@ module.exports = {
   mobileNannyInfo: baseUrl + 'mp/mobile_nanny/info',//查询移动月嫂信息
   feedPostInfo: baseUrl + 'mp/feed_post/info',//查询动态详情
   hotList: baseUrl + 'mp/topic/hot_list',//热门话题列表
+  topicInfo: baseUrl + 'mp/topic/info',//查询话题详情
   arriveUserList: baseUrl + 'mp/feed_post/arrive_user_list',//查询已到店入住客户列表
   dayList: baseUrl + 'mp/feed_post/day_list',//查询客户入住天数列表
+  roomFeedbackList: baseUrl + 'mp/room_feedback/list',//查询指定用户评价列表
+  communityInfo: baseUrl + 'mp/community/info',//查询宝妈社区动态详情
+  listComment: baseUrl + 'mp/community/list_comment',//查询宝妈社区动态评论列表
+  communitySave: baseUrl + 'mp/community/save',//新增宝妈社区动态
+  communityHistory: baseUrl + 'mp/community/history',//查询宝妈社区我的动态列表
+  pageView: baseUrl + 'mp/bookmark/page_view',//分页查询我收藏页面&界面列表
+  favoritePage: baseUrl + 'mp/feed_post/favorite_page',//查询当前用户收藏的朋友圈动态
+  pageTopic: baseUrl + 'mp/bookmark/page_topic',//分页查询我收藏的话题列表
+  pagePost: baseUrl + 'mp/bookmark/page_post',//分页查询我收藏宝妈社区动态列表
+  communityLike: baseUrl + 'mp/message/community_like',//查询宝妈社区动态我的消息点赞通知
+  communityComment: baseUrl + 'mp/message/community_comment',//查询宝妈社区动态我的消息评论通知
+
+
+
+
 
   //客户端
   feedPostAdd: baseUrl + 'mp/feed_post/add',// 动态发布

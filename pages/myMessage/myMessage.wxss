@@ -137,3 +137,8 @@
 	margin-left: 8rpx;
 	margin-top: 20rpx;
 }
+
+
+.contents{
+	margin-bottom: 36rpx;
+}

@@ -1,0 +1,223 @@
+// pages/clientEnd/dynamics/dynamics.js
+const axios = require('../../../utils/request.js');
+const api = require('../../../config/api.js');
+Page({
+
+  /**
+   * 页面的初始数据
+   */
+  data: {
+    content:'',//动态内容
+    contentPhotos:[],//动态图片
+ pjimg: [],
+         topicInfo:''
+  },
+
+  /**
+   * 生命周期函数--监听页面加载
+   */
+  onLoad(options) {
+       let topicInfo=JSON.parse(options.topicInfo)
+          this.setData({
+            topicInfo:topicInfo
+          })
+    
+  },
+
+  /**
+   * 生命周期函数--监听页面初次渲染完成
+   */
+  onReady() {
+
+  },
+
+  /**
+   * 生命周期函数--监听页面显示
+   */
+  onShow() {
+
+  },
+
+  /**
+   * 生命周期函数--监听页面隐藏
+   */
+  onHide() {
+
+  },
+
+  /**
+   * 生命周期函数--监听页面卸载
+   */
+  onUnload() {
+
+  },
+
+  /**
+   * 页面相关事件处理函数--监听用户下拉动作
+   */
+  onPullDownRefresh() {
+
+  },
+
+  /**
+   * 页面上拉触底事件的处理函数
+   */
+  onReachBottom() {
+
+  },
+
+  /**
+   * 用户点击右上角分享
+   */
+  onShareAppMessage() {
+
+  },
+ 
+  // 上传图片
+  chooseImg: function (e) {
+
+    var that = this;
+    var contentPhotos = this.data.contentPhotos;
+    if (contentPhotos.length >= 30) {
+      this.setData({
+        lenMore: 1
+      });
+      setTimeout(function () {
+        that.setData({
+          lenMore: 0
+        });
+      }, 2500);
+      wx.showToast({
+        icon: 'none',
+        title: '最多上传30张图片',
+      })
+      return false;
+    }
+    wx.chooseImage({
+      // count: 1, // 默认9
+      sizeType: ['compressed'], // 可以指定是原图还是压缩图，默认二者都有
+      sourceType: ['album', 'camera'], // 可以指定来源是相册还是相机，默认二者都有
+      success: function (res) {
+        var tempFilePaths = res.tempFilePaths;
+        var contentPhotos = that.data.contentPhotos;
+        let picNum = tempFilePaths.length
+        console.log(picNum);
+        if (picNum > 0) {
+          wx.showLoading({
+            title: '图片上传中',
+          })
+          that.setData({
+            imgNum: 3
+          })
+
+        }
+        for (var i = 0; i < tempFilePaths.length; i++) {
+          if (contentPhotos.length >= 30) {
+            that.setData({
+              contentPhotos: contentPhotos
+            });
+            return false;
+          } else {
+            contentPhotos.push(tempFilePaths[i]);
+            wx.uploadFile({
+              filePath: tempFilePaths[i],
+              name: 'file',
+              url: api.uploadOSS,
+              formData: {
+                
+              },
+              header: {
+                "Content-Type": "multipart/form-data",
+                "Authorization": "Bearer "+wx.getStorageSync('token'),
+                "Accept-Encoding": 'gzip',
+                'Clientid': '428a8310cd442757ae699df5d894f051',
+              },
+              success: function (rests) {
+                wx.hideLoading()
+                let data = JSON.parse(rests.data).data.url
+                console.log(data);
+                let datas = that.data.pjimg
+                datas.push(data)
+                that.setData({
+                  pjimg: datas
+                })
+                picNum--;
+                if (picNum == 0) {
+                  setTimeout(function () {
+                    wx.hideLoading()
+                    that.setData({
+                      imgNum: 1
+                    })
+                  }, 1000)
+                }
+              }
+            })
+          }
+        }
+
+        // 返回选定照片的本地文件路径列表，tempFilePath可以作为img标签的src属性显示图片
+
+        that.setData({
+          contentPhotos: contentPhotos
+        });
+      }
+    });
+  },
+    // 删除图片
+    deleteImg: function (e) {
+      var contentPhotos = this.data.contentPhotos;
+      var index = e.currentTarget.dataset.index;
+      contentPhotos.splice(index, 1);
+      this.setData({
+        contentPhotos: contentPhotos,
+      　　})
+    },
+    publish(){//发布
+      let left=this
+       if(left.data.content==''){
+        wx.showToast({
+          title: '请填写发布内容',
+          icon: 'none',
+          duration: 3000//持续的时间
+        })
+        return
+       }
+       let data={
+        topicId:left.data.topicInfo.topicId,
+        content:left.data.content
+       }
+       if(left.data.contentPhotos.length>0){
+         data.imageUrl=left.data.contentPhotos
+       }
+       axios.put(api.communitySave,data).then(res => {
+        if(res.data.code==200){
+          wx.showToast({
+            title: res.data.msg,
+            icon: 'none',
+            duration: 2000//持续的时间
+          })
+          setTimeout(()=>{
+            wx.navigateBack({
+              delta: 1
+            })
+          },3000)
+        }else{
+          wx.showToast({
+            title: res.data.msg,
+            icon: 'none',
+            duration: 2000//持续的时间
+          })
+        }
+    })
+    },
+    searchInput(e){//输入框获取值
+      this.setData({
+        content: e.detail.value
+      })
+    },
+    cancel(){//取消
+      wx.navigateBack({
+        delta: 1
+      })
+    }
+})

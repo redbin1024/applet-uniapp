@@ -1,11 +1,15 @@
 // pages/topicDetails/topicDetails.js
+const axios = require('../../utils/request.js');
+const api = require('../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
-    currentIndex:0,
+    communityRecord:[],
+    topicInfo:'',
+    currentIndex:1,
     tabList:[
       {
         name:'推荐'
@@ -34,7 +38,7 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+    this.topicInfo(options.topicId)//查询话题详情
   },
 
   /**
@@ -85,6 +89,12 @@ Page({
   onShareAppMessage() {
 
   },
+  comment(e){
+    let postId=e.currentTarget.dataset.postid
+    wx.navigateTo({
+      url: '/pages/commentDetails/commentDetails?postId='+postId,
+    })
+  },
     //用户点击tab时调用
     titleClick: function (e) {
       console.log(e.currentTarget.dataset.index);
@@ -92,10 +102,59 @@ Page({
           //拿到当前索引并动态改变
           currentIndex: e.currentTarget.dataset.index,
         })
+        this.communityRecord(this.data.topicInfo.topicId)
     },
     next(){
       wx.navigateBack({
         delta: 1
       });
+    },
+    topicInfo(topicId){//查询话题详情
+      let left=this
+      let data={
+        topicId:topicId
+      }
+      axios.get(api.topicInfo,data).then(res => {
+          if(res.data.code==200){
+            left.setData({
+              topicInfo:res.data.data,
+            })
+            left.communityRecord(res.data.data.topicId)
+          }else{
+            wx.showToast({
+              title: res.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+      })
+    },
+    communityRecord(topicId){//查询宝妈社区动态列表
+      let left=this
+      let data={
+        pageSize:1000,
+        pageNum:1,
+        topicId:topicId,
+        orderType:left.data.currentIndex
+      }
+      axios.get(api.communityRecord,data).then(res => {
+          if(res.data.code==200){
+            left.setData({
+              communityRecord:res.data.data.rows,
+            })
+          }else{
+            wx.showToast({
+              title: res.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+      })
+    },
+    dynamic(){
+      wx.navigateTo({
+        url: '/packageA/pages/participateProject/participateProject?topicInfo='+JSON.stringify(this.data.topicInfo) ,
+      })
     }
+
 })

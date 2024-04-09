@@ -57,6 +57,7 @@
 	width: 40rpx;
 	height: 40rpx;
 	border: none;
+	border-radius: 100rpx;
 }
 .subscription{
 	color: #ffffff;
@@ -144,12 +145,15 @@
 	color: hsla(0, 0%, 20%, 1);
 }
 .discuss3{
-	margin: 20rpx 0 24rpx 0;
+	display: flex;
+	flex-wrap: wrap;
+	margin: 24rpx 0;
 }
 .discuss3_1{
-	width: 220rpx;
-	height: 220rpx;
-	margin-right: 20rpx;
+	width: 200rpx;
+	height: 200rpx;
+	margin-bottom: 15rpx;
+	margin-right: 10rpx;
 }
 .discuss1_5{
 	display: flex;
@@ -176,4 +180,23 @@
 }
 .blank{
 	height: 150rpx;
+}
+
+
+
+.dynamic{
+	background: #7E6DFC;
+	width: 198rpx;
+	height: 84rpx;
+	text-align: center;
+	line-height: 84rpx;
+	border-radius: 110rpx;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	position: fixed;
+	bottom: 120rpx;
+	left: 37%;
+	color: #FFFFFF;
+	font-size: 32rpx;
 }
