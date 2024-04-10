@@ -7,6 +7,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    topicId:'',
     communityRecord:[],
     topicInfo:'',
     currentIndex:1,
@@ -39,6 +40,9 @@ Page({
    */
   onLoad(options) {
     this.topicInfo(options.topicId)//查询话题详情
+    this.setData({
+      topicId:options.topicId
+    })
   },
 
   /**
@@ -154,6 +158,42 @@ Page({
     dynamic(){
       wx.navigateTo({
         url: '/packageA/pages/participateProject/participateProject?topicInfo='+JSON.stringify(this.data.topicInfo) ,
+      })
+    },
+    topicBookmark(e){//话题收藏&订阅
+      let topicId=e.currentTarget.dataset.topicid
+      let left=this
+      let data={
+        topicId:topicId,
+      }
+      axios.put(api.topicBookmark,data).then(res => {
+          if(res.data.code==200){
+            left.topicInfo(left.data.topicId)
+          }else{
+            wx.showToast({
+              title: res.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+      })
+    },
+    communityBookmark(e){//社区动态收藏
+      let postId=e.currentTarget.dataset.postid
+      let left=this
+      let data={
+        postId:postId,
+      }
+      axios.put(api.communityBookmark,data).then(res => {
+          if(res.data.code==200){
+            left.communityRecord(left.data.topicInfo.topicId)
+          }else{
+            wx.showToast({
+              title: res.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
       })
     }
 

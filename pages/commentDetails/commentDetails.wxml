@@ -11,10 +11,13 @@
 				</view>
 			</view>
 		</view>
-		<view class="discuss1_5">
-			<view>
-				<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/df02f978-dfcb-4856-9570-6abbe0351957.png" mode="" style="width: 40rpx;height: 40rpx;" />
-			</view>
+		<view class="discuss1_5" bindtap="communityBookmark" data-postid="{{communityInfo.postId}}">
+			<view wx:if="{{!communityInfo.isBookmark}}">
+					<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/10/632e902e86354a9986cfdf8c49e3e5bepng" mode="" style="width: 40rpx;height: 40rpx;" />
+				</view>
+				<view wx:if="{{communityInfo.isBookmark}}">
+					<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/10/1753f585e61e43cdabd11f9f0b517fabpng" mode="" style="width: 40rpx;height: 40rpx;" />
+				</view>
 			<view class="discussTitle">收藏</view>
 		</view>
 	</view>

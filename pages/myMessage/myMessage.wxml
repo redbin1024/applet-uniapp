@@ -66,13 +66,13 @@
 			赞了您的动态
 		</view>
 		</view>
-		<view class="content2" wx:if="{{item.type==2}}">
+		<view class="content2" wx:if="{{item.type==1}}">
 		<image src="{{item.postUrl}}" mode="" style="width: 140rpx;height: 140rpx;"/>
 		<view class="content2_2">
 			{{item.content}}
 		</view>
 		</view>
-		<view class="content3" wx:if="{{item.type==3}}">
+		<view class="content3" wx:if="{{item.type==4}}">
 			<view class="content3_1">
 				{{item.meComment}}
 			</view>

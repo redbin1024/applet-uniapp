@@ -166,5 +166,23 @@ Page({
       this.setData({
         ['listComment['+index+'].commentShow']:2
       })
+    },
+    communityBookmark(e){//社区动态收藏
+      let postId=e.currentTarget.dataset.postid
+      let left=this
+      let data={
+        postId:postId,
+      }
+      axios.put(api.communityBookmark,data).then(res => {
+          if(res.data.code==200){
+           left.communityInfo(left.data.postId)//查询宝妈社区动态详情
+          }else{
+            wx.showToast({
+              title: res.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+      })
     }
 })

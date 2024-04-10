@@ -53,7 +53,7 @@
 		<view class="packageText2">
 		</view>
 	</view>
-<view class="discuss" bindtap="comment" data-postid="{{item.postId}}" wx:for="{{communityRecord}}" wx:key="index">
+<view class="discuss"  wx:for="{{communityRecord}}" wx:key="index">
 	<view class="discus">
 		<view class="discuss1">
 			<view class="discuss1_1">
@@ -63,17 +63,21 @@
 						{{item.nickname}}
 					</view>
 					<view class="discuss1_4">
-						<text>{{item.hisTimeStr}}</text><text class="discussName">{{ittem.postIp}}</text>
+						<text>{{item.hisTimeStr}}</text><text class="discussName">{{item.postIp}}</text>
 					</view>
 				</view>
 			</view>
-			<view class="discuss1_5">
-				<view>
-					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/df02f978-dfcb-4856-9570-6abbe0351957.png" mode="" style="width: 40rpx;height: 40rpx;" />
+			<view class="discuss1_5" bindtap="communityBookmark" data-postid="{{item.postId}}"> 
+				<view wx:if="{{!item.isBookmark}}">
+					<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/10/632e902e86354a9986cfdf8c49e3e5bepng" mode="" style="width: 40rpx;height: 40rpx;" />
+				</view> 
+				<view wx:if="{{item.isBookmark}}">
+					<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/10/1753f585e61e43cdabd11f9f0b517fabpng" mode="" style="width: 40rpx;height: 40rpx;" />
 				</view>
 				<view class="discussTitle">收藏</view>
 			</view>
 		</view>
+		<view bindtap="comment" data-postid="{{item.postId}}">
 		<view class="discuss2">
 			<text class="discuss2_1">#{{ittem.topicName}} </text>
 			<text class="discuss2_2">{{item.content}}</text>
@@ -81,12 +85,14 @@
 		<view class="discuss3">
 			<image src="{{res}}" mode="" class="discuss3_1" wx:for="{{item.imageUrl}}" wx:for-item="res" wx:for-index="i" wx:key="i"/>
 		</view>
+		</view>
+
 	</view>
 	<view class="discuss4">
 	</view>
 	<view class="discuss5">
 		<view class="discuss5_1">
-			<image src="http://47.106.72.143:9000/tools/files/1750418627858337793/download" mode="" style="width: 26rpx;height: 26rpx;" />
+			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/118c00f3-3132-46c7-83b3-628a1a90e2db.png" mode="" style="width: 26rpx;height: 26rpx;" />
 			<view class="discuss5_2">分享({{item.shareNum}})</view>
 		</view>
 		<view class="discuss5_1">
@@ -163,13 +169,13 @@
 				<view class="discuss4">
 				</view>
 				<view class="discuss5">
-					<!-- <view class="discuss5_1">
-						<image src="http://47.106.72.143:9000/tools/files/1750418627858337793/download" mode="" style="width: 26rpx;height: 26rpx;" />
-						<view class="discuss5_2">分享(347)</view>
-					</view> -->
+					<view class="discuss5_1">
+						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/118c00f3-3132-46c7-83b3-628a1a90e2db.png" mode="" style="width: 26rpx;height: 26rpx;" />
+						<view class="discuss5_2">分享({{item.shareCount}})</view>
+					</view>
 					<view class="discuss5_1">
 						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/bac59985-fa99-4d0a-a9bd-e216fd0635c4.png" mode="" style="width: 26rpx;height: 26rpx;" />
-						<view class="discuss5_2">评论({{item.commentsCount}})</view>
+						<view class="discuss5_2">收藏({{item.commentsCount}})</view>
 					</view>
 					<view class="discuss5_1">
 						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/058cf0f5-7185-4671-961c-ee263c166795.png" mode="" style="width: 26rpx;height: 26rpx;" />

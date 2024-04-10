@@ -53,7 +53,11 @@ module.exports = {
   pagePost: baseUrl + 'mp/bookmark/page_post',//分页查询我收藏宝妈社区动态列表
   communityLike: baseUrl + 'mp/message/community_like',//查询宝妈社区动态我的消息点赞通知
   communityComment: baseUrl + 'mp/message/community_comment',//查询宝妈社区动态我的消息评论通知
-
+  communityBookmark: baseUrl + 'mp/community/bookmark',//社区动态收藏
+  topicBookmark: baseUrl + 'mp/topic/bookmark',//话题收藏&订阅
+  feedPostFavorite: baseUrl + 'mp/feed_post/favorite',//朋友圈收藏
+  feedPostLikes: baseUrl + 'mp/feed_post/likes',//朋友圈点赞
+  feedPostShare: baseUrl + 'mp/feed_post/share',//朋友圈分享
 
 
 

@@ -300,5 +300,23 @@ Page({
     wx.navigateTo({
       url: '/pages/topicDetails/topicDetails?topicId='+topicId,
     })
+  },
+  communityBookmark(e){//社区动态收藏
+    let postId=e.currentTarget.dataset.postid
+    let left=this
+		let data={
+      postId:postId,
+		}
+		axios.put(api.communityBookmark,data).then(res => {
+				if(res.data.code==200){
+          this.communityRecord()
+				}else{
+					wx.showToast({
+						title: res.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
   }
 })
