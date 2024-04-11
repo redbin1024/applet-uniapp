@@ -7,6 +7,10 @@ Page({
    * 页面的初始数据
    */
   data: {
+    replyCommentId:'',
+      replyType:'',
+    replyPostId:'',
+    replyShow:false,
     postId:'',
     commentShow:1,
     listComment:[], 
@@ -114,9 +118,38 @@ Page({
     },
     //
     sendOut(){
-      let {content}=this.data //使用解构 
-      //调用发送接口
-      
+        let left=this
+        if(left.data.content==''){
+          wx.showToast({
+            title: '请填写回复内容',
+            icon: 'none',
+            duration: 3000//持续的时间
+          })
+           return
+         }
+        let data={
+          postId:left.data.replyPostId,
+          content:left.data.content
+        }
+        if(left.data.replyType==2){
+           data.parentCommentId=left.data.replyCommentId
+        }
+        axios.put(api.saveComment,data).then(res => {
+            if(res.data.code==200){
+             left.communityInfo(left.data.postId)//查询宝妈社区动态详情
+             left.listComment(left.data.postId)
+             left.setData({
+              replyShow:!left.data.replyShow,
+              content:''
+             })
+            }else{
+              wx.showToast({
+                title:  res.data.msg,
+                icon: 'none',
+                duration: 2000//持续的时间
+              })
+            }
+        })
     },
     communityInfo(postId){//查询宝妈社区动态详情
       let left=this
@@ -130,7 +163,7 @@ Page({
             })
           }else{
             wx.showToast({
-              title: res.msg,
+              title:  res.data.msg,
               icon: 'none',
               duration: 2000//持续的时间
             })
@@ -154,7 +187,7 @@ Page({
             })
           }else{
             wx.showToast({
-              title: res.msg,
+              title:  res.data.msg,
               icon: 'none',
               duration: 2000//持续的时间
             })
@@ -178,11 +211,41 @@ Page({
            left.communityInfo(left.data.postId)//查询宝妈社区动态详情
           }else{
             wx.showToast({
-              title: res.msg,
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+      })
+    },
+    reply(e){//回复
+      let postId=e.currentTarget.dataset.postid
+      let replyType=e.currentTarget.dataset.type
+      let commentId=e.currentTarget.dataset.commentid
+    this.setData({
+      replyShow:!this.data.replyShow,
+      replyPostId:postId,
+      replyCommentId:commentId,
+      replyType:replyType
+    })
+    },
+    commentLike(e){//宝妈社区动态评论点赞
+      let commentId=e.currentTarget.dataset.commentid
+      let left=this
+      let data={
+        commentId:commentId,
+      }
+      axios.put(api.commentLike,data).then(res => {
+          if(res.data.code==200){
+            left.listComment(left.data.postId)
+          }else{
+            wx.showToast({
+              title: res.data.msg,
               icon: 'none',
               duration: 2000//持续的时间
             })
           }
       })
     }
+
 })

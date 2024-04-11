@@ -11,15 +11,15 @@
       <view class="sign">
          <view class="sign1">
            <view class="sign1_1">
-            已经连续签到 <text class="sign1_3">3</text> 天
+            已经连续签到 <text class="sign1_3">{{recordsInfoList.checkinCount}}</text> 天
            </view>
            <view class="sign1_2" bindtap="sign">
              去签到
            </view>
          </view>
          <view class="sign2">
-           <view class="{{item.check?'active':'sign2_1'}}" wx:for="{{signList}}" wx:key="index">
-             {{item.time}}
+           <view class="{{item.isCheckin?'active':'sign2_1'}}" wx:for="{{recordsInfoList.checkInRecords}}" wx:key="index">
+             {{item.day}}
            </view>
          </view>
       </view>

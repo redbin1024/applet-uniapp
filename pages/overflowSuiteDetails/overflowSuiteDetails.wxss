@@ -111,6 +111,11 @@ background: #ECE8FF;
 	font-size: 24rpx;
 	font-family: Medium;
 }
+.weekly{
+	width: 20%;
+	margin: 28rpx 0 56rpx 0;
+	text-align: center;
+}
 /*门店地址*/
 .bottom{
 	background: #ffffff;

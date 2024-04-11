@@ -83,7 +83,7 @@ Page({
           left.feedPostUserPage(res.data.data.userId)//查询指定用户朋友圈列表
 				}else{
 					wx.showToast({
-						title: res.msg,
+						title:  res.data.msg,
 						icon: 'none',
 						duration: 2000//持续的时间
 					})
@@ -104,7 +104,7 @@ Page({
 					})
 				}else{
 					wx.showToast({
-						title: res.msg,
+						title:  res.data.msg,
 						icon: 'none',
 						duration: 2000//持续的时间
 					})

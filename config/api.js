@@ -58,7 +58,10 @@ module.exports = {
   feedPostFavorite: baseUrl + 'mp/feed_post/favorite',//朋友圈收藏
   feedPostLikes: baseUrl + 'mp/feed_post/likes',//朋友圈点赞
   feedPostShare: baseUrl + 'mp/feed_post/share',//朋友圈分享
-
+  saveComment: baseUrl + 'mp/community/save_comment',//新增宝妈社区动态评论
+  commentLike: baseUrl + 'mp/community/comment_like',//宝妈社区动态评论点赞
+  recordsInfo: baseUrl + 'mp/check_in/records_info',//获取当前登录用户签到信息
+  checkinSignIn: baseUrl + 'mp/check_in/signIn',//签到
 
 
 

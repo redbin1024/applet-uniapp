@@ -1,10 +1,14 @@
 // pages/signIn/signIn.js
+const axios = require('../../utils/request.js');
+const api = require('../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
+    signinShow:false,
+    recordsInfoList:'',
     getShow:false,
     tabIndex:0,
       tabList:[
@@ -52,7 +56,7 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-
+      this.recordsInfo()
   },
 
   /**
@@ -99,5 +103,43 @@ Page({
     wx.navigateBack({
       delta: 1
     });
+  },
+  recordsInfo(){//获取当前登录用户签到信息
+    let left=this
+		axios.get(api.recordsInfo).then(res => {
+				if(res.data.code==200){
+				  left.setData({
+						recordsInfoList:res.data.data,
+					})
+				}else{
+					wx.showToast({
+						title:  res.data.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+  },
+  checkinSignIn(){//签到
+    let left=this
+		axios.post(api.checkinSignIn).then(res => {
+				if(res.data.code==200){
+           left.setData({
+            signinShow:true
+           })
+          left.recordsInfo()
+				}else{
+					wx.showToast({
+						title:  res.data.msg,
+						icon: 'none', 
+						duration: 2000//持续的时间
+					})
+				}
+		})
+  },
+  lsee(){
+    this.setData({
+      signinShow:false
+     })
   }
 })

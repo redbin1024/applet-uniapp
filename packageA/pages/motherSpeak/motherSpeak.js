@@ -167,7 +167,7 @@ Page({
 					})
 				}else{
 					wx.showToast({
-						title: res.msg,
+						title:  res.data.msg,
 						icon: 'none',
 						duration: 2000//持续的时间
 					})
@@ -186,7 +186,7 @@ Page({
           })
 				}else{
 					wx.showToast({
-						title: res.msg,
+						title:  res.data.msg,
 						icon: 'none',
 						duration: 2000//持续的时间
 					})
@@ -204,7 +204,7 @@ Page({
           left.dayList()
 				}else{
 					wx.showToast({
-						title: res.msg,
+						title:  res.data.msg,
 						icon: 'none',
 						duration: 2000//持续的时间
 					})
@@ -236,7 +236,7 @@ Page({
    left.roomFeedbackList()
 				}else{
 					wx.showToast({
-						title: res.msg,
+						title:  res.data.msg,
 						icon: 'none',
 						duration: 2000//持续的时间
 					})
@@ -267,7 +267,7 @@ Page({
 					})
 				}else{
 					wx.showToast({
-						title: res.msg,
+						title:  res.data.msg,
 						icon: 'none',
 						duration: 2000//持续的时间
 					})
@@ -288,7 +288,7 @@ Page({
 					})
 				}else{
 					wx.showToast({
-						title: res.msg,
+						title:  res.data.msg,
 						icon: 'none',
 						duration: 2000//持续的时间
 					})
@@ -312,7 +312,43 @@ Page({
           this.communityRecord()
 				}else{
 					wx.showToast({
-						title: res.msg,
+						title:  res.data.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+  },
+  likesCount(e){//点赞
+    let postId=e.currentTarget.dataset.postid
+    let left=this
+		let data={
+      postId:postId,
+		}
+		axios.get(api.feedPostLikes,data).then(res => {
+				if(res.data.code==200){
+          left.feedPostUserPage()
+				}else{
+					wx.showToast({
+						title:  res.data.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+  },
+  favoriteCount(e){//收藏
+    let postId=e.currentTarget.dataset.postid
+    let left=this
+		let data={
+      postId:postId,
+		}
+		axios.get(api.feedPostFavorite,data).then(res => {
+				if(res.data.code==200){
+          left.feedPostUserPage()
+				}else{
+					wx.showToast({
+						title:  res.data.msg,
 						icon: 'none',
 						duration: 2000//持续的时间
 					})

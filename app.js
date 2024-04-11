@@ -71,7 +71,7 @@ App({
 				wx.setStorageSync('clubName',res.data.data)
 			}else{
 				wx.showToast({
-					title: res.msg,
+					title: res.data.msg,
 					icon: 'none',
 					duration: 2000//持续的时间
 				})
@@ -84,7 +84,7 @@ App({
 				wx.setStorageSync('clubInfo',res.data.data)
 			}else{
 				wx.showToast({
-					title: res.msg,
+					title:  res.data.msg,
 					icon: 'none',
 					duration: 2000//持续的时间
 				})

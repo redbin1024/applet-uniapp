@@ -126,7 +126,7 @@ Page({
             left.communityRecord(res.data.data.topicId)
           }else{
             wx.showToast({
-              title: res.msg,
+              title:  res.data.msg,
               icon: 'none',
               duration: 2000//持续的时间
             })
@@ -148,7 +148,7 @@ Page({
             })
           }else{
             wx.showToast({
-              title: res.msg,
+              title:  res.data.msg,
               icon: 'none',
               duration: 2000//持续的时间
             })
@@ -171,7 +171,7 @@ Page({
             left.topicInfo(left.data.topicId)
           }else{
             wx.showToast({
-              title: res.msg,
+              title:  res.data.msg,
               icon: 'none',
               duration: 2000//持续的时间
             })
@@ -189,7 +189,7 @@ Page({
             left.communityRecord(left.data.topicInfo.topicId)
           }else{
             wx.showToast({
-              title: res.msg,
+              title:  res.data.msg,
               icon: 'none',
               duration: 2000//持续的时间
             })

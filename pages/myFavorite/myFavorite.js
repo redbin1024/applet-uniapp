@@ -135,7 +135,7 @@ Page({
             })
           }else{
             wx.showToast({
-              title: res.msg,
+              title:  res.data.msg,
               icon: 'none',
               duration: 2000//持续的时间
             })
@@ -155,7 +155,7 @@ Page({
             })
           }else{
             wx.showToast({
-              title: res.msg,
+              title:  res.data.msg,
               icon: 'none',
               duration: 2000//持续的时间
             })
@@ -175,7 +175,7 @@ Page({
             })
           }else{
             wx.showToast({
-              title: res.msg,
+              title:  res.data.msg,
               icon: 'none',
               duration: 2000//持续的时间
             })
@@ -195,7 +195,7 @@ Page({
             })
           }else{
             wx.showToast({
-              title: res.msg,
+              title:  res.data.msg,
               icon: 'none',
               duration: 2000//持续的时间
             })

@@ -8,7 +8,8 @@ Page({
    */
   data: {
     showFacility:false,
-    packageInfoList:''
+    packageInfoList:'',
+    clubInfo:''
   },
 
   /**
@@ -16,6 +17,9 @@ Page({
    */
   onLoad(options) {
   this.packageInfo(options.packageId)//查询优惠套餐详情
+  this.setData({
+    clubInfo:wx.getStorageSync('clubInfo')
+  })
   },
 
   /**
@@ -83,7 +87,7 @@ Page({
           })
         }else{
           wx.showToast({
-            title: res.msg,
+            title:  res.data.msg,
             icon: 'none',
             duration: 2000//持续的时间
           })

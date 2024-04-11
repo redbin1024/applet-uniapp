@@ -532,7 +532,10 @@
 .discuss5_2{
 	margin-left: 4rpx;
 }
-
+.discuss5Active_2{
+	color: #7E6DFC;
+	font-size: 24rpx;
+}
 .score{
 	display: flex;
 	margin-top: 12rpx;
