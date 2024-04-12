@@ -1,0 +1,173 @@
+/* pages/pregnancyAssistant/pregnancyAssistant.wxss */
+.prosonal{
+	background: url(http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/12/983b2bc21d58475aa303a0c94d872d17png) no-repeat; 
+	background-size: 100%;
+	padding: 200rpx 24rpx 24rpx;
+}
+.next{
+	display: flex;
+	position: fixed;
+	top:120rpx;
+	width: 100%;
+}
+.headImg{
+	width: 41%;
+}
+.headTitle{
+	font-size: 34rpx;
+	color: #FFFFFF;
+	font-weight: bold;
+}
+.headTitle1{
+	display: flex;
+	background: #FFFFFF;
+	border-radius: 20rpx;
+	padding: 20rpx 26rpx;
+	margin-top: 30rpx;
+}
+.headTitle1_1{
+	margin-left: 16rpx;
+}
+.headTitle1_2{
+	font-size: 28rpx;
+	color: #333333;
+}
+.headTitle1_3{
+	font-size: 24rpx;
+	color: #777777;
+	margin-top: 10rpx;
+}
+.infant{
+	margin: 30rpx 0;
+	text-align: center;
+}
+.pregnancy{
+	display: flex;
+	align-items: center;
+	flex-direction: row;
+}
+.pregnancy1{
+	display: flex;
+	background: #FFFFFF;
+	border-radius: 170rpx;
+	width: 148rpx;
+	height: 80rpx;
+	align-items: center;
+	justify-content: center;
+	font-size: 28rpx;
+	color: #FE5694;
+}
+.pregnancy4{
+	margin-left: 10rpx;
+}
+.pregnancy2{
+	background: #FFFFFF;
+	border-radius: 170rpx;
+	text-align: center;
+	padding: 36rpx 60rpx;
+}
+.pregnancy3{
+	display: flex;
+	background: #FFFFFF;
+	border-radius: 170rpx;
+	width: 148rpx;
+	height: 80rpx;
+	align-items: center;
+	justify-content: center;
+	font-size: 28rpx;
+	color: #FE5694;
+}
+.pregnancy5{
+	color: #FE5694;
+	font-size: 36rpx;
+}
+.pregnancy6{
+	color: #AAAAAA;
+	font-size: 28rpx;
+}
+
+.matter{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	margin: 40rpx 0 20rpx 0;
+}
+.matter1{
+	font-size: 34rpx;
+	color:#FE5694 ;
+	margin-left: 20rpx;
+}
+
+.content{
+	 background: #FFFFFF;
+	 padding: 28rpx 24rpx;
+	 margin-bottom: 20rpx;
+}
+.contentText{
+	color: #333333;
+	font-size: 30rpx;
+	font-weight: bold;
+	
+}
+.content1{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	margin: 40rpx 0 28rpx 0;
+}
+.content1_2{
+	margin: 0 72rpx;
+}
+.content1_1{
+	font-size: 24rpx;
+	color: #AAAAAA;
+}
+.content1_3{
+	text-align: center;
+}
+.content2{
+	font-size: 28rpx;
+color: #777777;
+}
+
+.contentTab{
+	display: flex;
+	margin: 20rpx 0;
+}
+
+.contentTab1{
+	background: url(http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/12/5a9b1c0af9da44c8a1e42e352bdece07png) no-repeat; 
+	color: #AAAAAA;
+	background-size: 100%;
+	padding: 10rpx 22rpx;
+	font-size: 24rpx;
+	margin-right: 20rpx;
+}
+.contentTabActive{
+	background: url(http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/12/848cd5b3cdb44d3cb45d815c4f007abbpng) no-repeat; 
+	color: #FFFFFF;
+	background-size: 100%;
+	padding: 10rpx 22rpx;
+	font-size: 24rpx;
+	margin-right: 20rpx;
+}
+.contentText1{
+	display: flex;
+	align-items: center;
+	margin-bottom: 10rpx;
+	margin-top: 10rpx;
+}
+.contentText1_1{
+	font-size: 28rpx;
+color: #333333;
+margin-left: 10rpx;
+}
+.content1_5{
+	display: flex;
+	justify-content: space-around;
+	align-items: center;
+	margin: 40rpx 0 28rpx 0;
+}
+#contentText1_1{
+	color: #F84343;
+}

@@ -917,6 +917,27 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/pregnancyAssistant/pregnancyAssistant",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/pregnancyAssistant/pregnancyAssistant",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/pregnancyAssistant/pregnancyAssistant",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

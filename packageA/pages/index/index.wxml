@@ -56,7 +56,7 @@
 					</view>
 					<view class="tabText">宝妈评价</view>
 				</view>
-				<view class="headTab1">
+				<view class="headTab1" bindtap="pregnancyAssistant">
 					<view class="tabImg">
 						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/2a747eb0-39d9-43c0-952e-939811ae7ddb.png"></image>
 					</view>

@@ -426,6 +426,11 @@ Page({
 			url: '/pages/dynamicDetails/dynamicDetails?postId='+postId,
 		})
 	},
+ pregnancyAssistant(){//孕期助手
+		wx.navigateTo({
+			url: '/pages/pregnancyAssistant/pregnancyAssistant',
+		})
+	},
 	/**
 	 * 用户头像
 	 * @param {Object} e

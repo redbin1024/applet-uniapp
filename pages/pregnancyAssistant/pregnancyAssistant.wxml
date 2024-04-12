@@ -1,0 +1,157 @@
+<view class="mains">
+	<view class="prosonal" >
+		<view class="next">
+		<view class="headImg" bindtap="next">
+			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240201/183e1847-20bc-461e-aecf-444fe898e91f.png" mode="" style="width: 18rpx;height: 34rpx;" />
+		</view>
+		<view class="headTitle">
+			孕期助手
+		</view>
+	</view>
+	<view class="headTitle1">
+	<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/12/cfc4cba05d1143659452cd9af33063b9png" mode="" style="width:80rpx;height: 80rpx;"/>
+	<view class="headTitle1_1">
+		<view class="headTitle1_2">
+			本周特别关注
+		</view>
+		<view class="headTitle1_3">
+			补充叶酸
+		</view>
+	</view>
+	</view>
+    <view class="infant">
+			<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/12/7e995ae109294916821111f55d32760fpng" mode="" style="width: 235rpx;height: 378rpx;"/>
+		</view>
+		<scroll-view>
+			<view class="pregnancy">
+		 <block wx:for="{{forList}}" wx:key="index">
+			<view class="pregnancy1">
+				<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/12/8e29af53bd464d3f937c3807f81f9c3epng" mode="" style="width: 10rpx;height: 18rpx;"/>
+				<view class="pregnancy4">
+					孕{{index+1}}周
+				</view>
+			</view>
+		 </block>
+		</view>
+		</scroll-view>
+			<!-- <view class="pregnancy1">
+				<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/12/8e29af53bd464d3f937c3807f81f9c3epng" mode="" style="width: 10rpx;height: 18rpx;"/>
+				<view class="pregnancy4">
+					孕24周
+				</view>
+			</view>
+			<view class="pregnancy2">
+				<view class="pregnancy5">
+					25周 
+				</view>
+				<view class="pregnancy6">
+					宝宝已出生
+				</view>
+			</view>
+			<view class="pregnancy1">
+				<view>
+					孕26周
+				</view>
+				<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/12/4dce02f80b5a45619e17d62b14e526d9png" mode="" style="width: 10rpx;height: 18rpx;" class="pregnancy4"/>
+			</view> -->
+    <view class="matter">
+			<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/12/e7f8252599904cc98f895e7e907c5544png" mode="" style="width: 80rpx;height: 80rpx;"/>
+			<view class="matter1">
+				本周事项
+			</view>
+		</view>
+    <view class="content">
+			<text class="contentText">宝宝情况</text>
+			<view class="content1">
+				<view class="content1_3">
+					<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/12/3516a57186f64b1f89f6ff8793134b2cpng" mode="" style="width:100rpx;height: 124rpx;"/>
+					<view class="content1_1">
+						宝宝大小
+					</view>
+				</view>
+				<view class="content1_2">
+					<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/12/6377c79ebccb480b9c2a4c9d542259d1png" mode="" style="width:40rpx;height: 26rpx;"/>
+				</view>
+				<view class="content1_3">
+					<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/12/2217efe3eae04dc8b5f5a3a9b4586371png" mode="" style="width:100rpx;height: 108rpx;"/>
+					<view  class="content1_1">
+						香瓜
+					</view>
+				</view>
+			</view>
+			<view class="content2">
+				怀孕25周胎儿的身长在35cm左右，体重在639g左右。这个时候胎儿已经发育成人型，身体的大部分器官基本发育好了，身长不断增加，体内的脂肪也出现积累的情况，脊柱连续完整而且比较牢固。
+			</view>
+		</view>
+	
+	  <view class="content">
+			<text class="contentText">注意事项</text>
+			<view class="contentTab">
+				 <view class="{{tabIndex==index?'contentTabActive':'contentTab1'}}" wx:for="{{tabList}}" wx:key="index">
+					  {{item.text}}
+				 </view>
+			</view>
+			<view class="contentText1">
+				  <image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/12/c92e37dd87b84269ad9dbaa0f7d68f95png" mode="" style="width: 22rpx;height: 22rpx;"/>
+					<view class="contentText1_1">
+						定期产检
+					</view>
+			</view>
+			<view class="content2">
+				孕妇孕25周一定要做好定期产检，如果在孕期还未做系统彩超，在25周一定要做系统彩超的检查，排除胎儿大的畸形和致死性的畸形。
+			</view>
+			</view>
+
+			<view class="content">
+			<text class="contentText">饮食建议</text>
+			<view class="content1_5">
+				<view class="content1_3">
+					<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/12/8dd8811d3b54447bb3340ef891eeb5e6png" mode="" style="width:124rpx;height: 116rpx;"/>
+				</view>
+				<view class="content1_3">
+					<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/12/71768f6a7b804229a51a5666d194cd2dpng" mode="" style="width:124rpx;height: 116rpx;"/>
+				</view>
+			</view>
+			<view class="contentText1">
+				  <image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/12/c92e37dd87b84269ad9dbaa0f7d68f95png" mode="" style="width: 22rpx;height: 22rpx;"/>
+					<view class="contentText1_1">
+						红薯
+					</view>
+			</view>
+			<view class="content2">
+				怀孕25周胎儿的身长在35cm左右，体重在639g左右。这个时候胎儿已经发育成人型，身体的大部分器官基本发育好了，身长不断增加，体内的脂肪也出现积累的情况，脊柱连续完整而且比较牢固。
+			</view>
+			<view class="contentText1">
+				  <image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/12/c92e37dd87b84269ad9dbaa0f7d68f95png" mode="" style="width: 22rpx;height: 22rpx;"/>
+					<view class="contentText1_1">
+						酸奶
+					</view>
+			</view>
+			<view class="content2">
+				孕妇喝牛奶不仅可以让自己的身体健康，更加有利于宝宝的骨骼发育，因为在整个孕期孕妇差不多要储存钙50克左右，其中的30克会被胎儿所吸收。
+			</view>
+		</view>
+
+		<view class="content">
+			<text class="contentText">能不能做</text>
+			<view class="contentText1">
+				  <image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/12/c92e37dd87b84269ad9dbaa0f7d68f95png" mode="" style="width: 22rpx;height: 22rpx;"/>
+					<view class="contentText1_1">
+						可以做
+					</view>
+			</view>
+			<view class="content2">
+				怀孕25周胎儿的身长在35cm左右，体重在639g左右。这个时候胎儿已经发育成人型，身体的大部分器官基本发育好了，身长不断增加，体内的脂肪也出现积累的情况，脊柱连续完整而且比较牢固。
+			</view>
+			<view class="contentText1">
+				  <image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/12/c92e37dd87b84269ad9dbaa0f7d68f95png" mode="" style="width: 22rpx;height: 22rpx;"/>
+					<view class="contentText1_1" id="contentText1_1">
+						不可以做
+					</view>
+			</view>
+			<view class="content2">
+				孕妇喝牛奶不仅可以让自己的身体健康，更加有利于宝宝的骨骼发育，因为在整个孕期孕妇差不多要储存钙50克左右，其中的30克会被胎儿所吸收。
+			</view>
+		</view>
+	</view>
+	</view>
