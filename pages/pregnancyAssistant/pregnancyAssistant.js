@@ -7,14 +7,16 @@ Page({
    * 页面的初始数据
    */
   data: {
+    gestationWeek:'',
     forList:42,
-   tabIndex:0,
+   tabIndex:1,
    tabList:[{
      text:'定期体检'
    },
   {
   text:'注意饮食'
-  }]
+  }],
+  pregnancyTracker:''
   },
 
   /**
@@ -97,7 +99,8 @@ Page({
 		axios.get(api.gestationWeeks).then(res => {
 				if(res.data.code==200){
 				  left.setData({
-						gestationWeeks:res.data.data,
+            gestationWeeks:res.data.data,
+            gestationWeek:res.data.data.gestationWeek 
           })
       left.pregnancyTracker(res.data.data.gestationWeek)//获取孕期助手周数据
 				}else{
@@ -108,5 +111,18 @@ Page({
 					})
 				}
 		})
+  },
+  tab(e){
+    let index=e.currentTarget.dataset.index
+    this.setData({
+      tabIndex:index
+    })
+  },
+  clickTab(e){
+    let index=e.currentTarget.dataset.index
+    console.log(e);
+    this.setData({
+      gestationWeek:index+1
+    })
   }
 })
