@@ -1,0 +1,100 @@
+<view class="main">
+	<view class="mains">
+		<view class="text1">
+			欢迎
+		</view>
+		<view class="text1">
+			使用孕妈小叮当
+		</view>
+		<view class="content">
+			<view class="text2">
+				为了更好的服务您，请您填写以下信息
+			</view>
+			<view class="img">
+				<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/16/8655d9d96e734d93b94387dff55daa72png" mode="" style="width: 140rpx;height: 140rpx;" />
+				<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/16/4246f009abc340cbbe4673261723eac2png" mode="" style="width: 48rpx;height: 48rpx;" class="photo" />
+			</view>
+			<view class="list">
+				<view class="text3">
+					电话号码
+				</view>
+				<view class="text4">
+					<input type="text" placeholder="请输入您的电话号码" />
+				</view>
+			</view>
+			<view class="fgx"></view>
+			<view class="list">
+				<view class="text3">
+					名称
+				</view>
+				<view class="text4">
+					<input type="text" placeholder="请输入您的名称" />
+				</view>
+			</view>
+			<view class="fgx"></view>
+			<view class="list">
+				<view class="text3">
+					性别
+				</view>
+				<view class="text4">
+					<view id="text4">
+						<picker bindchange="bindPickerChange" value="{{index}}" range="{{sexList}}">
+							<view class="picker">
+								当前选择：{{sexList[index]}}
+							</view>
+						</picker>
+						<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/16/87c84295a6ae4500b284defeee418729png" mode="" style="width: 12rpx;height: 24rpx;" />
+					</view>
+				</view>
+			</view>
+			<view class="fgx"></view>
+			<view class="list">
+				<view class="text3">
+					出生日期
+				</view>
+				<view class="text4">
+					<view id="text4">
+						<picker mode="date" value="{{date}}" start="2015-09-01" end="2017-09-01" bindchange="bindDateChange">
+							<view class="picker">
+								当前选择: {{date}}
+							</view>
+						</picker>
+						<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/16/87c84295a6ae4500b284defeee418729png" mode="" style="width: 12rpx;height: 24rpx;" />
+					</view>
+				</view>
+			</view>
+			<view class="fgx"></view>
+			<view class="list">
+				<view class="text3">
+					预产期
+				</view>
+				<view class="text4">
+					<view id="text4">
+						<picker mode="date" value="{{date}}" start="2015-09-01" end="2017-09-01" bindchange="bindDateChange">
+							<view class="picker">
+								当前选择: {{date}}
+							</view>
+						</picker>
+						<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/16/87c84295a6ae4500b284defeee418729png" mode="" style="width: 12rpx;height: 24rpx;" />
+					</view>
+				</view>
+			</view>
+			<view class="fgx"></view>
+		</view>
+		<view class="btn">
+			确定
+		</view>
+	</view>
+	<view class="section" wx:if="{{pickerShow}}">
+		<picker bindchange="bindPickerChange" value="{{index}}" range="{{sexList}}" wx:if="{{selIndex==1}}">
+			<view class="picker">
+				当前选择：{{sexList[index]}}
+			</view>
+		</picker>
+		<!-- <picker mode="date" value="{{date}}" start="2015-09-01" end="2017-09-01" bindchange="bindDateChange">
+    <view class="picker">
+      当前选择: {{date}}
+    </view>
+  </picker> -->
+	</view>
+</view>

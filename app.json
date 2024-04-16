@@ -67,7 +67,8 @@
     "pages/couponDetails/couponDetails",
     "pages/introduction/introduction",
     "packageA/pages/participateProject/participateProject",
-    "pages/pregnancyAssistant/pregnancyAssistant"
+    "pages/pregnancyAssistant/pregnancyAssistant",
+    "packageA/pages/login/login"
   ],
   "window": {
     "backgroundTextStyle": "light",
