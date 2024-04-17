@@ -70,7 +70,6 @@ Page({
  
   // 上传图片
   chooseImg: function (e) {
-
     var that = this;
     var contentPhotos = this.data.contentPhotos;
     if (contentPhotos.length >= 30) {
@@ -107,7 +106,6 @@ Page({
 
         }
         for (var i = 0; i < tempFilePaths.length; i++) {
-          console.log('11111111111');
           if (contentPhotos.length >= 30) {
             that.setData({
               contentPhotos: contentPhotos
@@ -117,17 +115,21 @@ Page({
             contentPhotos.push(tempFilePaths[i]);
             wx.uploadFile({
               filePath: tempFilePaths[i],
-              name: 'images',
+              name: 'file',
               url: api.uploadOSS,
-              formData: {},
+              formData: {
+                
+              },
               header: {
                 "Content-Type": "multipart/form-data",
-                "Authorization": wx.getStorageSync('token'),
+                "Authorization": "Bearer "+wx.getStorageSync('token'),
                 "Accept-Encoding": 'gzip',
+                'Clientid': '428a8310cd442757ae699df5d894f051',
               },
               success: function (rests) {
                 wx.hideLoading()
-                let data = JSON.parse(rests.data).data
+                let data = JSON.parse(rests.data).data.url
+                console.log(data);
                 let datas = that.data.pjimg
                 datas.push(data)
                 that.setData({

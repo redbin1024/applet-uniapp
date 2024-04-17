@@ -6,6 +6,8 @@ Page({
    * 页面的初始数据
    */
   data: {
+    clubName:'',
+    userInfo:'',
     recordsInfoList:'',
     signList:[{
       time:'1月1日',
@@ -57,6 +59,10 @@ Page({
    */
   onShow: function() {
     this.recordsInfo()//获取当前登录用户签到信息
+    this.userInfo()
+    this.setData({
+      clubName:wx.getStorageSync('clubName')
+    })
   },
 
   /**
@@ -160,5 +166,26 @@ Page({
 				}
 		})
   },
+  login(){
+    wx.navigateTo({
+      url: '/packageA/pages/login/login',
+    })
+  },
+  userInfo(){
+    let left=this
+		axios.get(api.userInfo).then(res => {
+				if(res.data.code==200){
+				  left.setData({
+						userInfo:res.data.data,
+					})
+				}else{
+					wx.showToast({
+						title:  res.data.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+  }
   
 })

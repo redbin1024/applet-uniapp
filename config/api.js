@@ -3,9 +3,10 @@ var appConfig = require("../utils/appConfig.js").test;
 const baseUrl = appConfig.baseUrl;
 const BaseUrl = appConfig.BaseUrl;
 const base_Url = appConfig.base_Url;
-const myappid = 'wxb1de82c814ff0ac6'; 
+const myappid = 'wx69ea94f1b7b242c8'; 
 module.exports = {
   BaseUrl,
+  myappid:myappid,
   login_wx: baseUrl + 'auth/login_wx',// 登录获取token
   clubName: baseUrl + 'mp/club/name',// 获取当前会所名称
   clubInfo: baseUrl + 'mp/club/info',// 获取当前会所基本信息
@@ -64,7 +65,8 @@ module.exports = {
   checkinSignIn: baseUrl + 'mp/check_in/signIn',//签到
   pregnancyTracker: baseUrl + 'mp/pregnancy_tracker',//获取孕期助手周数据
   gestationWeeks: baseUrl + 'mp/pregnancy_tracker/gestation_weeks',//获取当前用户预产期信息
-
+  userPhone: baseUrl + 'mp/user/phone',//获取用户绑定手机号信息
+  userUpdateInfo: baseUrl + 'mp/user/update_info',//更新微信用户信息
 
 
   //客户端
@@ -79,4 +81,5 @@ module.exports = {
   messageDetail: baseUrl + 'mp/customer/message_detail',// 查询客户端消息详情
   resultSatisfaction: baseUrl + 'mp/room_feedback/result_satisfaction',// 处理结果满意度
   staffList: baseUrl + 'mp/room_feedback/staff_list',// 查询房间护理人员列表
+  roomFeedbackSave: baseUrl + 'mp/room_feedback/save',// 新增评价
 }

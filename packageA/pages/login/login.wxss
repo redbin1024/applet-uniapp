@@ -25,6 +25,7 @@
 	position: relative;
 	width: 140rpx;
 	margin: 40rpx auto 0 auto;
+	
 }
 .photo{
 	position: absolute;
@@ -44,6 +45,7 @@
 .text4{
 	color: #AAAAAA;
 	width: 74%;
+	position: relative;
 }
 .fgx{
 	height: 2rpx;
@@ -66,4 +68,19 @@ border-radius: 130rpx;
 margin: 20rpx auto;
 font-size: 40rpx;
 font-weight: bold;
+}
+
+.next{
+	display: flex;
+	position: fixed;
+	top:120rpx;
+	width: 100%;
+}
+.headImg{
+	width: 41%;
+}
+.headTitle{
+	font-size: 34rpx;
+	color: #FFFFFF;
+	font-weight: bold;
 }

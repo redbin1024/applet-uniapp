@@ -48,11 +48,13 @@ App({
 									that.clubName()
 									that.clubInfo()
 									wx.setStorageSync('token',response.data.data.access_token)
+									wx.setStorageSync('user',response.data.data)
 								}
 								if(response.data.code==200){
 									that.clubName()
 									that.clubInfo()
 									wx.setStorageSync('token',response.data.data.access_token)
+									wx.setStorageSync('user',response.data.data)
 								}
 							}
 						})

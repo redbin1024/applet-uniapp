@@ -7,6 +7,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    addListData:[],
     listData:[],
     evaluateIndex:-1,
     evaluateTitleIndex:-1,
@@ -14,17 +15,20 @@ Page({
         {
           img:'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/happy%403x%20%282%29.png',
           img1:'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/happy%403x%20%281%29.png',
-          title:'满意'
+          title:'满意',
+          check:false
         },
         {
           img:'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Group%2048098032%403x%20%281%29.png',
           img1:'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Group%2048098032%403x.png',
-          title:'一般'
+          title:'一般',
+          check:false
         },
         {
           img:'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Sad%403x%20%282%29.png',
           img1:'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Sad%403x%20%281%29.png',
-          title:'不满意'
+          title:'不满意',
+          check:false
         },
       ],
       listTitle:[
@@ -119,21 +123,49 @@ Page({
 
   },
   evaluate(e){
+    let addListData=this.data.addListData
     let index=e.currentTarget.dataset.index
+    let indexs=e.currentTarget.dataset.indexs
+    let listData=this.data.listData 
+    if(index==0){
+      this.setData({
+        [`listData[${indexs}].list[${1}].check`]:false,
+        [`listData[${indexs}].list[${2}].check`]:false
+      })
+    }
+    if(index==1){
+      this.setData({
+        [`listData[${indexs}].list[${0}].check`]:false,
+        [`listData[${indexs}].list[${2}].check`]:false
+      })
+    }
+    if(index==2){
+      this.setData({
+        [`listData[${indexs}].list[${1}].check`]:false,
+        [`listData[${indexs}].list[${0}].check`]:false
+      })
+    }
+    console.log(listData[indexs].list[0].check);
     this.setData({
-      evaluateIndex:index
+      [`listData[${indexs}].list[${index}].check`]:!listData[indexs].list[index].check,
+    })
+    this.setData({
+      [`addListData[${indexs}].satisfaction`]:listData[indexs].list[0].check?2:listData[indexs].list[1].check?3:listData[indexs].list[2].check?4:''
     })
   },
   evaluateTitle(e){
+    let addListData=this.data.addListData
     let listData=this.data.listData
     let index=e.currentTarget.dataset.index
     let i=e.currentTarget.dataset.i
     this.setData({
-      [`listData[${index}].listTitle[${i}].check`]: !this.data.listData[index].listTitle[i].check
+      [`listData[${index}].listTitle[${i}].check`]: !listData[index].listTitle[i].check,
     })
+
   },
   getList(){//列表
     let left=this
+    let addListData=left.data.addListData
    axios.get(api.staffList).then(res => {
      if(res.data.code==200){
        wx.showToast({
@@ -145,10 +177,18 @@ Page({
        data.forEach(item=>{
           item.list=left.data.list
           item.listTitle=left.data.listTitle
+          item.content=''
+          addListData.push({
+            "staffId": item.staffId,
+            "content": "",
+            "satisfaction": "",
+            "tags": []
+          })
        })
        console.log(data);
        left.setData({
-         listData:data
+         listData:data,
+         addListData:addListData
        })
      }else{
        wx.showToast({
@@ -159,4 +199,12 @@ Page({
      }
  })
  },
+ searchInput(e){
+   let addListData=this.data.addListData
+  let index=e.currentTarget.dataset.index
+  let value=e.detail.value
+   this.setData({
+     [`addListData[${index}].content`]:value
+   })
+ }
 })

@@ -9,7 +9,7 @@
 	</view>
 	<textarea value="{{content}}" placeholder="这一刻你想说些什么？" class="textarea" bindinput ="searchInput" />
 	 <view class="uploading">
-		 <view wx:for="{{imgs}}" wx:key="index" class="uploadingImg">
+		 <view wx:for="{{contentPhotos}}" wx:key="index" class="uploadingImg">
 			 <image src="{{item}}" mode="" style="width: 200rpx;height: 200rpx;border: 1rpx solid #c2bfbf;"/>
 			 <icon class='imgCancel' type="clear" size='25' data-index="{{index}}" catchtap="deleteImg"></icon>
 		 </view>

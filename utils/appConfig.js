@@ -1,5 +1,5 @@
 const testsssToshopConfig ={
-    appid:"",
+    appid:"wx69ea94f1b7b242c8",
     envVersion:"trial"
 }
 

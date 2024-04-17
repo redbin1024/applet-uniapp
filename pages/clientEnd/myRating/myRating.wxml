@@ -15,22 +15,22 @@
 				</view>
 			</view>
 			<view class="evaluate">
-				<view wx:for="{{item.list}}" wx:for-item="res" wx:for-index = "j" wx:key="j"  bindtap="evaluate"  data-index="{{j}}" class="{{evaluateIndex==index?'evaluate1':'evaluateActia'}}"> 
-				<image src="{{evaluateIndex==index?res.img1:res.img}}" mode="" style="width: 50rpx;height: 50rpx;"/>
+				<view wx:for="{{item.list}}" wx:for-item="res" wx:for-index = "j" wx:key="j"  bindtap="evaluate" data-indexs="{{index}}"  data-index="{{j}}" class="{{res.check?'evaluate1':'evaluateActia'}}"> 
+				<image src="{{res.check?res.img1:res.img}}" mode="" style="width: 50rpx;height: 50rpx;"/>
 					<view class="evaluate2">
 						{{res.title}}
 					</view>
 				</view>
 			</view>
 			<view class="evaluateTitle">
-				<view wx:for="{{item.listTitle}}" wx:for-index = "i" wx:for-item="les" wx:key="i" class="{{item.check?'evaluateTitle1':'evaluateTitle2'}}" bindtap="evaluateTitle" data-i="{{i}}" data-index="{{index}}">
+				<view wx:for="{{item.listTitle}}" wx:for-index ="i" wx:for-item="les" wx:key="i" class="{{les.check?'evaluateTitle1':'evaluateTitle2'}}" bindtap="evaluateTitle" data-i="{{i}}" data-index="{{index}}" data-name="{{les.name}}">
 					  {{les.name}}
 				</view>
 			</view>
-			<textarea value="" placeholder="来对他说点什么吧" class="textarea"/>
+			<textarea value="{{item.content}}" placeholder="来对他说点什么吧" class="textarea" bindinput ="searchInput" data-index="{{index}}" />
 	 </view>
 	 <view class="btn">
-		 <view class="add">
+		 <view class="add" bindtap="add">
 			 提交
 		 </view>
 	 </view>

@@ -1,5 +1,13 @@
 <view class="main">
+
 	<view class="mains">
+		<view class="next">
+		<view class="headImg" bindtap="next">
+			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240201/183e1847-20bc-461e-aecf-444fe898e91f.png" mode="" style="width: 18rpx;height: 34rpx;" />
+		</view>
+		<view class="headTitle">
+		</view>
+	</view>
 		<view class="text1">
 			欢迎
 		</view>
@@ -10,16 +18,22 @@
 			<view class="text2">
 				为了更好的服务您，请您填写以下信息
 			</view>
-			<view class="img">
+			<view class="img" bindtap="chooseImg" wx:if="{{avatar==''}}">
 				<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/16/8655d9d96e734d93b94387dff55daa72png" mode="" style="width: 140rpx;height: 140rpx;" />
 				<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/16/4246f009abc340cbbe4673261723eac2png" mode="" style="width: 48rpx;height: 48rpx;" class="photo" />
+			</view>
+			<view class="img" bindtap="chooseImg"wx:if="{{avatar!=''}}">
+				<image src="{{avatar}}" mode="" style="width: 140rpx;height: 140rpx;border-radius: 100rpx;" />
 			</view>
 			<view class="list">
 				<view class="text3">
 					电话号码
 				</view>
 				<view class="text4">
-					<input type="text" placeholder="请输入您的电话号码" />
+					<input type="text" placeholder="请输入您的电话号码" value="{{tel}}" bindinput ="searchInput" data-name="tel" wx:if="{{tel}}" disabled="true"/>
+					<button open-type="getPhoneNumber" bindgetphonenumber="getPhoneNumber" wx:if="{{!tel}}" style="background: #fff;position: absolute;top: -46rpx;left: -12rpx;">
+						获取手机号
+					</button>
 				</view>
 			</view>
 			<view class="fgx"></view>
@@ -28,7 +42,7 @@
 					名称
 				</view>
 				<view class="text4">
-					<input type="text" placeholder="请输入您的名称" />
+					<input type="text" value="{{nickname}}" placeholder="请输入您的名称" data-name="nickname" bindinput ="searchInput"/>
 				</view>
 			</view>
 			<view class="fgx"></view>
@@ -40,7 +54,7 @@
 					<view id="text4">
 						<picker bindchange="bindPickerChange" value="{{index}}" range="{{sexList}}">
 							<view class="picker">
-								当前选择：{{sexList[index]}}
+							{{sex}}
 							</view>
 						</picker>
 						<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/16/87c84295a6ae4500b284defeee418729png" mode="" style="width: 12rpx;height: 24rpx;" />
@@ -54,9 +68,9 @@
 				</view>
 				<view class="text4">
 					<view id="text4">
-						<picker mode="date" value="{{date}}" start="2015-09-01" end="2017-09-01" bindchange="bindDateChange">
+						<picker mode="date" value="{{date}}" start="" end="" bindchange="dateOfDirth">
 							<view class="picker">
-								当前选择: {{date}}
+								{{birthDate}}
 							</view>
 						</picker>
 						<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/16/87c84295a6ae4500b284defeee418729png" mode="" style="width: 12rpx;height: 24rpx;" />
@@ -70,9 +84,9 @@
 				</view>
 				<view class="text4">
 					<view id="text4">
-						<picker mode="date" value="{{date}}" start="2015-09-01" end="2017-09-01" bindchange="bindDateChange">
+						<picker mode="date" value="{{date}}" start="" end="" bindchange="expectedDate">
 							<view class="picker">
-								当前选择: {{date}}
+								{{dueDate}}
 							</view>
 						</picker>
 						<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/16/87c84295a6ae4500b284defeee418729png" mode="" style="width: 12rpx;height: 24rpx;" />
@@ -81,7 +95,7 @@
 			</view>
 			<view class="fgx"></view>
 		</view>
-		<view class="btn">
+		<view class="btn" bindtap="confirm">
 			确定
 		</view>
 	</view>

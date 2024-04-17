@@ -15,6 +15,7 @@
 }
 .headTitle{
   margin-left: 20rpx;
+  margin-top: 20rpx;
 }
 .headTitle1{
   color: #333333;
