@@ -157,11 +157,20 @@ Page({
     let addListData=this.data.addListData
     let listData=this.data.listData
     let index=e.currentTarget.dataset.index
+    let name=e.currentTarget.dataset.name
     let i=e.currentTarget.dataset.i
     this.setData({
       [`listData[${index}].listTitle[${i}].check`]: !listData[index].listTitle[i].check,
     })
-
+    for (let i = 0; i < addListData.length; i++) {
+      for (let j = 0; j < addListData[i].tags.length; j++) {
+        if (addListData[i].tags[j]==name) {
+          addListData[i].tags.splice(j, 1)
+        return
+        }
+      }
+    }
+    addListData[index].tags.push(name)
   },
   getList(){//列表
     let left=this
@@ -206,5 +215,28 @@ Page({
    this.setData({
      [`addListData[${index}].content`]:value
    })
+ },
+ add(){
+  let addListData=this.data.addListData
+  axios.put(api.roomFeedbackSave,addListData).then(res => {
+    if(res.data.code==200){
+      wx.showToast({
+        title: '评价成功',
+        icon: 'none',
+        duration: 2000//持续的时间
+      })
+      setTimeout(()=>{
+        wx.navigateBack({
+          delta: 1
+        })
+      },2000)
+    }else{
+      wx.showToast({
+        title: res.data.msg,
+        icon: 'none',
+        duration: 2000//持续的时间
+      })
+    }
+})
  }
 })

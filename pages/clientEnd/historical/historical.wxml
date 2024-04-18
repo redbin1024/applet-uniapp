@@ -1,135 +1,39 @@
 <view class="main">
-	<view>
+	<view wx:for="{{listData}}" wx:key="index">
 	<view class="time">
-		2024年12月21日
+		{{item.createTime}}
 	</view>
 	<view class="content">
-		<view class="title">
+		<!-- <view class="title">
 			您对她满意吗？
-		</view>
+		</view> -->
 		<view>
 		<view class="head">
-			<image src="http://47.106.72.143:9000/tools/files/1746797585579446273/download" mode="" class="img" />
+			<image src="{{item.avatar}}" mode="" class="img" />
 			<view class="head1">
 				<view class="head1_1">
-					刘宇婷
+					{{item.nickname}}
 				</view>
 				<view class="head1_2">
-					艾尔高端月子中心高级育婴师
+					{{item.clubName}}
 				</view>
 			</view>
 		</view>
 		<view class="evaluate">
-			<view wx:for="{{list}}" wx:key="index" bindtap="evaluate" data-index="{{index}}" class="{{evaluateIndex==index?'evaluate1':'evaluateActia'}}">
-				<image src="{{evaluateIndex==index?item.img1:item.img}}" mode="" style="width: 50rpx;height: 50rpx;" />
+			<view wx:for="{{list}}" wx:for-item="les" wx:for-index="j" wx:key="j" bindtap="evaluate"  class="{{item.indexTab==j?'evaluate1':'evaluateActia'}}">
+				<image src="{{item.indexTab==j?les.img1:les.img}}" mode="" style="width: 50rpx;height: 50rpx;" />
 				<view class="evaluate2">
-					{{item.title}}
+					{{les.title}}
 				</view>
 			</view>
 		</view>
 		<view class="evaluateTitle">
-			<view wx:for="{{listTitle}}" wx:key="index" class="{{item.check?'evaluateTitle1':'evaluateTitle2'}}" bindtap="evaluateTitle" data-index="{{index}}">
-				{{item.name}}
+			<view wx:for="{{item.tags}}" wx:for-item="res" wx:for-index="i" wx:key="i" class="evaluateTitle1" >
+				{{res}}
 			</view>
 		</view>
-		<textarea value="" placeholder="来对他说点什么吧" class="textarea" />
-	</view>
-	<view>
-		<view class="head">
-			<image src="http://47.106.72.143:9000/tools/files/1746797585579446273/download" mode="" class="img" />
-			<view class="head1">
-				<view class="head1_1">
-					刘宇婷
-				</view>
-				<view class="head1_2">
-					艾尔高端月子中心高级育婴师
-				</view>
-			</view>
-		</view>
-		<view class="evaluate">
-			<view wx:for="{{list}}" wx:key="index" bindtap="evaluate" data-index="{{index}}" class="{{evaluateIndex==index?'evaluate1':'evaluateActia'}}">
-				<image src="{{evaluateIndex==index?item.img1:item.img}}" mode="" style="width: 50rpx;height: 50rpx;" />
-				<view class="evaluate2">
-					{{item.title}}
-				</view>
-			</view>
-		</view>
-		<view class="evaluateTitle">
-			<view wx:for="{{listTitle}}" wx:key="index" class="{{item.check?'evaluateTitle1':'evaluateTitle2'}}" bindtap="evaluateTitle" data-index="{{index}}">
-				{{item.name}}
-			</view>
-		</view>
-		<textarea value="" placeholder="来对他说点什么吧" class="textarea" />
+		<textarea value="{{item.content}}" placeholder="" class="textarea" disabled="true" />
 	</view>
 	</view>
 	</view>
-	<view>
-	<view class="time">
-		2024年12月21日
-	</view>
-	<view class="content">
-		<view class="title">
-			您对她满意吗？
-		</view>
-		<view>
-		<view class="head">
-			<image src="http://47.106.72.143:9000/tools/files/1746797585579446273/download" mode="" class="img" />
-			<view class="head1">
-				<view class="head1_1">
-					刘宇婷
-				</view>
-				<view class="head1_2">
-					艾尔高端月子中心高级育婴师
-				</view>
-			</view>
-		</view>
-		<view class="evaluate">
-			<view wx:for="{{list}}" wx:key="index" bindtap="evaluate" data-index="{{index}}" class="{{evaluateIndex==index?'evaluate1':'evaluateActia'}}">
-				<image src="{{evaluateIndex==index?item.img1:item.img}}" mode="" style="width: 50rpx;height: 50rpx;" />
-				<view class="evaluate2">
-					{{item.title}}
-				</view>
-			</view>
-		</view>
-		<view class="evaluateTitle">
-			<view wx:for="{{listTitle}}" wx:key="index" class="{{item.check?'evaluateTitle1':'evaluateTitle2'}}" bindtap="evaluateTitle" data-index="{{index}}">
-				{{item.name}}
-			</view>
-		</view>
-		<textarea value="" placeholder="来对他说点什么吧" class="textarea" />
-	</view>
-	<view>
-		<view class="head">
-			<image src="http://47.106.72.143:9000/tools/files/1746797585579446273/download" mode="" class="img" />
-			<view class="head1">
-				<view class="head1_1">
-					刘宇婷
-				</view>
-				<view class="head1_2">
-					艾尔高端月子中心高级育婴师
-				</view>
-			</view>
-		</view>
-		<view class="evaluate">
-			<view wx:for="{{list}}" wx:key="index" bindtap="evaluate" data-index="{{index}}" class="{{evaluateIndex==index?'evaluate1':'evaluateActia'}}">
-				<image src="{{evaluateIndex==index?item.img1:item.img}}" mode="" style="width: 50rpx;height: 50rpx;" />
-				<view class="evaluate2">
-					{{item.title}}
-				</view>
-			</view>
-		</view>
-		<view class="evaluateTitle">
-			<view wx:for="{{listTitle}}" wx:key="index" class="{{item.check?'evaluateTitle1':'evaluateTitle2'}}" bindtap="evaluateTitle" data-index="{{index}}">
-				{{item.name}}
-			</view>
-		</view>
-		<textarea value="" placeholder="来对他说点什么吧" class="textarea" />
-	</view>
-	</view>
-	</view>
-	<!-- <view class="btn">
-		 <view class="add">
-			 提交
-		 </view>
-	 </view> -->
 </view>

@@ -1,10 +1,13 @@
 // pages/clientEnd/myRating/myRating.js
+const axios = require('../../../utils/request.js');
+const api = require('../../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
+    listData:[],
     evaluateIndex:-1,
     evaluateTitleIndex:-1,
       list:[
@@ -78,7 +81,7 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-
+this.roomFeedbackHistory()
   },
 
   /**
@@ -126,5 +129,30 @@ Page({
     this.setData({
       [`listTitle[${index}].check`]: !this.data.listTitle[index].check
     })
-  }
+  },
+  roomFeedbackHistory(){
+    let left=this
+    axios.get(api.roomFeedbackHistory).then(res => {
+      if(res.data.code==200){
+        wx.showToast({
+          title: res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+        let data=res.data.data.rows
+        data.forEach(item=>{
+          item.indexTab=item.satisfaction==2?0:item.satisfaction==3?1:item.satisfaction==3?2:''
+        })
+        left.setData({
+          listData:data
+        })
+      }else{
+        wx.showToast({
+          title: res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+      }
+  })
+   }
 })

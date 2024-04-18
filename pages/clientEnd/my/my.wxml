@@ -1,12 +1,12 @@
 <view class="main">
 	<view class="headTitle">
-			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Ellipse%204874%403x.png" mode="" style="width: 200rpx;height: 200rpx;" />
+			<image src="{{userList.avatar}}" mode="" style="width: 200rpx;height: 200rpx;border-radius: 100rpx;" />
 			<view class="headTitle1">
 				<view class="name">
-					程文浩
+					{{userList.nickname}}
 				</view>
 				<view class="time">
-					艾尔高端月子会所店长
+					{{clubName}}
 				</view>
 			</view>
 		</view>

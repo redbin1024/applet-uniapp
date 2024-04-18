@@ -1,10 +1,13 @@
 // pages/clientEnd/my/my.js
+const axios = require('../../../utils/request.js');
+const api = require('../../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
+    userList:'',    
     selected: 1,//默认选中首页
     color: "#777777",
     selectedColor: "#7E6DFC",
@@ -29,7 +32,9 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+    this.setData({
+      clubName:wx.getStorageSync('clubName')
+    })
   },
 
   /**
@@ -43,7 +48,7 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-
+    this.userInfo()
   },
 
   /**
@@ -104,4 +109,25 @@ Page({
      
     }
   },
+  userInfo(){//获取登录用户信息
+    let left=this
+    axios.get(api.userInfo).then(res => {
+      if(res.data.code==200){
+        wx.showToast({
+          title: res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+        left.setData({
+          userList:res.data.data
+        })
+      }else{
+        wx.showToast({
+          title: res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+      }
+  })
+  }
 })

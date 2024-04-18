@@ -8,6 +8,9 @@ function get(url, data = {}, head = 'json') {
   function put(url, data = {}, head = 'json') {
     return request(url, data, head, 'PUT')
   }
+  function del(url, data = {}, head = 'json') {
+    return request(url, data, head, 'DELETE')
+  }
   
   function getHeader(head) {
     let data = {
@@ -96,5 +99,6 @@ function get(url, data = {}, head = 'json') {
     request,
     get,
     post,
-    put
+    put,
+    del
   }

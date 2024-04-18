@@ -82,4 +82,7 @@ module.exports = {
   resultSatisfaction: baseUrl + 'mp/room_feedback/result_satisfaction',// 处理结果满意度
   staffList: baseUrl + 'mp/room_feedback/staff_list',// 查询房间护理人员列表
   roomFeedbackSave: baseUrl + 'mp/room_feedback/save',// 新增评价
+  roomFeedbackHistory: baseUrl + 'mp/room_feedback/history',// 历史评价
+  feedPostHistory: baseUrl + 'mp/feed_post/history',// 查询朋友圈历史动态列表
+  feedPostRemove: baseUrl + 'mp/feed_post/remove',// 删除朋友圈动态
 }
