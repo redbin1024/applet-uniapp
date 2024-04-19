@@ -68,7 +68,8 @@
     "pages/introduction/introduction",
     "packageA/pages/participateProject/participateProject",
     "pages/pregnancyAssistant/pregnancyAssistant",
-    "packageA/pages/login/login"
+    "packageA/pages/login/login",
+    "pages/roomDetails/roomDetails"
   ],
   "window": {
     "backgroundTextStyle": "light",
