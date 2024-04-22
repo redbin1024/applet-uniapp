@@ -1,28 +1,37 @@
 <view class="main">
 	<scroll-view scroll-x="true" class="tab-h" scroll-left="{{scrollLeft}}">
-		<view class="tab-item {{currentTab==index?'active':''}}" wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick">
+		<view class="tab-item {{currentTab==index?'active':''}}" wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick" data-status="{{item.status}}">
 			<view class="tabcontent">
 				<view>
 					{{item.name}}
 				</view>
-				<view class="tabcontent_1" wx:if="{{item.sum}}">({{item.sum}})</view>
+				<view class="tabcontent_1" wx:if="{{index==0}}">({{roomStatus.allProcessed}})</view>
+				<view class="tabcontent_1" wx:if="{{index==1}}">({{roomStatus.processed}})</view>
+				<view class="tabcontent_1" wx:if="{{index==2}}">({{roomStatus.processedIng}})</view>
+				<view class="tabcontent_1" wx:if="{{index==3}}">({{roomStatus.processedNot}})</view>
 			</view>
 		</view>
 	</scroll-view>
 	<view class="content">
-		<view class="content1" wx:for="{{[1,2,3]}}">
-			<view class="contentTitle1">
-				已入住
+		<view class="content1" wx:for="{{listData}}" wx:key="index" bindtap="next" data-feedbackid="{{item.feedbackId}}">
+			<view class="contentTitle1" wx:if="{{item.status==0}}">
+				待处理
+			</view>
+			<view class="contentTitle2" wx:if="{{item.status==1}}">
+				处理中
+			</view>
+			<view class="contentTitle3" wx:if="{{item.status==2}}">
+				已处理
 			</view>
 			<view class="contentTitle">
-				欧式豪华套房206
+			{{item.roomName}}{{item.roomNumber}}
 			</view>
 			<view class="fgx"></view>
 			<view class="content2">
-				投诉理由：房间的月嫂真的非常不专业，吩咐她一点事情
+				投诉理由：{{item.content}}
 			</view>
 			<view class="content3">
-				投诉时间：2024年2月12日12:21:23
+				投诉时间：{{item.createTime}}
 			</view>
 		</view>
 	</view>

@@ -19,8 +19,13 @@
 	background: #ffff;
 	border-radius: 20rpx;
 }
+.suiteDetails1_1{
+	margin-bottom: 42rpx;
+}
 .suiteDetails1{
 	margin-bottom: 42rpx;
+	display: flex;
+	align-items: center;
 }
 .suiteDetails2{
 	display: flex;
@@ -46,7 +51,7 @@
 }
 .title1{
 	color: #777777;
-	font-size: 28rpx;
+	font-size: 28rpx;width: 25%;
 }
 .title2{
 	display: flex;
@@ -161,6 +166,7 @@
 	text-align: center;
 	line-height: 34rpx;
 	border-radius: 4rpx;
+	margin-left: 16rpx;
 }
 canvas{
 	height: 314rpx;

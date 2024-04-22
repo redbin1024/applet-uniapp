@@ -5,68 +5,60 @@
 			</view> 
 			<view class="content1">
 				<view>
-					<text class="title1">投诉理由：</text> <text class="title2">房间的月嫂真的非常不专业，吩咐她一些事情非常磨磨唧唧，而且态度非常非常不好！！</text>
+					<text class="title1">投诉理由：</text> <text class="title2">{{roomTodoInfo.content}}</text>
 				</view>
 				<view class="content1_1">
-				<text class="title3">投诉时间：</text><text class="title4">2024年2月12日12:21:23</text>
+				<text class="title3">投诉时间：</text><text class="title4">{{roomTodoInfo.createTime}}</text>
 				</view>
 				<view class="content1_2">
 					<view class="title3">
 						客户满意度：
 					</view>
-					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Frame%2048098050%403x.png" mode="" style="width:186rpx;height: 58rpx;"/>
+					<!--满意-->
+					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Frame%2048098050%403x.png" mode="" style="width:186rpx;height: 58rpx;" wx:if="{{roomTodoInfo.resultSatisfaction==2}}"/>
+							<!--一般-->
+							<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Frame%2048098050%403x.png" mode="" style="width:186rpx;height: 58rpx;" wx:if="{{roomTodoInfo.resultSatisfaction==3}}"/>
+									<!--不满意-->
+					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Frame%2048098050%403x.png" mode="" style="width:186rpx;height: 58rpx;" wx:if="{{roomTodoInfo.resultSatisfaction==4}}"/>
 				</view>
 			</view>
 			<view class="btns">
-			 <view class="btn">
+			 <view class="btn" wx:if="{{roomTodoInfo.status==0}}" bindtap="dispose">
 				 处理
 			 </view>
-			 <view class="btn1">
+			 <view class="btn1" wx:if="{{roomTodoInfo.status==1}}" bindtap="dispose">
 				 处理中
 			 </view>
-			 <view class="btn2">
+			 <view class="btn2" wx:if="{{roomTodoInfo.status==2}}">
 				 已处理
 			 </view>
 			</view>
 	 </view>
-	 <view class="feedbackTitle">
-		  第一次反馈
+
+	 <view wx:for="{{roomTodoInfo.replyContent}}" wx:key="index">
+		<view class="feedbackTitle">
+		  第{{index+1}}次反馈
 	 </view>
 	 <view class="feedback">
 	 <view class="fgx">
 	 </view>
-		我们非常重视您的投诉，并已经开始对此事进行深入调查。请放心，我们将全力以赴查明问题的根源，并尽快提出解决方案。
+	     {{item.replyContent}}
 	 </view>
-	 <view class="feedbackTitle">
+
+
+	 <view class="feedbackTitle" wx:if="{{index>=1}}"> 
 		客户满意度
 	 </view>
-	 <view class="evaluate">
-				<view wx:for="{{list}}" wx:key="index"  bindtap="evaluate" data-index="{{index}}" class="{{evaluateIndex==index?'evaluate1':'evaluateActia'}}"> 
-				<image src="{{evaluateIndex==index?item.img1:item.img}}" mode="" style="width: 50rpx;height: 50rpx;"/>
+	 <view class="evaluate" wx:if="{{index>=1}}">
+				<view wx:for="{{list}}" wx:key="index"   data-index="{{index}}" class="{{roomTodoInfo.resultSatisfaction==item.index?'evaluate1':'evaluateActia'}}"> 
+				<image src="{{roomTodoInfo.resultSatisfaction==item.index?item.img1:item.img}}" mode="" style="width: 50rpx;height: 50rpx;"/>
 					<view class="evaluate2">
 						{{item.title}}
 					</view>
 				</view>
 			</view>
-			<view class="feedbackTitle">
-		  第二次反馈
 	 </view>
-	 <view class="feedback">
-	 <view class="fgx">
-	 </view>
-		我们非常重视您的投诉，并已经开始对此事进行深入调查。请放心，我们将全力以赴查明问题的根源，并尽快提出解决方案。
-	 </view>
-	 <view class="feedbackTitle">
-		客户满意度
-	 </view>
-	 <view class="evaluate">
-				<view wx:for="{{list}}" wx:key="index"  bindtap="evaluate" data-index="{{index}}" class="{{evaluateIndex==index?'evaluate1':'evaluateActia'}}"> 
-				<image src="{{evaluateIndex==index?item.img1:item.img}}" mode="" style="width: 50rpx;height: 50rpx;"/>
-					<view class="evaluate2">
-						{{item.title}}
-					</view>
-				</view>
-			</view>
+
 	 <!-- <view class="title5">
 		工单是否完成？
 	 </view>
@@ -78,7 +70,7 @@
 			 否
 		 </view>
 	 </view> -->
-	 <view class="popUp" wx:if="{{quotation.show}}" bindtap="dialogOff">
+	 <view class="popUp" wx:if="{{quotation.show}}" >
 		  <view class="popContent" >
 			<view class="delete" bindtap="dialogOff">
 				X
@@ -93,13 +85,13 @@
 					</view>
 					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/%E5%9B%BE%E6%A0%87%E9%A2%9C%E8%89%B2%403x.png" mode="" style="width:20rpx;height:8rpx" class="useful1_1"/>
 				</view>
-				<textarea value="" placeholder="请输入" class="textare"/>
+				<textarea value="{{replyContent}}" placeholder="请输入" class="textare" bindinput ="searchInput"/>
 			</view>
 			<view class="popBtn">
-				<view class="popBtn1">
+				<view class="popBtn1" bindtap="cancel">
 					否
 				</view>
-				<view class="popBtn2">
+				<view class="popBtn2" bindtap="send">
 					发送
 				</view>
 			</view>

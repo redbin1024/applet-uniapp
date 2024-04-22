@@ -85,4 +85,14 @@ module.exports = {
   roomFeedbackHistory: baseUrl + 'mp/room_feedback/history',// 历史评价
   feedPostHistory: baseUrl + 'mp/feed_post/history',// 查询朋友圈历史动态列表
   feedPostRemove: baseUrl + 'mp/feed_post/remove',// 删除朋友圈动态
+
+   //管理端
+   roomList: baseUrl + 'mp/room/list',// 查询房间列表
+   roomInfo: baseUrl + 'mp/room/info',// 查询房间详情
+   feedPostRoomPage: baseUrl + 'mp/feed_post/room_page',// 查询房间的朋友圈列表（包括：房间服务人员的动态；入住客户的动态；）
+   roomTodo: baseUrl + 'mp/room/todo',// 查询房间待办
+   statusNumber: baseUrl + 'mp/room/status_number',// 查询房间入住状态数量
+   roomStatus: baseUrl + 'mp/room/stats',// 获取房间待办状态数量统计
+   roomTodoInfo: baseUrl + 'mp/room/todo/info',// 查询房间待办详情
+   roomReply: baseUrl + 'mp/room/reply',// 回复投诉
 }

@@ -1,18 +1,24 @@
 import  wxCharts from '../../../wxcharts.js'//引入
+const axios = require('../../../utils/request.js');
+const api = require('../../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
+    roomData:[],    
     sum:14,
-    conunt:28
+    conunt:28,
+    listData:''
   },
 
  /**
    * 生命周期函数--监听页面加载
    */ 
   onLoad(options) {
+    this.getList(options.roomId)
+    this.feedPostRoomPage(options.roomId)
     new wxCharts({
       animation: true,
       canvasId: 'ringCanvas',
@@ -95,5 +101,55 @@ Page({
    */
   onShareAppMessage() {
 
+  },
+  getList(roomId){//详情
+    let left=this
+    let data={
+      roomId:roomId
+    }
+   axios.get(api.roomInfo,data).then(res => {
+     if(res.data.code==200){
+       wx.showToast({
+         title: res.data.msg,
+         icon: 'none',
+         duration: 2000//持续的时间
+       })
+       left.setData({
+         listData:res.data.data
+       })
+     }else{
+       wx.showToast({
+         title: res.data.msg,
+         icon: 'none',
+         duration: 2000//持续的时间
+       })
+     }
+ })
+ },
+ feedPostRoomPage(roomId){//套房动态
+  let left=this
+  let data={
+    pageSize:1000,
+    pageNum:1,
+    roomId:roomId
   }
+ axios.get(api.feedPostRoomPage,data).then(res => {
+   if(res.data.code==200){
+     wx.showToast({
+       title: res.data.msg,
+       icon: 'none',
+       duration: 2000//持续的时间
+     })
+     left.setData({
+       roomData:res.data.rows
+     })
+   }else{
+     wx.showToast({
+       title: res.data.msg,
+       icon: 'none',
+       duration: 2000//持续的时间
+     })
+   }
+})
+ }
 })

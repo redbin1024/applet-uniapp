@@ -1,49 +1,52 @@
 <view class="main">
 	<view class="contentTab">
-		<view class="{{index == currentIndex ? 'title-sel-selected' : 'title-sel'}}" wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick">
+		<view class="{{index == occupancyStatus ? 'title-sel-selected' : 'title-sel'}}" wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick" data-occupancystatus="{{item.occupancyStatus}}">
 			<view class="tabcontent">
 				<view>
 					{{item.name}}
 				</view>
-				<view class="tabcontent_1">({{item.sum}})</view>
+				<view class="tabcontent_1" wx:if="{{index==0}}">({{statusNumber.totalNum}})</view>
+				<view class="tabcontent_1" wx:if="{{index==1}}">({{statusNumber.checkedInNum}})</view>
+				<view class="tabcontent_1" wx:if="{{index==2}}">({{statusNumber.notCheckedInNum}})</view>
 			</view>
 			<hr class="line-style" />
 		</view>
 	</view>
 	<view class="content">
-		<view class="content1" wx:for="{{[1,2,3,4,5,6,7]}}" bindtap="next">
+		<view class="content1" wx:for="{{listData}}" wx:key="index" bindtap="next" data-roomid="{{item.roomId}}">
 			<view class="contentTitle1">
-				已入住
+				<text wx:if="{{item.occupancyStatus==0}}">未入住</text>
+				<text wx:if="{{item.occupancyStatus==2}}">已入住</text>
 			</view>
 			<view class="contentTitle">
-				欧式豪华套房206
+				{{item.staffName}}
 			</view>
 			<view class="fgx"></view>
 			<view class="contentTitle2">
 				<view class="contentTitle6">
 					<view>
-						<image src="http://47.106.72.143:9000/tools/files/1746801839337705474/download" mode="" style="width: 170rpx;height: 170rpx;border-radius: 10rpx;" />
+						<image src="{{item.photos}}" mode="" style="width: 170rpx;height: 170rpx;border-radius: 10rpx;" />
 					</view>
 					<view class="contentTitle10">
 						<view class="contentTitle7">
-						<text class="contentTitle3">入住人员：</text><text class="contentTitle4">刘妈妈</text>
+						<text class="contentTitle3">入住人员：</text><text class="contentTitle4">{{item.customerName}}</text>
 					</view>
 					<view class="contentTitle8">
-						<text class="contentTitle3">服务月嫂：</text><text class="contentTitle4">刘宇婷</text>
+						<text class="contentTitle3">服务月嫂：</text><text class="contentTitle4">{{item.staffName}}</text>
 					</view>
-					<view class="contentTitle9">
+					<!-- <view class="contentTitle9">
 						<text class="contentTitle3">房间情况：</text><text class="contentTitle5">良好</text>
-					</view>
+					</view> -->
 					</view>
 				</view>
-				<!-- <view class="canv">
+				<view class="canv">
 				<canvas canvas-id="ringCanvas"></canvas>
-				</view> -->
-				<view class="progress-box"> 
+				</view>
+				<!-- <view class="progress-box"> 
 					<view class="inside-per" style="width:{{conunt}}%">
 						{{conunt}}%
 					</view>
-				</view>
+				</view> -->
 			</view>
 		</view>
 	</view>

@@ -1,10 +1,15 @@
 // pages/management/index/index.js
+const axios = require('../../../utils/request.js');
+const api = require('../../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
+    roomStatus:'',
+    listData:[],
+    status:-1,
     selected: 1,//默认选中首页
     color: "#777777",
     selectedColor: "#3F6FFF",
@@ -40,34 +45,23 @@ Page({
     tabList:[
       {
         name:'全部',
-        sum:19
+        sum:19,
+        status:-1
       },
       
       {
         name:'待处理',
         sum:72,
+        status:0
       },
       {
         name:'处理中',
         sum:12,
+        status:1
       },
       {
         name:'已处理',
-      },
-      {
-        name:'已处理',
-      },
-      {
-        name:'已处理',
-      },
-      {
-        name:'已处理',
-      },
-      {
-        name:'已处理',
-      },
-      {
-        name:'已处理',
+        status:2
       },
     ],
   },
@@ -90,7 +84,8 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-
+   this.getList()
+   this.roomStatus()
   },
 
   /**
@@ -133,7 +128,9 @@ Page({
           this.setData({
             //拿到当前索引并动态改变
             currentTab: e.currentTarget.dataset.index,
+            status:e.currentTarget.dataset.status
           })
+          this.getList()
       },
       nav(e) {
         const data = e.currentTarget.dataset
@@ -144,4 +141,59 @@ Page({
           })
         }
       },
+      getList(){//列表
+        let left=this
+        let data={
+          pageSize:1000,
+          pageNum:1,
+        }
+        if(left.data.status!=-1){
+          data.status=left.data.status
+        }
+       axios.get(api.roomTodo,data).then(res => {
+         if(res.data.code==200){
+           wx.showToast({
+             title: res.data.msg,
+             icon: 'none',
+             duration: 2000//持续的时间
+           })
+           left.setData({
+             listData:res.data.data
+           })
+         }else{
+           wx.showToast({
+             title: res.data.msg,
+             icon: 'none',
+             duration: 2000//持续的时间
+           })
+         }
+     })
+     },
+     roomStatus(){//获取房间待办状态数量统计
+      let left=this
+     axios.get(api.roomStatus).then(res => {
+       if(res.data.code==200){
+         wx.showToast({
+           title: res.data.msg,
+           icon: 'none',
+           duration: 2000//持续的时间
+         })
+         left.setData({
+          roomStatus:res.data.data
+         })
+       }else{
+         wx.showToast({
+           title: res.data.msg,
+           icon: 'none',
+           duration: 2000//持续的时间
+         })
+       }
+   })
+   },
+   next(e){
+     let feedbackId=e.currentTarget.dataset.feedbackid
+     wx.navigateTo({
+       url: '/pages/management/complaint/complaint?feedbackId='+feedbackId,
+     })
+   }
 })

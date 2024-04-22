@@ -8,10 +8,13 @@ Page({
    * 页面的初始数据
    */
   data: {
+    statusNumber:'',
+    occupancy:'',
     selected: 0,//默认选中首页
     color: "#777777",
     selectedColor: "#3F6FFF",
     backgroundColor: "#ffffff",
+    listData:[],
     list: [
       {
         pagePath: "/pages/management/index/index",
@@ -40,19 +43,22 @@ Page({
 
     ],
     conunt:40,
-    currentIndex:0,
+    occupancyStatus:0,
     tabList:[
       {
         name:'全部',
-        sum:19
+        sum:19,
+        occupancyStatus:''
       },
       {
         name:'已入住',
         sum:7,
+        occupancyStatus:2
       },
       {
         name:'未入住',
         sum:12,
+        occupancyStatus:0
       }
     ],
   },
@@ -107,7 +113,8 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-
+    this.getList()
+    this.statusNumber()
   },
 
   /**
@@ -146,15 +153,18 @@ Page({
   },
       //用户点击tab时调用
       titleClick: function (e) {
-        console.log(e.currentTarget.dataset.index);
+        let occupancyStatus=e.currentTarget.dataset.occupancystatus
           this.setData({
             //拿到当前索引并动态改变
-            currentIndex: e.currentTarget.dataset.index,
+            occupancyStatus: e.currentTarget.dataset.index,
+            occupancy:occupancyStatus
           })
+          this.getList()
       },
-      next(){
+      next(e){
+        let roomId=e.currentTarget.dataset.roomid
         wx.navigateTo({
-          url: '/pages/management/suiteDetails/suiteDetails',
+          url: '/pages/management/suiteDetails/suiteDetails?roomId='+roomId,
         })
       },
       nav(e) {
@@ -169,19 +179,22 @@ Page({
       },
       getList(){//列表
         let left=this
-       axios.get(api.feedPostPage,left.data.from).then(res => {
+        let data={
+          pageSize:1000,
+          pageNum:1,
+        }
+        if(left.data.occupancyStatus!=''){
+          data.occupancyStatus=left.data.occupancy
+        }
+       axios.get(api.roomList,data).then(res => {
          if(res.data.code==200){
            wx.showToast({
              title: res.data.msg,
              icon: 'none',
              duration: 2000//持续的时间
            })
-           let data=res.data.rows
-           data.forEach(item => {
-             item.show=false
-           });
            left.setData({
-             listData:data
+             listData:res.data.data
            })
          }else{
            wx.showToast({
@@ -192,4 +205,25 @@ Page({
          }
      })
      },
+     statusNumber(){//查询房间入住状态数量
+      let left=this
+     axios.get(api.statusNumber).then(res => {
+       if(res.data.code==200){
+         wx.showToast({
+           title: res.data.msg,
+           icon: 'none',
+           duration: 2000//持续的时间
+         })
+         left.setData({
+          statusNumber:res.data.data
+         })
+       }else{
+         wx.showToast({
+           title: res.data.msg,
+           icon: 'none',
+           duration: 2000//持续的时间
+         })
+       }
+   })
+   },
 })

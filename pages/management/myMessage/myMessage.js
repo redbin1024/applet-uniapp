@@ -1,18 +1,20 @@
 // pages/management/myMessage/myMessage.js
+const axios = require('../../../utils/request.js');
+const api = require('../../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
-
+    listData:[]
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+   this.getList()
   },
 
   /**
@@ -62,5 +64,26 @@ Page({
    */
   onShareAppMessage() {
 
-  }
+  },
+  getList(){//列表
+    let left=this
+   axios.get(api.notificationList,{type:'LIKES'}).then(res => {
+     if(res.data.code==200){
+       wx.showToast({
+         title: res.data.msg,
+         icon: 'none',
+         duration: 2000//持续的时间
+       })
+       left.setData({
+         listData:res.data.data
+       })
+     }else{
+       wx.showToast({
+         title: res.data.msg,
+         icon: 'none',
+         duration: 2000//持续的时间
+       })
+     }
+ })
+ },
 })

@@ -24,6 +24,7 @@
 }
 .dynamicTitle1{
 	margin-left: 20rpx;
+	width: 100%;
 }
 .dynamicTitle1_1{
 	font-size:30rpx ;
@@ -40,6 +41,7 @@
 	display: flex;
 	justify-content: space-between;
 	position: relative;
+	margin-bottom: 12rpx;
 }
 .dynamicTitle1_3_1{
 	font-size: 24rpx;
@@ -110,6 +112,9 @@
 }
 .messageName{
 	color: #5B6799;
+}
+.message1{
+	display: flex;
 }
 .messageTitle{
 	color: #777777;
@@ -195,6 +200,11 @@
 
 
 
+
+
+
+
+
 .tabbar image{
   display: block;
 	margin: 0 auto 0rpx;
@@ -220,4 +230,51 @@
 .text-active{
 	color: #3b86eb;
 	text-align: center;
+}
+
+
+/* 点赞 评论触发键盘输入 的input样式 */
+.input-section {
+	position: fixed;
+	display: flex;
+	align-items: center;
+	height: 110rpx;
+	bottom: 0rpx;
+	left: 0rpx;
+	right: 0rpx;
+	z-index: 500;
+	background: #f2f2f2;
+}
+
+.input_input {
+	background: #fff;
+	margin-left: 12rpx;
+	z-index: 500;
+	width: 580rpx;
+	height: 94rpx;
+	padding-left: 35rpx;
+	font-size: 30rpx;
+	border-radius: 6rpx
+}
+
+.send_btn {
+	width: 140rpx;
+	height: 79rpx;
+	position: absolute;
+	top: 13rpx;
+	right: 14rpx;
+	background: var(--green);
+	z-index: 550;
+	border-radius: 10rpx;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.send_btn_text {
+	display: flex;
+	font-size: 32rpx;
+	font-family: 'PingFang';
+	color: #fff;
+	z-index: 560;
 }

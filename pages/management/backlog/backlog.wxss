@@ -73,14 +73,35 @@
 	position: absolute;
 	right: 0;
 	top: 0;
-	background: #0BBD71;
+	background: #F84343;
 	color: #ffffff;
 	font-size: 28rpx;
 	padding: 14rpx 36rpx;
 	border-bottom-left-radius: 45rpx;
 	border-top-right-radius: 20rpx;
 }
-
+.contentTitle2 {
+	position: absolute;
+	right: 0;
+	top: 0;
+	background: #FF6C11;
+	color: #ffffff;
+	font-size: 28rpx;
+	padding: 14rpx 36rpx;
+	border-bottom-left-radius: 45rpx;
+	border-top-right-radius: 20rpx;
+}
+.contentTitle3 {
+	position: absolute;
+	right: 0;
+	top: 0;
+	background: #AAAAAA;
+	color: #ffffff;
+	font-size: 28rpx;
+	padding: 14rpx 36rpx;
+	border-bottom-left-radius: 45rpx;
+	border-top-right-radius: 20rpx;
+}
 .fgx {
 	background: #EBEBEB;
 	height: 1rpx;

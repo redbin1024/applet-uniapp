@@ -1064,6 +1064,41 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/management/index/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/management/suiteDetails/suiteDetails",
+          "query": "roomId=1773191140382789634",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/management/backlog/backlog",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/management/complaint/complaint",
+          "query": "feedbackId=1773276214545502210",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/management/my/my",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

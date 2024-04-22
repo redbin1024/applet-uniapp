@@ -1,40 +1,39 @@
 // pages/clientEnd/dynamic/dynamic.js
+const axios = require('../../../utils/request.js');
+const api = require('../../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
-    selected: 2,//默认选中首页
+    userList:'',
+    postId:'',
+    inputMessage:'',
+    showInput:false,
+    likeShow:false,
+    listData:[],
+    from:{
+      pageSize:100,
+      pageNum:1
+    },
+    selected: 0,//默认选中首页
     color: "#777777",
-    selectedColor: "#3F6FFF",
+    selectedColor: "#7E6DFC",
     backgroundColor: "#ffffff",
     list: [
       {
-        pagePath: "/pages/management/index/index",
-        iconPath: "https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Frame%20722%403x%20%289%29.png",
-        selectedIconPath: "https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Frame%20722%403x%20%286%29.png",
-        text: "首页"
-      },
-      {
-        pagePath: "/pages/management/backlog/backlog",
-        iconPath: "https://aiermuying.oss-cn-shenzhen.aliyuncs.com/%E6%B8%85%E5%8D%95_%E4%BF%A1%E6%81%AF_%E8%AE%BE%E5%A4%87%E5%9F%BA%E7%A1%80%E4%BF%A1%E6%81%AF_%E5%B7%A5%E5%8D%95%E4%BF%A1%E6%81%AF%201%403x%20%281%29.png ",
-        selectedIconPath: "https://aiermuying.oss-cn-shenzhen.aliyuncs.com/%E6%B8%85%E5%8D%95_%E4%BF%A1%E6%81%AF_%E8%AE%BE%E5%A4%87%E5%9F%BA%E7%A1%80%E4%BF%A1%E6%81%AF_%E5%B7%A5%E5%8D%95%E4%BF%A1%E6%81%AF%201%403x.png",
-        text: "待办事项"
-      },
-      {
-        pagePath: "/pages/management/dynamic/dynamic",
-        iconPath: "https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Frame%20722%403x%20%2810%29.png ",
-        selectedIconPath: "https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Frame%20722%403x%20%287%29.png",
+        pagePath: "/pages/serverSide/dynamic/dynamic",
+        iconPath: "https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Frame%20722%403x%20%2812%29.png",
+        selectedIconPath: "https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Frame%20722%403x%20%2814%29.png",
         text: "动态"
       },
       {
-        pagePath: "/pages/management/my/my",
-        iconPath: "https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Frame%20722%403x%20%2811%29.png",
-        selectedIconPath: "https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Frame%20722%403x%20%288%29.png ",
+        pagePath: "/pages/serverSide/my/my",
+        iconPath: "https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Frame%20722%403x%20%2813%29.png",
+        selectedIconPath: "https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Frame%20722%403x%20%2815%29.png",
         text: "我的"
       },
-
     ],
     mediaList:[
       {
@@ -76,7 +75,8 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-
+    this.getList()
+    this.userInfo()
   },
 
   /**
@@ -113,9 +113,6 @@ Page({
   onShareAppMessage() {
 
   },
-  like(){
-
-  },
   nav(e) {
     const data = e.currentTarget.dataset
     const url = data.path
@@ -123,11 +120,162 @@ Page({
       wx.redirectTo({
         url:url,
       })
+     
     }
   },
   dynamic(){//发动态
     wx.navigateTo({
-      url: '/pages/management/dynamics/dynamics',
+      url: '/pages/clientEnd/dynamics/dynamics',
     })
-   }
+  },
+  getList(){//列表
+     let left=this
+    axios.get(api.feedPostPage,left.data.from).then(res => {
+      if(res.data.code==200){
+        wx.showToast({
+          title: res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+        let data=res.data.rows
+        data.forEach(item => {
+          item.show=false
+        });
+        left.setData({
+          listData:data
+        })
+      }else{
+        wx.showToast({
+          title: res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+      }
+  })
+  },
+  like(e){
+    let listData=this.data.listData
+      let index=e.currentTarget.dataset.index
+      let postid=e.currentTarget.dataset.postid
+      this.setData({
+        [`listData[${index}].show`]:!listData[index].show,
+        postId:postid
+      })
+  },
+  // overallLike(){
+  //   let listData=this.data.listData
+  //   listData.forEach(item => {
+  //     if(item.show){
+  //       item.show=!item.show
+  //     }
+  //   });
+  //   this.setData({
+  //     listData:listData
+  //   })
+  // }
+  //点击出现输入框
+  showInput() {
+    let listData=this.data.listData
+    listData.forEach(item => {
+      if(item.show){
+        item.show=!item.show
+      }
+    });
+    this.setData({
+      listData:listData
+    })
+    this.setData({
+      showInput: true
+    })
+  },
+  //隐藏输入框
+  onHideInput() {
+    this.setData({
+      showInput: false
+    })
+  },
+  // 评论输入框
+  bindInputMsg(e){
+    this.setData({
+      inputMessage: e.detail.value.replace(/\s+/g, '')
+    })
+  },
+  // confirm-type="send" 键盘底部发送按钮触发函数
+  sendTextMsg(e){
+  },
+  send(){//发送
+    let left=this
+    let data={
+      postId:left.data.postId,
+      comment:left.data.inputMessage
+    }
+    axios.post(api.feedPostComment,data).then(res => {
+      if(res.data.code==200){
+        wx.showToast({
+          title: res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+        this.getList()
+      }else{
+        wx.showToast({
+          title: res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+      }
+  })
+  },
+  upvote(){//点赞
+    let left=this
+    let listData=this.data.listData
+    listData.forEach(item => {
+      if(item.show){
+        item.show=!item.show
+      }
+    });
+    this.setData({
+      listData:listData
+    })
+    let data={
+      postId:left.data.postId,
+    }
+    axios.get(api.feedPostLikes,data).then(res => {
+      if(res.data.code==200){
+        wx.showToast({
+          title: res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+        this.getList()
+      }else{
+        wx.showToast({
+          title: res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+      }
+  })
+  },
+  userInfo(){//获取登录用户信息
+    let left=this
+    axios.get(api.userInfo).then(res => {
+      if(res.data.code==200){
+        wx.showToast({
+          title: res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+        left.setData({
+          userList:res.data.data
+        })
+      }else{
+        wx.showToast({
+          title: res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+      }
+  })
+  }
 })

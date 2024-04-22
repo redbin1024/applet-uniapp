@@ -1,27 +1,49 @@
 <view class="main">
 	<view class="headImg">
 		<view class="headTitle">
-			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Ellipse%204874%403x.png" mode="" style="width: 110rpx;height: 110rpx;" />
+			<image src="{{userList.avatar}}" mode="" style="width: 110rpx;height: 110rpx;border-radius: 100rpx;" />
 			<view class="headTitle1">
 				<view class="name">
-					程文浩
+					{{userList.nickname}}
 				</view>
 				<view class="time">
-					艾尔高端月子会所店长
+					{{clubName}}
 				</view>
 			</view>
 		</view>
 		<view class="status">
-			<view class="status1" wx:for="{{[1,2,3]}}">
+			<view class="status1">
 				<view>
-					<view class="figure">
-						199
+					<view class="figure" style="color: #F84343;">
+						{{roomStatus.processed}}
 					</view>
 					<view class="statusName">
-						待处理 {{index}}
+						待处理
 					</view>
 				</view>
-				<view class="fgx" wx:if="{{index==0||index==1}}">
+				<view class="fgx" >
+				</view>
+			</view>
+			<view class="status1">
+				<view>
+					<view class="figure" style="color: #FF6C11;">
+						{{roomStatus.processedIng}}
+					</view>
+					<view class="statusName">
+						处理中
+					</view>
+				</view>
+				<view class="fgx" >
+				</view>
+			</view>
+			<view class="status1">
+				<view>
+					<view class="figure" style="color: #0BBD71">
+						{{roomStatus.processedNot}}
+					</view>
+					<view class="statusName">
+						已处理
+					</view>
 				</view>
 			</view>
 		</view>
