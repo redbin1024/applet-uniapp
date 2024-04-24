@@ -75,7 +75,9 @@
     "pages/postpartumDetails/postpartumDetails",
     "pages/newMonthlyDiet/newMonthlyDiet",
     "pages/newMonthlyDietDetails/newMonthlyDietDetails",
-    "pages/newClubhouseFacilities/newClubhouseFacilities"
+    "pages/newClubhouseFacilities/newClubhouseFacilities",
+    "pages/newMobileMatron/newMobileMatron",
+    "components/base/base"
   ],
   "window": {
     "backgroundTextStyle": "light",

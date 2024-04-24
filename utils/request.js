@@ -84,7 +84,7 @@ function get(url, data = {}, head = 'json') {
           wx.stopPullDownRefresh()
           wx.showModal({
             title: "提示",
-            content: "网络异常1",
+            content: "网络异常",
             showCancel: false,
             confirmText: "确定",
             confirmColor: "#3CC51F",

@@ -1,0 +1,29 @@
+.btn{
+	position: fixed;
+	bottom: 0;
+	display: flex;
+	align-items: center;
+	background: #ffffff;
+	width: 100%;
+	padding: 20rpx 0 68rpx 0;
+	justify-content: space-around;
+}
+.consult{
+	display: flex;
+	padding: 20rpx 114rpx;
+	background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #FFD9DF), color-stop(100%, #FFF5D8));
+  background: -webkit-linear-gradient(top, #FFD9DF 0%, #FFF5D8 100%);
+  background: -o-linear-gradient(top, #FFD9DF 0%, #FFF5D8 100%);
+	background: -ms-linear-gradient(top, #FFD9DF 0%, #FFF5D8 100%);
+	border-radius: 100rpx;
+}
+.consultTitle{
+	margin-left: 10rpx;
+	color: #F84343;
+	font-size: 28rpx;
+}
+.btn1{
+	text-align: center;
+	color: #333333;
+	font-size: 24rpx;
+}

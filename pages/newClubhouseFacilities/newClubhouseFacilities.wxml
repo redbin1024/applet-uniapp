@@ -21,6 +21,52 @@
 			<!-- 自定义轮播图进度点 -->
 			<view class="dots">{{current+1}}/{{infoMerchantsList.mealPhotos.length}}</view>
 		</view>
+		<view class="addressInformation">
+			 <view class="addressInformation1">
+				艾尔高端会所接待大厅
+			 </view>
+			 <view class="addressInformation2">
+				  <view class="addressInformation2_1">
+						六年品质
+					</view>
+					<view class="addressInformation2_1">
+						五星级房间
+					</view>
+			 </view>
+			 <view class="addressInformation3">
+				  <view class="addressInformation3_1">
+						湖南省长沙市芙蓉区芙蓉大道芙蓉街道芙蓉大楼芙蓉132室
+					</view>
+					<view class="addressInformation3_2">
+						<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/0e47350773db44e2a15763305dbd2e62png" mode="" style="width: 60rpx;height: 60rpx;"/>
+						<view class="addressInformation3_3">
+							预约房间
+						</view>
+					</view>
+					<view class="addressInformation3_2">
+						<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/ae9ff97bcb264836b6d7aa1225186d6fpng" mode="" style="width: 60rpx;height: 60rpx;"/>
+						<view class="addressInformation3_3">
+							电话联系
+						</view>
+					</view>
+			 </view>
+		</view>
+		<view class="brief">
+			<view class="head">
+			 <view class="head1">
+				 <view class="head1_1">
+				 </view>
+				 <view class="head1_2">
+					简介
+				 </view>
+			 </view>
+			 <view class="head2">
+			 </view>
+		</view>
+		<view class="briefContent">
+			艾尔高端月子会所的接待大厅，是我们对优雅、舒适与专业护理的完美诠释。这里，每一位新妈妈都能感受到宾至如归的温馨与关怀。
+		</view>
+		</view>
 	 <view class="main2"> 
 		<view class="head">
 			 <view class="head1">

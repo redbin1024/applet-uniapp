@@ -178,5 +178,59 @@
   color: #fff;
 }
 
+.addressInformation{
+	padding: 20rpx 24rpx;
+	background: #ffffff;
+	margin-top: 20rpx;
+}
+.addressInformation1{
+	font-size: 36rpx;
+	color: #333333;
+	font-weight: bold;
+}
+.addressInformation2{
+	display: flex;
+	margin-top: 16rpx;
+}
+.addressInformation2_1{
+	padding: 8rpx 12rpx;
+	color: #ffffff;
+	background: #7E6DFC;
+	border-radius: 6rpx;
+	font-size: 20rpx;
+	margin-right: 16rpx;
+}
+
+.addressInformation3{
+	padding:28rpx 28rpx ;
+	border-radius: 20rpx;
+	background: #dfe5f7;
+	margin-top: 20rpx;
+	display: flex;
+	justify-content: space-between;
+}
 
 
+.brief{
+	padding:36rpx 24rpx ;
+	background: #ffffff;
+	margin-top: 20rpx;
+}
+.briefContent{
+	margin-top: 16rpx;
+	color: #777777;
+	font-size: 28rpx;
+}
+
+.addressInformation3_1{
+	font-size: 28rpx;
+	color: #333333;
+	width: 65%;
+}
+.addressInformation3_2{
+	text-align: center;
+}
+.addressInformation3_3{
+	color: #333333;
+	font-size: 24rpx;
+}
