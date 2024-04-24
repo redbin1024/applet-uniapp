@@ -1,0 +1,245 @@
+<!-- 轮播图 S -->
+<swiper class="detail-banner" indicator-dots="{{indicatorDots}}" autoplay="{{autoplay}}" interval="{{interval}}" duration="{{duration}}" circular="{{circular}}" indicator-color="{{beforeColor}}" indicator-active-color="{{afterColor}}" style="background: white;">
+      <swiper-item wx:for="{{banner_list}}" wx:key="index">
+        <view class='videocover' data-id="{{index}}" bindtap='playbtn' wx:if="{{item.type==1}}">
+          <view class='videocoverbg'></view>
+          <image src='{{item.img}}' class='playbtn' bindtap="videoPlay" hidden="{{controls}}"></image>
+          <!-- <image src='../../../img/icon/icon-pause.png' class='playbtn' bindtap="videoPause"></image> -->
+        </view>
+ 
+        <view wx:if="{{item.type==1}}">
+          <video class='box-w block' id="video" src="{{item.video}}" show-center-play-btn="{{false}}" autoplay='{{index === currentId ? true:false}}' objectFit="cover" bindended="jieshu" controls="{{controls}}"></video>
+        </view>
+        
+        <image class="detail-banner-img" src="{{item.url}}" bindtap="previewImage" data-src="{{item.url}}" wx:if="{{item.type==0}}"></image>
+      </swiper-item>
+    </swiper>
+    <!-- 轮播图 E -->
+	<view class="main">
+	<view class="main1">
+		<view class="title">
+			月子膳食28天(产后院外月子专用)
+		</view>
+		<view class="content">
+		<view wx:for="{{tagList}}" wx:key="index" class="content1">
+			  <view>
+					{{item}}
+				</view>
+				<view class="fgxTag" wx:if="{{index != tagList.length-1}}">
+				</view>
+		</view> 
+		</view>
+		<view class="price">
+			<view class="price1">
+				￥10000
+			</view>
+			<view class="price2">
+				咨询报价
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="head" id="head">
+			 <view class="head1">
+				 <view class="head1_1">
+				 </view>
+				 <view class="head1_2">
+					购买详情
+				 </view>
+			 </view>
+			 <view class="head2">
+			 </view>
+		</view>
+		<view class="serve">
+			<view class="serve1">
+				<view class="serveTitle">
+					服务分类
+				</view>
+				<view class="serveNaame">
+					月子餐
+				</view>
+			</view>
+			<view class="serve1">
+				<view class="serveTitle">
+					使用次数
+				</view>
+				<view class="serveNaame">
+					1次
+				</view>
+			</view>
+			<view class="serve1">
+				<view class="serveTitle">
+					服务方式
+				</view>
+				<view class="serveNaame">
+					可上门
+				</view>
+			</view>
+		</view>
+		<view class="distribution">
+			<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/08a3401a64c34442b2cfaad496d508e8png" mode="" style="width: 26rpx;height: 26rpx;"/>
+			<view class="distribution1">
+				小Tips：五公里内免费配送哦！
+			</view>
+		</view>
+	</view>
+   <view class="main2"> 
+	 <view class="signingGift">
+		<view class="signingGift1">
+			签约礼
+		</view>
+		<view class="signingGift2">
+		   <view class="signingGift2_1">
+				这是一个活动内容，这是一个活动内容
+			 </view>
+			 <view class="signingGift2_2">
+				立即领取
+			 </view>
+		</view>
+	 </view>
+	 </view>
+	 <view class="main2"> 
+	  <view class="head">
+			 <view class="head1">
+				 <view class="head1_1">
+				 </view>
+				 <view class="head1_2">
+					膳食评论
+				 </view>
+			 </view>
+			 <view class="head2">
+				 <view class="head2_1">
+				  更多
+				 </view>
+				 <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png" mode="" style="width: 8rpx;height: 18rpx;"/>
+			 </view>
+		</view>
+		<view class="roomComment">
+			<view class="roomComment1">
+				<view class="roomComment1_1">
+					<image src="../../images/icon/Frame 2709@2x.png" mode="" style="width: 78rpx;height: 78rpx;"/>
+					<view class="roomComment1_2">
+						<view class="roomComment1_3">
+							师**和
+						</view>
+						<image src="../../images/icon/Frame 2699@2x.png" mode="" style="width: 28rpx; height: 28rpx;" wx:for="{{[1,2,3,4,5]}}"/>
+					</view>
+				</view>
+				<view class="roomComment1_4">
+					2024-10-05
+				</view>
+			</view>
+			<view class="roomComment2">
+				<view class="roomComment2_1">
+					<view class="roomComment2_2">
+						房间很好
+					</view>
+					<view class="roomComment2_2">
+						设施很棒
+					</view>
+					<view class="roomComment2_2">
+						服务很好
+					</view>
+				</view>
+				<view class="roomComment2_3">
+					房间内的装饰和家具都是经过精心挑选的，既美观又实用，营造出一种温馨而宁静的氛围，非常适合产后休养。
+				</view>
+			</view>
+		</view>
+		<view class="fgx">
+		</view>
+	 </view>
+	 <view class="main2"> 
+		<view class="head">
+			 <view class="head1">
+				 <view class="head1_1">
+				 </view>
+				 <view class="head1_2">
+					大家都在问
+				 </view>
+			 </view>
+			 <view class="head2">
+			 </view>
+		</view>
+		<view class="next" wx:for="{{[1,2,3]}}" wx:key="index">
+		<view class="next1">
+			<image src="../../images/icon/Group 48098705@2x.png" mode="" style="width: 40rpx;height: 40rpx;"/>
+			<view class="next1_1">
+				是否提供洗衣、清洁等日常服务？
+			</view>
+		</view>
+		<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png" mode="" style="width: 8rpx;height: 18rpx;"/>
+		</view>
+	 </view>
+	 <view class="main2"> 
+		<view class="image-text">
+		<view class="leftFgx">
+		</view>
+		<view class="charactersTitle">
+			图文详情
+		</view>
+		<view class="rightFgx">
+		</view>
+	</view>
+	<view>
+		<image src="../../images/icon/Rectangle 34624276@2x.png" mode="" style="width: 750rpx;height: 750rpx;margin-top: 20rpx;" wx:for="{{[1,2,3]}}"/>
+	</view>
+	 </view>
+	 <view class="main2"> 
+		<view class="head">
+			 <view class="head1">
+				 <view class="head1_1">
+				 </view>
+				 <view class="head1_2">
+					为您推荐
+				 </view>
+			 </view>
+			 <view class="head2">
+			 </view>
+		</view>
+		<view class="recommend">
+			<view class="recommend1" wx:for="{{[1,2,3,4 ]}}">
+			<image src="../../images/icon/Rectangle 34624276@2x.png" mode="" style="width: 340rpx;height: 340rpx;border-top-left-radius: 10rpx;border-top-right-radius: 10rpx;"/>
+			<view class="recommend1_1">
+				<view class="recommend2">[舒缓按摩]产后肩颈调理</view>
+				<view class="tag2_1">
+					<view class="tag2">
+					天然精油
+					</view>
+					<view class="tag2">
+						个性化
+					</view>
+				</view>
+			</view>
+			<view class="tagOne1">
+				<image src="../../images/icon/Frame 2826@2x.png" mode="" style="width: 26rpx;height: 26rpx;"/>
+				<view class="tagName">
+					最热产康
+				</view>
+			</view>
+			</view>
+		</view>
+	 </view>
+	</view>	
+	<view class="blank">
+		
+	</view>
+	<view class="btn">
+		<view class="btn1">
+			<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/450fd9c0bcad41eda68a19ab5228078bpng" mode="" style="width: 32rpx;height: 32rpx;"/>
+			<view>
+				预约到店
+			</view>
+		</view>
+		<view  class="btn1">
+			<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/d75dc1e024ab4db7a429baf7b916066bpng" mode="" style="width: 32rpx;height: 32rpx;"/>
+			<view>
+				电话联系
+			</view>
+		</view>
+		<view class="consult">
+			 <image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/6ee0a6e522fd4a76a8077e2702710f19png" mode="" style="width: 32rpx;height: 32rpx;"/>
+			 <view class="consultTitle">
+				在线咨询
+			 </view>
+		</view>
+	</view>

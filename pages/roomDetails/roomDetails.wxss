@@ -197,6 +197,7 @@
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
+	margin-top: -10rpx;
 }
 .signingGift2_1{
 	color: #333333;
@@ -235,7 +236,7 @@
 	font-size: 34rpx;
 	font-weight: bold;
 	color: #333333;
-	margin-left: 28rpx;
+	margin-left: 20rpx;
 }
 .head2_1{
 	color: #AAAAAA;
@@ -324,12 +325,12 @@
 .recommend{
 	margin-top: 20rpx;
 	display: flex;
-	flex-wrap: wrap;
-	justify-content: space-between;
+	overflow-x: auto;
 }
 .recommend1{
 	margin-bottom: 20rpx;
 	position: relative;
+	margin-right: 20rpx;
 }
 .tag2{
 	color: #FF4F61;
@@ -369,4 +370,63 @@
 	position: absolute;
 	top: 16rpx;
 	left: 16rpx;
+}
+
+.btn{
+	position: fixed;
+	bottom: 0;
+	display: flex;
+	align-items: center;
+	background: #ffffff;
+	width: 100%;
+	padding: 20rpx 0 68rpx 0;
+	justify-content: space-around;
+}
+.consult{
+	display: flex;
+	padding: 20rpx 114rpx;
+	background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #FFD9DF), color-stop(100%, #FFF5D8));
+  background: -webkit-linear-gradient(top, #FFD9DF 0%, #FFF5D8 100%);
+  background: -o-linear-gradient(top, #FFD9DF 0%, #FFF5D8 100%);
+	background: -ms-linear-gradient(top, #FFD9DF 0%, #FFF5D8 100%);
+	border-radius: 100rpx;
+}
+.consultTitle{
+	margin-left: 10rpx;
+	color: #F84343;
+	font-size: 28rpx;
+}
+.btn1{
+	text-align: center;
+	color: #333333;
+	font-size: 24rpx;
+}
+.blank{
+	height: 150rpx;
+}
+
+#head{
+	margin-top: 20rpx;
+}
+.serve{
+	margin-top: 24rpx;
+ border-radius: 20rpx;
+	background: #ffffff;
+	padding: 32rpx 76rpx;
+border: 1rpx solid #ecebeb;
+	display: flex;
+	flex-wrap: wrap;
+}
+.serve1{
+ width: 33%;
+ text-align: center;
+ margin-bottom: 32rpx;
+}
+.serveTitle{
+ color: #FF4F61;
+ font-size: 26rpx;
+}
+.serveNaame{
+ color: #333333;
+ font-size: 28rpx;
 }

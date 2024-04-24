@@ -7,7 +7,7 @@ Page({
   data: {
  // banner 轮播图 
  banner_list: [
-  { type: 1, video: "https://prod-streaming-video-msn-com.akamaized.net/87d3d62a-cfe2-4d03-8396-a1daf86b84ae/c2b325a7-0d9f-4b3f-a503-0568b15275b9.mp4", img: "../../images/icon/Video_fill@2x.png" },
+  { type: 1, video: "http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/e8c8ae4071884810b8ac0ef33fcfe86fmp4", img: "../../images/icon/Video_fill@2x.png" },
   { type: 0, url: "../../images/icon/Rectangle 34624276@2x.png" },
   { type: 0, url: "../../images/icon/Rectangle 34624276@2x.png" },
   { type: 0, url: "../../images/icon/Rectangle 34624276@2x.png" },

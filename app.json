@@ -69,7 +69,13 @@
     "packageA/pages/participateProject/participateProject",
     "pages/pregnancyAssistant/pregnancyAssistant",
     "packageA/pages/login/login",
-    "pages/roomDetails/roomDetails"
+    "pages/roomDetails/roomDetails",
+    "pages/roomList/roomList",
+    "pages/postpartum/postpartum",
+    "pages/postpartumDetails/postpartumDetails",
+    "pages/newMonthlyDiet/newMonthlyDiet",
+    "pages/newMonthlyDietDetails/newMonthlyDietDetails",
+    "pages/newClubhouseFacilities/newClubhouseFacilities"
   ],
   "window": {
     "backgroundTextStyle": "light",

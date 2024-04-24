@@ -106,6 +106,59 @@
 					</view>
 			 </view>
 		</view>
+		<view class="head" id="head">
+			 <view class="head1">
+				 <view class="head1_1">
+				 </view>
+				 <view class="head1_2">
+					套餐内容
+				 </view>
+			 </view>
+			 <view class="head2">
+			 </view>
+		</view>
+		<view class="serve">
+			<view class="serve1">
+				<view class="serveTitle">
+					服务分类
+				</view>
+				<view class="serveNaame">
+					产后发汗
+				</view>
+			</view>
+			<view class="serve1">
+				<view class="serveTitle">
+					服务次数
+				</view>
+				<view class="serveNaame">
+					1次
+				</view>
+			</view>
+			<view class="serve1">
+				<view class="serveTitle">
+					单次时长
+				</view>
+				<view class="serveNaame">
+					可上门
+				</view>
+			</view>
+			<view class="serve1">
+				<view class="serveTitle">
+					服务项目
+				</view>
+				<view class="serveNaame">
+					肩颈调理
+				</view>
+			</view>
+			<view class="serve1">
+				<view class="serveTitle">
+					服务功效
+				</view>
+				<view class="serveNaame">
+					肩颈调理
+				</view>
+			</view>
+		</view>
 	</view>
    <view class="main2"> 
 	 <view class="signingGift">
@@ -245,3 +298,26 @@
 		</view>
 	 </view>
 	</view>	
+	<view class="blank">
+		
+	</view>
+	<view class="btn">
+		<view class="btn1">
+			<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/450fd9c0bcad41eda68a19ab5228078bpng" mode="" style="width: 32rpx;height: 32rpx;"/>
+			<view>
+				预约到店
+			</view>
+		</view>
+		<view  class="btn1">
+			<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/d75dc1e024ab4db7a429baf7b916066bpng" mode="" style="width: 32rpx;height: 32rpx;"/>
+			<view>
+				电话联系
+			</view>
+		</view>
+		<view class="consult">
+			 <image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/6ee0a6e522fd4a76a8077e2702710f19png" mode="" style="width: 32rpx;height: 32rpx;"/>
+			 <view class="consultTitle">
+				在线咨询
+			 </view>
+		</view>
+	</view>

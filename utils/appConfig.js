@@ -30,7 +30,7 @@ const clientConfig ={
 //测试环境配置
 const test = {
     //链接配置
-    baseUrl: 'http://192.168.0.20:8080/',
+    baseUrl: 'http://admin.aiermuying.wdxdt.top/api/',
     BaseUrl: 'https://testsss.xlvren.com/',
     base_Url: 'https://testsss.xlvren.com/',
     toshopConfig:grayToshopConfig

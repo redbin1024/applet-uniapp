@@ -1,0 +1,82 @@
+
+	<view class="main">
+				<scroll-view scroll-x="true" class="tab-h" scroll-left="{{scrollLeft}}">
+					<view class="{{index == currentIndex ? 'title-sel-selected' : 'title-sel'}}" wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick" data-name="{{item.name}}">
+						<view>
+							{{item.name}}
+						</view>
+						<view class="line-style" >
+						</view>
+					</view>
+			</scroll-view>
+			<view class="parent">
+			<!-- 轮播图 -->
+			<swiper bindchange="monitorCurrent" indicator-dots="{{false}}" circular="true" indicator-color="white" indicator-active-color="orange" current="{{current}}" autoplay="{{autoplay}}" style="height: 342rpx;">
+				<block wx:for="{{infoMerchantsList.mealPhotos}}" wx:key="*this">
+					<swiper-item>
+						<image src="{{item}}" mode="" style="width:100%;height: 342rpx;" />
+					</swiper-item>
+				</block>
+			</swiper>
+			<!-- 自定义轮播图进度点 -->
+			<view class="dots">{{current+1}}/{{infoMerchantsList.mealPhotos.length}}</view>
+		</view>
+	 <view class="main2"> 
+		<view class="head">
+			 <view class="head1">
+				 <view class="head1_1">
+				 </view>
+				 <view class="head1_2">
+					为您推荐
+				 </view>
+			 </view>
+			 <view class="head2">
+			 </view>
+		</view>
+		<view class="recommend">
+			<view class="recommend1" wx:for="{{[1,2,3,4 ]}}">
+			<image src="../../images/icon/Rectangle 34624276@2x.png" mode="" style="width: 340rpx;height: 340rpx;border-top-left-radius: 10rpx;border-top-right-radius: 10rpx;"/>
+			<view class="recommend1_1">
+				<view class="recommend2">[舒缓按摩]产后肩颈调理</view>
+				<view class="tag2_1">
+					<view class="tag2">
+					天然精油
+					</view>
+					<view class="tag2">
+						个性化
+					</view>
+				</view>
+			</view>
+			<view class="tagOne1">
+				<image src="../../images/icon/Frame 2826@2x.png" mode="" style="width: 26rpx;height: 26rpx;"/>
+				<view class="tagName">
+					最热产康
+				</view>
+			</view>
+			</view>
+		</view>
+	 </view>
+	</view>	
+	<view class="blank">
+		
+	</view>
+	<view class="btn">
+		<view class="btn1">
+			<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/450fd9c0bcad41eda68a19ab5228078bpng" mode="" style="width: 32rpx;height: 32rpx;"/>
+			<view>
+				预约到店
+			</view>
+		</view>
+		<view  class="btn1">
+			<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/d75dc1e024ab4db7a429baf7b916066bpng" mode="" style="width: 32rpx;height: 32rpx;"/>
+			<view>
+				电话联系
+			</view>
+		</view>
+		<view class="consult">
+			 <image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/6ee0a6e522fd4a76a8077e2702710f19png" mode="" style="width: 32rpx;height: 32rpx;"/>
+			 <view class="consultTitle">
+				在线咨询
+			 </view>
+		</view>
+	</view>

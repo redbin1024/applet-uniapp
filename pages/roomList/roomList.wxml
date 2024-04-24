@@ -1,0 +1,159 @@
+<view class="main">
+	<view class="contentTab">
+		<view class="{{index+1 == currentIndex ? 'title-sel-selected' : 'title-sel'}}" wx:for="{{tabList}}" wx:key="index" data-index="{{index+1}}" bindtap="titleClick">
+			{{item.name}}
+			<hr class="line-style" />
+		</view>
+	</view>
+	<view class="content">
+		<view class="recommend">
+			<view class="recommend1">
+				<view class="recommendTitle1">
+					<view class="recommendTitle1_1">
+						为您推荐
+					</view>
+					<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/9726a95c8b4340caaf97e4d31e2adca1png" mode="" style="width: 9rpx;height: 14rpx;" />
+				</view>
+				<view class="log">
+					点击查看
+				</view>
+
+			</view>
+			<view class="tag">
+				<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/749c4f64b26347959d5a0f1c584555e3png" mode="" style="width: 26rpx;height: 26rpx;" />
+				<view class="tagTitle">
+					最受欢迎产康
+				</view>
+			</view>
+			<view class="tagImg">
+				<view class="roomImg">
+					<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/385e6ad8256149e29aa68754a963d10fpng" mode="" style="width: 320rpx;height: 200rpx;" />
+					<view class="roomName">
+						<view class="roomName1">
+							欧式豪华套房
+						</view>
+					</view>
+				</view>
+				<view class="roomImg">
+					<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/385e6ad8256149e29aa68754a963d10fpng" mode="" style="width: 320rpx;height: 200rpx;" />
+					<view class="roomName">
+					  <view class="roomName1">
+							欧式豪华套房
+						</view>
+					</view>
+				</view>
+			</view>
+		</view>
+		<view class="room">
+			<view class="room1" bindtap="roomNext">
+				<view>
+					<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/81d288d0d6b6480f8706e12409dbe2fdpng" mode="" style="width:340rpx ;height: 340rpx;" class="roomImg" />
+				</view>
+				<view class="roomList">
+					<view class="roomList1">
+						欧式豪华套房
+					</view>
+					<view class="roomList2">
+						<view class="roomList3">
+							1房1厅
+						</view>
+						<view class="roomList3">
+							46m²
+						</view>
+						<view class="roomList3">
+							朝南
+						</view>
+					</view>
+					<view class="site">
+						<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/df6d9b8137b04724852a0a1c8c900d67png" mode="" style="width: 22rpx;height: 28rpx;" />
+						<view class="siteName">
+							芙蓉区
+						</view>
+					</view>
+				</view>
+
+			</view>
+			<view class="room1">
+				<view>
+					<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/81d288d0d6b6480f8706e12409dbe2fdpng" mode="" style="width:340rpx ;height: 340rpx;" class="roomImg" />
+				</view>
+				<view class="roomList">
+					<view class="roomList1">
+						欧式豪华套房
+					</view>
+					<view class="roomList2">
+						<view class="roomList3">
+							1房1厅
+						</view>
+						<view class="roomList3">
+							46m²
+						</view>
+						<view class="roomList3">
+							朝南
+						</view>
+					</view>
+					<view class="site">
+						<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/df6d9b8137b04724852a0a1c8c900d67png" mode="" style="width: 22rpx;height: 28rpx;" />
+						<view class="siteName">
+							芙蓉区
+						</view>
+					</view>
+				</view>
+			</view>
+			<view class="room1">
+				<view>
+					<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/81d288d0d6b6480f8706e12409dbe2fdpng" mode="" style="width:340rpx ;height: 340rpx;" class="roomImg" />
+				</view>
+				<view class="roomList">
+					<view class="roomList1">
+						欧式豪华套房
+					</view>
+					<view class="roomList2">
+						<view class="roomList3">
+							1房1厅
+						</view>
+						<view class="roomList3">
+							46m²
+						</view>
+						<view class="roomList3">
+							朝南
+						</view>
+					</view>
+					<view class="site">
+						<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/df6d9b8137b04724852a0a1c8c900d67png" mode="" style="width: 22rpx;height: 28rpx;" />
+						<view class="siteName">
+							芙蓉区
+						</view>
+					</view>
+				</view>
+			</view>
+			<view class="room1">
+				<view>
+					<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/81d288d0d6b6480f8706e12409dbe2fdpng" mode="" style="width:340rpx ;height: 340rpx;" class="roomImg" />
+				</view>
+				<view class="roomList">
+					<view class="roomList1">
+						欧式豪华套房
+					</view>
+					<view class="roomList2">
+						<view class="roomList3">
+							1房1厅
+						</view>
+						<view class="roomList3">
+							46m²
+						</view>
+						<view class="roomList3">
+							朝南
+						</view>
+					</view>
+					<view class="site">
+						<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/df6d9b8137b04724852a0a1c8c900d67png" mode="" style="width: 22rpx;height: 28rpx;" />
+						<view class="siteName">
+							芙蓉区
+						</view>
+					</view>
+				</view>
+			</view>
+		</view>
+	</view>
+</view>
