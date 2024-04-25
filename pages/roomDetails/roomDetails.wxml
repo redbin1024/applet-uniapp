@@ -1,3 +1,11 @@
+<view class="nexts">
+		<view class="headImg" bindtap="next">
+			<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/25/a8b251436c41466cb0c1341c362ca987png" mode="" style="width: 18rpx;height: 34rpx;" />
+		</view>
+		<view class="headTitle">
+			
+		</view>
+	</view>
 <!-- 轮播图 S -->
 <swiper class="detail-banner" indicator-dots="{{indicatorDots}}" autoplay="{{autoplay}}" interval="{{interval}}" duration="{{duration}}" circular="{{circular}}" indicator-color="{{beforeColor}}" indicator-active-color="{{afterColor}}" style="background: white;">
       <swiper-item wx:for="{{banner_list}}" wx:key="index">

@@ -15,9 +15,9 @@
 				</view>
 			</view>
 			<view class="activity">
-				<view class="activity_1" bindtap="sign">
+				<!-- <view class="activity_1" bindtap="sign">
 					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/582864e5-555a-4c5a-9290-05665e3179d1.png" mode="" style="width: 118rpx;height: 118rpx;" />
-				</view>
+				</view> -->
 				<view class="activity_2">
 					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/ca4f3649-bea2-4acd-a4a9-6164eab57510.png" mode="" style="width: 118rpx;height: 118rpx;" />
 				</view>
@@ -324,7 +324,7 @@
 					<image src="{{postPageList.avatar}}" mode="" style="width: 80rpx;height: 80rpx;" />
 					<view class="dynamicTitle_1">
 						<view class="dynamicTitle_2">
-							艾尔高端月子会所
+							{{clubName}}
 						</view>
 						<view class="dynamicTitle_3">
 							{{postPageList.hisTimeStr}}

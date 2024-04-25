@@ -158,7 +158,8 @@ Page({
     let left=this
     let data={
       pageSize:1000,
-      pageNum:1
+      pageNum:1,
+      orderType:1
     }
 		axios.get(api.communityRecord,data).then(res => {
 				if(res.data.code==200){

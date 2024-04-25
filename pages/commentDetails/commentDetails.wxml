@@ -85,7 +85,7 @@
 		<view class="contentList1">
 			<view class="contentList1_1">
 			</view>
-			<view class="contentList1_2">
+			<view class="contentList1_2" wx:if="{{item.subCommentList.length>0}}">
 				<view class="contentList1_3">
         <view class="contentList1_6" wx:for="{{item.subCommentList}}" wx:for-item="res" wx:for-index="i" wx:key="i" wx:if="{{item.commentShow==1}}">
 				<view wx:if="{{i<=1}}">

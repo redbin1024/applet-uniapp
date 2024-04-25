@@ -124,5 +124,10 @@ Page({
     this.setData({
       gestationWeek:index+1
     })
-  }
+  },
+  next(){
+    wx.navigateBack({
+      delta: 1
+    });
+  },
 })

@@ -9,6 +9,7 @@ Page({
 	 * 页面的初始数据
 	 */
 	data: {
+		clubName:'',
 		clubHomeList:'',//查询会所主页信息
 		hotList:[],//热门话题列表
 		communityRecordList:[],//查询宝妈社区动态列表
@@ -103,6 +104,9 @@ Page({
 	 * 生命周期函数--监听页面显示
 	 */
 	onShow: function() {
+		this.setData({
+			clubName:wx.getStorageSync('clubName')
+		})
 	this.clubHome()//查询会所主页信息
 	this.hotList()// 热门话题列表
 	this.	communityRecord()//查询宝妈社区动态列表
@@ -269,7 +273,7 @@ Page({
 		axios.get(api.communityRecord,data).then(res => {
 				if(res.data.code==200){
 				  left.setData({
-						communityRecordList:res.data.rows[0],
+						communityRecordList:res.data.rows?res.data.rows[0]:[],
 					})
 				}else{
 					wx.showToast({
@@ -324,10 +328,14 @@ Page({
 		})
 	},
 	maternitySuite() { //月子套房
-		console.log('1111');
 		wx.navigateTo({
 			url: '/pages/maternitySuite/maternitySuite',
 		})
+		// wx.navigateTo({
+		// 	url: '/pages/roomList/roomList',
+		// })
+
+		
 	},
 	monthlyDiet() { //月子膳食
 		wx.navigateTo({

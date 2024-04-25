@@ -100,4 +100,9 @@ videoPlay: function() {
     controls: true,
   })
 },
+next(){
+  wx.navigateBack({
+    delta: 1
+  });
+},
 })

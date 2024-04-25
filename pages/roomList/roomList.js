@@ -1,10 +1,13 @@
 // pages/room/roomList.js
+const axios = require('../../utils/request.js');
+const api = require('../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
+    pageList:[],
     currentIndex:1,
     tabList:[
       {
@@ -34,7 +37,7 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-
+    this.suitePage()
   },
 
   /**
@@ -73,14 +76,74 @@ Page({
   },
       //用户点击tab时调用
       titleClick: function (e) {
+        let index= e.currentTarget.dataset.index
           this.setData({
             //拿到当前索引并动态改变
-            currentIndex: e.currentTarget.dataset.index,
+            currentIndex:index,
           })
+          if(index==1){
+             this.suitePage()
+          }
+          if(index==2){
+            this.packagePage()
+         }
       },
-      roomNext(){
-        wx.navigateTo({
-          url: '/pages/roomDetails/roomDetails',
+      roomNext(e){
+        let index=this.data.currentIndex
+        if(index==1){
+          let suiteId=e.currentTarget.dataset.suiteid
+          wx.navigateTo({
+            url: '/pages/roomDetails/roomDetails?suiteId='+suiteId,
+          })
+        }
+
+        if(index==2){
+          let packageId=e.currentTarget.dataset.packageid
+          wx.navigateTo({
+            url: '/pages/roomDetails/roomDetails?packageId='+packageId,
+          })
+        }
+        
+      },
+      suitePage(){//查询月子餐列表 主页月子餐
+        let left=this
+        let data={
+          pageSize:100,
+          pageNum:1
+        }
+        axios.get(api.suitePage,data).then(res => {
+            if(res.data.code==200){
+              left.setData({
+                pageList:res.data.data.rows,
+              })
+            }else{
+              wx.showToast({
+                title:  res.data.msg,
+                icon: 'none',
+                duration: 2000//持续的时间
+              })
+            }
         })
-      }
+      },
+
+      packagePage(){//查询优惠套餐列表
+        let left=this
+        let data={
+          pageSize:1000,
+          pageNum:1
+        }
+        axios.get(api.packagePage,data).then(res => {
+            if(res.data.code==200){
+              left.setData({
+                pageList:res.data.rows,
+              })
+            }else{
+              wx.showToast({
+                title:  res.data.msg,
+                icon: 'none',
+                duration: 2000//持续的时间
+              })
+            }
+        })
+      },
 })

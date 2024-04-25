@@ -1,9 +1,24 @@
 .prosonal {
-  background: url(https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Rectangle%206595%403x%20%281%29.png) no-repeat;
+  /* background: url(https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Rectangle%206595%403x%20%281%29.png) no-repeat; */
   background-size: 100% 478rpx;
 }
 .prosonal {
   padding: 394rpx 0rpx 0rpx;
+}
+.next{
+	display: flex;
+	position: fixed;
+	top:120rpx;
+	width: 100%;
+	margin-left: 24rpx;
+}
+.headImg{
+	width: 41%;
+}
+.headTitle{
+	font-size: 34rpx;
+	color: #FFFFFF;
+	font-weight: bold;
 }
 .content{
 	background: #ffffff;

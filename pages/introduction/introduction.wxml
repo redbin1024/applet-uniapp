@@ -1,10 +1,18 @@
 <view class="main">
-	 <view class="prosonal">
+	<view class="next">
+		<view class="headImg" bindtap="next">
+			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240201/183e1847-20bc-461e-aecf-444fe898e91f.png" mode="" style="width: 18rpx;height: 34rpx;" />
+		</view>
+		<view class="headTitle">
+			
+		</view>
+	</view>
+	 <view class="prosonal" style="background: url({{listData.clubFacilityPhotos[0]}}) no-repeat; background-size: 100% 478rpx;">
 		 <view class="content">
-			  <text class="title">艾尔高端月子会所</text>
-				<view class="title1">本会所坐落于长沙市开福区万达广场旁，总建筑面积达3000多平米，温馨月子房一户一阳光，清新惬意，优雅舒适，居住环境低调奢华，高档完善的母婴专护配套设备一应俱全。</view>
+			  <text class="title">{{listData.clubName}}</text>
+				<view class="title1">{{listData.clubDescription}}</view>
 				<view>
-					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Rectangle%206595%403x%20%281%29.png" mode="" style="width:100%;height: 374rpx;border-radius: 20rpx;margin-bottom: 20rpx;"/>
+					<image src="{{item}}" mode="" style="width:100%;height: 374rpx;border-radius: 20rpx;margin-bottom: 20rpx;" wx:for="{{listData.clubFacilitiesPhotos}}" wx:key="index"/>
 				</view>
 		 </view>
 	 </view>
