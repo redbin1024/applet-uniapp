@@ -117,8 +117,9 @@ Page({
   suitePage(){//查询月子餐列表 主页月子餐
 		let left=this
 		let data={
-			pageSize:1,
-			pageNum:100
+			pageSize:100,
+      pageNum:1,
+      onlineStatus:1
 		}
 		axios.get(api.suitePage,data).then(res => {
 				if(res.data.code==200){

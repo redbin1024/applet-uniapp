@@ -78,7 +78,8 @@ Page({
 		let left=this
 		let data={
 			pageSize:1,
-			pageNum:100
+      pageNum:100,
+      auditStatus:1
 		}
 		axios.get(api.staffPage,data).then(res => {
 				if(res.data.code==200){

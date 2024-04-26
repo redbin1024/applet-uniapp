@@ -186,8 +186,8 @@ Page({
         topicId:left.data.topicInfo.topicId,
         content:left.data.content
        }
-       if(left.data.contentPhotos.length>0){
-         data.imageUrl=left.data.contentPhotos
+       if(left.data.pjimg.length>0){
+         data.imageUrl=left.data.pjimg
        }
        axios.put(api.communitySave,data).then(res => {
         if(res.data.code==200){

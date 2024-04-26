@@ -175,3 +175,7 @@
   font-size: 34rpx;
   margin: 100rpx auto;
 }
+
+.blank{
+  height: 150rpx;
+}

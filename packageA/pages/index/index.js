@@ -208,7 +208,9 @@ Page({
 		let left=this
 		let data={
 			pageSize:1,
-			pageNum:100
+			pageNum:100,
+			auditStatus:1,
+			isShow:1
 		}
 		axios.get(api.staffPage,data).then(res => {
 				if(res.data.code==200){
@@ -228,7 +230,10 @@ Page({
 		let left=this
 		let data={
 			pageSize:1,
-			pageNum:10
+			pageNum:10,
+			auditStatus:1,
+			onlineStatus:1,
+			onHomepage:1
 		}
 		axios.get(api.packagePage,data).then(res => {
 				if(res.data.code==200){

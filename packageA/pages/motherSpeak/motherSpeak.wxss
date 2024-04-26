@@ -141,6 +141,10 @@
 .topic2{
 	width: 68%;
 	margin-left: 2%;
+	overflow: hidden;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 1;
 }
 .topic1Text2{
 	line-height: 30rpx;

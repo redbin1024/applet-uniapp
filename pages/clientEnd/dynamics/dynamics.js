@@ -179,8 +179,8 @@ Page({
        let data={
         content:left.data.content
        }
-       if(left.data.contentPhotos.length>0){
-         data.contentPhotos=left.data.contentPhotos
+       if(left.data.pjimg.length>0){
+         data.contentPhotos=left.data.pjimg
        }
        axios.put(api.feedPostAdd,data).then(res => {
         if(res.data.code==200){

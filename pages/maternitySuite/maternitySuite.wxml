@@ -19,9 +19,9 @@
 				{{item.roomName}}
 			</view>
 			<view class="listContent2">
-				<text>1房1厅</text>
-				<text>46㎡</text>
-				<text>朝南</text>
+				<text>{{item.roomType}}</text>
+				<text>{{item.maxArea}}㎡</text>
+				<text>{{item.orientation}}</text>
 			</view>
 			<view class="listContent3">
 				{{item.description}}
@@ -36,6 +36,8 @@
 		<view class="content3">
 			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/ced896aa-fd34-4637-a3d5-e1d02b174256.png" mode="" style="width: 16rpx;height: 28rpx;" />
 		</view>
+	</view>
+	<view class="blank">
 	</view>
   <bottom></bottom>
 	<view class="tag">

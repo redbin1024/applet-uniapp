@@ -56,7 +56,7 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-
+    this.topicInfo(this.data.topicId)
   },
 
   /**
@@ -157,7 +157,7 @@ Page({
     },
     dynamic(){
       wx.navigateTo({
-        url: '/packageA/pages/participateProject/participateProject?topicInfo='+JSON.stringify(this.data.topicInfo) ,
+        url: '/packageA/pages/participateProject/participateProject?topicInfo='+JSON.stringify(this.data.topicInfo)+'&topicId='+this.data.topicId ,
       })
     },
     topicBookmark(e){//话题收藏&订阅

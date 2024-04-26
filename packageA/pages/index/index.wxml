@@ -18,7 +18,7 @@
 				<!-- <view class="activity_1" bindtap="sign">
 					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/582864e5-555a-4c5a-9290-05665e3179d1.png" mode="" style="width: 118rpx;height: 118rpx;" />
 				</view> -->
-				<view class="activity_2">
+				<view class="activity_2" bindtap="sign">
 					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/ca4f3649-bea2-4acd-a4a9-6164eab57510.png" mode="" style="width: 118rpx;height: 118rpx;" />
 				</view>
 			</view>
@@ -99,7 +99,7 @@
 			<!--宝妈说-->
 			<view class="packageText">
 				<view class="packageText1">宝妈社区</view>
-				<view class="packageText2">
+				<view class="packageText2" bindtap="motherSpeak">
 					<view class="more">更多</view>
 					<view class="packageImg">
 						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png"></image>
