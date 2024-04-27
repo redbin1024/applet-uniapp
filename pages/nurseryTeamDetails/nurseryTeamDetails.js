@@ -95,8 +95,10 @@ Page({
 		let data={
       pageSize:1000,
       pageNum:1,
-			userId:userId
-		}
+    }
+    if (userId) {
+      data.userId=userId
+    }
 		axios.get(api.feedPostUserPage,data).then(res => {
 				if(res.data.code==200){
 				  left.setData({

@@ -74,7 +74,7 @@ Page({
   },
  
   // 上传图片
-  chooseImg: function (e) {
+  chooseImg: function (e) { 
 
     var that = this;
     var contentPhotos = this.data.contentPhotos;
@@ -135,7 +135,6 @@ Page({
               success: function (rests) {
                 wx.hideLoading()
                 let data = JSON.parse(rests.data).data.url
-                console.log(data);
                 let datas = that.data.pjimg
                 datas.push(data)
                 that.setData({
@@ -160,6 +159,7 @@ Page({
         that.setData({
           contentPhotos: contentPhotos
         });
+        console.log(that.data.pjimg);
       }
     });
   },
@@ -174,6 +174,7 @@ Page({
     },
     publish(){//发布
       let left=this
+      console.log(left.data.pjimg);
        if(left.data.content==''){
         wx.showToast({
           title: '请填写发布内容',

@@ -18,13 +18,27 @@ Page({
     index:'',
     sexList:['男','女'],
     pjimg: [],
+    avatars:''
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+    console.log(JSON.parse(options.userInfo));
+    if(options.userInfo){
+    let userInfo=JSON.parse(options.userInfo)
+    console.log(userInfo.avatar);
+    this.setData({
+    index:userInfo.sex,
+    sex:userInfo.sex==0?'男':'女',
+    tel:userInfo.tel,
+    nickname:userInfo.nickname,
+    birthDate:userInfo.birthDate,
+    dueDate:userInfo.dueDate,
+    avatar:userInfo.avatar
+    })
+  }
   },
 
   /**
@@ -129,7 +143,7 @@ Page({
       userId:user.userInfo.userId,
       tel:left.data.tel,
       nickname:left.data.nickname,
-      sex:left.data.sex,
+      sex:left.data.index,
       avatar:left.data.avatar,
       dueDate:left.data.dueDate,
       birthDate:left.data.birthDate,
@@ -239,7 +253,7 @@ Page({
 
         // 返回选定照片的本地文件路径列表，tempFilePath可以作为img标签的src属性显示图片
         that.setData({
-          avatar: that.data.pjimg[0]
+          avatar: tempFilePaths[0]
         });
       }
     });

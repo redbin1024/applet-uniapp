@@ -1,7 +1,7 @@
 <view class="mains">
 	<view class="prosonal">
       <view class="headContent">
-        <image src="{{userInfo.avatar}}" mode="" style="width:154rpx;height: 154rpx;border-radius: 100rpx;" bindtap="login" wx:if="{{userInfo}}"/>
+        <image src="{{userInfo.avatar}}" mode="" style="width:154rpx;height: 154rpx;border-radius: 100rpx;" bindtap="login" wx:if="{{userInfo}}" data-userinfo="{{userInfo}}"/>
         <image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/17/dd3c246ea2a44cb5a1309561858cec4cpng" mode="" style="width:154rpx;height: 154rpx;border-radius: 100rpx;" bindtap="login" wx:if="{{!userInfo}}"/>
         <view class="headTitle">
           <view class="headTitle1" wx:if="{{userInfo}}">{{userInfo.nickname}}</view>

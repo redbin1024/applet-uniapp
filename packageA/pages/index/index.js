@@ -1,5 +1,6 @@
 const axios = require('../../../utils/request.js');
 const api = require('../../../config/api.js');
+const point = require('../../../utils/basePoint.js');
 const app = getApp();
 const defaultAvatarUrl =
 	'https://mmbiz.qpic.cn/mmbiz/icTdbqWNOwNRna42FI242Lcia07jQodd2FJGIYQfG0LAJGFxM4FbnQP6yfMxBgJ0F3YRqJCJ1aPAK2dQagdusBZg/0'
@@ -187,8 +188,8 @@ Page({
 	mealList(){//查询月子餐列表 主页月子餐
 		let left=this
 		let data={
-			pageSize:1,
-			pageNum:100
+			pageSize:100,
+			pageNum:1
 		}
 		axios.get(api.mealList,data).then(res => {
 				if(res.data.code==200){
@@ -207,8 +208,8 @@ Page({
 	staffPage(){//查询护理团队列表
 		let left=this
 		let data={
-			pageSize:1,
-			pageNum:100,
+			pageSize:100,
+			pageNum:1,
 			auditStatus:1,
 			isShow:1
 		}
