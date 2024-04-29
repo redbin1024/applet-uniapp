@@ -1,5 +1,6 @@
 <view class="main">
-		<image src="{{suiteInfoList.suitePhotos[0]}}" mode=""  class="headImg" />
+		<!-- <image src="{{suiteInfoList.suitePhotos[0]}}" mode=""  class="headImg" /> -->
+		<video src="{{suiteInfoList.suiteVideos[0]}}" class="headImg" />
 	<view class="text">
 		{{suiteInfoList.roomName}}
 	</view>

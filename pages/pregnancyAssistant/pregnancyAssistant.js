@@ -95,7 +95,6 @@ Page({
   },
   gestationWeeks(){//获取当前用户预产期信息
     let left=this
- 
 		axios.get(api.gestationWeeks).then(res => {
 				if(res.data.code==200){
 				  left.setData({
@@ -120,10 +119,10 @@ Page({
   },
   clickTab(e){
     let index=e.currentTarget.dataset.index
-    console.log(e);
     this.setData({
       gestationWeek:index+1
     })
+    this.pregnancyTracker(index+1)
   },
   next(){
     wx.navigateBack({

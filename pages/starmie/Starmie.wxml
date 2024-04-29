@@ -32,12 +32,13 @@
 				</view>
 			</view> 
 			<!---->
-			<view class="content2" wx:for="{{reviewList}}" wx:key="index" bindtap="evaluateDetails" data-reviewid="{{item.reviewId}}">
+			<view class="content2" wx:for="{{reviewList}}" wx:key="index" >
 				<view class="content2_1">
 					<image src="{{item.photos[0]}}" mode="" style="width: 110rpx;height: 110rpx;" />
 				</view>
 				<view class="content2_2">
-					<view class="contentText">
+					<view bindtap="evaluateDetails" data-reviewid="{{item.reviewId}}">
+					<view class="contentText" >
 						<view>
 							<view class="contentText1">{{item.nickname}}</view>
 							<view class="contentText2" >
@@ -55,6 +56,7 @@
 					</view>
 					<view class="{{item.showFacility?'contentrText5':'contentrText4'}}" >
 						{{item.content}}
+					</view>
 					</view>
 					<view class="facility1" bindtap="logFacility" data-index="{{index}}">
 		<view class="text3">{{item.showFacility?'收起':'全文'}}</view>
