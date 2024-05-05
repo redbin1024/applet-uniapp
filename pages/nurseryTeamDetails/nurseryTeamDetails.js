@@ -7,6 +7,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    userId:'',
     staffInfoList:'',
     clubName:'',
     userPageList:[]
@@ -78,7 +79,8 @@ Page({
 		axios.get(api.staffInfo,data).then(res => {
 				if(res.data.code==200){
 				  left.setData({
-						staffInfoList:res.data.data,
+            staffInfoList:res.data.data,
+            userId:res.data.data.userId
           })
           left.feedPostUserPage(res.data.data.userId)//查询指定用户朋友圈列表
 				}else{
@@ -104,6 +106,50 @@ Page({
 				  left.setData({
 						userPageList:res.data.rows,
 					})
+				}else{
+					wx.showToast({
+						title:  res.data.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+  },
+  collect(e){//收藏
+    let left=this
+		let data={
+      postId:e.currentTarget.dataset.postid
+    }
+		axios.get(api.feedPostFavorite,data).then(res => {
+				if(res.data.code==200){
+          wx.showToast({
+						title:  '收藏成功',
+						icon: 'none',
+						duration: 2000//持续的时间
+          })
+          left.feedPostUserPage(left.data.userId)
+				}else{
+					wx.showToast({
+						title:  res.data.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+  },
+  like(e){//点赞
+    let left=this
+		let data={
+      postId:e.currentTarget.dataset.postid
+    }
+		axios.get(api.feedPostLikes,data).then(res => {
+				if(res.data.code==200){
+          // wx.showToast({
+					// 	title:  '点赞成功',
+					// 	icon: 'none',
+					// 	duration: 2000//持续的时间
+          // })
+          left.feedPostUserPage(left.data.userId)
 				}else{
 					wx.showToast({
 						title:  res.data.msg,

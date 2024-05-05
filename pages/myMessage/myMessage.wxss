@@ -80,7 +80,7 @@
 .head2 {
 	color: #AAAAAA;
 	font-size: 24rpx;
-	margin-top: 4rpx;
+	margin-top: 15rpx;
 }
 
 .content1 {
@@ -130,12 +130,12 @@
 .content1_8{
 	display: flex;
 	align-items: center;
+	margin-top: 20rpx;
 }
 .content1_9{
 	font-size: 28rpx;
 	color: #333333;
 	margin-left: 8rpx;
-	margin-top: 20rpx;
 }
 
 

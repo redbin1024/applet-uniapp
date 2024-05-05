@@ -66,16 +66,16 @@
 			<view class="discuss4">
 			</view>
 			<view class="discuss5">
-				<!-- <view class="discuss5_1">
+				<view class="discuss5_1">
 					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/118c00f3-3132-46c7-83b3-628a1a90e2db.png" mode="" style="width: 26rpx;height: 26rpx;" />
 					<view class="discuss5_2">分享({{item.likesCount}})</view>
-				</view> -->
-				<view class="discuss5_1">
-					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/bac59985-fa99-4d0a-a9bd-e216fd0635c4.png" mode="" style="width: 26rpx;height: 26rpx;" />
-					<view class="discuss5_2">评论({{item.commentsCount}})</view>
 				</view>
-				<view class="discuss5_1">
-					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/058cf0f5-7185-4671-961c-ee263c166795.png" mode="" style="width: 26rpx;height: 26rpx;" />
+				<view class="discuss5_1" bindtap="collect" data-postid="{{item.postId}}">
+					<image src="{{item.isFavorite?'http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/05/05/73e21909f2c54a718efdb850f4693263png':'http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/05/05/8092f4bf39c44b33820a1ae6e6d72885png'}}" mode="" style="width: 26rpx;height: 26rpx;" />
+					<view class="discuss5_2">收藏({{item.commentsCount}})</view>
+				</view>
+				<view class="discuss5_1" bindtap="like" data-postid="{{item.postId}}">
+					<image src="{{item.isLike?'http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/05/05/1d9402c5377b48388841219ca37b6299png':'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/058cf0f5-7185-4671-961c-ee263c166795.png'}}" mode="" style="width: 26rpx;height: 26rpx;" />
 					<view class="discuss5_2">点赞({{item.likesCount}})</view>
 				</view>
 			</view>

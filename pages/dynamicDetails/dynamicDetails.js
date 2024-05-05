@@ -1,6 +1,6 @@
 // packageA/pages/dynamic/dynamic.js
-const axios = require('../../../utils/request.js');
-const api = require('../../../config/api.js');
+const axios = require('../../utils/request.js');
+const api = require('../../config/api.js');
 Page({
 
   /**

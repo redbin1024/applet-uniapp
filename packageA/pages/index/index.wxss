@@ -498,7 +498,9 @@
   display: flex;
   margin-left: 50rpx;
 }
-
+.activity_2{
+  margin-top: 12rpx;
+}
 .activity_1 {
   margin-right: 16rpx;
 }

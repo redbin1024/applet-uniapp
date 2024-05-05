@@ -15,7 +15,10 @@
 	</view>
 	<view class="topic1Text3">
 		<view class="topicImg">
-			<image wx:for="{{topicInfo.userList}}" wx:key="index" src="{{item.avatar}}" class="topic1Text3topic1Text3" style='transform:translateX({{-index*15}}rpx)'></image>
+			<!-- <image wx:for="{{topicInfo.userList}}" wx:key="index" src="{{item.avatar}}" class="topic1Text3topic1Text3" style='transform:translateX({{-index*15}}rpx)'></image> -->
+			<view class="avatar-list-stacked">
+								<text wx:for="{{topicInfo.userList}}" wx:key="index" class="avatar" style="background: url({{item.avatar}}) center center;background-repeat:no-repeat;background-size: cover; background-position:0px 0px;  "></text>
+							</view>
 		<view class="topic1Text3_1 ">{{topicInfo.postNum}}人参与</view>
 		</view>
 		<view class="subscription" bindtap="topicBookmark" data-topicid="{{topicInfo.topicId}}">

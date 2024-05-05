@@ -279,7 +279,7 @@ Page({
 		axios.get(api.communityRecord,data).then(res => {
 				if(res.data.code==200){
 				  left.setData({
-						communityRecordList:res.data.rows?res.data.rows[0]:[],
+						communityRecordList:res.data.data.rows?res.data.data.rows[0]:[],
 					})
 				}else{
 					wx.showToast({
@@ -385,6 +385,7 @@ Page({
 			url: '/pages/signIn/signIn',
 		})
 	},
+
 	switchTab(e) {
 		console.log(e);
 		let that = this
@@ -444,6 +445,17 @@ Page({
 		wx.navigateTo({
 			url: '/pages/pregnancyAssistant/pregnancyAssistant',
 		})
+	},
+	hotTopic(e){
+	   let topicId=e.currentTarget.dataset.topicid
+    wx.navigateTo({
+      url: '/pages/topicDetails/topicDetails?topicId='+topicId,
+    })
+	},
+	monthlyDiet(){
+		wx.navigateTo({
+      url: '/pages/monthlyDiet/monthlyDiet',
+    })
 	},
 	/**
 	 * 用户头像

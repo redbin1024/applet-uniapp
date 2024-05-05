@@ -176,5 +176,19 @@ Page({
           wx.navigateTo({
             url: '/pages/irregularityDetails/irregularityDetails?deliveryId='+deliveryId+'&productType='+productType,
           })
-        }
+        },
+        previewImage: function (e) {  
+          var current=e.currentTarget.dataset.src;
+          var type=e.currentTarget.dataset.type;
+          console.log(e);
+          console.log(this.data.infoMerchantsList.certificateUrl[0]);
+          let url=[]
+          if(type==2){
+            url.push(current)
+          }
+          wx.previewImage({
+              current: current, // 当前显示图片的http链接
+              urls:type==1?this.data.infoMerchantsList.mealPhotos:url// 需要预览的图片http链接列表
+          })
+        } 
 })

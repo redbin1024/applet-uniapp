@@ -75,7 +75,7 @@ Page({
           duration: 2000//持续的时间
         })
         left.setData({
-          listData:res.data
+          listData:res.data.data
         })
       }else{
         wx.showToast({

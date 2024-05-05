@@ -39,7 +39,7 @@
 	<view class="headText4">
 		<view class="headText4_1">
 			<view class="headText4_3">
-				肩颈调理
+				{{postpartumRecoveryList.projectName}}
 			</view>
 			<view class="headText4_2">
 				<view>
@@ -48,7 +48,7 @@
 				<view class="fgx">
 				</view>
 				<view>
-					30分钟
+					{{postpartumRecoveryList.singleDuration}}分钟
 				</view>
 			</view>
 		</view>
@@ -58,7 +58,7 @@
 					服务分类
 				</view>
 				<view class="headText4_5_2">
-					{{item.serviceCategory}}
+					{{postpartumRecoveryList.serviceCategory}}
 				</view>
 			</view>
 			<view class="headText4_5">
@@ -66,7 +66,7 @@
 					服务次数
 				</view>
 				<view class="headText4_5_2">
-					{{item.serviceCount}}次
+					{{postpartumRecoveryList.serviceCount}}次
 				</view>
 			</view>
 			<view class="headText4_5">
@@ -74,7 +74,7 @@
 					单次时长
 				</view>
 				<view class="headText4_5_2">
-					{{item.singleDuration}}分钟
+					{{postpartumRecoveryList.singleDuration}}分钟
 				</view>
 			</view>
 			<!-- <view class="headText4_5">
@@ -90,7 +90,7 @@
 					服务功效
 				</view>
 				<view class="headText4_5_2">
-					{{item.serviceEffect}}
+					{{postpartumRecoveryList.serviceEffect}}
 				</view>
 			</view>
 			<!-- <view class="headText4_5">
@@ -103,10 +103,10 @@
 			</view> -->
 		</view>
 		<view class="headText5">
-	   <text class="headText5_1">服务方式：</text>	<text class="headText5_2">{{item.serviceMode}}</text>	
+	   <text class="headText5_1">服务方式：</text>	<text class="headText5_2">{{postpartumRecoveryList.serviceMode}}</text>	
 		</view>
 		<view class="headText7">
-	   <text class="headText7_1">总价</text>	<text class="headText7_2">{{item.price}}元</text>	
+	   <text class="headText7_1">总价</text>	<text class="headText7_2">{{postpartumRecoveryList.price}}元</text>	
 		</view>
 		<view class="headText6">
 		</view>

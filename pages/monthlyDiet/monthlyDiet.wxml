@@ -5,7 +5,7 @@
 			<swiper bindchange="monitorCurrent" indicator-dots="{{false}}" circular="true" indicator-color="white" indicator-active-color="orange" current="{{current}}" autoplay="{{autoplay}}" style="height: 342rpx;">
 				<block wx:for="{{infoMerchantsList.mealPhotos}}" wx:key="*this">
 					<swiper-item>
-						<image src="{{item}}" mode="" style="width:100%;height: 342rpx;" />
+						<image src="{{item}}" mode="" style="width:100%;height: 342rpx;" bindtap="previewImage" data-type="1" data-src="{{item}}"/>
 					</swiper-item>
 				</block>
 			</swiper>
@@ -28,7 +28,7 @@
 				</view>
 				 <view class="tabList">
 					 <view class="tabList1" wx:for="{{itemList}}" wx:key="index"> 
-						 <image src="{{item.photos[0]}}" mode="" style="width: 316rpx;height: 316rpx;"/>
+						 <image src="{{item.photos[0]}}" mode="" style="width: 316rpx;height: 316rpx;border-radius: 20rpx;"/>
 						 <view class="tabList1_1">
 							{{item.dishName}}
 						 </view>
@@ -81,7 +81,7 @@
 		<view class="contentTabs">
 			<view class="contentTab1">
 				<view class="headImg" id="headImg">
-					<image src="{{infoMerchantsList.certificateUrl[0]}}" mode="" />
+					<image src="{{infoMerchantsList.certificateUrl[0]}}" mode="" data-type="2"  bindtap="previewImage" data-src="{{infoMerchantsList.certificateUrl[0]}}"/>
 				</view>
 			</view>
 		</view>

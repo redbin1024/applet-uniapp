@@ -77,7 +77,8 @@
     "pages/newMonthlyDietDetails/newMonthlyDietDetails",
     "pages/newClubhouseFacilities/newClubhouseFacilities",
     "pages/newMobileMatron/newMobileMatron",
-    "components/base/base"
+    "components/base/base",
+    "pages/cs/cs"
   ],
   "window": {
     "backgroundTextStyle": "light",

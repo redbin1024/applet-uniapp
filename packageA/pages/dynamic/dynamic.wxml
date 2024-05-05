@@ -1,6 +1,6 @@
 <view class="main">
 	<view class="mains">
-		<view class="dynamicTitle" bindtap="details" wx:for="{{postPageList}}" wx:key="index" data-postid="{{item.postId}}">
+		<view class="dynamicTitle"  wx:for="{{postPageList}}" wx:key="index" >
 			<view>
 				<image src="http://47.106.72.143:9000/tools/files/1746797585579446273/download" mode="" style="width: 84rpx;height: 84rpx;" />
 			</view>
@@ -8,7 +8,7 @@
 				<view class="dynamicTitle1_1">
 					{{item.nickname}}
 				</view>
-				<view class="dynamicTitle1_2">
+				<view class="dynamicTitle1_2" bindtap="details" data-postid="{{item.postId}}">
 				{{item.content}}
 				</view>
 				<!-- 图片和视频 -->
