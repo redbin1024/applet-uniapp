@@ -7,6 +7,8 @@ Page({
    * 页面的初始数据
    */
   data: {
+    previewMealPhotos:[],
+    mealPhotos:[],    
     category:'早餐',//菜品类别
     infoMerchantsList:'',//查询月子膳食信息
     itemList:[],//查询菜品列表
@@ -134,9 +136,32 @@ Page({
 		let left=this
 		axios.get(api.infoMerchants).then(res => {
 				if(res.data.code==200){
-				  left.setData({
-						infoMerchantsList:res.data.data,
-					})
+			
+          let mealPhotos=[]
+          let previewMealPhotos=[]
+          res.data.data.videos.forEach(item=>{
+            mealPhotos.push({
+              type:0,
+              url:item
+            })
+          })
+          res.data.data.mealPhotos.forEach(item=>{
+            mealPhotos.push({
+              type:1,
+              url:item
+            })
+          })
+          res.data.data.videos.forEach(item=>{
+            previewMealPhotos.push(item)
+          })
+          res.data.data.mealPhotos.forEach(item=>{
+            previewMealPhotos.push(item)
+          })
+          left.setData({
+            infoMerchantsList:res.data.data,
+            mealPhotos:mealPhotos,
+            previewMealPhotos:previewMealPhotos
+          })
 				}else{
 					wx.showToast({
 						title:  res.data.msg,
@@ -180,15 +205,19 @@ Page({
         previewImage: function (e) {  
           var current=e.currentTarget.dataset.src;
           var type=e.currentTarget.dataset.type;
-          console.log(e);
-          console.log(this.data.infoMerchantsList.certificateUrl[0]);
-          let url=[]
-          if(type==2){
-            url.push(current)
+          var differentiate=e.currentTarget.dataset.differentiate
+          if(differentiate==1){
+            let url=[]
+            if(type==2){
+              url.push(current)
+            }
+            wx.previewImage({
+                current: current, // 当前显示图片的http链接
+                urls:type==1?this.data.previewMealPhotos:url// 需要预览的图片http链接列表
+            })
+          }else if(differentiate==2){
+
           }
-          wx.previewImage({
-              current: current, // 当前显示图片的http链接
-              urls:type==1?this.data.infoMerchantsList.mealPhotos:url// 需要预览的图片http链接列表
-          })
+        
         } 
 })

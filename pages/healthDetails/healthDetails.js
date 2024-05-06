@@ -8,7 +8,8 @@ Page({
    */
   data: {
     mobileNannyInfoList:'',
-    clubName:''
+    clubName:'',
+    nursePhotoUrl:[]
   },
 
   /**
@@ -76,8 +77,11 @@ Page({
     }
 		axios.get(api.mobileNannyInfo,data).then(res => {
 				if(res.data.code==200){
+          let nursePhotoUrl=[]
+          nursePhotoUrl.push(res.data.data.nursePhotoUrl[0])
 				  left.setData({
-						mobileNannyInfoList:res.data.data,
+            mobileNannyInfoList:res.data.data,
+            nursePhotoUrl:nursePhotoUrl
 					})
 				}else{
 					wx.showToast({
@@ -88,4 +92,12 @@ Page({
 				}
 		})
   },
+  previewImage: function (e) {  
+    var current=e.currentTarget.dataset.src;
+    wx.previewImage({
+      current: current, // 当前显示图片的http链接
+      urls:this.data.nursePhotoUrl// 需要预览的图片http链接列表
+  })
+  
+  } 
 })

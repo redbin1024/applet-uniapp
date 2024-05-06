@@ -63,7 +63,8 @@
 		<image src="{{item.showFacility?'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240127/80aa2ca5-069f-477b-91a0-de6f9da90750.png':'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/80019de2-4c63-462a-8b0d-ce652c8004c6.png'}}" mode="" style="width: 24rpx; height: 12rpx;" class="facilityImg" />
 	</view>
 					<view>
-						<image src="{{e}}" mode="" style="width: 180rpx;height: 180rpx;margin-right: 8rpx;" wx:for="{{item.photos}}"  wx:for-index="j" wx:for-item="e" wx:key="j"/>
+						<video src="{{item.videos[0]}}" class="discuss3_1" wx:if="{{item.videos[0]}}"/>
+						<image src="{{e}}" bindtap="previewImage" data-src="{{e}}" data-url="{{item.photos}}" mode="" style="width: 180rpx;height: 180rpx;margin-right: 8rpx;" wx:for="{{item.photos}}"  wx:for-index="j" wx:for-item="e" wx:key="j"/>
 					</view>
 				</view>
 			</view>

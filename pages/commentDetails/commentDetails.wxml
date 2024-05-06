@@ -32,7 +32,8 @@
 		<text class="discuss2_2">{{communityInfo.content}}</text>
 	</view>
 	<view class="discuss3">
-		<image src="{{res}}" mode="" class="discuss3_1" wx:for="{{communityInfo.imageUrl}}" wx:for-item="res" wx:for-index="i" wx:key="i"/>
+		<video src="{{item.videos[0]}}" class="discuss3_1" wx:if="{{item.videos[0]}}"/>
+		<image src="{{res}}" mode="" class="discuss3_1" bindtap="previewImage" data-src="{{res}}" data-url="{{communityInfo.imageUrl}}" wx:for="{{communityInfo.imageUrl}}" wx:for-item="res" wx:for-index="i" wx:key="i"/>
 	</view>
 	<view class="comment">
 		<view class="commentTitle">

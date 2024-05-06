@@ -80,13 +80,14 @@
 							<view class="discussTitle">收藏</view>
 						</view>
 					</view>
-					<view bindtap="comment" data-postid="{{item.postId}}">
-						<view class="discuss2">
+					<view >
+						<view class="discuss2" bindtap="comment" data-postid="{{item.postId}}">
 							<text class="discuss2_1">#{{ittem.topicName}} </text>
 							<text class="discuss2_2">{{item.content}}</text>
 						</view>
 						<view class="discuss3">
-							<image src="{{res}}" mode="" class="discuss3_1" wx:for="{{item.imageUrl}}" wx:for-item="res" wx:for-index="i" wx:key="i" />
+						 <video src="{{item.videos[0]}}" class="discuss3_1" wx:if="{{item.videos[0]}}"/>
+							<image src="{{res}}" bindtap="previewImage" data-src="{{res}}" data-url="{{item.imageUrl}}" mode="" class="discuss3_1" wx:for="{{item.imageUrl}}" wx:for-item="res" wx:for-index="i" wx:key="i" />
 						</view>
 					</view>
 
@@ -159,10 +160,11 @@
 
 				</view>
 				<view class="mother2">
-					{{ittem.content}}
+					{{item.content}}
 				</view>
 				<view class="motherImgs">
-					<image src="{{res}}" mode="" wx:for="{{item.contentPhotos}}" wx:for-item="res" wx:for-index="i" wx:key="i" />
+					<video src="{{item.videos[0]}}" class="discuss3_1" wx:if="{{item.videos[0]}}"/>
+					<image src="{{res}}" mode="" wx:for="{{item.contentPhotos}}" wx:for-item="res" wx:for-index="i" wx:key="i" bindtap="previewImage" data-src="{{res}}" data-url="{{item.contentPhotos}}" />
 				</view>
 				<view class="comment1">
 					<view class="comment2" wx:for="{{item.comments}}" wx:for-item="e" wx:for-index="j" wx:key="j">

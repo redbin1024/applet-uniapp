@@ -1260,6 +1260,13 @@
           "query": "topicId=1783815859954880514",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/suiteDetails/suiteDetails",
+          "query": "suiteId=57",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

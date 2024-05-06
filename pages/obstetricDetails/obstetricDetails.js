@@ -7,7 +7,8 @@ Page({
    * 页面的初始数据
    */
   data: {
-    postpartumRecoveryList:''
+    postpartumRecoveryList:'',
+    displayPhotos:[]
   },
 
   /**
@@ -72,8 +73,11 @@ Page({
 		}
 		axios.get(api.postpartumRecoveryInfo,data).then(res => {
 				if(res.data.code==200){
+          let displayPhotos=[]
+          displayPhotos.push(res.data.data.displayPhotos[0])
 				  left.setData({
-						postpartumRecoveryList:res.data.data,
+            postpartumRecoveryList:res.data.data,
+            displayPhotos:displayPhotos
           })
 				}else{
 					wx.showToast({
@@ -84,4 +88,12 @@ Page({
 				}
 		})
   },
+  previewImage: function (e) {  
+    var current=e.currentTarget.dataset.src;
+    wx.previewImage({
+      current: current, // 当前显示图片的http链接
+      urls:this.data.displayPhotos// 需要预览的图片http链接列表
+  })
+  
+  } 
 })

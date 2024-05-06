@@ -7,7 +7,8 @@ Page({
    * 页面的初始数据
    */
   data: {
-    suiteInfoList:''
+    suiteInfoList:'',
+    suitePhotos:[]
   },
 
   /**
@@ -72,9 +73,13 @@ Page({
 		}
 		axios.get(api.suiteInfo,data).then(res => {
 				if(res.data.code==200){
-				  left.setData({
-						suiteInfoList:res.data.data,
-					})
+				
+          let suitePhotos=[]
+            suitePhotos.push(res.data.data.suitePhotos[0])
+          left.setData({
+            suiteInfoList:res.data.data,
+            suitePhotos:suitePhotos
+          })
 				}else{
 					wx.showToast({
 						title:  res.data.msg,
@@ -83,5 +88,13 @@ Page({
 					})
 				}
 		})
-	},
+  },
+  previewImage: function (e) {  
+    var current=e.currentTarget.dataset.src;
+    wx.previewImage({
+      current: current, // 当前显示图片的http链接
+      urls:this.data.suitePhotos// 需要预览的图片http链接列表
+  })
+  
+  } 
 })

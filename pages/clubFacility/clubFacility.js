@@ -49,7 +49,8 @@ swichNav:function(e){
   if(this.data.currentTaB==cur){return false;}
   else{
       this.setData({
-          currentTab:cur
+          currentTab:cur,
+          current:0
       })
   }
 },
@@ -153,6 +154,8 @@ onLoad: function() {
       let left=this
       axios.get(api.facilitiesList).then(res => {
           if(res.data.code==200){
+            let slideshow=[]
+            let data=res.data.data
             left.setData({
               facilitiesList:res.data.data,
             })
@@ -165,4 +168,13 @@ onLoad: function() {
           }
       })
     },
+    previewImage: function (e) {  
+      var current=e.currentTarget.dataset.src;
+      var url=e.currentTarget.dataset.url;
+      wx.previewImage({
+        current: current, // 当前显示图片的http链接
+        urls:url// 需要预览的图片http链接列表
+    })
+    
+    } 
 })

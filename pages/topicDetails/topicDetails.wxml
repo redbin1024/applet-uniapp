@@ -55,13 +55,14 @@
 					<view class="discussTitle">收藏</view>
 				</view>
 			</view>
-			<view bindtap="comment" data-postid="{{item.postId}}">
-			<view class="discuss2">
+			<view >
+			<view class="discuss2" bindtap="comment" data-postid="{{item.postId}}">
 				<text class="discuss2_1">#{{item.topicName}} </text>
 				<text class="discuss2_2">{{item.content}}</text>
 			</view>
 			<view class="discuss3">
-				<image src="{{res}}" mode="" class="discuss3_1" wx:for="{{item.imageUrl}}" wx:for-item="res" wx:for-index="i" wx:key="i"/>
+				<video src="{{item.videos[0]}}" class="discuss3_1" wx:if="{{item.videos[0]}}"/>
+				<image src="{{res}}" mode="" class="discuss3_1" bindtap="previewImage" data-src="{{res}}" data-url="{{item.imageUrl}}" wx:for="{{item.imageUrl}}" wx:for-item="res" wx:for-index="i" wx:key="i"/>
 			</view>
 		</view>
 		</view>

@@ -1,6 +1,6 @@
 <view class="main">
-		<!-- <image src="{{suiteInfoList.suitePhotos[0]}}" mode=""  class="headImg" /> -->
-		<video src="{{suiteInfoList.suiteVideos[0]}}" class="headImg" />
+		<image src="{{suiteInfoList.suitePhotos[0]}}" mode="" bindtap="previewImage" data-src="{{suiteInfoList.suitePhotos[0]}}"  class="headImg" wx:if="{{!suiteInfoList.suiteVideos[0]}}"/>
+		<video src="{{suiteInfoList.suiteVideos[0]}}" class="headImg"  wx:if="{{suiteInfoList.suiteVideos[0]}}"/>
 	<view class="text">
 		{{suiteInfoList.roomName}}
 	</view>

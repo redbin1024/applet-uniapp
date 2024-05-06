@@ -121,7 +121,7 @@
 .dots {
   position: absolute;
   right: 20rpx;
-  bottom: 20rpx;
+  bottom:60rpx;
   width: 70rpx;
   height: 35rpx;
   line-height: 35rpx;

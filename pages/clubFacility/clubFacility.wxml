@@ -14,7 +14,7 @@
 									<swiper bindchange="monitorCurrent" indicator-dots="{{false}}" circular="true" indicator-color="white" indicator-active-color="orange" current="{{current}}" autoplay="{{autoplay}}">
 										<block wx:for="{{item.facilityPhotos}}" wx:key="*this" wx:for-item="res">
 											<swiper-item>
-												<image src="{{res}}" mode="" style="width: 100%;height: 478rpx;"/>
+												<image src="{{res}}" bindtap="previewImage" data-src="{{res}}" data-url="{{item.facilityPhotos}}" mode="" style="width: 100%;height: 478rpx;"/>
 											</swiper-item>
 										</block>
 									</swiper>

@@ -33,7 +33,8 @@
 	</view> -->
 
 	<view class="img">
-		<image src="{{mobileNannyInfoList.nursePhotoUrl[0]}}" mode="" style="width: 100%;height: 414rpx;" />
+		<image src="{{mobileNannyInfoList.nursePhotoUrl[0]}}" mode="" style="width: 100%;height: 414rpx;"  bindtap="previewImage" data-src="{{mobileNannyInfoList.nursePhotoUrl[0]}}"  wx:if="{{!mobileNannyInfoList.videos[0]}}"/>
+		<video src="{{mobileNannyInfoList.videos[0]}}" style="width: 100%;height: 414rpx;"  wx:if="{{mobileNannyInfoList.videos[0]}}"/>
 	</view>
 	<view class="title5">
 		{{mobileNannyInfoList.packageName}}

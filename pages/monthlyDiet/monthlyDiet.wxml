@@ -3,14 +3,15 @@
 		<view class="parent">
 			<!-- 轮播图 -->
 			<swiper bindchange="monitorCurrent" indicator-dots="{{false}}" circular="true" indicator-color="white" indicator-active-color="orange" current="{{current}}" autoplay="{{autoplay}}" style="height: 342rpx;">
-				<block wx:for="{{infoMerchantsList.mealPhotos}}" wx:key="*this">
+				<block wx:for="{{mealPhotos}}" wx:key="*this">
 					<swiper-item>
-						<image src="{{item}}" mode="" style="width:100%;height: 342rpx;" bindtap="previewImage" data-type="1" data-src="{{item}}"/>
+						<image src="{{item.url}}" mode="" style="width:100%;height: 342rpx;" bindtap="previewImage" data-type="1" data-differentiate="1" data-src="{{item.url}}" wx:if="{{item.type==1}}"/>
+						<video style="width:100%;height: 342rpx;" src="{{item.url}}" bindtap="previewImage" data-type="1" data-differentiate="2"  data-src="{{item.url}}" wx:if="{{item.type==0}}"></video>
 					</swiper-item>
 				</block>
 			</swiper>
 			<!-- 自定义轮播图进度点 -->
-			<view class="dots">{{current+1}}/{{infoMerchantsList.mealPhotos.length}}</view>
+			<view class="dots">{{current+1}}/{{mealPhotos.length}}</view>
 		</view>
 		<view class="title">
 			月子膳食
