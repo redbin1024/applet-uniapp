@@ -1267,6 +1267,27 @@
           "query": "suiteId=57",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/cs/cs",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packageA/pages/participateProject/participateProject",
+          "query": "topicInfo=%7B%22topicId%22%3A%221783815859954880514%22%2C%22topicName%22%3A%22%E5%85%B3%E4%BA%8E%E4%BA%A7%E5%90%8E%E6%8A%91%E9%83%81%E4%BD%A0%E4%BB%AC%E6%80%8E%E4%B9%88%22%2C%22topicPhotos%22%3A%5B%22http%3A%2F%2Faiermuying.oss-cn-shenzhen.aliyuncs.com%2F2024%2F04%2F26%2F63b33b59b7fb4dd0ae3130c0aaedde66png%22%5D%2C%22topicStartTime%22%3A%222024-04-01%2000%3A00%3A00%22%2C%22topicEndTime%22%3A%222025-04-05%2000%3A00%3A00%22%2C%22onlineStartTime%22%3A%222024-04-26%2000%3A00%3A00%22%2C%22onlineEndTime%22%3A%222025-05-02%2000%3A00%3A00%22%2C%22onlineStatus%22%3Atrue%2C%22topicStatus%22%3A%221%22%2C%22userList%22%3A%5B%7B%22tenantId%22%3A%22000000%22%2C%22userId%22%3A%221783064418823241730%22%2C%22unionid%22%3Anull%2C%22openid%22%3A%22oSsXE6yrkYgm9bVCncnGlzztomwQ%22%2C%22utype%22%3A%221%22%2C%22tel%22%3A%2218634141309%22%2C%22nickname%22%3A%22cxxx%22%2C%22sex%22%3A%221%22%2C%22avatar%22%3A%22http%3A%2F%2Faiermuying.oss-cn-shenzhen.aliyuncs.com%2F2024%2F05%2F05%2F1f425bf014514217b6dfbe9bfb1ca6eapng%22%2C%22city%22%3Anull%2C%22address%22%3Anull%2C%22lastLoginTime%22%3A%222024-04-24%2009%3A24%3A20%22%2C%22rolePermission%22%3Anull%2C%22dueDate%22%3A%222024-10-23%2016%3A00%3A00%22%2C%22birthDate%22%3A%222002-04-23%2016%3A00%3A00%22%7D%5D%2C%22bookmarkNum%22%3A1%2C%22postNum%22%3A6%2C%22topicDescription%22%3A%22%E8%BF%99%E6%98%AF%E4%B8%80%E6%9D%A1%E8%AF%9D%E9%A2%98%E7%AE%80%E4%BB%8B%22%2C%22createTime%22%3A%222024-04-26%2011%3A10%3A17%22%2C%22updateTime%22%3A%222024-05-05%2009%3A20%3A07%22%7D&topicId=1783815859954880514",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/clientEnd/dynamics/dynamics",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

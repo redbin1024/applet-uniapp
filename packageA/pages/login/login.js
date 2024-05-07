@@ -25,7 +25,6 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    console.log(JSON.parse(options.userInfo));
     if(options.userInfo){
     let userInfo=JSON.parse(options.userInfo)
     console.log(userInfo.avatar);

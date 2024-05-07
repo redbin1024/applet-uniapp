@@ -1,18 +1,35 @@
+const api = require('../config/api.js');
+const axios = require('../utils/request.js');
 function basePoint(data) {
-		wx.request({
-			url: 'https://admin.aiermuying.wdxdt.top/api/mp/club/home',
-			data: data,
-			method: 'get',
-			success: function (res) {
-				console.log(data);
-				wx.hideLoading()
-				if (res.statusCode == 200) {
-			   console.log('1111111');
-				}
-			},
-		})
+	let left=this
+	axios.post(api.reportStart,data).then(res => {
+			if(res.data.code==200){
+			  wx.setStorageSync('eventId', res.data.data)
+			}else{
+				wx.showToast({
+					title:  res.data.msg,
+					icon: 'none',
+					duration: 2000//持续的时间
+				})
+			}
+	})
+}
+function reportEnd(data) {
+	let left=this
+	axios.post(api.reportEnd,data).then(res => {
+			if(res.data.code==200){
+			
+			}else{
+				wx.showToast({
+					title:  res.data.msg,
+					icon: 'none',
+					duration: 2000//持续的时间
+				})
+			}
+	})
 }
 
 module.exports = {
-	basePoint
+	basePoint,
+	reportEnd
 }

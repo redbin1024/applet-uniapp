@@ -1,6 +1,7 @@
 // pages/maternitySuite/maternitySuite.js
 const axios = require('../../utils/request.js');
 const api = require('../../config/api.js');
+const point = require('../../utils/basePoint.js');
 Page({
 
   /** 
@@ -44,6 +45,14 @@ Page({
         })
       },
     })
+    var newDateTime = Date.parse(new Date())
+    let data={
+     eventType:'PAGE_VIEW',
+     pageUrl:'pages/maternitySuite/maternitySuite',
+     module:'room',
+     eventTime:newDateTime
+    }
+    point.basePoint(data)
   },
 
   /**
@@ -58,6 +67,7 @@ Page({
    */
   onShow() {
    this.suitePage()//查询月子套房列表
+
   }, 
 
   /**
@@ -71,7 +81,12 @@ Page({
    * 生命周期函数--监听页面卸载
    */
   onUnload() {
-
+    var newDateTime = Date.parse(new Date())
+    let data={
+      eventId:wx.getStorageSync('eventId'),
+      leaveTime:newDateTime
+    }
+    point.reportEnd(data)
   },
 
   /**

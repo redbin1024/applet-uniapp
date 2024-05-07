@@ -7,6 +7,9 @@ Page({
    * 页面的初始数据
    */
   data: {
+    videosShow:true,
+    photosShow:true,
+ videos:[],
     content:'',//动态内容
     contentPhotos:[],//动态图片
  pjimg: [],
@@ -67,12 +70,29 @@ Page({
   onShareAppMessage() {
 
   },
- 
+  uploadVideo(){
+    let left=this
+    wx.chooseMedia({
+      count: 9,
+      mediaType: ['image','video'],
+      sourceType: ['album', 'camera'],
+      maxDuration: 30,
+      camera: 'back',
+      success(res) {
+        let videos=[]
+        videos.push(res.tempFiles[0].tempFilePath)
+        left.setData({
+          videos:videos,
+          photosShow:false
+        })
+      }
+    })
+  },
   // 上传图片
   chooseImg: function (e) {
     var that = this;
     var contentPhotos = this.data.contentPhotos;
-    if (contentPhotos.length >= 30) {
+    if (contentPhotos.length >= 6) {
       this.setData({
         lenMore: 1
       });
@@ -83,7 +103,7 @@ Page({
       }, 2500);
       wx.showToast({
         icon: 'none',
-        title: '最多上传30张图片',
+        title: '最多上传6张图片',
       })
       return false;
     }
@@ -106,7 +126,7 @@ Page({
 
         }
         for (var i = 0; i < tempFilePaths.length; i++) {
-          if (contentPhotos.length >= 30) {
+          if (contentPhotos.length >= 6) {
             that.setData({
               contentPhotos: contentPhotos
             });
@@ -135,6 +155,7 @@ Page({
                 that.setData({
                   pjimg: datas
                 })
+        console.log(that.data.pjimg);
                 picNum--;
                 if (picNum == 0) {
                   setTimeout(function () {
@@ -152,16 +173,37 @@ Page({
         // 返回选定照片的本地文件路径列表，tempFilePath可以作为img标签的src属性显示图片
 
         that.setData({
-          contentPhotos: contentPhotos
+          contentPhotos: contentPhotos,
+          videosShow:false
         });
       }
     });
+  },
+  deleteImgs(e){//删除视频
+    var videos = this.data.videos;
+    var index = e.currentTarget.dataset.index;
+    videos.splice(index, 1);
+    if(videos.length==0){
+      this.setData({
+        photosShow:true,
+        videosShow:true,
+      　　})
+    }
+    this.setData({
+      videos: videos,
+    　　})
   },
     // 删除图片
     deleteImg: function (e) {
       var contentPhotos = this.data.contentPhotos;
       var index = e.currentTarget.dataset.index;
       contentPhotos.splice(index, 1);
+      if(contentPhotos.length==0){
+        this.setData({
+          photosShow:true,
+          videosShow:true,
+        　　})
+      }
       this.setData({
         contentPhotos: contentPhotos,
       　　})
@@ -182,6 +224,9 @@ Page({
        if(left.data.pjimg.length>0){
          data.contentPhotos=left.data.pjimg
        }
+       if(left.data.videos.length>0){
+        data.videos=left.data.videos
+      }
        axios.put(api.feedPostAdd,data).then(res => {
         if(res.data.code==200){
           wx.showToast({
@@ -212,5 +257,14 @@ Page({
       wx.navigateBack({
         delta: 1
       })
-    }
+    },
+    previewImage: function (e) {  
+      var current=e.currentTarget.dataset.src;
+      var url=e.currentTarget.dataset.url;
+      wx.previewImage({
+        current: current, // 当前显示图片的http链接
+        urls:url// 需要预览的图片http链接列表
+    })
+    
+    } 
 })

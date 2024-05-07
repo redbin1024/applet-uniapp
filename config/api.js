@@ -68,6 +68,8 @@ module.exports = {
   userPhone: baseUrl + 'mp/user/phone',//获取用户绑定手机号信息
   userUpdateInfo: baseUrl + 'mp/user/update_info',//更新微信用户信息
 
+  reportStart: baseUrl + 'mp/event_tracking/report_start',//开始事件上报
+  reportEnd: baseUrl + 'mp/event_tracking/report_end',//结束事件上报
 
   //客户端
   feedPostAdd: baseUrl + 'mp/feed_post/add',// 动态发布

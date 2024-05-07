@@ -18,9 +18,9 @@
 						<view>
 							{{item.nickname}}
 						</view>
-						<view class="head1_2">
+						<view class="head1_2" wx:if="{{item.staffPost}}">
 							<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/5b82ebb2-4d5c-43ae-83b8-f4621e4f3336.png" mode="" style="width: 40rpx;height: 34rpx;" class="head1Img" />
-							<view class="head1_3">高级育婴师</view>
+							<view class="head1_3">{{item.staffPost}}</view>
 						</view>
 					</view>
 					<view class="dynamicTitle1_2">

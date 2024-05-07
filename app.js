@@ -4,7 +4,6 @@ const axios = require('./utils/request.js');
 App({
 	onLoad(){
 		this.getUserInfo(0, (userInfo, isLogin) => {
-
 		});
 	},
 	onLaunch() {
@@ -71,13 +70,17 @@ App({
 									that.clubInfo()
 									wx.setStorageSync('token',response.data.data.access_token)
 									wx.setStorageSync('user',response.data.data)
+									wx.navigateTo({
+										url: '/packageA/pages/login/login',
+									})
+									console.log('1111111111111');
 								}
 								if(response.data.code==200){
 									that.clubName()
 									that.clubInfo()
 									wx.setStorageSync('token',response.data.data.access_token)
 									wx.setStorageSync('user',response.data.data)
-									let rolePermission=response.data.data.userInfo.rolePermission
+									// let rolePermission=response.data.data.userInfo.rolePermission
 									// if(rolePermission.indexOf('STAFF')!=-1){
 									// 	wx.navigateTo({
 									// 		url: '/pages/serverSide/dynamic/dynamic',
