@@ -73,17 +73,30 @@
 }
 
 .contentTitle1 {
+
+}
+.contentTitle1_1{
+	background: #AAAAAA;
 	position: absolute;
 	right: 0;
 	top: 0;
-	background: #0BBD71;
 	color: #ffffff;
 	font-size: 28rpx;
 	padding: 14rpx 36rpx;
 	border-bottom-left-radius: 45rpx;
 	border-top-right-radius: 20rpx;
 }
-
+.contentTitle1_2{
+	background: #0BBD71;
+	position: absolute;
+	right: 0;
+	top: 0;
+	color: #ffffff;
+	font-size: 28rpx;
+	padding: 14rpx 36rpx;
+	border-bottom-left-radius: 45rpx;
+	border-top-right-radius: 20rpx;
+}
 .fgx {
 	background: #EBEBEB;
 	height: 1rpx;
@@ -99,6 +112,7 @@
 .contentTitle6 {
 	display: flex;
 	font-size: 28rpx;
+	align-items: center;
 }
 .contentTitle10{
 	margin-left: 20rpx;
@@ -177,4 +191,7 @@ canvas {
 .text-active{
 	color: #3b86eb;
 	text-align: center;
+}
+.blank{
+	height: 150rpx;
 }

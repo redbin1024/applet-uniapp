@@ -235,7 +235,7 @@
 	 height: 66rpx;
 	 text-align: center;
 	 line-height: 66rpx;
-	 background: #7E6DFC;
+	 background:#3F6FFF;
 	 border-radius: 56rpx;
 	 color: #ffffff;
 	 font-size: 32rpx;

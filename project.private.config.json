@@ -1288,6 +1288,20 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/management/index/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/management/dynamic/dynamic",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

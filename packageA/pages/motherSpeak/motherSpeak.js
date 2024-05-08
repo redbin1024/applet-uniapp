@@ -398,6 +398,7 @@ Page({
 		})
   },
   previewImage: function (e) {  
+    console.log(e);
     var current=e.currentTarget.dataset.src;
     var url=e.currentTarget.dataset.url;
     wx.previewImage({

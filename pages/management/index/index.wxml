@@ -15,8 +15,8 @@
 	<view class="content">
 		<view class="content1" wx:for="{{listData}}" wx:key="index" bindtap="next" data-roomid="{{item.roomId}}">
 			<view class="contentTitle1">
-				<text wx:if="{{item.occupancyStatus==0}}">未入住</text>
-				<text wx:if="{{item.occupancyStatus==2}}">已入住</text>
+				<text wx:if="{{item.occupancyStatus==0}}" class="contentTitle1_1">未入住</text>
+				<text wx:if="{{item.occupancyStatus==2}}" class="contentTitle1_2">已入住</text>
 			</view>
 			<view class="contentTitle">
 				{{item.staffName}}
@@ -50,6 +50,8 @@
 			</view>
 		</view>
 	</view>
+	<view class="blank">
+</view>
 </view>
 <view class="cu-bar tabbar bg-white">
   <block wx:for="{{list}}" wx:key="{{item.pagePath}}">

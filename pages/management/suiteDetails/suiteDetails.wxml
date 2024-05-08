@@ -88,7 +88,7 @@
 									<view class="head1_3">{{item.staffPost}}</view>
 								</view>
 								<view class="head1_4" wx:if="{{item.staffPost==null}}">
-									宝妈
+									{{item.staffPost}}
 								</view>
 							</view>
 							<view class="discuss1_4">

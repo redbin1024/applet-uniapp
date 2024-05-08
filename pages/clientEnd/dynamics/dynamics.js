@@ -80,6 +80,7 @@ Page({
       camera: 'back',
       success(res) {
         let videos=[]
+        console.log(res);
         videos.push(res.tempFiles[0].tempFilePath)
         left.setData({
           videos:videos,
