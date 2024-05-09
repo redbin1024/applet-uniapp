@@ -169,7 +169,7 @@ Page({
   login(e){
     let userInfo=e.currentTarget.dataset.userinfo
     wx.navigateTo({
-      url: '/packageA/pages/login/login?userInfo='+JSON.stringify(userInfo) ,
+      url: '/packageA/pages/login/login?userInfo='+JSON.stringify(userInfo)+'&identification=2' ,
     })
   },
   userInfo(){

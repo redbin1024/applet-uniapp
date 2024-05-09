@@ -12,7 +12,7 @@ Page({
  videos:[],
     content:'',//动态内容
     contentPhotos:[],//动态图片
- pjimg: [],
+    imgUrl: [],
          topicInfo:'',
   },
 
@@ -76,98 +76,78 @@ Page({
 
   },
  
-  // 上传图片
-  chooseImg: function (e) { 
-
-    var that = this;
-    var contentPhotos = this.data.contentPhotos;
-    if (contentPhotos.length >= 6) {
-      this.setData({
-        lenMore: 1
-      });
-      setTimeout(function () {
-        that.setData({
-          lenMore: 0
-        });
-      }, 2500);
-      wx.showToast({
-        icon: 'none',
-        title: '最多上传6张图片',
-      })
-      return false;
-    }
-    wx.chooseImage({
-      // count: 1, // 默认9
-      sizeType: ['compressed'], // 可以指定是原图还是压缩图，默认二者都有
-      sourceType: ['album', 'camera'], // 可以指定来源是相册还是相机，默认二者都有
-      success: function (res) {
-        var tempFilePaths = res.tempFilePaths;
-        var contentPhotos = that.data.contentPhotos;
-        let picNum = tempFilePaths.length
-        console.log(picNum);
-        if (picNum > 0) {
-          wx.showLoading({
-            title: '图片上传中',
-          })
+ // 上传图片
+ chooseImg: function (e) { 
+  var that = this;
+  var contentPhotos = this.data.contentPhotos;
+  if (contentPhotos.length >= 6) {
+    wx.showToast({
+      icon: 'none',
+      title: '最多上传6张图片',
+    })
+    return false;
+  }
+  wx.chooseImage({
+    // count: 1, // 默认9
+    sizeType: ['compressed'], // 可以指定是原图还是压缩图，默认二者都有
+    sourceType: ['album', 'camera'], // 可以指定来源是相册还是相机，默认二者都有
+    success: function (res) {
+      var tempFilePaths = res.tempFilePaths;
+      var contentPhotos = that.data.contentPhotos;
+      let picNum = tempFilePaths.length
+        wx.showLoading({
+          title: '图片上传中',
+        })
+      for (var i = 0; i < tempFilePaths.length; i++) {
+        if (contentPhotos.length >= 6) {
           that.setData({
-            imgNum: 3
-          })
-
-        }
-        for (var i = 0; i < tempFilePaths.length; i++) {
-          if (contentPhotos.length >= 6) {
-            that.setData({
-              contentPhotos: contentPhotos
-            });
-            return false;
-          } else {
-            contentPhotos.push(tempFilePaths[i]);
-            wx.uploadFile({
-              filePath: tempFilePaths[i],
-              name: 'file',
-              url: api.uploadOSS,
-              formData: {
-                
-              },
-              header: {
-                "Content-Type": "multipart/form-data",
-                "Authorization": "Bearer "+wx.getStorageSync('token'),
-                "Accept-Encoding": 'gzip',
-                'Clientid': '428a8310cd442757ae699df5d894f051',
-              },
-              success: function (rests) {
+            contentPhotos: contentPhotos
+          });
+          return false;
+        } else {
+          contentPhotos.push(tempFilePaths[i]);
+          wx.uploadFile({
+            filePath: tempFilePaths[i],
+            name: 'file',
+            url: api.uploadOSS,
+            formData: {
+            },
+            header: {
+              "Content-Type": "multipart/form-data",
+              "Authorization": "Bearer "+wx.getStorageSync('token'),
+              "Accept-Encoding": 'gzip',
+              'Clientid': '428a8310cd442757ae699df5d894f051',
+            },
+            success: function (rests) {
+              let data = JSON.parse(rests.data)
+              if(data.code==200){
                 wx.hideLoading()
-                let data = JSON.parse(rests.data).data.url
-                let datas = that.data.pjimg
-                datas.push(data)
+                let datas = that.data.imgUrl
+                datas.push(data.data.url)
                 that.setData({
-                  pjimg: datas,
-                
+                  imgUrl: datas,
                 })
-                picNum--;
-                if (picNum == 0) {
-                  setTimeout(function () {
-                    wx.hideLoading()
-                    that.setData({
-                      imgNum: 1
-                    })
-                  }, 1000)
-                }
+              }else{
+                wx.showToast({
+                  icon: 'none',
+                  title: data.msg,
+                })
               }
-            })
-          }
+         
+           
+            }
+          })
         }
-
-        // 返回选定照片的本地文件路径列表，tempFilePath可以作为img标签的src属性显示图片
-
-        that.setData({
-          contentPhotos: contentPhotos,
-          videosShow:false
-        });
-      
       }
-    });
-  },
+      // 返回选定照片的本地文件路径列表，tempFilePath可以作为img标签的src属性显示图片
+      that.setData({
+        contentPhotos: contentPhotos,
+        videosShow:false
+      });
+    
+    }
+  });
+},
   deleteImgs(e){//删除视频
     var videos = this.data.videos;
     var index = e.currentTarget.dataset.index;
@@ -185,9 +165,11 @@ Page({
     // 删除图片
     deleteImg: function (e) {
       var contentPhotos = this.data.contentPhotos;
+      var imgUrl=this.data.imgUrl
       var index = e.currentTarget.dataset.index;
       contentPhotos.splice(index, 1);
-      if(contentPhotos.length==0){
+      imgUrl.splice(index, 1);
+      if(imgUrl.length==0){
         this.setData({
           photosShow:true,
           videosShow:true,
@@ -195,11 +177,11 @@ Page({
       }
       this.setData({
         contentPhotos: contentPhotos,
+        imgUrl:imgUrl
       　　})
     },
     publish(){//发布
       let left=this
-      console.log(left.data.pjimg);
        if(left.data.content==''){
         wx.showToast({
           title: '请填写发布内容',
@@ -212,8 +194,8 @@ Page({
         topicId:left.data.topicInfo.topicId,
         content:left.data.content
        }
-       if(left.data.pjimg.length>0){
-         data.imageUrl=left.data.pjimg
+       if(left.data.imgUrl.length>0){
+         data.imageUrl=left.data.imgUrl
        }
        if(left.data.videos.length>0){
         data.videos=left.data.videos
@@ -253,17 +235,51 @@ Page({
       let left=this
       wx.chooseMedia({
         count: 9,
-        mediaType: ['image','video'],
+        mediaType: ['video'],
         sourceType: ['album', 'camera'],
         maxDuration: 30,
         camera: 'back',
         success(res) {
-          let videos=[]
-          videos.push(res.tempFiles[0].tempFilePath)
+          wx.showLoading({
+            title: '视频上传中',
+          })
           left.setData({
-            videos:videos,
             photosShow:false
           })
+          var tempFiles = res.tempFiles[0].tempFilePath;
+          let videos=[]
+          wx.uploadFile({
+            filePath: tempFiles,
+            name: 'file',
+            url: api.uploadOSS,
+            formData: {
+            },
+            header: {
+              "Content-Type": "multipart/form-data",
+              "Authorization": "Bearer "+wx.getStorageSync('token'),
+              "Accept-Encoding": 'gzip',
+              'Clientid': '428a8310cd442757ae699df5d894f051',
+            },
+            success: function (rests) {
+              let data =JSON.parse(rests.data)
+              if(data.code==200){
+                wx.hideLoading()
+                videos.push(data.data.url)
+                left.setData({
+                  videos:videos,
+                  photosShow:false
+                })
+              }else{
+                wx.showToast({
+                  title: data.msg,
+                  icon: 'none',
+                  duration: 3000//持续的时间
+                })
+              }
+           
+            }
+          })
+       
         }
       })
     },

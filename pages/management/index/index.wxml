@@ -34,14 +34,17 @@
 					<view class="contentTitle8">
 						<text class="contentTitle3">服务月嫂：</text><text class="contentTitle4">{{item.staffName}}</text>
 					</view>
+					<view class="contentTitle8">
+						<text class="contentTitle3">入住进度：</text><text class="contentTitle4">{{item.moveIntoDays}}/{{item.totalDaysBooked}}天</text>
+					</view>
 					<!-- <view class="contentTitle9">
 						<text class="contentTitle3">房间情况：</text><text class="contentTitle5">良好</text>
 					</view> -->
 					</view>
 				</view>
-				<view class="canv">
+				<!-- <view class="canv">
 				<canvas canvas-id="ringCanvas"></canvas>
-				</view>
+				</view> -->
 				<!-- <view class="progress-box"> 
 					<view class="inside-per" style="width:{{conunt}}%">
 						{{conunt}}%
@@ -54,7 +57,7 @@
 </view>
 </view>
 <view class="cu-bar tabbar bg-white">
-  <block wx:for="{{list}}" wx:key="{{item.pagePath}}">
+  <block wx:for="{{list}}" wx:key="{{item.pagePath}}" wx:key="index">
     <view class="text-active {{item.isSpecial?'adAction':''}}" bindtap="nav" data-path="{{item.pagePath}}" data-index="{{index}}" style="color:{{selected === index ? selectedColor : color}}">
       <image src="{{selected === index ? item.selectedIconPath : item.iconPath}}" class="tabImg" mode="aspectFit"></image>
       <view class="tabTitle">{{item.text}}{{phone}}</view>

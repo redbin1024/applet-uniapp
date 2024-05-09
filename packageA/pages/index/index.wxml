@@ -319,8 +319,8 @@
 					</view>
 				</view>
 			</view>
-			<view class="dynamic" bindtap="dynamicDetails" data-postid="{{postPageList.postId}}">
-				<view class="dynamicTitle">
+			<view class="dynamic" >
+				<view class="dynamicTitle" bindtap="dynamicDetails" data-postid="{{postPageList.postId}}">
 					<image src="{{postPageList.avatar}}" mode="" style="width: 80rpx;height: 80rpx;" />
 					<view class="dynamicTitle_1">
 						<view class="dynamicTitle_2">
@@ -333,7 +333,32 @@
 				</view>
 				<view class="dynamicTitle_4">
 {{postPageList.content}}				</view>
-				<view class="dynamicTitle_5">
+					<!--视频 -->
+					<view class="img_box" wx:if="{{postPageList.videos}}">
+	<view wx:for="{{postPageList.videos}}" wx:for-item="res" wx:key="index" class="videos">
+		<video class="video" src="{{res}}" bindloadedmetadata="videometa" controls="{{false}}"></video>
+	</view>
+</view>
+					<!-- 图片 -->
+					<view class="img_box" wx:if="{{!postPageList.videos}}">
+						<view class="{{postPageList.contentPhotos.length > 1 ? 'many_img' : ''}}">
+							<!-- 遍历 -->
+							<!-- 在这里判断图片的数量是单站还是四张，分别给不同样式，来实现，一排是两张还是三张 -->
+							<view wx:for="{{postPageList.contentPhotos}}" wx:for-item="res" wx:key="index" class="img_item {{postPageList.contentPhotos.length == 1||postPageList.contentPhotos.length == 2 ? 'many' : postPageList.contentPhotos.length>=3 ? 'four' :''}}">
+								<!-- 如果只有一张图片 bindload="oneImageLoad" 获取图片宽高，并计算宽高比，来判断图片的 mode 是 widthFix 还是 heightFix -->
+								<!-- <view class="video_box" wx:if="{{item.type == 2}}" style="width: {{width}}rpx;height: {{height}}rpx;">
+									<view class="video_marks" catchtap="previewImage" data-index="{{index}}" data-sources="{{item.contentPhotos}}"></view>
+									<video class="video" src="{{res}}" bindloadedmetadata="videometa" controls="{{false}}"></video>
+								</view> -->
+								<!-- <block wx:else> -->
+									<!-- <image wx:if="{{item.contentPhotos.length == 1}}" class="img1" data-url="{{item.contentPhotos}}" data-src="{{res}}" bindtap="previewImage" bindload="oneImageLoad" src="{{res}}" data-sources="{{item.contentPhotos}}" data-index="{{index}}"></image> -->
+									<!-- 多张图片 一律使用 aspectFill 并固定宽高 -->
+									<image  class="img" src="{{res}}" bindtap="previewImage"  data-url="{{postPageList.contentPhotos}}" data-src="{{res}}" data-sources="{{postPageList.contentPhotos}}" data-index="{{index}}" mode="aspectFill"></image>
+								<!-- </block> -->
+							</view>
+						</view>
+					</view>
+				<!-- <view class="dynamicTitle_5">
 					<view>
 						<image src="{{postPageList.contentPhotos[0]}}" mode="" style="width: 408rpx;height: 350rpx;" />
 					</view>
@@ -345,7 +370,7 @@
 							<image src="{{postPageList.contentPhotos[2]}}" mode="" style="width:234rpx;height: 168rpx;" />
 						</view>
 					</view>
-				</view>
+				</view> -->
 			</view>
 			<!--优惠套餐-->
 			<view class="package">

@@ -8,6 +8,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    identification:'',
     dueDate:'请选择您的预产期',//预产期
     birthDate:'请选择您的出生日期',//出生日期
     tel:'',//手机
@@ -17,7 +18,7 @@ Page({
     pickerShow:false,
     index:'',
     sexList:['男','女'],
-    pjimg: [],
+    imgUrl: [],
     avatars:''
   },
 
@@ -25,17 +26,21 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    let identification=options.identification //1登录没有手机号码 
+    this.setData({
+      identification:identification
+    })
     if(options.userInfo){
     let userInfo=JSON.parse(options.userInfo)
-    console.log(userInfo.avatar);
+    console.log(userInfo);
     this.setData({
     index:userInfo.sex,
-    sex:userInfo.sex==0?'男':'女',
+    sex:userInfo.sex==0?'男':userInfo.sex==1?'女':'请选择性别',
     tel:userInfo.tel,
-    nickname:userInfo.nickname,
-    birthDate:userInfo.birthDate,
-    dueDate:userInfo.dueDate,
-    avatar:userInfo.avatar
+    nickname:userInfo.nickname?userInfo.nickname:'',
+    birthDate:userInfo.birthDate?userInfo.birthDate:"请选择您的出生日期",
+    dueDate:userInfo.dueDate?userInfo.dueDate:'请选择您的预产期',
+    avatar:userInfo.avatar?userInfo.avatar:''
     })
   }
   },
@@ -86,66 +91,25 @@ Page({
   onShareAppMessage() {
 
   },
-  confirm(){//确定
+  getLogin(){
+    console.log(this.data.avatar);
     let user=wx.getStorageSync('user')
     let left=this
-    if(left.data.avatar==''){
-      wx.showToast({
-        title: '请上传头像',
-        icon: 'none',
-        duration: 2000//持续的时间
-      })
-      return
-    }
-    if(left.data.tel==''){
-      wx.showToast({
-        title: '请获取手机号码',
-        icon: 'none',
-        duration: 2000//持续的时间
-      })
-      return
-    }
-    console.log(left.data.nickname);
-    if(left.data.nickname==''){
-      wx.showToast({
-        title: '请填写名称',
-        icon: 'none',
-        duration: 2000//持续的时间
-      })
-      return
-    }
-    if(left.data.sex=='请选择性别'){
-      wx.showToast({
-        title: '请选择性别',
-        icon: 'none',
-        duration: 2000//持续的时间
-      })
-      return
-    }
-    if(left.data.birthDate=='请选择您的出生日期'){
-      wx.showToast({
-        title: '请选择您的出生日期',
-        icon: 'none',
-        duration: 2000//持续的时间
-      })
-      return
-    }
-    if(left.data.dueDate=='请选择您的预产期'){
-      wx.showToast({
-        title: '请选择您的预产期',
-        icon: 'none',
-        duration: 2000//持续的时间
-      })
-      return
-    }
     let data={
-      userId:user.userInfo.userId,
-      tel:left.data.tel,
-      nickname:left.data.nickname,
-      sex:left.data.index,
-      avatar:left.data.avatar,
-      dueDate:left.data.dueDate,
-      birthDate:left.data.birthDate,
+      userId:user.userInfo.userId
+    }
+    if (left.data.identification==4) {
+      data.avatar=left.data.avatar
+    }
+    if (left.data.identification==1) {
+      data.tel=left.data.tel
+    }
+    if (left.data.identification==2||left.data.identification==3) {
+      data.avatar=left.data.avatar
+      data.nickname=left.data.nickname
+      data.sex=left.data.index
+      data.dueDate=left.data.dueDate
+      data.birthDate=left.data.birthDate
     }
     axios.post(api.userUpdateInfo,data).then(res => {
       if(res.data.code==200){
@@ -168,6 +132,77 @@ Page({
         })
       }
   })
+  },
+  confirm(){//确定
+    let left=this
+    if (left.data.identification==4) {
+      if(left.data.avatar==''){
+        wx.showToast({
+          title: '请上传头像',
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+        return
+      }
+      left.getLogin()
+    }
+    if (left.data.identification==1) {
+      if(left.data.tel==''){
+        wx.showToast({
+          title: '请获取手机号码',
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+        return
+      }
+      left.getLogin()
+    }
+    if(left.data.identification==2||left.data.identification==3){
+      if(left.data.avatar==''){
+        wx.showToast({
+          title: '请上传头像',
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+        return
+      }
+   
+      if(left.data.nickname==''){
+        wx.showToast({
+          title: '请填写名称',
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+        return
+      }
+      if(left.data.sex=='请选择性别'){
+        wx.showToast({
+          title: '请选择性别',
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+        return
+      }
+      if(left.data.birthDate=='请选择您的出生日期'){
+        wx.showToast({
+          title: '请选择您的出生日期',
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+        return
+      }
+      if(left.data.dueDate=='请选择您的预产期'){
+        wx.showToast({
+          title: '请选择您的预产期',
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+        return
+      }
+      left.getLogin()
+    }
+   
+   
   },
   choice(e){
     let index= e.currentTarget.dataset.index
@@ -201,22 +236,17 @@ Page({
   }, 
    // 上传图片
    chooseImg: function (e) {
-
     var that = this;
-    var avatar = this.data.avatar;
     wx.chooseImage({
       // count: 1, // 默认9
       sizeType: ['compressed'], // 可以指定是原图还是压缩图，默认二者都有
       sourceType: ['album', 'camera'], // 可以指定来源是相册还是相机，默认二者都有
       success: function (res) {
         var tempFilePaths = res.tempFilePaths;
-        var avatar = that.data.avatar;
         let picNum = tempFilePaths.length
-        if (picNum > 0) {
           wx.showLoading({
             title: '图片上传中',
           })
-        }
         wx.uploadFile({
           filePath: tempFilePaths[0],
           name: 'file',
@@ -231,29 +261,22 @@ Page({
             'Clientid': '428a8310cd442757ae699df5d894f051',
           },
           success: function (rests) {
-            wx.hideLoading()
-            let data = JSON.parse(rests.data).data.url
-            let datas = that.data.pjimg
-            datas.push(data)
-            that.setData({
-              pjimg: datas
-            })
-            picNum--;
-            if (picNum == 0) {
-              setTimeout(function () {
-                wx.hideLoading()
-                that.setData({
-                  imgNum: 1
-                })
-              }, 1000)
+            let data = JSON.parse(rests.data)
+            if(data.code==200){
+              wx.hideLoading()
+              that.setData({
+                avatar: data.data.url
+              })
+            }else{
+              wx.showToast({
+                title: data.msg,
+                icon: 'none',
+                duration: 2000//持续的时间
+              })
             }
+          
           }
         })
-
-        // 返回选定照片的本地文件路径列表，tempFilePath可以作为img标签的src属性显示图片
-        that.setData({
-          avatar: tempFilePaths[0]
-        });
       }
     });
   },

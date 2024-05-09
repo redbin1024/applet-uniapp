@@ -67,39 +67,7 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    new wxCharts({
-      animation: true,
-      canvasId: 'ringCanvas',
-      type: 'ring',
-      extra: {
-          ringWidth: 25,
-          pie: {
-              offsetAngle: -45
-          }
-      },
-      title: {
-          name: this.data.sum+'/'+this.data.conunt+'天',
-          color: '#7cb5ec',
-          fontSize: 15
-      },
-      series: [{
-          name: '成交量1',
-          data: this.data.sum,
-          stroke: false,
-          color: '#0BBD71',
-      }, {
-          name: '成交量2',
-          data:this.data.conunt,
-           stroke: false,
-           color: '#EBEBEB',
-      }],
-      disablePieStroke: true,
-      width: 170,
-      height: 170,
-      dataLabel: false,
-      legend: false,
-      padding: 0
-  });
+   
   },
 
   /**

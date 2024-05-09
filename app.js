@@ -71,9 +71,8 @@ App({
 									wx.setStorageSync('token',response.data.data.access_token)
 									wx.setStorageSync('user',response.data.data)
 									wx.navigateTo({
-										url: '/packageA/pages/login/login',
+										url: '/packageA/pages/login/login?identification=1',
 									})
-									console.log('1111111111111');
 								}
 								if(response.data.code==200){
 									that.clubName()

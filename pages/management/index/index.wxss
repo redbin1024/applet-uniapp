@@ -1,6 +1,6 @@
 .main {
 	background: #F8F9F9;
-	height: 100vh;
+	margin-bottom: 30rpx;
 }
 
 /*tab*/
@@ -70,6 +70,7 @@
 .contentTitle {
 	color: #333333;
 	font-size: 32rpx;
+	width: 70%;
 }
 
 .contentTitle1 {

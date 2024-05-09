@@ -19,6 +19,9 @@ Page({
   onLoad(options) {
     this.getList(options.roomId)
     this.feedPostRoomPage(options.roomId)
+   
+  },
+  getCharts(){
     new wxCharts({
       animation: true,
       canvasId: 'ringCanvas',
@@ -30,18 +33,18 @@ Page({
           }
       },
       title: {
-          name: this.data.sum+'/'+this.data.conunt+'天',
+          name: this.data.listData.moveIntoDays+'/'+this.data.listData.totalDaysBooked+'天',
           color: '#7cb5ec',
           fontSize: 15
       },
       series: [{
           name: '成交量1',
-          data: this.data.sum,
+          data: this.data.listData.moveIntoDays,
           stroke: false,
           color: '#0BBD71',
       }, {
           name: '成交量2',
-          data:this.data.conunt,
+           data:this.data.listData.totalDaysBooked,
            stroke: false,
            color: '#EBEBEB',
       }],
@@ -117,6 +120,7 @@ Page({
        left.setData({
          listData:res.data.data
        })
+       left.getCharts()
      }else{
        wx.showToast({
          title: res.data.msg,

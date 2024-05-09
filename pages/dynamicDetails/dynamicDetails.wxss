@@ -6,6 +6,7 @@
 }
 .dynamicTitle1{
 	margin-left: 20rpx;
+	width: 100%;
 }
 .dynamicTitle1_1{
 	font-size:30rpx ;
@@ -35,45 +36,43 @@
   margin-top: 20rpx;
   padding-left: 4rpx;
 }
+.videos{
+	width: 322rpx;
+  height: 430rpx;
+}
+.videos video{
+	width: 100%;
+	height: 100%;
+}
 .img_box .many_img {
   display: flex;
   justify-self: start;
   flex-wrap: wrap;
 }
 .img_item.four {
-  width: 198rpx;
-  height: 198rpx;
-  margin-right: 16rpx;
-  margin-bottom: 16rpx;
-  border-radius: 16rpx;
-  overflow: hidden;
-}
-.img_item.four image {
-  width: 100%;
-  height: 100%;
-}
-.img_item.four:nth-child(2n) {
-  margin-right: 30rpx;
-}
-.img_item.manys {
   width: 186rpx;
   height: 186rpx;
   margin-right: 10rpx;
   margin-bottom: 10rpx;
-  border-radius: 10rpx;
-  overflow: hidden;
+  border-radius: 16rpx;
+	overflow: hidden;
+	
 }
-.img_item.manys image {
+.img_item.four image {
   width: 100%;
-  height: 100%;
+	height: 100%;
 }
+.img_item.four:nth-child(2n) {
+  margin-right: 10rpx;
+}
+
 .img_item.many{
 	width: 240rpx;
   height: 240rpx;
   margin-right: 10rpx;
   margin-bottom: 10rpx;
   border-radius: 10px;
-  overflow: hidden;
+	overflow: hidden;
 }
 .img_item.many image {
   width: 100%;

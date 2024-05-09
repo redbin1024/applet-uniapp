@@ -1302,6 +1302,69 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/clientEnd/dynamics/dynamics",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/cs/cs",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/clientEnd/dynamics/dynamics",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packageA/pages/participateProject/participateProject",
+          "query": "topicInfo=%7B%22topicId%22%3A%221784068481827835906%22%2C%22topicName%22%3A%22%E5%95%8A%E6%88%91%E6%89%93%E7%AE%97%E9%98%BF%E8%90%A8%22%2C%22topicPhotos%22%3A%5B%22http%3A%2F%2Faiermuying.oss-cn-shenzhen.aliyuncs.com%2F2024%2F04%2F27%2F4571f7aa25714036a7df158172f2fb41png%22%5D%2C%22topicStartTime%22%3A%222024-04-02%2008%3A00%3A00%22%2C%22topicEndTime%22%3A%222025-04-04%2008%3A00%3A00%22%2C%22onlineStartTime%22%3A%222024-04-03%2008%3A00%3A00%22%2C%22onlineEndTime%22%3A%222025-04-04%2008%3A00%3A00%22%2C%22onlineStatus%22%3Atrue%2C%22topicStatus%22%3A%221%22%2C%22userList%22%3A%5B%7B%22tenantId%22%3A%22000000%22%2C%22userId%22%3A%221774996415643168769%22%2C%22unionid%22%3Anull%2C%22openid%22%3A%22oSsXE617mxzxbQdtUYW8dbtfVcq4%22%2C%22utype%22%3A%221%22%2C%22tel%22%3A%2213923702554%22%2C%22nickname%22%3A%22%E6%B6%9B%22%2C%22sex%22%3A%220%22%2C%22avatar%22%3A%22wxfile%3A%2F%2Ftmp_c4556a99f19df1185c62a7938c2eb86a.jpg%22%2C%22city%22%3Anull%2C%22address%22%3Anull%2C%22lastLoginTime%22%3A%222024-04-02%2011%3A04%3A58%22%2C%22rolePermission%22%3Anull%2C%22dueDate%22%3A%222024-05-07%2000%3A00%3A00%22%2C%22birthDate%22%3A%222024-05-07%2000%3A00%3A00%22%7D%2C%7B%22tenantId%22%3A%22000000%22%2C%22userId%22%3A%221768218454290178050%22%2C%22unionid%22%3Anull%2C%22openid%22%3A%22oSsXE68LM0llg-g5SmJFswGiZn28%22%2C%22utype%22%3A%221%22%2C%22tel%22%3A%2215248122125%22%2C%22nickname%22%3A%22%E5%8D%97%E6%B5%B7%E5%AD%99%E5%9B%9B%22%2C%22sex%22%3A%220%22%2C%22avatar%22%3A%22http%3A%2F%2Faiermuying.oss-cn-shenzhen.aliyuncs.com%2F2024%2F04%2F26%2F3cf97761e9b946a68251ab7771804a75jpg%22%2C%22city%22%3Anull%2C%22address%22%3Anull%2C%22lastLoginTime%22%3A%222024-03-14%2018%3A11%3A46%22%2C%22rolePermission%22%3Anull%2C%22dueDate%22%3A%222024-09-26%2000%3A00%3A00%22%2C%22birthDate%22%3A%221996-09-04%2000%3A00%3A00%22%7D%5D%2C%22bookmarkNum%22%3A2%2C%22postNum%22%3A0%2C%22topicDescription%22%3A%22%E8%BF%99%E6%98%AF%E4%B8%80%E6%9D%A1%E8%AF%9D%E9%A2%98%E7%AE%80%E4%BB%8B%22%2C%22createTime%22%3A%222024-04-27%2011%3A54%3A07%22%2C%22updateTime%22%3A%222024-05-05%2017%3A20%3A04%22%7D&topicId=1784068481827835906",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/management/index/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packageA/pages/motherSpeak/motherSpeak",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packageA/pages/login/login",
+          "query": "userInfo=undefined&identification=2",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packageA/pages/login/login",
+          "query": "userInfo={\"tenantId\":\"000000\",\"userId\":\"1788522077853249538\",\"unionid\":null,\"openid\":\"oSsXE617mxzxbQdtUYW8dbtfVcq4\",\"utype\":\"1\",\"tel\":\"13923702554\",\"nickname\":null,\"sex\":null,\"avatar\":\"https://mmbiz.qpic.cn/mmbiz/icTdbqWNOwNRna42FI242Lcia07jQodd2FJGIYQfG0LAJGFxM4FbnQP6yfMxBgJ0F3YRqJCJ1aPAK2dQagdusBZg/0\",\"city\":null,\"address\":null,\"lastLoginTime\":\"2024-05-09 18:51:07\",\"rolePermission\":[\"CUSTOMER\",\"USER\"],\"dueDate\":null,\"birthDate\":null}&identification=2",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/management/suiteDetails/suiteDetails",
+          "query": "roomId=1787070758918393857",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

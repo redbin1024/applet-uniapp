@@ -14,12 +14,12 @@
 	<textarea value="{{content}}" placeholder="这一刻你想说些什么？" class="textarea" bindinput ="searchInput" />
 	</view>
 	<view class="uploading" wx:if="{{photosShow}}">
-		 <view wx:for="{{contentPhotos}}" wx:key="index" class="uploadingImg">
-			 <image src="{{item}}" mode="" style="width: 198rpx;height: 198rpx;border: 1rpx solid #c2bfbf;" bindtap="previewImage" data-src="{{item}}" data-url="{{contentPhotos}}"/>
+		 <view wx:for="{{imgUrl}}" wx:key="index" class="uploadingImg">
+			 <image src="{{item}}" mode="" style="width: 198rpx;height: 198rpx;border: 1rpx solid #c2bfbf;" bindtap="previewImage" data-src="{{item}}" data-url="{{imgUrl}}"/>
 			 <icon class='imgCancel' type="clear" size='25' data-index="{{index}}" catchtap="deleteImg"></icon>
 		 </view>
 		 <!-- <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Group%2048098148%403x.png" mode="" style="width: 200rpx;height: 200rpx;" bindtap="chooseImg"/> -->
-		 <view class="addImg1"  bindtap="chooseImg">
+		 <view class="addImg1"  bindtap="chooseImg" wx:if="{{imgUrl.length<6}}">
 			 <image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/05/07/866cb0bda2354e2e99cbe6c6f66572e7png" mode="" style="width: 84rpx;height: 84rpx;margin-top: 40rpx;"/>
 			 <view class="addImg">
 				添加图

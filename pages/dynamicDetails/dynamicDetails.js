@@ -89,19 +89,16 @@ Page({
 
   },
   // 预览图片
-  previewImage(e) {
+  previewImage: function (e) {  
     console.log(e);
-    let {sources, index} = e.currentTarget.dataset
-    sources.filter(i => {
-      i.type = i.type == 2 ? 'video' : 'image'
-      i.poster = i.poster
-    })
-    console.log(sources);
-    wx.previewMedia({
-      sources,
-      current: index
-    })
-  },
+    var current=e.currentTarget.dataset.src;
+    var url=e.currentTarget.dataset.url;
+    wx.previewImage({
+      current: current, // 当前显示图片的http链接
+      urls:url// 需要预览的图片http链接列表
+  })
+  
+  } ,
   
   // 视频加载完成，改变视频的宽高
   videometa(e) {

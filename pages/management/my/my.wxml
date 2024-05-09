@@ -1,6 +1,6 @@
 <view class="main">
 	<view class="headImg">
-		<view class="headTitle">
+		<view class="headTitle" bindtap="login">
 			<image src="{{userList.avatar}}" mode="" style="width: 110rpx;height: 110rpx;border-radius: 100rpx;" />
 			<view class="headTitle1">
 				<view class="name">

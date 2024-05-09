@@ -115,7 +115,7 @@ Page({
 							that.mealList()//查询月子餐列表 主页月子餐
 							that.homeBrand()//查询会所品牌介绍
 							// wx.navigateTo({
-							// 	url: '/packageA/pages/login/login',
+							// 	url: '/packageA/pages/login/login?identification=1',
 							// })
 						}
 						if(response.data.code==200){
@@ -519,6 +519,16 @@ Page({
       url: '/pages/monthlyDiet/monthlyDiet',
     })
 	},
+	previewImage: function (e) {  
+    console.log(e);
+    var current=e.currentTarget.dataset.src;
+    var url=e.currentTarget.dataset.url;
+    wx.previewImage({
+      current: current, // 当前显示图片的http链接
+      urls:url// 需要预览的图片http链接列表
+  })
+  
+  },
 	/**
 	 * 用户头像
 	 * @param {Object} e

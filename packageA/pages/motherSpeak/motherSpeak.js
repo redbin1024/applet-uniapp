@@ -380,7 +380,7 @@ Page({
 		let data={
       postId:e.currentTarget.dataset.postid
     }
-		axios.get(api.feedPostLikes,data).then(res => {
+		axios.put(api.saveLike,data).then(res => {
 				if(res.data.code==200){
           // wx.showToast({
 					// 	title:  '点赞成功',

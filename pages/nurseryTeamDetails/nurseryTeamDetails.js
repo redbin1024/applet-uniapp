@@ -1,6 +1,7 @@
 // pages/nurseryTeamDetails/nurseryTeamDetails.js
 const axios = require('../../utils/request.js');
 const api = require('../../config/api.js');
+const point = require('../../utils/basePoint.js');
 Page({
 
   /**
@@ -21,6 +22,14 @@ Page({
     this.setData({
       clubName:wx.getStorageSync('clubName')
     })
+    var newDateTime = Date.parse(new Date())
+    let data={
+     eventType:'PAGE_VIEW',
+     pageUrl:'pages/nurseryTeamDetails/nurseryTeamDetails',
+     module:'staff',
+     eventTime:newDateTime
+    }
+    point.basePoint(data)
   },
 
   /**
@@ -48,7 +57,12 @@ Page({
    * 生命周期函数--监听页面卸载
    */
   onUnload() {
-
+    var newDateTime = Date.parse(new Date())
+    let data={
+      eventId:wx.getStorageSync('eventId'),
+      leaveTime:newDateTime
+    }
+    point.reportEnd(data)
   },
 
   /**

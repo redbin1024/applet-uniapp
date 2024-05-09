@@ -1,6 +1,7 @@
 // pages/irregularityDetails/irregularityDetails.js
 const axios = require('../../utils/request.js');
 const api = require('../../config/api.js');
+const point = require('../../utils/basePoint.js');
 Page({
 
   /**
@@ -21,6 +22,14 @@ Page({
       productType:productType
     })
     this.productDelivery(deliveryId)//查询膳食套餐详情
+    var newDateTime = Date.parse(new Date())
+    let data={
+     eventType:'PAGE_VIEW',
+     pageUrl:'pages/irregularityDetails/irregularityDetails',
+     module:'meal',
+     eventTime:newDateTime
+    }
+    point.basePoint(data)
   },
 
   /**
@@ -48,7 +57,12 @@ Page({
    * 生命周期函数--监听页面卸载
    */
   onUnload() {
-
+    var newDateTime = Date.parse(new Date())
+    let data={
+      eventId:wx.getStorageSync('eventId'),
+      leaveTime:newDateTime
+    }
+    point.reportEnd(data)
   },
 
   /**

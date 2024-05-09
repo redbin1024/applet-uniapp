@@ -26,7 +26,7 @@
 					<view class="dynamicTitle1_2">
 {{item.content}}					</view>
 					<!--视频 -->
-<view class="img_box" wx:if="{{!item.videos}}">
+<view class="img_box" wx:if="{{item.videos}}">
 	<view wx:for="{{item.videos}}" wx:for-item="res" wx:key="index" class="videos">
 		<video class="video" src="{{res}}" bindloadedmetadata="videometa" controls="{{false}}"></video>
 	</view>

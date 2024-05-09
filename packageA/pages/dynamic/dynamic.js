@@ -143,8 +143,8 @@ Page({
   postPage(){//分页查询会所动态列表
 		let left=this
 		let data={
-			pageSize:1,
-			pageNum:100
+			pageSize:100,
+			pageNum:1
 		}
 		axios.get(api.postPage,data).then(res => {
 				if(res.data.code==200){

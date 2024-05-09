@@ -18,24 +18,25 @@
 			<view class="text2">
 				为了更好的服务您，请您填写以下信息
 			</view>
-			<view class="img" bindtap="chooseImg" wx:if="{{avatar==''}}">
+			<view class="img" bindtap="chooseImg" wx:if="{{avatar==''&&identification!=1}}">
 				<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/16/8655d9d96e734d93b94387dff55daa72png" mode="" style="width: 140rpx;height: 140rpx;" />
 				<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/16/4246f009abc340cbbe4673261723eac2png" mode="" style="width: 48rpx;height: 48rpx;" class="photo" />
 			</view>
-			<view class="img" bindtap="chooseImg"wx:if="{{avatar!=''}}">
+			<view class="img" bindtap="chooseImg"wx:if="{{avatar!=''&&identification!=1}}">
 				<image src="{{avatar}}" mode="" style="width: 140rpx;height: 140rpx;border-radius: 100rpx;" />
 			</view>
-			<view class="list">
+			<view class="list" wx:if="{{identification==1}}">
 				<view class="text3">
 					电话号码
 				</view>
 				<view class="text4">
 					<input type="text" placeholder="请输入您的电话号码" value="{{tel}}" bindinput ="searchInput" data-name="tel" wx:if="{{tel}}" disabled="true"/>
-					<button open-type="getPhoneNumber" bindgetphonenumber="getPhoneNumber" wx:if="{{!tel}}" style="background: #fff;position: absolute;top: -46rpx;left: -12rpx;">
-						获取手机号
+					<button open-type="getPhoneNumber" bindgetphonenumber="getPhoneNumber" wx:if="{{!tel}}" style="background: #fff;position: absolute;top: -38rpx;left: -12rpx;">
+						点击获取手机号
 					</button>
 				</view>
 			</view>
+			<view wx:if="{{identification==2||identification==3}}">
 			<view class="fgx"></view>
 			<view class="list">
 				<view class="text3">
@@ -94,6 +95,7 @@
 				</view>
 			</view>
 			<view class="fgx"></view>
+		</view>
 		</view>
 		<view class="btn" bindtap="confirm">
 			确定

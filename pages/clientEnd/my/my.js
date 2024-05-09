@@ -129,5 +129,10 @@ Page({
         })
       }
   })
+  },
+  login(){
+    wx.navigateTo({
+      url: '/packageA/pages/login/login?identification=3' ,
+    })
   }
 })
