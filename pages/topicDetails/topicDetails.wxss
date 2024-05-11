@@ -60,11 +60,20 @@
 	border-radius: 100rpx;
 }
 .subscription{
-	color: #ffffff;
+	color: #7E6DFC;
 	padding: 8rpx 28rpx;
-	background: #7E6DFC;
+	background: #fff;
 	border-radius: 8rpx;
 	font-size: 28rpx;
+}
+.subscribed{
+	display: flex;
+	align-items: center;
+	background: #7E6DFC;
+	border-radius: 8rpx;
+	color: #fff;
+	font-size: 28rpx;
+	padding: 8rpx 20rpx;
 }
 .contentTab{
 	display: flex;

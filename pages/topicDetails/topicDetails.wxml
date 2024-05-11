@@ -21,8 +21,14 @@
 							</view>
 		<view class="topic1Text3_1 ">{{topicInfo.postNum}}人参与</view>
 		</view>
-		<view class="subscription" bindtap="topicBookmark" data-topicid="{{topicInfo.topicId}}">
+		<view class="subscription" bindtap="topicBookmark" data-topicid="{{topicInfo.topicId}}" wx:if="{{!topicInfo.isSubscribe}}">
 			订阅
+		</view>
+		<view class="subscribed" wx:if="{{topicInfo.isSubscribe}}">
+			<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/05/11/08027776147f43bc8d77df8d1221288dpng" mode="" style="width: 48rpx;height: 48rpx;"/>
+			<view>
+				已订阅
+			</view>
 		</view>
 	</view>
 	<view class="contentTab">

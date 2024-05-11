@@ -1365,6 +1365,13 @@
           "query": "roomId=1787070758918393857",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/topicDetails/topicDetails",
+          "query": "topicId=1789139069420277761",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

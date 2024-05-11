@@ -130,23 +130,23 @@ Page({
 							that.mealList()//查询月子餐列表 主页月子餐
 							that.homeBrand()//查询会所品牌介绍
 							let rolePermission=response.data.data.userInfo.rolePermission
-							// if(rolePermission.indexOf('STAFF')!=-1){
-							// 	wx.navigateTo({
-							// 		url: '/pages/serverSide/dynamic/dynamic',
-							// 	})
-							// }else if(rolePermission.indexOf('BOSS')!=-1){
-							// 	wx.navigateTo({
-							// 		url: '/pages/management/index/index',
-							// 	})
-							// }else if(rolePermission.indexOf('CUSTOMER')!=-1){
-							// 	wx.navigateTo({
-							// 		url: '/pages/clientEnd/dynamic/dynamic',
-							// 	})
-							// }else{
-							// 	wx.switchTab({
-							// 		url: '/packageA/pages/index/index',
-							// 	})
-							// }
+							if(rolePermission.indexOf('STAFF')!=-1){
+								wx.navigateTo({
+									url: '/pages/serverSide/dynamic/dynamic',
+								})
+							}else if(rolePermission.indexOf('BOSS')!=-1){
+								wx.navigateTo({
+									url: '/pages/management/index/index',
+								})
+							}else if(rolePermission.indexOf('CUSTOMER')!=-1){
+								wx.navigateTo({
+									url: '/pages/clientEnd/dynamic/dynamic',
+								})
+							}else{
+								wx.switchTab({
+									url: '/packageA/pages/index/index',
+								})
+							}
 						}
 					}
 				})
