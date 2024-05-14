@@ -10,7 +10,7 @@ Page({
     overallRating:0,
     environmentRating:0,
     serviceRating:0,
-    content:'',
+    content:'告诉商家，激励我们做的更好',
     tag:[],
     good1:false,
     good2:false,
@@ -350,7 +350,7 @@ add(){
     })
     return
   }
-  if(left.data.content==''){
+  if(left.data.content=='告诉商家，激励我们做的更好'){
     wx.showToast({
       title: '请填写评价内容',
       icon: 'none',

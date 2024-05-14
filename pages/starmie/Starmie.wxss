@@ -146,10 +146,12 @@
 	color: #777777;
 	font-size: 24rpx;
 	display: flex;
+	flex-wrap: wrap;
 }
 .contentText3{
 	font-size:24rpx;
 	color: #AAAAAA ;
+	width: 40%;
 }
 .contentrText5{
 	color: #333333;
@@ -180,6 +182,7 @@
 	display: flex;
 	align-items: center;
 	margin-top: 20rpx;
+	margin-bottom: 16rpx;
 }
 
 .facilityImg{

@@ -34,16 +34,16 @@
 			<!---->
 			<view class="content2" wx:for="{{reviewList}}" wx:key="index" >
 				<view class="content2_1">
-					<image src="{{item.photos[0]}}" mode="" style="width: 110rpx;height: 110rpx;" />
+					<image src="{{item.photos[0]}}" mode="" style="width: 110rpx;height: 110rpx;border-radius: 50rpx;" />
 				</view>
 				<view class="content2_2">
 					<view bindtap="evaluateDetails" data-reviewid="{{item.reviewId}}">
 					<view class="contentText" >
-						<view>
+						<view style="width: 60%;">
 							<view class="contentText1">{{item.nickname}}</view>
 							<view class="contentText2" >
 							 <view wx:for="{{item.tag}}" wx:for-index="i" wx:for-item="res" wx:key="i">
-								{{res}}
+								{{res}},
 							 </view>
 							</view>
 							<view class="star">
@@ -64,7 +64,7 @@
 	</view>
 					<view>
 						<video src="{{item.videos[0]}}" class="discuss3_1" wx:if="{{item.videos[0]}}"/>
-						<image src="{{e}}" bindtap="previewImage" data-src="{{e}}" data-url="{{item.photos}}" mode="" style="width: 180rpx;height: 180rpx;margin-right: 8rpx;" wx:for="{{item.photos}}"  wx:for-index="j" wx:for-item="e" wx:key="j"/>
+						<image src="{{e}}" bindtap="previewImage" data-src="{{e}}" data-url="{{item.photos}}" mode="" style="width: 180rpx;height: 180rpx;margin-right: 8rpx;border-radius: 20rpx;" wx:for="{{item.photos}}"  wx:for-index="j" wx:for-item="e" wx:key="j"/>
 					</view>
 				</view>
 			</view>

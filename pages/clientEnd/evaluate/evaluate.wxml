@@ -48,7 +48,7 @@
 			</view>
 		</view>
 		<view class="content2">
-			<textarea value="告诉商家，激励我们做的更好" style="color: #AAAAAA;" bindinput ="searchInput" value="{{content}}" />
+			<textarea  style="color: #AAAAAA;" bindinput ="searchInput" value="{{content}}" />
 			<view class="uploading" bindtap="chooseImg">
 				 <view class="uploadings">
 					  <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/insta%403x.png" mode="" style="width: 48rpx;height: 48rpx;"/>

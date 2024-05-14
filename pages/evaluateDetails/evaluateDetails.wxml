@@ -5,11 +5,11 @@
 				</view>
 				<view class="content2_2">
 					<view class="contentText">
-						<view>
+						<view style="width: 60%;">
 							<view class="contentText1">{{reviewInfoList.nickname}}</view>
 							<view class="contentText2">
 								<view wx:for="{{reviewInfoList.tag}}" wx:for-index="i" wx:for-item="res" wx:key="i">
-								{{res}}
+								{{res}},
 							 </view>
 							</view>
 							<view class="star">
@@ -24,7 +24,7 @@
 					{{reviewInfoList.content}}
 					</view>
 					<view>
-						<image src="{{e}}" mode="" style="width: 180rpx;height: 180rpx;margin-right: 8rpx;" wx:for="{{reviewInfoList.photos}}"  wx:for-index="j" wx:for-item="e" wx:key="j"/>
+						<image src="{{e}}" bindtap="previewImage" data-src="{{e}}" data-url="{{reviewInfoList.photos}}" mode="" style="width: 180rpx;height: 180rpx;margin-right: 8rpx;" wx:for="{{reviewInfoList.photos}}"  wx:for-index="j" wx:for-item="e" wx:key="j"/>
 					</view>
 				</view>
 			</view>

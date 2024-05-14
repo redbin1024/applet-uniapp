@@ -88,4 +88,13 @@ Page({
 				}
 		})
   },
+  previewImage: function (e) {  
+    var current=e.currentTarget.dataset.src;
+    var url=e.currentTarget.dataset.url;
+    wx.previewImage({
+      current: current, // 当前显示图片的http链接
+      urls:url// 需要预览的图片http链接列表
+  })
+  
+  } 
 })

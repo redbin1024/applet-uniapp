@@ -33,10 +33,12 @@
 	color: #777777;
 	font-size: 24rpx;
 	display: flex;
+	flex-wrap: wrap;
 }
 .contentText3{
 	font-size:24rpx;
 	color: #AAAAAA ;
+	width: 40%;
 }
 .contentrText4{
 	color: #333333;

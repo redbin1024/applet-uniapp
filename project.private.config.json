@@ -1407,6 +1407,13 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/starmie/Starmie",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }
