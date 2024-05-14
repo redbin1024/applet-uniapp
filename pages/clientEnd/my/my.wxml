@@ -22,26 +22,42 @@
 			</view>
 			<view class="next1" bindtap="historical">
 				<view class="next2">
-					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/%E6%B6%88%E6%81%AF%201%403x.png" alt="" style="width: 56rpx;height: 56rpx;"/>
+					<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/05/14/540fad0cb78040aa81e74dea9ee3564fpng" alt="" style="width: 56rpx;height: 56rpx;"/>
 					<view class="nextTitle">
 						历史评价
 					</view>
 				</view>
 				<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Iconly%EF%BC%8FLight%EF%BC%8FArrow%20-%20Right%202%403x.png" alt="" style="width: 40rpx;height: 40rpx;"/>
 			</view>
+			<view class="next1" bindtap="evaluate">
+				<view class="next2">
+					<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/05/14/70716bb7ff504df4b544e40b85a1e6d3png" alt="" style="width: 56rpx;height: 56rpx;"/>
+					<view class="nextTitle">
+						总体评价
+					</view>
+			
+				</view>
+				<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Iconly%EF%BC%8FLight%EF%BC%8FArrow%20-%20Right%202%403x.png" alt="" style="width: 40rpx;height: 40rpx;"/>
+			</view>
 			<view class="next1" bindtap="myMessage">
 				<view class="next2">
-					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/%E6%B6%88%E6%81%AF%201%403x.png" alt="" style="width: 56rpx;height: 56rpx;"/>
+				<view class="next3">
+					<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/05/14/c4f872039f3742ceb9a6d28cebbe5d92png" alt="" style="width: 56rpx;height: 56rpx;"/>
+					<view class="redDot" wx:if="{{num!=0}}">
+					{{num}}
+					</view>
+				</view>
 					<view class="nextTitle">
 						我的消息
 					</view>
+				
 				</view>
 				<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Iconly%EF%BC%8FLight%EF%BC%8FArrow%20-%20Right%202%403x.png" alt="" style="width: 40rpx;height: 40rpx;"/>
 			</view>
 		</view>
 </view>
 <view class="cu-bar tabbar bg-white">
-  <block wx:for="{{list}}" wx:key="{{item.pagePath}}">
+  <block wx:for="{{list}}" wx:key="index">
     <view class="text-active {{item.isSpecial?'adAction':''}}" bindtap="nav" data-path="{{item.pagePath}}" data-index="{{index}}" style="color:{{selected === index ? selectedColor : color}}">
       <image src="{{selected === index ? item.selectedIconPath : item.iconPath}}" class="tabImg" mode="aspectFit"></image>
       <view class="tabTitle">{{item.text}}{{phone}}</view>

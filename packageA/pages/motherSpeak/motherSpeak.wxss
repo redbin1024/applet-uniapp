@@ -1,5 +1,5 @@
 .main {
-	background: hsla(180, 8%, 97%, 1);
+	background: #f8f0f9;
 }
 .next{
 	display: flex;
@@ -138,6 +138,7 @@
 .topicImg{
 	width:30%;
 	height: 200rpx;
+	border-radius: 10rpx;
 }
 .topic2{
 	width: 68%;

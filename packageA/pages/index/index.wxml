@@ -120,7 +120,7 @@
 						</view>
 						<view class="swiperItem">
 							<view class="hotTopic" wx:for="{{hotList}}" wx:key="index" wx:for-item="dayItem" bindtap="hotTopic" data-topicId="{{dayItem.topicId}}">
-								<image src="{{dayItem.topicPhotos}}" mode="" style="width:27%;height:100%;" />
+								<image src="{{dayItem.topicPhotos}}" mode="" style="width:27%;height:100%;border-radius: 10rpx;" />
 								<view class="hotTopic1">
 									<view class="hotTopic2">
 										<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240131/9be06163-c7f4-4dad-8d3e-e0207370a79b.png" mode="" style="width: 28rpx;height: 24rpx;" />
@@ -132,8 +132,13 @@
 										<text class="hotTopic3_1">简介：</text> <text class="hotTopic3_2">{{dayItem.topicDescription}}</text>
 									</view>
 									<view class="hotTopic4">
-										<image wx:for="{{dayItem.userList}}" wx:key="index" src="{{item.avatar}}" class="topic1Text3topic1Text3" style='transform:translateX({{-index*18}}rpx)'></image>
-										<text class="topic1Text3_1 ">{{dayItem.postNum}}人参与</text>
+									<view>
+										<image wx:for="{{dayItem.userList}}" wx:if="{{index<=4}}" wx:key="index" src="{{item.avatar}}" class="topic1Text3topic1Text3" style='margin-right: -0.8em !important;'></image>
+									</view>
+										<!-- <view class="avatar-list-stacked">
+								<text wx:for="{{dayItem.userList}}" wx:key="index" class="avatar" style="background: url({{item.avatar}}) center center;background-repeat:no-repeat;background-size: cover; background-position:0px 0px;  "></text>
+							</view> -->
+										<view class="topic1Text3_1">{{dayItem.postNum<99?dayItem.postNum:'99'}} <text wx:if="{{dayItem.postNum>100}}">+</text> 人参与</view>
 									</view>
 								</view>
 							</view>
@@ -154,10 +159,15 @@
 									<view class="mother1">
 										<image src="{{communityRecordList.avatar}}" mode="" style="width: 80rpx;height: 80rpx;border-radius: 100rpx;" />
 										<view class="mother1_2">
-											<view>
-												<text class="mother1Text2">{{communityRecordList.nickname}}</text>
-												<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/5b82ebb2-4d5c-43ae-83b8-f4621e4f3336.png" mode="" style="width:40rpx;height:34rpx;margin-left: 8rpx;" />
-												<text class="mother1Text3">{{communityRecordList.staffPost}}</text>
+											<view class="mother1_3">
+												<view class="mother1Text2">{{communityRecordList.nickname}}</view>
+												<view class="head1_2" wx:if="{{communityRecordList.type=='STAFF'}}">
+									<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/5b82ebb2-4d5c-43ae-83b8-f4621e4f3336.png" mode="" style="width: 40rpx;height: 34rpx;" class="head1Img" />
+									<view class="head1_3">{{communityRecordList.staffPost}}</view>
+								</view>
+								 <view  wx:if="{{communityRecordList.type=='USER'}}" class="powerpay">
+									 宝妈
+								 </view>
 											</view>
 											<view class="mother1Text1">
 												{{communityRecordList.clubName}}
@@ -168,7 +178,7 @@
 										{{communityRecordList.content}}
 									</view>
 									<view class="motherImg">
-										<image src="{{item}}" mode=""  class="motherImg1" wx:for="{{communityRecordList.imageUrl}}" wx:key="index" wx:if="{{index<=2}}"/>
+										<image src="{{item}}" mode=""  class="motherImg1" wx:for="{{communityRecordList.contentPhotos}}" wx:key="index" wx:if="{{index<=2}}"/>
 									</view>
 								</view>
 						</view>
@@ -321,7 +331,7 @@
 			</view>
 			<view class="dynamic" >
 				<view class="dynamicTitle" bindtap="dynamicDetails" data-postid="{{postPageList.postId}}">
-					<image src="{{postPageList.avatar}}" mode="" style="width: 80rpx;height: 80rpx;" />
+					<image src="{{postPageList.avatar}}" mode="" style="width: 80rpx;height: 80rpx;border-radius: 50rpx;" />
 					<view class="dynamicTitle_1">
 						<view class="dynamicTitle_2">
 							{{clubName}}
@@ -400,8 +410,17 @@
 							</view>
 						</view>
 						<view class="packageRightText2_1">
-							<view class="packageRightText2_2" wx:for="{{item.outdoorFeatures}}" wx:for-item="res" wx:key="index">
+							<!-- <view class="packageRightText2_2" wx:for="{{item.outdoorFeatures}}" wx:for-item="res" wx:key="index">
 								{{res}}
+							</view> -->
+							<view class="packageRightText2_2">
+								{{item.maxArea}}㎡
+							</view>
+							<view class="packageRightText2_2">
+								{{item.orientation}}
+							</view>
+							<view class="packageRightText2_2">
+								{{item.roomType}}
 							</view>
 						</view>
 						<!-- <view class="packageRightText3_1">
@@ -450,14 +469,14 @@
 				<view class="food">
 					<view class="food1" wx:for="{{mealList}}" wx:key="index" bindtap="monthlyDiet">
 						<view>
-							<image src="{{item.photos[0]}}" mode="" style="width: 200rpx;height: 200rpx;" />
+							<image src="{{item.photos[0]}}" mode="" style="width: 200rpx;height: 200rpx;border-radius: 40rpx;" />
 						</view>
 						<view class="food2">
 							{{item.category}}
 						</view>
-						<view class="food3">
+						<!-- <view class="food3">
 							营养均衡
-						</view>
+						</view> -->
 					</view>
 				</view>
 				<view class="packageText">

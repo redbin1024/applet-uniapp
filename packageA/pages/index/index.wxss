@@ -329,7 +329,7 @@
 .packageLeftImg image {
   width: 180rpx;
   height: 180rpx;
-  border-radius: 20px;
+  border-radius: 10px;
 }
 
 .packageContent {
@@ -387,7 +387,6 @@
 .packageRightText2_2 {
   border: 2rpx solid #908FF0;
   border-radius: 40rpx;
-  width: 64rpx;
   height: 30rpx;
   color: #908FF0;
   margin-right: 10rpx;
@@ -912,6 +911,7 @@
   color: #333333;
   font-size: 28rpx;
   font-weight: bold;
+  margin-left: 10rpx;
 }
 
 .hotTopic3 {
@@ -935,7 +935,7 @@
   margin-top: 15rpx;
   display: flex;
   align-items: center;
-  position: relative;
+  justify-content: space-between;
 }
 .topic1Text3topic1Text3 {
   width: 40rpx;
@@ -945,8 +945,7 @@
 .topic1Text3_1 {
   color: hsla(0, 0%, 67%, 1);
   font-size: 24rpx;
-  position: absolute;
-  left: 20%;
+  margin-left: 50rpx;
 }
 .headContent{
   height: 80rpx;
@@ -1012,4 +1011,40 @@
 .img_item.many:nth-child(3n) {
   margin-right: 0;
 }
+.avatar-list-stacked .avatar {
+	box-shadow: 0 0 0 1px #fff;
+}
+.avatar-list-stacked .avatar {
+	margin-right: -0.8em !important;
+}
+.mother1_3{
+  display: flex;
+  align-items: center;
+}
+.head1_2 {
+	display: flex;
+	position: relative;
+	margin-left: 16rpx;
+}
 
+.head1_3 {
+	background: #FFEECC;
+	padding: 0 8rpx 0 30rpx;
+	border-radius: 10rpx;
+	color: #FB4105;
+	font-size: 24rpx;
+	height: 34rpx;
+}
+.head1Img {
+	position: absolute;
+	left: -10rpx;
+}
+.powerpay{
+  background: #7E6DFC;
+  color: #FFFFFF;
+  font-size: 24rpx;
+  font-weight: bold;
+  border-radius: 4rpx;
+  padding: 4rpx 12rpx;
+  margin-left: 10rpx;
+}

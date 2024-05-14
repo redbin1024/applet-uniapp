@@ -29,6 +29,8 @@
 .topic1Text1_2 {
 	color: hsla(0, 0%, 20%, 1);
 	font-size: 30rpx;
+	margin-left: 10rpx;
+	font-weight: Medium;
 }
 
 .topic1Text2 {
@@ -44,6 +46,7 @@
 .topicImg{
 	width:30%;
 	height: 200rpx;
+	border-radius: 10rpx;
 }
 .topic2{
 	width: 68%;
@@ -71,19 +74,18 @@
 .topic1Text3_1 {
 	color: hsla(0, 0%, 67%, 1);
 	font-size: 24rpx;
-	position: absolute;
-	left:40%;
+	margin-left: 20rpx;
 }
 
 .topic1Text3_2 {
 	display: flex;
 	align-items: center;
-	position: relative;
 	width: 60%;
 }
 .topic1Text3topic1Text3{
 	width: 40rpx;
 	height: 40rpx;
+	border-radius: 50rpx;
 }
 .title{
 	position: absolute;
@@ -108,4 +110,11 @@
 }
 .blank{
 	height: 150rpx;
+}
+
+.avatar-list-stacked .avatar {
+	box-shadow: 0 0 0 1px #fff;
+}
+.avatar-list-stacked .avatar {
+	margin-right: -0.8em !important;
 }

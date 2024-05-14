@@ -7,6 +7,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    num:0,
     userList:'',    
     selected: 1,//默认选中首页
     color: "#777777",
@@ -49,6 +50,7 @@ Page({
    */
   onShow() {
     this.userInfo()
+    this.notificationNum()
   },
 
   /**
@@ -99,6 +101,11 @@ Page({
       url: '/pages/clientEnd/historical/historical',
     })
   },
+  evaluate(){//总体评价
+    wx.navigateTo({
+      url: '/pages/clientEnd/evaluate/evaluate',
+    })
+  },
   nav(e) {
     const data = e.currentTarget.dataset
     const url = data.path
@@ -120,6 +127,22 @@ Page({
         })
         left.setData({
           userList:res.data.data
+        })
+      }else{
+        wx.showToast({
+          title: res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+      }
+  })
+  },
+  notificationNum(){//查询朋友圈我的未读消息数量(点赞和评论全部数量)
+    let left=this
+    axios.get(api.notificationNum).then(res => {
+      if(res.data.code==200){
+        left.setData({
+          num:res.data.data
         })
       }else{
         wx.showToast({

@@ -152,7 +152,6 @@
 .packageRightText2_2 {
  background: #F2EFFF;
   border-radius: 6rpx;
-  width: 64rpx;
   height: 30rpx;
   color: #777777;
   margin-right: 10rpx;

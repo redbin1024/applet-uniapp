@@ -4,6 +4,7 @@
 }
 .headImg{
 	width: 100%;
+	border-radius: 10rpx;
 }
 .text{
 	font-size: 44rpx;

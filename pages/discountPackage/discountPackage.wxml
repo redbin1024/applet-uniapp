@@ -28,13 +28,13 @@
 			</view>
 			<view class="packageRightText2_1">
 				<view class="packageRightText2_2">
-					46㎡
+					{{item.maxArea}}㎡
 				</view>
 				<view class="packageRightText2_2">
-					朝南
+					{{item.orientation}}
 				</view>
 				<view class="packageRightText2_2">
-					湖景
+					{{item.roomType}}
 				</view>
 			</view>
 			<!-- <view class="packageRightText3_1">

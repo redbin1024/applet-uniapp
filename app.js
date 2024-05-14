@@ -70,9 +70,9 @@ App({
 									that.clubInfo()
 									wx.setStorageSync('token',response.data.data.access_token)
 									wx.setStorageSync('user',response.data.data)
-									wx.navigateTo({
-										url: '/packageA/pages/login/login?identification=1',
-									})
+									// wx.navigateTo({
+									// 	url: '/packageA/pages/login/login?identification=1',
+									// })
 								}
 								if(response.data.code==200){
 									that.clubName()

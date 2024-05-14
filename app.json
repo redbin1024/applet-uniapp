@@ -78,7 +78,8 @@
     "pages/newClubhouseFacilities/newClubhouseFacilities",
     "pages/newMobileMatron/newMobileMatron",
     "components/base/base",
-    "pages/cs/cs"
+    "pages/cs/cs",
+    "pages/clientEnd/evaluate/evaluate"
   ],
   "window": {
     "backgroundTextStyle": "light",

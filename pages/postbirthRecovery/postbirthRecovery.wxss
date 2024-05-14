@@ -104,6 +104,7 @@
 	color: #FF7A00;
 	font-size: 32rpx;
 	margin-left: 4rpx;
+	font-weight: Medium;
 }
 .introductory1_3{
 	color: #2B3151;

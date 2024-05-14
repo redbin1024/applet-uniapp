@@ -2,7 +2,7 @@
 	<view class="head">
 		<view class="title">
 			<view>
-				<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/4b7b868e-ef4c-4c9d-a9f1-31611af2b269.png" mode="" style="width: 30rpx;height:30rpx ;" />
+				<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/4b7b868e-ef4c-4c9d-a9f1-31611af2b269.png" mode="" style="width: 30rpx;height:30rpx ;border-radius: 10rpx;" />
 			</view>
 			<view class="title1">
 				{{clubName}}

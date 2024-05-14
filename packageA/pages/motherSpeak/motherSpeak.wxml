@@ -60,7 +60,7 @@
 				<view class="discus">
 					<view class="discuss1">
 						<view class="discuss1_1">
-							<image src="{{item.avatar}}" mode="" style="width: 80rpx;height: 80rpx;" />
+							<image src="{{item.avatar}}" mode="" style="width: 80rpx;height: 80rpx;border-radius: 50rpx;" />
 							<view class="discuss1_2">
 								<view class="discuss1_3">
 									{{item.nickname}}

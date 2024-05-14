@@ -72,6 +72,9 @@ module.exports = {
   reportStart: baseUrl + 'mp/event_tracking/report_start',//开始事件上报
   reportEnd: baseUrl + 'mp/event_tracking/report_end',//结束事件上报
 
+  reviewSave: baseUrl + 'mp/review/save',//新增商家总体评价
+  notificationNum: baseUrl + 'mp/feed_post/notification_num',//查询朋友圈我的未读消息数量(点赞和评论全部数量)
+  userPost: baseUrl + 'mp/feed_post/user_post',
   //客户端
   feedPostAdd: baseUrl + 'mp/feed_post/add',// 动态发布
   feedPostPage: baseUrl + 'mp/feed_post/page',// 查询朋友圈列表

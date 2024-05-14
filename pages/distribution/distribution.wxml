@@ -77,7 +77,7 @@
 	</view> -->
 	<view class="postpartumDoula" wx:for="{{mobileNannyList}}" wx:key="index">
 	 <view class="postpartumDoula3">
-		<image src="{{item.nursePhotoUrl}}" mode="" style="width: 184rpx;height: 254rpx;" class="postpartumDoulaImg"/>
+		<image src="{{item.nursePhotoUrl}}" mode="" style="width: 184rpx;height: 254rpx;border-radius: 10rpx;" class="postpartumDoulaImg"/>
 	 </view>
 		 <view class="postpartumDoula1">
 			 <view class="postpartumDoula1_1">

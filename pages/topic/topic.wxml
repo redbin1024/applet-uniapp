@@ -11,8 +11,13 @@
 				</view>
 				<view class="topic1Text3">
 					<view class="topic1Text3_2">
-							<image wx:for="{{item.userList}}" wx:for-item="res" wx:for-index="i" wx:key="i" src="{{res.avatar}}" class="topic1Text3topic1Text3" style='transform:translateX({{-index*20}}rpx)'></image>
-						<text class="topic1Text3_1">{{item.postNum}}+人参与</text>
+						<view style="margin-right: 10rpx;">
+							<image wx:for="{{item.userList}}" wx:for-item="res" wx:for-index="i" wx:key="i" src="{{res.avatar}}" class="topic1Text3topic1Text3" style='margin-right: -0.8em !important;'></image>
+						</view>
+							<!-- <view class="avatar-list-stacked">
+								<view wx:for="{{item.userList}}" wx:for-item="res" wx:for-index="i" wx:key="i" class="avatar" style="background: url({{res.avatar}}) center center;background-repeat:no-repeat;background-size: cover; background-position:0px 0px;"></view>
+							</view> -->
+						<text class="topic1Text3_1">{{item.postNum<99?item.postNum:'99'}}<text wx:if="{{item.postNum>100}}">+</text>人参与</text>
 					</view>
 					<view class="participation">
 						参与

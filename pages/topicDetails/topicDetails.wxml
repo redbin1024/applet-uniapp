@@ -8,7 +8,7 @@
 		</view>
 	</view>
 	<view class="headTitle1">
-		<image src="{{topicInfo.topicPhotos[0]}}" mode="" style="width:130rpx;height: 130rpx;" />
+		<image src="{{topicInfo.topicPhotos[0]}}" mode="" style="width:130rpx;height: 130rpx;border-radius: 10rpx;" />
 		<view class="headTitle1_1">
 			#{{topicInfo.topicName}}
 		</view>
@@ -19,7 +19,7 @@
 			<view class="avatar-list-stacked">
 								<text wx:for="{{topicInfo.userList}}" wx:key="index" class="avatar" style="background: url({{item.avatar}}) center center;background-repeat:no-repeat;background-size: cover; background-position:0px 0px;  "></text>
 							</view>
-		<view class="topic1Text3_1 ">{{topicInfo.postNum}}人参与</view>
+		<view class="topic1Text3_1 ">{{topicInfo.postNum>99?'99':topicInfo.postNum}} <text wx:if="{{topicInfo.postNum>99}}">+</text>人参与</view>
 		</view>
 		<view class="subscription" bindtap="topicBookmark" data-topicid="{{topicInfo.topicId}}" wx:if="{{!topicInfo.isSubscribe}}">
 			订阅

@@ -334,14 +334,10 @@ Page({
 	},
 	communityRecord(){//查询宝妈社区动态列表
 		let left=this
-		let data={
-			pageSize:1,
-			pageNum:1
-		}
-		axios.get(api.communityRecord,data).then(res => {
+		axios.get(api.userPost).then(res => {
 				if(res.data.code==200){
 				  left.setData({
-						communityRecordList:res.data.data.rows?res.data.data.rows[0]:[],
+						communityRecordList:res.data.rows?res.data.rows[0]:[],
 					})
 				}else{
 					wx.showToast({

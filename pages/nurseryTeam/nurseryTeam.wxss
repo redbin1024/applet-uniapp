@@ -55,6 +55,7 @@
 	background: #FFAD8C;
 	margin-top:8rpx;
 	padding: 4rpx 8rpx;
+	margin-right: 10rpx;
 }
 .text3 {
 	font-size: 24rpx;

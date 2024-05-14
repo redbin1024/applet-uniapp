@@ -2,7 +2,7 @@
 	<view class="contentList">
 		<view class="content" wx:for="{{postpartumRecoveryPageList}}" wx:key="index">
 			<view>
-				<image src="{{item.displayPhotos[0]}}" mode="" style="width: 228rpx;height: 228rpx;" />
+				<image src="{{item.displayPhotos[0]}}" mode="" style="width: 228rpx;height: 228rpx;border-radius: 10rpx;" />
 			</view>
 			<view class="contentRight">
 				<view class="title1">
@@ -22,7 +22,7 @@
 						详情
 					</view> -->
 					<view class="purchase" bindtap="details" data-projectid="{{item.projectId}}">
-						购买
+						咨询
 					</view>
 				 </view>
 			</view>
