@@ -124,12 +124,15 @@
 					<view class="price1">
 						￥{{item.productPrice}}
 					</view>
-					<view class="priceBtn" bindtap="priceBtn" wx:if="{{item.productType==0}}" data-deliveryid="{{item.deliveryId}}" data-producttype="{{item.productType}}">
+					<!-- <view class="priceBtn" bindtap="priceBtn" wx:if="{{item.productType==0}}" data-deliveryid="{{item.deliveryId}}" data-producttype="{{item.productType}}">
+						咨询
+					</view> -->
+					<view class="priceBtn" bindtap="priceBtn"  data-deliveryid="{{item.deliveryId}}" data-producttype="{{item.productType}}">
 						咨询
 					</view>
-					<view class="priceBtns" bindtap="purchase" wx:if="{{item.productType==1}}" data-deliveryid="{{item.deliveryId}}" data-producttype="{{item.productType}}">
+					<!-- <view class="priceBtns" bindtap="purchase" wx:if="{{item.productType==1}}" data-deliveryid="{{item.deliveryId}}" data-producttype="{{item.productType}}">
 						购买
-					</view>
+					</view> -->
 				</view>
 			</view>
 		</view>

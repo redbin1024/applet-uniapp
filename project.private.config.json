@@ -1414,6 +1414,20 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newMobileMatronList/newMobileMatronList",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/roomDetails/roomDetails",
+          "query": "suiteId=5",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

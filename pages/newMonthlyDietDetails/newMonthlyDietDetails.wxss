@@ -422,7 +422,7 @@
 	border-radius: 20rpx;
 	 background: #ffffff;
 	 padding: 32rpx 76rpx;
-	 box-shadow: darkgrey 2rpx 5rpx 5rpx 5rpx ;
+	 box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.1);
 	 display: flex;
 	 flex-wrap: wrap;
 }

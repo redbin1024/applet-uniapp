@@ -79,7 +79,9 @@
     "pages/newMobileMatron/newMobileMatron",
     "components/base/base",
     "pages/cs/cs",
-    "pages/clientEnd/evaluate/evaluate"
+    "pages/clientEnd/evaluate/evaluate",
+    "pages/newPackageDetails/newPackageDetails",
+    "pages/newMobileMatronList/newMobileMatronList"
   ],
   "window": {
     "backgroundTextStyle": "light",

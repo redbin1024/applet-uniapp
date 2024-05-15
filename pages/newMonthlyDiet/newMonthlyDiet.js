@@ -167,7 +167,7 @@ Page({
           let deliveryId=e.currentTarget.dataset.deliveryid
           let productType=e.currentTarget.dataset.producttype
           wx.navigateTo({
-            url: '/pages/irregularityDetails/irregularityDetails?deliveryId='+deliveryId+'&productType='+productType,
+            url: '/pages/newMonthlyDietDetails/newMonthlyDietDetails?deliveryId='+deliveryId+'&productType='+productType,
           })
         },
         purchase(e){//购买

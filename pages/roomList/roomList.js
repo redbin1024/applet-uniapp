@@ -88,22 +88,18 @@ Page({
             this.packagePage()
          }
       },
-      roomNext(e){
+      roomNext(e){//套房详情
         let index=this.data.currentIndex
-        if(index==1){
           let suiteId=e.currentTarget.dataset.suiteid
           wx.navigateTo({
             url: '/pages/roomDetails/roomDetails?suiteId='+suiteId,
           })
-        }
-
-        if(index==2){
-          let packageId=e.currentTarget.dataset.packageid
-          wx.navigateTo({
-            url: '/pages/roomDetails/roomDetails?packageId='+packageId,
-          })
-        }
-        
+      },
+      packageNext(e){//套餐详情
+        let packageId=e.currentTarget.dataset.packageid
+        wx.navigateTo({
+          url: '/pages/newPackageDetails/newPackageDetails?packageId='+packageId,
+        })
       },
       suitePage(){//查询月子餐列表 主页月子餐
         let left=this

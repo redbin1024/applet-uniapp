@@ -392,19 +392,24 @@ Page({
 		})
 	},
 	maternitySuite() { //月子套房
-		wx.navigateTo({
-			url: '/pages/maternitySuite/maternitySuite',
-		})
 		// wx.navigateTo({
-		// 	url: '/pages/roomList/roomList',
+		// 	url: '/pages/maternitySuite/maternitySuite',
 		// })
+		wx.navigateTo({
+			url: '/pages/roomList/roomList',
+		})
 
 		
 	},
 	monthlyDiet() { //月子膳食
+		// wx.navigateTo({
+		// 	url: '/pages/monthlyDiet/monthlyDiet',
+		// })
 		wx.navigateTo({
-			url: '/pages/monthlyDiet/monthlyDiet',
+			url: '/pages/newMonthlyDiet/newMonthlyDiet',
 		})
+
+		
 	},
 	nurseryTeam() { ///护理团队
 		wx.navigateTo({
@@ -413,20 +418,31 @@ Page({
 	},
 	comboDetails(e) { //优惠套餐详情
 		let packageId=e.currentTarget.dataset.packageid
+		// wx.navigateTo({
+		// 	url: '/pages/overflowSuiteDetails/overflowSuiteDetails?packageId='+packageId,
+		// })
 		wx.navigateTo({
-			url: '/pages/overflowSuiteDetails/overflowSuiteDetails?packageId='+packageId,
+			url: '/pages/newPackageDetails/newPackageDetails?packageId='+packageId,
 		})
-
+		
 	},
 	postbirthRecovery() { //产后康复
+		// wx.navigateTo({
+		// 	url: '/pages/postbirthRecovery/postbirthRecovery',
+		// })
 		wx.navigateTo({
-			url: '/pages/postbirthRecovery/postbirthRecovery',
+			url: '/pages/postpartum/postpartum',
 		})
+		
 	},
 	clubFacility() { //会所设施
+		// wx.navigateTo({
+		// 	url: '/pages/clubFacility/clubFacility',
+		// })
 		wx.navigateTo({
-			url: '/pages/clubFacility/clubFacility',
+			url: '/pages/newClubhouseFacilities/newClubhouseFacilities',
 		})
+		
 	},
 	Starmie() { //宝妈评价
 		wx.navigateTo({
@@ -434,9 +450,13 @@ Page({
 		})
 	},
 	distribution() { //配送服务
+		// wx.navigateTo({
+		// 	url: '/pages/distribution/distribution',
+		// })
 		wx.navigateTo({
-			url: '/pages/distribution/distribution',
+			url: '/pages/newMobileMatronList/newMobileMatronList',
 		})
+		
 	},
 	sign() { //签到
 		wx.navigateTo({
@@ -468,9 +488,14 @@ Page({
 		})
 	},
 	discountPackage(){//优惠套餐
+		// wx.navigateTo({
+		// 	url: '/pages/discountPackage/discountPackage',
+		// })
 		wx.navigateTo({
-			url: '/pages/discountPackage/discountPackage',
+			url: '/pages/roomList/roomList',
 		})
+
+		
 	},
 	nurseryTeam(){//护理团队
 		wx.navigateTo({
@@ -483,11 +508,11 @@ Page({
 			url: '/pages/nurseryTeamDetails/nurseryTeamDetails?staffId='+staffId,
 		})
 	},
-	monthlyDiet(){//月子膳食
-		wx.navigateTo({
-			url: '/pages/monthlyDiet/monthlyDiet',
-		})
-	},
+	// monthlyDiet(){//月子膳食
+	// 	wx.navigateTo({
+	// 		url: '/pages/monthlyDiet/monthlyDiet',
+	// 	})
+	// },
 	dynamic(){//商家动态
 		wx.switchTab({
 			url: '/packageA/pages/dynamic/dynamic',
@@ -510,11 +535,11 @@ Page({
       url: '/pages/topicDetails/topicDetails?topicId='+topicId,
     })
 	},
-	monthlyDiet(){
-		wx.navigateTo({
-      url: '/pages/monthlyDiet/monthlyDiet',
-    })
-	},
+	// monthlyDiet(){
+	// 	wx.navigateTo({
+  //     url: '/pages/monthlyDiet/monthlyDiet',
+  //   })
+	// },
 	previewImage: function (e) {  
     console.log(e);
     var current=e.currentTarget.dataset.src;
