@@ -210,7 +210,9 @@
 	font-size: 32rpx;
 }
 
-
+.avatar-list-stacked{
+	margin-right: 10rpx;
+}
 .avatar-list-stacked .avatar {
 }
 .avatar-list-stacked .avatar {
