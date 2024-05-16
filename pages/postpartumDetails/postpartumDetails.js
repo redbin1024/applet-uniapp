@@ -1,18 +1,24 @@
 // pages/roomDetails/roomDetails.js
+const axios = require('../../utils/request.js');
+const api = require('../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
+    infoList:'',
+    reviewList:[],
+    questionList:[],
+    recoveryList:[],
     tagList:['天然精油','专业按摩师','个性化方案'],
  // banner 轮播图 
  banner_list: [
-  { type: 1, video: "http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/e8c8ae4071884810b8ac0ef33fcfe86fmp4", img: "../../images/icon/Video_fill@2x.png" },
-  { type: 0, url: "../../images/icon/Rectangle 34624276@2x.png" },
-  { type: 0, url: "../../images/icon/Rectangle 34624276@2x.png" },
-  { type: 0, url: "../../images/icon/Rectangle 34624276@2x.png" },
-  { type: 0, url: "../../images/icon/Rectangle 34624276@2x.png" }
+  // { type: 1, video: "http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/e8c8ae4071884810b8ac0ef33fcfe86fmp4", img: "../../images/icon/Video_fill@2x.png" },
+  // { type: 0, url: "../../images/icon/Rectangle 34624276@2x.png" },
+  // { type: 0, url: "../../images/icon/Rectangle 34624276@2x.png" },
+  // { type: 0, url: "../../images/icon/Rectangle 34624276@2x.png" },
+  // { type: 0, url: "../../images/icon/Rectangle 34624276@2x.png" }
 ],
 indicatorDots: true,
 autoplay: false, // 自动播放
@@ -29,7 +35,10 @@ controls: false,
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+    this.suiteInfo(options.projectId)
+    this.reviewList()
+    this.questionList()
+    this.recoveryRecommendation()
   },
 
   /**
@@ -100,5 +109,111 @@ videoPlay: function() {
   this.setData({
     controls: true,
   })
+},
+suiteInfo(projectId){//查询产后康复信息
+  let left=this
+  let data={
+    projectId:projectId,
+  }
+  axios.get(api.postpartumRecoveryInfo,data).then(res => {
+      if(res.data.code==200){
+        let data=res.data.data
+        let slideshow=[]
+        if(data.videos){
+          if(data.videos.length>0){
+            data.videos.forEach(item => {
+              let list={
+                type:1,
+                video:item
+              }
+              slideshow.push(list)
+            });
+          }
+        }
+       
+        if(data.displayPhotos.length>0){
+          data.displayPhotos.forEach(item => {
+            let list={
+              type:0,
+              url:item
+            }
+            slideshow.push(list)
+          });
+        }
+        left.setData({
+          infoList:data,
+          banner_list:slideshow
+        })
+      }else{
+        wx.showToast({
+          title:  res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+      }
+  })
+},
+reviewList(){//查询商家总体评价列表
+  let left=this
+  let data={
+    pageSize:2,
+    pageNum:1,
+    reviewType:'recovery'
+  }
+  axios.get(api.reviewPage,data).then(res => {
+      if(res.data.code==200){
+        left.setData({
+          reviewList:res.data.rows,
+        })
+      }else{
+        wx.showToast({
+          title:  res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+      }
+  })
+},
+recoveryRecommendation(){//查询套房热门推荐列表
+  let left=this
+        axios.get(api.suiteRrecommendation).then(res => {
+            if(res.data.code==200){
+              left.setData({
+                recoveryList:res.data.data,
+              })
+            }else{
+              wx.showToast({
+                title:  res.data.msg,
+                icon: 'none',
+                duration: 2000//持续的时间
+              })
+            }
+        })
+},
+questionList(){//查询问题列表
+  let left=this
+  let data={
+    pageSize:1000,
+    pageNum:1,
+    category:'room'
+  }
+        axios.get(api.questionList,data).then(res => {
+            if(res.data.code==200){
+              left.setData({
+                questionList:res.data.data,
+              })
+            }else{
+              wx.showToast({
+                title:  res.data.msg,
+                icon: 'none',
+                duration: 2000//持续的时间
+              })
+            }
+        })
+},
+next(){
+  wx.navigateBack({
+    delta: 1
+  });
 },
 })

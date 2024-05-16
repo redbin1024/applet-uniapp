@@ -7,6 +7,8 @@ Page({
    * 页面的初始数据
    */
   data: {
+    suiteList:[],
+    packageList:[],
     pageList:[],
     currentIndex:1,
     tabList:[
@@ -23,7 +25,9 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+   this.setData({
+    currentIndex:options.currentIndex
+   })
   },
 
   /**
@@ -37,7 +41,14 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-    this.suitePage()
+    if(this.data.currentIndex==1){
+      this.suitePage()
+      this.suiteRrecommendation()
+    }else if(this.data.currentIndex==2){
+      this.packagePage()
+      this.packagerRecommendation()
+    }
+
   },
 
   /**
@@ -83,9 +94,11 @@ Page({
           })
           if(index==1){
              this.suitePage()
+             this.suiteRrecommendation()
           }
           if(index==2){
             this.packagePage()
+            this.packagerRecommendation()
          }
       },
       roomNext(e){//套房详情
@@ -101,7 +114,7 @@ Page({
           url: '/pages/newPackageDetails/newPackageDetails?packageId='+packageId,
         })
       },
-      suitePage(){//查询月子餐列表 主页月子餐
+      suitePage(){//查询月子套房列表
         let left=this
         let data={
           pageSize:100,
@@ -142,4 +155,36 @@ Page({
             }
         })
       },
+      suiteRrecommendation(){//查询套房热门推荐列表
+        let left=this
+        axios.get(api.suiteRrecommendation).then(res => {
+            if(res.data.code==200){
+              left.setData({
+                suiteList:res.data.data,
+              })
+            }else{
+              wx.showToast({
+                title:  res.data.msg,
+                icon: 'none',
+                duration: 2000//持续的时间
+              })
+            }
+        })
+      },
+      packagerRecommendation(){//查询优惠套餐热门推荐列表
+        let left=this
+        axios.get(api.packagerRecommendation).then(res => {
+            if(res.data.code==200){
+              left.setData({
+                packageList:res.data.data,
+              })
+            }else{
+              wx.showToast({
+                title:  res.data.msg,
+                icon: 'none',
+                duration: 2000//持续的时间
+              })
+            }
+        })
+      }
 })

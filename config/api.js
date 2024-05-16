@@ -27,7 +27,7 @@ module.exports = {
   infoMerchants: baseUrl + 'mp/meal/info/merchants',//查询月子膳食信息
   getItemList: baseUrl + 'mp/meal/get_item_list',//查询菜品列表
   productDeliveryPage: baseUrl + 'mp/meal/product_delivery/page',//查询膳食套餐列表
-  productDelivery: baseUrl + 'mp/meal/product_delivery',//查询膳食套餐列表
+  productDelivery: baseUrl + 'mp/meal/product_delivery',//查询膳食套餐详情
   staffInfo: baseUrl + 'mp/staff/info',//查询护理团队详情
   feedPostUserPage: baseUrl + 'mp/feed_post/user_page',//查询指定用户朋友圈列表
   postpartumRecoveryPage: baseUrl + 'mp/postpartum_recovery/page',//分页查询产后康复项目列表
@@ -75,6 +75,11 @@ module.exports = {
   reviewSave: baseUrl + 'mp/review/save',//新增商家总体评价
   notificationNum: baseUrl + 'mp/feed_post/notification_num',//查询朋友圈我的未读消息数量(点赞和评论全部数量)
   userPost: baseUrl + 'mp/feed_post/user_post',
+  suiteRrecommendation: baseUrl + 'mp/suite/recommendation',//查询套房热门推荐列表
+  packagerRecommendation: baseUrl + 'mp/package/recommendation',//查询优惠套餐热门推荐列表
+  recoveryRecommendation: baseUrl + 'mp/postpartum_recovery/recommendation',//查询产后康复热门推荐列表
+  questionList: baseUrl + 'mp/question/list',//查询问题列表
+  reviewPage: baseUrl + 'mp/review/page',//分页查询商家总体评价列表
   //客户端
   feedPostAdd: baseUrl + 'mp/feed_post/add',// 动态发布
   feedPostPage: baseUrl + 'mp/feed_post/page',// 查询朋友圈列表

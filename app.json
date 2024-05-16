@@ -81,7 +81,8 @@
     "pages/cs/cs",
     "pages/clientEnd/evaluate/evaluate",
     "pages/newPackageDetails/newPackageDetails",
-    "pages/newMobileMatronList/newMobileMatronList"
+    "pages/newMobileMatronList/newMobileMatronList",
+    "components/newBottom/newBottom"
   ],
   "window": {
     "backgroundTextStyle": "light",

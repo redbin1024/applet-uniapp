@@ -1,3 +1,18 @@
+.nexts{
+	display: flex;
+	position: fixed;
+	top:120rpx;
+	width: 100%;
+	margin-left: 24rpx;
+}
+.headImg{
+	width: 41%;
+}
+.headTitle{
+	font-size: 34rpx;
+	color: #FFFFFF;
+	font-weight: bold;
+}
 /* 轮播图 */
  
 .detail-banner {

@@ -1,4 +1,6 @@
 {
-  "usingComponents": {},
+  "usingComponents": {
+    "newBottom":"../../components/newBottom/newBottom"
+  },
   "navigationBarTitleText": "月子膳食"
 }

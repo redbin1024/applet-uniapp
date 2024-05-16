@@ -1,18 +1,23 @@
 // pages/roomDetails/roomDetails.js
+const axios = require('../../utils/request.js');
+const api = require('../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
+    recoveryList:[],
+    questionList:[],
+    infoList:'',
     tagList:['补中益气','补肾益精'],
  // banner 轮播图 
  banner_list: [
-  { type: 1, video: "http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/e8c8ae4071884810b8ac0ef33fcfe86fmp4", img: "../../images/icon/Video_fill@2x.png" },
-  { type: 0, url: "../../images/icon/Rectangle 34624276@2x.png" },
-  { type: 0, url: "../../images/icon/Rectangle 34624276@2x.png" },
-  { type: 0, url: "../../images/icon/Rectangle 34624276@2x.png" },
-  { type: 0, url: "../../images/icon/Rectangle 34624276@2x.png" }
+  // { type: 1, video: "http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/e8c8ae4071884810b8ac0ef33fcfe86fmp4", img: "../../images/icon/Video_fill@2x.png" },
+  // { type: 0, url: "../../images/icon/Rectangle 34624276@2x.png" },
+  // { type: 0, url: "../../images/icon/Rectangle 34624276@2x.png" },
+  // { type: 0, url: "../../images/icon/Rectangle 34624276@2x.png" },
+  // { type: 0, url: "../../images/icon/Rectangle 34624276@2x.png" }
 ],
 indicatorDots: true,
 autoplay: false, // 自动播放
@@ -29,7 +34,9 @@ controls: false,
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+   this.suiteInfo(options.deliveryId)
+   this.questionList()
+   this.recoveryRecommendation(9)
   },
 
   /**
@@ -100,5 +107,108 @@ videoPlay: function() {
   this.setData({
     controls: true,
   })
+},
+next(){
+  wx.navigateBack({
+    delta: 1
+  });
+},
+suiteInfo(deliveryId){//查询优惠套餐列表
+  let left=this
+  let data={
+    deliveryId:deliveryId,
+  }
+  axios.get(api.productDelivery,data).then(res => {
+      if(res.data.code==200){
+        let data=res.data.data
+        let slideshow=[]
+        if(data.videos.length>0){
+          data.videos.forEach(item => {
+            let list={
+              type:1,
+              video:item
+            }
+            slideshow.push(list)
+          });
+        }
+        if(data.productPhotoUrl.length>0){
+          data.productPhotoUrl.forEach(item => {
+            let list={
+              type:0,
+              url:item
+            }
+            slideshow.push(list)
+          });
+        }
+        left.setData({
+          infoList:data,
+          banner_list:slideshow
+        })
+      }else{
+        wx.showToast({
+          title:  res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+      }
+  })
+},
+// reviewList(){//查询商家总体评价列表
+//   let left=this
+//   let data={
+//     pageSize:2,
+//     pageNum:1,
+//     reviewType:'room'
+//   }
+//   axios.get(api.reviewPage,data).then(res => {
+//       if(res.data.code==200){
+//         left.setData({
+//           reviewList:res.data.rows,
+//         })
+//       }else{
+//         wx.showToast({
+//           title:  res.data.msg,
+//           icon: 'none',
+//           duration: 2000//持续的时间
+//         })
+//       }
+//   })
+// },
+recoveryRecommendation(){//查询产后康复热门推荐列表
+  let left=this
+        axios.get(api.recoveryRecommendation).then(res => {
+            if(res.data.code==200){
+              left.setData({
+                recoveryList:res.data.data,
+              })
+            }else{
+              wx.showToast({
+                title:  res.data.msg,
+                icon: 'none',
+                duration: 2000//持续的时间
+              })
+            }
+        })
+},
+questionList(){//查询问题列表
+  let left=this
+  let data={
+    pageSize:1000,
+    pageNum:1,
+    category:'meal_package'
+  }
+        axios.get(api.questionList,data).then(res => {
+            if(res.data.code==200){
+              left.setData({
+                questionList:res.data.data,
+              })
+            }else{
+              wx.showToast({
+                title:  res.data.msg,
+                icon: 'none',
+                duration: 2000//持续的时间
+              })
+            }
+        })
 },
 })

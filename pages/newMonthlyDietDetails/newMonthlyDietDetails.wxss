@@ -1,3 +1,18 @@
+.nexts{
+	display: flex;
+	position: fixed;
+	top:120rpx;
+	width: 100%;
+	margin-left: 24rpx;
+}
+.headImg{
+	width: 41%;
+}
+.headTitle{
+	font-size: 34rpx;
+	color: #FFFFFF;
+	font-weight: bold;
+}
 /* 轮播图 */
  
 .detail-banner {
@@ -421,7 +436,7 @@
 	 margin-top: 24rpx;
 	border-radius: 20rpx;
 	 background: #ffffff;
-	 padding: 32rpx 76rpx;
+	 padding: 32rpx 76rpx 0 76rpx;
 	 box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.1);
 	 display: flex;
 	 flex-wrap: wrap;

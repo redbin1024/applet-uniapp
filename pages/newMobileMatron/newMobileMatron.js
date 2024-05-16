@@ -1,10 +1,15 @@
 // pages/roomDetails/roomDetails.js
+const axios = require('../../utils/request.js');
+const api = require('../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
+    recoveryList:[],
+    questionList:[],
+    infoList:'',
     tagList:['补中益气','补肾益精'],
  // banner 轮播图 
  banner_list: [
@@ -29,7 +34,9 @@ controls: false,
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+   this.suiteInfo(options.nurseId)
+   this.questionList()
+   this.recoveryRecommendation()
   },
 
   /**
@@ -101,5 +108,87 @@ videoPlay: function() {
     controls: true,
   })
 },
-
+suiteInfo(nurseId){//查询优惠套餐列表
+  let left=this
+  let data={
+    nurseId:nurseId,
+  }
+  axios.get(api.mobileNannyInfo,data).then(res => {
+      if(res.data.code==200){
+        let data=res.data.data
+        let slideshow=[]
+        if(data.videos.length>0){
+          data.videos.forEach(item => {
+            let list={
+              type:1,
+              video:item
+            }
+            slideshow.push(list)
+          });
+        }
+        if(data.nursePhotoUrl.length>0){
+          data.nursePhotoUrl.forEach(item => {
+            let list={
+              type:0,
+              url:item
+            }
+            slideshow.push(list)
+          });
+        }
+        console.log(slideshow);
+        left.setData({
+          infoList:data,
+          banner_list:slideshow
+        })
+      }else{
+        wx.showToast({
+          title:  res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+      }
+  })
+},
+recoveryRecommendation(){//查询产后康复热门推荐列表
+  let left=this
+        axios.get(api.recoveryRecommendation).then(res => {
+            if(res.data.code==200){
+              left.setData({
+                recoveryList:res.data.data,
+              })
+            }else{
+              wx.showToast({
+                title:  res.data.msg,
+                icon: 'none',
+                duration: 2000//持续的时间
+              })
+            }
+        })
+},
+questionList(){//查询问题列表
+  let left=this
+  let data={
+    pageSize:1000,
+    pageNum:1,
+    category:'nanny'
+  }
+        axios.get(api.questionList,data).then(res => {
+            if(res.data.code==200){
+              left.setData({
+                questionList:res.data.data,
+              })
+            }else{
+              wx.showToast({
+                title:  res.data.msg,
+                icon: 'none',
+                duration: 2000//持续的时间
+              })
+            }
+        })
+},
+next(){
+  wx.navigateBack({
+    delta: 1
+  });
+},
 })

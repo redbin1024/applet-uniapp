@@ -7,7 +7,8 @@ Page({
    * 页面的初始数据
    */
   data: {
-    category:'早餐',//菜品类别
+    questionList:[]
+,    category:'早餐',//菜品类别
     infoMerchantsList:'',//查询月子膳食信息
     itemList:[],//查询菜品列表
     productDeliveryPageList:[],//查询膳食套餐列表
@@ -53,6 +54,7 @@ Page({
    this.infoMerchants()//查询月子膳食信息
    this.getItemList()//查询菜品列表
    this.productDeliveryPage()//查询膳食套餐列表
+   this.questionList()
   },
 
   /**
@@ -176,5 +178,26 @@ Page({
           wx.navigateTo({
             url: '/pages/irregularityDetails/irregularityDetails?deliveryId='+deliveryId+'&productType='+productType,
           })
-        }
+        },
+        questionList(){//查询问题列表
+          let left=this
+          let data={
+            pageSize:1000,
+            pageNum:1,
+            category:'meal_package'
+          }
+                axios.get(api.questionList,data).then(res => {
+                    if(res.data.code==200){
+                      left.setData({
+                        questionList:res.data.data,
+                      })
+                    }else{
+                      wx.showToast({
+                        title:  res.data.msg,
+                        icon: 'none',
+                        duration: 2000//持续的时间
+                      })
+                    }
+                })
+        },
 })

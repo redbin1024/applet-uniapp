@@ -396,7 +396,7 @@ Page({
 		// 	url: '/pages/maternitySuite/maternitySuite',
 		// })
 		wx.navigateTo({
-			url: '/pages/roomList/roomList',
+			url: '/pages/roomList/roomList?currentIndex=1',
 		})
 
 		
@@ -492,7 +492,7 @@ Page({
 		// 	url: '/pages/discountPackage/discountPackage',
 		// })
 		wx.navigateTo({
-			url: '/pages/roomList/roomList',
+			url: '/pages/roomList/roomList?currentIndex=2',
 		})
 
 		

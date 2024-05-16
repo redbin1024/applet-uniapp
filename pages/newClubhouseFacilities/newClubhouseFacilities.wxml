@@ -1,9 +1,9 @@
 
 	<view class="main">
 				<scroll-view scroll-x="true" class="tab-h" scroll-left="{{scrollLeft}}">
-					<view class="{{index == currentIndex ? 'title-sel-selected' : 'title-sel'}}" wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick" data-name="{{item.name}}">
+					<view class="{{index == currentIndex ? 'title-sel-selected' : 'title-sel'}}" wx:for="{{facilities}}" wx:key="index" data-index="{{index}}" bindtap="titleClick" data-name="{{item.facilityName}}">
 						<view>
-							{{item.name}}
+							{{item.facilityName}}
 						</view>
 						<view class="line-style" >
 						</view>
@@ -12,30 +12,27 @@
 			<view class="parent">
 			<!-- 轮播图 -->
 			<swiper bindchange="monitorCurrent" indicator-dots="{{false}}" circular="true" indicator-color="white" indicator-active-color="orange" current="{{current}}" autoplay="{{autoplay}}" style="height: 342rpx;">
-				<block wx:for="{{infoMerchantsList.mealPhotos}}" wx:key="*this">
+				<block wx:for="{{facilitiesList.facilityPhotos}}" wx:key="*this" wx:for-item="res">
 					<swiper-item>
-						<image src="{{item}}" mode="" style="width:100%;height: 342rpx;" />
+						<image src="{{res}}" mode="" style="width:100%;height: 342rpx;"  />
 					</swiper-item>
 				</block>
 			</swiper>
 			<!-- 自定义轮播图进度点 -->
-			<view class="dots">{{current+1}}/{{infoMerchantsList.mealPhotos.length}}</view>
+			<view class="dots">{{current+1}}/{{facilitiesList.facilityPhotos.length}}</view>
 		</view>
 		<view class="addressInformation">
 			 <view class="addressInformation1">
-				艾尔高端会所接待大厅
+				{{clubInfo.clubName}}
 			 </view>
 			 <view class="addressInformation2">
-				  <view class="addressInformation2_1">
-						六年品质
-					</view>
-					<view class="addressInformation2_1">
-						五星级房间
+				  <view class="addressInformation2_1" wx:for="{{clubInfo.clubTagNames}}" wx:key="index">
+						{{item}}
 					</view>
 			 </view>
 			 <view class="addressInformation3">
 				  <view class="addressInformation3_1">
-						湖南省长沙市芙蓉区芙蓉大道芙蓉街道芙蓉大楼芙蓉132室
+						{{clubInfo.locationCity}}{{clubInfo.locationAddress}}
 					</view>
 					<view class="addressInformation3_2">
 						<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/0e47350773db44e2a15763305dbd2e62png" mode="" style="width: 60rpx;height: 60rpx;"/>
@@ -64,7 +61,7 @@
 			 </view>
 		</view>
 		<view class="briefContent">
-			艾尔高端月子会所的接待大厅，是我们对优雅、舒适与专业护理的完美诠释。这里，每一位新妈妈都能感受到宾至如归的温馨与关怀。
+			{{clubInfo.clubDescription}}
 		</view>
 		</view>
 	 <view class="main2"> 
@@ -80,16 +77,13 @@
 			 </view>
 		</view>
 		<view class="recommend">
-			<view class="recommend1" wx:for="{{[1,2,3,4 ]}}">
-			<image src="../../images/icon/Rectangle 34624276@2x.png" mode="" style="width: 340rpx;height: 340rpx;border-top-left-radius: 10rpx;border-top-right-radius: 10rpx;"/>
+			<view class="recommend1" wx:for="{{recoveryList}}" wx:key="index">
+			<image src="{{item.displayPhotos}}" mode="" style="width: 340rpx;height: 340rpx;border-top-left-radius: 10rpx;border-top-right-radius: 10rpx;"/>
 			<view class="recommend1_1">
-				<view class="recommend2">[舒缓按摩]产后肩颈调理</view>
+				<view class="recommend2">{{item.projectName}}</view>
 				<view class="tag2_1">
-					<view class="tag2">
-					天然精油
-					</view>
-					<view class="tag2">
-						个性化
+					<view class="tag2" wx:for="{{item.tag}}" wx:for-item="res" wx:for-index="i" wx:key="i">
+					{{res}}
 					</view>
 				</view>
 			</view>
@@ -106,7 +100,7 @@
 	<view class="blank">
 		
 	</view>
-	<view class="btn">
+	<!-- <view class="btn">
 		<view class="btn1">
 			<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/450fd9c0bcad41eda68a19ab5228078bpng" mode="" style="width: 32rpx;height: 32rpx;"/>
 			<view>
@@ -125,4 +119,5 @@
 				在线咨询
 			 </view>
 		</view>
-	</view>
+	</view> -->
+	<newBottom></newBottom>

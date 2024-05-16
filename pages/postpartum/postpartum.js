@@ -1,10 +1,14 @@
 // pages/postpartum/postpartum.js
+const axios = require('../../utils/request.js');
+const api = require('../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
+    suiteList:[],
+    pageList:[],
 
   },
 
@@ -26,7 +30,8 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-
+    this.suiteRrecommendation()
+    this.postpartumRecoveryPage()
   },
 
   /**
@@ -63,9 +68,46 @@ Page({
   onShareAppMessage() {
 
   },
-  postpartumNext(){
+  postpartumNext(e){
+    let projectId=e.currentTarget.dataset.projectid
     wx.navigateTo({
-      url: '/pages/postpartumDetails/postpartumDetails',
+      url: '/pages/postpartumDetails/postpartumDetails?projectId='+projectId,
     })
-  }
+  },
+  postpartumRecoveryPage(){//查询优惠套餐列表
+    let left=this
+    let data={
+      pageSize:1000,
+      pageNum:1
+    }
+    axios.get(api.postpartumRecoveryPage,data).then(res => {
+        if(res.data.code==200){
+          left.setData({
+            pageList:res.data.rows,
+          })
+        }else{
+          wx.showToast({
+            title:  res.data.msg,
+            icon: 'none',
+            duration: 2000//持续的时间
+          })
+        }
+    })
+  },
+  suiteRrecommendation(){//查询套房热门推荐列表
+    let left=this
+    axios.get(api.suiteRrecommendation).then(res => {
+        if(res.data.code==200){
+          left.setData({
+            suiteList:res.data.data,
+          })
+        }else{
+          wx.showToast({
+            title:  res.data.msg,
+            icon: 'none',
+            duration: 2000//持续的时间
+          })
+        }
+    })
+  },
 })

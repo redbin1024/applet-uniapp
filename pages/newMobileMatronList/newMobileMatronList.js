@@ -1,11 +1,13 @@
 // pages/newMobileMatronList/newMobileMatronList.js
+const axios = require('../../utils/request.js');
+const api = require('../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
-
+    mobileNannyPage:[]
   },
 
   /**
@@ -26,7 +28,7 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-
+ this.mobileNannyPage()
   },
 
   /**
@@ -63,9 +65,30 @@ Page({
   onShareAppMessage() {
 
   },
-  consult(){
+  consult(e){
+    let nurseId=e.currentTarget.dataset.nurseid
     wx.navigateTo({
-      url: '/pages/newMobileMatron/newMobileMatron',
+      url: '/pages/newMobileMatron/newMobileMatron?nurseId='+nurseId,
     })
-  }
+  },
+  mobileNannyPage(){//分页查询移动月嫂列表
+    let left=this
+    let data={
+      pageSize:1000,
+      pageNum:1
+    }
+    axios.get(api.mobileNannyPage,data).then(res => {
+        if(res.data.code==200){
+          left.setData({
+            mobileNannyPage:res.data.rows,
+          })
+        }else{
+          wx.showToast({
+            title:  res.data.msg,
+            icon: 'none',
+            duration: 2000//持续的时间
+          })
+        }
+    })
+  },
 })

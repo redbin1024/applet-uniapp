@@ -1,3 +1,11 @@
+<view class="nexts">
+		<view class="headImg" bindtap="next">
+			<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/05/16/44a1d120512d48e2afe102d90517d71fpng" mode="" style="width: 18rpx;height: 34rpx;" />
+		</view>
+		<view class="headTitle">
+			
+		</view>
+	</view>
 <!-- 轮播图 S -->
 <swiper class="detail-banner" indicator-dots="{{indicatorDots}}" autoplay="{{autoplay}}" interval="{{interval}}" duration="{{duration}}" circular="{{circular}}" indicator-color="{{beforeColor}}" indicator-active-color="{{afterColor}}" style="background: white;">
       <swiper-item wx:for="{{banner_list}}" wx:key="index">
@@ -18,10 +26,10 @@
 	<view class="main">
 	<view class="main1">
 		<view class="title">
-			【舒缓按摩】产后肩颈调理
+		{{infoList.projectName}}
 		</view>
 		<view class="content">
-		<view wx:for="{{tagList}}" wx:key="index" class="content1">
+		<view wx:for="{{infoList.tag}}" wx:key="index" class="content1">
 			  <view>
 					{{item}}
 				</view>
@@ -31,7 +39,7 @@
 		</view>
 		<view class="price">
 			<view class="price1">
-				￥10000
+				￥{{infoList.price}}
 			</view>
 			<view class="price2">
 				咨询报价
@@ -55,7 +63,7 @@
 					服务分类
 				</view>
 				<view class="serveNaame">
-					产后发汗
+					{{infoList.serviceCategory}}
 				</view>
 			</view>
 			<view class="serve1">
@@ -63,7 +71,7 @@
 					服务次数
 				</view>
 				<view class="serveNaame">
-					1次
+					{{infoList.serviceCount}}次
 				</view>
 			</view>
 			<view class="serve1">
@@ -71,7 +79,7 @@
 					单次时长
 				</view>
 				<view class="serveNaame">
-					可上门
+					{{infoList.singleDuration}}
 				</view>
 			</view>
 			<view class="serve1">
@@ -79,7 +87,7 @@
 					服务项目
 				</view>
 				<view class="serveNaame">
-					肩颈调理
+					{{infoList.serviceItem}}
 				</view>
 			</view>
 			<view class="serve1">
@@ -87,7 +95,15 @@
 					服务功效
 				</view>
 				<view class="serveNaame">
-					肩颈调理
+					{{infoList.serviceEffect}}
+				</view>
+			</view>
+			<view class="serve1">
+				<view class="serveTitle">
+					服务方式
+				</view>
+				<view class="serveNaame">
+					{{infoList.serviceMode}}
 				</view>
 			</view>
 		</view>
@@ -99,7 +115,7 @@
 		</view>
 		<view class="signingGift2">
 		   <view class="signingGift2_1">
-				这是一个活动内容，这是一个活动内容
+				{{infoList.contractGift.description}}
 			 </view>
 			 <view class="signingGift2_2">
 				立即领取
@@ -113,7 +129,7 @@
 				 <view class="head1_1">
 				 </view>
 				 <view class="head1_2">
-					房间评论
+					产康评论
 				 </view>
 			 </view>
 			 <view class="head2">
@@ -123,35 +139,29 @@
 				 <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png" mode="" style="width: 8rpx;height: 18rpx;"/>
 			 </view>
 		</view>
-		<view class="roomComment">
+		<view class="roomComment" wx:for="{{reviewList}}" wx:key="index">
 			<view class="roomComment1">
 				<view class="roomComment1_1">
-					<image src="../../images/icon/Frame 2709@2x.png" mode="" style="width: 78rpx;height: 78rpx;"/>
+					<image src="{{item.avatar}}" mode="" style="width: 78rpx;height: 78rpx; border-radius: 50rpx;"/>
 					<view class="roomComment1_2">
 						<view class="roomComment1_3">
-							师**和
+							{{item.nickname}}
 						</view>
-						<image src="../../images/icon/Frame 2699@2x.png" mode="" style="width: 28rpx; height: 28rpx;" wx:for="{{[1,2,3,4,5]}}"/>
+						<image src="../../images/icon/Frame 2699@2x.png" mode="" style="width: 28rpx; height: 28rpx;" wx:for="{{item.overallRating}}" wx:key="index"/>
 					</view>
 				</view>
 				<view class="roomComment1_4">
-					2024-10-05
+					{{item.createTime}}
 				</view>
 			</view>
 			<view class="roomComment2">
 				<view class="roomComment2_1">
-					<view class="roomComment2_2">
-						房间很好
-					</view>
-					<view class="roomComment2_2">
-						设施很棒
-					</view>
-					<view class="roomComment2_2">
-						服务很好
+					<view class="roomComment2_2" wx:for="{{item.tag}}" wx:for-item="res" wx:for-index="i" wx:key="i">
+						{{res}}
 					</view>
 				</view>
 				<view class="roomComment2_3">
-					房间内的装饰和家具都是经过精心挑选的，既美观又实用，营造出一种温馨而宁静的氛围，非常适合产后休养。
+					{{item.content}}
 				</view>
 			</view>
 		</view>
@@ -170,11 +180,11 @@
 			 <view class="head2">
 			 </view>
 		</view>
-		<view class="next" wx:for="{{[1,2,3]}}" wx:key="index">
+		<view class="next" wx:for="{{questionList}}" wx:key="index">
 		<view class="next1">
 			<image src="../../images/icon/Group 48098705@2x.png" mode="" style="width: 40rpx;height: 40rpx;"/>
 			<view class="next1_1">
-				是否提供洗衣、清洁等日常服务？
+				{{item.questionText}}
 			</view>
 		</view>
 		<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png" mode="" style="width: 8rpx;height: 18rpx;"/>
@@ -191,7 +201,7 @@
 		</view>
 	</view>
 	<view>
-		<image src="../../images/icon/Rectangle 34624276@2x.png" mode="" style="width:100%;height: 750rpx;margin-top: 20rpx;" wx:for="{{[1,2,3]}}"/>
+		<image src="../../images/icon/Rectangle 34624276@2x.png" mode="" style="width:100%;height: 750rpx;margin-top: 20rpx;" wx:for="{{[1,2,3]}}" wx:key="index"/>
 	</view>
 	 </view>
 	 <view class="main2"> 
@@ -207,16 +217,13 @@
 			 </view>
 		</view>
 		<view class="recommend">
-			<view class="recommend1" wx:for="{{[1,2,3,4 ]}}">
-			<image src="../../images/icon/Rectangle 34624276@2x.png" mode="" style="width: 340rpx;height: 340rpx;border-top-left-radius: 10rpx;border-top-right-radius: 10rpx;"/>
+			<view class="recommend1" wx:for="{{recoveryList}}" wx:key="index">
+			<image src="{{item.suitePhotos}}" mode="" style="width: 340rpx;height: 340rpx;border-top-left-radius: 10rpx;border-top-right-radius: 10rpx;"/>
 			<view class="recommend1_1">
-				<view class="recommend2">[舒缓按摩]产后肩颈调理</view>
+				<view class="recommend2">{{item.roomName}}</view>
 				<view class="tag2_1">
-					<view class="tag2">
-					天然精油
-					</view>
-					<view class="tag2">
-						个性化
+					<view class="tag2" wx:for="{{item.tag}}" wx:for-item="res" wx:for-index="i" wx:key="i">
+					{{res}}
 					</view>
 				</view>
 			</view>
@@ -233,7 +240,7 @@
 	<view class="blank">
 		
 	</view>
-	<view class="btn">
+	<!-- <view class="btn">
 		<view class="btn1">
 			<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/450fd9c0bcad41eda68a19ab5228078bpng" mode="" style="width: 32rpx;height: 32rpx;"/>
 			<view>
@@ -252,4 +259,5 @@
 				在线咨询
 			 </view>
 		</view>
-	</view>
+	</view> -->
+	<newBottom></newBottom>

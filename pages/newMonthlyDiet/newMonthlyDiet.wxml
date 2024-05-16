@@ -149,11 +149,11 @@
 			 <view class="head2">
 			 </view>
 		</view>
-		<view class="next" wx:for="{{[1,2,3]}}" wx:key="index">
+		<view class="next" wx:for="{{questionList}}" wx:key="index">
 		<view class="next1">
 			<image src="../../images/icon/Group 48098705@2x.png" mode="" style="width: 40rpx;height: 40rpx;"/>
 			<view class="next1_1">
-				是否提供洗衣、清洁等日常服务？
+				{{item.questionText}}
 			</view>
 		</view>
 		<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png" mode="" style="width: 8rpx;height: 18rpx;"/>
@@ -194,7 +194,7 @@
 <view class="blank">
 		
 	</view>
-	<view class="btn">
+	<!-- <view class="btn">
 		<view class="btn1">
 			<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/450fd9c0bcad41eda68a19ab5228078bpng" mode="" style="width: 32rpx;height: 32rpx;"/>
 			<view>
@@ -213,4 +213,5 @@
 				在线咨询
 			 </view>
 		</view>
-	</view>
+	</view> -->
+	<newBottom></newBottom>

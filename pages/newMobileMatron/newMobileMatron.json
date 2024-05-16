@@ -1,5 +1,7 @@
 {
   "usingComponents": {
-    "base":"../../../components/base/base"
-  }
+    "base":"../../../components/base/base",
+    "newBottom":"../../components/newBottom/newBottom"
+  },
+  "navigationStyle": "custom"
 }
