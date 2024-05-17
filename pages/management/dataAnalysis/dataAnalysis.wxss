@@ -1,0 +1,62 @@
+/* pages/management/dataAnalysis/dataAnalysis.wxss */
+.main{
+  padding: 20rpx 24rpx;
+  background: #F8F9F9;
+}
+.blank{
+  height: 150rpx;
+}
+.list{
+  border-radius: 20rpx;
+  background: #fff;
+  padding: 24rpx 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+.list1{
+  display: flex;
+}
+.list2{
+  margin-left: 24rpx;
+}
+.list3{
+  color: #777777;
+  margin-top: 24rpx;
+  font-size: 32rpx;
+}
+.phone{
+  margin-left: 12rpx;
+}
+.name{
+  color: #333333;
+  font-size: 32rpx;
+  font-weight: Medium;
+}
+.tabbar image{
+  display: block;
+	margin: 0 auto 0rpx;
+}
+.tabTitle{
+  font-size: 20rpx;
+}
+.cu-bar{
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  color: #000 !important;
+  background-color: #fff;
+  display: flex;
+	justify-content: space-around;
+	padding: 14rpx 0;
+}
+.tabImg{
+	width: 50rpx;
+	height: 50rpx;
+}
+.text-active{
+	color: #3b86eb;
+	text-align: center;
+}

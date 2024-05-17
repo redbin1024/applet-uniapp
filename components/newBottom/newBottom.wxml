@@ -1,20 +1,22 @@
 <view class="btn">
-		<view class="btn1">
+		<!-- <view class="btn1"> -->
+			<button open-type="contact" bindcontact="handleContact" style="width: 200rpx; margin:0 0;text-align: center;color: #333333;font-size: 24rpx;background:#fff;">
 			<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/450fd9c0bcad41eda68a19ab5228078bpng" mode="" style="width: 32rpx;height: 32rpx;"/>
-			<view>
+			<view style="color: #333333;font-weight: 400;">
 				预约到店
 			</view>
-		</view>
+		</button>
+		<!-- </view> -->
 		<view  class="btn1" bindtap="phoneCall">
 			<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/d75dc1e024ab4db7a429baf7b916066bpng" mode="" style="width: 32rpx;height: 32rpx;"/>
 			<view>
 				电话联系
 			</view>
 		</view>
-		<view class="consult">
+		<button show-message-card='true' send-message-title='111111' session-from='22222' open-type="contact" bindcontact="handleContact" style="margin:0 0; display: flex;padding: 13rpx 64rpx;justify-content: center;align-items: center;background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #FFD9DF), color-stop(100%, #FFF5D8));background: -webkit-linear-gradient(top, #FFD9DF 0%, #FFF5D8 100%); background: -o-linear-gradient(top, #FFD9DF 0%, #FFF5D8 100%);background: -ms-linear-gradient(top, #FFD9DF 0%, #FFF5D8 100%);border-radius: 100rpx;">
 			 <image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/6ee0a6e522fd4a76a8077e2702710f19png" mode="" style="width: 32rpx;height: 32rpx;"/>
 			 <view class="consultTitle">
 				在线咨询
 			 </view>
-		</view>
+		</button>
 	</view>

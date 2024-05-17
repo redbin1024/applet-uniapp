@@ -3,7 +3,7 @@
 			<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/05/16/44a1d120512d48e2afe102d90517d71fpng" mode="" style="width: 18rpx;height: 34rpx;" />
 		</view>
 		<view class="headTitle">
-			aaaaaaaa
+			
 		</view>
 	</view>
 <!-- 轮播图 S -->
@@ -118,7 +118,7 @@
 					人员类型
 				</view>
 				<view class="serveNaame">
-					{{infoList.attendantType}}
+					{{infoList.attendantType==1?'护士':'月嫂'}}
 				</view>
 			</view>
 			<view class="serve1">
@@ -126,7 +126,7 @@
 					人员配置
 				</view>
 				<view class="serveNaame">
-				 {{infoList.attendantConfiguration}}
+				 {{infoList.attendantConfiguration==1?'1对1护理':infoList.attendantConfiguration==2?'2对1护理':infoList.attendantConfiguration==3?'3对1护理':'集中护理'}}
 				</view>
 			</view>
 			<view class="serve1">
@@ -134,31 +134,15 @@
 					照护模式
 				</view>
 				<view class="serveNaame">
-					可上门
+					{{infoList.maternityCareModel==1?'母婴同室护理':infoList.maternityCareModel==2?'婴儿集中托管':'母婴同室（可托管）'}}
 				</view>
 			</view>
 			<view class="serve1">
 				<view class="serveTitle">
-					月子餐
+				家人陪住
 				</view>
 				<view class="serveNaame">
-					肩颈调理
-				</view>
-			</view>
-			<view class="serve1">
-				<view class="serveTitle">
-				陪住
-				</view>
-				<view class="serveNaame">
-					肩颈调理
-				</view>
-			</view>
-			<view class="serve1">
-				<view class="serveTitle">
-					最多可陪住
-				</view>
-				<view class="serveNaame">
-					肩颈调理
+					{{infoList.isFamilyAccommodation?'支持家人陪住':'不支持家人陪住'}}
 				</view>
 			</view>
 		</view>
@@ -170,7 +154,20 @@
 		</view>
 		<view class="signingGift2">
 		   <view class="signingGift2_1">
-				{{infoList.contractGift.description}}			 </view>
+			 <view class="price">
+			 <view>
+				价值：
+			 </view>
+			 <view class="price1">
+				￥{{infoList.contractGift.price}}
+			 </view>
+			 </view>
+			 <view class="rule">
+			 </view>
+			 <view>
+				{{infoList.contractGift.description}}
+			 </view>
+			 </view>
 			 <view class="signingGift2_2">
 				立即领取
 			 </view>
@@ -201,7 +198,7 @@
 						<view class="roomComment1_3">
 							{{item.nickname}}
 						</view>
-						<image src="../../images/icon/Frame 2699@2x.png" mode="" style="width: 28rpx; height: 28rpx;" wx:for="{{item.overallRating}}"/>
+						<image src="../../images/icon/Frame 2699@2x.png" mode="" style="width: 28rpx; height: 28rpx;" wx:for="{{item.overallRating}}" wx:key="index"/>
 					</view>
 				</view>
 				<view class="roomComment1_4">
@@ -255,7 +252,7 @@
 		</view>
 	</view>
 	<view>
-		<image src="../../images/icon/Rectangle 34624276@2x.png" mode="" style="width:100%;height: 750rpx;margin-top: 20rpx;" wx:for="{{[1,2,3]}}" wx:key="index"/>
+		<image src="{{item}}" mode="" style="width:100%;height: 750rpx;margin-top: 20rpx;" wx:for="{{infoList.textPhotos}}" wx:key="index"/>
 	</view>
 	 </view>
 	 <view class="main2"> 
@@ -271,20 +268,26 @@
 			 </view>
 		</view>
 		<view class="recommend">
-			<view class="recommend1" wx:for="{{recoveryList}}" wx:key="index">
-			<image src="{{item.displayPhotos}}" mode="" style="width: 340rpx;height: 340rpx;border-top-left-radius: 10rpx;border-top-right-radius: 10rpx;"/>
+			<view class="recommend1" wx:for="{{recoveryList}}" wx:key="index"  bindtap="nextDetails" data-suiteid="{{item.suiteId}}">
+			<image src="{{item.suitePhotos[0]}}" mode="" style="width: 340rpx;height: 340rpx;border-top-left-radius: 10rpx;border-top-right-radius: 10rpx;"/>
 			<view class="recommend1_1">
-				<view class="recommend2">{{item.projectName}}</view>
+				<view class="recommend2">{{item.roomName}}</view>
 				<view class="tag2_1">
-					<view class="tag2" wx:for="{{item.tag}}" wx:for-item="res" wx:for-index="i" wx:key="i">
-					{{res}}
+					<view class="tag2">
+					{{item.roomType}}
+					</view>
+					<view class="tag2">
+					{{item.orientation}}
+					</view>
+					<view class="tag2">
+					{{item.maxArea}}m²
 					</view>
 				</view>
 			</view>
 			<view class="tagOne1">
 				<image src="../../images/icon/Frame 2826@2x.png" mode="" style="width: 26rpx;height: 26rpx;"/>
 				<view class="tagName">
-					最热产康
+					最热套房
 				</view>
 			</view>
 			</view>

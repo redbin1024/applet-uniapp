@@ -8,6 +8,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    reviewType:'all',
     showFacility:false,
     tag:'',
     reviewTagList:[],
@@ -18,61 +19,75 @@ Page({
     two_1:'',
     levelIndex:1,
     list:[
-      {
-        name:'专业',
-        title:"98人提到",
-        img:'http://47.106.72.143:9000/tools/files/1746775448416710658/download'
-      },
-      {
-        name:'环境很好',
-        title:"98人提到",
-        img:'http://47.106.72.143:9000/tools/files/1746775448416710658/download'
-      },
-      {
-        name:'环境很好',
-        title:"98人提到",
-        img:'http://47.106.72.143:9000/tools/files/1746775448416710658/download'
-      },
-      {
-        name:'环境很好',
-        title:"98人提到",
-        img:'http://47.106.72.143:9000/tools/files/1746775448416710658/download'
-      },
-      {
-        name:'环境很好',
-        title:"98人提到",
-        img:'http://47.106.72.143:9000/tools/files/1746775448416710658/download'
-      },
-      {
-        name:'环境很好',
-        title:"98人提到",
-        img:'http://47.106.72.143:9000/tools/files/1746775448416710658/download'
-      },
-      {
-        name:'环境很好',
-        title:"98人提到",
-        img:'http://47.106.72.143:9000/tools/files/1746775448416710658/download'
-      },
-      {
-        name:'环境很好',
-        title:"98人提到",
-        img:'http://47.106.72.143:9000/tools/files/1746775448416710658/download'
-      },
-      {
-        name:'环境很好',
-        title:"98人提到",
-        img:'http://47.106.72.143:9000/tools/files/1746775448416710658/download'
-      },
+      // {
+      //   name:'专业',
+      //   title:"98人提到",
+      //   img:'http://47.106.72.143:9000/tools/files/1746775448416710658/download'
+      // },
+      // {
+      //   name:'环境很好',
+      //   title:"98人提到",
+      //   img:'http://47.106.72.143:9000/tools/files/1746775448416710658/download'
+      // },
+      // {
+      //   name:'环境很好',
+      //   title:"98人提到",
+      //   img:'http://47.106.72.143:9000/tools/files/1746775448416710658/download'
+      // },
+      // {
+      //   name:'环境很好',
+      //   title:"98人提到",
+      //   img:'http://47.106.72.143:9000/tools/files/1746775448416710658/download'
+      // },
+      // {
+      //   name:'环境很好',
+      //   title:"98人提到",
+      //   img:'http://47.106.72.143:9000/tools/files/1746775448416710658/download'
+      // },
+      // {
+      //   name:'环境很好',
+      //   title:"98人提到",
+      //   img:'http://47.106.72.143:9000/tools/files/1746775448416710658/download'
+      // },
+      // {
+      //   name:'环境很好',
+      //   title:"98人提到",
+      //   img:'http://47.106.72.143:9000/tools/files/1746775448416710658/download'
+      // },
+      // {
+      //   name:'环境很好',
+      //   title:"98人提到",
+      //   img:'http://47.106.72.143:9000/tools/files/1746775448416710658/download'
+      // },
+      // {
+      //   name:'环境很好',
+      //   title:"98人提到",
+      //   img:'http://47.106.72.143:9000/tools/files/1746775448416710658/download'
+      // },
       
     ],
     currentIndex:0,
     tabList: [
       {
-       name:'全部'
+       name:'全部',
+       reviewType:'all'
       },
       {
-       name:'视频/图片(142)'
+       name:'视频/图片',
+       reviewType:'pictures'
       },
+      {
+        name:'房间',
+        reviewType:'room'
+       },
+       {
+        name:'产康',
+        reviewType:'recovery'
+       },
+       {
+        name:'套餐',
+        reviewType:'package'
+       },
      
     ],
   },
@@ -152,9 +167,12 @@ Page({
   },
   titleClick(e){
     let index=e.currentTarget.dataset.index
+    let reviewType=e.currentTarget.dataset.reviewtype
     this.setData({
-      currentIndex:index
+      currentIndex:index,
+      reviewType:reviewType
     })
+    this.reviewList()
   },
   level(e){
     let index=e.currentTarget.dataset.index
@@ -207,7 +225,8 @@ Page({
     let data={
       pageSize:1000,
       pageNum:1,
-      orderType:left.data.levelIndex
+      orderType:left.data.levelIndex,
+      reviewType:left.data.reviewType
     }
     if(left.data.tag){
       data.tag=left.data.tag

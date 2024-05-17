@@ -72,7 +72,7 @@ module.exports = {
   reportStart: baseUrl + 'mp/event_tracking/report_start',//开始事件上报
   reportEnd: baseUrl + 'mp/event_tracking/report_end',//结束事件上报
 
-  reviewSave: baseUrl + 'mp/review/save',//新增商家总体评价
+  reviewSave: baseUrl + 'mp/review/save_batch',//新增商家总体评价
   notificationNum: baseUrl + 'mp/feed_post/notification_num',//查询朋友圈我的未读消息数量(点赞和评论全部数量)
   userPost: baseUrl + 'mp/feed_post/user_post',
   suiteRrecommendation: baseUrl + 'mp/suite/recommendation',//查询套房热门推荐列表
@@ -106,4 +106,6 @@ module.exports = {
    roomStatus: baseUrl + 'mp/room/stats',// 获取房间待办状态数量统计
    roomTodoInfo: baseUrl + 'mp/room/todo/info',// 查询房间待办详情
    roomReply: baseUrl + 'mp/room/reply',// 回复投诉
+   userStatsList: baseUrl + 'mp/user_stats/list',// 查询微信访问用户列表
+   userStatsVisits: baseUrl + 'mp/user_stats/visits',// 统计用户访问详情 总访问次数、总访问时常、访问最多模块、访问时间最长模块、首次访问模块、最近访问模块
 }

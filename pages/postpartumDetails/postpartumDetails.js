@@ -216,4 +216,10 @@ next(){
     delta: 1
   });
 },
+nextDetails(e){
+  let suiteId=e.currentTarget.dataset.suiteid
+  wx.navigateTo({
+    url: '/pages/roomDetails/roomDetails?suiteId='+suiteId,
+  })
+}
 })

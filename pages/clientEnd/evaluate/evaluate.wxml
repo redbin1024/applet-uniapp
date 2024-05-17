@@ -1,26 +1,9 @@
 <view class="main">
-	<view class="content">
+
+	<!-- <view class="content">
 		<view class="title">
 			{{clubName}}
 		</view>
-		<!-- <view class="content1">
-			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240127/2e4ee7d2-f1f3-4cfe-b3ed-f8b907432519.png" mode="" style="width: 90rpx;height: 90rpx;" />
-			<view class="content1_1">
-				<view class="content1_2">
-					[舒缓按摩]产后肩颈调理
-				</view>
-				<view class="content1_3">
-					<view class="contentTitle3">
-						天然精油
-					</view>
-					<view class="fgx">
-					</view>
-					<view class="contentTitle4">
-						专业按摩师
-					</view>
-				</view>
-			</view>
-		</view> -->
 		<view class="star-pos">
 			<view class="starTitle">
 				总体
@@ -61,7 +44,38 @@
 				 </view>
 			</view>
 		</view>
+	</view> -->
+<view wx:for="{{list}}" wx:key="index" style="margin-bottom: 20rpx;"> 
+	<view class="titles">
+		{{item.title}}
 	</view>
+	<view class="content">
+		<view class="title">
+			{{clubName}}
+		</view>
+		<view class="star-pos">
+			<view class="starTitle">
+				总体
+			</view>
+			<image class='stars' bindtap="changeColor" data-key="{{i+1}}" data-index="{{index}}" wx:for="{{item.stardata}}" wx:for-item="res" wx:for-index="i" wx:key="i" src="{{item.key>res ?'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Star%201%403x%20%283%29.png':'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Star%201%403x%20%282%29.png'}}"  />
+			<!-- <view style='margin-left: 30rpx;'>{{item.startext[0]}}</view> -->
+		</view>
+		<view class="content2">
+			<textarea  placeholder="告诉商家，激励我们做的更好" style="color: #AAAAAA;" bindinput ="searchInput" value="{{item.content}}" data-index="{{index}}" />
+			<view class="uploading" bindtap="chooseImg" data-index="index">
+				 <view class="uploadings">
+					  <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/insta%403x.png" mode="" style="width: 48rpx;height: 48rpx;"/>
+						<view class="addImg">
+							添加照片
+						</view>
+				 </view>
+				 <view>
+				 <image src="{{item}}" mode="" style="width: 140rpx;height: 140rpx;" class="uploadingImg" wx:for="{{item.photos}}" wx:key="index"/>
+				 </view>
+			</view>
+		</view>
+	</view>
+</view>
 	<view class="adds">
 		<view class="add" bindtap="add">
 			提交

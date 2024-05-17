@@ -213,4 +213,10 @@ questionList(){//查询问题列表
             }
         })
 },
+nextDetails(e){
+  let projectId=e.currentTarget.dataset.projectid
+  wx.navigateTo({
+    url: '/pages/postpartumDetails/postpartumDetails?projectId='+projectId,
+  })
+}
 })

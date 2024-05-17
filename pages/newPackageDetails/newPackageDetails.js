@@ -177,7 +177,7 @@ reviewList(){//查询商家总体评价列表
 },
 recoveryRecommendation(){//查询产后康复热门推荐列表
   let left=this
-        axios.get(api.recoveryRecommendation).then(res => {
+        axios.get(api.suiteRrecommendation).then(res => {
             if(res.data.code==200){
               left.setData({
                 recoveryList:res.data.data,
@@ -212,4 +212,10 @@ questionList(){//查询问题列表
             }
         })
 },
+nextDetails(e){
+  let suiteId=e.currentTarget.dataset.suiteid
+  wx.navigateTo({
+    url: '/pages/roomDetails/roomDetails?suiteId='+suiteId,
+  })
+}
 })

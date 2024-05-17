@@ -163,7 +163,7 @@ Page({
       },
       recoveryRecommendation(){//查询产后康复热门推荐列表
         let left=this
-              axios.get(api.recoveryRecommendation).then(res => {
+              axios.get(api.suiteRrecommendation).then(res => {
                   if(res.data.code==200){
                     left.setData({
                       recoveryList:res.data.data,
@@ -204,4 +204,10 @@ Page({
             })
         }
       },
+      nextDetails(e){
+        let suiteId=e.currentTarget.dataset.suiteid
+        wx.navigateTo({
+          url: '/pages/roomDetails/roomDetails?suiteId='+suiteId,
+        })
+      }
 })

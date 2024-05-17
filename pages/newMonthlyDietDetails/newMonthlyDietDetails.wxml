@@ -97,7 +97,19 @@
 		</view>
 		<view class="signingGift2">
 		   <view class="signingGift2_1">
+			 <view class="price">
+			 <view>
+				价值：
+			 </view>
+			 <view class="price1">
+				￥{{infoList.contractGift.price}}
+			 </view>
+			 </view>
+			 <view class="rule">
+			 </view>
+			 <view>
 				{{infoList.contractGift.description}}
+			 </view>
 			 </view>
 			 <view class="signingGift2_2">
 				立即领取
@@ -189,7 +201,7 @@
 		</view>
 	</view>
 	<view>
-		<image src="{{item}}" mode="" style="width:100%;height: 750rpx;margin-top: 20rpx;" wx:for="{{productDetails}}" wx:key="index"/>
+		<image src="{{item}}" mode="" style="width:100%;height: 750rpx;margin-top: 20rpx;" wx:for="{{infoList.productDetails}}" wx:key="index"/>
 	</view>
 	 </view>
 	 <view class="main2"> 
@@ -205,7 +217,7 @@
 			 </view>
 		</view>
 		<view class="recommend">
-			<view class="recommend1" wx:for="{{recoveryList}}" wx:key="index">
+			<view class="recommend1" wx:for="{{recoveryList}}" wx:key="index" bindtap="nextDetails" data-projectid="{{item.projectId}}">
 			<image src="{{item.displayPhotos}}" mode="" style="width: 340rpx;height: 340rpx;border-top-left-radius: 10rpx;border-top-right-radius: 10rpx;"/>
 			<view class="recommend1_1">
 				<view class="recommend2">{{item.projectName}}</view>

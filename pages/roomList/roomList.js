@@ -1,6 +1,7 @@
 // pages/room/roomList.js
 const axios = require('../../utils/request.js');
 const api = require('../../config/api.js');
+const point = require('../../utils/basePoint.js');
 Page({
 
   /**
@@ -28,6 +29,15 @@ Page({
    this.setData({
     currentIndex:options.currentIndex
    })
+   var newDateTime = Date.parse(new Date())
+   let data={
+    eventType:'PAGE_VIEW',
+    pageUrl:'pages/roomList/roomList',
+    module:'room',
+    pageTitle:'月子套房列表',
+    eventTime:newDateTime
+   }
+   point.basePoint(data)
   },
 
   /**
@@ -63,6 +73,12 @@ Page({
    */
   onUnload() {
 
+    var newDateTime = Date.parse(new Date())
+    let data={
+      eventId:wx.getStorageSync('eventId'),
+      leaveTime:newDateTime
+    }
+    point.reportEnd(data)
   },
 
   /**

@@ -48,13 +48,14 @@
 	margin-right: 20rpx;
 }
 .tag2{
-	color: #FF4F61;
+	color: #7E6DFC;
 	padding: 4rpx 8rpx;
 	border-radius: 4rpx;
-	background: #FFD9DF;
+	background: #F3F1FF;
 	margin-top: 12rpx;
 	font-size: 24rpx;
 	margin-right: 10rpx;
+	opacity: 0.5;
 }
 .tag2_1{
 	display: flex;

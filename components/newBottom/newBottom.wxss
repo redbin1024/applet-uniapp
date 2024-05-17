@@ -21,6 +21,8 @@
   background: -o-linear-gradient(top, #FFD9DF 0%, #FFF5D8 100%);
 	background: -ms-linear-gradient(top, #FFD9DF 0%, #FFF5D8 100%);
 	border-radius: 100rpx;
+	justify-content: center;
+	align-items: center;
 }
 .consultTitle{
 	margin-left: 10rpx;

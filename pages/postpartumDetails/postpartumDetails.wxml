@@ -103,7 +103,7 @@
 					服务方式
 				</view>
 				<view class="serveNaame">
-					{{infoList.serviceMode}}
+					{{infoList.serviceMode==0?'可上门':infoList.serviceMode==1?'仅到店':'在线服务'}}
 				</view>
 			</view>
 		</view>
@@ -115,7 +115,19 @@
 		</view>
 		<view class="signingGift2">
 		   <view class="signingGift2_1">
+			 <view class="price">
+			 <view>
+				价值：
+			 </view>
+			 <view class="price1">
+				￥{{infoList.contractGift.price}}
+			 </view>
+			 </view>
+			 <view class="rule">
+			 </view>
+			 <view>
 				{{infoList.contractGift.description}}
+			 </view>
 			 </view>
 			 <view class="signingGift2_2">
 				立即领取
@@ -201,7 +213,7 @@
 		</view>
 	</view>
 	<view>
-		<image src="../../images/icon/Rectangle 34624276@2x.png" mode="" style="width:100%;height: 750rpx;margin-top: 20rpx;" wx:for="{{[1,2,3]}}" wx:key="index"/>
+		<image src="{{item}}" mode="" style="width:100%;height: 750rpx;margin-top: 20rpx;" wx:for="{{infoList.descriptionPhotos}}" wx:key="index"/>
 	</view>
 	 </view>
 	 <view class="main2"> 
@@ -217,20 +229,26 @@
 			 </view>
 		</view>
 		<view class="recommend">
-			<view class="recommend1" wx:for="{{recoveryList}}" wx:key="index">
+			<view class="recommend1" wx:for="{{recoveryList}}" wx:key="index"  bindtap="nextDetails" data-suiteid="{{item.suiteId}}">
 			<image src="{{item.suitePhotos}}" mode="" style="width: 340rpx;height: 340rpx;border-top-left-radius: 10rpx;border-top-right-radius: 10rpx;"/>
 			<view class="recommend1_1">
 				<view class="recommend2">{{item.roomName}}</view>
 				<view class="tag2_1">
-					<view class="tag2" wx:for="{{item.tag}}" wx:for-item="res" wx:for-index="i" wx:key="i">
-					{{res}}
+					<view class="tag2" >
+					{{item.roomType}}
+					</view>
+					<view class="tag2" >
+					{{item.orientation}}
+					</view>
+					<view class="tag2" >
+					{{item.maxArea}}m²
 					</view>
 				</view>
 			</view>
 			<view class="tagOne1">
 				<image src="../../images/icon/Frame 2826@2x.png" mode="" style="width: 26rpx;height: 26rpx;"/>
 				<view class="tagName">
-					最热产康
+					最热套房
 				</view>
 			</view>
 			</view>

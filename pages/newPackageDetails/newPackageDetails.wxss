@@ -202,10 +202,7 @@
 	border-top-right-radius: 20rpx;
 }
 .signingGift2{
-	background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #FFE4E8), color-stop(100%, #FFE4E8));
-  background: -webkit-linear-gradient(top, #FFE4E8 0%, #FFE4E8 100%);
-  background: -o-linear-gradient(top, #FFE4E8 0%, #FFE4E8 100%);
-	background: -ms-linear-gradient(top, #FFE4E8 0%, #FFE4E8 100%);
+	background: #FFF7F8;
 	padding: 16rpx 38rpx;
 	border-radius: 20rpx;
 	display: flex;
@@ -216,6 +213,8 @@
 .signingGift2_1{
 	color: #333333;
 	font-size: 22rpx;
+	display: flex;
+	align-items: flex-end;
 }
 .signingGift2_2{
 	background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #FFD9DF), color-stop(100%, #FFF5D8));
@@ -443,4 +442,19 @@
 .serveNaame{
  color: #333333;
  font-size: 28rpx;
+}
+
+.price{
+	display: flex;
+	color: #333333;
+	font-size: 22rpx;
+}
+.price1{
+	color: #FF9900;
+	font-size: 22rpx;
+}
+.rule{
+	width: 2rpx;
+	background: #EBEBEB;
+	margin: 0 24rpx;
 }

@@ -96,7 +96,7 @@ Page({
   },
   suiteRrecommendation(){//查询套房热门推荐列表
     let left=this
-    axios.get(api.suiteRrecommendation).then(res => {
+    axios.get(api.recoveryRecommendation).then(res => {
         if(res.data.code==200){
           left.setData({
             suiteList:res.data.data,

@@ -21,7 +21,8 @@
 			<view class="tag">
 				<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/749c4f64b26347959d5a0f1c584555e3png" mode="" style="width: 26rpx;height: 26rpx;" />
 				<view class="tagTitle">
-					最受欢迎产康
+					<text  wx:if="{{currentIndex==1}}">最受欢迎房间</text> 
+					<text  wx:if="{{currentIndex==2}}">最受欢迎套餐</text> 
 				</view>
 			</view>
 			<view class="tagImg" wx:if="{{currentIndex==1}}">

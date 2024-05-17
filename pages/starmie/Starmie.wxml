@@ -1,7 +1,7 @@
 <view>
 	<view class="head">
 		<view class="contentTab">
-			<view class="{{index == currentIndex ? 'title-sel-selected' : 'title-sel'}}" wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick" >
+			<view class="{{index == currentIndex ? 'title-sel-selected' : 'title-sel'}}" wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" data-reviewtype="{{item.reviewType}}" bindtap="titleClick" >
 				{{item.name}}
 				<hr class="line-style" />
 			</view>

@@ -77,20 +77,26 @@
 			 </view>
 		</view>
 		<view class="recommend">
-			<view class="recommend1" wx:for="{{recoveryList}}" wx:key="index">
-			<image src="{{item.displayPhotos}}" mode="" style="width: 340rpx;height: 340rpx;border-top-left-radius: 10rpx;border-top-right-radius: 10rpx;"/>
+			<view class="recommend1" wx:for="{{recoveryList}}" wx:key="index" bindtap="nextDetails" data-suiteid="{{item.suiteId}}">
+			<image src="{{item.suitePhotos[0]}}" mode="" style="width: 340rpx;height: 340rpx;border-top-left-radius: 10rpx;border-top-right-radius: 10rpx;"/>
 			<view class="recommend1_1">
-				<view class="recommend2">{{item.projectName}}</view>
+				<view class="recommend2">{{item.roomName}}</view>
 				<view class="tag2_1">
-					<view class="tag2" wx:for="{{item.tag}}" wx:for-item="res" wx:for-index="i" wx:key="i">
-					{{res}}
+					<view class="tag2" >
+					{{item.roomType}}
+					</view>
+					<view class="tag2" >
+					{{item.orientation}}
+					</view>
+					<view class="tag2" >
+					{{item.maxArea}}m²
 					</view>
 				</view>
 			</view>
 			<view class="tagOne1">
 				<image src="../../images/icon/Frame 2826@2x.png" mode="" style="width: 26rpx;height: 26rpx;"/>
 				<view class="tagName">
-					最热产康
+					最热房间
 				</view>
 			</view>
 			</view>

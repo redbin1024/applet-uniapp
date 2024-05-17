@@ -8,7 +8,11 @@
 	background: #ffff;
 	border-radius: 20rpx;
 }
-
+.titles{
+	margin-bottom: 20rpx;
+	color: #333333;
+	font-size: 34rpx;
+}
 .title {
 	font-size: 34rpx;
 	color: #333333;
@@ -116,7 +120,7 @@
 }
 
 .add {
-	width: 200rpx;
+	width: 100%;
 	height: 84rpx;
 	text-align: center;
 	line-height: 84rpx;

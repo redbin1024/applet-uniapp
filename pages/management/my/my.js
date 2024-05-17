@@ -10,7 +10,7 @@ Page({
     clubName:'',
     userList:'',
     roomStatus:'',
-    selected: 3,//默认选中首页
+    selected: 4,//默认选中首页
     color: "#777777",
     selectedColor: "#3F6FFF",
     backgroundColor: "#ffffff",
@@ -32,6 +32,12 @@ Page({
         iconPath: "https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Frame%20722%403x%20%2810%29.png ",
         selectedIconPath: "https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Frame%20722%403x%20%287%29.png",
         text: "动态"
+      },
+      {
+        pagePath: "/pages/management/dataAnalysis/dataAnalysis",
+        iconPath: "http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/05/17/46f41ef093484c1e9547d6cf618ade59png",
+        selectedIconPath: "http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/05/17/742bf57a4d70465b8a31d565f8ca180bpng",
+        text: "数据分析"
       },
       {
         pagePath: "/pages/management/my/my",

@@ -70,5 +70,8 @@ Page({
       console.log("成功拨打电话")
       },
       })
+  },
+  handleContact(e){
+    
   }
 })

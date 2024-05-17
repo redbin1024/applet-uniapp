@@ -82,7 +82,9 @@
     "pages/clientEnd/evaluate/evaluate",
     "pages/newPackageDetails/newPackageDetails",
     "pages/newMobileMatronList/newMobileMatronList",
-    "components/newBottom/newBottom"
+    "components/newBottom/newBottom",
+    "pages/management/dataAnalysis/dataAnalysis",
+    "pages/management/dataAnalysisDetails/dataAnalysisDetails"
   ],
   "window": {
     "backgroundTextStyle": "light",
