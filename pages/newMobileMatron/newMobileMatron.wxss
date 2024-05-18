@@ -96,6 +96,7 @@
 	font-size: 34rpx;
 	color: #333333;
 	font-weight: bold;
+	width: 80%;
 }
 .price2{
 	padding: 12rpx 28rpx;
@@ -439,12 +440,12 @@
 	margin-left: 10rpx;
 }
 
-.price{
+.prices{
 	display: flex;
 	color: #333333;
 	font-size: 22rpx;
 }
-.price1{
+.prices1{
 	color: #FF9900;
 	font-size: 22rpx;
 }

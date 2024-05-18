@@ -51,3 +51,30 @@
 		font-size: 24rpx;
 		color: #AAAAAA;
 	}
+
+	.sel{
+		display: flex;
+		justify-content: space-around;
+		margin: 20rpx 0;
+	}
+	.sel1{
+		width: 340rpx;
+		height: 64rpx;
+		border-radius: 100rpx;
+		background: #EBEBEB;
+		text-align: center;
+		line-height: 64rpx;
+		color: #AAAAAA;
+		font-size: 28rpx;
+	}
+	.sel2{
+		width: 340rpx;
+		height: 64rpx;
+		border-radius: 100rpx;
+		background: #dedaf3;
+		text-align: center;
+		line-height: 64rpx;
+		color: #7E6DFC;
+		font-size: 28rpx;
+		border: 1rpx solid #7E6DFC;
+	}

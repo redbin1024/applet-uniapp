@@ -148,7 +148,8 @@
 						<view class="headContent" bindtap="motherSpeak">
 							<view class="headContent1">
 								<view>
-									宝妈动态
+									<!-- 宝妈动态 -->
+									会所宝妈日常
 								</view>
 								<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240130/84b6bf26-e4d6-4e3d-b83c-57155c90ce3a.png" mode="" style="width: 10rpx;height: 20rpx;margin-left: 8rpx;" />
 							</view>

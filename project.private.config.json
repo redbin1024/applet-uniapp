@@ -1624,6 +1624,41 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newMonthlyDietDetails/newMonthlyDietDetails",
+          "query": "deliveryId=1790564363049996289&productType=null",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/postpartumDetails/postpartumDetails",
+          "query": "projectId=1790284218074501122",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newPackageDetails/newPackageDetails",
+          "query": "packageId=1",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packageA/pages/motherSpeak/motherSpeak",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/clientEnd/dynamics/dynamics",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

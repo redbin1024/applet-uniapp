@@ -8,11 +8,11 @@
 			</view>
 		</view>
 		<view class="tab">
-			<view class="{{tabIndex==1?'tabActivLeft':'tabs'}}" bindtap="tabLeft">
-				热门话题
-			</view>
 			<view class="{{tabIndex==2?'tabActivRight':'tabs'}}" bindtap="tabRight">
 				宝妈动态
+			</view>
+			<view class="{{tabIndex==1?'tabActivLeft':'tabs'}}" bindtap="tabLeft">
+				热门话题
 			</view>
 		</view>
 		<view class="backContentLeft" wx:if="{{tabIndex==1}}">

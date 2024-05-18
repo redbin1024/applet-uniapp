@@ -7,12 +7,15 @@ Page({
    * 页面的初始数据
    */
   data: {
+    nodeIndex:'',
+    momIndex:'',
     videosShow:true,
     photosShow:true,
     videos:[],
     content:'',//动态内容
     contentPhotos:[],//动态图片
     imgUrl: [],
+    array: ['美国', '中国', '巴西', '日本'],
   },
 
   /**
@@ -284,5 +287,15 @@ Page({
         urls:url// 需要预览的图片http链接列表
     })
     
-    } 
+    } ,
+    momBindPickerChange: function(e) {
+      this.setData({
+        momIndex: e.detail.value
+      })
+    },
+    nodeBindPickerChange:function (e) {
+      this.setData({
+        nodeIndex: e.detail.value
+      })
+    }
 })

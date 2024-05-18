@@ -41,9 +41,12 @@
 			<view class="price1">
 				￥{{infoList.price}}
 			</view>
-			<view class="price2">
+			<!-- <view class="price2">
 				咨询报价
-			</view>
+			</view> -->
+			<button open-type="contact" bindcontact="handleContact" style="width: 200rpx; padding: 12rpx 28rpx;border-radius: 100rpx;background: #FF4F61;color: #ffffff;font-size: 24rpx;font-weight: bold;">
+					咨询报价
+				</button>
 		</view>
 		<view class="fgx"></view>
 		<view class="head" id="head">
@@ -115,11 +118,11 @@
 		</view>
 		<view class="signingGift2">
 		   <view class="signingGift2_1">
-			 <view class="price">
+			 <view class="prices">
 			 <view>
 				价值：
 			 </view>
-			 <view class="price1">
+			 <view class="prices1">
 				￥{{infoList.contractGift.price}}
 			 </view>
 			 </view>

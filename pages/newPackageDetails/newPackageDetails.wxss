@@ -87,6 +87,7 @@
 	font-size: 34rpx;
 	color: #333333;
 	font-weight: bold;
+	width: 80%;
 }
 .price2{
 	padding: 12rpx 28rpx;
@@ -147,6 +148,7 @@
 	color: #FF4F61;
 	font-size: 36rpx;
 	font-weight: bold;
+	width: 70%;
 }
 .facility1_2{
 	padding: 6rpx 28rpx;
@@ -444,12 +446,12 @@
  font-size: 28rpx;
 }
 
-.price{
+.prices{
 	display: flex;
 	color: #333333;
 	font-size: 22rpx;
 }
-.price1{
+.prices1{
 	color: #FF9900;
 	font-size: 22rpx;
 }
