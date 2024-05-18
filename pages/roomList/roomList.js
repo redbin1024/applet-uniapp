@@ -29,15 +29,7 @@ Page({
    this.setData({
     currentIndex:options.currentIndex
    })
-   var newDateTime = Date.parse(new Date())
-   let data={
-    eventType:'PAGE_VIEW',
-    pageUrl:'pages/roomList/roomList',
-    module:'room',
-    pageTitle:'月子套房列表',
-    eventTime:newDateTime
-   }
-   point.basePoint(data)
+ 
   },
 
   /**
@@ -58,6 +50,15 @@ Page({
       this.packagePage()
       this.packagerRecommendation()
     }
+    var newDateTime = Date.parse(new Date())
+    let data={
+     eventType:'PAGE_VIEW',
+     pageUrl:'pages/roomList/roomList',
+     module:'room',
+     pageTitle:'月子套房列表',
+     eventTime:newDateTime
+    }
+    point.basePoint(data)
 
   },
 

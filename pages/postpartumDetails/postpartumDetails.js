@@ -1,6 +1,7 @@
 // pages/roomDetails/roomDetails.js
 const axios = require('../../utils/request.js');
 const api = require('../../config/api.js');
+const point = require('../../utils/basePoint.js');
 Page({
 
   /**
@@ -39,6 +40,15 @@ controls: false,
     this.reviewList()
     this.questionList()
     this.recoveryRecommendation()
+    var newDateTime = Date.parse(new Date())
+    let data={
+     eventType:'PAGE_VIEW',
+     pageUrl:'pages/postpartumDetails/postpartumDetails',
+     module:'recovery',
+     eventTime:newDateTime,
+     pageTitle:'产后康复'
+    }
+    point.basePoint(data)
   },
 
   /**
@@ -66,7 +76,12 @@ controls: false,
    * 生命周期函数--监听页面卸载
    */
   onUnload() {
-
+    var newDateTime = Date.parse(new Date())
+    let data={
+      eventId:wx.getStorageSync('eventId'),
+      leaveTime:newDateTime
+    }
+    point.reportEnd(data)
   },
 
   /**

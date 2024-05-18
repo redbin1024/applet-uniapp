@@ -27,7 +27,8 @@ Page({
      eventType:'PAGE_VIEW',
      pageUrl:'pages/nurseryTeamDetails/nurseryTeamDetails',
      module:'staff',
-     eventTime:newDateTime
+     eventTime:newDateTime,
+     pageTitle:'护理详情'
     }
     point.basePoint(data)
   },

@@ -1,6 +1,7 @@
 // pages/roomDetails/roomDetails.js
 const axios = require('../../utils/request.js');
 const api = require('../../config/api.js');
+const point = require('../../utils/basePoint.js');
 Page({
 
   /**
@@ -36,7 +37,16 @@ controls: false,
   onLoad(options) {
    this.suiteInfo(options.deliveryId)
    this.questionList()
-   this.recoveryRecommendation(9)
+   this.recoveryRecommendation()
+   var newDateTime = Date.parse(new Date())
+   let data={
+    eventType:'PAGE_VIEW',
+    pageUrl:'pages/newMonthlyDietDetails/newMonthlyDietDetails',
+    module:'meal',
+    eventTime:newDateTime,
+    pageTitle:'膳食详情'
+   }
+   point.basePoint(data)
   },
 
   /**
@@ -64,7 +74,12 @@ controls: false,
    * 生命周期函数--监听页面卸载
    */
   onUnload() {
-
+    var newDateTime = Date.parse(new Date())
+    let data={
+      eventId:wx.getStorageSync('eventId'),
+      leaveTime:newDateTime
+    }
+    point.reportEnd(data)
   },
 
   /**

@@ -19,14 +19,7 @@ Page({
     this.setData({
       clubName:wx.getStorageSync('clubName')
     })
-    var newDateTime = Date.parse(new Date())
-    let data={
-     eventType:'PAGE_VIEW',
-     pageUrl:'pages/maternitySuite/maternitySuite',
-     module:'staff',
-     eventTime:newDateTime
-    }
-    point.basePoint(data)
+   
   },
 
   /**
@@ -41,6 +34,15 @@ Page({
    */
   onShow() {
     this.staffPage()
+    var newDateTime = Date.parse(new Date())
+    let data={
+     eventType:'PAGE_VIEW',
+     pageUrl:'pages/nurseryTeam/nurseryTeam',
+     module:'staff',
+     eventTime:newDateTime,
+     pageTitle:'护理团队'
+    }
+    point.basePoint(data)
   },
 
   /**

@@ -96,14 +96,7 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    var newDateTime = Date.parse(new Date())
-    let data={
-     eventType:'PAGE_VIEW',
-     pageUrl:'pages/maternitySuite/maternitySuite',
-     module:'review',
-     eventTime:newDateTime
-    }
-    point.basePoint(data)
+   
   },
 
   /**
@@ -124,6 +117,15 @@ Page({
     // this.ss()
     this. reviewTagList()//查询商家总体评价标签列表
     this.reviewList()
+    var newDateTime = Date.parse(new Date())
+    let data={
+     eventType:'PAGE_VIEW',
+     pageUrl:'pages/starmie/Starmie',
+     module:'review',
+     eventTime:newDateTime,
+     pageTitle:'宝妈评价'
+    }
+    point.basePoint(data)
   },
 
   /**
