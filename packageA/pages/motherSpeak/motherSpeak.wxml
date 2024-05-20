@@ -125,7 +125,7 @@
 			</view>
 			<view class="tabList">
 				<scroll-view scroll-x="true" class="tab-h" scroll-left="{{scrollLeft}}">
-					<view class="tab-item {{dayIndex==index?'border-triangle-bottom':''}}" data-current="{{index}}" bindtap="swichNav" data-date="{{item.date}}" wx:for="{{dayList}}" wx:key="index">{{item.dayName}}</view>
+					<view class="tab-item {{dayIndex==index?'border-triangle-bottom':''}}" data-current="{{index}}" data-taskname="{{item.taskName}}" bindtap="swichNav" data-feedpostid="{{item.feedPostId}}" wx:for="{{dayList}}" wx:key="index">{{item.taskName}}</view>
 				</scroll-view>
 			</view>
 			<!-- <view class="endure1">

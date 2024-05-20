@@ -7,6 +7,9 @@ Page({
    * 页面的初始数据
    */
   data: {
+    taskNodeId:'',
+    customerTasksList:[],
+    customerList:[],
     nodeIndex:'',
     momIndex:'',
     videosShow:true,
@@ -36,7 +39,7 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-
+  this.customerList()
   },
 
   /**
@@ -240,7 +243,8 @@ Page({
         return
        }
        let data={
-        content:left.data.content
+        content:left.data.content,
+        taskNodeId:left.data.taskNodeId?left.data.taskNodeId:null
        }
        if(left.data.imgUrl.length>0){
          data.contentPhotos=left.data.imgUrl
@@ -269,6 +273,53 @@ Page({
         }
     })
     },
+    customerList(){
+      let left=this
+      axios.get(api.customerList).then(res => {
+        if(res.data.code==200){
+          wx.showToast({
+            title: res.data.msg,
+            icon: 'none',
+            duration: 2000//持续的时间
+          })
+          left.setData({
+            customerList:res.data.data
+          })
+        
+        }else{
+          wx.showToast({
+            title: res.data.msg,
+            icon: 'none',
+            duration: 2000//持续的时间
+          })
+        }
+  })
+},
+customerTasks(customerId){
+  let left=this
+  let data={
+    customerId:customerId
+  }
+  axios.get(api.customerTasks,data).then(res => {
+    if(res.data.code==200){
+      wx.showToast({
+        title: res.data.msg,
+        icon: 'none',
+        duration: 2000//持续的时间
+      })
+      left.setData({
+        customerTasksList:res.data.data
+      })
+    
+    }else{
+      wx.showToast({
+        title: res.data.msg,
+        icon: 'none',
+        duration: 2000//持续的时间
+      })
+    }
+})
+},
     searchInput(e){//输入框获取值
       this.setData({
         content: e.detail.value
@@ -292,10 +343,14 @@ Page({
       this.setData({
         momIndex: e.detail.value
       })
+      this.customerTasks(this.data.customerList[e.detail.value].value)
     },
     nodeBindPickerChange:function (e) {
       this.setData({
-        nodeIndex: e.detail.value
+        nodeIndex: e.detail.value,
+        taskNodeId:this.data.customerTasksList[e.detail.value].value
       })
-    }
+    },
+  
+    
 })

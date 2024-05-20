@@ -13,7 +13,7 @@
 				电话联系
 			</view>
 		</view>
-		<button show-message-card='true' send-message-title='111111' session-from='22222' open-type="contact" bindcontact="handleContact" style="margin:0 0; display: flex;padding: 13rpx 64rpx;justify-content: center;align-items: center;background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #FFD9DF), color-stop(100%, #FFF5D8));background: -webkit-linear-gradient(top, #FFD9DF 0%, #FFF5D8 100%); background: -o-linear-gradient(top, #FFD9DF 0%, #FFF5D8 100%);background: -ms-linear-gradient(top, #FFD9DF 0%, #FFF5D8 100%);border-radius: 100rpx;">
+		<button  bindcontact="handleContact" style="margin:0 0; display: flex;padding: 13rpx 64rpx;justify-content: center;align-items: center;background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #FFD9DF), color-stop(100%, #FFF5D8));background: -webkit-linear-gradient(top, #FFD9DF 0%, #FFF5D8 100%); background: -o-linear-gradient(top, #FFD9DF 0%, #FFF5D8 100%);background: -ms-linear-gradient(top, #FFD9DF 0%, #FFF5D8 100%);border-radius: 100rpx;">
 			 <image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/6ee0a6e522fd4a76a8077e2702710f19png" mode="" style="width: 32rpx;height: 32rpx;"/>
 			 <view class="consultTitle">
 				在线咨询

@@ -1,0 +1,44 @@
+.popUps{
+	position: fixed;
+	top:0;
+	right:0;
+	bottom:0;
+	left:0;
+	background-color: rgba(0,0,0,0.2);
+	z-index:99;
+}
+.popUp2{
+	width: 100%;
+	height: 526rpx;
+	background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #FFD6E1), color-stop(100%, #FFFFFF));
+  background: -webkit-linear-gradient(top, #FFD6E1 0%, #FFFFFF 100%);
+  background: -o-linear-gradient(top, #FFD6E1 0%, #FFFFFF 100%);
+	background: -ms-linear-gradient(top, #FFD6E1 0%, #FFFFFF 100%);
+	position: absolute;
+	z-index: 100;
+	text-align: center;
+	bottom: 0;  
+	border-top-left-radius: 80rpx;
+	border-top-right-radius: 80rpx;
+}
+.img{
+	position: relative;
+	top: -110rpx;
+}
+.title{
+	color: #333333;
+	font-size: 36rpx;
+	font-weight: bold;
+	position: relative;
+	top: -90rpx;
+}
+.title1{
+	color: #777777;
+	font-size: 28rpx;
+	font-weight: bold;
+	position: relative;
+	top: -60rpx;
+	width: 80%;
+	left: 10%;
+}
+

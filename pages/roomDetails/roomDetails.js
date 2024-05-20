@@ -233,5 +233,10 @@ nextDetails(e){
   wx.navigateTo({
     url: '/pages/postpartumDetails/postpartumDetails?projectId='+projectId,
   })
+},
+more(){//更多
+  wx.navigateTo({
+    url: '/pages/starmie/Starmie',
+  })
 }
 })

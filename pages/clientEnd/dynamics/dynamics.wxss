@@ -9,6 +9,16 @@
 	color: #333333;
 	font-size: 28rpx;
 }
+.publishs{
+	width: 96rpx;
+	text-align: center;
+	height: 56rpx;
+	line-height: 56rpx;
+	background: #AAAAAA;
+	color: #ffffff;
+	border-radius: 10rpx;
+	font-size: 28rpx;
+}
 .publish{
 	width: 96rpx;
 	text-align: center;

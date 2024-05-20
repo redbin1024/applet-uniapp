@@ -236,5 +236,10 @@ nextDetails(e){
   wx.navigateTo({
     url: '/pages/roomDetails/roomDetails?suiteId='+suiteId,
   })
+},
+more(){//更多
+  wx.navigateTo({
+    url: '/pages/starmie/Starmie',
+  })
 }
 })

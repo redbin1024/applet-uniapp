@@ -8,9 +8,9 @@
 					</view>
 					<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/9726a95c8b4340caaf97e4d31e2adca1png" mode="" style="width: 9rpx;height: 14rpx;" />
 				</view>
-				<view class="log">
+				<!-- <view class="log">
 					点击查看
-				</view>
+				</view> -->
 
 			</view>
 			<view class="tag">

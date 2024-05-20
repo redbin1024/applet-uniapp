@@ -460,3 +460,15 @@
 	background: #EBEBEB;
 	margin: 0 24rpx;
 }
+.signingGift2_2_1{
+	padding: 8rpx 24rpx;
+	border-radius: 100rpx;
+	color: #AAAAAA;
+	font-size: 24rpx;
+	background: #EBEBEB;
+}
+.signingGift2_1_2{
+	color: #777777;
+	font-size: 36rpx;
+	font-weight: Regular;
+}

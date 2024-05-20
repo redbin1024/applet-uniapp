@@ -248,11 +248,21 @@ Page({
     let data={
       userId:left.data.userId
     }
-		axios.get(api.dayList,data).then(res => {
+		axios.get(api.customerAllTasks,data).then(res => {
 				if(res.data.code==200){
+          let data=res.data.data
+          let listTab=[
+            {
+              taskName:'全部',
+              feedPostId:''
+            }
+          ]
+          data.forEach(item => {
+            listTab.push(item)
+          });
 				  left.setData({
-            dayList:res.data.data,
-            date:res.data.data[0].date
+            dayList:listTab,
+            // date:res.data.data[0].date
           })
           left.feedPostUserPage()
    left.roomFeedbackList()
@@ -267,20 +277,57 @@ Page({
   },
   swichNav(e){
     let current=e.currentTarget.dataset.current
-    let date=e.currentTarget.dataset.date
+    // let date=e.currentTarget.dataset.date  
+    let feedPostId=e.currentTarget.dataset.feedpostid
+    console.log(feedPostId);
+    let taskName=e.currentTarget.dataset.taskname
     this.setData({
       dayIndex:current,
-      date:date
+      // date:date
+
     })
+    if (taskName=='全部') {
     this.feedPostUserPage()
+      return
+    }
+    this.feedPostInfo(feedPostId)
   },
+  feedPostInfo(feedPostId){//查询动态详情查询动态详情
+    let left=this
+		let data={
+    }
+    if(feedPostId){
+      data.postId=feedPostId
+    }
+		axios.get(api.feedPostInfo,data).then(res => {
+				if(res.data.code==200){
+          if(res.data.data){
+            let data=[]
+            data.push(res.data.data)
+            left.setData({
+              userPageList:data,
+            })
+          }else{
+            left.setData({
+              userPageList:[],
+            })
+          }
+				}else{
+					wx.showToast({
+						title:  res.data.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+  } ,
   feedPostUserPage(){//查询指定用户朋友圈列表
     let left=this
 		let data={
       pageSize:1000,
       pageNum:1,
       userId:left.data.userId,
-      date:left.data.date
+      // date:left.data.date
 		}
 		axios.get(api.feedPostUserPage,data).then(res => {
 				if(res.data.code==200){
@@ -331,7 +378,7 @@ Page({
 		}
 		axios.put(api.communityBookmark,data).then(res => {
 				if(res.data.code==200){
-          this.communityRecord()
+          left.communityRecord()
 				}else{
 					wx.showToast({
 						title:  res.data.msg,

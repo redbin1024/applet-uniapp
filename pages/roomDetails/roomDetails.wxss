@@ -218,6 +218,18 @@
 	align-items: flex-end;
 	font-size: 22rpx;
 }
+.signingGift2_2_1{
+	padding: 8rpx 24rpx;
+	border-radius: 100rpx;
+	color: #AAAAAA;
+	font-size: 24rpx;
+	background: #EBEBEB;
+}
+.signingGift2_1_2{
+	color: #777777;
+	font-size: 36rpx;
+	font-weight: Regular;
+}
 .signingGift2_2{
 	background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #FFD9DF), color-stop(100%, #FFF5D8));
   background: -webkit-linear-gradient(top, #FFD9DF 0%, #FFF5D8 100%);

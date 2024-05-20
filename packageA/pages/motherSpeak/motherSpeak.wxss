@@ -395,27 +395,27 @@
 	font-size: 34rpx;
 	white-space: nowrap;
 }
-
 .tab-item {
 	display: inline-block;
  padding: 20rpx 30rpx;
  border-radius: 66rpx;
- color: #777777;
+ color: #7E6DFC;
  font-size: 32rpx;
- border: 1px solid #777777;
+ border: 1px solid #7E6DFC;
  margin-right: 28rpx;
+ background: #fff;
 }
 .border-triangle-bottom {
 	padding: 20rpx 30rpx;
-	border: 1px solid #7E6DFC;
 	position: relative;
 	border-radius: 1px;
 	border-radius: 66rpx;
-	color: #7E6DFC;
+	color: #fff;
 	font-size: 32rpx;
 	margin-right: 28rpx;
+	background: #7E6DFC;
 }
-
+/* 
 .border-triangle-bottom:after,
 .border-triangle-bottom:before {
 	content: "";
@@ -427,7 +427,7 @@
 	left: 50%;
 	margin-left: -4px;
 	bottom: -12px;
-}
+} */
 
 .border-triangle-bottom:after {
 	border-top-color: #fff;

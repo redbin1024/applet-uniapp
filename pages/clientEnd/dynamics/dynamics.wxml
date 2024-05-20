@@ -6,19 +6,22 @@
 		<view class="publish" bindtap="publish">
 			发表
 		</view>
+		<!-- <view class="publishs">
+			发表
+		</view> -->
 	</view>
 	<view class="sel">
 		<view class="{{momIndex?'sel2':'sel1'}}">
-			<picker bindchange="momBindPickerChange" value="{{momIndex}}" range="{{array}}">
+			<picker value="{{momIndex}}" range="{{customerList}}" bindchange="momBindPickerChange" range-key="label">
 				<view class="picker">
-					{{momIndex?array[momIndex]:'请选择宝妈'}}
+					{{momIndex?customerList[momIndex].label:'请选择宝妈'}}
 				</view>
 			</picker>
 		</view>
 		<view class="{{nodeIndex?'sel2':'sel1'}}">
-			<picker bindchange="nodeBindPickerChange" value="{{nodeIndex}}" range="{{array}}">
+			<picker bindchange="nodeBindPickerChange" value="{{nodeIndex}}" range="{{customerTasksList}}" range-key="label">
 				<view class="picker">
-					{{nodeIndex?array[nodeIndex]:'请选择节点'}}
+					{{nodeIndex?customerTasksList[nodeIndex].label:'请选择节点'}}
 				</view>
 			</picker>
 		</view>

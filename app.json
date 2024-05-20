@@ -84,7 +84,8 @@
     "pages/newMobileMatronList/newMobileMatronList",
     "components/newBottom/newBottom",
     "pages/management/dataAnalysis/dataAnalysis",
-    "pages/management/dataAnalysisDetails/dataAnalysisDetails"
+    "pages/management/dataAnalysisDetails/dataAnalysisDetails",
+    "components/popUpWindows/popUpWindows"
   ],
   "window": {
     "backgroundTextStyle": "light",
@@ -120,7 +121,7 @@
       },
       {
         "pagePath": "packageA/pages/dynamic/dynamic",
-        "text": "动态",
+        "text": "会所动态",
         "iconPath": "images/tabbar/Frame 722@3x (1).png",
         "selectedIconPath": "images/tabbar/Frame 722@3x (4).png"
       },
