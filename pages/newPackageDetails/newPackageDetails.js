@@ -7,6 +7,9 @@ Page({
    * 页面的初始数据
    */
   data: {
+    packageId:'',
+    signingShow:false,
+    imgList:[],
     questionList:[],
     recoveryList:[],
     reviewList:[],
@@ -35,6 +38,9 @@ controls: false,
    */
   onLoad(options) {
 this.packageInfo(options.packageId)
+this.setData({
+  packageId:options.packageId
+})
 this.questionList()
 this.recoveryRecommendation()
 this.reviewList()
@@ -96,7 +102,7 @@ previewImage: function(e) {
 
   wx.previewImage({
     current: current, // 当前显示图片的http链接  
-    urls: this.data.banner_list
+    urls: this.data.imgList
     // urls: this.data.imgUrls // 需要预览的图片http链接列表  
   })
 },
@@ -123,6 +129,7 @@ packageInfo(packageId){//查询优惠套餐列表
       if(res.data.code==200){
         let data=res.data.data
         let slideshow=[]
+        let imgList=[]
         // if(data.suiteVideos.length>0){
         //   data.suiteVideos.forEach(item => {
         //     let list={
@@ -139,11 +146,13 @@ packageInfo(packageId){//查询优惠套餐列表
               url:data.photos
             }
             slideshow.push(list)
+            imgList.push(data.photos)
           // });
         }
         left.setData({
           infoList:data,
-          banner_list:slideshow
+          banner_list:slideshow,
+          imgList:imgList
         })
       }else{
         wx.showToast({
@@ -222,5 +231,29 @@ more(){//更多
   wx.navigateTo({
     url: '/pages/starmie/Starmie',
   })
+},
+claim(e){
+  let contractGiftId=e.currentTarget.dataset.contractgiftid
+  this.signing(contractGiftId)
+},
+signing(contractGiftId){
+  let left=this
+  let data={
+    contractGiftId:contractGiftId,
+  }
+        axios.get(api.signing,data).then(res => {
+            if(res.data.code==200){
+               left.setData({
+                signingShow:true
+               })
+               left.packageInfo(left.data.packageId)
+            }else{
+              wx.showToast({
+                title:  res.data.msg,
+                icon: 'none',
+                duration: 2000//持续的时间
+              })
+            }
+        })
 }
 })

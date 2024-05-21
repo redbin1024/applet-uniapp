@@ -1,11 +1,14 @@
 // pages/coupon/coupon.js
+const axios = require('../../utils/request.js');
+const api = require('../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
-    pullDown:false
+    pullDown:false,
+    listData:[]
   },
 
   /**
@@ -26,7 +29,7 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-
+    this.getList()
   },
 
   /**
@@ -72,5 +75,25 @@ Page({
     wx.navigateTo({
       url: '/pages/couponDetails/couponDetails',
     })
+  },
+  getList(){
+    let left=this
+    let data={
+      pageSize:1000,
+      pageNum:1
+    }
+    axios.get(api.couponPage,data).then(res => {
+      if(res.data.code==200){
+         left.setData({
+             listData:res.data.rows
+         })
+      }else{
+        wx.showToast({
+          title: res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+      }
+  })
   }
 })

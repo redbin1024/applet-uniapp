@@ -85,7 +85,8 @@
     "components/newBottom/newBottom",
     "pages/management/dataAnalysis/dataAnalysis",
     "pages/management/dataAnalysisDetails/dataAnalysisDetails",
-    "components/popUpWindows/popUpWindows"
+    "components/popUpWindows/popUpWindows",
+    "components/preview/preview"
   ],
   "window": {
     "backgroundTextStyle": "light",

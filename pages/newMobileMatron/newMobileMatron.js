@@ -7,17 +7,20 @@ Page({
    * 页面的初始数据
    */
   data: {
+    nurseId:'',
+    signingShow:false,
+    imgList:[],
     recoveryList:[],
     questionList:[],
     infoList:'',
     tagList:['补中益气','补肾益精'],
  // banner 轮播图 
  banner_list: [
-  { type: 1, video: "http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/e8c8ae4071884810b8ac0ef33fcfe86fmp4", img: "../../images/icon/Video_fill@2x.png" },
-  { type: 0, url: "../../images/icon/Rectangle 34624276@2x.png" },
-  { type: 0, url: "../../images/icon/Rectangle 34624276@2x.png" },
-  { type: 0, url: "../../images/icon/Rectangle 34624276@2x.png" },
-  { type: 0, url: "../../images/icon/Rectangle 34624276@2x.png" }
+  // { type: 1, video: "http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/e8c8ae4071884810b8ac0ef33fcfe86fmp4", img: "../../images/icon/Video_fill@2x.png" },
+  // { type: 0, url: "../../images/icon/Rectangle 34624276@2x.png" },
+  // { type: 0, url: "../../images/icon/Rectangle 34624276@2x.png" },
+  // { type: 0, url: "../../images/icon/Rectangle 34624276@2x.png" },
+  // { type: 0, url: "../../images/icon/Rectangle 34624276@2x.png" }
 ],
 indicatorDots: true,
 autoplay: false, // 自动播放
@@ -35,6 +38,9 @@ controls: false,
    */
   onLoad(options) {
    this.suiteInfo(options.nurseId)
+   this.setData({
+    nurseId:options.nurseId
+   })
    this.questionList()
    this.recoveryRecommendation()
   },
@@ -95,7 +101,7 @@ previewImage: function(e) {
 
   wx.previewImage({
     current: current, // 当前显示图片的http链接  
-    urls: this.data.banner_list
+    urls: this.data.imgList
     // urls: this.data.imgUrls // 需要预览的图片http链接列表  
   })
 },
@@ -138,7 +144,8 @@ suiteInfo(nurseId){//查询优惠套餐列表
         console.log(slideshow);
         left.setData({
           infoList:data,
-          banner_list:slideshow
+          banner_list:slideshow,
+          imgList:data.nursePhotoUrl
         })
       }else{
         wx.showToast({
@@ -196,5 +203,29 @@ nextDetails(e){
   wx.navigateTo({
     url: '/pages/postpartumDetails/postpartumDetails?projectId='+projectId,
   })
+},
+claim(e){
+  let contractGiftId=e.currentTarget.dataset.contractgiftid
+  this.signing(contractGiftId)
+},
+signing(contractGiftId){
+  let left=this
+  let data={
+    contractGiftId:contractGiftId,
+  }
+        axios.get(api.signing,data).then(res => {
+            if(res.data.code==200){
+               left.setData({
+                signingShow:true
+               })
+               left.suiteInfo(left.data.nurseId)
+            }else{
+              wx.showToast({
+                title:  res.data.msg,
+                icon: 'none',
+                duration: 2000//持续的时间
+              })
+            }
+        })
 }
 })

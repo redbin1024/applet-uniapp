@@ -62,5 +62,18 @@ Page({
    */
   onShareAppMessage() {
 
+  },
+  nextCoupon(){
+    this.setData({
+      signinShow:false
+    })
+    wx.navigateTo({
+      url: '/pages/coupon/coupon',
+    })
+  },
+  deleteBtn(){
+    this.setData({
+      signinShow:false
+    })
   }
 })

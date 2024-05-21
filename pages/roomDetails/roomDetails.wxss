@@ -67,7 +67,7 @@
 .main{
 	background: #F6F6F6;
 }
-.title{
+.titleName{
 	color: #333333;
 	font-size: 34rpx;
 	font-weight: bold;

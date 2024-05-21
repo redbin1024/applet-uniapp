@@ -8,17 +8,20 @@ Page({
    * 页面的初始数据
    */
   data: {
+    suiteId:'',
+    signingShow:false,
+    imgList:[],
     questionList:[],
     recoveryList:[],
     reviewList:[],
     infoList:'',
  // banner 轮播图 
  banner_list: [
-  { type: 1, video: "http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/e8c8ae4071884810b8ac0ef33fcfe86fmp4", img: "../../images/icon/Video_fill@2x.png" },
-  { type: 0, url: "../../images/icon/Rectangle 34624276@2x.png" },
-  { type: 0, url: "../../images/icon/Rectangle 34624276@2x.png" },
-  { type: 0, url: "../../images/icon/Rectangle 34624276@2x.png" },
-  { type: 0, url: "../../images/icon/Rectangle 34624276@2x.png" }
+  // { type: 1, video: "http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/e8c8ae4071884810b8ac0ef33fcfe86fmp4", img: "../../images/icon/Video_fill@2x.png" },
+  // { type: 0, url: "../../images/icon/Rectangle 34624276@2x.png" },
+  // { type: 0, url: "../../images/icon/Rectangle 34624276@2x.png" },
+  // { type: 0, url: "../../images/icon/Rectangle 34624276@2x.png" },
+  // { type: 0, url: "../../images/icon/Rectangle 34624276@2x.png" }
 ],
 indicatorDots: true,
 autoplay: false, // 自动播放
@@ -36,6 +39,9 @@ controls: false,
    */
   onLoad(options) {
      this.suiteInfo(options.suiteId)
+     this.setData({
+      suiteId:options.suiteId
+     })
      this.reviewList()
      this.recoveryRecommendation()
      this.questionList()
@@ -106,12 +112,10 @@ controls: false,
 
 //预览图片
 previewImage: function(e) {
-  console.log(e.target.dataset.src)
   var current = e.target.dataset.src;
-
   wx.previewImage({
     current: current, // 当前显示图片的http链接  
-    urls: this.data.banner_list
+    urls: this.data.imgList
     // urls: this.data.imgUrls // 需要预览的图片http链接列表  
   })
 },
@@ -159,7 +163,8 @@ suiteInfo(suiteId){//查询优惠套餐列表
         console.log(slideshow);
         left.setData({
           infoList:data,
-          banner_list:slideshow
+          banner_list:slideshow,
+          imgList:data.suitePhotos
         })
       }else{
         wx.showToast({
@@ -238,5 +243,29 @@ more(){//更多
   wx.navigateTo({
     url: '/pages/starmie/Starmie',
   })
+},
+claim(e){
+  let contractGiftId=e.currentTarget.dataset.contractgiftid
+  this.signing(contractGiftId)
+},
+signing(contractGiftId){
+  let left=this
+  let data={
+    contractGiftId:contractGiftId,
+  }
+        axios.get(api.signing,data).then(res => {
+            if(res.data.code==200){
+               left.setData({
+                signingShow:true
+               })
+               left.suiteInfo(left.data.suiteId)
+            }else{
+              wx.showToast({
+                title:  res.data.msg,
+                icon: 'none',
+                duration: 2000//持续的时间
+              })
+            }
+        })
 }
 })

@@ -14,18 +14,16 @@
           <image src='{{item.img}}' class='playbtn' bindtap="videoPlay" hidden="{{controls}}"></image>
           <!-- <image src='../../../img/icon/icon-pause.png' class='playbtn' bindtap="videoPause"></image> -->
         </view>
- 
         <view wx:if="{{item.type==1}}">
           <video class='box-w block' id="video" src="{{item.video}}" show-center-play-btn="{{false}}" autoplay='{{index === currentId ? true:false}}' objectFit="cover" bindended="jieshu" controls="{{controls}}"></video>
         </view>
-        
         <image class="detail-banner-img" src="{{item.url}}" bindtap="previewImage" data-src="{{item.url}}" wx:if="{{item.type==0}}"></image>
       </swiper-item>
     </swiper>
     <!-- 轮播图 E -->
 	<view class="main">
 	<view class="main1">
-		<view class="title">
+		<view class="titleName">
 			{{infoList.roomName}}
 		</view>
 		<view class="content">
@@ -167,7 +165,7 @@
 		<view class="signingGift1">
 			签约礼
 		</view>
-		<view class="signingGift2"  wx:if="{{!infoList.contractGift.giftName}}">
+		<view class="signingGift2"  wx:if="{{!infoList.contractGift.description&&!infoList.isExistContractGift}}">
 		   <view class="signingGift2_1_2">
 				敬请期待...
 			 </view>
@@ -175,7 +173,7 @@
 				立即领取
 			 </view>
 		</view>
-		<view class="signingGift2"  wx:if="{{infoList.contractGift.giftName}}">
+		<view class="signingGift2"  wx:if="{{infoList.contractGift.description}}">
 		   <view class="signingGift2_1">
 			 <view class="prices">
 			 <view>
@@ -188,11 +186,14 @@
 			 <view class="rule">
 			 </view>
 			 <view>
-				{{infoList.contractGift.giftName}}
+				{{infoList.contractGift.description}}
 			 </view>
 			 </view>
-			 <view class="signingGift2_2">
+			 <view class="signingGift2_2" bindtap="claim" data-contractgiftid="{{infoList.contractGift.contractGiftId}}" wx:if="{{!infoList.isExistContractGift}}">
 				立即领取
+			 </view>
+			 <view class="signingGift2_2_1" wx:if="{{infoList.isExistContractGift}}">
+				已领取
 			 </view>
 		</view>
 	 </view>
@@ -317,7 +318,7 @@
 	</view>	
 	<view class="blank"></view>
 	<newBottom></newBottom>
-	<!-- <popUpWindows></popUpWindows> -->
+	<popUpWindows wx:if="{{signingShow}}"></popUpWindows>
 	<!-- <view class="btn">
 		<view class="btn1">
 			<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/450fd9c0bcad41eda68a19ab5228078bpng" mode="" style="width: 32rpx;height: 32rpx;"/>

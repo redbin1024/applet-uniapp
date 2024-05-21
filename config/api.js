@@ -81,6 +81,8 @@ module.exports = {
   questionList: baseUrl + 'mp/question/list',//查询问题列表
   reviewPage: baseUrl + 'mp/review/page',//分页查询商家总体评价列表
   customerAllTasks: baseUrl + 'mp/customer_task/get_customer_all_tasks',//获取客户所有任务节点
+  signing: baseUrl + 'mp/contract_gifts/signing',//签约礼品领取
+  couponPage: baseUrl + 'mp/coupon/page',//分页查询优惠券列表
   //客户端
   feedPostAdd: baseUrl + 'mp/feed_post/add',// 动态发布
   feedPostPage: baseUrl + 'mp/feed_post/page',// 查询朋友圈列表

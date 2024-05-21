@@ -9,7 +9,7 @@
 }
 .popUp2{
 	width: 100%;
-	height: 526rpx;
+	height: 480rpx;
 	background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #FFD6E1), color-stop(100%, #FFFFFF));
   background: -webkit-linear-gradient(top, #FFD6E1 0%, #FFFFFF 100%);
   background: -o-linear-gradient(top, #FFD6E1 0%, #FFFFFF 100%);
@@ -40,5 +40,23 @@
 	top: -60rpx;
 	width: 80%;
 	left: 10%;
+}
+.nextCoupon{
+	position: relative;
+	width: 90%;
+	height: 80rpx;
+	color: #FFFFFF;
+	background: #FF4F61;
+	border-radius: 66rpx;
+	line-height: 80rpx;
+	font-size: 28rpx;
+	left: 5%;
+}
+.deleteBtn{
+	width: 48rpx;
+	height: 48rpx;
+	position: absolute;
+	top: 36rpx;
+	right: 36rpx;
 }
 

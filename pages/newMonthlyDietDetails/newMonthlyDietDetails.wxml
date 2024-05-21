@@ -98,7 +98,7 @@
 		<view class="signingGift1">
 			签约礼
 		</view>
-		<view class="signingGift2"  wx:if="{{!infoList.contractGift.giftName}}">
+		<view class="signingGift2" wx:if="{{!infoList.contractGift.description&&!infoList.isExistContractGift}}">
 		   <view class="signingGift2_1_2">
 				敬请期待...
 			 </view>
@@ -106,7 +106,7 @@
 				立即领取
 			 </view>
 		</view>
-		<view class="signingGift2" wx:if="{{infoList.contractGift.giftName}}">
+		<view class="signingGift2" wx:if="{{infoList.contractGift.description}}">
 		   <view class="signingGift2_1">
 			 <view class="prices">
 			 <view>
@@ -119,11 +119,14 @@
 			 <view class="rule">
 			 </view>
 			 <view>
-				{{infoList.contractGift.giftName}}
+				{{infoList.contractGift.description}}
 			 </view>
 			 </view>
-			 <view class="signingGift2_2">
+			 <view class="signingGift2_2" bindtap="claim" data-contractgiftid="{{infoList.contractGift.contractGiftId}}" wx:if="{{!infoList.isExistContractGift}}">
 				立即领取
+			 </view>
+			 <view class="signingGift2_2_1" wx:if="{{infoList.isExistContractGift}}">
+				已领取
 			 </view>
 		</view>
 	 </view>
@@ -276,3 +279,4 @@
 		</view>
 	</view> -->
 	<newBottom></newBottom>
+	<popUpWindows wx:if="{{signingShow}}"></popUpWindows>

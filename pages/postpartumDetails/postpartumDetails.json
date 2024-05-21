@@ -1,6 +1,7 @@
 {
   "usingComponents": {
-    "newBottom":"../../components/newBottom/newBottom"
+    "newBottom":"../../components/newBottom/newBottom",
+    "popUpWindows":"../../components/popUpWindows/popUpWindows"
   },
   "navigationStyle": "custom"
 }

@@ -8,7 +8,10 @@ Page({
    * 页面的初始数据
    */
   data: {
+    deliveryId:'',
+    signingShow:false,
     recoveryList:[],
+    imgList:[],
     questionList:[],
     infoList:'',
     tagList:['补中益气','补肾益精'],
@@ -36,6 +39,9 @@ controls: false,
    */
   onLoad(options) {
    this.suiteInfo(options.deliveryId)
+   this.setData({
+    deliveryId:options.deliveryId
+   })
    this.questionList()
    this.recoveryRecommendation()
    var newDateTime = Date.parse(new Date())
@@ -110,7 +116,7 @@ previewImage: function(e) {
 
   wx.previewImage({
     current: current, // 当前显示图片的http链接  
-    urls: this.data.banner_list
+    urls: this.data.imgList
     // urls: this.data.imgUrls // 需要预览的图片http链接列表  
   })
 },
@@ -157,7 +163,8 @@ suiteInfo(deliveryId){//查询优惠套餐列表
         }
         left.setData({
           infoList:data,
-          banner_list:slideshow
+          banner_list:slideshow,
+          imgList:data.productPhotoUrl
         })
       }else{
         wx.showToast({
@@ -231,5 +238,29 @@ nextDetails(e){
   wx.navigateTo({
     url: '/pages/postpartumDetails/postpartumDetails?projectId='+projectId,
   })
+},
+claim(e){
+  let contractGiftId=e.currentTarget.dataset.contractgiftid
+  this.signing(contractGiftId)
+},
+signing(contractGiftId){
+  let left=this
+  let data={
+    contractGiftId:contractGiftId,
+  }
+        axios.get(api.signing,data).then(res => {
+            if(res.data.code==200){
+               left.setData({
+                signingShow:true
+               })
+               left.suiteInfo(left.data.deliveryId)
+            }else{
+              wx.showToast({
+                title:  res.data.msg,
+                icon: 'none',
+                duration: 2000//持续的时间
+              })
+            }
+        })
 }
 })

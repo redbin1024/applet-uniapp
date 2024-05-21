@@ -8,7 +8,10 @@ Page({
    * 页面的初始数据
    */
   data: {
-    infoList:'',
+    projectId:'',
+    signingShow:false,
+    imgList:[]
+,    infoList:'',
     reviewList:[],
     questionList:[],
     recoveryList:[],
@@ -37,6 +40,9 @@ controls: false,
    */
   onLoad(options) {
     this.suiteInfo(options.projectId)
+    this.setData({
+      projectId:options.projectId
+    })
     this.reviewList()
     this.questionList()
     this.recoveryRecommendation()
@@ -112,7 +118,7 @@ previewImage: function(e) {
 
   wx.previewImage({
     current: current, // 当前显示图片的http链接  
-    urls: this.data.banner_list
+    urls: this.data.imgList
     // urls: this.data.imgUrls // 需要预览的图片http链接列表  
   })
 },
@@ -157,7 +163,8 @@ suiteInfo(projectId){//查询产后康复信息
         }
         left.setData({
           infoList:data,
-          banner_list:slideshow
+          banner_list:slideshow,
+          imgList:data.displayPhotos
         })
       }else{
         wx.showToast({
@@ -241,5 +248,29 @@ more(){//更多
   wx.navigateTo({
     url: '/pages/starmie/Starmie',
   })
+},
+claim(e){
+  let contractGiftId=e.currentTarget.dataset.contractgiftid
+  this.signing(contractGiftId)
+},
+signing(contractGiftId){
+  let left=this
+  let data={
+    contractGiftId:contractGiftId,
+  }
+        axios.get(api.signing,data).then(res => {
+            if(res.data.code==200){
+               left.setData({
+                signingShow:true
+               })
+               left.suiteInfo(left.data.projectId)
+            }else{
+              wx.showToast({
+                title:  res.data.msg,
+                icon: 'none',
+                duration: 2000//持续的时间
+              })
+            }
+        })
 }
 })
