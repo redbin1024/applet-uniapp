@@ -315,3 +315,7 @@
 .blank{
 	height: 150rpx;
 }
+
+.detail-banner-img{
+	width:100%;height: 342rpx;
+}

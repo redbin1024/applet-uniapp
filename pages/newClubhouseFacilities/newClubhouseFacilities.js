@@ -7,6 +7,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    banner_list:[],
     currentTab:0, //预设当前项的值
     clubInfo:'',
     slideshow:[],
@@ -121,37 +122,29 @@ Page({
             if(res.data.code==200){
               let data=res.data.data
               let slideshow=[]
-              //     data.forEach(e => {
-              //       if(e.videos){
-              //       if(e.videos.length>0){
-              //         e.videos.forEach(item => {
-              //           let list={
-              //             type:0,
-              //             url:item
-              //           }
-              //           slideshow.push(list)
-              //     });
-              //   }
-              // }
-              //         });
-          // data.forEach(e => {
-          //     if(e.facilityPhotos.length>0){
-          //       e.facilityPhotos.forEach(item => {
-          //         let list={
-          //           type:0,
-          //           url:item
-          //         }
-          //         slideshow.push(list)
-          //   });
-          // }
-          //       });
-          console.log(data[0]);
+              for (let i = 0; i < data.length; i++) {
+                data[i].banner_list=[]               
+                for (let j = 0; j < data[i].videos.length; j++) {
+                  console.log(data);
+                  let datas={
+                    type:'video',
+                    url:data[i].videos[j],
+                  }
+                  data[i].banner_list.push(datas)
+                }
+                for (let f = 0; f< data[i].facilityPhotos.length; f++) {
+                  let datas={
+                    type:'image',
+                    url: data[i].facilityPhotos[f],
+                  }
+                  data[i].banner_list.push(datas)
+                }
+              }
               left.setData({
                 facilitiesList:data[0],
                 facilities:data,
-                slideshow:slideshow
+                slideshow:slideshow,
               })
-              
             }else{
               wx.showToast({
                 title:  res.data.msg,
@@ -181,6 +174,7 @@ Page({
         let left=this
               axios.get(api.clubInfo).then(res => {
                   if(res.data.code==200){
+                  
                     left.setData({
                       clubInfo:res.data.data,
                     })
@@ -209,5 +203,19 @@ Page({
         wx.navigateTo({
           url: '/pages/roomDetails/roomDetails?suiteId='+suiteId,
         })
-      }
+      },
+      preview(event) {
+        console.log(event)
+        let maparr =  event.currentTarget.dataset.src
+        let index = event.currentTarget.dataset.index
+        // 既有视频又有图片用这个
+        console.log(maparr);
+        wx.previewMedia({
+          sources: maparr, 
+          // 官方文档 : 素材展示列表 是个数组对象 一个url链接 一个type 判断这是视频还是图片
+          // 接收image 和 video 所以处理数据时 最好给个type 指定 image 或者 video
+          current: index
+          // 当前显示的资源序号
+        })
+      },
 })

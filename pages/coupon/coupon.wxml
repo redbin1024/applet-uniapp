@@ -2,7 +2,7 @@
 	<!-- <view class="content" wx:for="{{listData}}" bindtap="couponDetails"> -->
 		<view class="content" wx:for="{{listData}}" wx:key="index">
 	<view class="content2">
-		<image src="{{item.price}}" mode="" style="width: 160rpx;height: 160rpx;border-radius: 10rpx;" />
+		<image src="{{item.image}}" mode="" style="width: 160rpx;height: 160rpx;border-radius: 10rpx;" />
 		<view class="content1">
 			<view class="content_1">
 				<view>

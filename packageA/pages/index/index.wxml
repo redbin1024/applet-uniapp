@@ -7,7 +7,7 @@
 					<view wx:for="{{clubHomeList.clubTagNames}}" wx:key="index">{{item}}</view>
 				</view>
 				<view class="site">
-				<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/07/c9dcc2fd0d1143bab2d63803e27ea816png" mode="" style="width: 22rpx;height: 24rpx;"/>
+					<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/07/c9dcc2fd0d1143bab2d63803e27ea816png" mode="" style="width: 22rpx;height: 24rpx;" />
 					<view class="sites">
 						{{clubHomeList.locationCity}}{{clubHomeList.locationAddress}}
 					</view>
@@ -85,7 +85,8 @@
 				<swiper indicator-dots="{{indicatorDots}}" interval="{{interval}}" duration="{{duration}}" autoplay="{{autoplay}}" indicator-color="#cccccc" indicator-active-color="#fff" class="swipper1">
 					<block wx:for="{{backgroundArr}}" wx:key="*this">
 						<swiper-item>
-							<image src="{{item}}" class="u-wrp-bnr"></image>
+								<video wx:if="{{item.type == 'video'}}" class="u-wrp-bnr" src="{{item.url}}"  bindtap="preview" data-index="{{index}}"></video>
+                  <image wx:else class="u-wrp-bnr" src="{{item.url}}"  bindtap="preview" data-index="{{index}}"></image>
 						</swiper-item>
 					</block>
 				</swiper>
@@ -112,7 +113,7 @@
 						<view class="headContent" bindtap="topic">
 							<view class="headContent1">
 								<view>
-								热门话题
+									热门话题
 								</view>
 								<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240130/84b6bf26-e4d6-4e3d-b83c-57155c90ce3a.png" mode="" style="width: 10rpx;height: 20rpx;margin-left: 8rpx;" />
 							</view>
@@ -132,9 +133,9 @@
 										<text class="hotTopic3_1">简介：</text> <text class="hotTopic3_2">{{dayItem.topicDescription}}</text>
 									</view>
 									<view class="hotTopic4">
-									<view>
-										<image wx:for="{{dayItem.userList}}" wx:if="{{index<=4}}" wx:key="index" src="{{item.avatar}}" class="topic1Text3topic1Text3" style='margin-right: -0.8em !important;'></image>
-									</view>
+										<view>
+											<image wx:for="{{dayItem.userList}}" wx:if="{{index<=4}}" wx:key="index" src="{{item.avatar}}" class="topic1Text3topic1Text3" style='margin-right: -0.8em !important;'></image>
+										</view>
 										<!-- <view class="avatar-list-stacked">
 								<text wx:for="{{dayItem.userList}}" wx:key="index" class="avatar" style="background: url({{item.avatar}}) center center;background-repeat:no-repeat;background-size: cover; background-position:0px 0px;  "></text>
 							</view> -->
@@ -156,32 +157,32 @@
 							<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240130/612aa9bb-8f06-4037-9a04-7c361032f77e.png" mode="" style="width: 84rpx;height: 84rpx;" />
 						</view>
 						<view class="swiperItem">
-								<view class="preciousMothers" bindtap="dynamicDetails" data-postid="{{communityRecordList.postId}}">
-									<view class="mother1">
-										<image src="{{communityRecordList.avatar}}" mode="" style="width: 80rpx;height: 80rpx;border-radius: 100rpx;" />
-										<view class="mother1_2">
-											<view class="mother1_3">
-												<view class="mother1Text2">{{communityRecordList.nickname}}</view>
-												<view class="head1_2" wx:if="{{communityRecordList.type=='STAFF'}}">
-									<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/5b82ebb2-4d5c-43ae-83b8-f4621e4f3336.png" mode="" style="width: 40rpx;height: 34rpx;" class="head1Img" />
-									<view class="head1_3">{{communityRecordList.staffPost}}</view>
-								</view>
-								 <view  wx:if="{{communityRecordList.type=='USER'}}" class="powerpay">
-									 宝妈
-								 </view>
+							<view class="preciousMothers" bindtap="dynamicDetails" data-postid="{{communityRecordList.postId}}">
+								<view class="mother1">
+									<image src="{{communityRecordList.avatar}}" mode="" style="width: 80rpx;height: 80rpx;border-radius: 100rpx;" />
+									<view class="mother1_2">
+										<view class="mother1_3">
+											<view class="mother1Text2">{{communityRecordList.nickname}}</view>
+											<view class="head1_2" wx:if="{{communityRecordList.type=='STAFF'}}">
+												<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/5b82ebb2-4d5c-43ae-83b8-f4621e4f3336.png" mode="" style="width: 40rpx;height: 34rpx;" class="head1Img" />
+												<view class="head1_3">{{communityRecordList.staffPost}}</view>
 											</view>
-											<view class="mother1Text1">
-												{{communityRecordList.clubName}}
+											<view wx:if="{{communityRecordList.type=='USER'}}" class="powerpay">
+												宝妈
 											</view>
 										</view>
-									</view>
-									<view class="mother2">
-										{{communityRecordList.content}}
-									</view>
-									<view class="motherImg">
-										<image src="{{item}}" mode=""  class="motherImg1" wx:for="{{communityRecordList.contentPhotos}}" wx:key="index" wx:if="{{index<=2}}"/>
+										<view class="mother1Text1">
+											{{communityRecordList.clubName}}
+										</view>
 									</view>
 								</view>
+								<view class="mother2">
+									{{communityRecordList.content}}
+								</view>
+								<view class="motherImg">
+									<image src="{{item}}" mode="" class="motherImg1" wx:for="{{communityRecordList.contentPhotos}}" wx:key="index" wx:if="{{index<=2}}" />
+								</view>
+							</view>
 						</view>
 					</swiper-item>
 				</swiper>
@@ -330,7 +331,7 @@
 					</view>
 				</view>
 			</view>
-			<view class="dynamic" >
+			<view class="dynamic">
 				<view class="dynamicTitle" bindtap="dynamicDetails" data-postid="{{postPageList.postId}}">
 					<image src="{{postPageList.avatar}}" mode="" style="width: 80rpx;height: 80rpx;border-radius: 50rpx;" />
 					<view class="dynamicTitle_1">
@@ -343,32 +344,32 @@
 					</view>
 				</view>
 				<view class="dynamicTitle_4">
-{{postPageList.content}}				</view>
-					<!--视频 -->
-					<view class="img_box" wx:if="{{postPageList.videos}}">
-	<view wx:for="{{postPageList.videos}}" wx:for-item="res" wx:key="index" class="videos">
-		<video class="video" src="{{res}}" bindloadedmetadata="videometa" controls="{{false}}"></video>
-	</view>
-</view>
-					<!-- 图片 -->
-					<view class="img_box" wx:if="{{!postPageList.videos}}">
-						<view class="{{postPageList.contentPhotos.length > 1 ? 'many_img' : ''}}">
-							<!-- 遍历 -->
-							<!-- 在这里判断图片的数量是单站还是四张，分别给不同样式，来实现，一排是两张还是三张 -->
-							<view wx:for="{{postPageList.contentPhotos}}" wx:for-item="res" wx:key="index" class="img_item {{postPageList.contentPhotos.length == 1||postPageList.contentPhotos.length == 2 ? 'many' : postPageList.contentPhotos.length>=3 ? 'four' :''}}">
-								<!-- 如果只有一张图片 bindload="oneImageLoad" 获取图片宽高，并计算宽高比，来判断图片的 mode 是 widthFix 还是 heightFix -->
-								<!-- <view class="video_box" wx:if="{{item.type == 2}}" style="width: {{width}}rpx;height: {{height}}rpx;">
+					{{postPageList.content}} </view>
+				<!--视频 -->
+				<view class="img_box" wx:if="{{postPageList.videos}}">
+					<view wx:for="{{postPageList.videos}}" wx:for-item="res" wx:key="index" class="videos">
+						<video class="video" src="{{res}}" bindloadedmetadata="videometa" controls="{{false}}"></video>
+					</view>
+				</view>
+				<!-- 图片 -->
+				<view class="img_box" wx:if="{{!postPageList.videos}}">
+					<view class="{{postPageList.contentPhotos.length > 1 ? 'many_img' : ''}}">
+						<!-- 遍历 -->
+						<!-- 在这里判断图片的数量是单站还是四张，分别给不同样式，来实现，一排是两张还是三张 -->
+						<view wx:for="{{postPageList.contentPhotos}}" wx:for-item="res" wx:key="index" class="img_item {{postPageList.contentPhotos.length == 1||postPageList.contentPhotos.length == 2 ? 'many' : postPageList.contentPhotos.length>=3 ? 'four' :''}}">
+							<!-- 如果只有一张图片 bindload="oneImageLoad" 获取图片宽高，并计算宽高比，来判断图片的 mode 是 widthFix 还是 heightFix -->
+							<!-- <view class="video_box" wx:if="{{item.type == 2}}" style="width: {{width}}rpx;height: {{height}}rpx;">
 									<view class="video_marks" catchtap="previewImage" data-index="{{index}}" data-sources="{{item.contentPhotos}}"></view>
 									<video class="video" src="{{res}}" bindloadedmetadata="videometa" controls="{{false}}"></video>
 								</view> -->
-								<!-- <block wx:else> -->
-									<!-- <image wx:if="{{item.contentPhotos.length == 1}}" class="img1" data-url="{{item.contentPhotos}}" data-src="{{res}}" bindtap="previewImage" bindload="oneImageLoad" src="{{res}}" data-sources="{{item.contentPhotos}}" data-index="{{index}}"></image> -->
-									<!-- 多张图片 一律使用 aspectFill 并固定宽高 -->
-									<image  class="img" src="{{res}}" bindtap="previewImage"  data-url="{{postPageList.contentPhotos}}" data-src="{{res}}" data-sources="{{postPageList.contentPhotos}}" data-index="{{index}}" mode="aspectFill"></image>
-								<!-- </block> -->
-							</view>
+							<!-- <block wx:else> -->
+							<!-- <image wx:if="{{item.contentPhotos.length == 1}}" class="img1" data-url="{{item.contentPhotos}}" data-src="{{res}}" bindtap="previewImage" bindload="oneImageLoad" src="{{res}}" data-sources="{{item.contentPhotos}}" data-index="{{index}}"></image> -->
+							<!-- 多张图片 一律使用 aspectFill 并固定宽高 -->
+							<image class="img" src="{{res}}" bindtap="previewImage" data-url="{{postPageList.contentPhotos}}" data-src="{{res}}" data-sources="{{postPageList.contentPhotos}}" data-index="{{index}}" mode="aspectFill"></image>
+							<!-- </block> -->
 						</view>
 					</view>
+				</view>
 				<!-- <view class="dynamicTitle_5">
 					<view>
 						<image src="{{postPageList.contentPhotos[0]}}" mode="" style="width: 408rpx;height: 350rpx;" />
@@ -400,7 +401,7 @@
 							<image src="{{item.photos}}"></image>
 						</view>
 						<!-- <view class="packageText3">限量五份</view> -->
-					</view> 
+					</view>
 					<view class="packageRight">
 						<view class="packageRightText1">
 							<view class="packageRightText2">
@@ -500,7 +501,7 @@
 				</view>
 				<view class="blank">
 				</view>
-<!-- 				
+				<!-- 				
 				<view>
 					<button class="avatar-wrapper" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
 					  <image class="avatar" src="{{avatarUrl}}"></image>

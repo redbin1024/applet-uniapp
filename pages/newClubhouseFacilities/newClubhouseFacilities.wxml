@@ -11,15 +11,18 @@
 			</scroll-view>
 			<view class="parent">
 			<!-- 轮播图 -->
-			<swiper bindchange="monitorCurrent" indicator-dots="{{false}}" circular="true" indicator-color="white" indicator-active-color="orange" current="{{current}}" autoplay="{{autoplay}}" style="height: 342rpx;">
-				<block wx:for="{{facilitiesList.facilityPhotos}}" wx:key="*this" wx:for-item="res">
-					<swiper-item>
-						<image src="{{res}}" mode="" style="width:100%;height: 342rpx;"  />
+			<swiper bindchange="monitorCurrent"  style="height: 342rpx;">
+				<block wx:for="{{facilities}}" wx:key="index" wx:for-item="res" wx:for-index="i">
+				<block wx:for="{{res.banner_list}}" wx:key="i" wx:for-item="e">
+					<swiper-item >
+						<video class="detail-banner-img" wx:if="{{e.type == 'video'}}" data-src="{{res.banner_list}}" src="{{e.url}}" bindtap="preview" data-index="{{i}}"></video>
+		         <image class="detail-banner-img" wx:else src="{{e.url}}" data-src="{{res.banner_list}}" bindtap="preview" data-index="{{i}}"></image>
 					</swiper-item>
+				</block>
 				</block>
 			</swiper>
 			<!-- 自定义轮播图进度点 -->
-			<view class="dots">{{current+1}}/{{facilitiesList.facilityPhotos.length}}</view>
+			<view class="dots">{{current+1}}/{{facilities.banner_list.length}}</view>
 		</view>
 		<view class="addressInformation">
 			 <view class="addressInformation1">

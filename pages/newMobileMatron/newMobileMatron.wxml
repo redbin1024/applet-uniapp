@@ -9,23 +9,14 @@
 <!-- 轮播图 S -->
 <swiper class="detail-banner" indicator-dots="{{indicatorDots}}" autoplay="{{autoplay}}" interval="{{interval}}" duration="{{duration}}" circular="{{circular}}" indicator-color="{{beforeColor}}" indicator-active-color="{{afterColor}}" style="background: white;">
       <swiper-item wx:for="{{banner_list}}" wx:key="index">
-        <view class='videocover' data-id="{{index}}" bindtap='playbtn' wx:if="{{item.type==1}}">
-          <view class='videocoverbg'></view>
-          <image src='{{item.img}}' class='playbtn' bindtap="videoPlay" hidden="{{controls}}"></image>
-          <!-- <image src='../../../img/icon/icon-pause.png' class='playbtn' bindtap="videoPause"></image> -->
-        </view>
- 
-        <view wx:if="{{item.type==1}}">
-          <video class='box-w block' id="video" src="{{item.video}}" show-center-play-btn="{{false}}" autoplay='{{index === currentId ? true:false}}' objectFit="cover" bindended="jieshu" controls="{{controls}}"></video>
-        </view>
-        
-        <image class="detail-banner-img" src="{{item.url}}" bindtap="previewImage" data-src="{{item.url}}" wx:if="{{item.type==0}}"></image>
+				<video class="detail-banner-img" wx:if="{{item.type == 'video'}}" src="{{item.url}}" bindtap="preview" data-index="{{index}}"></video>
+		<image class="detail-banner-img" wx:else src="{{item.url}}" bindtap="preview" data-index="{{index}}"></image>
       </swiper-item>
     </swiper>
     <!-- 轮播图 E -->
 	<view class="main">
 	<view class="main1">
-		<view class="title">
+		<view class="titleName">
 			{{infoList.packageName}}
 		</view>
 		<view class="content">

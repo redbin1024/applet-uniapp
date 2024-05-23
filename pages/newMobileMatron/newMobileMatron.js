@@ -122,29 +122,24 @@ suiteInfo(nurseId){//查询优惠套餐列表
   axios.get(api.mobileNannyInfo,data).then(res => {
       if(res.data.code==200){
         let data=res.data.data
-        let slideshow=[]
-        if(data.videos.length>0){
-          data.videos.forEach(item => {
-            let list={
-              type:1,
-              video:item
-            }
-            slideshow.push(list)
-          });
-        }
-        if(data.nursePhotoUrl.length>0){
-          data.nursePhotoUrl.forEach(item => {
-            let list={
-              type:0,
-              url:item
-            }
-            slideshow.push(list)
-          });
-        }
-        console.log(slideshow);
+        let list=[]
+        data.videos.forEach(item=>{
+          let data={
+            type:'video',
+            url:item,
+          }
+          list.push(data)
+        }) 
+        data.nursePhotoUrl.forEach(item=>{
+          let data={
+            type:'image',
+            url:item,
+          }
+          list.push(data)
+        }) 
         left.setData({
           infoList:data,
-          banner_list:slideshow,
+          banner_list:list,
           imgList:data.nursePhotoUrl
         })
       }else{
@@ -227,5 +222,19 @@ signing(contractGiftId){
               })
             }
         })
-}
+},
+preview(event) {
+  console.log(event)
+  let maparr = this.data.banner_list
+  let index = event.currentTarget.dataset.index
+  // 既有视频又有图片用这个
+  console.log(maparr);
+  wx.previewMedia({
+    sources: maparr, 
+    // 官方文档 : 素材展示列表 是个数组对象 一个url链接 一个type 判断这是视频还是图片
+    // 接收image 和 video 所以处理数据时 最好给个type 指定 image 或者 video
+    current: index
+    // 当前显示的资源序号
+  })
+},
 })

@@ -3,7 +3,7 @@ var appConfig = require("../utils/appConfig.js").test;
 const baseUrl = appConfig.baseUrl;
 const BaseUrl = appConfig.BaseUrl;
 const base_Url = appConfig.base_Url;
-const myappid = 'wx69ea94f1b7b242c8'; 
+const myappid = 'wx05f19dcaa257242c'; 
 module.exports = {
   BaseUrl,
   myappid:myappid,

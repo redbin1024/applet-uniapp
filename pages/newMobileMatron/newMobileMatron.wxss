@@ -67,7 +67,7 @@
 .main{
 	background: #F6F6F6;
 }
-.title{
+.titleName{
 	color: #333333;
 	font-size: 34rpx;
 	font-weight: bold;
@@ -466,4 +466,7 @@
 	color: #777777;
 	font-size: 36rpx;
 	font-weight: Regular;
+}
+.detail-banner-img{
+	
 }

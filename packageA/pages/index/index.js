@@ -369,11 +369,30 @@ Page({
 	},
 	clubHome() {//查询会所主页信息
 		let left=this
-		axios.get(api.clubHome).then(res => {
+		axios.get(api.clubInfo).then(res => {
 				if(res.data.code==200){
+					let data=res.data.data
+					let list=[]
+					data.videos.forEach(item=>{
+						let data={
+							type:'video',
+							url:item,
+						}
+						list.push(data)
+					}) 
+					data.clubFacilitiesPhotos.forEach(item=>{
+						let data={
+							type:'image',
+							url:item,
+						}
+						list.push(data)
+					}) 
+					this.setData({
+						list:list
+					})
 				  left.setData({
 						clubHomeList:res.data.data,
-						backgroundArr:res.data.data.clubActivityAreaPhotos
+						backgroundArr:list
 					})
 				}else{
 					wx.showToast({
@@ -384,6 +403,18 @@ Page({
 				}
 		})
 	},
+	preview(event) {
+    let maparr = this.data.backgroundArr
+    let index = event.currentTarget.dataset.index
+    // 既有视频又有图片用这个
+    wx.previewMedia({
+      sources: maparr, 
+      // 官方文档 : 素材展示列表 是个数组对象 一个url链接 一个type 判断这是视频还是图片
+      // 接收image 和 video 所以处理数据时 最好给个type 指定 image 或者 video
+      current: index
+      // 当前显示的资源序号
+    })
+  },
 	//监听轮播图的下标
 	monitorCurrent: function(e) {
 		let current = e.detail.current;
@@ -562,6 +593,7 @@ Page({
 			avatarUrl,
 		})
 	},
+
 	/**
 	 * 用户手机号
 	 * @param {Object} e
@@ -570,5 +602,9 @@ Page({
 	    console.log(e.detail.code)  // 动态令牌
 	    console.log(e.detail.errMsg) // 回调信息（成功失败都会返回）
 	    console.log(e.detail.errno)  // 错误码（失败时返回）
-	  }
+		},
+		log(e){
+			console.log('打印', e);  //e为子组件传递回来的参数
+	},
+
 })
