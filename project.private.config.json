@@ -1785,6 +1785,13 @@
           "query": "deliveryId=1790564363049996289&productType=null",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packageA/pages/participateProject/participateProject",
+          "query": "topicInfo=%7B%22topicId%22%3A%221793572887778660354%22%2C%22topicName%22%3A%22%E6%B5%8B%E8%AF%95233%22%2C%22topicPhotos%22%3A%5B%22http%3A%2F%2Faiermuying.oss-cn-shenzhen.aliyuncs.com%2F2024%2F05%2F23%2Fdd847b9f4546467c85027751402ac45ajpg%22%5D%2C%22topicStartTime%22%3A%222024-05-03%2000%3A00%3A00%22%2C%22topicEndTime%22%3A%222024-05-29%2000%3A00%3A00%22%2C%22onlineStartTime%22%3A%222024-05-03%2000%3A00%3A00%22%2C%22onlineEndTime%22%3A%222024-05-29%2000%3A00%3A00%22%2C%22onlineStatus%22%3Atrue%2C%22topicStatus%22%3A%221%22%2C%22userList%22%3Anull%2C%22bookmarkNum%22%3A0%2C%22postNum%22%3A3%2C%22topicDescription%22%3A%22%E6%B5%8B%E8%AF%95567%22%2C%22isSubscribe%22%3Afalse%2C%22createTime%22%3A%222024-05-23%2009%3A21%3A14%22%2C%22updateTime%22%3A%222024-05-23%2009%3A56%3A12%22%7D&topicId=1793572887778660354",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

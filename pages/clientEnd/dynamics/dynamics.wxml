@@ -10,7 +10,7 @@
 			发表
 		</view> -->
 	</view>
-	<view class="sel">
+	<!-- <view class="sel">
 		<view class="{{momIndex?'sel2':'sel1'}}">
 			<picker value="{{momIndex}}" range="{{customerList}}" bindchange="momBindPickerChange" range-key="label">
 				<view class="picker">
@@ -25,7 +25,7 @@
 				</view>
 			</picker>
 		</view>
-	</view>
+	</view> -->
 	<textarea value="{{content}}" placeholder="这一刻你想说些什么？" class="textarea" bindinput="searchInput" />
 	<!-- <view class="uploading">
 		 <view wx:for="{{contentPhotos}}" wx:key="index" class="uploadingImg">
@@ -49,7 +49,7 @@
 	</view>
 	<view class="uploading" wx:if="{{videosShow}}">
 		<view wx:for="{{videos}}" wx:key="index" class="uploadingImg">
-			<video src="{{item}}" mode="" style="width: 198rpx;height: 198rpx;border: 1rpx solid #c2bfbf;" />
+			<video src="{{item}}" mode="" bindtap="preview" style="width: 198rpx;height: 198rpx;border: 1rpx solid #c2bfbf;" />
 			<icon class='imgCancel' type="clear" size='25' data-index="{{index}}" catchtap="deleteImgs"></icon>
 		</view>
 		<view class="addImg1" id="addImg1" bindtap="uploadVideo" wx:if="{{videos.length==0}}">

@@ -97,10 +97,10 @@ Page({
 					method: 'POST',
 					data: {
 						code: res.code,
-						appid: 'wx69ea94f1b7b242c8',
+						appid: 'wx62d6884950d7d896',
 						clientId: '428a8310cd442757ae699df5d894f051',
 						grantType: 'xcx',
-						tenantId: '000000'
+						tenantId: '447033'
 					},
 					success: (response) => {
 						if(response.data.code==202){
@@ -130,23 +130,23 @@ Page({
 							that.mealList()//查询月子餐列表 主页月子餐
 							that.homeBrand()//查询会所品牌介绍
 							let rolePermission=response.data.data.userInfo.rolePermission
-							if(rolePermission.indexOf('STAFF')!=-1){
-								wx.navigateTo({
-									url: '/pages/serverSide/dynamic/dynamic',
-								})
-							}else if(rolePermission.indexOf('BOSS')!=-1){
-								wx.navigateTo({
-									url: '/pages/management/index/index',
-								})
-							}else if(rolePermission.indexOf('CUSTOMER')!=-1){
-								wx.navigateTo({
-									url: '/pages/clientEnd/dynamic/dynamic',
-								})
-							}else{
-								wx.switchTab({
-									url: '/packageA/pages/index/index',
-								})
-							}
+							// if(rolePermission.indexOf('STAFF')!=-1){
+							// 	wx.navigateTo({
+							// 		url: '/pages/serverSide/dynamic/dynamic',
+							// 	})
+							// }else if(rolePermission.indexOf('BOSS')!=-1){
+							// 	wx.navigateTo({
+							// 		url: '/pages/management/index/index',
+							// 	})
+							// }else if(rolePermission.indexOf('CUSTOMER')!=-1){
+							// 	wx.navigateTo({
+							// 		url: '/pages/clientEnd/dynamic/dynamic',
+							// 	})
+							// }else{
+							// 	wx.switchTab({
+							// 		url: '/packageA/pages/index/index',
+							// 	})
+							// }
 						}
 					}
 				})
@@ -380,7 +380,7 @@ Page({
 						}
 						list.push(data)
 					}) 
-					data.clubFacilitiesPhotos.forEach(item=>{
+					data.clubActivityAreaPhotos.forEach(item=>{
 						let data={
 							type:'image',
 							url:item,

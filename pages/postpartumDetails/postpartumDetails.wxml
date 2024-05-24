@@ -25,7 +25,7 @@
     <!-- 轮播图 E -->
 	<view class="main">
 	<view class="main1">
-		<view class="title">
+		<view class="titleName">
 		{{infoList.projectName}}
 		</view>
 		<view class="content">

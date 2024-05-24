@@ -28,7 +28,7 @@
 		<!--视频 -->
 <view class="img_box" wx:if="{{item.videos}}">
 	<view wx:for="{{item.videos}}" wx:for-item="res" wx:key="index" class="videos">
-		<video class="video" src="{{res}}" bindloadedmetadata="videometa" controls="{{false}}"></video>
+		<video class="video" src="{{res}}" bindtap="preview" data-src="{{res}}" controls="{{false}}"></video>
 	</view>
 </view>
 					<!-- 图片 -->

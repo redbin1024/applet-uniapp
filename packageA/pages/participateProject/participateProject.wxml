@@ -28,7 +28,7 @@
 	 </view>
 	 <view class="uploading" wx:if="{{videosShow}}">
 		 <view wx:for="{{videos}}" wx:key="index" class="uploadingImg">
-			 <video src="{{item}}" mode="" style="width: 198rpx;height: 198rpx;border: 1rpx solid #c2bfbf;"/>
+			 <video src="{{item}}" mode="" bindtap="preview" style="width: 198rpx;height: 198rpx;border: 1rpx solid #c2bfbf;"/>
 			 <icon class='imgCancel' type="clear" size='25' data-index="{{index}}" catchtap="deleteImgs"></icon>
 		 </view>
 		 <view class="addImg1" id="addImg1" bindtap="uploadVideo" wx:if="{{videos.length==0}}">

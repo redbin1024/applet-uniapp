@@ -105,7 +105,8 @@ Page({
         this.setData({
           facilitiesList:this.data.facilities[index],
           currentIndex: e.currentTarget.dataset.index,
-          category:e.currentTarget.dataset.name
+          category:e.currentTarget.dataset.name,
+          current:0
         })
     },
       //监听轮播图的下标

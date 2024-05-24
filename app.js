@@ -58,10 +58,10 @@ App({
 							method: 'POST',
 							data: {
 								code: res.code,
-								appid: 'wx69ea94f1b7b242c8',
+								appid: 'wx62d6884950d7d896',
 								clientId: '428a8310cd442757ae699df5d894f051',
 								grantType: 'xcx',
-								tenantId: '000000'
+								tenantId: '447033'
 							},
 							success: (response) => {
 								console.log("登录信息", response)
@@ -79,24 +79,24 @@ App({
 									that.clubInfo()
 									wx.setStorageSync('token',response.data.data.access_token)
 									wx.setStorageSync('user',response.data.data)
-									// let rolePermission=response.data.data.userInfo.rolePermission
-									// if(rolePermission.indexOf('STAFF')!=-1){
-									// 	wx.navigateTo({
-									// 		url: '/pages/serverSide/dynamic/dynamic',
-									// 	})
-									// }else if(rolePermission.indexOf('BOSS')!=-1){
-									// 	wx.navigateTo({
-									// 		url: '/pages/management/index/index',
-									// 	})
-									// }else if(rolePermission.indexOf('CUSTOMER')!=-1){
-									// 	wx.navigateTo({
-									// 		url: '/pages/clientEnd/dynamic/dynamic',
-									// 	})
-									// }else{
-									// 	wx.switchTab({
-									// 		url: '/packageA/pages/index/index',
-									// 	})
-									// }
+									let rolePermission=response.data.data.userInfo.rolePermission
+							// 			if(rolePermission.indexOf('STAFF')!=-1){
+							// 	wx.navigateTo({
+							// 		url: '/pages/serverSide/dynamic/dynamic',
+							// 	})
+							// }else if(rolePermission.indexOf('BOSS')!=-1){
+							// 	wx.navigateTo({
+							// 		url: '/pages/management/index/index',
+							// 	})
+							// }else if(rolePermission.indexOf('CUSTOMER')!=-1){
+							// 	wx.navigateTo({
+							// 		url: '/pages/clientEnd/dynamic/dynamic',
+							// 	})
+							// }else{
+							// 	wx.switchTab({
+							// 		url: '/packageA/pages/index/index',
+							// 	})
+							// }
 								}
 							}
 						})

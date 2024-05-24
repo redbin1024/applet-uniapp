@@ -50,7 +50,7 @@
 					膳食养生，科学调理 改善体质、内养外调、增加乳汁不仅有效预防月子病，还越吃越瘦。
 				</view> -->
 			</view>
-			<view class="tabContent">
+			<!-- <view class="tabContent">
 				<view class="tabContent1">
 				<view>
 					<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/3096ba6c8c614f3abe64ebfc2b826d5cpng" mode="" style="width: 340rpx;height: 340rpx;"/>
@@ -95,7 +95,7 @@
 					有益肝肾 补精髓 止咳化痰
 				</view>
 			</view>
-			</view>
+			</view> -->
 		
 		</view>
 		<view  class="foods">
@@ -180,14 +180,14 @@
 		</view>
 	</view>
 	<bottom></bottom>
-	<view class="tag">
+	<!-- <view class="tag">
 		<view>
 			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/1896701e-aa88-4619-8521-8a498b5e22c5.png" mode="" style="width: 118rpx;height: 118rpx;" />
 		</view>
 		<view>
 			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/8a35145f-a9e0-402c-be52-deb8f1a40d3a.png" mode="" style="width: 118rpx;height: 118rpx;" />
 		</view>
-	</view>
+	</view> -->
 	<view style="height: 200rpx;">
 
 	</view>

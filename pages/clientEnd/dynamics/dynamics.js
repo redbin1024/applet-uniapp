@@ -7,6 +7,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    videosList:[],
     taskNodeId:'',
     customerTasksList:[],
     customerList:[],
@@ -108,11 +109,17 @@ Page({
           success: function (rests) {
             let data =  JSON.parse(rests.data)
             if(data.code==200){
+              let videosList=[]
               wx.hideLoading()
               videos.push(data.data.url)
+              videosList.push({
+                type:'video',
+                  url:data.data.url,
+              })
               left.setData({
                 videos:videos,
-                photosShow:false
+                photosShow:false,
+                videosList:videosList
               })
             }else{
               wx.showToast({
@@ -351,6 +358,17 @@ customerTasks(customerId){
         taskNodeId:this.data.customerTasksList[e.detail.value].value
       })
     },
-  
+    preview(event) {
+      let maparr =  this.data.videosList
+      let index = 0
+      // 既有视频又有图片用这个
+      wx.previewMedia({
+        sources: maparr, 
+        // 官方文档 : 素材展示列表 是个数组对象 一个url链接 一个type 判断这是视频还是图片
+        // 接收image 和 video 所以处理数据时 最好给个type 指定 image 或者 video
+        current: index
+        // 当前显示的资源序号
+      })
+    },
     
 })

@@ -93,8 +93,8 @@ Page({
   staffPage(){//查询护理团队列表
 		let left=this
 		let data={
-			pageSize:1,
-      pageNum:100,
+			pageSize:100,
+      pageNum:1,
       auditStatus:1
 		}
 		axios.get(api.staffPage,data).then(res => {
