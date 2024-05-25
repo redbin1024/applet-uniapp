@@ -125,8 +125,18 @@
 			</view>
 			<view class="tabList">
 				<scroll-view scroll-x="true" class="tab-h" scroll-left="{{scrollLeft}}">
-					<view class="tab-item {{dayIndex==index?'border-triangle-bottom':''}}" data-current="{{index}}" data-taskname="{{item.taskName}}" bindtap="swichNav" data-feedpostid="{{item.feedPostId}}" wx:for="{{dayList}}" wx:key="index">{{item.taskName}}</view>
+					<view class="tab-item {{dayIndex==index?'border-triangle-bottom':''}}" data-current="{{index}}" data-taskname="{{item.dayName}}" bindtap="swichNav" data-date="{{item.date}}" data-feedpostid="{{item.feedPostId}}" wx:for="{{dayList}}" wx:key="index">{{item.dayName}}</view>
 				</scroll-view>
+			</view>
+			<view class="tag" wx:if="{{dayList[dayIndex].stepList.length>0}}">
+			<view class="tab-h1">
+				标签：
+			</view>
+				<view class="tabList">
+				<scroll-view scroll-x="true" class="tab-h" scroll-left="{{scrollLeft}}">
+					<view class="tab-item1 {{tagIndex==index?'border-triangle-bottom1':''}}" data-current="{{index}}" data-taskname="{{item.taskName}}" data-tasknodeid="{{item.taskNodeId}}" bindtap="swichTag" data-feedpostid="{{item.feedPostId}}" wx:for="{{dayList[dayIndex].stepList}}" wx:key="index">{{item.nodeName}}</view>
+				</scroll-view>
+			</view>
 			</view>
 			<!-- <view class="endure1">
 			<view class="endure" wx:for="{{endure}}" wx:key="index">

@@ -9,6 +9,7 @@ Page({
   data: {
     videosList:[],
     taskNodeId:'',
+    customerId:'',
     customerTasksList:[],
     customerList:[],
     nodeIndex:'',
@@ -20,13 +21,16 @@ Page({
     contentPhotos:[],//动态图片
     imgUrl: [],
     array: ['美国', '中国', '巴西', '日本'],
+    type:''
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+    this.setData({
+      type:options.type
+    })
   },
 
   /**
@@ -41,6 +45,7 @@ Page({
    */
   onShow() {
   this.customerList()
+      this.customerTasks()
   },
 
   /**
@@ -251,7 +256,8 @@ Page({
        }
        let data={
         content:left.data.content,
-        taskNodeId:left.data.taskNodeId?left.data.taskNodeId:null
+        taskNodeId:left.data.taskNodeId?left.data.taskNodeId:null,
+        customerId:left.data.customerId?left.data.customerId:null
        }
        if(left.data.imgUrl.length>0){
          data.contentPhotos=left.data.imgUrl
@@ -302,12 +308,9 @@ Page({
         }
   })
 },
-customerTasks(customerId){
+customerTasks(){
   let left=this
-  let data={
-    customerId:customerId
-  }
-  axios.get(api.customerTasks,data).then(res => {
+  axios.get(api.getstepnodeList).then(res => {
     if(res.data.code==200){
       wx.showToast({
         title: res.data.msg,
@@ -348,9 +351,9 @@ customerTasks(customerId){
     } ,
     momBindPickerChange: function(e) {
       this.setData({
-        momIndex: e.detail.value
+        momIndex: e.detail.value,
+        customerId:this.data.customerList[e.detail.value].value
       })
-      this.customerTasks(this.data.customerList[e.detail.value].value)
     },
     nodeBindPickerChange:function (e) {
       this.setData({

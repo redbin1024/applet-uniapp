@@ -125,7 +125,7 @@ Page({
   },
   dynamic(){//发动态
     wx.navigateTo({
-      url: '/pages/clientEnd/dynamics/dynamics',
+      url: '/pages/clientEnd/dynamics/dynamics?type=1',
     })
   },
   getList(){//列表

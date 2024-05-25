@@ -6,7 +6,7 @@
 			</view>
 			<view class="dynamicTitle1">
 				<view class="dynamicTitle1_1">
-					{{item.nickname}}
+					{{item.clubName}}
 				</view>
 				<view class="dynamicTitle1_2" bindtap="details" data-postid="{{item.postId}}">
 					{{item.content}}

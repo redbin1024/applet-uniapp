@@ -8,6 +8,8 @@ Page({
    * 页面的初始数据
    */
   data: {
+    tagIndex:-1,
+    taskNodeId:'',
     userList:[
     ],
     roomFeedbackList:[],
@@ -223,7 +225,8 @@ Page({
             arriveUserList:res.data.data,
             userId:res.data.data?res.data.data[0].userId:''
           })
-          left.dayList()
+          // left.dayList()
+          left.getCustomerServiceStep()
 				}else{
 					wx.showToast({
 						title:  res.data.msg,
@@ -240,7 +243,8 @@ Page({
     userIndex:index,
     userId:userId
    })
-   this.dayList()
+  //  this.dayList()
+  this.getCustomerServiceStep()
    this.feedPostUserPage()
   },
   dayList(){//查询客户入住天数列表
@@ -275,22 +279,34 @@ Page({
 				}
 		})
   },
+  swichTag(e){
+    let current=e.currentTarget.dataset.current
+    let taskNodeId=e.currentTarget.dataset.tasknodeid
+    this.setData({
+      tagIndex:current,
+      taskNodeId:taskNodeId
+    })
+    this.feedPostUserPage()
+  },
   swichNav(e){
     let current=e.currentTarget.dataset.current
-    // let date=e.currentTarget.dataset.date  
+    let date=e.currentTarget.dataset.date  
     let feedPostId=e.currentTarget.dataset.feedpostid
-    console.log(feedPostId);
     let taskName=e.currentTarget.dataset.taskname
     this.setData({
       dayIndex:current,
-      // date:date
-
+      date:date,
+      tagIndex:-1
     })
     if (taskName=='全部') {
-    this.feedPostUserPage()
+      this.setData({
+        taskNodeId:''
+      })
+     this.feedPostUserPage()
       return
     }
-    this.feedPostInfo(feedPostId)
+    // this.feedPostInfo(feedPostId)
+    this.feedPostUserPage()
   },
   feedPostInfo(feedPostId){//查询动态详情查询动态详情
     let left=this
@@ -326,13 +342,17 @@ Page({
 		let data={
       pageSize:1000,
       pageNum:1,
-      userId:left.data.userId,
-      // date:left.data.date
-		}
-		axios.get(api.feedPostUserPage,data).then(res => {
+    }
+    if(left.data.date){
+      data.date=left.data.date
+    }
+    if(left.data.taskNodeId){
+      data.taskNodeId=left.data.taskNodeId
+    }
+		axios.get(api.customerServiceStep,data).then(res => {
 				if(res.data.code==200){
 				  left.setData({
-						userPageList:res.data.rows,
+						userPageList:res.data.data,
 					})
 				}else{
 					wx.showToast({
@@ -455,5 +475,38 @@ Page({
       urls:url// 需要预览的图片http链接列表
   })
   
-  } 
+  },
+  getCustomerServiceStep(){//获取用户服务过程天数以及对应的节点
+    let left=this
+    let data={
+      userId:left.data.userId,
+    }
+		axios.get(api.getCustomerServiceStep,data).then(res => {
+				if(res.data.code==200){
+          let data=res.data.data
+          let listTab=[
+            {
+              dayName:'全部',
+              feedPostId:''
+            }
+          ]
+          data.forEach(item => {
+            listTab.push(item)
+          });
+				  left.setData({
+            dayList:listTab,
+            // date:res.data.data[0].date
+          })
+          left.feedPostUserPage()
+          left.roomFeedbackList()
+				}else{
+					wx.showToast({
+						title:  res.data.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+  },
+  
 })

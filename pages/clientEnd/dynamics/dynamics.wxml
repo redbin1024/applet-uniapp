@@ -10,7 +10,7 @@
 			发表
 		</view> -->
 	</view>
-	<!-- <view class="sel">
+	<view class="sel" wx:if="{{type==1}}">
 		<view class="{{momIndex?'sel2':'sel1'}}">
 			<picker value="{{momIndex}}" range="{{customerList}}" bindchange="momBindPickerChange" range-key="label">
 				<view class="picker">
@@ -25,7 +25,7 @@
 				</view>
 			</picker>
 		</view>
-	</view> -->
+	</view>
 	<textarea value="{{content}}" placeholder="这一刻你想说些什么？" class="textarea" bindinput="searchInput" />
 	<!-- <view class="uploading">
 		 <view wx:for="{{contentPhotos}}" wx:key="index" class="uploadingImg">

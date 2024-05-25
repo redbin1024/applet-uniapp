@@ -83,6 +83,8 @@ module.exports = {
   customerAllTasks: baseUrl + 'mp/customer_task/get_customer_all_tasks',//获取客户所有任务节点
   signing: baseUrl + 'mp/contract_gifts/signing',//签约礼品领取
   couponPage: baseUrl + 'mp/coupon/page',//分页查询优惠券列表
+  getCustomerServiceStep: baseUrl + 'mp/customer_service_step/get_customer_service_step',//获取用户服务过程天数以及对应的节点
+  customerServiceStep: baseUrl + 'mp/feed_post/customer_service_step',//通过服务过程查询朋友圈动态列表
   //客户端
   feedPostAdd: baseUrl + 'mp/feed_post/add',// 动态发布
   feedPostPage: baseUrl + 'mp/feed_post/page',// 查询朋友圈列表
@@ -112,7 +114,7 @@ module.exports = {
    userStatsList: baseUrl + 'mp/user_stats/list',// 查询微信访问用户列表
    userStatsVisits: baseUrl + 'mp/user_stats/visits',// 统计用户访问详情 总访问次数、总访问时常、访问最多模块、访问时间最长模块、首次访问模块、最近访问模块
 
-   customerList: baseUrl + 'mp/customer_task/get_customer_list',// 获取当前服务人员可用的客户列表
-   customerTasks: baseUrl + 'mp/customer_task/get_customer_tasks',// 查询指定客户的待完成任务节点
-
+   customerList: baseUrl + 'mp/customer_service_step/get_customer_list',// 获取当前服务人员可用的客户列表
+   customerTasks: baseUrl + 'mp/customer_service_step/get_customer_tasks',// 查询指定客户的待完成任务节点
+   getstepnodeList: baseUrl + 'mp/customer_service_step/get_step_node_list',// 获取所有节点
   }

@@ -80,23 +80,23 @@ App({
 									wx.setStorageSync('token',response.data.data.access_token)
 									wx.setStorageSync('user',response.data.data)
 									let rolePermission=response.data.data.userInfo.rolePermission
-							// 			if(rolePermission.indexOf('STAFF')!=-1){
-							// 	wx.navigateTo({
-							// 		url: '/pages/serverSide/dynamic/dynamic',
-							// 	})
-							// }else if(rolePermission.indexOf('BOSS')!=-1){
-							// 	wx.navigateTo({
-							// 		url: '/pages/management/index/index',
-							// 	})
-							// }else if(rolePermission.indexOf('CUSTOMER')!=-1){
-							// 	wx.navigateTo({
-							// 		url: '/pages/clientEnd/dynamic/dynamic',
-							// 	})
-							// }else{
-							// 	wx.switchTab({
-							// 		url: '/packageA/pages/index/index',
-							// 	})
-							// }
+										if(rolePermission.indexOf('STAFF')!=-1){
+								wx.navigateTo({
+									url: '/pages/serverSide/dynamic/dynamic',
+								})
+							}else if(rolePermission.indexOf('BOSS')!=-1){
+								wx.navigateTo({
+									url: '/pages/management/index/index',
+								})
+							}else if(rolePermission.indexOf('CUSTOMER')!=-1){
+								wx.navigateTo({
+									url: '/pages/clientEnd/dynamic/dynamic',
+								})
+							}else{
+								wx.switchTab({
+									url: '/packageA/pages/index/index',
+								})
+							}
 								}
 							}
 						})
