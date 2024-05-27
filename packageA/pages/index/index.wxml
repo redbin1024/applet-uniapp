@@ -121,7 +121,7 @@
 						</view>
 						<view class="swiperItem">
 							<view class="hotTopic" wx:for="{{hotList}}" wx:key="index" wx:for-item="dayItem" bindtap="hotTopic" data-topicId="{{dayItem.topicId}}">
-								<image src="{{dayItem.topicPhotos}}" mode="" style="width:27%;height:100%;border-radius: 10rpx;" />
+								<image src="{{dayItem.topicPhotos[0]}}" mode="" style="width:27%;height:100%;border-radius: 10rpx;" />
 								<view class="hotTopic1">
 									<view class="hotTopic2">
 										<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240131/9be06163-c7f4-4dad-8d3e-e0207370a79b.png" mode="" style="width: 28rpx;height: 24rpx;" />

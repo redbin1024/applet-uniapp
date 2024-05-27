@@ -177,7 +177,7 @@
 		</view>
 			<view class="contentTab1">
 				<view class="headImg" id="headImg">
-					<image src="{{infoMerchantsList.certificateUrl[0]}}" mode="" />
+					<image src="{{item}}" mode="" wx:for="{{infoMerchantsList.certificateUrl}}" wx:key="index"/>
 				</view>
 			</view>
 		</view>
