@@ -85,6 +85,7 @@ module.exports = {
   couponPage: baseUrl + 'mp/coupon/page',//分页查询优惠券列表
   getCustomerServiceStep: baseUrl + 'mp/customer_service_step/get_customer_service_step',//获取用户服务过程天数以及对应的节点
   customerServiceStep: baseUrl + 'mp/feed_post/customer_service_step',//通过服务过程查询朋友圈动态列表
+  checkinInfo: baseUrl + 'mp/check_in/info',//查询礼品信息
   //客户端
   feedPostAdd: baseUrl + 'mp/feed_post/add',// 动态发布
   feedPostPage: baseUrl + 'mp/feed_post/page',// 查询朋友圈列表

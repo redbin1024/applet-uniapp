@@ -314,6 +314,7 @@ left.setData({
   })
   },
   getPhoneNumber (e) {
+    console.log(e);
     this.userPhone(e.detail.code)
   }
 })

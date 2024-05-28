@@ -36,7 +36,7 @@
 				</view>
 			</view>
 			<view class="tagImg" wx:if="{{currentIndex==2}}">
-				<view class="roomImg" bindtap="roomNext" wx:for="{{packageList}}" wx:key="index" data-packageid="{{item.packageId}}" wx:if="{{index<=1}}">
+				<view class="roomImg" bindtap="packageNext" wx:for="{{packageList}}" wx:key="index" data-packageid="{{item.packageId}}" wx:if="{{index<=1}}">
 					<image src="{{item.photos}}" mode="" style="width: 320rpx;height: 320rpx;" />
 					<view class="roomName">
 						<view class="roomName1">

@@ -7,6 +7,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    checkinInfoList:'',
     signinShow:false,
     recordsInfoList:'',
     getShow:false,
@@ -141,5 +142,34 @@ Page({
     this.setData({
       signinShow:false
      })
+  },
+  preview(){
+    let left=this
+    if(left.data.recordsInfoList.checkInRecords[6].isGifts){
+      let data={
+        giftId:left.data.recordsInfoList.checkInRecords[6].giftsId
+      }
+      axios.get(api.checkinInfo,data).then(res => {
+				if(res.data.code==200){
+    left.setData({
+      checkinInfoList:res.data.data,
+      getShow:!left.data.getShow,
+
+    })
+				}else{
+					wx.showToast({
+						title:  res.data.msg,
+						icon: 'none', 
+						duration: 2000//持续的时间
+					})
+				}
+		})
+    }
+
+  },
+  closegetShow(){
+    this.setData({
+      getShow:!this.data.getShow,
+    })
   }
 })

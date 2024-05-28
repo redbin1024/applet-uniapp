@@ -1,0 +1,110 @@
+<view class="main">
+	<view class="mainss">
+		<view class="next">
+			<view class="headImg" bindtap="next">
+				<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/05/28/6957b08ed5c14cb8b479c5fcc0f48c17png" mode="" style="width: 18rpx;height: 34rpx;" />
+			</view>
+			<view class="headTitle">
+				Ella的社区
+			</view>
+		</view>
+		<view class="backContentRight">
+	<view class="headNick">
+		<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/05/28/be63532e486e4d5e8c3c6f93debb67b1png" mode="" style="width:110rpx;height:110rpx;border-radius: 50rpx;"/>
+		<view class="nickname">
+			Ella
+		</view>
+	</view>
+	<view class="tabList">
+		<view class="tag">
+			标签:
+		</view>
+		<view wx:for="{{listTab}}" wx:key="index" class="tabList1">
+			 {{item}}
+		</view>
+	</view>
+			<view class="preciousMother" wx:for="{{userPageList}}" wx:key="index">
+				<view class="mother1">
+					<image src="{{item.avatar}}" mode="" style="width: 80rpx;height: 80rpx;border-radius: 100rpx;" />
+					<view class="mother1_2">
+						<view style="display: flex;">
+							<view class="mother1Text2">{{item.nickname}}</view>
+							<view class="head1_2">
+								<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/5b82ebb2-4d5c-43ae-83b8-f4621e4f3336.png" mode="" style="width: 40rpx;height: 34rpx;" class="head1Img" />
+								<view class="head1_3">{{item.staffPost}}</view>
+							</view>
+
+						</view>
+						<view class="mother1Text1">
+							{{clubName}}
+						</view>
+					</view>
+
+				</view>
+				<view class="mother2" bindtap="momDetails">
+					{{item.content}}
+				</view>
+				<view class="motherImgs">
+					<video src="{{item.videos[0]}}" class="discuss3_1" wx:if="{{item.videos[0]}}" bindtap="preview" data-src="{{item.videos[0]}}" data-index="0"/>
+					<image src="{{res}}" mode="" wx:for="{{item.contentPhotos}}" wx:for-item="res" wx:for-index="i" wx:key="i" bindtap="previewImage" data-src="{{res}}" data-url="{{item.contentPhotos}}" />
+				</view>
+				<view class="comment1">
+					<view class="comment2" wx:for="{{item.comments}}" wx:for-item="e" wx:for-index="j" wx:key="j">
+						<text class="mmcomment">{{e.nickname}}:</text><text class="mmcomments">{{e.comment}}</text>
+					</view>
+				</view>
+				<view>
+					<view class="discuss4">
+					</view>
+					<view class="discuss5">
+						<view class="discuss5_1">
+							<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/118c00f3-3132-46c7-83b3-628a1a90e2db.png" mode="" style="width: 26rpx;height: 26rpx;" />
+							<view class="discuss5_2">分享({{item.shareCount}})</view>
+						</view>
+						<view class="discuss5_1" bindtap="favoriteCount" data-postid="{{item.postId}}">
+							<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/11/fc942fa7cdcd4b6db6dc5dd6e96d43b9png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{!item.isFavorite}}" />
+							<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/11/26b650690b474b42b1ddde47afd5291apng" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{item.isFavorite}}" />
+							<view class="{{item.isFavorite?'discuss5Active_2':'discuss5_2'}}">收藏({{item.favoriteCount}})</view>
+						</view>
+						<view class="discuss5_1" bindtap="likesCount" data-postid="{{item.postId}}">
+							<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/11/34d1f71e244043a58b7bf599cb96ee20png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{item.isLike}}" />
+							<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/058cf0f5-7185-4671-961c-ee263c166795.png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{!item.isLike}}" />
+							<view class="{{item.isLike?'discuss5Active_2':'discuss5_2'}}">点赞({{item.likesCount}})</view>
+						</view>
+					</view>
+				</view>
+			</view>
+			<view class="text">
+				妈妈评分
+			</view>
+			<view class="preciousMothers" wx:for="{{roomFeedbackList}}" wx:key="index">
+				<view class="mother1">
+					<image src="{{item.avatar}}" mode="" style="width: 80rpx;height: 80rpx;border-radius: 100rpx;" />
+					<view class="mother1_2">
+						<view style="display: flex;">
+							<view class="mother1Text2">{{item.nickname}}</view>
+							<view class="head1_2">
+								<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/5b82ebb2-4d5c-43ae-83b8-f4621e4f3336.png" mode="" style="width: 40rpx;height: 34rpx;" class="head1Img" />
+								<view class="head1_3">{{item.staffPost}}</view>
+							</view>
+						</view>
+						<view class="mother1Text1">
+							{{item.clubName}}
+						</view>
+					</view>
+				</view>
+				<view class="score">
+					<view class="score1">
+						宝妈给她的标签：
+					</view>
+					<view class="score2" wx:for="{{item.tags}}" wx:for-item="res" wx:for-index="i" wx:key="i">
+						{{res}}
+					</view>
+				</view>
+				<view class="score3">
+					{{item.content}}
+				</view>
+			</view>
+		</view>
+	</view>
+</view>

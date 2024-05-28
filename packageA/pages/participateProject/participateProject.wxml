@@ -7,12 +7,10 @@
 			发表
 		</view>
 	</view>
-	<view class="topic">
-		<view class="topicName">
+	<view class="topicName">
 		#{{topicInfo.topicName}}
 	</view>
 	<textarea value="{{content}}" placeholder="这一刻你想说些什么？" class="textarea" bindinput ="searchInput" />
-	</view>
 	<view class="uploading" wx:if="{{photosShow}}">
 		 <view wx:for="{{imgUrl}}" wx:key="index" class="uploadingImg">
 			 <image src="{{item}}" mode="" style="width: 198rpx;height: 198rpx;border: 1rpx solid #c2bfbf;" bindtap="previewImage" data-src="{{item}}" data-url="{{imgUrl}}"/>

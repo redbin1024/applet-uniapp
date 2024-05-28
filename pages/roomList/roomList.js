@@ -135,7 +135,8 @@ Page({
         let left=this
         let data={
           pageSize:100,
-          pageNum:1
+          pageNum:1,
+          onlineStatus:true
         }
         axios.get(api.suitePage,data).then(res => {
             if(res.data.code==200){

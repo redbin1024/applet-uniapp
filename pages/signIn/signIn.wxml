@@ -38,12 +38,12 @@
 					</view>
 						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240129/75ab1863-f607-42a3-b20b-578ee17892db.png" mode="" style="width: 62rpx;height: 54rpx;" class="signImg" wx:if="{{item.isCheckin}}"/>
 					</view>
-					<view class="sign1_2">
+					<view class="{{recordsInfoList.checkInRecords[6].isCheckin?'signAtive1':'sign1_2'}}" bindtap="preview">
 						 <view class="sign1_3">
-							 <view class="sign1_3_1">
+							 <view class="{{recordsInfoList.checkInRecords[6].isCheckin?'sign1_3_1_1':'sign1_3_1'}}">
 							{{recordsInfoList.checkInRecords[6].day}}
 							 </view>
-							 <view class="sign1_3_2">
+							 <view class="{{recordsInfoList.checkInRecords[6].isCheckin?'sign1_3_2_1':'sign1_3_2'}}">
 								神秘好礼
 							 </view>
 						 </view>
@@ -58,7 +58,7 @@
 		</view>
 	</view>
 </view>
-<view class="popUp" wx:if="{{getShow}}">
+<view class="popUp" wx:if="{{getShow}}"  bindtap="closegetShow">
 	 <view class="popUp1">
 	 <view class="popImg">
 	 <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Group%2048098321%403x.png" mode="" style="width: 394rpx;height: 266rpx;"/>
@@ -66,20 +66,17 @@
 		   <view class="popTitle1">
 				恭喜获得
 			 </view>
-			 <view class="popTitle2">
-				产后康复礼包一份
+			 <view class="popTitle2_1">
+				{{checkinInfoList.giftName}}
 			 </view>
-			 <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Rectangle%207082%403x.png" mode="" style="width: 284rpx;height: 284rpx;margin-top: 16rpx;"/>
+			 <image src="{{checkinInfoList.giftPhotoUrl[0]}}" mode="" style="width: 284rpx;height: 284rpx;margin-top: 16rpx;"/>
 			 <view class="price">
 				 <view class="price1">
 					价值：
 				 </view>
 				 <view class="price2">
-					￥199元
+					￥{{checkinInfoList.giftPrice}}元
 				 </view>
-			 </view>
-			 <view class="getBtn">
-				立即领取
 			 </view>
 	 </view>
 </view>

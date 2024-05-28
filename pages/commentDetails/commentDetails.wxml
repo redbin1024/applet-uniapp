@@ -32,7 +32,7 @@
 		<text class="discuss2_2">{{communityInfo.content}}</text>
 	</view>
 	<view class="discuss3">
-		<video src="{{item.videos[0]}}" class="discuss3_1" wx:if="{{item.videos[0]}}"/>
+		<video src="{{item.videos[0]}}" class="discuss3_1" wx:if="{{item.videos[0]}}" bindtap="preview" data-src="{{item.videos[0]}}" data-index="0"/>
 		<image src="{{res}}" mode="" class="discuss3_1" bindtap="previewImage" data-src="{{res}}" data-url="{{communityInfo.imageUrl}}" wx:for="{{communityInfo.imageUrl}}" wx:for-item="res" wx:for-index="i" wx:key="i"/>
 	</view>
 	<view class="comment">
@@ -68,7 +68,10 @@
 					<view class="discussTitle">回复</view>
 				</view>
 				<view class="discuss1_6" bindtap="commentLike" data-commentid="{{item.commentId}}">
-					<view class="discuss1_7">
+					<view class="discuss1_7" wx:if="{{item.isLike}}">
+						<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/05/28/e25c99eecc344d90a15aa338ae922e1apng" mode="" style="width: 26rpx;height: 26rpx;" />
+					</view>
+					<view class="discuss1_7" wx:if="{{!item.isLike}}">
 						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/058cf0f5-7185-4671-961c-ee263c166795.png" mode="" style="width: 26rpx;height: 26rpx;" />
 					</view>
 					<view class="discussTitle">{{item.likeNum}}</view>

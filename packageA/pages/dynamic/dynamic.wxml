@@ -2,7 +2,7 @@
 	<view class="mains">
 		<view class="dynamicTitle" wx:for="{{postPageList}}" wx:key="index">
 			<view>
-				<image src="{{item.avatar}}" mode="" style="width: 84rpx;height: 84rpx;" />
+				<image src="{{item.avatar}}" mode="" style="width: 84rpx;height: 84rpx;border-radius: 50rpx;" />
 			</view>
 			<view class="dynamicTitle1">
 				<view class="dynamicTitle1_1">
@@ -14,7 +14,7 @@
 				<!--视频 -->
 				<view class="img_box" wx:if="{{item.videos}}">
 					<view wx:for="{{item.videos}}" wx:for-item="res" wx:key="index" class="videos">
-						<video class="video" src="{{res}}" bindloadedmetadata="videometa" controls="{{false}}"></video>
+						<video class="video" src="{{res}}" bindtap="preview" data-src="{{res}}" data-index="{{index}}"ontrols="{{false}}"></video>
 					</view>
 				</view>
 				<!-- 图片 -->

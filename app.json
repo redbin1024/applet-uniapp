@@ -86,7 +86,10 @@
     "pages/management/dataAnalysis/dataAnalysis",
     "pages/management/dataAnalysisDetails/dataAnalysisDetails",
     "components/popUpWindows/popUpWindows",
-    "components/preview/preview"
+    "components/preview/preview",
+    "packageA/pages/newMotherSpeak/newMotherSpeak",
+    "pages/newMomDetails/newMomDetails",
+    "packageA/pages/momCommunity/momCommunity"
   ],
   "window": {
     "backgroundTextStyle": "light",

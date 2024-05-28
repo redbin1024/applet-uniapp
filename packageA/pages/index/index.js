@@ -292,8 +292,8 @@ Page({
 	packagePage(){//查询优惠套餐列表
 		let left=this
 		let data={
-			pageSize:1,
-			pageNum:10,
+			pageSize:2,
+			pageNum:1,
 			auditStatus:1,
 			onlineStatus:1,
 			onHomepage:1
@@ -606,5 +606,22 @@ Page({
 		log(e){
 			console.log('打印', e);  //e为子组件传递回来的参数
 	},
-
+  previewUrl(event) {
+    let src = event.currentTarget.dataset.src
+    let maparr=[]
+    maparr.push({
+      type:'video',
+      url:src
+    })
+    let index = event.currentTarget.dataset.index
+    // 既有视频又有图片用这个
+    console.log(maparr);
+    wx.previewMedia({
+      sources: maparr, 
+      // 官方文档 : 素材展示列表 是个数组对象 一个url链接 一个type 判断这是视频还是图片
+      // 接收image 和 video 所以处理数据时 最好给个type 指定 image 或者 video
+      current: index
+      // 当前显示的资源序号
+    })
+  },
 })

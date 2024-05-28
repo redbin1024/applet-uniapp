@@ -159,5 +159,23 @@ Page({
 					})
 				}
 		})
-	},
+  },
+  preview(event) {
+    let src = event.currentTarget.dataset.src
+    let maparr=[]
+    maparr.push({
+      type:'video',
+      url:src
+    })
+    let index = event.currentTarget.dataset.index
+    // 既有视频又有图片用这个
+    console.log(maparr);
+    wx.previewMedia({
+      sources: maparr, 
+      // 官方文档 : 素材展示列表 是个数组对象 一个url链接 一个type 判断这是视频还是图片
+      // 接收image 和 video 所以处理数据时 最好给个type 指定 image 或者 video
+      current: index
+      // 当前显示的资源序号
+    })
+  },
 })

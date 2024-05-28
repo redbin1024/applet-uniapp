@@ -124,6 +124,16 @@
 	justify-content: space-between;
 	align-items: center;
 }
+.signAtive1{
+	width: 312rpx;
+	height: 150rpx;
+	background: #7E6DFC;
+	border-radius: 20rpx;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	color: #ffffff;
+}
 .sign1_3{
 	width: 50%;
 	text-align: center;
@@ -136,9 +146,19 @@
 	color: #333333;
 	font-weight: bold;
 }
+.sign1_3_1_1{
+	font-size: 28rpx;
+	color: #ffffff;
+	font-weight: bold;
+}
 .sign1_3_2{
 	font-size: 24rpx;
 	color: #777777;
+	margin-top: 10rpx;
+}
+.sign1_3_2_1{
+	font-size: 24rpx;
+	color: #ffffff;
 	margin-top: 10rpx;
 }
 
@@ -153,7 +173,7 @@
 }
 .popUp1{
 	width: 630rpx;
-	height: 750rpx;
+	height: 650rpx;
 	border-radius: 60rpx;
 	background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #FFF5DB), color-stop(100%, #FEFCF7));
   background: -webkit-linear-gradient(top, #FFF5DB 0%, #FEFCF7 100%);
@@ -169,9 +189,9 @@
 	color: #333333;
 	font-size: 44rpx;
 	font-weight: bold;
-	margin-top: 110rpx;
+	margin-top: 80rpx;
 }
-.popTitle2{
+.popTitle2_1{
 	color: #AAAAAA;
 	font-size: 28rpx;
 	margin-top: 8rpx;

@@ -67,7 +67,7 @@
 				<text class="discuss2_2">{{item.content}}</text>
 			</view>
 			<view class="discuss3">
-				<video src="{{item.videos[0]}}" class="discuss3_1" wx:if="{{item.videos[0]}}"/>
+				<video src="{{item.videos[0]}}" class="discuss3_1" wx:if="{{item.videos[0]}}" bindtap="preview" data-src="{{item.videos[0]}}" data-index="0"/>
 				<image src="{{res}}" mode="" class="discuss3_1" bindtap="previewImage" data-src="{{res}}" data-url="{{item.imageUrl}}" wx:for="{{item.imageUrl}}" wx:for-item="res" wx:for-index="i" wx:key="i"/>
 			</view>
 		</view>
@@ -79,7 +79,7 @@
 				<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/118c00f3-3132-46c7-83b3-628a1a90e2db.png" mode="" style="width: 26rpx;height: 26rpx;" />
 				<view class="discuss5_2">分享({{item.shareNum}})</view>
 			</view>
-			<view class="discuss5_1">
+			<view class="discuss5_1" bindtap="comment" data-postid="{{item.postId}}">
 				<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/bac59985-fa99-4d0a-a9bd-e216fd0635c4.png" mode="" style="width: 26rpx;height: 26rpx;" />
 				<view class="discuss5_2">评论({{item.commentNum}})</view>
 			</view>

@@ -7,14 +7,22 @@
 				宝妈社区
 			</view>
 		</view>
-		<view class="tab">
+		<view class="contentTab">
+			<view class="{{item.index == tabIndex ? 'title-sel-selected' : 'title-sel'}}" wx:for="{{tabLists}}" wx:key="index" data-index="{{item.index}}" bindtap="titleClick">
+				{{item.name}}
+				<hr class="line-style" />
+			</view>
+		</view>
+		<!-- <view class="tab">
 			<view class="{{tabIndex==2?'tabActivRight':'tabs'}}" bindtap="tabRight">
 				宝妈动态
 			</view>
 			<view class="{{tabIndex==1?'tabActivLeft':'tabs'}}" bindtap="tabLeft">
 				热门话题
 			</view>
-		</view>
+			<view class="underline">
+			</view>
+		</view> -->
 		<view class="backContentLeft" wx:if="{{tabIndex==1}}">
 			<view class="topic" bindtap="topicDetails" wx:for="{{hotList}}" wx:key="index" data-topicid="{{item.topicId}}">
 				<view class="topic1">
@@ -80,13 +88,13 @@
 							<view class="discussTitle">收藏</view>
 						</view>
 					</view>
-					<view >
+					<view>
 						<view class="discuss2" bindtap="comment" data-postid="{{item.postId}}">
-							<text class="discuss2_1">#{{ittem.topicName}} </text>
+							<text class="discuss2_1">#{{item.topicName}} </text>
 							<text class="discuss2_2">{{item.content}}</text>
 						</view>
 						<view class="discuss3">
-						 <video src="{{item.videos[0]}}" class="discuss3_1" wx:if="{{item.videos[0]}}"/>
+							<video src="{{item.videos[0]}}" class="discuss3_1" wx:if="{{item.videos[0]}}" bindtap="preview" data-src="{{item.videos[0]}}" data-index="0" />
 							<image src="{{res}}" bindtap="previewImage" data-src="{{res}}" data-url="{{item.imageUrl}}" mode="" class="discuss3_1" wx:for="{{item.imageUrl}}" wx:for-item="res" wx:for-index="i" wx:key="i" />
 						</view>
 					</view>
@@ -123,45 +131,46 @@
 					</view>
 				</view>
 			</view>
-			<view class="tabList">
-				<scroll-view scroll-x="true" class="tab-h" scroll-left="{{scrollLeft}}">
-					<view class="tab-item {{dayIndex==index?'border-triangle-bottom':''}}" data-current="{{index}}" data-taskname="{{item.dayName}}" bindtap="swichNav" data-date="{{item.date}}" data-feedpostid="{{item.feedPostId}}" wx:for="{{dayList}}" wx:key="index">{{item.dayName}}</view>
-				</scroll-view>
-			</view>
-			<view class="tag" wx:if="{{dayList[dayIndex].stepList.length>0}}">
-			<view class="tab-h1">
-				标签：
-			</view>
-				<view class="tabList">
-				<scroll-view scroll-x="true" class="tab-h" scroll-left="{{scrollLeft}}">
-					<view class="tab-item1 {{tagIndex==index?'border-triangle-bottom1':''}}" data-current="{{index}}" data-taskname="{{item.taskName}}" data-tasknodeid="{{item.taskNodeId}}" bindtap="swichTag" data-feedpostid="{{item.feedPostId}}" wx:for="{{dayList[dayIndex].stepList}}" wx:key="index">{{item.nodeName}}</view>
-				</scroll-view>
-			</view>
-			</view>
-			<!-- <view class="endure1">
-			<view class="endure" wx:for="{{endure}}" wx:key="index">
-				<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240129/5deb02a8-a939-496c-b67b-7d766e4c5c43.png" mode="" style="width: 250rpx;height: 200rpx;" />
-				<view class="endureTitle">
-					<view>
-						早餐
+			<view class="main2">
+				<view class="head">
+					<view class="head1">
+						<view class="head1_1">
+						</view>
+						<view class="head1_2_1">
+							精选动态
+						</view>
+					</view>
+					<view class="head2">
+					</view>
+				</view>
+				<view class="nexts" wx:for="{{questionList}}" wx:key="index" bindtap="momDetails">
+					<view class="next1">
+					<view class="nextImg">
+						<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/05/28/dd85f77f880f4864854601b9704bbd8epng" mode="" style="width: 40rpx;height: 40rpx;" />
+						<text class="serialNumber">{{index+1}}</text>
+					</view>
+						<view class="next1_1">
+							{{item.questionText}}
+						</view>
 					</view>
 					<view>
-						营养均衡
+							<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png" mode="" style="width: 8rpx;height: 18rpx;" />
 					</view>
 				</view>
 			</view>
-		</view> -->
 			<view class="preciousMother" wx:for="{{userPageList}}" wx:key="index">
 				<view class="mother1">
-					<image src="{{item.avatar}}" mode="" style="width: 80rpx;height: 80rpx;border-radius: 100rpx;" />
+					<image src="{{item.avatar}}" mode="" style="width: 80rpx;height: 80rpx;border-radius: 100rpx;" bindtap="momCommunity"/>
 					<view class="mother1_2">
 						<view style="display: flex;">
 							<view class="mother1Text2">{{item.nickname}}</view>
-							<view class="head1_2">
+							<!-- <view class="head1_2">
 								<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/5b82ebb2-4d5c-43ae-83b8-f4621e4f3336.png" mode="" style="width: 40rpx;height: 34rpx;" class="head1Img" />
 								<view class="head1_3">{{item.staffPost}}</view>
-							</view>
-
+							</view> -->
+                <view class="tagName">
+									宝妈
+								</view>
 						</view>
 						<view class="mother1Text1">
 							{{clubName}}
@@ -169,11 +178,11 @@
 					</view>
 
 				</view>
-				<view class="mother2">
+				<view class="mother2" bindtap="momDetails">
 					{{item.content}}
 				</view>
 				<view class="motherImgs">
-					<video src="{{item.videos[0]}}" class="discuss3_1" wx:if="{{item.videos[0]}}"/>
+					<video src="{{item.videos[0]}}" class="discuss3_1" wx:if="{{item.videos[0]}}" bindtap="preview" data-src="{{item.videos[0]}}" data-index="0" />
 					<image src="{{res}}" mode="" wx:for="{{item.contentPhotos}}" wx:for-item="res" wx:for-index="i" wx:key="i" bindtap="previewImage" data-src="{{res}}" data-url="{{item.contentPhotos}}" />
 				</view>
 				<view class="comment1">
@@ -202,7 +211,7 @@
 					</view>
 				</view>
 			</view>
-			<view class="text">
+			<!-- <view class="text">
 				妈妈评分
 			</view>
 			<view class="preciousMothers" wx:for="{{roomFeedbackList}}" wx:key="index">
@@ -232,7 +241,7 @@
 				<view class="score3">
 					{{item.content}}
 				</view>
-			</view>
+			</view> -->
 		</view>
 		<!-- <view class="roll">`
 		<view class="motherImg" bindtap="community">

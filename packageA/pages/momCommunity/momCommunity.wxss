@@ -1,0 +1,215 @@
+.main {
+	background: #f8f0f9;
+}
+.mainss{
+  background: url(https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240129/7670640b-a0e7-4e4d-a06c-14f2115b17d8.png) no-repeat;
+	background-size: 100% 478rpx;
+}
+.mainss {
+  padding: 114rpx 0rpx 0rpx;
+}
+.next{
+	display: flex;
+	width: 100%;
+	z-index: 10000;
+	margin-bottom: 30rpx;padding: 0 24rpx;
+}
+.headImg{
+	width: 38%;
+}
+.headTitle{
+	font-size: 34rpx;
+	color: #333333;
+	font-weight: bold;
+}
+.backContentRight{
+
+	width: 100%;
+	border-top-left-radius: 30rpx;
+	padding: 24rpx 0;
+}
+.headNick{
+	display: flex;
+	align-items: center;
+  padding: 0 24rpx;
+}
+.nickname{
+	color: #333333;
+	font-size: 32rpx;
+	font-weight: bold;
+	margin-left: 20rpx;
+}
+.tabList{
+	display: flex;
+	flex-wrap: wrap;
+	margin: 26rpx 24rpx 0 24rpx;
+}
+.tag{
+	font-size: 28rpx;
+	color: #333333;
+}
+.tabList1{
+	display: flex;
+	background: #F1F1F1;
+	padding: 8rpx 20rpx;
+border-radius: 5px 5px 5px 5px;
+color: #777777;
+font-size: 20rpx;
+margin-left: 20rpx;
+margin-bottom: 20rpx;
+}
+.preciousMother{
+  padding: 24rpx 24rpx;
+  background: #fff;
+	border-radius: 20rpx;
+	margin-bottom: 20rpx;
+	min-height: 316rpx;
+}
+.mother1{
+  display: flex;
+}
+.mother1_2{
+  margin-left: 10rpx;
+}
+.mother1Text2{
+  color: hsla(26, 100%, 50%, 1);
+  font-size: 30rpx;
+}
+.head1_2 {
+	display: flex;
+	position: relative;
+	margin-left: 16rpx;
+}
+.head1Img {
+	position: absolute;
+	left: -10rpx;
+}
+.head1_3 {
+	background: #FFEECC;
+	padding: 0 8rpx 0 30rpx;
+	border-radius: 10rpx;
+	color: #FB4105;
+	font-size: 24rpx;
+	height: 34rpx;
+}
+.mother1Text1{
+  color: hsla(0, 0%, 67%, 1);
+  font-size: 24rpx;
+  margin-top: 8rpx;
+}
+.mother2{
+  font-size: 28rpx;
+  color: hsla(0, 0%, 20%, 1);
+  margin: 16rpx 0 20rpx 0;
+}
+.motherImgs{
+	margin: 20rpx 0 24rpx 0;
+	display: flex;
+	flex-wrap: wrap;
+}
+.motherImgs image{
+  width: 220rpx;
+	height: 220rpx;
+	margin-left: 10rpx;
+	margin-bottom: 15rpx;
+}
+.discuss3_1{
+	width: 220rpx;
+	height: 220rpx;
+	
+}
+.comment1{
+	margin: 24rpx 0;
+	font-size: 24rpx;
+}
+.comment2{
+	padding: 6rpx 0;
+}
+.mmcomment{
+	color: #7E6DFC;
+}
+.mmcomments{
+	color: #777777;
+	margin-left: 8rpx;
+}
+.discuss4{
+	width: 100%;
+	height: 1rpx;
+	background: hsla(0, 0%, 92%, 1);
+}
+.discuss5{
+	display: flex;
+	justify-content: space-around;
+	padding: 26rpx 0 32rpx 0;
+	color: hsla(0, 0%, 47%, 1);
+	font-size: 24rpx;
+}
+.discuss5_1{
+	display: flex;
+	align-items: center;
+}
+.discuss5_2{
+	margin-left: 4rpx;
+}
+.discuss5Active_2{
+	color: #7E6DFC;
+	font-size: 24rpx;
+}
+.text {
+	color: hsla(0, 0%, 20%, 1);
+	font-size: 34rpx;
+	padding: 20rpx 24rpx;
+	font-weight: bold;
+}
+.preciousMothers{
+	padding: 24rpx 24rpx;
+  background: #fff;
+	border-radius: 20rpx;
+	margin-bottom: 20rpx;
+	min-height: 316rpx;
+	margin: 0 24rpx;
+}
+.mother1{
+  display: flex;
+}
+.mother1_2{
+  margin-left: 10rpx;
+}
+.mother1Text2{
+  color: hsla(26, 100%, 50%, 1);
+  font-size: 30rpx;
+}
+.head1_2 {
+	display: flex;
+	position: relative;
+	margin-left: 16rpx;
+}
+.score{
+	display: flex;
+	margin-top: 12rpx;
+	align-items: center;
+	flex-wrap: wrap;
+}
+.score1{
+	color: #333333;
+	font-size: 28rpx;
+	font-weight: bold;
+}
+.score2{
+	padding: 4rpx 8rpx;
+	color: #fff;
+	background: #B0B0FF;
+	font-size: 24rpx;
+	border-radius: 4rpx;
+	margin-right: 10rpx;
+}
+.score3{
+	color: #777777;
+	font-size: 24rpx;
+	margin: 20rpx 0 0 0;
+}
+
+
+
+
+

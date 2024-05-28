@@ -8,6 +8,21 @@ Page({
    * 页面的初始数据
    */
   data: {
+    questionList:[
+      {
+        questionText:'一大早，大家就开始忙碌起来，挑选一大早，大家就开始忙碌起来，挑选'
+      }
+    ],
+    tabLists:[
+      {
+        name:'宝妈动态',
+        index:2
+      },
+      {
+        name:'热门话题',
+        index:1
+      },
+    ],
     tagIndex:-1,
     taskNodeId:'',
     userList:[
@@ -243,6 +258,9 @@ Page({
     userIndex:index,
     userId:userId
    })
+   wx.navigateTo({
+    url: '/packageA/pages/momCommunity/momCommunity',
+  })
   //  this.dayList()
   this.getCustomerServiceStep()
    this.feedPostUserPage()
@@ -508,5 +526,45 @@ Page({
 				}
 		})
   },
-  
+  preview(event) {
+    let src = event.currentTarget.dataset.src
+    let maparr=[]
+    maparr.push({
+      type:'video',
+      url:src
+    })
+    let index = event.currentTarget.dataset.index
+    // 既有视频又有图片用这个
+    console.log(maparr);
+    wx.previewMedia({
+      sources: maparr, 
+      // 官方文档 : 素材展示列表 是个数组对象 一个url链接 一个type 判断这是视频还是图片
+      // 接收image 和 video 所以处理数据时 最好给个type 指定 image 或者 video
+      current: index
+      // 当前显示的资源序号
+    })
+  },
+  titleClick(e){
+    let index = e.currentTarget.dataset.index
+    this.setData({
+      tabIndex:index
+    })
+     if(index==1){
+      this.hotList()
+      this.communityRecord()
+     }
+     if(index==2){
+      this.arriveUserList()
+     }
+  },
+  momDetails(){
+    wx.navigateTo({
+      url: '/pages/newMomDetails/newMomDetails',
+    })
+  },
+  momCommunity(){
+    wx.navigateTo({
+      url: '/packageA/pages/momCommunity/momCommunity',
+    })
+  }
 })

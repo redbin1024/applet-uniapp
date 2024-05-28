@@ -348,7 +348,7 @@
 				<!--视频 -->
 				<view class="img_box" wx:if="{{postPageList.videos}}">
 					<view wx:for="{{postPageList.videos}}" wx:for-item="res" wx:key="index" class="videos">
-						<video class="video" src="{{res}}" bindloadedmetadata="videometa" controls="{{false}}"></video>
+						<video class="video" src="{{res}}" bindtap="previewUrl" data-src="{{res}}" data-index="0" controls="{{false}}"></video>
 					</view>
 				</view>
 				<!-- 图片 -->
@@ -486,7 +486,7 @@
 					<view class="packageText2">
 					</view>
 				</view>
-				<view class="brand">
+				<view class="brand" bindtap="introduction">
 					<view class="brandImg">
 						<image src="{{homeBrand.clubFacilityPhotos[0]}}" mode="" />
 					</view>
