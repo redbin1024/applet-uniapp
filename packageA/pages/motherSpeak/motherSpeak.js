@@ -259,7 +259,7 @@ Page({
     userId:userId
    })
    wx.navigateTo({
-    url: '/packageA/pages/momCommunity/momCommunity',
+    url: '/packageA/pages/momCommunity/momCommunity?userId='+userId,
   })
   //  this.dayList()
   this.getCustomerServiceStep()
@@ -557,9 +557,10 @@ Page({
       this.arriveUserList()
      }
   },
-  momDetails(){
+  momDetails(e){
+    let postId = e.currentTarget.dataset.postid
     wx.navigateTo({
-      url: '/pages/newMomDetails/newMomDetails',
+      url: '/pages/newMomDetails/newMomDetails?postId='+postId,
     })
   },
   momCommunity(){

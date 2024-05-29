@@ -160,7 +160,7 @@
 			</view>
 			<view class="preciousMother" wx:for="{{userPageList}}" wx:key="index">
 				<view class="mother1">
-					<image src="{{item.avatar}}" mode="" style="width: 80rpx;height: 80rpx;border-radius: 100rpx;" bindtap="momCommunity"/>
+					<image src="{{item.avatar}}" mode="" style="width: 80rpx;height: 80rpx;border-radius: 100rpx;" bindtap="momCommunity" />
 					<view class="mother1_2">
 						<view style="display: flex;">
 							<view class="mother1Text2">{{item.nickname}}</view>
@@ -178,7 +178,7 @@
 					</view>
 
 				</view>
-				<view class="mother2" bindtap="momDetails">
+				<view class="mother2" bindtap="momDetails" data-postid="{{item.postId}}">
 					{{item.content}}
 				</view>
 				<view class="motherImgs">

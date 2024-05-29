@@ -8,7 +8,10 @@
     * 页面的初始数据
     */
    data: {
-     tagIndex:-1,
+    moreBtns:false,
+    packUp:false,
+    moreBtn:false,
+     tagIndex:0,
      taskNodeId:'',
      userList:[
      ],
@@ -223,7 +226,7 @@
          if(res.data.code==200){
            left.setData({
              arriveUserList:res.data.data,
-             userId:res.data.data?res.data.data[0].userId:''
+             userId:res.data.data.length>0?res.data.data[0].userId:''
            })
            // left.dayList()
            left.getCustomerServiceStep()
@@ -241,11 +244,14 @@
     let index=e.currentTarget.dataset.index
     this,this.setData({
      userIndex:index,
-     userId:userId
+     userId:userId,
+     taskNodeId:'',
+     tagIndex:0,
+     dayIndex:0
     })
    //  this.dayList()
    this.getCustomerServiceStep()
-    this.feedPostUserPage()
+    // this.feedPostUserPage()
    },
    dayList(){//查询客户入住天数列表
      let left=this
@@ -256,10 +262,10 @@
          if(res.data.code==200){
            let data=res.data.data
            let listTab=[
-             {
-               taskName:'全部',
-               feedPostId:''
-             }
+            //  {
+            //    taskName:'全部',
+            //    feedPostId:''
+            //  }
            ]
            data.forEach(item => {
              listTab.push(item)
@@ -296,7 +302,8 @@
      this.setData({
        dayIndex:current,
        date:date,
-       tagIndex:-1
+       tagIndex:-1,
+       taskNodeId:''
      })
      if (taskName=='全部') {
        this.setData({
@@ -318,8 +325,8 @@
      axios.get(api.feedPostInfo,data).then(res => {
          if(res.data.code==200){
            if(res.data.data){
-             let data=[]
-             data.push(res.data.data)
+           let data=res.data.data
+       
              left.setData({
                userPageList:data,
              })
@@ -342,18 +349,28 @@
      let data={
        pageSize:1000,
        pageNum:1,
+       userId:left.data.userId
      }
      if(left.data.date){
-       data.date=left.data.date
+      data.date=left.data.date
+     }else{
+      data.date=left.data.dayList[0].date
      }
      if(left.data.taskNodeId){
        data.taskNodeId=left.data.taskNodeId
      }
      axios.get(api.customerServiceStep,data).then(res => {
          if(res.data.code==200){
-           left.setData({
-             userPageList:res.data.data,
+           let data=res.data.data
+           data.forEach(item=>{
+             item.packUpShow=false
+             item.moreBtns=false
+             item.moreBtn=false
            })
+           left.setData({
+             userPageList:data,
+           })
+           left.getTextHeight()
          }else{
            wx.showToast({
              title:  res.data.msg,
@@ -485,16 +502,18 @@
          if(res.data.code==200){
            let data=res.data.data
            let listTab=[
-             {
-               dayName:'全部',
-               feedPostId:''
-             }
+            //  {
+            //    dayName:'全部',
+            //    feedPostId:''
+            //  }
            ]
            data.forEach(item => {
              listTab.push(item)
            });
            left.setData({
              dayList:listTab,
+             taskNodeId:listTab[0].stepList[0].taskNodeId,
+             date:listTab[0].date
              // date:res.data.data[0].date
            })
            left.feedPostUserPage()
@@ -526,4 +545,44 @@
        // 当前显示的资源序号
      })
    },
+   getTextHeight() {
+      let left=this
+    let userPageList=left.data.userPageList
+      const query = wx.createSelectorQuery();
+query.selectAll('.mother2').boundingClientRect(function(rects) {
+  for (let i = 0; i < rects.length; i++) {
+    if (rects[i].height >123) {
+      left.setData({
+        [`userPageList[${i}].packUpShow`]:false,
+        [`userPageList[${i}].moreBtn`]:true,
+        [`userPageList[${i}].moreBtns`]:true,
+      })
+  }else{
+    left.setData({
+      [`userPageList[${i}].packUpShow`]:false,
+      [`userPageList[${i}].moreBtn`]:false,
+      [`userPageList[${i}].moreBtns`]:false,
+    })
+  }
+  }
+  // rects.forEach(function(rect) {
+  //   console.log(rect.height);
+       
+  //  userPageList.forEach(item=>{
+
+  //   })
+  // });
+  // console.log(userPageList);
+  // left.setData({
+  //   userPageList:userPageList
+  // })
+}).exec();
+  },
+  packUp(e){//收起全文
+    let index=e.currentTarget.dataset.index
+    this.setData({
+      [`userPageList[${index}].packUpShow`]:!this.data.userPageList[index].packUpShow,
+      [`userPageList[${index}].moreBtns`]:!this.data.userPageList[index].moreBtns
+    })
+  }
  })

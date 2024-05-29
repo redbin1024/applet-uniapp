@@ -8,9 +8,12 @@
     * 页面的初始数据
     */
    data: {
-    listTab:['全部','产后康复','护理服务','月子膳食','测黄疸','手工活动'],
+    tabindex:0,
+    listTab:[],
      userPageList:[],
-     roomFeedbackList:[]
+     roomFeedbackList:[],
+     userId:'',
+     taskNodeId:''
    },
  
    /**
@@ -25,6 +28,12 @@
       eventTime:newDateTime
      }
      point.basePoint(data)
+     this.getCustomerServiceNode(options.userId)
+     this.feedPostUserPage(options.userId) 
+     this.roomFeedbackList(options.userId)
+     this.setData({
+      userId:options.userId
+     })
    },
  
    /**
@@ -38,8 +47,7 @@
     * 生命周期函数--监听页面显示
     */
    onShow() {
-  this.feedPostUserPage()
-  this.roomFeedbackList()
+ 
    },
  
    /**
@@ -82,11 +90,12 @@
  
    },
 
-   feedPostUserPage(){//查询指定用户朋友圈列表
+   feedPostUserPage(userId){//查询指定用户朋友圈列表
      let left=this
      let data={
        pageSize:1000,
        pageNum:1,
+       userId:userId
      }
      if(left.data.date){
        data.date=left.data.date
@@ -108,12 +117,12 @@
          }
      })
    } ,
-   roomFeedbackList(){//查询指定用户评价列表
+   roomFeedbackList(userId){//查询指定用户评价列表
      let left=this
      let data={
        pageSize:1000,
        pageNum:1,
-      //  userId:left.data.userId,
+       userId:userId
      }
      axios.get(api.roomFeedbackList,data).then(res => {
          if(res.data.code==200){
@@ -138,7 +147,7 @@
      }
      axios.get(api.feedPostLikes,data).then(res => {
          if(res.data.code==200){
-           left.feedPostUserPage()
+           left.feedPostUserPage(left.data.userId)
          }else{
            wx.showToast({
              title:  res.data.msg,
@@ -156,7 +165,7 @@
      }
      axios.get(api.feedPostFavorite,data).then(res => {
          if(res.data.code==200){
-           left.feedPostUserPage()
+           left.feedPostUserPage(left.data.userId)
          }else{
            wx.showToast({
              title:  res.data.msg,
@@ -204,4 +213,44 @@
       url: '/pages/newMomDetails/newMomDetails',
     })
   },
+  getCustomerServiceNode(userId){
+    let left=this
+     let data={
+      userId:userId,
+     }
+     axios.get(api.getCustomerServiceNode,data).then(res => {
+         if(res.data.code==200){
+           let listTab=[
+             {
+              nodeName:'全部',
+              taskNodeId:''
+             }
+           ]
+           res.data.data.forEach(item=>{
+            listTab.push({
+              taskNodeId:item.taskNodeId,
+              nodeName:item.nodeName
+            })
+           })
+           left.setData({
+            listTab:listTab
+           })
+         }else{
+           wx.showToast({
+             title:  res.data.msg,
+             icon: 'none',
+             duration: 2000//持续的时间
+           })
+         }
+     })
+  },
+  tab(e){
+    let index = e.currentTarget.dataset.index
+    let taskNodeId = e.currentTarget.dataset.tasknodeid
+    this.setData({
+      tabindex:index,
+      taskNodeId:taskNodeId
+    })
+    this.feedPostUserPage(this.data.userId)
+  }
  })

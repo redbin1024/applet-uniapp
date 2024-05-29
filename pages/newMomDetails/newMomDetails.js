@@ -7,14 +7,14 @@ Page({
    * 页面的初始数据
    */
   data: {
-    userPageList:[]
+    userPageList:''
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-     this.feedPostUserPage()
+     this.feedPostUserPage(options.postId)
   },
 
   /**
@@ -65,19 +65,12 @@ Page({
   onShareAppMessage() {
 
   },
-  feedPostUserPage(){//查询指定用户朋友圈列表
+  feedPostUserPage(postId){//查询指定用户朋友圈列表
     let left=this
 		let data={
-      pageSize:1000,
-      pageNum:1,
+      postId:postId,
     }
-    // if(left.data.date){
-    //   data.date=left.data.date
-    // }
-    // if(left.data.taskNodeId){
-    //   data.taskNodeId=left.data.taskNodeId
-    // }
-		axios.get(api.customerServiceStep,data).then(res => {
+		axios.get(api.feedPostInfo,data).then(res => {
 				if(res.data.code==200){
 				  left.setData({
 						userPageList:res.data.data,

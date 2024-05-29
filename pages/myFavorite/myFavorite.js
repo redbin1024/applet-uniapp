@@ -125,8 +125,8 @@ Page({
     pageView(){//分页查询我收藏页面&界面列表
       let left=this
       let data={
-        pageSize:1,
-        pageNum:1000
+        pageSize:1000,
+        pageNum:1
       }
       axios.get(api.pageView,data).then(res => {
           if(res.data.code==200){
@@ -145,8 +145,8 @@ Page({
     favoritePage(){//查询当前用户收藏的朋友圈动态
       let left=this
       let data={
-        pageSize:1,
-        pageNum:1000
+        pageSize:1000,
+        pageNum:1
       }
       axios.get(api.favoritePage,data).then(res => {
           if(res.data.code==200){
@@ -165,8 +165,8 @@ Page({
     pageTopic(){//分页查询我收藏的话题列表
       let left=this
       let data={
-        pageSize:1,
-        pageNum:1000
+        pageSize:1000,
+        pageNum:1
       }
       axios.get(api.pageTopic,data).then(res => {
           if(res.data.code==200){
@@ -185,8 +185,8 @@ Page({
     pagePost(){//分页查询我收藏宝妈社区动态列表
       let left=this
       let data={
-        pageSize:1,
-        pageNum:1000
+        pageSize:1000,
+        pageNum:1
       }
       axios.get(api.pagePost,data).then(res => {
           if(res.data.code==200){

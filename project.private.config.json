@@ -1862,6 +1862,13 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packageA/pages/newMotherSpeak/newMotherSpeak",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

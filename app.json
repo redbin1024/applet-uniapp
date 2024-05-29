@@ -118,15 +118,15 @@
         "selectedIconPath": "images/tabbar/Frame 722@3x (3).png"
       },
       {
-        "pagePath": "packageA/pages/motherSpeak/motherSpeak",
-        "text": "宝妈社区",
+      "pagePath": "packageA/pages/newMotherSpeak/newMotherSpeak",
         "iconPath": "images/tabbar/说事规则 1@3x.png",
+        "text": "宝妈社区",
         "selectedIconPath": "images/tabbar/说事规则 1@3x (1).png"
       },
       {
         "pagePath": "packageA/pages/dynamic/dynamic",
-        "text": "会所动态",
         "iconPath": "images/tabbar/Frame 722@3x (1).png",
+        "text": "会所动态",
         "selectedIconPath": "images/tabbar/Frame 722@3x (4).png"
       },
       {

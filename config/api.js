@@ -118,4 +118,5 @@ module.exports = {
    customerList: baseUrl + 'mp/customer_service_step/get_customer_list',// 获取当前服务人员可用的客户列表
    customerTasks: baseUrl + 'mp/customer_service_step/get_customer_tasks',// 查询指定客户的待完成任务节点
    getstepnodeList: baseUrl + 'mp/customer_service_step/get_step_node_list',// 获取所有节点
+   getCustomerServiceNode: baseUrl + 'mp/customer_service_step/get_customer_service_node',// 获取所有节点
   }

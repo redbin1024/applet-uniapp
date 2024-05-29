@@ -19,8 +19,8 @@
 		<view class="tag">
 			标签:
 		</view>
-		<view wx:for="{{listTab}}" wx:key="index" class="tabList1">
-			 {{item}}
+		<view wx:for="{{listTab}}" wx:key="index" class="{{tabindex==index?'activeTab':'tabList1'}}" bindtap="tab" data-index="{{index}}" data-tasknodeid="{{item.taskNodeId}}">
+			 {{item.nodeName}}
 		</view>
 	</view>
 			<view class="preciousMother" wx:for="{{userPageList}}" wx:key="index">

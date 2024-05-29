@@ -395,7 +395,7 @@
 						</view>
 					</view>
 				</view>
-				<view class="packageContent" wx:for="{{packagePageList}}" wx:key="index" wx:for-item="item">
+				<view class="packageContent" wx:for="{{packagePageList}}" wx:key="index" wx:for-item="item" bindtap="comboDetails" data-packageid="{{item.packageId}}">
 					<view class="packageLeft">
 						<view class="packageLeftImg">
 							<image src="{{item.photos}}"></image>
@@ -469,7 +469,7 @@
 					</view>
 				</view>
 				<view class="food">
-					<view class="food1" wx:for="{{mealList}}" wx:key="index" bindtap="monthlyDiet">
+					<view class="food1" wx:for="{{mealList}}" wx:key="index" bindtap="monthlyDiet" wx:if="{{index==0||index==4||index==8||index==12}}">
 						<view>
 							<image src="{{item.photos[0]}}" mode="" style="width: 200rpx;height: 200rpx;border-radius: 40rpx;" />
 						</view>

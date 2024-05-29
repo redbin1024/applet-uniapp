@@ -97,10 +97,10 @@ Page({
 					method: 'POST',
 					data: {
 						code: res.code,
-						appid: 'wx69ea94f1b7b242c8',
+						appid: 'wxcbd36d16be9ffd61',
 						clientId: '428a8310cd442757ae699df5d894f051',
 						grantType: 'xcx',
-						tenantId: '000000'
+						tenantId: '194338'
 					},
 					success: (response) => {
 						if(response.data.code==202){
@@ -515,7 +515,7 @@ Page({
 	},
 	motherSpeak(){//宝妈动态
 		wx.switchTab({
-			url: '/packageA/pages/motherSpeak/motherSpeak',
+			url: '/packageA/pages/newMotherSpeak/newMotherSpeak',
 		})
 	},
 	discountPackage(){//优惠套餐
@@ -551,9 +551,13 @@ Page({
 	},
 	dynamicDetails(e){//商家动态详情
 		let postId=e.currentTarget.dataset.postid
-		wx.navigateTo({
-			url: '/pages/dynamicDetails/dynamicDetails?postId='+postId,
+		// wx.navigateTo({
+		// 	url: '/pages/dynamicDetails/dynamicDetails?postId='+postId,
+		// })
+		wx.switchTab({
+			url: '/packageA/pages/newMotherSpeak/newMotherSpeak',
 		})
+		
 	},
  pregnancyAssistant(){//孕期助手
 		wx.navigateTo({

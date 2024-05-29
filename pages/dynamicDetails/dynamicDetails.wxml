@@ -6,7 +6,7 @@
 			</view>
 			<view class="dynamicTitle1">
 				<view class="dynamicTitle1_1">
-					{{feedPostInfoList.clubName}}
+					{{feedPostInfoList.nickname}}
 				</view>
 				<view class="dynamicTitle1_2">
 					{{feedPostInfoList.content}}
