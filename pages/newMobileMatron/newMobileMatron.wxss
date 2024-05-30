@@ -206,9 +206,6 @@
   background: -o-linear-gradient(top, #FFE4E8 0%, #FFF6DF 100%);
 	background: -ms-linear-gradient(top, #FFE4E8 0%, #FFF6DF 100%);
 	padding: 16rpx 20rpx;
-	font-size: 36rpx;
-	font-weight: bold;
-	color: #b37130;
 	border-top-left-radius: 20rpx;
 	border-top-right-radius: 20rpx;
 }
@@ -225,7 +222,7 @@
 	color: #333333;
 	font-size: 22rpx;
 	display: flex;
-	align-items: flex-end;
+	align-items: center;
 }
 .signingGift2_2{
 	background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #FFD9DF), color-stop(100%, #FFF5D8));
@@ -312,9 +309,14 @@
 	align-items: center;
 }
 .next1_1{
+	width: 100%;
 	margin-left: 12rpx;
 	color: #333333;
 	font-size: 28rpx;
+	overflow: hidden;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 1;
 }
 .next{
 	background: #F4F6FF;
@@ -323,8 +325,16 @@
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-  margin-top: 30rpx;
+	margin-top:10rpx;
 }
+.next2{
+	width: 20%;
+}
+.next3{
+	display: flex;
+	justify-content: space-between;
+}
+
 
 .image-text{
 	display: flex;
@@ -442,12 +452,17 @@
 
 .prices{
 	display: flex;
+	align-items: center;
 	color: #333333;
 	font-size: 22rpx;
 }
 .prices1{
 	color: #FF9900;
-	font-size: 22rpx;
+	font-size: 32rpx;
+	font-weight: Medium;
+}
+.description{
+	font-size: 28rpx;
 }
 .rule{
 	width: 2rpx;
@@ -469,4 +484,11 @@
 }
 .detail-banner-img{
 	
+}
+.roomComments{
+	color: #AAAAAA;
+	font-size: 28rpx;
+	font-weight: Medium;
+	text-align: center;
+	padding: 60rpx 0;
 }

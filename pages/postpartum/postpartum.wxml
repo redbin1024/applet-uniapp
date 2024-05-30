@@ -21,7 +21,7 @@
 			</view>
 			<view class="tagImg">
 				<view class="roomImg" wx:for="{{suiteList}}" wx:key="index">
-					<image src="{{item.displayPhotos[0]}}" mode="" style="width: 320rpx;height: 320rpx;" />
+					<image src="{{item.displayPhotos[0]}}" mode="" style="width: 320rpx;height: 320rpx;border-radius: 10rpx;" />
 					<view class="roomName">
 						<view class="roomName1">
 							{{item.projectName}}

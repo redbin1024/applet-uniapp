@@ -36,6 +36,20 @@
 	font-size: 28rpx;
 	color: #333333;
 }
+.beyond{
+	margin-top: 4rpx;
+	font-size: 28rpx;
+	color: #333333;
+	overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+}
+
+.packUp{
+	color: #4D669B;
+	font-size: 30rpx;
+}
 .dynamicTitle1_3{
 	margin-top: 12px;
 	display: flex;

@@ -37,7 +37,7 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+    this.postPage()//分页查询会所动态列表
   },
 
   /**
@@ -51,7 +51,6 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-    this.postPage()//分页查询会所动态列表
   },
 
   /**
@@ -148,9 +147,21 @@ Page({
 		}
 		axios.get(api.postPage,data).then(res => {
 				if(res.data.code==200){
+          let data=res.data.rows
+          data.forEach(item=>{
+            if(item.content.length>100){
+              item.packUpShow=false
+              item.moreBtns=true
+              item.moreBtn=true
+            }else{
+              item.packUpShow=false
+            item.moreBtns=false
+            item.moreBtn=false
+            }
+          })
 				  left.setData({
-            postPageList:res.data.rows,
-					})
+            postPageList:data
+          })
 				}else{
 					wx.showToast({
 						title:  res.data.msg,
@@ -178,4 +189,11 @@ Page({
       // 当前显示的资源序号
     })
   },
+  packUp(e){//收起全文
+    let index=e.currentTarget.dataset.index
+    this.setData({
+      [`postPageList[${index}].packUpShow`]:!this.data.postPageList[index].packUpShow,
+      [`postPageList[${index}].moreBtns`]:!this.data.postPageList[index].moreBtns
+    })
+  }
 })

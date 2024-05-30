@@ -59,9 +59,14 @@
 				<view class="discuss2">
 					{{item.content}}
 				</view>
-				<view class="discuss3">
-					<image src="{{res}}" mode="" class="discuss3_1" wx:for="{{item.contentPhotos}}" wx:for-item="res" wx:for-index="i" wx:key="i"/>
+				<view class="discuss3_1"  wx:if="{{item.videos}}">
+					<video auto-pause-if-open-native="true" src="{{item.videos[0]}}" class="discuss3_1_1"  bindtap="preview" data-src="{{item.videos[0]}}" data-index="0"/>
 				</view>
+				<view class="motherImgs" wx:if="{{!item.videos}}">
+				<view class="discuss3 {{item.contentPhotos.length==1||item.contentPhotos.length==2||item.contentPhotos.length==4?'one':item.contentPhotos.length>=3?'three':''}}" wx:for="{{item.contentPhotos}}" wx:for-item="res" wx:for-index="i" wx:key="i">
+					<image src="{{res}}" mode="" bindtap="" bindtap="previewImage" data-src="{{res}}" data-url="{{item.contentPhotos}}"/>
+				</view>
+			</view>
 			</view>
 			<view class="discuss4">
 			</view>

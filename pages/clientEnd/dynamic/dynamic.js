@@ -140,6 +140,15 @@ Page({
         let data=res.data.rows
         data.forEach(item => {
           item.show=false
+          if(item.content.length>100){
+            item.packUpShow=false
+            item.moreBtns=true
+            item.moreBtn=true
+          }else{
+            item.packUpShow=false
+          item.moreBtns=false
+          item.moreBtn=false
+          }
         });
         left.setData({
           listData:data
@@ -305,4 +314,11 @@ Page({
       // 当前显示的资源序号
     })
   },
+  packUp(e){//收起全文
+    let index=e.currentTarget.dataset.index
+    this.setData({
+      [`listData[${index}].packUpShow`]:!this.data.listData[index].packUpShow,
+      [`listData[${index}].moreBtns`]:!this.data.listData[index].moreBtns
+    })
+  }
 })

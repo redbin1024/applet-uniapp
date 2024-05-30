@@ -1,6 +1,5 @@
 {
   "usingComponents": {
-    "base":"../../../components/base/base",
     "newBottom":"../../components/newBottom/newBottom",
     "popUpWindows":"../../components/popUpWindows/popUpWindows"
   },

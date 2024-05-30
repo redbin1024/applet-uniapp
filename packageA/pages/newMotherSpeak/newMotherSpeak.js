@@ -105,11 +105,11 @@
     * 生命周期函数--监听页面显示
     */
    onShow() {
-     if(this.data.tabIndex==2){
-       // this.hotList()
-       // this.communityRecord()
-       this.arriveUserList()
-     }
+    //  if(this.data.tabIndex==2){
+    //    // this.hotList()
+    //    // this.communityRecord()
+    //    this.arriveUserList()
+    //  }
    },
  
    /**
@@ -246,7 +246,7 @@
      userIndex:index,
      userId:userId,
      taskNodeId:'',
-     tagIndex:0,
+     tagIndex:-1,
      dayIndex:0
     })
    //  this.dayList()
@@ -354,7 +354,7 @@
      if(left.data.date){
       data.date=left.data.date
      }else{
-      data.date=left.data.dayList[0].date
+      data.date=left.data.dayList.length>0?left.data.dayList[0].date:''
      }
      if(left.data.taskNodeId){
        data.taskNodeId=left.data.taskNodeId
@@ -363,14 +363,20 @@
          if(res.data.code==200){
            let data=res.data.data
            data.forEach(item=>{
-             item.packUpShow=false
-             item.moreBtns=false
-             item.moreBtn=false
-           })
+            if(item.content.length>115){
+              item.packUpShow=false
+              item.moreBtns=true
+              item.moreBtn=true
+            }else{
+            item.packUpShow=false
+            item.moreBtns=false
+            item.moreBtn=false
+            }
+          })
            left.setData({
              userPageList:data,
            })
-           left.getTextHeight()
+          //  left.getTextHeight()
          }else{
            wx.showToast({
              title:  res.data.msg,
@@ -512,8 +518,8 @@
            });
            left.setData({
              dayList:listTab,
-             taskNodeId:listTab[0].stepList[0].taskNodeId,
-             date:listTab[0].date
+             taskNodeId:listTab.length>0?listTab[0].stepList[0].taskNodeId:'',
+             date:listTab.length>0?listTab[0].date:''
              // date:res.data.data[0].date
            })
            left.feedPostUserPage()
@@ -544,6 +550,7 @@
        current: index
        // 当前显示的资源序号
      })
+     return
    },
    getTextHeight() {
       let left=this

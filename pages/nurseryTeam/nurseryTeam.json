@@ -1,6 +1,6 @@
 {
   "usingComponents": {
-    "bottom":"../../components/bottom/bottom"
+    "bottom":"../../components/newBottom/newBottom"
   },
   "navigationBarTitleText": "护理团队"
 }

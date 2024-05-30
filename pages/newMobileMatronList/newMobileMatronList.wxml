@@ -1,6 +1,8 @@
 <view class="main">
 	<view class="mains" wx:for="{{mobileNannyPage}}" wx:key="index">
-		<image src="{{item.nursePhotoUrl}}" mode="" style="width: 702rpx;height: 702rpx;border-top-left-radius: 20rpx;border-top-right-radius: 20rpx;"/>
+	<view  style="width: 702rpx;height: 702rpx">
+	<image src="{{item.nursePhotoUrl}}" mode="" style="width: 100%;height: 100%;border-top-left-radius: 20rpx;border-top-right-radius: 20rpx;"/>
+	</view>
 	   <view class="coment">
 			 <view class="title">{{ittem.packageName}}</view>
 			 <text class="title1">简介：</text><text class="title2">{{item.nurseProfile}}</text>

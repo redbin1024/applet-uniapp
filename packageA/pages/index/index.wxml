@@ -343,7 +343,7 @@
 						</view>
 					</view>
 				</view>
-				<view class="dynamicTitle_4">
+				<view class="dynamicTitle_4" bindtap="dynamicDetails" data-postid="{{postPageList.postId}}">
 					{{postPageList.content}} </view>
 				<!--视频 -->
 				<view class="img_box" wx:if="{{postPageList.videos}}">

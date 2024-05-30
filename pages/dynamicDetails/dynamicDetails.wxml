@@ -8,10 +8,10 @@
 				<view class="dynamicTitle1_1">
 					{{feedPostInfoList.nickname}}
 				</view>
-				<view class="dynamicTitle1_2">
+				<view class="{{moreBtns?'beyond':'dynamicTitle1_2'}}">
 					{{feedPostInfoList.content}}
 				</view>
-			
+				<view class="packUp" wx:if="{{moreBtn}}" bindtap="packUp" >{{packUpShow?'收回':'展开'}}</view>
 							<!--视频 -->
 <view class="img_box" wx:if="{{feedPostInfoList.videos}}">
 	<view wx:for="{{feedPostInfoList.videos}}" wx:for-item="res" wx:key="index" class="videos">

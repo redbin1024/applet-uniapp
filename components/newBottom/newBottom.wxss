@@ -26,6 +26,6 @@
 }
 .consultTitle{
 	margin-left: 10rpx;
-	color: #F84343;
+	color: #ffffff;
 	font-size: 28rpx;
 }

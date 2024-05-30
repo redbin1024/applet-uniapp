@@ -176,7 +176,7 @@ suiteInfo(suiteId){//查询优惠套餐列表
 reviewList(){//查询商家总体评价列表
   let left=this
   let data={
-    pageSize:2,
+    pageSize:3,
     pageNum:1,
     reviewType:'room'
   }

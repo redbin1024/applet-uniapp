@@ -37,7 +37,6 @@
 .roll {
 	display: flex;
 	padding: 0rpx 24rpx;
-	overflow-x: hidden;
 }
 
 .motherImg {
@@ -410,6 +409,9 @@
 	padding: 0rpx 24rpx;
 	overflow-x: auto;
 }
+::-webkit-scrollbar{
+	display: none;
+}
 
 .rollImg {
 	width: 120rpx;
@@ -451,7 +453,7 @@
 
 .tab-item {
 	display: inline-block;
-	padding: 12rpx 30rpx;
+	padding: 10rpx 40rpx;
 	border-radius: 66rpx;
 	color: #7E6DFC;
 	font-size: 32rpx;
@@ -461,7 +463,7 @@
 }
 
 .border-triangle-bottom {
-	padding: 12rpx 30rpx;
+	padding: 10rpx 40rpx;
 	position: relative;
 	border-radius: 1px;
 	border-radius: 66rpx;
@@ -473,7 +475,7 @@
 
 .tab-item1 {
 	display: inline-block;
-	padding: 10rpx 20rpx;
+	padding: 8rpx 20rpx;
 	border-radius: 10rpx;
 	color: #777777;
 	font-size: 28rpx;
@@ -482,7 +484,7 @@
 }
 
 .border-triangle-bottom1 {
-	padding: 10rpx 20rpx;
+	padding: 8rpx 20rpx;
 	position: relative;
 	border-radius: 1px;
 	border-radius: 10rpx;
@@ -768,13 +770,23 @@
 	position: relative;
 	margin-left: 16rpx;
 }
+.moms{
+	display: flex;
+}
 .mom{
 	padding: 2rpx 12rpx;
 	color: #fff;
 	background: #7E6DFC;
-	border-radius: 4rpx;
+	border-top-left-radius: 4rpx;
+	border-bottom-left-radius: 4rpx;
 	font-size: 24rpx;
 	margin-left: 10rpx;
+}
+.lengthStay{
+	color: #7E6DFC;
+	font-size: 24rpx;
+	border: 1rpx solid #7E6DFC;
+	padding:3rpx 10rpx;
 }
 .head1_3 {
 	background: #FFEECC;

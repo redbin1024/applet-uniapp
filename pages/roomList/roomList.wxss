@@ -145,7 +145,7 @@ font-weight: bold;
 	background: #000000;
 	width:100%;
 	opacity: 0.7;
-	bottom: 10rpx;
+	bottom: 7rpx;
 	border-radius: 10rpx;
 	height: 66rpx;
 }

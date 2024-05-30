@@ -23,8 +23,10 @@
 							<view class="head1_3">{{item.staffPost}}</view>
 						</view>
 					</view>
-					<view class="dynamicTitle1_2">
+					<view class="{{item.moreBtns?'beyond':'dynamicTitle1_2'}}" >
 {{item.content}}					</view>
+<view class="packUp" wx:if="{{item.moreBtn}}" bindtap="packUp" data-index="{{index}}">{{item.packUpShow?'收回':'展开'}}</view>
+
 		<!--视频 -->
 <view class="img_box" wx:if="{{item.videos}}">
 	<view wx:for="{{item.videos}}" wx:for-item="res" wx:key="index" class="videos">

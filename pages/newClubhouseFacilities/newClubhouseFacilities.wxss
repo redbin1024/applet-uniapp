@@ -88,7 +88,7 @@
 	left: 16rpx;
 }
 
-.btn{
+/* .btn{
 	position: fixed;
 	bottom: 0;
 	display: flex;
@@ -116,7 +116,7 @@
 	text-align: center;
 	color: #333333;
 	font-size: 24rpx;
-}
+} */
 .blank{
 	height: 200rpx;
 }

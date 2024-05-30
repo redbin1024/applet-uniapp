@@ -83,11 +83,11 @@
    <view class="main2"> 
 	 <view class="signingGift">
 		<view class="signingGift1">
-			签约礼
+			<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/05/30/78b4e690b3fe43d3aededb607e4d8364png" mode="" style="width: 120rpx;height: 35rpx;"/>
 		</view>
 		<view class="signingGift2" wx:if="{{!infoList.contractGift.description&&!infoList.isExistContractGift}}">
-		   <view class="signingGift2_1_2">
-				敬请期待...
+		   <view >
+				<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/05/30/8c0c27c7bbdc45e791aab27f90661ad6png" mode="" style="width: 160rpx;height: 35rpx;"/>
 			 </view>
 			 <view class="signingGift2_2_1">
 				立即领取
@@ -105,7 +105,7 @@
 			 </view>
 			 <view class="rule">
 			 </view>
-			 <view>
+			 <view class="description">
 				{{infoList.contractGift.description}}
 			 </view>
 			 </view>
@@ -181,18 +181,23 @@
 			 <view class="head2">
 			 </view>
 		</view>
-		<view class="next" wx:for="{{questionList}}" wx:key="index">
-		<view class="next1">
-			<image src="../../images/icon/Group 48098705@2x.png" mode="" style="width: 40rpx;height: 40rpx;"/>
-			<view class="next1_1">
-				{{item.questionText}}
+		<view class="roomComments" wx:if="{{questionList.length==0}}">
+			暂无数据
+		</view>
+		<view class="next" wx:for="{{questionList}}" wx:key="index" wx:if="{{questionList.length>0}}">
+			<button show-message-card='true' open-type="contact" send-message-title='{{item.questionText}}' open-type="contact" session-from='{{item.questionText}}' bindcontact="handleContact" style="width: 100%; background: #F4F6FF;padding: 0 0;text-align: right;">
+			<view class="next3">
+			<view class="next1">
+				<image src="../../images/icon/Group 48098705@2x.png" mode="" style="width: 40rpx;height: 40rpx;" />
+				<view class="next1_1">
+					{{item.questionText}}
+				</view>
+			</view>
+			<view class="next2">
+					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png" mode="" style="width: 12rpx;height: 18rpx;" />
 			</view>
 		</view>
-		<view>
-			<button show-message-card='true' open-type="contact" send-message-title='{{item.questionText}}' open-type="contact"  session-from='{{item.questionText}}' bindcontact="handleContact" style="background: #F4F6FF;padding: 0 0;text-align: right;">
-			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png" mode="" style="width: 8rpx;height: 18rpx;"/>
-		</button>
-		</view>
+	</button>
 		</view>
 	 </view>
 	 <view class="main2"> 
@@ -206,7 +211,7 @@
 		</view>
 	</view>
 	<view>
-		<image src="{{item}}" mode="" style="width:100%;height: 750rpx;margin-top: 20rpx;" wx:for="{{infoList.description}}" wx:key="index"/>
+		<image src="{{item}}" mode="" style="width:100%;margin-top: 20rpx;" wx:for="{{infoList.description}}" wx:key="index"/>
 	</view>
 	 </view>
 	 <view class="main2"> 
@@ -246,24 +251,4 @@
 		
 	</view>
 	<newBottom></newBottom>
-	<popUpWindows wx:if="{{signingShow}}"></popUpWindows>
-	<!-- <view class="btn">
-		<view class="btn1">
-			<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/450fd9c0bcad41eda68a19ab5228078bpng" mode="" style="width: 32rpx;height: 32rpx;"/>
-			<view>
-				预约到店
-			</view>
-		</view>
-		<view  class="btn1" bindtap="phoneCall">
-			<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/d75dc1e024ab4db7a429baf7b916066bpng" mode="" style="width: 32rpx;height: 32rpx;"/>
-			<view>
-				电话联系
-			</view>
-		</view>
-		<view class="consult">
-			 <image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/6ee0a6e522fd4a76a8077e2702710f19png" mode="" style="width: 32rpx;height: 32rpx;"/>
-			 <view class="consultTitle">
-				在线咨询
-			 </view>
-		</view>
-	</view> -->
+	<!-- <popUpWindows wx:if="{{signingShow}}"></popUpWindows> -->

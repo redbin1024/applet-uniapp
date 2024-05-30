@@ -7,6 +7,9 @@ Page({
    * 页面的初始数据
    */
   data: {
+    packUpShow:false,
+    moreBtns:false,
+    moreBtn:false,
     feedPostInfoList:'',
     isHeightMode:false,
     height:'',
@@ -141,6 +144,12 @@ Page({
 		}
 		axios.get(api.feedPostInfo,data).then(res => {
 				if(res.data.code==200){
+          if (res.data.data.content.length>100) {
+             left.setData({
+              moreBtns:true,
+              moreBtn:true
+             })
+          }
 				  left.setData({
             feedPostInfoList:res.data.data,
 					})
@@ -171,4 +180,10 @@ Page({
       // 当前显示的资源序号
     })
   },
+  packUp(e){//收起全文
+    this.setData({
+      packUpShow:!this.data.packUpShow,
+      moreBtns:!this.data.moreBtns
+    })
+  }
 })

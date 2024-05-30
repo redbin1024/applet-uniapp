@@ -6,11 +6,12 @@
 			</view>
 			<view class="dynamicTitle1">
 				<view class="dynamicTitle1_1">
-					{{item.clubName}}
+					{{item.nickname}}
 				</view>
-				<view class="dynamicTitle1_2" bindtap="details" data-postid="{{item.postId}}">
+				<view class="{{item.moreBtns?'beyond':'dynamicTitle1_2'}}" bindtap="details" data-postid="{{item.postId}}">
 					{{item.content}}
 				</view>
+				<view class="packUp" wx:if="{{item.moreBtn}}" bindtap="packUp" data-index="{{index}}">{{item.packUpShow?'收回':'展开'}}</view>
 				<!--视频 -->
 				<view class="img_box" wx:if="{{item.videos}}">
 					<view wx:for="{{item.videos}}" wx:for-item="res" wx:key="index" class="videos">

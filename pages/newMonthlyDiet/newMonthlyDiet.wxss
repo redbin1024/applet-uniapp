@@ -184,6 +184,7 @@
 	font-size: 32rpx;
 	width: 50%;
 	overflow: hidden;
+	font-weight: Medium;
 }
 .priceBtn{
 	border-radius: 54rpx;
@@ -265,9 +266,14 @@
 	align-items: center;
 }
 .next1_1{
+	width: 100%;
 	margin-left: 12rpx;
 	color: #333333;
 	font-size: 28rpx;
+	overflow: hidden;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 1;
 }
 .next{
 	background: #F4F6FF;
@@ -276,14 +282,21 @@
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-  margin-bottom: 20rpx;
+	margin-top:10rpx;
+}
+.next2{
+	width: 20%;
+}
+.next3{
+	display: flex;
+	justify-content: space-between;
 }
 #heads{
 	margin-bottom: 20rpx;
 }
 
 
-.btn{
+/* .btn{
 	position: fixed;
 	bottom: 0;
 	display: flex;
@@ -311,11 +324,18 @@
 	text-align: center;
 	color: #333333;
 	font-size: 24rpx;
-}
+} */
 .blank{
 	height: 150rpx;
 }
 
 .detail-banner-img{
 	width:100%;height: 342rpx;
+}
+.roomComments{
+	color: #AAAAAA;
+	font-size: 28rpx;
+	font-weight: Medium;
+	text-align: center;
+	padding: 60rpx 0;
 }
