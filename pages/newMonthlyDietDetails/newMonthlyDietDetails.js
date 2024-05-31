@@ -213,7 +213,7 @@ questionList(){//查询问题列表
   let data={
     pageSize:1000,
     pageNum:1,
-    category:'meal_package'
+    category:'meal'
   }
         axios.get(api.questionList,data).then(res => {
             if(res.data.code==200){

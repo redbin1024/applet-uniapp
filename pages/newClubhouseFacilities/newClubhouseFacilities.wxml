@@ -79,7 +79,9 @@
 		</view>
 		<view class="recommend">
 			<view class="recommend1" wx:for="{{recoveryList}}" wx:key="index" bindtap="nextDetails" data-suiteid="{{item.suiteId}}">
-			<image src="{{item.suitePhotos[0]}}" mode="" style="width: 340rpx;height: 340rpx;border-top-left-radius: 10rpx;border-top-right-radius: 10rpx;"/>
+			<view style="width: 340rpx;height: 340rpx;">
+			<image src="{{item.suitePhotos[0]}}" mode="" style="width: 100%;height: 100%;border-top-left-radius: 10rpx;border-top-right-radius: 10rpx;"/>
+			</view>
 			<view class="recommend1_1">
 				<view class="recommend2">{{item.roomName}}</view>
 				<view class="tag2_1">
@@ -104,9 +106,9 @@
 		</view>
 	 </view>
 	</view>	
-	<view class="blank">
+	<!-- <view class="blank">
 		
-	</view>
+	</view> -->
 	<!-- <view class="btn">
 		<view class="btn1">
 			<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/450fd9c0bcad41eda68a19ab5228078bpng" mode="" style="width: 32rpx;height: 32rpx;"/>
@@ -127,4 +129,4 @@
 			 </view>
 		</view>
 	</view> -->
-	<newBottom></newBottom>
+	<!-- <newBottom></newBottom> -->

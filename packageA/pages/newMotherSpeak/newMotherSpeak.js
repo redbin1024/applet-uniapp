@@ -8,6 +8,16 @@
     * 页面的初始数据
     */
    data: {
+     tabLists:[
+       {
+         name:'宝妈动态',
+         index:2
+       },
+       {
+        name:'热门话题',
+        index:1
+      }
+     ],
     moreBtns:false,
     packUp:false,
     moreBtn:false,
@@ -167,18 +177,32 @@
        url: '/pages/community/community',
      })
    },
-   tabLeft(){
-     this.setData({
-       tabIndex:1
-     })
-     this.hotList()
-     this.communityRecord()
-   },
-   tabRight(){
-     this.setData({
-       tabIndex:2
-     })
-     this.arriveUserList()
+  //  tabLeft(){
+  //    this.setData({
+  //      tabIndex:1
+  //    })
+  //    this.hotList()
+  //    this.communityRecord()
+  //  },
+  //  tabRight(){
+  //    this.setData({
+  //      tabIndex:2
+  //    })
+  //    this.arriveUserList()
+  //  },
+   titleClick(e){
+       let index=e.currentTarget.dataset.index
+       if(index==1){
+        this.hotList()
+        this.communityRecord()
+       }
+       if(index==2){
+        this.hotList()
+        this.arriveUserList()
+       }
+       this.setData({
+        tabIndex:index
+      })
    },
    communityRecord(){//查询宝妈社区动态列表
      let left=this

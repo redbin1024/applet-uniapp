@@ -21,19 +21,8 @@
 				<!-- 图片 -->
 				<view class="img_box" wx:if="{{!item.videos}}">
 					<view class="{{item.contentPhotos.length > 1 ? 'many_img' : ''}}">
-						<!-- 遍历 -->
-						<!-- 在这里判断图片的数量是单站还是四张，分别给不同样式，来实现，一排是两张还是三张 -->
-						<view wx:for="{{item.contentPhotos}}" wx:for-item="res" wx:key="index" class="img_item {{item.contentPhotos.length == 1||item.contentPhotos.length == 2 ? 'many' : item.contentPhotos.length>=3 ? 'four' :''}}">
-							<!-- 如果只有一张图片 bindload="oneImageLoad" 获取图片宽高，并计算宽高比，来判断图片的 mode 是 widthFix 还是 heightFix -->
-							<!-- <view class="video_box" wx:if="{{item.type == 2}}" style="width: {{width}}rpx;height: {{height}}rpx;">
-									<view class="video_marks" catchtap="previewImage" data-index="{{index}}" data-sources="{{item.contentPhotos}}"></view>
-									<video class="video" src="{{res}}" bindloadedmetadata="videometa" controls="{{false}}"></video>
-								</view> -->
-							<!-- <block wx:else> -->
-							<!-- <image wx:if="{{item.contentPhotos.length == 1}}" class="img1" data-url="{{item.contentPhotos}}" data-src="{{res}}" bindtap="previewImage" bindload="oneImageLoad" src="{{res}}" data-sources="{{item.contentPhotos}}" data-index="{{index}}"></image> -->
-							<!-- 多张图片 一律使用 aspectFill 并固定宽高 -->
+						<view wx:for="{{item.contentPhotos}}" wx:for-item="res" wx:key="index" class="img_item {{item.contentPhotos.length == 1||item.contentPhotos.length == 2||item.contentPhotos.length == 4 ? 'many' : item.contentPhotos.length>=3 ? 'four' :''}}">
 							<image class="img" src="{{res}}" bindtap="previewImage" data-url="{{item.contentPhotos}}" data-src="{{res}}" data-sources="{{item.contentPhotos}}" data-index="{{index}}" mode="aspectFill"></image>
-							<!-- </block> -->
 						</view>
 					</view>
 				</view>

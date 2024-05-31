@@ -1988,6 +1988,90 @@
           "query": "staffId=32",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packageA/pages/newMotherSpeak/newMotherSpeak",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/postpartum/postpartum",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newMonthlyDietDetails/newMonthlyDietDetails",
+          "query": "deliveryId=1795358995344625666&productType=null",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/roomDetails/roomDetails",
+          "query": "suiteId=32",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newMonthlyDietDetails/newMonthlyDietDetails",
+          "query": "deliveryId=1795358995344625666&productType=null",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/roomDetails/roomDetails",
+          "query": "suiteId=32",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newPackageDetails/newPackageDetails",
+          "query": "packageId=1795362698537570306",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/postpartumDetails/postpartumDetails",
+          "query": "projectId=1795385129339817985",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newMobileMatron/newMobileMatron",
+          "query": "nurseId=1795366273271566338",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newMobileMatron/newMobileMatron",
+          "query": "nurseId=1795366273271566338",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/roomDetails/roomDetails",
+          "query": "suiteId=32",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packageA/pages/newMotherSpeak/newMotherSpeak",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

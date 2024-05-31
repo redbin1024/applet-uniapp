@@ -32,8 +32,8 @@
 		</view>
 		<view class="room">
 			<view class="room1" bindtap="postpartumNext" wx:for="{{pageList}}" wx:key="index" data-projectid="{{item.projectId}}">
-				<view>
-					<image src="{{item.displayPhotos[0]}}" mode="" style="width:340rpx ;height: 340rpx;" class="roomImg" />
+				<view style="width:340rpx ;height: 340rpx;">
+					<image src="{{item.displayPhotos[0]}}" mode="" style="width:100% ;height: 100%;" class="roomImg" />
 				</view>
 				<view class="roomList">
 					<view class="roomList1">

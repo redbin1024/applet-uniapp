@@ -7,14 +7,12 @@
 				宝妈社区
 			</view>
 		</view>
-		<view class="tab">
-			<view class="{{tabIndex==2?'tabActivRight':'tabs'}}" bindtap="tabRight">
-				宝妈动态
-			</view>
-			<view class="{{tabIndex==1?'tabActivLeft':'tabs'}}" bindtap="tabLeft">
-				热门话题
-			</view>
+		<view class="contentTab">
+		<view class="{{item.index == tabIndex ? 'title-sel-selected' : 'title-sel'}}" wx:for="{{tabLists}}" wx:key="index" data-index="{{item.index}}" bindtap="titleClick">
+			{{item.name}}
+			<hr class="line-style" />
 		</view>
+	</view>
 		<view class="backContentLeft" wx:if="{{tabIndex==1}}">
 			<view class="topic" bindtap="topicDetails" wx:for="{{hotList}}" wx:key="index" data-topicid="{{item.topicId}}">
 				<view class="topic1">
@@ -175,11 +173,25 @@
 					{{item.content}}
 				</view>
 				<view class="packUp" wx:if="{{item.moreBtn}}" bindtap="packUp" data-index="{{index}}">{{item.packUpShow?'收回':'展开'}}</view>
-				<view class="motherImgs">
+				<!-- <view class="motherImgs">
 					<video src="{{item.videos[0]}}" class="discuss3_1" wx:if="{{item.videos[0]}}" bindtap="preview" data-src="{{item.videos[0]}}" data-index="0"/>
 					 <view class="img_item {{item.contentPhotos.length == 1||item.contentPhotos.length == 2? 'many' :item.contentPhotos.length == 4 ?'fours': item.contentPhotos.length>=3||item.contentPhotos.length>=5||item.contentPhotos.length>=6||item.contentPhotos.length>=7||item.contentPhotos.length>=8||item.contentPhotos.length>=9 ? 'four' :''}}" wx:for="{{item.contentPhotos}}" wx:for-item="res" wx:for-index="i" wx:key="i" bindtap="previewImage" data-src="{{res}}" data-url="{{item.contentPhotos}}">
 					<image class="motherImgsFrame1" src="{{res}}"  />
 					 </view>
+				</view> -->
+						<!--视频 -->
+						<view class="img_box" wx:if="{{item.videos[0]}}">
+					<view wx:for="{{item.videos}}" wx:for-item="res" wx:key="index" class="videos">
+						<video class="video" src="{{res}}" bindtap="preview" data-src="{{item.videos[0]}}" data-index="0" ontrols="{{false}}"></video>
+					</view>
+				</view>
+				<!-- 图片 -->
+				<view class="img_box" wx:if="{{!item.videos[0]}}">
+					<view class="{{item.contentPhotos.length > 1 ? 'many_img' : ''}}">
+						<view wx:for="{{item.contentPhotos}}" wx:for-item="res" wx:key="index" class="img_item {{item.contentPhotos.length == 1||item.contentPhotos.length == 2||item.contentPhotos.length == 4 ? 'many' : item.contentPhotos.length>=3 ? 'four' :''}}">
+							<image class="img" src="{{res}}" bindtap="previewImage" data-url="{{item.contentPhotos}}" data-src="{{res}}" data-sources="{{item.contentPhotos}}" data-index="{{index}}" mode="aspectFill"></image>
+						</view>
+					</view>
 				</view>
 				<view class="comment1">
 					<view class="comment2" wx:for="{{item.comments}}" wx:for-item="e" wx:for-index="j" wx:key="j">

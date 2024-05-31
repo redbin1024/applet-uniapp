@@ -56,8 +56,8 @@
 		</view>
 	
 	</view>
-	<view class="blank"></view>
-	<bottom></bottom>
+	<!-- <view class="blank"></view>
+	<bottom></bottom> -->
 	<!-- <view class="tag">
 		<view>
 			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/1896701e-aa88-4619-8521-8a498b5e22c5.png" mode="" style="width: 118rpx;height: 118rpx;" />

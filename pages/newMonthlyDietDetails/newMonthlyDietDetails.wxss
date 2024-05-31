@@ -310,9 +310,10 @@
 .next1{
 	display: flex;
 	align-items: center;
+	width: 90%;
 }
 .next1_1{
-	width: 100%;
+	width: 80%;
 	margin-left: 12rpx;
 	color: #333333;
 	font-size: 28rpx;
@@ -320,6 +321,7 @@
 	display: -webkit-box;
 	-webkit-box-orient: vertical;
 	-webkit-line-clamp: 1;
+	text-align: left;
 }
 .next{
 	background: #F4F6FF;

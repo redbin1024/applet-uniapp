@@ -50,7 +50,7 @@
 	height: 56rpx;
 }
 .title-sel-selected{
- color: #7E6DFC;
+ color: #FF4F61;
  font-size: 32rpx;
  display: flex;
  flex-direction: column;
@@ -58,7 +58,7 @@
  font-weight: bold;
 }
 .title-sel-selected .line-style{
- background: #7E6DFC;
+ background: #FF4F61;
  height: 6rpx;
  width: 40rpx;
  position: relative;
@@ -192,7 +192,7 @@
 	height: 56rpx;
 	text-align: center;
 	line-height: 56rpx;
-	background: #7E6DFC;
+	background: #FF4F61;
 	color: #FFFFFF;
 	font-size: 28rpx;
 }
@@ -251,7 +251,7 @@
 #head1_1{
 	width: 10rpx;
 	height: 30rpx;
-	background: #7E6DFC;
+	background: #FF4F61;
 	border-radius: 5rpx;
 }
 
@@ -264,9 +264,10 @@
 .next1{
 	display: flex;
 	align-items: center;
+	width: 90%;
 }
 .next1_1{
-	width: 100%;
+	width: 90%;
 	margin-left: 12rpx;
 	color: #333333;
 	font-size: 28rpx;
@@ -274,6 +275,7 @@
 	display: -webkit-box;
 	-webkit-box-orient: vertical;
 	-webkit-line-clamp: 1;
+	text-align: left;
 }
 .next{
 	background: #F4F6FF;

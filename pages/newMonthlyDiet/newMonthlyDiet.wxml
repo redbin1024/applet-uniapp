@@ -157,7 +157,9 @@
 			<button show-message-card='true' open-type="contact" send-message-title='{{item.questionText}}' open-type="contact" session-from='{{item.questionText}}' bindcontact="handleContact" style="width: 100%; background: #F4F6FF;padding: 0 0;text-align: right;">
 			<view class="next3">
 			<view class="next1">
-				<image src="../../images/icon/Group 48098705@2x.png" mode="" style="width: 40rpx;height: 40rpx;" />
+			<view style="width: 40rpx;height: 40rpx;">
+				<image src="../../images/icon/Group 48098705@2x.png" mode="" style="width: 100%;height: 100%;" />
+			</view>
 				<view class="next1_1">
 					{{item.questionText}}
 				</view>

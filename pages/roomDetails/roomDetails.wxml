@@ -259,7 +259,9 @@
 			<button show-message-card='true' open-type="contact" send-message-title='{{item.questionText}}' open-type="contact" session-from='{{item.questionText}}' bindcontact="handleContact" style="width: 100%; background: #F4F6FF;padding: 0 0;text-align: right;">
 			<view class="next3">
 			<view class="next1">
-				<image src="../../images/icon/Group 48098705@2x.png" mode="" style="width: 40rpx;height: 40rpx;" />
+			<view style="width: 40rpx;height: 40rpx;">
+				<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/05/31/d81edcb9874047b183f6fa193260019cpng" mode="" style="width: 100%;height: 100%;" />
+			</view>
 				<view class="next1_1">
 					{{item.questionText}}
 				</view>
@@ -299,7 +301,9 @@
 		</view>
 		<view class="recommend">
 			<view class="recommend1" wx:for="{{recoveryList}}" wx:key="index" bindtap="nextDetails" data-projectid="{{item.projectId}}">
-				<image src="{{item.displayPhotos}}" mode="" style="width: 340rpx;height: 340rpx;border-top-left-radius: 10rpx;border-top-right-radius: 10rpx;" />
+			<view style="width: 340rpx;height: 340rpx;">
+				<image src="{{item.displayPhotos}}" mode="" style="width: 100%;height: 100%;border-top-left-radius: 10rpx;border-top-right-radius: 10rpx;" />
+			</view>
 				<view class="recommend1_1">
 					<view class="recommend2">{{item.projectName}}</view>
 					<view class="tag2_1">
