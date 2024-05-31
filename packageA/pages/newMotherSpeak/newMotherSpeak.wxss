@@ -296,18 +296,15 @@
 
 .discusss5 {
 	display: flex;
-	justify-content: space-around;
 	color: hsla(0, 0%, 47%, 1);
 	font-size: 28rpx;
 }
 
-.discuss5_1 {
-	display: flex;
-	align-items: center;
-}
+
 
 .discuss5_2 {
 	margin-left: 4rpx;
+	font-size: 24rpx;
 }
 
 .blank {
@@ -746,6 +743,7 @@
 .discuss5_1 {
 	display: flex;
 	align-items: center;
+	justify-content: center;
 }
 
 .discuss5_2 {
@@ -755,6 +753,8 @@
 .discuss5Active_2 {
 	color: #7E6DFC;
 	font-size: 24rpx;
+	margin-left: 4rpx;
+
 }
 
 .custom-button {
