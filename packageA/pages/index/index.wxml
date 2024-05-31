@@ -121,8 +121,8 @@
 							<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240130/612aa9bb-8f06-4037-9a04-7c361032f77e.png" mode="" style="width: 84rpx;height: 84rpx;" />
 						</view>
 						<view class="swiperItem">
-							<view class="preciousMothers" bindtap="dynamicDetails" data-postid="{{communityRecordList.postId}}">
-								<view class="mother1">
+							<view class="preciousMothers">
+								<view class="mother1"  bindtap="dynamicDetails" data-postid="{{communityRecordList.postId}}">
 									<image src="{{communityRecordList.avatar}}" mode="" style="width: 80rpx;height: 80rpx;border-radius: 100rpx;" />
 									<view class="mother1_2">
 										<view class="mother1_3">
@@ -140,12 +140,25 @@
 										</view>
 									</view>
 								</view>
-								<view class="mother2">
+								<view class="mother2"  bindtap="dynamicDetails" data-postid="{{communityRecordList.postId}}">
 									{{communityRecordList.content}}
 								</view>
-								<view class="motherImg">
+								<!-- <view class="motherImg">
 									<image src="{{item}}" mode="" class="motherImg1" wx:for="{{communityRecordList.contentPhotos}}" wx:key="index" wx:if="{{index<=2}}" />
-								</view>
+								</view> -->
+										<!--视频 -->
+						<view class="img_box" wx:if="{{communityRecordList.videos[0]}}">
+					<view wx:for="{{communityRecordList.videos}}" wx:for-item="res" wx:key="index" class="videos">
+						<video class="video" src="{{res}}" bindtap="previewss" data-src="{{communityRecordList.videos[0]}}" data-index="0" ontrols="{{false}}"></video>
+					</view>
+				</view>
+								<view class="img_box" wx:if="{{!communityRecordList.videos[0]}}">
+					<view class="{{communityRecordList.contentPhotos.length > 1 ? 'many_img' : ''}}">
+						<view wx:for="{{communityRecordList.contentPhotos}}" wx:for-item="res" wx:key="index" class="img_item {{communityRecordList.contentPhotos.length == 1||communityRecordList.contentPhotos.length == 2||communityRecordList.contentPhotos.length == 4 ? 'many' : communityRecordList.contentPhotos.length>=3 ? 'four' :''}}">
+							<image class="img" src="{{res}}" bindtap="previewImage" data-url="{{communityRecordList.contentPhotos}}" data-src="{{res}}" data-sources="{{communityRecordList.contentPhotos}}" data-index="{{index}}" mode="aspectFill"></image>
+						</view>
+					</view>
+				</view>
 							</view>
 						</view>
 					</swiper-item>
