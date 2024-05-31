@@ -97,7 +97,7 @@ Page({
 					method: 'POST',
 					data: {
 						code: res.code,
-						appid: 'wxcbd36d16be9ffd61',
+						appid: 'wx69ea94f1b7b242c8',
 						clientId: '428a8310cd442757ae699df5d894f051',
 						grantType: 'xcx',
 						tenantId: '194338'
