@@ -370,6 +370,8 @@
 	margin-bottom: 20rpx;
 	position: relative;
 	margin-right: 20rpx;
+	box-shadow: 0px 0px 4px 0px rgba(0,0,0,0.1);
+	border-radius: 20rpx;
 }
 .tag2{
 	color: #FF4F61;
@@ -391,7 +393,6 @@
 }
 .recommend1_1{
 	background: #ffffff;
-	border: 1rpx solid #eee9e9;
 	border-top: none;
 	border-bottom-left-radius: 10rpx;
 	border-bottom-right-radius: 10rpx;

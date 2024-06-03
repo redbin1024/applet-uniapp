@@ -7,6 +7,10 @@ Page({
    * 页面的初始数据
    */
   data: {
+    bottomHeight:0 ,//定义comment容器与page容器下边界之间的距离
+    content:'',
+    replyShow:false,
+    postId:'',
     postPageList:[],
     isHeightMode:false,
     height:'',
@@ -142,13 +146,14 @@ Page({
   postPage(){//分页查询会所动态列表
 		let left=this
 		let data={
-			pageSize:100,
+			pageSize:1000,
 			pageNum:1
 		}
 		axios.get(api.postPage,data).then(res => {
 				if(res.data.code==200){
           let data=res.data.rows
           data.forEach(item=>{
+            item.show=false
             if(item.content.length>100){
               item.packUpShow=false
               item.moreBtns=true
@@ -195,5 +200,85 @@ Page({
       [`postPageList[${index}].packUpShow`]:!this.data.postPageList[index].packUpShow,
       [`postPageList[${index}].moreBtns`]:!this.data.postPageList[index].moreBtns
     })
-  }
+  },
+  like(e){
+    let postid=e.currentTarget.dataset.postid
+    let index=e.currentTarget.dataset.index
+      this.setData({
+        [`postPageList[${index}].show`]:!this.data.postPageList[index].show,
+        postId:postid
+    })
+  },
+  upvote(e){
+    let postId=e.currentTarget.dataset.postid
+    let index=e.currentTarget.dataset.index
+    let left=this
+		let data={
+			postId:postId,
+		}
+		axios.get(api.feedPostLikes,data).then(res => {
+				if(res.data.code==200){
+          left.postPage()
+            left.setData({
+              [`postPageList[${index}].show`]:!left.data.postPageList[index].show,
+            })
+				}else{
+					wx.showToast({
+						title:  res.data.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+  },
+  showInput(e){
+    let postId=e.currentTarget.dataset.postid
+    let index=e.currentTarget.dataset.index
+    let left=this
+    this.setData({
+      replyShow:!left.data.replyShow,
+      [`postPageList[${index}].show`]:!left.data.postPageList[index].show,
+      replyPostId:postId
+    })
+  },
+    // 获取焦点 唤起软键盘
+    bindfocus(e){
+      this.setData({
+        bottomHeight:e.detail.height //将键盘的高度设置为comment容器与page容器下边界之间的距离。
+      })
+      },
+      // 输入内容
+      bindinput(e){
+        this.setData({
+          content:e.detail.value
+        })
+      },
+      // 失去焦点 
+      bindblur(e){
+        this.setData({
+          bottomHeight:0
+        })
+      },
+      sendOut(){
+        let left=this
+        let data={
+          postId:left.data.replyPostId,
+          comment:left.data.content
+        }
+        axios.post(api.feedPostComment,data).then(res => {
+            if(res.data.code==200){
+              left.postPage()
+             left.setData({
+              replyShow:!left.data.replyShow,
+              content:''
+             })
+            }else{
+              wx.showToast({
+                title:  res.data.msg,
+                icon: 'none',
+                duration: 2000//持续的时间
+              })
+            }
+        })
+    },
 })

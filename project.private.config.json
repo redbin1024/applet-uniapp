@@ -2093,6 +2093,69 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newMonthlyDietDetails/newMonthlyDietDetails",
+          "query": "deliveryId=1795358995344625666&productType=null",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newMonthlyDietDetails/newMonthlyDietDetails",
+          "query": "deliveryId=1795355513531240450&productType=null",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurseryTeamDetails/nurseryTeamDetails",
+          "query": "staffId=32",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurseryTeamDetails/nurseryTeamDetails",
+          "query": "staffId=32",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newMonthlyDietDetails/newMonthlyDietDetails",
+          "query": "deliveryId=1795357188945973250&productType=null",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packageA/pages/dynamic/dynamic",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packageA/pages/newMotherSpeak/newMotherSpeak",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/topic/topic",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packageA/pages/dynamic/dynamic",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

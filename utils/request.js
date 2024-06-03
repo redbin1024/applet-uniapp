@@ -35,27 +35,12 @@ function get(url, data = {}, head = 'json') {
         success: function (res) {
           wx.hideLoading()
           if (res.statusCode == 200) {
-            if(res.data.code === 401){
-              reject("登录已过期", res)
-              wx.showModal({
-                title: '提示',
-                content: '登录已过期，请立即登录，否则无法正常使用',
-                success(res) {
-                  if (res.confirm) {
-                    wx.reLaunch({
-                      url: '/packageA/pages/index/index',
-                    })
-                  } else if (res.cancel) {}
-                }
-              })
-
-            }
             if(res.data.errorCode === 20){ // 登录态校验失败
               wx.reLaunch({
                 url: '/pages/registerlog/registerlog?fromErrorCode=200',
               })
             }else if(res.data.errorCode !== 0&&res.data.errorCode !== 200){
-              // resolve(res)
+              resolve(res)
               // wx.showModal({
               //   title: '提示',
               //   content: res.data.msg || '',

@@ -424,6 +424,7 @@
 }
 .recommend1_1{
 	background: #ffffff;
+	border: 1rpx solid #eee9e9;
 	border-top: none;
 	border-bottom-left-radius: 10rpx;
 	border-bottom-right-radius: 10rpx;

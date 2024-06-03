@@ -1,97 +1,284 @@
-.mains{
+.mains {}
+
+.dynamicTitle {
+	display: flex;
 	margin: 24rpx 24rpx;
 }
-.dynamicTitle{
-	display: flex;
-}
-.dynamicTitle1{
+
+.dynamicTitle1 {
 	width: 100%;
 	margin-left: 20rpx;
 }
-.dynamicTitle1_1{
-	font-size:30rpx ;
+
+.dynamicTitle1_1 {
+	font-size: 30rpx;
 	color: #5B6799;
 	font-weight: bold;
 }
-.dynamicTitle1_2{
+
+.dynamicTitle1_2 {
 	margin-top: 4rpx;
 	font-size: 28rpx;
 	color: #333333;
 }
-.beyond{
+
+.beyond {
 	margin-top: 4rpx;
 	font-size: 28rpx;
 	color: #333333;
 	overflow: hidden;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 5;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 5;
 }
-.dynamicTitle1_3{
+
+.dynamicTitle1_3 {
 	margin: 12px 0;
 	display: flex;
 	justify-content: space-between;
+	position: relative;
 }
-.dynamicTitle1_3_1{
+
+.dynamicTitle1_3_1 {
 	font-size: 24rpx;
 	color: #777777;
 }
-.fgx{
+
+.fgx {
 	width: 100%;
 	height: 1rpx;
 	background: #EBEBEB;
+	margin: 24rpx 0;
 }
+
 .img_box {
-  margin-top: 20rpx;
-  padding-left: 4rpx;
+	margin-top: 20rpx;
+	padding-left: 4rpx;
 }
-.videos{
+
+.videos {
 	width: 322rpx;
-  height: 430rpx;
+	height: 430rpx;
 }
-.videos video{
+
+.videos video {
 	width: 100%;
 	height: 100%;
 }
+
 .img_box .many_img {
-  display: flex;
-  justify-self: start;
-  flex-wrap: wrap;
+	display: flex;
+	justify-self: start;
+	flex-wrap: wrap;
 }
+
 .img_item.four {
-  width: 186rpx;
-  height: 186rpx;
-  margin-right: 10rpx;
-  margin-bottom: 10rpx;
-  border-radius: 16rpx;
+	width: 186rpx;
+	height: 186rpx;
+	margin-right: 10rpx;
+	margin-bottom: 10rpx;
+	border-radius: 16rpx;
 	overflow: hidden;
-	
+
 }
+
 .img_item.four image {
-  width: 100%;
+	width: 100%;
 	height: 100%;
 }
+
 .img_item.four:nth-child(2n) {
-  margin-right: 10rpx;
+	margin-right: 10rpx;
 }
 
-.img_item.many{
+.img_item.many {
 	width: 240rpx;
-  height: 240rpx;
-  margin-right: 10rpx;
-  margin-bottom: 10rpx;
-  border-radius: 10px;
+	height: 240rpx;
+	margin-right: 10rpx;
+	margin-bottom: 10rpx;
+	border-radius: 10px;
 	overflow: hidden;
 }
+
 .img_item.many image {
-  width: 100%;
-  height: 100%;
-}
-.img_item.many:nth-child(3n) {
-  margin-right: 10rpx;
+	width: 100%;
+	height: 100%;
 }
 
-.packUp{
+.img_item.many:nth-child(3n) {
+	margin-right: 10rpx;
+}
+
+.packUp {
 	color: #4D669B;
 	font-size: 30rpx;
+}
+
+
+.like {
+	display: flex;
+	background: #4C4C4C;
+	width: 326rpx;
+	height: 72rpx;
+	align-items: center;
+	color: #ffffff;
+	font-size: 26rpx;
+	border-radius: 10rpx;
+	position: absolute;
+	top: -18rpx;
+	right: 50rpx;
+}
+
+.like1 {
+	display: flex;
+	align-items: center;
+	width: 50%;
+	justify-content: center;
+}
+
+.like2 {
+	display: flex;
+	align-items: center;
+	width: 50%;
+	justify-content: center;
+}
+
+.like1_1 {
+	margin-left: 4rpx;
+}
+
+
+.likeContent {
+	background: #F7F7F7;
+	border-radius: 20rpx;
+	padding: 20rpx 20rpx;
+}
+
+.likeContent1 {
+	display: flex;
+}
+
+.fgxLike {
+	background: #DEDEDE;
+	height: 1rpx;
+	margin: 24rpx 0;
+}
+
+.likeAvatar {
+	margin-left: 18rpx;
+}
+
+.likeIcon {
+	line-height: 68rpx;
+}
+
+.likeDiscuss2 {
+	display: flex;
+	width: 100%;
+}
+
+.likeDiscuss1 {
+	display: flex;
+	justify-content: space-between;
+	margin-left: 18rpx;
+	width: 100%;
+	margin-bottom: 4rpx;
+}
+
+.likeDiscuss {
+	display: flex;
+	width: 100%;
+}
+
+.likeDiscuss3 {
+	margin-left: 12rpx;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+}
+
+.likeDiscuss3_1 {
+	color: #5F6587;
+	font-weight: bold;
+	font-size: 28rpx;
+}
+
+.likeDiscuss3_2 {
+	color: #333333;
+	font-weight: Medium;
+	font-size: 26rpx;
+	overflow: hidden;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 1;
+	margin-left: 12rpx;
+	width: 100%;
+}
+
+.likeDiscuss3_3 {
+	color: #777777;
+	font-weight: Medium;
+	font-size: 22rpx;
+}
+
+.likeDiscuss1_4 {
+	width: 100%;
+}
+
+
+
+.comments {
+  margin: 0;
+  padding: 38rpx 24rpx 60rpx 24rpx;
+  width: 100%;
+  /* height: 92rpx; */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1rpx solid #cccccc;
+  border-bottom: 1rpx solid #cccccc;
+  /* padding和border被包含在定义的width和height之内。盒子的实际宽度=设置的width（padding和border不会影响实际宽度） */
+  box-sizing: border-box;
+  font-family: PingFangSC-Regular, PingFang SC;
+  font-size: 32rpx;
+  transition: all 2s inherit;
+  overflow: hidden;
+  /* 设置为固定定位 */
+  position: fixed;
+	left: 0;
+	background: hsla(0, 0%, 100%, 1);
+}
+ 
+/* textarea输入框的样式 */
+.textarea {
+  margin: 0;
+  padding: 5rpx 18rpx;
+  /* 宽度为 父容器的宽度 减去 发送按钮的宽度 减去 (左右内边距和左右边框宽度) 减去 右边外边距*/
+  width: calc(100% - 100rpx - 50rpx - 24px);
+  /* textarea 的高度随着文本的内容来改变的 设置一个最小高度60rpx*/
+  height: 60rpx;
+  /* 取消默样式 */
+  outline: none;
+  border-radius:84rpx;
+  background-color: hsla(0, 0%, 92%, 1);
+  /* padding和border不被包含在定义的width和height之内。盒子的实际宽度=设置的width+padding+border */
+  box-sizing: content-box;
+  overflow: hidden;
+}
+ 
+/* 发送按钮样式 */
+.send_out {
+  margin: 0;
+  padding: 0;
+  width: 100rpx;
+  height: 70rpx;
+  text-align: center;
+  line-height: 70rpx;
+  border: 1rpx solid #cccccc;
+  border-radius: 10rpx;
+  /* 将发送按钮固定在底部 */
+  position: absolute;
+  right: 24rpx;
+  bottom: 60rpx;
 }

@@ -143,6 +143,9 @@
 								<view class="mother2"  bindtap="dynamicDetails" data-postid="{{communityRecordList.postId}}">
 									{{communityRecordList.content}}
 								</view>
+								<view class="fullText" bindtap="fullText">
+									全文
+								</view>
 								<!-- <view class="motherImg">
 									<image src="{{item}}" mode="" class="motherImg1" wx:for="{{communityRecordList.contentPhotos}}" wx:key="index" wx:if="{{index<=2}}" />
 								</view> -->
@@ -154,7 +157,7 @@
 				</view>
 								<view class="img_box" wx:if="{{!communityRecordList.videos[0]}}">
 					<view class="{{communityRecordList.contentPhotos.length > 1 ? 'many_img' : ''}}">
-						<view wx:for="{{communityRecordList.contentPhotos}}" wx:for-item="res" wx:key="index" class="img_item {{communityRecordList.contentPhotos.length == 1||communityRecordList.contentPhotos.length == 2||communityRecordList.contentPhotos.length == 4 ? 'many' : communityRecordList.contentPhotos.length>=3 ? 'four' :''}}">
+						<view wx:for="{{communityRecordList.contentPhotos}}" wx:for-item="res" wx:key="index" class="img_item">
 							<image class="img" src="{{res}}" bindtap="previewImage" data-url="{{communityRecordList.contentPhotos}}" data-src="{{res}}" data-sources="{{communityRecordList.contentPhotos}}" data-index="{{index}}" mode="aspectFill"></image>
 						</view>
 					</view>
@@ -198,7 +201,6 @@
 							</view>
 						</view>
 					</swiper-item>
-			
 				</swiper>
 			</view>
 

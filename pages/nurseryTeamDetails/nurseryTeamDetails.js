@@ -118,8 +118,20 @@ Page({
     }
 		axios.get(api.feedPostUserPage,data).then(res => {
 				if(res.data.code==200){
+          let data=res.data.rows
+          data.forEach(item=>{
+            if(item.content.length>120){
+              item.packUpShow=false
+              item.moreBtns=true
+              item.moreBtn=true
+            }else{
+              item.packUpShow=false
+            item.moreBtns=false
+            item.moreBtn=false
+            }
+          })
 				  left.setData({
-						userPageList:res.data.rows,
+						userPageList:data,
 					})
 				}else{
 					wx.showToast({
@@ -201,4 +213,11 @@ Page({
   })
   
   },
+  packUp(e){//收起全文
+    let index=e.currentTarget.dataset.index
+    this.setData({
+      [`userPageList[${index}].packUpShow`]:!this.data.userPageList[index].packUpShow,
+      [`userPageList[${index}].moreBtns`]:!this.data.userPageList[index].moreBtns
+    })
+  }
 })

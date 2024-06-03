@@ -559,6 +559,11 @@ Page({
 		})
 		
 	},
+	fullText(){
+		wx.switchTab({
+			url: '/packageA/pages/newMotherSpeak/newMotherSpeak',
+		})
+	},
  pregnancyAssistant(){//孕期助手
 		wx.navigateTo({
 			url: '/pages/pregnancyAssistant/pregnancyAssistant',

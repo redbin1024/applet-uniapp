@@ -31,10 +31,26 @@
 		<text class="discuss2_1">#{{communityInfo.topicName}} </text>
 		<text class="discuss2_2">{{communityInfo.content}}</text>
 	</view>
-	<view class="discuss3">
+	<!-- <view class="discuss3">
 		<video src="{{item.videos[0]}}" class="discuss3_1" wx:if="{{item.videos[0]}}" bindtap="preview" data-src="{{item.videos[0]}}" data-index="0"/>
 		<image src="{{res}}" mode="" class="discuss3_1" bindtap="previewImage" data-src="{{res}}" data-url="{{communityInfo.imageUrl}}" wx:for="{{communityInfo.imageUrl}}" wx:for-item="res" wx:for-index="i" wx:key="i"/>
-	</view>
+	</view> -->
+	
+								<!--视频 -->
+								<view class="img_box" wx:if="{{item.videos[0]}}">
+					<view  wx:key="index" class="videos">
+						<video class="video" src="{{item.videos[0]}}" bindtap="preview" data-src="{{item.videos[0]}}" data-index="0" ontrols="{{false}}"></video>
+					</view>
+				</view>
+				<!-- 图片 -->
+				<view class="img_box" wx:if="{{!item.videos[0]}}">
+					<view class="{{communityInfo.imageUrl.length > 1 ? 'many_img' : ''}}">
+						<view wx:for="{{communityInfo.imageUrl}}" wx:for-item="res" wx:key="index" class="img_item {{communityInfo.imageUrl.length == 1||communityInfo.imageUrl.length == 2||communityInfo.imageUrl.length == 4 ? 'many' : communityInfo.imageUrl.length>=3 ? 'four' :''}}">
+							<image class="img" src="{{res}}" bindtap="previewImage" data-url="{{communityInfo.imageUrl}}" data-src="{{res}}" data-sources="{{communityInfo.imageUrl}}" data-index="{{index}}" mode="aspectFill"></image>
+						</view>
+					</view>
+				</view>
+
 	<view class="comment">
 		<view class="commentTitle">
 			评论

@@ -62,14 +62,28 @@
 				</view>
 			</view>
 			<view >
-			<view class="discuss2" bindtap="comment" data-postid="{{item.postId}}">
+			<!-- <view class="discuss2" bindtap="comment" data-postid="{{item.postId}}">
 				<text class="discuss2_1">#{{item.topicName}} </text>
 				<text class="discuss2_2">{{item.content}}</text>
 			</view>
 			<view class="discuss3">
 				<video src="{{item.videos[0]}}" class="discuss3_1" wx:if="{{item.videos[0]}}" bindtap="preview" data-src="{{item.videos[0]}}" data-index="0"/>
 				<image src="{{res}}" mode="" class="discuss3_1" bindtap="previewImage" data-src="{{res}}" data-url="{{item.imageUrl}}" wx:for="{{item.imageUrl}}" wx:for-item="res" wx:for-index="i" wx:key="i"/>
-			</view>
+			</view> -->
+							<!--视频 -->
+							<view class="img_box" wx:if="{{item.videos[0]}}">
+					<view  wx:key="index" class="videos">
+						<video class="video" src="{{item.videos[0]}}" bindtap="preview" data-src="{{item.videos[0]}}" data-index="0" ontrols="{{false}}"></video>
+					</view>
+				</view>
+				<!-- 图片 -->
+				<view class="img_box" wx:if="{{!item.videos[0]}}">
+					<view class="{{item.imageUrl.length > 1 ? 'many_img' : ''}}">
+						<view wx:for="{{item.imageUrl}}" wx:for-item="res" wx:key="index" class="img_item {{item.imageUrl.length == 1||item.imageUrl.length == 2||item.imageUrl.length == 4 ? 'many' : item.imageUrl.length>=3 ? 'four' :''}}">
+							<image class="img" src="{{res}}" bindtap="previewImage" data-url="{{item.imageUrl}}" data-src="{{res}}" data-sources="{{item.imageUrl}}" data-index="{{index}}" mode="aspectFill"></image>
+						</view>
+					</view>
+				</view>
 		</view>
 		</view>
 		<view class="discuss4">

@@ -61,7 +61,7 @@ App({
 								appid: 'wx69ea94f1b7b242c8',
 								clientId: '428a8310cd442757ae699df5d894f051',
 								grantType: 'xcx',
-								tenantId: '194338'
+								tenantId: '000000'
 							},
 							success: (response) => {
 								console.log("登录信息", response)

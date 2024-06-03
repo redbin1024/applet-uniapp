@@ -744,7 +744,15 @@
 .mother2 {
   font-size: 28rpx;
   color: hsla(0, 0%, 20%, 1);
-  margin: 16rpx 0 20rpx 0;
+  margin: 16rpx 0 0rpx 0;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp:3;
+}
+.fullText{
+  color: #4D669B;
+  font-size: 28rpx;
 }
 
 .motherImg image {
@@ -922,7 +930,7 @@
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 1;
-  margin-top: 10rpx;
+  margin-top: 6rpx;
 }
 
 .hotTopic3_1 {
@@ -970,8 +978,8 @@
   padding-left: 4rpx;
 }
 .videos{
-	width: 322rpx;
-  height: 430rpx;
+	width: 200rpx;
+  height: 200rpx;
 }
 .videos video{
 	width: 100%;
@@ -983,8 +991,8 @@
   flex-wrap: wrap;
 }
 .img_item.four {
-  width: 206rpx;
-  height: 206rpx;
+  width: 200rpx;
+  height: 200rpx;
   margin-right: 10rpx;
   margin-bottom: 10rpx;
   border-radius: 16rpx;
@@ -1000,8 +1008,8 @@
 }
 
 .img_item.many{
-	width: 240rpx;
-  height: 240rpx;
+	width: 200rpx;
+  height: 200rpx;
   margin-right: 10rpx;
   margin-bottom: 10rpx;
   border-radius: 10px;
