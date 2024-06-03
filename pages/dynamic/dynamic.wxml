@@ -30,13 +30,16 @@
 			<view class="content3_3">
 				<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Favorite_fill%403x.png" mode="" style="width: 48rpx;height: 48rpx;"/>
 				<view class="content3_4">
-					{{ittem.likeNum}}
+					{{item.likeNum}}
 				</view>
 			</view>
 			</view>
-			<view class="content3_5">
+			<!-- <view class="content3_5">
 				<image wx:for="{{item.commentList}}" wx:for-item="e" wx:for-index="j" wx:key="j" src="{{e.avatar}}" class="topic1Text3topic1Text3" style='transform:translateX({{-index*20}}rpx)'></image>
-			</view>
+			</view> -->
+			<view class="avatar-list-stacked">
+								<text wx:for="{{item.commentList}}" wx:for-item="e" wx:for-index="j" wx:key="j" class="avatar" style="background: url({{e.avatar}}) center center;background-repeat:no-repeat;background-size: cover; background-position:0px 0px;  "></text>
+							</view>
 		</view>
 	</view>
 </view>

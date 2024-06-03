@@ -79,3 +79,30 @@
 	height: 60rpx;
 	border-radius: 100rpx;
 }
+
+.avatar-list-stacked{
+	margin-right: 10rpx;
+}
+.avatar-list-stacked .avatar { 
+}
+.avatar-list-stacked .avatar {
+	margin-right: -0.8em !important;
+}
+.avatar {
+	width: 1.5rem;
+	height: 1.5rem;
+	line-height: 5rem;
+	display: inline-block;
+	background: #2ddcd3 no-repeat center/cover;
+	position: relative;
+	text-align: center;
+	color: #fff;
+	font-weight: 600;
+	vertical-align: bottom;
+	font-size: .875rem;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none; 
+	user-select: none;
+border-radius: 50%;
+}
