@@ -248,7 +248,7 @@
   background-color: #fff;
   display: flex;
 	justify-content: space-around;
-	padding: 14rpx 0;
+	padding: 20rpx 0 40rpx 0;
 }
 .tabImg{
 	width: 50rpx;

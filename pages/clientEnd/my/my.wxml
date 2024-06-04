@@ -6,7 +6,7 @@
 					{{userList.nickname}}
 				</view>
 				<view class="time">
-					{{clubName}}
+					{{userList.suiteName}}{{userList.roomNumber}}
 				</view>
 			</view>
 		</view>

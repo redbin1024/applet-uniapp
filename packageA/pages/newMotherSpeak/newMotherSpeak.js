@@ -369,6 +369,9 @@
      })
    } ,
    feedPostUserPage(){//查询指定用户朋友圈列表
+    wx.showLoading({
+      title: '加载中',
+      })
      let left=this
      let data={
        pageSize:1000,
@@ -400,6 +403,7 @@
            left.setData({
              userPageList:data,
            })
+           wx.hideLoading()
           //  left.getTextHeight()
          }else{
            wx.showToast({
@@ -524,6 +528,9 @@
    
    },
    getCustomerServiceStep(){//获取用户服务过程天数以及对应的节点
+    wx.showLoading({
+      title: '加载中',
+      })
      let left=this
      let data={
        userId:left.data.userId,
@@ -548,6 +555,7 @@
            })
            left.feedPostUserPage()
            left.roomFeedbackList()
+           wx.hideLoading()
          }else{
            wx.showToast({
              title:  res.data.msg,

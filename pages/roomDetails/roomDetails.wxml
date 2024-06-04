@@ -24,11 +24,11 @@
 		</view>
 		<view class="price">
 			<view class="price1">
-				￥{{infoList.price}}
+				￥{{infoList.price?infoList.price:'----'}}
 			</view>
 			<!-- <view class="price2"> -->
-			<button open-type="contact" bindcontact="handleContact" style="width: 200rpx; padding: 12rpx 28rpx;border-radius: 100rpx;background: #FF4F61;color: #ffffff;font-size: 24rpx;font-weight: bold;">
-				咨询报价
+			<button open-type="contact" bindcontact="handleContact" style="width: 200rpx; padding: 12rpx 28rpx;border-radius: 100rpx;background: #FF4F61;color: #ffffff;font-size: 28rpx;font-weight: bold;">
+				咨询
 			</button>
 
 			<!-- </view> -->

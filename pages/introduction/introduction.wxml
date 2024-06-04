@@ -12,7 +12,7 @@
 			  <text class="title">{{listData.clubName}}</text>
 				<view class="title1">{{listData.clubDescription}}</view>
 				<view>
-					<image src="{{item}}" mode="" style="width:100%;height: 374rpx;border-radius: 20rpx;margin-bottom: 20rpx;" wx:for="{{listData.clubFacilitiesPhotos}}" wx:key="index"/>
+					<image src="{{item}}" mode="" style="width:100%;height: 374rpx;border-radius: 20rpx;margin-bottom: 20rpx;" wx:for="{{listData.clubFacilitiesPhotos}}" wx:key="index" bindtap="previewImage" data-url="{{listData.clubFacilitiesPhotos}}" data-src="{{item}}"/>
 				</view>
 		 </view>
 	 </view>

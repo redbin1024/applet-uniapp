@@ -2156,6 +2156,13 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/management/dataAnalysisDetails/dataAnalysisDetails",
+          "query": "userId=1795275355105366018",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }
