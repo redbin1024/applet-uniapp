@@ -8,7 +8,9 @@
     * 页面的初始数据
     */
    data: {
-     tabLists:[
+    startDate:'',
+    endDate:'',    
+    tabLists:[
        {
          name:'宝妈动态',
          index:2
@@ -280,7 +282,7 @@
    dayList(){//查询客户入住天数列表
      let left=this
      let data={
-       userId:left.data.userId
+       userId:left.data.userId,
      }
      axios.get(api.customerAllTasks,data).then(res => {
          if(res.data.code==200){
@@ -321,13 +323,17 @@
    swichNav(e){
      let current=e.currentTarget.dataset.current
      let date=e.currentTarget.dataset.date  
+     let endDate=e.currentTarget.dataset.enddate  
+     let startDate=e.currentTarget.dataset.startdate  
      let feedPostId=e.currentTarget.dataset.feedpostid
      let taskName=e.currentTarget.dataset.taskname
      this.setData({
        dayIndex:current,
        date:date,
        tagIndex:-1,
-       taskNodeId:''
+       taskNodeId:'',
+       endDate:endDate,
+       startDate:startDate
      })
      if (taskName=='全部') {
        this.setData({
@@ -378,10 +384,17 @@
        pageNum:1,
        userId:left.data.userId
      }
-     if(left.data.date){
-      data.date=left.data.date
+    //  if(left.data.date){
+    //   data.date=left.data.date
+    //  }else{
+    //   data.date=left.data.dayList.length>0?left.data.dayList[0].date:''
+    //  }
+    if(left.data.endDate&&left.data.startDate){
+      data.endDate=left.data.endDate
+      data.startDate=left.data.startDate
      }else{
-      data.date=left.data.dayList.length>0?left.data.dayList[0].date:''
+      data.endDate=left.data.dayList.length>0?left.data.dayList[0].endDate:''
+      data.startDate=left.data.dayList.length>0?left.data.dayList[0].startDate:''
      }
      if(left.data.taskNodeId){
        data.taskNodeId=left.data.taskNodeId
@@ -534,6 +547,7 @@
      let left=this
      let data={
        userId:left.data.userId,
+       group:'week'
      }
      axios.get(api.getCustomerServiceStep,data).then(res => {
          if(res.data.code==200){
@@ -549,9 +563,11 @@
            });
            left.setData({
              dayList:listTab,
-             taskNodeId:listTab.length>0?listTab[0].stepList[0].taskNodeId:'',
-             date:listTab.length>0?listTab[0].date:''
+             taskNodeId:listTab[0].stepList.length>0?listTab[0].stepList[0].taskNodeId:'',
+             date:listTab.length>0?listTab[0].date:'',
              // date:res.data.data[0].date
+             endDate:listTab.length>0?listTab[0].endDate:'',
+             startDate:listTab.length>0?listTab[0].startDate:'',
            })
            left.feedPostUserPage()
            left.roomFeedbackList()
