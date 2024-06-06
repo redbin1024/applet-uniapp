@@ -2163,6 +2163,13 @@
           "query": "userId=1795275355105366018",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packageA/pages/newMotherSpeak/newMotherSpeak",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

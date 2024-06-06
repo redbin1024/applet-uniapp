@@ -516,15 +516,19 @@
 	margin-right: 28rpx;
 	background: #7E6DFC;
 }
-
+.tagTab{
+display: flex;
+flex-wrap: wrap;
+margin: 0 24rpx;
+}
 .tab-item1 {
-	display: inline-block;
 	padding: 8rpx 20rpx;
 	border-radius: 10rpx;
 	color: #777777;
 	font-size: 28rpx;
-	margin-right: 28rpx;
+	margin-right: 20rpx;
 	background: #e6e5e5;
+	margin-bottom: 15rpx;
 }
 
 .border-triangle-bottom1 {
@@ -534,8 +538,9 @@
 	border-radius: 10rpx;
 	color: #fff;
 	font-size: 28rpx;
-	margin-right: 28rpx;
+	margin-right: 20rpx;
 	background: #7E6DFC;
+	margin-bottom: 15rpx;
 }
 
 /* 
@@ -932,3 +937,5 @@
 }
 .img_item.many:nth-child(3n) {
 }
+
+

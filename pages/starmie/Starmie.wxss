@@ -193,3 +193,10 @@
 	font-size: 24rpx;
 }
 
+.evaluation{
+	color: #AAAAAA;
+	font-size: 28rpx;
+font-weight: bold;
+margin-top: 320rpx;
+text-align: center;
+}
