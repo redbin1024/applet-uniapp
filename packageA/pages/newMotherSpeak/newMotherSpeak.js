@@ -401,7 +401,7 @@
      }
      axios.get(api.customerServiceStep,data).then(res => {
          if(res.data.code==200){
-           let data=res.data.data
+           let data=res.data.rows
            data.forEach(item=>{
             if(item.content.length>115){
               item.packUpShow=false

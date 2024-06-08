@@ -31,7 +31,7 @@
 .topicName{
 	color: #5B6799;
 	font-size: 28rpx;
-	width: 40%;
+	width: 100%;
 }
 .topic{
 	display: flex;
@@ -57,4 +57,5 @@
 }
 .textarea{
 	margin-top: 20rpx;
+	width: 100%;
 }

@@ -72,8 +72,18 @@ Page({
     }
 		axios.get(api.feedPostInfo,data).then(res => {
 				if(res.data.code==200){
+          let data=res.data.data
+          if(data.content.length>115){
+            data.packUpShow=false
+            data.moreBtns=true
+            data.moreBtn=true
+          }else{
+            data.packUpShow=false
+          data.moreBtns=false
+          data.moreBtn=false
+          }
 				  left.setData({
-						userPageList:res.data.data,
+						userPageList:data,
 					})
 				}else{
 					wx.showToast({
@@ -120,7 +130,7 @@ Page({
 		}
 		axios.get(api.feedPostFavorite,data).then(res => {
 				if(res.data.code==200){
-          left.feedPostUserPage()
+          left.feedPostUserPage(postId)
 				}else{
 					wx.showToast({
 						title:  res.data.msg,
@@ -138,7 +148,7 @@ Page({
 		}
 		axios.get(api.feedPostLikes,data).then(res => {
 				if(res.data.code==200){
-          left.feedPostUserPage()
+          left.feedPostUserPage(postId)
 				}else{
 					wx.showToast({
 						title:  res.data.msg,
@@ -147,5 +157,11 @@ Page({
 					})
 				}
 		})
+  },
+  packUp(){//收起全文
+    this.setData({
+      'userPageList.packUpShow':!this.data.userPageList.packUpShow,
+      'userPageList.moreBtns':!this.data.userPageList.moreBtns
+    })
   },
 })

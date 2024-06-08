@@ -192,10 +192,12 @@ tab(e){
             },
             success: function (rests) {
               let data = JSON.parse(rests.data)
+              console.log(JSON.parse(rests.data));
               if(data.code==200){
                 wx.hideLoading()
                 let datas = that.data.imgUrl
                 datas.push(data.data.url)
+                console.log(index);
                 that.setData({
                   imgUrl: datas,
                   [`list[${index}].photos`]:datas

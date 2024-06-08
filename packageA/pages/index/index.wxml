@@ -157,7 +157,7 @@
 				</view>
 								<view class="img_box1" wx:if="{{!communityRecordList.videos[0]}}">
 					<view class="{{communityRecordList.contentPhotos.length > 1 ? 'many_img1' : ''}}">
-						<view wx:for="{{communityRecordList.contentPhotos}}" wx:for-item="res" wx:key="index" class="img_item1">
+						<view wx:for="{{communityRecordList.contentPhotos}}" wx:for-item="res" wx:key="index" class="img_item1"  wx:if="{{index<=2}}">
 							<image class="img" src="{{res}}" bindtap="previewImage" data-url="{{communityRecordList.contentPhotos}}" data-src="{{res}}" data-sources="{{communityRecordList.contentPhotos}}" data-index="{{index}}" mode="aspectFill"></image>
 						</view>
 					</view>

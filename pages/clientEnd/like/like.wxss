@@ -63,6 +63,11 @@
 }
 .content2_3{
 	margin-left: 20rpx;
+	overflow: hidden;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 1;
+	width: 70%;
 }
 .content2_1{
 	color: #5B6799;

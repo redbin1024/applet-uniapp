@@ -8,7 +8,7 @@
 			 <text class="title1">简介：</text><text class="title2">{{item.nurseProfile}}</text>
 			 <view class="coment1">
 				 <image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/05/15/75cc5000749f41ada2f5baa6978339e4png" mode="" style="width: 200rpx;height: 40rpx;"/>
-			    <view class="btn" bindtap="consult" data-nurseid="{{item.nurseId}}">
+			    <view class="btn">
 						咨询
 					</view>
 			 </view>

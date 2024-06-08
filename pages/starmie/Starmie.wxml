@@ -37,7 +37,7 @@
 			</view>
 			<view class="content2" wx:for="{{reviewList}}" wx:key="index" wx:if="{{reviewList.length>0}}">
 				<view class="content2_1">
-					<image src="{{item.photos[0]}}" mode="" style="width: 110rpx;height: 110rpx;border-radius: 50rpx;" />
+					<image src="{{item.avatar}}" mode="" style="width: 110rpx;height: 110rpx;border-radius: 100rpx;" />
 				</view>
 				<view class="content2_2">
 					<view bindtap="evaluateDetails" data-reviewid="{{item.reviewId}}">

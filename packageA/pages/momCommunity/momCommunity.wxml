@@ -36,18 +36,36 @@
 
 						</view>
 						<view class="mother1Text1">
-							{{clubName}}
+							{{item.clubName}}
 						</view>
 					</view>
 
 				</view>
-				<view class="mother2" bindtap="momDetails">
+				<!-- <view class="mother2" bindtap="momDetails">
 					{{item.content}}
-				</view>
-				<view class="motherImgs">
+				</view> -->
+				<view class="{{item.moreBtns?'beyond':'mother2'}}" bindtap="momDetails" data-postid="{{item.postId}}">
+				{{item.content}}
+			</view>
+			<view class="packUp" wx:if="{{item.moreBtn}}" bindtap="packUp" data-index="{{index}}">{{item.packUpShow?'收回':'展开'}}</view>
+				<!-- <view class="motherImgs">
 					<video src="{{item.videos[0]}}" class="discuss3_1" wx:if="{{item.videos[0]}}" bindtap="preview" data-src="{{item.videos[0]}}" data-index="0"/>
 					<image src="{{res}}" mode="" wx:for="{{item.contentPhotos}}" wx:for-item="res" wx:for-index="i" wx:key="i" bindtap="previewImage" data-src="{{res}}" data-url="{{item.contentPhotos}}" />
+				</view> -->
+															<!--视频 -->
+			<view class="img_box" wx:if="{{item.videos[0]}}">
+				<view wx:for="{{item.videos}}" wx:for-item="res" wx:key="index" class="videos">
+					<video class="video" src="{{res}}" bindtap="preview" data-src="{{item.videos[0]}}" data-index="0" ontrols="{{false}}"></video>
 				</view>
+			</view>
+			<!-- 图片 -->
+			<view class="img_box" wx:if="{{!item.videos[0]}}">
+				<view class="{{item.contentPhotos.length > 1 ? 'many_img' : ''}}">
+					<view wx:for="{{item.contentPhotos}}" wx:for-item="res" wx:key="index" class="img_item {{item.contentPhotos.length == 1||item.contentPhotos.length == 2||item.contentPhotos.length == 4 ? 'many' : item.contentPhotos.length>=3 ? 'four' :''}}">
+						<image class="img" src="{{res}}" bindtap="previewImage" data-url="{{item.contentPhotos}}" data-src="{{res}}" data-sources="{{item.contentPhotos}}" data-index="{{index}}" mode="aspectFill"></image>
+					</view>
+				</view>
+			</view>
 				<view class="comment1">
 					<view class="comment2" wx:for="{{item.comments}}" wx:for-item="e" wx:for-index="j" wx:key="j">
 						<text class="mmcomment">{{e.nickname}}:</text><text class="mmcomments">{{e.comment}}</text>
@@ -56,7 +74,7 @@
 				<view>
 					<view class="discuss4">
 					</view>
-					<view class="discuss5">
+					<!-- <view class="discuss5">
 						<view class="discuss5_1">
 							<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/118c00f3-3132-46c7-83b3-628a1a90e2db.png" mode="" style="width: 26rpx;height: 26rpx;" />
 							<view class="discuss5_2">分享({{item.shareCount}})</view>
@@ -71,7 +89,29 @@
 							<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/058cf0f5-7185-4671-961c-ee263c166795.png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{!item.isLike}}" />
 							<view class="{{item.isLike?'discuss5Active_2':'discuss5_2'}}">点赞({{item.likesCount}})</view>
 						</view>
-					</view>
+					</view> -->
+					<view class="discusss5">
+					<button class="custom-button" open-type="share">
+						<view class="discuss5_1">
+							<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/118c00f3-3132-46c7-83b3-628a1a90e2db.png" mode="" style="width: 26rpx;height: 26rpx;" />
+							<view class="discuss5_2">分享</view>
+						</view>
+					</button>
+					<button class="custom-button">
+						<view class="discuss5_1" bindtap="favoriteCount" data-postid="{{item.postId}}">
+							<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/11/fc942fa7cdcd4b6db6dc5dd6e96d43b9png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{!item.isFavorite}}" />
+							<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/11/26b650690b474b42b1ddde47afd5291apng" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{item.isFavorite}}" />
+							<view class="{{item.isFavorite?'discuss5Active_2':'discuss5_2'}}">收藏</view>
+						</view>
+					</button>
+					<button class="custom-button">
+						<view class="discuss5_1" id="discuss5_1" bindtap="likesCount" data-postid="{{item.postId}}">
+							<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/11/34d1f71e244043a58b7bf599cb96ee20png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{item.isLike}}" />
+							<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/058cf0f5-7185-4671-961c-ee263c166795.png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{!item.isLike}}" />
+							<view class="{{item.isLike?'discuss5Active_2':'discuss5_2'}}">顶一下</view>
+						</view>
+					</button>
+				</view>
 				</view>
 			</view>
 			<view class="text">

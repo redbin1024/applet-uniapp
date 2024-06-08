@@ -118,9 +118,9 @@
 				<view class="foodTitle2">
 					{{item.productName}}
 				</view>
-				<!-- <view class="foodTitle">
-					<view class="foodTitle1">补中益气</view><view class="fgx"></view><view class="foodTitle1">补肾益精</view>
-				</view> -->
+				<view class="foodTitle">
+					<view class="foodTitle1">{{item.tag[0]}}</view><view class="fgx"></view><view class="foodTitle1">{{item.tag[1]}}</view>
+				</view>
 				<view class="price">
 					<view class="price1">
 						￥{{item.productPrice}}

@@ -7,6 +7,9 @@ Page({
    * 页面的初始数据
    */
   data: {
+	types:'',
+    pageSize:10,
+    pageNum:1,
     bottomHeight:0 ,//定义comment容器与page容器下边界之间的距离
     content:'',
     replyShow:false,
@@ -82,7 +85,12 @@ Page({
    * 页面上拉触底事件的处理函数
    */
   onReachBottom() {
-
+	if(this.data.types==1){
+		this.setData({
+			pageNum: this.data.pageNum + 1,
+		})
+		this.postPage()
+	  }
   },
 
   /**
@@ -144,14 +152,24 @@ Page({
     })
   },
   postPage(){//分页查询会所动态列表
+    wx.showLoading({
+      title: '加载中',
+      })
 		let left=this
 		let data={
-			pageSize:1000,
-			pageNum:1
+			pageSize:left.data.pageSize,
+			pageNum:left.data.pageNum
 		}
 		axios.get(api.postPage,data).then(res => {
 				if(res.data.code==200){
-          let data=res.data.rows
+		  let data=res.data.rows
+		  let types =data.length == 10 ? 1 : 2;
+		  let dtnow;
+		  if (left.data.pageNum == 1) {
+			dtnow = []
+		  } else {
+			dtnow = left.data.postPageList
+		  }
           data.forEach(item=>{
             item.show=false
             if(item.content.length>100){
@@ -165,8 +183,10 @@ Page({
             }
           })
 				  left.setData({
-            postPageList:data
+			postPageList:dtnow.concat(data),
+			types:types
           })
+          wx.hideLoading()
 				}else{
 					wx.showToast({
 						title:  res.data.msg,

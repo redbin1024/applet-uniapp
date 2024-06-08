@@ -8,6 +8,10 @@ Page({
    * 页面的初始数据
    */
   data: {
+	types:'',
+    pageSize:10,
+    pageNum:1,
+    featuredList:[],
     questionList:[
       {
         questionText:'一大早，大家就开始忙碌起来，挑选一大早，大家就开始忙碌起来，挑选'
@@ -92,6 +96,8 @@ Page({
       // this.hotList()
       // this.communityRecord()
       this.arriveUserList()
+      this.customerPage()
+      this.featuredList()
     }
     this.setData({
       clubName:wx.getStorageSync('clubName')
@@ -120,7 +126,9 @@ Page({
     if(this.data.tabIndex==2){
       // this.hotList()
       // this.communityRecord()
-      this.arriveUserList()
+      // this.arriveUserList()
+      // this.customerPage()
+      // this.featuredList()
     }
   },
 
@@ -154,7 +162,18 @@ Page({
    * 页面上拉触底事件的处理函数
    */
   onReachBottom() {
-
+	if(this.data.types==1&&this.data.tabIndex==2){
+	  this.setData({
+		  pageNum: this.data.pageNum + 1,
+	  })
+	  this.customerPage()
+	}
+	if(this.data.types==1&&this.data.tabIndex==1){
+		this.setData({
+			pageNum: this.data.pageNum + 1,
+		})
+		this.communityRecord()
+	  }
   },
 
   /**
@@ -193,17 +212,41 @@ Page({
     this.arriveUserList()
   },
   communityRecord(){//查询宝妈社区动态列表
+    wx.showLoading({
+      title: '加载中',
+      })
     let left=this
     let data={
-      pageSize:1000,
-      pageNum:1,
+      pageSize:left.data.pageSize,
+      pageNum:left.data.pageNum,
       orderType:1
     }
 		axios.get(api.communityRecord,data).then(res => {
 				if(res.data.code==200){
-				  left.setData({
-						communityRecord:res.data.data.rows,
-					})
+		  let data=res.data.data.rows
+		  let types =data.length == 10 ? 1 : 2;
+		  let dtnow;
+		  if (left.data.pageNum == 1) {
+			dtnow = []
+		  } else {
+			dtnow = left.data.communityRecord
+		  }
+          data.forEach(item=>{
+           if(item.content.length>115){
+             item.packUpShow=false
+             item.moreBtns=true
+             item.moreBtn=true
+           }else{
+           item.packUpShow=false
+           item.moreBtns=false
+           item.moreBtn=false
+           }
+         })
+		  left.setData({
+			communityRecord:dtnow.concat(data),
+			types:types
+          })
+          wx.hideLoading()
 				}else{
 					wx.showToast({
 						title:  res.data.msg,
@@ -241,7 +284,7 @@ Page({
             userId:res.data.data?res.data.data[0].userId:''
           })
           // left.dayList()
-          left.getCustomerServiceStep()
+        //   left.getCustomerServiceStep()
 				}else{
 					wx.showToast({
 						title:  res.data.msg,
@@ -356,6 +399,9 @@ Page({
 		})
   } ,
   feedPostUserPage(){//查询指定用户朋友圈列表
+    wx.showLoading({
+      title: '加载中',
+      })
     let left=this
 		let data={
       pageSize:1000,
@@ -369,9 +415,22 @@ Page({
     }
 		axios.get(api.customerServiceStep,data).then(res => {
 				if(res.data.code==200){
-				  left.setData({
-						userPageList:res.data.data,
-					})
+          let data=res.data.rows
+          data.forEach(item=>{
+           if(item.content.length>115){
+             item.packUpShow=false
+             item.moreBtns=true
+             item.moreBtn=true
+           }else{
+           item.packUpShow=false
+           item.moreBtns=false
+           item.moreBtn=false
+           }
+         })
+          left.setData({
+            userPageList:data,
+          })
+          wx.hideLoading()
 				}else{
 					wx.showToast({
 						title:  res.data.msg,
@@ -547,7 +606,9 @@ Page({
   titleClick(e){
     let index = e.currentTarget.dataset.index
     this.setData({
-      tabIndex:index
+	  tabIndex:index,
+	  pageNum:1,
+	  types:''
     })
      if(index==1){
       this.hotList()
@@ -555,6 +616,7 @@ Page({
      }
      if(index==2){
       this.arriveUserList()
+      this.customerPage()
      }
   },
   momDetails(e){
@@ -563,9 +625,92 @@ Page({
       url: '/pages/newMomDetails/newMomDetails?postId='+postId,
     })
   },
-  momCommunity(){
+  momCommunity(e){
+	  console.log(e);
+	  let userId=e.currentTarget.dataset.userid
     wx.navigateTo({
-      url: '/packageA/pages/momCommunity/momCommunity',
+      url: '/packageA/pages/momCommunity/momCommunity?userId'+userId,
     })
+  },
+  packUp(e){//收起全文 动态
+    let index=e.currentTarget.dataset.index
+    this.setData({
+      [`userPageList[${index}].packUpShow`]:!this.data.userPageList[index].packUpShow,
+      [`userPageList[${index}].moreBtns`]:!this.data.userPageList[index].moreBtns
+    })
+  },
+  packUps(e){//收起全文 话题
+    let index=e.currentTarget.dataset.index
+    this.setData({
+      [`communityRecord[${index}].packUpShow`]:!this.data.communityRecord[index].packUpShow,
+      [`communityRecord[${index}].moreBtns`]:!this.data.communityRecord[index].moreBtns
+    })
+  },
+  customerPage(){
+    wx.showLoading({
+      title: '加载中',
+      })
+    let left=this
+		let data={
+      pageSize:left.data.pageSize,
+      pageNum:left.data.pageNum,
+    }
+    // if(left.data.date){
+    //   data.date=left.data.date
+    // }
+    // if(left.data.taskNodeId){
+    //   data.taskNodeId=left.data.taskNodeId
+    // }
+		axios.get(api.customerPage,data).then(res => {
+				if(res.data.code==200){
+		  let data=res.data.rows
+		  let types =data.length == 10 ? 1 : 2;
+		  let dtnow;
+		  if (left.data.pageNum == 1) {
+			dtnow = []
+		  } else {
+			dtnow = left.data.userPageList
+		  }
+          data.forEach(item=>{
+           if(item.content.length>115){
+             item.packUpShow=false
+             item.moreBtns=true
+             item.moreBtn=true
+           }else{
+           item.packUpShow=false
+           item.moreBtns=false
+           item.moreBtn=false
+           }
+         })
+          left.setData({
+			userPageList:dtnow.concat(data),
+			types:types
+          })
+          wx.hideLoading()
+				}else{
+					wx.showToast({
+						title:  res.data.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+  },
+  featuredList(){
+    let left=this
+    axios.get(api.featuredList).then(res => {
+      if(res.data.code==200){
+        let data=res.data.data
+        left.setData({
+          featuredList:data,
+        })
+      }else{
+        wx.showToast({
+          title:  res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+      }
+  })
   }
 })

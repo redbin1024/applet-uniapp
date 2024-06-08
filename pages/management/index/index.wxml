@@ -19,7 +19,7 @@
 				<text wx:if="{{item.occupancyStatus==2}}" class="contentTitle1_2">已入住</text>
 			</view>
 			<view class="contentTitle">
-				{{item.staffName}}
+				{{item.suiteName}}
 			</view>
 			<view class="fgx"></view>
 			<view class="contentTitle2">

@@ -8,6 +8,9 @@
     * 页面的初始数据
     */
    data: {
+	types:'',
+    pageSize:10,
+    pageNum:1,
     tabindex:0,
     listTab:[],
      userPageList:[],
@@ -80,7 +83,12 @@
     * 页面上拉触底事件的处理函数
     */
    onReachBottom() {
- 
+	if(this.data.types==1){
+		this.setData({
+			pageNum: this.data.pageNum + 1,
+		})
+		this.feedPostUserPage(this.data.userId)
+	  }
    },
  
    /**
@@ -91,10 +99,13 @@
    },
 
    feedPostUserPage(userId){//查询指定用户朋友圈列表
+    wx.showLoading({
+      title: '加载中',
+      })
      let left=this
      let data={
-       pageSize:1000,
-       pageNum:1,
+       pageSize:left.data.pageSize,
+       pageNum:left.data.pageNum,
        userId:userId
      }
      if(left.data.date){
@@ -105,9 +116,31 @@
      }
      axios.get(api.customerServiceStep,data).then(res => {
          if(res.data.code==200){
-           left.setData({
-             userPageList:res.data.data,
-           })
+		  let data=res.data.rows
+		  let types =data.length == 10 ? 1 : 2;
+		  let dtnow;
+		  if (left.data.pageNum == 1) {
+			dtnow = []
+		  } else {
+			dtnow = left.data.userPageList
+		  }
+          data.forEach(item=>{
+           if(item.content.length>115){
+             item.packUpShow=false
+             item.moreBtns=true
+             item.moreBtn=true
+           }else{
+           item.packUpShow=false
+           item.moreBtns=false
+           item.moreBtn=false
+           }
+         })
+       
+		   left.setData({
+			userPageList:dtnow.concat(data),
+			types:types
+          })
+           wx.hideLoading()
          }else{
            wx.showToast({
              title:  res.data.msg,
@@ -208,9 +241,10 @@
       delta: 1
     });
   }, 
-  momDetails(){
+  momDetails(e){
+	  let postId=e.currentTarget.dataset.postid
     wx.navigateTo({
-      url: '/pages/newMomDetails/newMomDetails',
+      url: '/pages/newMomDetails/newMomDetails?postId='+postId
     })
   },
   getCustomerServiceNode(userId){
@@ -252,5 +286,12 @@
       taskNodeId:taskNodeId
     })
     this.feedPostUserPage(this.data.userId)
-  }
+  },
+  packUp(e){//收起全文
+    let index=e.currentTarget.dataset.index
+    this.setData({
+      [`userPageList[${index}].packUpShow`]:!this.data.userPageList[index].packUpShow,
+      [`userPageList[${index}].moreBtns`]:!this.data.userPageList[index].moreBtns
+    })
+  },
  })

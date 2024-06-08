@@ -203,20 +203,40 @@
 .topic1Text3_1 {
 	color: hsla(0, 0%, 67%, 1);
 	font-size: 24rpx;
-	position: absolute;
-	left:40%;
 }
 
 .topic1Text3_2 {
 	display: flex;
 	align-items: center;
-	position: relative;
-	width: 60%;
 }
 .topic1Text3topic1Text3{
 	width: 40rpx;
 	height: 40rpx;
 	border-radius: 100rpx;
+}
+.avatar-list-stacked .avatar {
+	box-shadow: 0 0 0 1px #fff;
+}
+.avatar-list-stacked .avatar {
+	margin-right: -0.8em !important;
+}
+.avatar {
+	width: 1.5rem;
+	height: 1.5rem;
+	line-height: 5rem;
+	display: inline-block;
+	background: #2ddcd3 no-repeat center/cover;
+	position: relative;
+	text-align: center;
+	color: #fff;
+	font-weight: 600;
+	vertical-align: bottom;
+	font-size: .875rem;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	border-radius: 50%;
 }
 .title{
 	position: absolute;

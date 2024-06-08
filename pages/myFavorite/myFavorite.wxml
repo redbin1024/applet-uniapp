@@ -68,16 +68,24 @@
 				<view class="topic1Text2">
 					<text class="topic1Text2_1">简介：</text><text class="topic1Text2_2">{{item.topicDescription}}</text>
 				</view>
-				<view class="topic1Text3">
+				<!-- <view class="topic1Text3">
 					<view class="topic1Text3_2">
 							<image wx:for="{{item.userList}}" wx:for-item="res" wx:for-index="i" wx:key="i" src="{{res.avatar}}" class="topic1Text3topic1Text3" style='transform:translateX({{-index*20}}rpx)'>
 							</image>
 						<text class="topic1Text3_1">{{item.postNum}}+人参与</text>
 					</view>
-					<!-- <view class="participation">
-						参与
-					</view> -->
-				</view>
+			
+				</view> -->
+				<view class="topic1Text3">
+							<!-- body -->
+							<view class="avatar-list-stacked">
+								<text wx:for="{{item.userList}}" wx:for-item="res" wx:for-index="i" wx:key="i" class="avatar" style="background: url({{res.avatar}}) center center;background-repeat:no-repeat;background-size: cover; background-position:0px 0px;  "></text>
+							</view>
+							<view class="topic1Text3_2">
+								<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/328f8e35-a207-4845-b987-71ca8fd2c79c.png" mode="" style="width: 30rpx;height: 30rpx;margin-right: 4rpx;" />
+								<text class="topic1Text3_1 ">{{item.postNum}}人参与</text>
+							</view>
+						</view>
 			</view>
 			<!-- <view class="title">
 				热门

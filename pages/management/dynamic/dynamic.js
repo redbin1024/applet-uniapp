@@ -7,6 +7,9 @@ Page({
    * 页面的初始数据
    */
   data: {
+	types:'',
+    pageSize:10,
+    pageNum:1,
     bottomHeight:0 ,//定义comment容器与page容器下边界之间的距离
     content:'',
     replyShow:false,
@@ -16,10 +19,10 @@ Page({
     showInput:false,
     likeShow:false,
     listData:[],
-    from:{
-      pageSize:100,
-      pageNum:1
-    },
+    // from:{
+    //   pageSize:100,
+    //   pageNum:1
+    // },
     selected:2,//默认选中首页
     color: "#777777",
     selectedColor: "#7E6DFC",
@@ -125,7 +128,13 @@ Page({
    * 页面上拉触底事件的处理函数
    */
   onReachBottom() {
-
+	if(this.data.types==1){
+		this.setData({
+			pageNum: this.data.pageNum + 1,
+		})
+		this.getList()
+	  }
+  
   },
 
   /**
@@ -150,15 +159,26 @@ Page({
     })
   },
   getList(){//列表
-     let left=this
-    axios.get(api.feedPostPage,left.data.from).then(res => {
+	 let left=this
+	 let data={
+		pageSize:left.data.pageSize,
+		pageNum:left.data.pageNum
+	  }
+    axios.get(api.feedPostPage,data).then(res => {
       if(res.data.code==200){
         wx.showToast({
           title: res.data.msg,
           icon: 'none',
           duration: 2000//持续的时间
         })
-        let data=res.data.rows
+		let data=res.data.rows
+		let types =data.length == 10 ? 1 : 2;
+		let dtnow;
+		if (left.data.pageNum == 1) {
+		  dtnow = []
+		} else {
+		  dtnow = left.data.listData
+		}
         data.forEach(item => {
           item.show=false
             if(item.content.length>100){
@@ -171,9 +191,10 @@ Page({
             item.moreBtn=false
             }
         });
-        left.setData({
-          listData:data
-        })
+		left.setData({
+			listData:dtnow.concat(data),
+			types:types
+		  })
       }else{
         wx.showToast({
           title: res.data.msg,

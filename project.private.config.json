@@ -2170,6 +2170,41 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packageA/pages/participateProject/participateProject",
+          "query": "topicInfo=%7B%22topicId%22%3A%221789846287862042626%22%2C%22topicName%22%3A%22%E5%A6%82%E4%BD%95%E5%BA%94%E5%AF%B9%E5%A9%B4%E5%84%BF%E7%9A%84%E5%93%AD%E9%97%B9%22%2C%22topicPhotos%22%3A%5B%22http%3A%2F%2Faiermuying.oss-cn-shenzhen.aliyuncs.com%2F2024%2F05%2F13%2Fcc77225eeea3453daa9dce42b7faec76png%22%5D%2C%22topicStartTime%22%3A%222024-05-02%2000%3A00%3A00%22%2C%22topicEndTime%22%3A%222025-05-02%2000%3A00%3A00%22%2C%22onlineStartTime%22%3A%222024-05-02%2000%3A00%3A00%22%2C%22onlineEndTime%22%3A%222024-05-31%2000%3A00%3A00%22%2C%22onlineStatus%22%3Atrue%2C%22topicStatus%22%3A%221%22%2C%22userList%22%3A%5B%7B%22tenantId%22%3A%22194338%22%2C%22userId%22%3A%221795279859326488589%22%2C%22unionid%22%3Anull%2C%22openid%22%3A%22oSsXE6yrkYgm9bVCncnGlzztomwQ%22%2C%22utype%22%3A%221%22%2C%22tel%22%3A%2218634141309%22%2C%22nickname%22%3A%22%E5%A7%9C%E7%82%8E%E6%9D%BE%22%2C%22sex%22%3A%221%22%2C%22avatar%22%3A%22http%3A%2F%2Faiermuying.oss-cn-shenzhen.aliyuncs.com%2F2024%2F05%2F28%2F40a013192096480ab2701aca833f7bc6jpg%22%2C%22city%22%3Anull%2C%22address%22%3Anull%2C%22lastLoginTime%22%3A%222024-06-07%2009%3A55%3A12%22%2C%22lastLoginIp%22%3A%22116.162.132.151%22%2C%22ipLocation%22%3A%22%E6%B9%96%E5%8D%97%E7%9C%81%E9%95%BF%E6%B2%99%E5%B8%82%22%2C%22rolePermission%22%3Anull%2C%22dueDate%22%3Anull%2C%22birthDate%22%3Anull%2C%22suiteName%22%3A%22%22%2C%22roomNumber%22%3A%22%22%2C%22staffPost%22%3A%22%22%2C%22clubName%22%3A%22%E8%89%BE%E5%B0%94%E9%AB%98%E7%AB%AF%E6%9C%88%E5%AD%90%E4%BC%9A%E6%89%80%22%7D%2Cnull%2C%7B%22tenantId%22%3A%22194338%22%2C%22userId%22%3A%221795279859326488591%22%2C%22unionid%22%3Anull%2C%22openid%22%3A%22oSsXE6-Vpp8JzIPQeDu4glWv47vs%22%2C%22utype%22%3A%221%22%2C%22tel%22%3A%2217324259506%22%2C%22nickname%22%3A%22%E7%8E%8B%E5%9D%A4%E9%BE%99%22%2C%22sex%22%3A%221%22%2C%22avatar%22%3A%22http%3A%2F%2Faiermuying.oss-cn-shenzhen.aliyuncs.com%2F2024%2F05%2F28%2F00b27fe0e3554fd29e4bef0a05a8ec86jpg%22%2C%22city%22%3Anull%2C%22address%22%3Anull%2C%22lastLoginTime%22%3A%222024-06-08%2001%3A46%3A45%22%2C%22lastLoginIp%22%3A%22113.246.210.163%22%2C%22ipLocation%22%3A%22%E6%B9%96%E5%8D%97%E7%9C%81%E9%95%BF%E6%B2%99%E5%B8%82%22%2C%22rolePermission%22%3Anull%2C%22dueDate%22%3Anull%2C%22birthDate%22%3Anull%2C%22suiteName%22%3A%22%22%2C%22roomNumber%22%3A%22%22%2C%22staffPost%22%3A%22%22%2C%22clubName%22%3A%22%E8%89%BE%E5%B0%94%E9%AB%98%E7%AB%AF%E6%9C%88%E5%AD%90%E4%BC%9A%E6%89%80%22%7D%5D%2C%22bookmarkNum%22%3A7%2C%22postNum%22%3A11%2C%22topicDescription%22%3A%22%E5%A9%B4%E5%84%BF%E7%9A%84%E5%93%AD%E9%97%B9%E6%98%AF%E5%B8%B8%E8%A7%81%E7%9A%84%E9%97%AE%E9%A2%98%EF%BC%8C%E4%BD%86%E6%AF%8F%E4%B8%AA%E5%A9%B4%E5%84%BF%E7%9A%84%E5%93%AD%E9%97%B9%E5%8E%9F%E5%9B%A0%E5%8F%AF%E8%83%BD%E5%90%84%E4%B8%8D%E7%9B%B8%E5%90%8C%E3%80%82%E6%9C%89%E6%97%B6%E5%80%99%EF%BC%8C%E5%A9%B4%E5%84%BF%E7%9A%84%E5%93%AD%E9%97%B9%E5%8F%AF%E8%83%BD%E6%98%AF%E9%A5%BF%E4%BA%86%E3%80%81%E5%B0%BF%E5%B8%83%E6%B9%BF%E4%BA%86%E3%80%81%E5%9B%B0%E4%BA%86%EF%BC%8C%E6%88%96%E6%98%AF%E9%9C%80%E8%A6%81%E6%9B%B4%E5%A4%9A%E7%9A%84%E5%85%B3%E6%B3%A8%E5%92%8C%E5%AE%89%E6%8A%9A%E3%80%82%E7%84%B6%E8%80%8C%EF%BC%8C%E6%9C%89%E6%97%B6%E5%A9%B4%E5%84%BF%E7%9A%84%E5%93%AD%E9%97%B9%E5%8F%AF%E8%83%BD%E6%9B%B4%E9%9A%BE%E4%BB%A5%E7%90%86%E8%A7%A3%EF%BC%8C%E8%AE%A9%E7%88%B6%E6%AF%8D%E6%84%9F%E5%88%B0%E5%9B%B0%E6%83%91%E5%92%8C%E7%84%A6%E8%99%91%E3%80%82%22%2C%22isSubscribe%22%3Afalse%2C%22createTime%22%3A%222024-05-13%2002%3A33%3A03%22%2C%22updateTime%22%3A%222024-05-23%2009%3A56%3A17%22%7D&topicId=1789846287862042626",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packageA/pages/index/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packageA/pages/motherSpeak/motherSpeak",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newMomDetails/newMomDetails",
+          "query": "postId=257",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/management/dynamic/dynamic",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }
