@@ -186,7 +186,7 @@ Page({
   //   })
   // }
   //点击出现输入框
-  showInput() {
+  ifInput() {
     let listData=this.data.listData
     listData.forEach(item => {
       if(item.show){
@@ -227,6 +227,9 @@ Page({
           title: res.data.msg,
           icon: 'none',
           duration: 2000//持续的时间
+        })
+        left.setData({
+          inputMessage:''
         })
         this.getList()
       }else{
@@ -342,4 +345,19 @@ Page({
             bottomHeight:0
           })
         },
+        showInput() {
+          this.setData({
+            showInput: true
+          })
+        },
+          //隐藏输入框
+      onHideInput() {
+        this.setData({
+          showInput: false
+        })
+        if(this.data.inputMessage==''){
+          return
+        }
+        this.send()
+      },
 })

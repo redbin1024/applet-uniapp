@@ -166,6 +166,7 @@ tab(e){
  chooseImg: function (e) { 
   var that = this;
   var index = e.currentTarget.dataset.index;
+  console.log(index);
   var contentPhotos = this.data.contentPhotos;
   wx.chooseImage({
     // count: 1, // 默认9
@@ -192,7 +193,6 @@ tab(e){
             },
             success: function (rests) {
               let data = JSON.parse(rests.data)
-              console.log(JSON.parse(rests.data));
               if(data.code==200){
                 wx.hideLoading()
                 let datas = that.data.imgUrl
@@ -261,5 +261,24 @@ add(){
       })
     }
 })
-}
+},
+    // 删除图片
+    deleteImg: function (e) {
+      let list=this.data.list
+      var index = e.currentTarget.dataset.index;
+      list[index].photos.splice(index, 1);
+      this.setData({
+        list:list
+      　　})
+    },
+    previewImage: function (e) {  
+      var index=e.currentTarget.dataset.index;
+      var current=e.currentTarget.dataset.src;
+      var url=this.data.list[index].photos;
+      wx.previewImage({
+        current: current, // 当前显示图片的http链接
+        urls:url// 需要预览的图片http链接列表
+    })
+    
+    } ,
 })

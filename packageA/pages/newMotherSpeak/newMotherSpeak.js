@@ -565,7 +565,6 @@
              dayList:listTab,
              taskNodeId:listTab[0].stepList.length>0?listTab[0].stepList[0].taskNodeId:'',
              date:listTab.length>0?listTab[0].date:'',
-             // date:res.data.data[0].date
              endDate:listTab.length>0?listTab[0].endDate:'',
              startDate:listTab.length>0?listTab[0].startDate:'',
            })

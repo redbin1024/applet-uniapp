@@ -7,6 +7,8 @@ Page({
    * 页面的初始数据
    */
   data: {
+    inputMessage:'',//评论的value
+    showInput:false,
 	types:'',
     pageSize:10,
     pageNum:1,
@@ -251,18 +253,20 @@ Page({
 				}
 		})
   },
-  showInput(e){
+  ifInput(e){
     let postId=e.currentTarget.dataset.postid
     let index=e.currentTarget.dataset.index
     let left=this
+    console.log(postId);
     this.setData({
-      replyShow:!left.data.replyShow,
+      showInput:!left.data.showInput,
       [`postPageList[${index}].show`]:!left.data.postPageList[index].show,
       replyPostId:postId
     })
   },
     // 获取焦点 唤起软键盘
     bindfocus(e){
+      console.log(e);
       this.setData({
         bottomHeight:e.detail.height //将键盘的高度设置为comment容器与page容器下边界之间的距离。
       })
@@ -301,4 +305,20 @@ Page({
             }
         })
     },
+    showInput() {
+      this.setData({
+        showInput: true
+      })
+    },
+      //隐藏输入框
+  onHideInput() {
+    this.setData({
+      showInput: false
+    })
+    if(this.data.content==''){
+  
+      return
+    }
+    this.sendOut()
+  },
 })

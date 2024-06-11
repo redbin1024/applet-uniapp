@@ -8,15 +8,25 @@
     * 页面的初始数据
     */
    data: {
-	types:'',
+    feedbackType:'', 
+    pageSizes:2,
+    pageNums:1,
+    toLoadShow:false,
+    userIndex:0,
+    startDate:'',
+    endDate:'', 
+    dayList:[],
+    dayIndex:0,
+	  types:'',
     pageSize:10,
     pageNum:1,
-    tabindex:0,
+    tabindex:-1,
     listTab:[],
      userPageList:[],
      roomFeedbackList:[],
      userId:'',
-     taskNodeId:''
+     taskNodeId:'',
+     arriveUserList:[]
    },
  
    /**
@@ -31,9 +41,9 @@
       eventTime:newDateTime
      }
      point.basePoint(data)
-     this.getCustomerServiceNode(options.userId)
-     this.feedPostUserPage(options.userId) 
-     this.roomFeedbackList(options.userId)
+    //  this.getCustomerServiceNode(options.userId)
+     this.arriveUserList()
+     this.roomFeedbackList(options.userId) 
      this.setData({
       userId:options.userId
      })
@@ -83,12 +93,20 @@
     * 页面上拉触底事件的处理函数
     */
    onReachBottom() {
-	if(this.data.types==1){
+	if(this.data.feedbackType==1){
 		this.setData({
-			pageNum: this.data.pageNum + 1,
+			pageNums: this.data.pageNums + 1,
 		})
-		this.feedPostUserPage(this.data.userId)
+		this.roomFeedbackList(this.data.userId)
 	  }
+   },
+   toLoad(){
+    if(this.data.types==1){
+      this.setData({
+        pageNum: this.data.pageNum + 1,
+      })
+      this.feedPostUserPage(this.data.userId)
+      }
    },
  
    /**
@@ -108,8 +126,15 @@
        pageNum:left.data.pageNum,
        userId:userId
      }
-     if(left.data.date){
-       data.date=left.data.date
+    //  if(left.data.date){
+    //    data.date=left.data.date
+    //  }
+    if(left.data.endDate&&left.data.startDate){
+      data.endDate=left.data.endDate
+      data.startDate=left.data.startDate
+     }else{
+      data.endDate=left.data.dayList.length>0?left.data.dayList[0].endDate:''
+      data.startDate=left.data.dayList.length>0?left.data.dayList[0].startDate:''
      }
      if(left.data.taskNodeId){
        data.taskNodeId=left.data.taskNodeId
@@ -135,11 +160,21 @@
            item.moreBtn=false
            }
          })
-       
+    let dtnows=dtnow.concat(data)
 		   left.setData({
-			userPageList:dtnow.concat(data),
+			userPageList:dtnows,
 			types:types
           })
+          if(dtnows.length==res.data.total){
+            left.setData({
+              toLoadShow:false
+            })
+          }
+          if(dtnows.length<res.data.total){
+            left.setData({
+              toLoadShow:true
+            })
+          }
            wx.hideLoading()
          }else{
            wx.showToast({
@@ -153,14 +188,24 @@
    roomFeedbackList(userId){//查询指定用户评价列表
      let left=this
      let data={
-       pageSize:1000,
-       pageNum:1,
+       pageSize:left.data.pageSizes,
+       pageNum:left.data.pageNums,
        userId:userId
      }
      axios.get(api.roomFeedbackList,data).then(res => {
          if(res.data.code==200){
+          let data=res.data.data.rows
+          let types =data.length == 2 ? 1 : 2;
+          let dtnow;
+          if (left.data.pageNums == 1) {
+          dtnow = []
+          } else {
+          dtnow = left.data.roomFeedbackList
+          }
+          let dtnows=dtnow.concat(data)
            left.setData({
-             roomFeedbackList:res.data.data.rows,
+             roomFeedbackList:dtnows,
+             feedbackType:types
            })
          }else{
            wx.showToast({
@@ -247,43 +292,46 @@
       url: '/pages/newMomDetails/newMomDetails?postId='+postId
     })
   },
-  getCustomerServiceNode(userId){
-    let left=this
-     let data={
-      userId:userId,
-     }
-     axios.get(api.getCustomerServiceNode,data).then(res => {
-         if(res.data.code==200){
-           let listTab=[
-             {
-              nodeName:'全部',
-              taskNodeId:''
-             }
-           ]
-           res.data.data.forEach(item=>{
-            listTab.push({
-              taskNodeId:item.taskNodeId,
-              nodeName:item.nodeName
-            })
-           })
-           left.setData({
-            listTab:listTab
-           })
-         }else{
-           wx.showToast({
-             title:  res.data.msg,
-             icon: 'none',
-             duration: 2000//持续的时间
-           })
-         }
-     })
-  },
+  // getCustomerServiceNode(userId){
+  //   let left=this
+  //    let data={
+  //     userId:userId,
+  //    }
+  //    axios.get(api.getCustomerServiceNode,data).then(res => {
+  //        if(res.data.code==200){
+  //          console.log(res.data.data);
+  //          let listTab=[
+  //            {
+  //             nodeName:'全部',
+  //             taskNodeId:''
+  //            }
+  //          ]
+  //          res.data.data.forEach(item=>{
+  //           listTab.push({
+  //             taskNodeId:item.taskNodeId,
+  //             nodeName:item.nodeName
+  //           })
+  //          })
+  //          left.setData({
+  //           listTab:listTab
+  //          })
+  //          console.log(listTab);
+  //        }else{
+  //          wx.showToast({
+  //            title:  res.data.msg,
+  //            icon: 'none',
+  //            duration: 2000//持续的时间
+  //          })
+  //        }
+  //    })
+  // },
   tab(e){
     let index = e.currentTarget.dataset.index
     let taskNodeId = e.currentTarget.dataset.tasknodeid
     this.setData({
       tabindex:index,
-      taskNodeId:taskNodeId
+      taskNodeId:taskNodeId,
+      pageNum:1
     })
     this.feedPostUserPage(this.data.userId)
   },
@@ -294,4 +342,85 @@
       [`userPageList[${index}].moreBtns`]:!this.data.userPageList[index].moreBtns
     })
   },
+  arriveUserList(){//查询已到店入住客户列表
+    let left=this
+		axios.get(api.arriveUserList).then(res => {
+				if(res.data.code==200){
+				  left.setData({
+            arriveUserList:res.data.data,
+            userId:res.data.data?res.data.data[0].userId:''
+          })
+          left.getCustomerServiceStep()
+				}else{
+					wx.showToast({
+						title:  res.data.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+  },
+  user(e){
+    let userId=e.currentTarget.dataset.userid
+    let index=e.currentTarget.dataset.index
+    this,this.setData({
+     userIndex:index,
+     userId:userId,
+     dayIndex:0,
+     tabindex:-1,
+     taskNodeId:'',
+     pageNum:1
+    })
+    // this.getCustomerServiceNode(userId)
+    // this.feedPostUserPage(userId)
+    // this.feedPostUserPage(userId) 
+    this.getCustomerServiceStep()
+   },
+   getCustomerServiceStep(){//获取用户服务过程天数以及对应的节点
+    let left=this
+    let data={
+      userId:left.data.userId,
+      group:'week'
+    }
+		axios.get(api.getCustomerServiceStep,data).then(res => {
+				if(res.data.code==200){
+          let data=res.data.data
+				  left.setData({
+            dayList:data,
+            endDate:data.length>0?data[0].endDate:'',
+            startDate:data.length>0?data[0].startDate:'', 
+          })
+     left.feedPostUserPage(left.data.userId) 
+				}else{
+					wx.showToast({
+						title:  res.data.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+  },
+  swichNav(e){
+    let current=e.currentTarget.dataset.current
+    let endDate=e.currentTarget.dataset.enddate   
+    let startDate=e.currentTarget.dataset.startdate  
+    let taskName=e.currentTarget.dataset.taskname
+    this.setData({
+      dayIndex:current,
+      tabindex:-1,
+      taskNodeId:'',
+      endDate:endDate,
+      startDate:startDate,
+      pageNum:1
+    })
+    this.feedPostUserPage(this.data.userId)
+  },
+  all(){
+    this.setData({
+      tabindex:-1,
+      taskNodeId:'',
+      pageNum:1
+    })
+    this.feedPostUserPage(this.data.userId)
+  }
  })

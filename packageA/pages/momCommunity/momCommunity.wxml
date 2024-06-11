@@ -5,21 +5,37 @@
 				<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/05/28/6957b08ed5c14cb8b479c5fcc0f48c17png" mode="" style="width: 18rpx;height: 34rpx;" />
 			</view>
 			<view class="headTitle">
-				Ella的社区
+				宝妈社区
 			</view>
 		</view>
 		<view class="backContentRight">
-	<view class="headNick">
+	<!-- <view class="headNick">
 		<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/05/28/be63532e486e4d5e8c3c6f93debb67b1png" mode="" style="width:110rpx;height:110rpx;border-radius: 50rpx;"/>
 		<view class="nickname">
 			Ella
 		</view>
-	</view>
+	</view> -->
+	<view class="roll">
+				<view class="rollImg" wx:for="{{arriveUserList}}" wx:key="index" bindtap="user" data-userid="{{item.userId}}" data-index="{{index}}">
+					<image src="{{item.avatar}}" class="{{index==userIndex?'imgActive':'rollImgs'}}" mode=""/>
+					<view class="{{index==userIndex?'rollTextActive':'rollText'}}">
+						{{item.nickname}}
+					</view>
+				</view>
+			</view>
+			<view class="tabList">
+				<scroll-view scroll-x="true" class="tab-h" scroll-left="{{scrollLeft}}">
+					<view class="tab-item {{dayIndex==index?'border-triangle-bottom':''}}" data-current="{{index}}" data-taskname="{{item.dayName}}" bindtap="swichNav" data-date="{{item.date}}" data-enddate="{{item.endDate}}" data-startdate="{{item.startDate}}" data-feedpostid="{{item.feedPostId}}" wx:for="{{dayList}}" wx:key="index">{{item.dayName}}</view>
+				</scroll-view>
+			</view>
 	<view class="tabList">
 		<view class="tag">
 			标签:
 		</view>
-		<view wx:for="{{listTab}}" wx:key="index" class="{{tabindex==index?'activeTab':'tabList1'}}" bindtap="tab" data-index="{{index}}" data-tasknodeid="{{item.taskNodeId}}">
+		<view class="{{tabindex==-1?'activeTab':'tabList1'}}" bindtap="all">
+			全部
+		</view>
+		<view wx:for="{{dayList[dayIndex].stepList}}" wx:key="index" class="{{tabindex==index?'activeTab':'tabList1'}}" bindtap="tab" data-index="{{index}}" data-tasknodeid="{{item.taskNodeId}}">
 			 {{item.nodeName}}
 		</view>
 	</view>
@@ -113,6 +129,9 @@
 					</button>
 				</view>
 				</view>
+			</view>
+			<view class="toLoad" bindtap="toLoad" wx:if="{{toLoadShow}}">
+				加载更多数据
 			</view>
 			<view class="text">
 				妈妈评分

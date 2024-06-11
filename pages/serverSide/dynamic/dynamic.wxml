@@ -37,7 +37,7 @@
 						<view class="{{item.contentPhotos.length > 1 ? 'many_img' : ''}}">
 							<!-- 遍历 -->
 							<!-- 在这里判断图片的数量是单站还是四张，分别给不同样式，来实现，一排是两张还是三张 -->
-							<view wx:for="{{item.contentPhotos}}" wx:for-item="res" wx:key="index" class="img_item {{item.contentPhotos.length == 1||item.contentPhotos.length == 2 ? 'many' : item.contentPhotos.length>=3 ? 'four' :''}}">
+							<view wx:for="{{item.contentPhotos}}" wx:for-item="res" wx:key="index" class="img_item {{item.contentPhotos.length == 1||item.contentPhotos.length == 2||item.contentPhotos.length == 4 ? 'many' : item.contentPhotos.length>=3 ? 'four' :''}}">
 								<!-- 如果只有一张图片 bindload="oneImageLoad" 获取图片宽高，并计算宽高比，来判断图片的 mode 是 widthFix 还是 heightFix -->
 								<!-- <view class="video_box" wx:if="{{item.type == 2}}" style="width: {{width}}rpx;height: {{height}}rpx;">
 									<view class="video_marks" catchtap="previewImage" data-index="{{index}}" data-sources="{{item.contentPhotos}}"></view>
@@ -67,7 +67,7 @@
 							</view>
 							<view class="fgxs">
 							</view>
-							<view class="like2" bindtap="showInput">
+							<view class="like2" bindtap="ifInput">
 								<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/03/c8250680665a41a484770804f828253fpng" mode=""style="width: 26rpx;height: 26rpx;"/>
 								<view  class="like1_1">
 									评论
@@ -112,7 +112,11 @@
     </view>
   </view>
 </view> -->
-<view class="comments" style="bottom:{{bottomHeight}}px;" wx:if="{{replyShow}}"> 
+<!-- <view class="comments" style="bottom:{{bottomHeight}}px;" wx:if="{{replyShow}}"> 
   <textarea class="textarea" show-confirm-bar="{{false}}" auto-height="true" auto-focus="true" cursor-spacing='0' adjust-position="{{false}}"  	 placeholder="评论" maxlength="1000" value="{{inputMessage}}" bindfocus="bindfocus" bindinput="bindinput" bindblur="bindblur"></textarea>
   <button type="primary" class="send_out" style="width: 100rpx;height: 60rpx;line-height: 60rpx;" disabled="{{inputMessage?false:true}}" bindtap="send" >发送</button>
+</view> -->
+<view class="input-section" wx:if="{{showInput}}">
+  <input class='input_input' value="{{inputMessage}}" focus="auto" placeholder="评论" bindinput='bindinput' bindblur="onHideInput" confirm-type="send" bindconfirm="sendTextMsg"></input>
+	<button type="primary" class="send_out" style="width: 140rpx;height: 80rpx;line-height: 80rpx;margin-bottom: 5rpx;" disabled="{{inputMessage?false:true}}" bindtap="send" >发送</button>
 </view>

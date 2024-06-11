@@ -99,6 +99,7 @@
 }
 .uploadingImg{
 	margin-left: 20rpx;
+	position: relative;
 }
 
 .uploadings {
@@ -138,4 +139,13 @@
 	color: #ffff;
 	border-radius: 88rpx;
 	margin-top: 20rpx;
+}
+
+.imgCancel{
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: #fff;
+  border-radius: 50rpx;
+
 }

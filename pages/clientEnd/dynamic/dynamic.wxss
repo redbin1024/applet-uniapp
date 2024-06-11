@@ -71,8 +71,8 @@
   padding-left: 4rpx;
 }
 .videos{
-	width: 322rpx;
-  height: 430rpx;
+	width: 240rpx;
+  height: 240rpx;
 }
 .videos video{
 	width: 100%;
@@ -112,9 +112,9 @@
   width: 100%;
   height: 100%;
 }
-.img_item.many:nth-child(3n) {
+/* .img_item.many:nth-child(3n) {
   margin-right: 0;
-}
+} */
 .message{
 	background: #EBEBEB;
 	border-radius: 4rpx;
@@ -345,4 +345,53 @@
   position: absolute;
   right: 24rpx;
   bottom: 60rpx;
+}
+
+
+
+
+/* 点赞 评论触发键盘输入 的input样式 */
+.input-section {
+	position: fixed;
+	display: flex;
+	align-items: center;
+	height: 110rpx;
+	bottom: 0rpx;
+	left: 0rpx;
+	right: 0rpx;
+	z-index: 500;
+	background: #f2f2f2;
+}
+
+.input_input {
+	background: #fff;
+	margin-left: 12rpx;
+	z-index: 500;
+	width:70%;
+	height: 94rpx;
+	padding-left: 35rpx;
+	font-size: 30rpx;
+	border-radius: 6rpx
+}
+
+.send_btn {
+	width: 140rpx;
+	height: 79rpx;
+	position: absolute;
+	top: 13rpx;
+	right: 14rpx;
+	background: var(--green);
+	z-index: 550;
+	border-radius: 10rpx;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.send_btn_text {
+	display: flex;
+	font-size: 32rpx;
+	font-family: 'PingFang';
+	color: #fff;
+	z-index: 560;
 }

@@ -225,7 +225,7 @@ Page({
   //   })
   // }
   //点击出现输入框
-  showInput() {
+  ifInput() {
     let listData=this.data.listData
     listData.forEach(item => {
       if(item.show){
@@ -266,6 +266,9 @@ Page({
           title: res.data.msg,
           icon: 'none',
           duration: 2000//持续的时间
+        })
+        left.setData({
+          inputMessage:''
         })
         this.getList()
       }else{
@@ -363,22 +366,27 @@ Page({
         [`listData[${index}].moreBtns`]:!this.data.listData[index].moreBtns
       })
     },
-         // 获取焦点 唤起软键盘
-         bindfocus(e){
-          this.setData({
-            bottomHeight:e.detail.height //将键盘的高度设置为comment容器与page容器下边界之间的距离。
-          })
-          },
+    
           // 输入内容
           bindinput(e){
             this.setData({
               inputMessage:e.detail.value
             })
           },
-          // 失去焦点 
-          bindblur(e){
-            this.setData({
-              bottomHeight:0
-            })
-          },
+          
+showInput() {
+  this.setData({
+    showInput: true
+  })
+},
+  //隐藏输入框
+onHideInput() {
+this.setData({
+  showInput: false
+})
+if(this.data.inputMessage==''){
+  return
+}
+this.send()
+},
 })

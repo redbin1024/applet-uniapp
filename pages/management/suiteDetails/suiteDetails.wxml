@@ -83,12 +83,15 @@
 								<view>
 									{{item.nickname}}
 								</view>
-								<view class="head1_2" wx:if="{{item.staffPost}}">
+								<view class="head1_2" wx:if="{{item.type=='STAFF'}}">
 									<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/5b82ebb2-4d5c-43ae-83b8-f4621e4f3336.png" mode="" style="width: 40rpx;height: 34rpx;" class="head1Img" />
 									<view class="head1_3">{{item.staffPost}}</view>
 								</view>
-								<view class="head1_4" wx:if="{{item.staffPost==null}}">
-									{{item.staffPost}}
+								<view class="head1_4" wx:if="{{item.type=='USER'}}">
+								宝妈
+								</view>
+								<view class="head1_4" wx:if="{{item.type=='CLUB'}}">
+								会所
 								</view>
 							</view>
 							<view class="discuss1_4">
@@ -97,12 +100,27 @@
 						</view>
 					</view>
 				</view>
-				<view class="discuss2">
+				<view class="{{item.moreBtns?'beyond':'discuss2'}}">
 					{{item.content}}
 				</view>
-				<view class="discuss3">
+				<view class="packUp" wx:if="{{item.moreBtn}}" bindtap="packUp" data-index="{{index}}">{{item.packUpShow?'收回':'展开'}}</view>
+				<!-- <view class="discuss3">
 					<image src="{{res}}" mode="" class="discuss3_1" wx:for="{{item.contentPhotos}}" wx:for-item="res" wx:for-index="i" />
+				</view> -->
+															<!--视频 -->
+			<view class="img_box" wx:if="{{item.videos[0]}}">
+				<view wx:for="{{item.videos}}" wx:for-item="res" wx:key="index" class="videos">
+					<video class="video" src="{{res}}" bindtap="preview" data-src="{{item.videos[0]}}" data-index="0" ontrols="{{false}}"></video>
 				</view>
+			</view>
+			<!-- 图片 -->
+			<view class="img_box" wx:if="{{!item.videos[0]}}">
+				<view class="{{item.contentPhotos.length > 1 ? 'many_img' : ''}}">
+					<view wx:for="{{item.contentPhotos}}" wx:for-item="res" wx:key="index" class="img_item {{item.contentPhotos.length == 1||item.contentPhotos.length == 2||item.contentPhotos.length == 4 ? 'many' : item.contentPhotos.length>=3 ? 'four' :''}}">
+						<image class="img" src="{{res}}" bindtap="previewImage" data-url="{{item.contentPhotos}}" data-src="{{res}}" data-sources="{{item.contentPhotos}}" data-index="{{index}}" mode="aspectFill"></image>
+					</view>
+				</view>
+			</view>
 			</view>
 		</view>
 	</view>
