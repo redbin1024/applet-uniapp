@@ -305,8 +305,8 @@ Page({
     url: '/packageA/pages/momCommunity/momCommunity?userId='+userId,
   })
   //  this.dayList()
-  this.getCustomerServiceStep()
-   this.feedPostUserPage()
+  // this.getCustomerServiceStep()
+  //  this.feedPostUserPage()
   },
   dayList(){//查询客户入住天数列表
     let left=this
