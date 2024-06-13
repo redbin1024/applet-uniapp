@@ -17,7 +17,7 @@
 	</view> -->
 	<view class="roll">
 				<view class="rollImg" wx:for="{{arriveUserList}}" wx:key="index" bindtap="user" data-userid="{{item.userId}}" data-index="{{index}}">
-					<image src="{{item.avatar}}" class="{{index==userIndex?'imgActive':'rollImgs'}}" mode=""/>
+					<image src="{{item.avatar}}" class="rollImgs" mode=""/>
 					<view class="{{index==userIndex?'rollTextActive':'rollText'}}">
 						{{item.nickname}}
 					</view>
