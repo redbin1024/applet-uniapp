@@ -2,14 +2,14 @@
 	<view class="prosonal" >
 		<view class="next">
 		<view class="headImg" bindtap="next">
-			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240201/183e1847-20bc-461e-aecf-444fe898e91f.png" mode="" style="width: 18rpx;height: 34rpx;" />
+			<image src="http://cdn.xiaodingdang1.com/1/120240201/183e1847-20bc-461e-aecf-444fe898e91f.png" mode="" style="width: 18rpx;height: 34rpx;" />
 		</view>
 		<view class="headTitle">
 			孕期助手
 		</view>
 	</view>
 	<view class="headTitle1">
-	<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/12/cfc4cba05d1143659452cd9af33063b9png" mode="" style="width:80rpx;height: 80rpx;"/>
+	<image src="http://cdn.xiaodingdang1.com/2024/04/12/cfc4cba05d1143659452cd9af33063b9png" mode="" style="width:80rpx;height: 80rpx;"/>
 	<view class="headTitle1_1">
 		<view class="headTitle1_2">
 			本周特别关注
@@ -20,12 +20,12 @@
 	</view>
 	</view>
     <view class="infant">
-			<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/12/7e995ae109294916821111f55d32760fpng" mode="" style="width: 235rpx;height: 378rpx;"/>
+			<image src="http://cdn.xiaodingdang1.com/2024/04/12/7e995ae109294916821111f55d32760fpng" mode="" style="width: 235rpx;height: 378rpx;"/>
 		</view>
 		<scroll-view scroll-x="true" class="tab-h" scroll-left="{{gestationWeek}}"> 
 			<view id="pregnancy1" wx:for="{{forList}}" wx:key="index" bindtap="clickTab" data-index="{{index}}">
 			<view class="{{gestationWeek==index+1?'pregnancy1_1':'pregnancy1'}}" >
-				<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/12/8e29af53bd464d3f937c3807f81f9c3epng" mode="" style="width: 10rpx;height: 18rpx;" wx:if="{{gestationWeek!=index+1}}"/>
+				<image src="http://cdn.xiaodingdang1.com/2024/04/12/8e29af53bd464d3f937c3807f81f9c3epng" mode="" style="width: 10rpx;height: 18rpx;" wx:if="{{gestationWeek!=index+1}}"/>
 				<view class="{{gestationWeek==index+1?'pregnancy2':'pregnancy4'}}">
 					<view wx:if="{{gestationWeek!=index+1}}">孕{{index+1}}周</view>
 					<view wx:if="{{gestationWeek==index+1}}" class="pregnancy5">{{index+1}}周</view>
@@ -36,13 +36,13 @@
 			</scroll-view>
 			<view class="pregnancy" >
 				<!-- <view class="pregnancy1">
-				<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/12/8e29af53bd464d3f937c3807f81f9c3epng" mode="" style="width: 10rpx;height: 18rpx;"/>
+				<image src="http://cdn.xiaodingdang1.com/2024/04/12/8e29af53bd464d3f937c3807f81f9c3epng" mode="" style="width: 10rpx;height: 18rpx;"/>
 				<view class="pregnancy4">
 					孕2周 
 				</view>
 			</view> -->
 			<!-- <view class="pregnancy1">
-				<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/12/8e29af53bd464d3f937c3807f81f9c3epng" mode="" style="width: 10rpx;height: 18rpx;"/>
+				<image src="http://cdn.xiaodingdang1.com/2024/04/12/8e29af53bd464d3f937c3807f81f9c3epng" mode="" style="width: 10rpx;height: 18rpx;"/>
 				<view class="pregnancy4">
 					孕1周
 				</view>
@@ -50,7 +50,7 @@
 	
 		</view>
 			<!-- <view class="pregnancy1">
-				<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/12/8e29af53bd464d3f937c3807f81f9c3epng" mode="" style="width: 10rpx;height: 18rpx;"/>
+				<image src="http://cdn.xiaodingdang1.com/2024/04/12/8e29af53bd464d3f937c3807f81f9c3epng" mode="" style="width: 10rpx;height: 18rpx;"/>
 				<view class="pregnancy4">
 					孕24周
 				</view>
@@ -67,10 +67,10 @@
 				<view>
 					孕26周
 				</view>
-				<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/12/4dce02f80b5a45619e17d62b14e526d9png" mode="" style="width: 10rpx;height: 18rpx;" class="pregnancy4"/>
+				<image src="http://cdn.xiaodingdang1.com/2024/04/12/4dce02f80b5a45619e17d62b14e526d9png" mode="" style="width: 10rpx;height: 18rpx;" class="pregnancy4"/>
 			</view> -->
     <view class="matter">
-			<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/12/e7f8252599904cc98f895e7e907c5544png" mode="" style="width: 80rpx;height: 80rpx;"/>
+			<image src="http://cdn.xiaodingdang1.com/2024/04/12/e7f8252599904cc98f895e7e907c5544png" mode="" style="width: 80rpx;height: 80rpx;"/>
 			<view class="matter1">
 				本周事项
 			</view>
@@ -85,7 +85,7 @@
 					</view>
 				</view>
 				<view class="content1_2">
-					<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/12/6377c79ebccb480b9c2a4c9d542259d1png" mode="" style="width:40rpx;height: 26rpx;"/>
+					<image src="http://cdn.xiaodingdang1.com/2024/04/12/6377c79ebccb480b9c2a4c9d542259d1png" mode="" style="width:40rpx;height: 26rpx;"/>
 				</view>
 				<view class="content1_3">
 					<image src="{{pregnancyTracker.babyDevelopmentImage2}}" mode="" style="width:100rpx;height: 108rpx;"/>
@@ -111,7 +111,7 @@
 			</view>
 			<view wx:if="{{tabIndex==1}}">
 			<view class="contentText1">
-				  <image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/12/c92e37dd87b84269ad9dbaa0f7d68f95png" mode="" style="width: 22rpx;height: 22rpx;"/>
+				  <image src="http://cdn.xiaodingdang1.com/2024/04/12/c92e37dd87b84269ad9dbaa0f7d68f95png" mode="" style="width: 22rpx;height: 22rpx;"/>
 					<view class="contentText1_1">
 						{{pregnancyTracker.attentionItem1}}
 					</view>
@@ -122,7 +122,7 @@
 		</view>
 		<view wx:if="{{tabIndex==2}}">
 			<view class="contentText1">
-				  <image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/12/c92e37dd87b84269ad9dbaa0f7d68f95png" mode="" style="width: 22rpx;height: 22rpx;"/>
+				  <image src="http://cdn.xiaodingdang1.com/2024/04/12/c92e37dd87b84269ad9dbaa0f7d68f95png" mode="" style="width: 22rpx;height: 22rpx;"/>
 					<view class="contentText1_1">
 						{{pregnancyTracker.attentionItem2}}
 					</view>
@@ -144,7 +144,7 @@
 				</view>
 			</view>
 			<view class="contentText1">
-				  <image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/12/c92e37dd87b84269ad9dbaa0f7d68f95png" mode="" style="width: 22rpx;height: 22rpx;"/>
+				  <image src="http://cdn.xiaodingdang1.com/2024/04/12/c92e37dd87b84269ad9dbaa0f7d68f95png" mode="" style="width: 22rpx;height: 22rpx;"/>
 					<view class="contentText1_1">
 						{{pregnancyTracker.foodName1}}
 					</view>
@@ -153,7 +153,7 @@
 				{{pregnancyTracker.foodDescription1}}
 			</view>
 			<view class="contentText1">
-				  <image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/12/c92e37dd87b84269ad9dbaa0f7d68f95png" mode="" style="width: 22rpx;height: 22rpx;"/>
+				  <image src="http://cdn.xiaodingdang1.com/2024/04/12/c92e37dd87b84269ad9dbaa0f7d68f95png" mode="" style="width: 22rpx;height: 22rpx;"/>
 					<view class="contentText1_1">
 						{{pregnancyTracker.foodName2}}
 					</view>
@@ -166,7 +166,7 @@
 		<view class="content">
 			<text class="contentText">能不能做</text>
 			<view class="contentText1">
-				  <image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/12/c92e37dd87b84269ad9dbaa0f7d68f95png" mode="" style="width: 22rpx;height: 22rpx;"/>
+				  <image src="http://cdn.xiaodingdang1.com/2024/04/12/c92e37dd87b84269ad9dbaa0f7d68f95png" mode="" style="width: 22rpx;height: 22rpx;"/>
 					<view class="contentText1_1">
 						可以做
 					</view>
@@ -175,7 +175,7 @@
 				{{pregnancyTracker.canDoActivities}}
 			</view>
 			<view class="contentText1">
-				  <image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/12/c92e37dd87b84269ad9dbaa0f7d68f95png" mode="" style="width: 22rpx;height: 22rpx;"/>
+				  <image src="http://cdn.xiaodingdang1.com/2024/04/12/c92e37dd87b84269ad9dbaa0f7d68f95png" mode="" style="width: 22rpx;height: 22rpx;"/>
 					<view class="contentText1_1" id="contentText1_1">
 						不可以做
 					</view>

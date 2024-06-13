@@ -70,16 +70,16 @@
      ],
      imgList:[
        {
-         img:'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/328f8e35-a207-4845-b987-71ca8fd2c79c.png'
+         img:'http://cdn.xiaodingdang1.com/1/120240125/328f8e35-a207-4845-b987-71ca8fd2c79c.png'
        },
        {
-         img:'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/328f8e35-a207-4845-b987-71ca8fd2c79c.png'
+         img:'http://cdn.xiaodingdang1.com/1/120240125/328f8e35-a207-4845-b987-71ca8fd2c79c.png'
        },
        {
-         img:'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/328f8e35-a207-4845-b987-71ca8fd2c79c.png'
+         img:'http://cdn.xiaodingdang1.com/1/120240125/328f8e35-a207-4845-b987-71ca8fd2c79c.png'
        },
        {
-         img:'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/328f8e35-a207-4845-b987-71ca8fd2c79c.png'
+         img:'http://cdn.xiaodingdang1.com/1/120240125/328f8e35-a207-4845-b987-71ca8fd2c79c.png'
        }
      ]
    },

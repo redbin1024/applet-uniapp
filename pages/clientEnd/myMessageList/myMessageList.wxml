@@ -1,29 +1,29 @@
 <view class="main">
 	 <view class="list" bindtap="like"> 
 	 <view class="list_1">
-		<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Group%2048098179%403x.png" mode="" style="width: 100rpx;height: 100rpx;"/>
+		<image src="http://cdn.xiaodingdang1.com/Group%2048098179%403x.png" mode="" style="width: 100rpx;height: 100rpx;"/>
 		 <view class="list_2">
 			 点赞
 		 </view>
 	 </view>
-	  <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/ic_home_%E6%9B%B4%E5%A4%9A_default%403x.png" mode="" style="width: 12rpx;height: 24rpx;"/>
+	  <image src="http://cdn.xiaodingdang1.com/ic_home_%E6%9B%B4%E5%A4%9A_default%403x.png" mode="" style="width: 12rpx;height: 24rpx;"/>
 	 </view>
 	 <view class="fgx">
 	 </view>
 	 <view class="list" bindtap="comment"> 
 	 <view class="list_1">
-		<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Group%2048098180%403x.png" mode="" style="width: 100rpx;height: 100rpx;"/>
+		<image src="http://cdn.xiaodingdang1.com/Group%2048098180%403x.png" mode="" style="width: 100rpx;height: 100rpx;"/>
 		 <view class="list_2">
 			评论
 		 </view>
 	 </view>
-	  <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/ic_home_%E6%9B%B4%E5%A4%9A_default%403x.png" mode="" style="width: 12rpx;height: 24rpx;"/>
+	  <image src="http://cdn.xiaodingdang1.com/ic_home_%E6%9B%B4%E5%A4%9A_default%403x.png" mode="" style="width: 12rpx;height: 24rpx;"/>
 	 </view>
 	 <view class="fgx">
 	 </view>
 	  <view class="list1" bindtap="club" wx:for="{{listData}}" wx:key="index">
 			 <view class="list1_1">
-				 <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Vector%403x%20%284%29.png" mode="" style="width: 100rpx;height: 100rpx;"/>
+				 <image src="http://cdn.xiaodingdang1.com/Vector%403x%20%284%29.png" mode="" style="width: 100rpx;height: 100rpx;"/>
 				 <view class="list1_2">
 					 <view>
 						{{item.clubName}}
@@ -33,7 +33,7 @@
 					 </view>
 				 </view>
 			 </view>
-			 <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/ic_home_%E6%9B%B4%E5%A4%9A_default%403x.png" mode="" style="width: 12rpx;height: 24rpx;"/>
+			 <image src="http://cdn.xiaodingdang1.com/ic_home_%E6%9B%B4%E5%A4%9A_default%403x.png" mode="" style="width: 12rpx;height: 24rpx;"/>
 		</view>
 		<view class="fgx">
 	 </view>

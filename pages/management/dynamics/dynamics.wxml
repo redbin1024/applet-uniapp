@@ -10,8 +10,8 @@
 	<textarea value="" placeholder="这一刻你想说些什么？" class="textarea"/>
 	 <view class="uploading">
 		 <view wx:for="{{[1,2,3,4,5]}}" class="uploadingImg">
-			 <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Rectangle%206871%403x.png" mode="" style="width: 200rpx;height: 200rpx;"/>
+			 <image src="http://cdn.xiaodingdang1.com/Rectangle%206871%403x.png" mode="" style="width: 200rpx;height: 200rpx;"/>
 		 </view>
-		 <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Group%2048098148%403x.png" mode="" style="width: 200rpx;height: 200rpx;"/>
+		 <image src="http://cdn.xiaodingdang1.com/Group%2048098148%403x.png" mode="" style="width: 200rpx;height: 200rpx;"/>
 	 </view>
 </view>

@@ -1,18 +1,18 @@
 <view class="btn">
 		<view class="btn1">
-			<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/450fd9c0bcad41eda68a19ab5228078bpng" mode="" style="width: 32rpx;height: 32rpx;"/>
+			<image src="http://cdn.xiaodingdang1.com/2024/04/24/450fd9c0bcad41eda68a19ab5228078bpng" mode="" style="width: 32rpx;height: 32rpx;"/>
 			<view>
 				预约到店
 			</view>
 		</view>
 		<view  class="btn1" bindtap="phoneCall">
-			<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/d75dc1e024ab4db7a429baf7b916066bpng" mode="" style="width: 32rpx;height: 32rpx;"/>
+			<image src="http://cdn.xiaodingdang1.com/2024/04/24/d75dc1e024ab4db7a429baf7b916066bpng" mode="" style="width: 32rpx;height: 32rpx;"/>
 			<view>
 				电话联系
 			</view>
 		</view>
 		<view class="consult">
-			 <image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/6ee0a6e522fd4a76a8077e2702710f19png" mode="" style="width: 32rpx;height: 32rpx;"/>
+			 <image src="http://cdn.xiaodingdang1.com/2024/04/24/6ee0a6e522fd4a76a8077e2702710f19png" mode="" style="width: 32rpx;height: 32rpx;"/>
 			 <view class="consultTitle">
 				在线咨询
 			 </view>

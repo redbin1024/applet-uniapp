@@ -31,7 +31,7 @@
 								<view class="site">
 									<view class="site_1">
 										<view>
-											<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/1db01911-1eb0-4f0e-8562-ad483dcfb837.png" mode="" style="width: 22rpx;height: 24rpx;" />
+											<image src="http://cdn.xiaodingdang1.com/1/120240115/1db01911-1eb0-4f0e-8562-ad483dcfb837.png" mode="" style="width: 22rpx;height: 24rpx;" />
 										</view>
 										<view class="siteText1">
 											{{item.locationCity}}{{item.locationAddress}}

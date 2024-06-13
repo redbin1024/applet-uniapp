@@ -12,7 +12,7 @@
 					{{item.item}}
 				</view>
 				<view class="tabTitle2">
-						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/0b0d821a-34f4-44ae-b7c6-ef86fb01e034.png" mode="" class="tabTitleImg" style="width: 20rpx;height:20rpx;" />
+						<image src="http://cdn.xiaodingdang1.com/1/120240115/0b0d821a-34f4-44ae-b7c6-ef86fb01e034.png" mode="" class="tabTitleImg" style="width: 20rpx;height:20rpx;" />
 					<view class="tabTitle3"> 
 					{{item.count}}人提到
 					</view>   
@@ -51,7 +51,7 @@
 							</view>
 							<view class="star">
 								<block wx:for="{{item.overallRating}}" wx:for-index="g" wx:key="g">
-									<image class="img" src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/ec065130-933a-4d8d-b0f3-0cbb95280fb2.png" mode="" />
+									<image class="img" src="http://cdn.xiaodingdang1.com/1/120240115/ec065130-933a-4d8d-b0f3-0cbb95280fb2.png" mode="" />
 								</block>
 							</view>
 						</view>
@@ -63,7 +63,7 @@
 					</view>
 					<view class="facility1" bindtap="logFacility" data-index="{{index}}">
 		<view class="text3">{{item.showFacility?'收起':'全文'}}</view>
-		<image src="{{item.showFacility?'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240127/80aa2ca5-069f-477b-91a0-de6f9da90750.png':'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/80019de2-4c63-462a-8b0d-ce652c8004c6.png'}}" mode="" style="width: 24rpx; height: 12rpx;" class="facilityImg" />
+		<image src="{{item.showFacility?'http://cdn.xiaodingdang1.com/1/120240127/80aa2ca5-069f-477b-91a0-de6f9da90750.png':'http://cdn.xiaodingdang1.com/1/120240115/80019de2-4c63-462a-8b0d-ce652c8004c6.png'}}" mode="" style="width: 24rpx; height: 12rpx;" class="facilityImg" />
 	</view>
 					<view>
 						<video src="{{item.videos[0]}}" class="discuss3_1" wx:if="{{item.videos[0]}}"/>

@@ -7,64 +7,64 @@
 					<view wx:for="{{clubHomeList.clubTagNames}}" wx:key="index">{{item}}</view>
 				</view>
 				<view class="site">
-					<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/07/c9dcc2fd0d1143bab2d63803e27ea816png" mode="" style="width: 22rpx;height: 24rpx;" />
+					<image src="http://cdn.xiaodingdang1.com/2024/04/07/c9dcc2fd0d1143bab2d63803e27ea816png" mode="" style="width: 22rpx;height: 24rpx;" />
 					<view class="sites">
 						{{clubHomeList.locationCity}}{{clubHomeList.locationAddress}}
 					</view>
-					<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/08/d0b0288e7eb241afab5419544c4580c6png" style="width: 8rpx;height: 18rpx;"></image>
+					<image src="http://cdn.xiaodingdang1.com/2024/04/08/d0b0288e7eb241afab5419544c4580c6png" style="width: 8rpx;height: 18rpx;"></image>
 				</view>
 			</view>
 			<view class="activity">
 				<!-- <view class="activity_1" bindtap="sign">
-					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/582864e5-555a-4c5a-9290-05665e3179d1.png" mode="" style="width: 118rpx;height: 118rpx;" />
+					<image src="http://cdn.xiaodingdang1.com/1/120240115/582864e5-555a-4c5a-9290-05665e3179d1.png" mode="" style="width: 118rpx;height: 118rpx;" />
 				</view> -->
 				<view class="activity_2" bindtap="sign">
-					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/ca4f3649-bea2-4acd-a4a9-6164eab57510.png" mode="" style="width: 118rpx;height: 118rpx;" />
+					<image src="http://cdn.xiaodingdang1.com/1/120240115/ca4f3649-bea2-4acd-a4a9-6164eab57510.png" mode="" style="width: 118rpx;height: 118rpx;" />
 				</view>
 			</view>
 		</view>
 		<view class="balance-block">
 			<view class="headmenuright1">
 				<view class="headmenulefts" bindtap="maternitySuite">
-					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/4640382f-1b61-437a-9c40-e47393b75a4f.png" mode="" />
+					<image src="http://cdn.xiaodingdang1.com/1/120240115/4640382f-1b61-437a-9c40-e47393b75a4f.png" mode="" />
 				</view>
 				<view>
 					<view class="headmenutops" bindtap="monthlyDiet">
-						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/348ed420-52a3-4ee8-8e36-04bac82d0467.png" mode="" />
+						<image src="http://cdn.xiaodingdang1.com/1/120240115/348ed420-52a3-4ee8-8e36-04bac82d0467.png" mode="" />
 					</view>
 					<view class="headmenubottoms" bindtap="nurseryTeam">
-						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/1d1c93d0-78f0-49c8-9dac-d9717160a1a3.png" mode="" />
+						<image src="http://cdn.xiaodingdang1.com/1/120240115/1d1c93d0-78f0-49c8-9dac-d9717160a1a3.png" mode="" />
 					</view>
 				</view>
 			</view>
 			<view class="headTab">
 				<view class="headTab1" bindtap="postbirthRecovery">
 					<view class="tabImg">
-						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/b3043b58-6874-4456-b441-b63f32e27ac5.png"></image>
+						<image src="http://cdn.xiaodingdang1.com/1/120240115/b3043b58-6874-4456-b441-b63f32e27ac5.png"></image>
 					</view>
 					<view class="tabText">产后康复</view>
 				</view>
 				<view class="headTab1" bindtap="clubFacility">
 					<view class="tabImg">
-						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/65da4230-4722-4275-a590-7f5cf71caaa5.png"></image>
+						<image src="http://cdn.xiaodingdang1.com/1/120240115/65da4230-4722-4275-a590-7f5cf71caaa5.png"></image>
 					</view>
 					<view class="tabText">会所设施</view>
 				</view>
 				<view class="headTab1" bindtap="Starmie">
 					<view class="tabImg">
-						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240116/effe8fd7-da93-4ec8-a52e-c5a5a5edd8d7.png"></image>
+						<image src="http://cdn.xiaodingdang1.com/1/120240116/effe8fd7-da93-4ec8-a52e-c5a5a5edd8d7.png"></image>
 					</view>
 					<view class="tabText">宝妈评价</view>
 				</view>
 				<view class="headTab1" bindtap="pregnancyAssistant">
 					<view class="tabImg">
-						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/2a747eb0-39d9-43c0-952e-939811ae7ddb.png"></image>
+						<image src="http://cdn.xiaodingdang1.com/1/120240115/2a747eb0-39d9-43c0-952e-939811ae7ddb.png"></image>
 					</view>
 					<view class="tabText">孕期助手</view>
 				</view>
 				<view class="headTab1" bindtap="distribution">
 					<view class="tabImg">
-						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/%E6%9C%8D%E5%8A%A1%201%403x%20%281%29.png"></image>
+						<image src="http://cdn.xiaodingdang1.com/%E6%9C%8D%E5%8A%A1%201%403x%20%281%29.png"></image>
 					</view>
 					<view class="tabText">移动月嫂</view>
 				</view>
@@ -103,7 +103,7 @@
 				<view class="packageText2" bindtap="motherSpeak">
 					<view class="more">更多</view>
 					<view class="packageImg">
-						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png"></image>
+						<image src="http://cdn.xiaodingdang1.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png"></image>
 					</view>
 				</view>
 			</view>
@@ -116,9 +116,9 @@
 									<!-- 宝妈动态 -->
 									会所宝妈日常
 								</view>
-								<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240130/84b6bf26-e4d6-4e3d-b83c-57155c90ce3a.png" mode="" style="width: 10rpx;height: 20rpx;margin-left: 8rpx;" />
+								<image src="http://cdn.xiaodingdang1.com/1/120240130/84b6bf26-e4d6-4e3d-b83c-57155c90ce3a.png" mode="" style="width: 10rpx;height: 20rpx;margin-left: 8rpx;" />
 							</view>
-							<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240130/612aa9bb-8f06-4037-9a04-7c361032f77e.png" mode="" style="width: 84rpx;height: 84rpx;" />
+							<image src="http://cdn.xiaodingdang1.com/1/120240130/612aa9bb-8f06-4037-9a04-7c361032f77e.png" mode="" style="width: 84rpx;height: 84rpx;" />
 						</view>
 						<view class="swiperItem">
 							<view class="preciousMothers">
@@ -128,7 +128,7 @@
 										<view class="mother1_3">
 											<view class="mother1Text2">{{communityRecordList.nickname}}</view>
 											<view class="head1_2" wx:if="{{communityRecordList.type=='STAFF'}}">
-												<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/5b82ebb2-4d5c-43ae-83b8-f4621e4f3336.png" mode="" style="width: 40rpx;height: 34rpx;" class="head1Img" />
+												<image src="http://cdn.xiaodingdang1.com/1/120240125/5b82ebb2-4d5c-43ae-83b8-f4621e4f3336.png" mode="" style="width: 40rpx;height: 34rpx;" class="head1Img" />
 												<view class="head1_3">{{communityRecordList.staffPost}}</view>
 											</view>
 											<view wx:if="{{communityRecordList.type=='USER'}}" class="powerpay">
@@ -171,16 +171,16 @@
 								<view>
 									热门话题
 								</view>
-								<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240130/84b6bf26-e4d6-4e3d-b83c-57155c90ce3a.png" mode="" style="width: 10rpx;height: 20rpx;margin-left: 8rpx;" />
+								<image src="http://cdn.xiaodingdang1.com/1/120240130/84b6bf26-e4d6-4e3d-b83c-57155c90ce3a.png" mode="" style="width: 10rpx;height: 20rpx;margin-left: 8rpx;" />
 							</view>
-							<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240130/612aa9bb-8f06-4037-9a04-7c361032f77e.png" mode="" style="width: 84rpx;height: 84rpx;" />
+							<image src="http://cdn.xiaodingdang1.com/1/120240130/612aa9bb-8f06-4037-9a04-7c361032f77e.png" mode="" style="width: 84rpx;height: 84rpx;" />
 						</view>
 						<view class="swiperItem">
 							<view class="hotTopic" wx:for="{{hotList}}" wx:key="index" wx:for-item="dayItem" bindtap="hotTopic" data-topicId="{{dayItem.topicId}}">
 								<image src="{{dayItem.topicPhotos[0]}}" mode="" style="width:27%;height:100%;border-radius: 10rpx;" />
 								<view class="hotTopic1">
 									<view class="hotTopic2">
-										<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240131/9be06163-c7f4-4dad-8d3e-e0207370a79b.png" mode="" style="width: 28rpx;height: 24rpx;" />
+										<image src="http://cdn.xiaodingdang1.com/1/120240131/9be06163-c7f4-4dad-8d3e-e0207370a79b.png" mode="" style="width: 28rpx;height: 24rpx;" />
 										<view class="hotTopic2_1">
 											{{dayItem.topicName}}
 										</view>
@@ -343,7 +343,7 @@
 				<view class="packageText2">
 					<view class="more">更多</view>
 					<view class="packageImg">
-						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png"></image>
+						<image src="http://cdn.xiaodingdang1.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png"></image>
 					</view>
 				</view>
 			</view>
@@ -407,7 +407,7 @@
 					<view class="packageText2">
 						<view class="more">更多</view>
 						<view class="packageImg">
-							<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png"></image>
+							<image src="http://cdn.xiaodingdang1.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png"></image>
 						</view>
 					</view>
 				</view>
@@ -461,7 +461,7 @@
 					<view class="packageText2">
 						<view class="more">更多</view>
 						<view class="packageImg">
-							<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png"></image>
+							<image src="http://cdn.xiaodingdang1.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png"></image>
 						</view>
 					</view>
 				</view>
@@ -480,7 +480,7 @@
 					<view class="packageText2">
 						<view class="more">更多</view>
 						<view class="packageImg">
-							<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png"></image>
+							<image src="http://cdn.xiaodingdang1.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png"></image>
 						</view>
 					</view>
 				</view>

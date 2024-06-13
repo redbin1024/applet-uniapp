@@ -3,7 +3,7 @@
   background: #F5F6FA;
 }
 .prosonal {
-  background: url(https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240223/52ed3814-be50-4e80-9fd8-32c15f5cac7a.png) no-repeat;
+  background: url(http://cdn.xiaodingdang1.com/1/120240223/52ed3814-be50-4e80-9fd8-32c15f5cac7a.png) no-repeat;
   background-size: 100% 478rpx;
 }
 

@@ -15,11 +15,11 @@
 						客户满意度：
 					</view>
 					<!--满意-->
-					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Frame%2048098050%403x.png" mode="" style="width:186rpx;height: 58rpx;" wx:if="{{roomTodoInfo.resultSatisfaction==2}}"/>
+					<image src="http://cdn.xiaodingdang1.com/Frame%2048098050%403x.png" mode="" style="width:186rpx;height: 58rpx;" wx:if="{{roomTodoInfo.resultSatisfaction==2}}"/>
 							<!--一般-->
-							<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Frame%2048098050%403x.png" mode="" style="width:186rpx;height: 58rpx;" wx:if="{{roomTodoInfo.resultSatisfaction==3}}"/>
+							<image src="http://cdn.xiaodingdang1.com/Frame%2048098050%403x.png" mode="" style="width:186rpx;height: 58rpx;" wx:if="{{roomTodoInfo.resultSatisfaction==3}}"/>
 									<!--不满意-->
-					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Frame%2048098050%403x.png" mode="" style="width:186rpx;height: 58rpx;" wx:if="{{roomTodoInfo.resultSatisfaction==4}}"/>
+					<image src="http://cdn.xiaodingdang1.com/Frame%2048098050%403x.png" mode="" style="width:186rpx;height: 58rpx;" wx:if="{{roomTodoInfo.resultSatisfaction==4}}"/>
 				</view>
 			</view>
 			<view class="btns">
@@ -83,7 +83,7 @@
 					<view class="useful1_2">
 						常用语
 					</view>
-					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/%E5%9B%BE%E6%A0%87%E9%A2%9C%E8%89%B2%403x.png" mode="" style="width:20rpx;height:8rpx" class="useful1_1"/>
+					<image src="http://cdn.xiaodingdang1.com/%E5%9B%BE%E6%A0%87%E9%A2%9C%E8%89%B2%403x.png" mode="" style="width:20rpx;height:8rpx" class="useful1_1"/>
 				</view>
 				<textarea value="{{replyContent}}" placeholder="请输入" class="textare" bindinput ="searchInput"/>
 			</view>

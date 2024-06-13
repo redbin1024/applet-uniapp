@@ -1,7 +1,7 @@
 <view class="main">
 	<view class="title" wx:if="{{productType==0}}">
 		<view>
-			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/4b7b868e-ef4c-4c9d-a9f1-31611af2b269.png" mode="" style="width: 30rpx;height:30rpx ;" />
+			<image src="http://cdn.xiaodingdang1.com/1/120240125/4b7b868e-ef4c-4c9d-a9f1-31611af2b269.png" mode="" style="width: 30rpx;height:30rpx ;" />
 		</view>
 		<view class="title1">
 			艾尔高端月子会所
@@ -35,7 +35,7 @@
 		<!-- <view class="evaluateName">
 			评价
 		</view> -->
-		<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/32176a19-6046-4019-badf-27e6f6666c22.png" mode="" style="width: 200rpx;height: 40rpx;" />
+		<image src="http://cdn.xiaodingdang1.com/1/120240125/32176a19-6046-4019-badf-27e6f6666c22.png" mode="" style="width: 200rpx;height: 40rpx;" />
 		<view class="evaluateScore">
 			5.0
 		</view>

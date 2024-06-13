@@ -6,7 +6,7 @@
 					<view class="recommendTitle1_1">
 						为您推荐
 					</view>
-					<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/9726a95c8b4340caaf97e4d31e2adca1png" mode="" style="width: 9rpx;height: 14rpx;" />
+					<image src="http://cdn.xiaodingdang1.com/2024/04/24/9726a95c8b4340caaf97e4d31e2adca1png" mode="" style="width: 9rpx;height: 14rpx;" />
 				</view>
 				<!-- <view class="log">
 					点击查看
@@ -14,7 +14,7 @@
 
 			</view>
 			<view class="tag">
-				<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/749c4f64b26347959d5a0f1c584555e3png" mode="" style="width: 26rpx;height: 26rpx;" />
+				<image src="http://cdn.xiaodingdang1.com/2024/04/24/749c4f64b26347959d5a0f1c584555e3png" mode="" style="width: 26rpx;height: 26rpx;" />
 				<view class="tagTitle">
 					最受欢迎产康
 				</view>
@@ -45,7 +45,7 @@
 						</view>
 					</view>
 					<!-- <view class="site">
-						<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/df6d9b8137b04724852a0a1c8c900d67png" mode="" style="width: 22rpx;height: 28rpx;" />
+						<image src="http://cdn.xiaodingdang1.com/2024/04/24/df6d9b8137b04724852a0a1c8c900d67png" mode="" style="width: 22rpx;height: 28rpx;" />
 						<view class="siteName">
 							芙蓉区
 						</view>

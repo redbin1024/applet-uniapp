@@ -42,7 +42,7 @@
 						{{feedPostInfoList.hisTimeStr}}
 					</view>
 					<view>
-						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/2db46e59-414e-48cc-85a4-fc8559a13a9c.png" mode="" style="width: 42rpx;height: 22rpx;" />
+						<image src="http://cdn.xiaodingdang1.com/1/120240115/2db46e59-414e-48cc-85a4-fc8559a13a9c.png" mode="" style="width: 42rpx;height: 22rpx;" />
 					</view>
 				</view>
 			</view>

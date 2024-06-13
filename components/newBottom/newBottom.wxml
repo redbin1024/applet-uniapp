@@ -1,20 +1,20 @@
 <view class="btn">
 		<!-- <view class="btn1"> -->
 			<button open-type="contact" bindcontact="handleContact" style="width: 200rpx; margin:0 0;text-align: center;color: #333333;font-size: 24rpx;background:#fff;">
-			<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/450fd9c0bcad41eda68a19ab5228078bpng" mode="" style="width: 32rpx;height: 32rpx;"/>
+			<image src="http://cdn.xiaodingdang1.com/2024/04/24/450fd9c0bcad41eda68a19ab5228078bpng" mode="" style="width: 32rpx;height: 32rpx;"/>
 			<view style="color: #333333;font-weight: 400;">
 				预约到店
 			</view>
 		</button>
 		<!-- </view> -->
 		<view  class="btn1" bindtap="phoneCall">
-			<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/d75dc1e024ab4db7a429baf7b916066bpng" mode="" style="width: 32rpx;height: 32rpx;"/>
+			<image src="http://cdn.xiaodingdang1.com/2024/04/24/d75dc1e024ab4db7a429baf7b916066bpng" mode="" style="width: 32rpx;height: 32rpx;"/>
 			<view>
 				电话联系
 			</view>
 		</view>
 		<button open-type="contact" bindcontact="handleContact" style="margin:0 0; display: flex;padding: 20rpx 64rpx;justify-content: center;align-items: center;background: #FF4F61;border-radius: 100rpx;">
-			 <image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/05/30/3d5410c725194862807ec3f572db6817png" mode="" style="width: 32rpx;height: 32rpx;"/>
+			 <image src="http://cdn.xiaodingdang1.com/2024/05/30/3d5410c725194862807ec3f572db6817png" mode="" style="width: 32rpx;height: 32rpx;"/>
 			 <view class="consultTitle">
 				在线咨询
 			 </view>

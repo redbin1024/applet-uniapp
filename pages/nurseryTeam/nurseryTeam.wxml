@@ -15,7 +15,7 @@
 					<view class="discuss1_3">
 						<view class="text1">{{item.staffName}}</view>
 						<view class="head1_2">
-							<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/5b82ebb2-4d5c-43ae-83b8-f4621e4f3336.png" mode="" style="width: 40rpx;height: 34rpx;" class="head1Img" />
+							<image src="http://cdn.xiaodingdang1.com/1/120240125/5b82ebb2-4d5c-43ae-83b8-f4621e4f3336.png" mode="" style="width: 40rpx;height: 34rpx;" class="head1Img" />
 							<view class="head1_3">{{item.staffPost}}</view>
 						</view>
 					</view>
@@ -60,10 +60,10 @@
 	<bottom></bottom> -->
 	<!-- <view class="tag">
 		<view>
-			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/1896701e-aa88-4619-8521-8a498b5e22c5.png" mode="" style="width: 118rpx;height: 118rpx;" />
+			<image src="http://cdn.xiaodingdang1.com/1/120240115/1896701e-aa88-4619-8521-8a498b5e22c5.png" mode="" style="width: 118rpx;height: 118rpx;" />
 		</view>
 		<view>
-			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/8a35145f-a9e0-402c-be52-deb8f1a40d3a.png" mode="" style="width: 118rpx;height: 118rpx;" />
+			<image src="http://cdn.xiaodingdang1.com/1/120240115/8a35145f-a9e0-402c-be52-deb8f1a40d3a.png" mode="" style="width: 118rpx;height: 118rpx;" />
 		</view>
 	</view> -->
 </view>

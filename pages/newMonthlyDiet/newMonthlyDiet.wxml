@@ -53,7 +53,7 @@
 			<!-- <view class="tabContent">
 				<view class="tabContent1">
 				<view>
-					<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/3096ba6c8c614f3abe64ebfc2b826d5cpng" mode="" style="width: 340rpx;height: 340rpx;"/>
+					<image src="http://cdn.xiaodingdang1.com/2024/04/24/3096ba6c8c614f3abe64ebfc2b826d5cpng" mode="" style="width: 340rpx;height: 340rpx;"/>
 				</view>
 				<view class="tabTitle1">
 					虫草花煲鸡
@@ -64,7 +64,7 @@
 			</view>
 			<view class="tabContent1">
 				<view>
-					<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/3096ba6c8c614f3abe64ebfc2b826d5cpng" mode="" style="width: 340rpx;height: 340rpx;"/>
+					<image src="http://cdn.xiaodingdang1.com/2024/04/24/3096ba6c8c614f3abe64ebfc2b826d5cpng" mode="" style="width: 340rpx;height: 340rpx;"/>
 				</view>
 				<view class="tabTitle1">
 					虫草花煲鸡
@@ -75,7 +75,7 @@
 			</view>
 			<view class="tabContent1">
 				<view>
-					<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/3096ba6c8c614f3abe64ebfc2b826d5cpng" mode="" style="width: 340rpx;height: 340rpx;"/>
+					<image src="http://cdn.xiaodingdang1.com/2024/04/24/3096ba6c8c614f3abe64ebfc2b826d5cpng" mode="" style="width: 340rpx;height: 340rpx;"/>
 				</view>
 				<view class="tabTitle1">
 					虫草花煲鸡
@@ -86,7 +86,7 @@
 			</view>
 			<view class="tabContent1">
 				<view>
-					<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/3096ba6c8c614f3abe64ebfc2b826d5cpng" mode="" style="width: 340rpx;height: 340rpx;"/>
+					<image src="http://cdn.xiaodingdang1.com/2024/04/24/3096ba6c8c614f3abe64ebfc2b826d5cpng" mode="" style="width: 340rpx;height: 340rpx;"/>
 				</view>
 				<view class="tabTitle1">
 					虫草花煲鸡
@@ -165,7 +165,7 @@
 				</view>
 			</view>
 			<view class="next2">
-					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png" mode="" style="width: 12rpx;height: 18rpx;" />
+					<image src="http://cdn.xiaodingdang1.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png" mode="" style="width: 12rpx;height: 18rpx;" />
 			</view>
 		</view>
 	</button>
@@ -193,10 +193,10 @@
 	<bottom></bottom>
 	<!-- <view class="tag">
 		<view>
-			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/1896701e-aa88-4619-8521-8a498b5e22c5.png" mode="" style="width: 118rpx;height: 118rpx;" />
+			<image src="http://cdn.xiaodingdang1.com/1/120240115/1896701e-aa88-4619-8521-8a498b5e22c5.png" mode="" style="width: 118rpx;height: 118rpx;" />
 		</view>
 		<view>
-			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/8a35145f-a9e0-402c-be52-deb8f1a40d3a.png" mode="" style="width: 118rpx;height: 118rpx;" />
+			<image src="http://cdn.xiaodingdang1.com/1/120240115/8a35145f-a9e0-402c-be52-deb8f1a40d3a.png" mode="" style="width: 118rpx;height: 118rpx;" />
 		</view>
 	</view> -->
 	<view style="height: 200rpx;">
@@ -208,19 +208,19 @@
 	</view>
 	<!-- <view class="btn">
 		<view class="btn1">
-			<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/450fd9c0bcad41eda68a19ab5228078bpng" mode="" style="width: 32rpx;height: 32rpx;"/>
+			<image src="http://cdn.xiaodingdang1.com/2024/04/24/450fd9c0bcad41eda68a19ab5228078bpng" mode="" style="width: 32rpx;height: 32rpx;"/>
 			<view>
 				预约到店
 			</view>
 		</view>
 		<view  class="btn1">
-			<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/d75dc1e024ab4db7a429baf7b916066bpng" mode="" style="width: 32rpx;height: 32rpx;"/>
+			<image src="http://cdn.xiaodingdang1.com/2024/04/24/d75dc1e024ab4db7a429baf7b916066bpng" mode="" style="width: 32rpx;height: 32rpx;"/>
 			<view>
 				电话联系
 			</view>
 		</view>
 		<view class="consult">
-			 <image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/6ee0a6e522fd4a76a8077e2702710f19png" mode="" style="width: 32rpx;height: 32rpx;"/>
+			 <image src="http://cdn.xiaodingdang1.com/2024/04/24/6ee0a6e522fd4a76a8077e2702710f19png" mode="" style="width: 32rpx;height: 32rpx;"/>
 			 <view class="consultTitle">
 				在线咨询
 			 </view>

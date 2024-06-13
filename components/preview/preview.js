@@ -75,17 +75,17 @@ Page({
   },
   getarticleList() {
     let clubFacilitiesPhotos=[
-      "http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/05/23/d5ed72fd9565481c9e758231d68ad632jpg",
-"http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/05/23/9a88fcc2fca748e5ba09e4e0967558f0jpg",
-"http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/05/23/1f6e4490c00a4633b933b4d9baa6c171jpg",
-"http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/05/23/fababc45406e4a74819a47c523511ff5jpg",
-"http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/05/23/914b7a36295e40f49fe744cfe6fdbbdbjpg",
-"http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/05/23/459d8f88a1fd47f496b36bae9bdde5b6jpg",
-"http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/05/23/601d93f1fa0b4c078211274c80f67f9ajpg",
-"http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/05/23/c87a6562b6a141c691fe310fb00d6c47jpg",
+      "http://cdn.xiaodingdang1.com/2024/05/23/d5ed72fd9565481c9e758231d68ad632jpg",
+"http://cdn.xiaodingdang1.com/2024/05/23/9a88fcc2fca748e5ba09e4e0967558f0jpg",
+"http://cdn.xiaodingdang1.com/2024/05/23/1f6e4490c00a4633b933b4d9baa6c171jpg",
+"http://cdn.xiaodingdang1.com/2024/05/23/fababc45406e4a74819a47c523511ff5jpg",
+"http://cdn.xiaodingdang1.com/2024/05/23/914b7a36295e40f49fe744cfe6fdbbdbjpg",
+"http://cdn.xiaodingdang1.com/2024/05/23/459d8f88a1fd47f496b36bae9bdde5b6jpg",
+"http://cdn.xiaodingdang1.com/2024/05/23/601d93f1fa0b4c078211274c80f67f9ajpg",
+"http://cdn.xiaodingdang1.com/2024/05/23/c87a6562b6a141c691fe310fb00d6c47jpg",
     ]
     let clubFacilityPhotos=[
-      "http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/05/23/dedbc9b5776c490d901d3f9e09797829mp4"
+      "http://cdn.xiaodingdang1.com/2024/05/23/dedbc9b5776c490d901d3f9e09797829mp4"
     ]
     let list=[]
     clubFacilitiesPhotos.forEach(item=>{

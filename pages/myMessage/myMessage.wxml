@@ -15,7 +15,7 @@
 					{{item.nickname}}
 				</view>
 				<view class="head1_2">
-					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/5b82ebb2-4d5c-43ae-83b8-f4621e4f3336.png" mode="" style="width: 40rpx;height: 34rpx;" class="head1Img"/>
+					<image src="http://cdn.xiaodingdang1.com/1/120240125/5b82ebb2-4d5c-43ae-83b8-f4621e4f3336.png" mode="" style="width: 40rpx;height: 34rpx;" class="head1Img"/>
 					<view class="head1_3">高级育婴师</view>
 				</view>
 			</view>
@@ -51,7 +51,7 @@
 					{{item.nickname}}
 				</view>
 				<view class="head1_2">
-					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/5b82ebb2-4d5c-43ae-83b8-f4621e4f3336.png" mode="" style="width: 40rpx;height: 34rpx;" class="head1Img"/>
+					<image src="http://cdn.xiaodingdang1.com/1/120240125/5b82ebb2-4d5c-43ae-83b8-f4621e4f3336.png" mode="" style="width: 40rpx;height: 34rpx;" class="head1Img"/>
 					<view class="head1_3">高级育婴师</view>
 				</view>
 			</view>
@@ -59,7 +59,7 @@
 		</view>
 		</view>
 		<view class="content1_8">
-			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/058cf0f5-7185-4671-961c-ee263c166795.png" mode="" style="width: 24rpx;height: 24rpx;"/>
+			<image src="http://cdn.xiaodingdang1.com/1/120240125/058cf0f5-7185-4671-961c-ee263c166795.png" mode="" style="width: 24rpx;height: 24rpx;"/>
 		<view class="content1_9">
 			赞了您的动态
 		</view>

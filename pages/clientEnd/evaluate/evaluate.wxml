@@ -8,21 +8,21 @@
 			<view class="starTitle">
 				总体
 			</view>
-			<image class='stars' bindtap="changeColor" data-index='0' data-type="1"  data-no="{{item}}" wx:for="{{stardata}}" wx:key="index" src="{{flag[0]>=item? 'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Star%201%403x%20%283%29.png':'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Star%201%403x%20%282%29.png'}}" />
+			<image class='stars' bindtap="changeColor" data-index='0' data-type="1"  data-no="{{item}}" wx:for="{{stardata}}" wx:key="index" src="{{flag[0]>=item? 'http://cdn.xiaodingdang1.com/Star%201%403x%20%283%29.png':'http://cdn.xiaodingdang1.com/Star%201%403x%20%282%29.png'}}" />
 			<view style='margin-left: 30rpx;'>{{startext[0]}}</view>
 		</view>
 		<view class="star-pos">
 			<view class="starTitle">
 				环境
 			</view>
-			<image class='stars' bindtap="changeColor" data-index='0' data-type="2" data-no="{{item}}" wx:for="{{stardata}}"  wx:key="index" src="{{flag1[0]>=item? 'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Star%201%403x%20%283%29.png':'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Star%201%403x%20%282%29.png'}}" />
+			<image class='stars' bindtap="changeColor" data-index='0' data-type="2" data-no="{{item}}" wx:for="{{stardata}}"  wx:key="index" src="{{flag1[0]>=item? 'http://cdn.xiaodingdang1.com/Star%201%403x%20%283%29.png':'http://cdn.xiaodingdang1.com/Star%201%403x%20%282%29.png'}}" />
 			<view style='margin-left: 30rpx;'>{{startext1[0]}}</view>
 		</view>
 		<view class="star-pos">
 			<view class="starTitle">
 				服务
 			</view>
-			<image class='stars' bindtap="changeColor" data-index='0' data-type="3"  data-no="{{item}}" wx:for="{{stardata}}"  wx:key="index" src="{{flag2[0]>=item? 'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Star%201%403x%20%283%29.png':'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Star%201%403x%20%282%29.png'}}" />
+			<image class='stars' bindtap="changeColor" data-index='0' data-type="3"  data-no="{{item}}" wx:for="{{stardata}}"  wx:key="index" src="{{flag2[0]>=item? 'http://cdn.xiaodingdang1.com/Star%201%403x%20%283%29.png':'http://cdn.xiaodingdang1.com/Star%201%403x%20%282%29.png'}}" />
 			<view style='margin-left: 30rpx;'>{{startext2[0]}}</view>
 		</view>
 		<view class="tabList">
@@ -34,7 +34,7 @@
 			<textarea  style="color: #AAAAAA;" bindinput ="searchInput" value="{{content}}" />
 			<view class="uploading" bindtap="chooseImg">
 				 <view class="uploadings">
-					  <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/insta%403x.png" mode="" style="width: 48rpx;height: 48rpx;"/>
+					  <image src="http://cdn.xiaodingdang1.com/insta%403x.png" mode="" style="width: 48rpx;height: 48rpx;"/>
 						<view class="addImg">
 							添加照片
 						</view>
@@ -57,14 +57,14 @@
 				<view class="starTitle">
 					总体
 				</view>
-				<image class='stars' bindtap="changeColor" data-key="{{i+1}}" data-index="{{index}}" wx:for="{{item.stardata}}" wx:for-item="res" wx:for-index="i" wx:key="i" src="{{item.key>res ?'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Star%201%403x%20%283%29.png':'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Star%201%403x%20%282%29.png'}}" />
+				<image class='stars' bindtap="changeColor" data-key="{{i+1}}" data-index="{{index}}" wx:for="{{item.stardata}}" wx:for-item="res" wx:for-index="i" wx:key="i" src="{{item.key>res ?'http://cdn.xiaodingdang1.com/Star%201%403x%20%283%29.png':'http://cdn.xiaodingdang1.com/Star%201%403x%20%282%29.png'}}" />
 				<!-- <view style='margin-left: 30rpx;'>{{item.startext[0]}}</view> -->
 			</view>
 			<view class="content2">
 				<textarea placeholder="告诉商家，激励我们做的更好" style="color: #AAAAAA;" bindinput="searchInput" value="{{item.content}}" data-index="{{index}}" />
 				<view class="uploading">
 					<view class="uploadings" bindtap="chooseImg" data-index="{{index}}">
-						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/insta%403x.png" mode="" style="width: 48rpx;height: 48rpx;" />
+						<image src="http://cdn.xiaodingdang1.com/insta%403x.png" mode="" style="width: 48rpx;height: 48rpx;" />
 						<view class="addImg">
 							添加照片
 						</view>

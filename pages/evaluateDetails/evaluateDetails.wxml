@@ -14,7 +14,7 @@
 							</view>
 							<view class="star">
 								<block wx:for="{{reviewInfoList.overallRating}}" wx:for-index="g" wx:key="g">
-									<image class="img" src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/ec065130-933a-4d8d-b0f3-0cbb95280fb2.png" mode="" />
+									<image class="img" src="http://cdn.xiaodingdang1.com/1/120240115/ec065130-933a-4d8d-b0f3-0cbb95280fb2.png" mode="" />
 								</block>
 							</view>
 						</view>
@@ -37,16 +37,16 @@
 						{{clubInfo.clubName}}
 					</view>
 					<view class="navTitle4">
-						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/1db01911-1eb0-4f0e-8562-ad483dcfb837.png" mode="" style="width: 22rpx;height: 24rpx;"/>
+						<image src="http://cdn.xiaodingdang1.com/1/120240115/1db01911-1eb0-4f0e-8562-ad483dcfb837.png" mode="" style="width: 22rpx;height: 24rpx;"/>
 						<text class="navTitle2">{{clubInfo.locationCity}}{{clubInfo.locationAddress}}</text>
 					</view>
 				</view>
 				<view class="navTitle3">
 					 <view class="navImg">
-						 <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/f116b4a1-48c8-43e8-8923-0e4251c0c624.png" mode="" style="width: 48rpx;height: 48rpx;"/>
+						 <image src="http://cdn.xiaodingdang1.com/1/120240115/f116b4a1-48c8-43e8-8923-0e4251c0c624.png" mode="" style="width: 48rpx;height: 48rpx;"/>
 					 </view>
 					 <view>
-						 <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/dcfd9cc7-dddb-459b-b3c7-c3413214ceab.png" mode="" style="width: 48rpx;height: 48rpx;"/>
+						 <image src="http://cdn.xiaodingdang1.com/1/120240115/dcfd9cc7-dddb-459b-b3c7-c3413214ceab.png" mode="" style="width: 48rpx;height: 48rpx;"/>
 					 </view>
 				</view>
 			</view>

@@ -7,7 +7,7 @@
 			 <view class="title">{{ittem.packageName}}</view>
 			 <text class="title1">简介：</text><text class="title2">{{item.nurseProfile}}</text>
 			 <view class="coment1">
-				 <image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/05/15/75cc5000749f41ada2f5baa6978339e4png" mode="" style="width: 200rpx;height: 40rpx;"/>
+				 <image src="http://cdn.xiaodingdang1.com/2024/05/15/75cc5000749f41ada2f5baa6978339e4png" mode="" style="width: 200rpx;height: 40rpx;"/>
 			    <view class="btn">
 						咨询
 					</view>

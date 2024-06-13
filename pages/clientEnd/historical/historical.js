@@ -12,18 +12,18 @@ Page({
     evaluateTitleIndex:-1,
       list:[
         {
-          img:'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/happy%403x%20%282%29.png',
-          img1:'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/happy%403x%20%281%29.png',
+          img:'http://cdn.xiaodingdang1.com/happy%403x%20%282%29.png',
+          img1:'http://cdn.xiaodingdang1.com/happy%403x%20%281%29.png',
           title:'满意'
         },
         {
-          img:'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Group%2048098032%403x%20%281%29.png',
-          img1:'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Group%2048098032%403x.png',
+          img:'http://cdn.xiaodingdang1.com/Group%2048098032%403x%20%281%29.png',
+          img1:'http://cdn.xiaodingdang1.com/Group%2048098032%403x.png',
           title:'一般'
         },
         {
-          img:'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Sad%403x%20%282%29.png',
-          img1:'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Sad%403x%20%281%29.png',
+          img:'http://cdn.xiaodingdang1.com/Sad%403x%20%282%29.png',
+          img1:'http://cdn.xiaodingdang1.com/Sad%403x%20%281%29.png',
           title:'不满意'
         },
       ],

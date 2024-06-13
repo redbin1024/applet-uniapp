@@ -1,7 +1,7 @@
 <view class="main">
 	<view class="next">
 		<view class="headImg" bindtap="next">
-			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240201/183e1847-20bc-461e-aecf-444fe898e91f.png" mode="" style="width: 18rpx;height: 34rpx;" />
+			<image src="http://cdn.xiaodingdang1.com/1/120240201/183e1847-20bc-461e-aecf-444fe898e91f.png" mode="" style="width: 18rpx;height: 34rpx;" />
 		</view>
 		<view class="headTitle">
 			话题详情
@@ -25,7 +25,7 @@
 			订阅
 		</view>
 		<view class="subscribed" wx:if="{{topicInfo.isSubscribe}}">
-			<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/05/11/08027776147f43bc8d77df8d1221288dpng" mode="" style="width: 48rpx;height: 48rpx;"/>
+			<image src="http://cdn.xiaodingdang1.com/2024/05/11/08027776147f43bc8d77df8d1221288dpng" mode="" style="width: 48rpx;height: 48rpx;"/>
 			<view>
 				已订阅
 			</view>
@@ -53,10 +53,10 @@
 				</view>
 				<view class="discuss1_5" bindtap="communityBookmark" data-postid="{{item.postId}}">
 					<view wx:if="{{!item.isBookmark}}">
-					<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/10/632e902e86354a9986cfdf8c49e3e5bepng" mode="" style="width: 40rpx;height: 40rpx;" />
+					<image src="http://cdn.xiaodingdang1.com/2024/04/10/632e902e86354a9986cfdf8c49e3e5bepng" mode="" style="width: 40rpx;height: 40rpx;" />
 				</view> 
 				<view wx:if="{{item.isBookmark}}">
-					<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/10/1753f585e61e43cdabd11f9f0b517fabpng" mode="" style="width: 40rpx;height: 40rpx;" />
+					<image src="http://cdn.xiaodingdang1.com/2024/04/10/1753f585e61e43cdabd11f9f0b517fabpng" mode="" style="width: 40rpx;height: 40rpx;" />
 				</view>
 					<view class="discussTitle">收藏</view>
 				</view>
@@ -90,15 +90,15 @@
 		</view>
 		<view class="discuss5">
 			<view class="discuss5_1">
-				<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/118c00f3-3132-46c7-83b3-628a1a90e2db.png" mode="" style="width: 26rpx;height: 26rpx;" />
+				<image src="http://cdn.xiaodingdang1.com/1/120240125/118c00f3-3132-46c7-83b3-628a1a90e2db.png" mode="" style="width: 26rpx;height: 26rpx;" />
 				<view class="discuss5_2">分享({{item.shareNum}})</view>
 			</view>
 			<view class="discuss5_1" bindtap="comment" data-postid="{{item.postId}}">
-				<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/bac59985-fa99-4d0a-a9bd-e216fd0635c4.png" mode="" style="width: 26rpx;height: 26rpx;" />
+				<image src="http://cdn.xiaodingdang1.com/1/120240125/bac59985-fa99-4d0a-a9bd-e216fd0635c4.png" mode="" style="width: 26rpx;height: 26rpx;" />
 				<view class="discuss5_2">评论({{item.commentNum}})</view>
 			</view>
 			<view class="discuss5_1">
-				<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/058cf0f5-7185-4671-961c-ee263c166795.png" mode="" style="width: 26rpx;height: 26rpx;" />
+				<image src="http://cdn.xiaodingdang1.com/1/120240125/058cf0f5-7185-4671-961c-ee263c166795.png" mode="" style="width: 26rpx;height: 26rpx;" />
 				<view class="discuss5_2">点赞({{item.likeNum}})</view>
 			</view>
 		</view>
@@ -108,7 +108,7 @@
 <view class="blank"></view>
 <!-- <bottom></bottom> -->
 <view class="dynamic" bindtap="dynamic">
-		<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Group%2048098013%403x.png" mode="" style="width: 22rpx;height: 22rpx;margin-right: 8rpx;"/>
+		<image src="http://cdn.xiaodingdang1.com/Group%2048098013%403x.png" mode="" style="width: 22rpx;height: 22rpx;margin-right: 8rpx;"/>
 		<view class="dynamic1">
 			参与话题
 		</view>

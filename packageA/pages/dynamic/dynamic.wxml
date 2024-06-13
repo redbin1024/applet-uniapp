@@ -31,11 +31,11 @@
 						{{item.hisTimeStr}}
 					</view>
 					<view bindtap="like" data-index="{{index}}" data-postid="{{item.postId}}">
-						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/2db46e59-414e-48cc-85a4-fc8559a13a9c.png" mode="" style="width: 42rpx;height: 22rpx;" />
+						<image src="http://cdn.xiaodingdang1.com/1/120240115/2db46e59-414e-48cc-85a4-fc8559a13a9c.png" mode="" style="width: 42rpx;height: 22rpx;" />
 					</view>
 					<view class="like" wx:if="{{item.show}}">
 						<view class="like1" bindtap="upvote" data-postid="{{item.postId}}" data-index="{{index}}">
-							<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/%E7%82%B9%E8%B5%9E%20%282%29%201%403x%20%283%29.png" mode="" style="width: 26rpx;height: 26rpx;" />
+							<image src="http://cdn.xiaodingdang1.com/%E7%82%B9%E8%B5%9E%20%282%29%201%403x%20%283%29.png" mode="" style="width: 26rpx;height: 26rpx;" />
 							<view class="like1_1">
 								赞
 							</view>
@@ -43,7 +43,7 @@
 						<view class="fgxs">
 						</view>
 						<view class="like2" bindtap="ifInput" data-postid="{{item.postId}}" data-index="{{index}}">
-							<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/03/c8250680665a41a484770804f828253fpng" mode="" style="width: 26rpx;height: 26rpx;" />
+							<image src="http://cdn.xiaodingdang1.com/2024/04/03/c8250680665a41a484770804f828253fpng" mode="" style="width: 26rpx;height: 26rpx;" />
 							<view class="like1_1">
 								评论
 							</view>
@@ -53,7 +53,7 @@
 				<view class="likeContent" wx:if="{{item.comments.length>0||item.likeUsers.length>0}}">
 					<view class="likeContent1" wx:if="{{item.likeUsers.length>0}}">
 						<view class="likeIcon">
-							<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/06/03/bfcdf618014d4b11b0c9e0457d16fdc6png" mode="" style="width: 28rpx;height: 28rpx;" />
+							<image src="http://cdn.xiaodingdang1.com/2024/06/03/bfcdf618014d4b11b0c9e0457d16fdc6png" mode="" style="width: 28rpx;height: 28rpx;" />
 						</view>
 						<view class="likeAvatar">
 							<image src="{{item.avatar}}" mode="" style="width: 68rpx;height: 68rpx;margin-right: 8rpx;border-radius: 6rpx;" wx:for="{{item.likeUsers}}" wx:key="index" />
@@ -64,7 +64,7 @@
 
 					<view class="likeDiscuss2" wx:for="{{item.comments}}" wx:for-item="res" wx:for-index="i" wx:key="i" wx:if="{{item.comments.length>0}}">
 						<view class="likeIcon">
-							<image src="{{i==0?'http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/06/03/a7b5a10b08ed484f88cb1f1779c82866png':''}}" mode="" style="width: 28rpx;height: 28rpx;" />
+							<image src="{{i==0?'http://cdn.xiaodingdang1.com/2024/06/03/a7b5a10b08ed484f88cb1f1779c82866png':''}}" mode="" style="width: 28rpx;height: 28rpx;" />
 						</view>
 						<view class="likeDiscuss1">
 							<view class="likeDiscuss">

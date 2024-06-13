@@ -16,7 +16,7 @@ Page({
     infoList:'',
  // banner 轮播图 
  banner_list: [
-  // { type: 1, video: "http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/e8c8ae4071884810b8ac0ef33fcfe86fmp4", img: "../../images/icon/Video_fill@2x.png" },
+  // { type: 1, video: "http://cdn.xiaodingdang1.com/2024/04/24/e8c8ae4071884810b8ac0ef33fcfe86fmp4", img: "../../images/icon/Video_fill@2x.png" },
   // { type: 0, url: "../../images/icon/Rectangle 34624276@2x.png" },
   // { type: 0, url: "../../images/icon/Rectangle 34624276@2x.png" },
   // { type: 0, url: "../../images/icon/Rectangle 34624276@2x.png" },

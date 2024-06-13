@@ -2,7 +2,7 @@
 	<view class="mains">
 		<view class="next">
 		<view class="headImg" bindtap="next">
-			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240130/17c0991e-4cbe-43ff-92f4-98b01a305624.png" mode="" style="width: 18rpx;height: 34rpx;" />
+			<image src="http://cdn.xiaodingdang1.com/1/120240130/17c0991e-4cbe-43ff-92f4-98b01a305624.png" mode="" style="width: 18rpx;height: 34rpx;" />
 		</view>
 			<view class="headTitle">
 				宝妈说
@@ -65,7 +65,7 @@
 		</view>
 		<view class="endure1">
 			<view class="endure" wx:for="{{endure}}" wx:key="index">
-				<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240129/5deb02a8-a939-496c-b67b-7d766e4c5c43.png" mode="" style="width: 250rpx;height: 200rpx;" />
+				<image src="http://cdn.xiaodingdang1.com/1/120240129/5deb02a8-a939-496c-b67b-7d766e4c5c43.png" mode="" style="width: 250rpx;height: 200rpx;" />
 				<view class="endureTitle">
 					<view>
 						早餐
@@ -82,7 +82,7 @@
 				<view class="mother1_2">
 					<view>
 						<text class="mother1Text2">刘玉婷</text>
-						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/5b82ebb2-4d5c-43ae-83b8-f4621e4f3336.png" mode="" style="width:40rpx;height:34rpx;margin-left: 8rpx;" />
+						<image src="http://cdn.xiaodingdang1.com/1/120240125/5b82ebb2-4d5c-43ae-83b8-f4621e4f3336.png" mode="" style="width:40rpx;height:34rpx;margin-left: 8rpx;" />
 						<text class="mother1Text3">高级育婴师</text>
 					</view>
 					<view class="mother1Text1">
@@ -104,15 +104,15 @@
 				</view>
 				<view class="discuss5">
 					<view class="discuss5_1">
-						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/118c00f3-3132-46c7-83b3-628a1a90e2db.png" mode="" style="width: 26rpx;height: 26rpx;" />
+						<image src="http://cdn.xiaodingdang1.com/1/120240125/118c00f3-3132-46c7-83b3-628a1a90e2db.png" mode="" style="width: 26rpx;height: 26rpx;" />
 						<view class="discuss5_2">分享(347)</view>
 					</view>
 					<view class="discuss5_1">
-						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/bac59985-fa99-4d0a-a9bd-e216fd0635c4.png" mode="" style="width: 26rpx;height: 26rpx;" />
+						<image src="http://cdn.xiaodingdang1.com/1/120240125/bac59985-fa99-4d0a-a9bd-e216fd0635c4.png" mode="" style="width: 26rpx;height: 26rpx;" />
 						<view class="discuss5_2">评论(225)</view>
 					</view>
 					<view class="discuss5_1">
-						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/058cf0f5-7185-4671-961c-ee263c166795.png" mode="" style="width: 26rpx;height: 26rpx;" />
+						<image src="http://cdn.xiaodingdang1.com/1/120240125/058cf0f5-7185-4671-961c-ee263c166795.png" mode="" style="width: 26rpx;height: 26rpx;" />
 						<view class="discuss5_2">点赞(2412)</view>
 					</view>
 				</view>
@@ -124,7 +124,7 @@
 				<view class="mother1_2">
 					<view>
 						<text class="mother1Text2">刘玉婷</text>
-						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/5b82ebb2-4d5c-43ae-83b8-f4621e4f3336.png" mode="" style="width:40rpx;height:34rpx;margin-left: 8rpx;" />
+						<image src="http://cdn.xiaodingdang1.com/1/120240125/5b82ebb2-4d5c-43ae-83b8-f4621e4f3336.png" mode="" style="width:40rpx;height:34rpx;margin-left: 8rpx;" />
 						<text class="mother1Text3">高级育婴师</text>
 					</view>
 					<view class="mother1Text1">
@@ -145,15 +145,15 @@
 				</view>
 				<view class="discuss5">
 					<view class="discuss5_1">
-						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/118c00f3-3132-46c7-83b3-628a1a90e2db.png" mode="" style="width: 26rpx;height: 26rpx;" />
+						<image src="http://cdn.xiaodingdang1.com/1/120240125/118c00f3-3132-46c7-83b3-628a1a90e2db.png" mode="" style="width: 26rpx;height: 26rpx;" />
 						<view class="discuss5_2">分享(347)</view>
 					</view>
 					<view class="discuss5_1">
-						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/bac59985-fa99-4d0a-a9bd-e216fd0635c4.png" mode="" style="width: 26rpx;height: 26rpx;" />
+						<image src="http://cdn.xiaodingdang1.com/1/120240125/bac59985-fa99-4d0a-a9bd-e216fd0635c4.png" mode="" style="width: 26rpx;height: 26rpx;" />
 						<view class="discuss5_2">评论(225)</view>
 					</view>
 					<view class="discuss5_1">
-						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/058cf0f5-7185-4671-961c-ee263c166795.png" mode="" style="width: 26rpx;height: 26rpx;" />
+						<image src="http://cdn.xiaodingdang1.com/1/120240125/058cf0f5-7185-4671-961c-ee263c166795.png" mode="" style="width: 26rpx;height: 26rpx;" />
 						<view class="discuss5_2">点赞(2412)</view>
 					</view>
 				</view>
@@ -168,7 +168,7 @@
 				<view class="mother1_2">
 					<view>
 						<text class="mother1Text2">刘玉婷</text>
-						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/5b82ebb2-4d5c-43ae-83b8-f4621e4f3336.png" mode="" style="width:40rpx;height:34rpx;margin-left: 8rpx;" />
+						<image src="http://cdn.xiaodingdang1.com/1/120240125/5b82ebb2-4d5c-43ae-83b8-f4621e4f3336.png" mode="" style="width:40rpx;height:34rpx;margin-left: 8rpx;" />
 						<text class="mother1Text3">高级育婴师</text>
 					</view>
 					<view class="mother1Text1">

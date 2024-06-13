@@ -1,6 +1,6 @@
 <view class="nexts">
 		<view class="headImg" bindtap="next">
-			<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/05/16/44a1d120512d48e2afe102d90517d71fpng" mode="" style="width: 18rpx;height: 34rpx;" />
+			<image src="http://cdn.xiaodingdang1.com/2024/05/16/44a1d120512d48e2afe102d90517d71fpng" mode="" style="width: 18rpx;height: 34rpx;" />
 		</view>
 		<view class="headTitle">
 			
@@ -26,7 +26,7 @@
 		</view>
 		<view class="price">
 			<view class="price1">
-				<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/ec1c76da4d69479884120dd6f7c0110apng" mode="" style="width: 200rpx;height: 40rpx;"/>
+				<image src="http://cdn.xiaodingdang1.com/2024/04/24/ec1c76da4d69479884120dd6f7c0110apng" mode="" style="width: 200rpx;height: 40rpx;"/>
 			</view>
 			<!-- <view class="price2">
 				咨询报价
@@ -74,7 +74,7 @@
 			</view>
 		</view> -->
 		<!-- <view class="distribution">
-			<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/24/08a3401a64c34442b2cfaad496d508e8png" mode="" style="width: 26rpx;height: 26rpx;"/>
+			<image src="http://cdn.xiaodingdang1.com/2024/04/24/08a3401a64c34442b2cfaad496d508e8png" mode="" style="width: 26rpx;height: 26rpx;"/>
 			<view class="distribution1">
 				小Tips：五公里内免费配送哦！
 			</view>
@@ -83,11 +83,11 @@
    <view class="main2"> 
 	 <view class="signingGift">
 		<view class="signingGift1">
-			<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/05/30/78b4e690b3fe43d3aededb607e4d8364png" mode="" style="width: 120rpx;height: 35rpx;"/>
+			<image src="http://cdn.xiaodingdang1.com/2024/05/30/78b4e690b3fe43d3aededb607e4d8364png" mode="" style="width: 120rpx;height: 35rpx;"/>
 		</view>
 		<view class="signingGift2" wx:if="{{!infoList.contractGift.description&&!infoList.isExistContractGift}}">
 		   <view >
-				<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/05/30/8c0c27c7bbdc45e791aab27f90661ad6png" mode="" style="width: 160rpx;height: 35rpx;"/>
+				<image src="http://cdn.xiaodingdang1.com/2024/05/30/8c0c27c7bbdc45e791aab27f90661ad6png" mode="" style="width: 160rpx;height: 35rpx;"/>
 			 </view>
 			 <view class="signingGift2_2_1">
 				立即领取
@@ -131,7 +131,7 @@
 				 <view class="head2_1">
 				  更多
 				 </view>
-				 <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png" mode="" style="width: 8rpx;height: 18rpx;"/>
+				 <image src="http://cdn.xiaodingdang1.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png" mode="" style="width: 8rpx;height: 18rpx;"/>
 			 </view>
 		</view>
 		<view class="roomComment">
@@ -196,7 +196,7 @@
 				</view>
 			</view>
 			<view class="next2">
-					<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png" mode="" style="width: 12rpx;height: 18rpx;" />
+					<image src="http://cdn.xiaodingdang1.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png" mode="" style="width: 12rpx;height: 18rpx;" />
 			</view>
 		</view>
 	</button>

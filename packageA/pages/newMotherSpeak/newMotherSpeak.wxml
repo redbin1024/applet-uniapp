@@ -30,7 +30,7 @@
 								<text wx:for="{{item.userList}}" wx:for-item="res" wx:for-index="i" wx:key="i" class="avatar" style="background: url({{res.avatar}}) center center;background-repeat:no-repeat;background-size: cover; background-position:0px 0px;  "></text>
 							</view>
 							<view class="topic1Text3_2">
-								<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/328f8e35-a207-4845-b987-71ca8fd2c79c.png" mode="" style="width: 30rpx;height: 30rpx;margin-right: 4rpx;" />
+								<image src="http://cdn.xiaodingdang1.com/1/120240125/328f8e35-a207-4845-b987-71ca8fd2c79c.png" mode="" style="width: 30rpx;height: 30rpx;margin-right: 4rpx;" />
 								<text class="topic1Text3_1 ">{{item.postNum}}人参与</text>
 							</view>
 						</view>
@@ -45,7 +45,7 @@
 				<view class="packageText2" bindtap="topic">
 					<view class="more">更多话题</view>
 					<view class="packageImg">
-						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png" class="packageImgs"></image>
+						<image src="http://cdn.xiaodingdang1.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png" class="packageImgs"></image>
 					</view>
 				</view>
 			</view>
@@ -70,10 +70,10 @@
 						</view>
 						<view class="discuss1_5" bindtap="communityBookmark" data-postid="{{item.postId}}">
 							<view wx:if="{{!item.isBookmark}}">
-								<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/10/632e902e86354a9986cfdf8c49e3e5bepng" mode="" style="width: 30rpx;height: 30rpx;" />
+								<image src="http://cdn.xiaodingdang1.com/2024/04/10/632e902e86354a9986cfdf8c49e3e5bepng" mode="" style="width: 30rpx;height: 30rpx;" />
 							</view>
 							<view wx:if="{{item.isBookmark}}">
-								<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/10/1753f585e61e43cdabd11f9f0b517fabpng" mode="" style="width: 30rpx;height: 30rpx;" />
+								<image src="http://cdn.xiaodingdang1.com/2024/04/10/1753f585e61e43cdabd11f9f0b517fabpng" mode="" style="width: 30rpx;height: 30rpx;" />
 							</view>
 							<view class="discussTitle">收藏</view>
 						</view>
@@ -109,15 +109,15 @@
 				</view>
 				<view class="discuss5">
 					<view class="discuss5_1">
-						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/118c00f3-3132-46c7-83b3-628a1a90e2db.png" mode="" style="width: 26rpx;height: 26rpx;" />
+						<image src="http://cdn.xiaodingdang1.com/1/120240125/118c00f3-3132-46c7-83b3-628a1a90e2db.png" mode="" style="width: 26rpx;height: 26rpx;" />
 						<view class="discuss5_2">分享({{item.shareNum}})</view>
 					</view>
 					<view class="discuss5_1" bindtap="comment" data-postid="{{item.postId}}">
-						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/bac59985-fa99-4d0a-a9bd-e216fd0635c4.png" mode="" style="width: 26rpx;height: 26rpx;" />
+						<image src="http://cdn.xiaodingdang1.com/1/120240125/bac59985-fa99-4d0a-a9bd-e216fd0635c4.png" mode="" style="width: 26rpx;height: 26rpx;" />
 						<view class="discuss5_2">评论({{item.commentNum}})</view>
 					</view>
 					<view class="discuss5_1" bindtap="like" data-postid="{{item.postId}}">
-						<image src="{{item.isLike?'http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/05/05/1d9402c5377b48388841219ca37b6299png':'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/058cf0f5-7185-4671-961c-ee263c166795.png'}}" mode="" style="width: 26rpx;height: 26rpx;" />
+						<image src="{{item.isLike?'http://cdn.xiaodingdang1.com/2024/05/05/1d9402c5377b48388841219ca37b6299png':'http://cdn.xiaodingdang1.com/1/120240125/058cf0f5-7185-4671-961c-ee263c166795.png'}}" mode="" style="width: 26rpx;height: 26rpx;" />
 						<view class="discuss5_2">点赞({{item.likeNum}})</view>
 					</view>
 
@@ -155,7 +155,7 @@
 			</view>
 		<!-- <view class="endure1">
 			<view class="endure" wx:for="{{endure}}" wx:key="index">
-				<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240129/5deb02a8-a939-496c-b67b-7d766e4c5c43.png" mode="" style="width: 250rpx;height: 200rpx;" />
+				<image src="http://cdn.xiaodingdang1.com/1/120240129/5deb02a8-a939-496c-b67b-7d766e4c5c43.png" mode="" style="width: 250rpx;height: 200rpx;" />
 				<view class="endureTitle">
 					<view>
 						早餐
@@ -173,7 +173,7 @@
 					<view style="display: flex;">
 						<view class="mother1Text2">{{item.nickname}}</view>
 						<view class="head1_2" wx:if="{{item.staffPost}}">
-							<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/5b82ebb2-4d5c-43ae-83b8-f4621e4f3336.png" mode="" style="width: 40rpx;height: 34rpx;" class="head1Img" />
+							<image src="http://cdn.xiaodingdang1.com/1/120240125/5b82ebb2-4d5c-43ae-83b8-f4621e4f3336.png" mode="" style="width: 40rpx;height: 34rpx;" class="head1Img" />
 							<view class="head1_3">{{item.staffPost}}</view>
 						</view>
 						<view class="mom" wx:if="{{!item.staffPost}}">
@@ -221,21 +221,21 @@
 				<view class="discusss5">
 					<button class="custom-button" open-type="share">
 						<view class="discuss5_1">
-							<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/118c00f3-3132-46c7-83b3-628a1a90e2db.png" mode="" style="width: 26rpx;height: 26rpx;" />
+							<image src="http://cdn.xiaodingdang1.com/1/120240125/118c00f3-3132-46c7-83b3-628a1a90e2db.png" mode="" style="width: 26rpx;height: 26rpx;" />
 							<view class="discuss5_2">分享</view>
 						</view>
 					</button>
 					<button class="custom-button">
 						<view class="discuss5_1" bindtap="favoriteCount" data-postid="{{item.postId}}">
-							<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/11/fc942fa7cdcd4b6db6dc5dd6e96d43b9png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{!item.isFavorite}}" />
-							<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/11/26b650690b474b42b1ddde47afd5291apng" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{item.isFavorite}}" />
+							<image src="http://cdn.xiaodingdang1.com/2024/04/11/fc942fa7cdcd4b6db6dc5dd6e96d43b9png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{!item.isFavorite}}" />
+							<image src="http://cdn.xiaodingdang1.com/2024/04/11/26b650690b474b42b1ddde47afd5291apng" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{item.isFavorite}}" />
 							<view class="{{item.isFavorite?'discuss5Active_2':'discuss5_2'}}">收藏</view>
 						</view>
 					</button>
 					<button class="custom-button">
 						<view class="discuss5_1" id="discuss5_1" bindtap="likesCount" data-postid="{{item.postId}}">
-							<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/11/34d1f71e244043a58b7bf599cb96ee20png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{item.isLike}}" />
-							<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/058cf0f5-7185-4671-961c-ee263c166795.png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{!item.isLike}}" />
+							<image src="http://cdn.xiaodingdang1.com/2024/04/11/34d1f71e244043a58b7bf599cb96ee20png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{item.isLike}}" />
+							<image src="http://cdn.xiaodingdang1.com/1/120240125/058cf0f5-7185-4671-961c-ee263c166795.png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{!item.isLike}}" />
 							<view class="{{item.isLike?'discuss5Active_2':'discuss5_2'}}">顶一下</view>
 						</view>
 					</button>
@@ -252,7 +252,7 @@
 					<view style="display: flex;">
 						<view class="mother1Text2">{{item.nickname}}</view>
 						<view class="head1_2">
-							<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/5b82ebb2-4d5c-43ae-83b8-f4621e4f3336.png" mode="" style="width: 40rpx;height: 34rpx;" class="head1Img" />
+							<image src="http://cdn.xiaodingdang1.com/1/120240125/5b82ebb2-4d5c-43ae-83b8-f4621e4f3336.png" mode="" style="width: 40rpx;height: 34rpx;" class="head1Img" />
 							<view class="head1_3">{{item.staffPost}}</view>
 						</view>
 					</view>

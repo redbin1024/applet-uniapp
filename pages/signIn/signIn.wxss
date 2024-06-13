@@ -28,7 +28,7 @@
 	margin-left: 16rpx;
 }
 .prosonal{
-  background: url(https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240129/18f7ac47-1a74-4810-8b9e-43052cdaeb22.png) no-repeat;
+  background: url(http://cdn.xiaodingdang1.com/1/120240129/18f7ac47-1a74-4810-8b9e-43052cdaeb22.png) no-repeat;
   background-size: 100% 662rpx;
 }
 .prosonal {

@@ -3,7 +3,7 @@
 	height: 100vh;
 }
 .headImg{
-  background: url(https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Group%2048098130%403x.png) no-repeat;
+  background: url(http://cdn.xiaodingdang1.com/Group%2048098130%403x.png) no-repeat;
   background-size: 100% 478rpx;
 }
 .headImg {

@@ -20,7 +20,7 @@
 }
 
 .mainss {
-	background: url(https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240129/7670640b-a0e7-4e4d-a06c-14f2115b17d8.png) no-repeat;
+	background: url(http://cdn.xiaodingdang1.com/1/120240129/7670640b-a0e7-4e4d-a06c-14f2115b17d8.png) no-repeat;
 	background-size: 100% 478rpx;
 }
 
@@ -433,7 +433,7 @@
 
 
 .mains {
-	background: url(https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240129/7670640b-a0e7-4e4d-a06c-14f2115b17d8.png) no-repeat;
+	background: url(http://cdn.xiaodingdang1.com/1/120240129/7670640b-a0e7-4e4d-a06c-14f2115b17d8.png) no-repeat;
 	background-size: 100% 478rpx;
 }
 

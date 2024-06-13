@@ -51,21 +51,21 @@
 					<view class="discusss5">
 					<button class="custom-button" open-type="share">
 						<view class="discuss5_1">
-							<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/118c00f3-3132-46c7-83b3-628a1a90e2db.png" mode="" style="width: 26rpx;height: 26rpx;" />
+							<image src="http://cdn.xiaodingdang1.com/1/120240125/118c00f3-3132-46c7-83b3-628a1a90e2db.png" mode="" style="width: 26rpx;height: 26rpx;" />
 							<view class="discuss5_2">分享</view>
 						</view>
 					</button>
 					<button class="custom-button">
 						<view class="discuss5_1" bindtap="favoriteCount" data-postid="{{userPageList.postId}}">
-							<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/11/fc942fa7cdcd4b6db6dc5dd6e96d43b9png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{!userPageList.isFavorite}}" />
-							<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/11/26b650690b474b42b1ddde47afd5291apng" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{userPageList.isFavorite}}" />
+							<image src="http://cdn.xiaodingdang1.com/2024/04/11/fc942fa7cdcd4b6db6dc5dd6e96d43b9png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{!userPageList.isFavorite}}" />
+							<image src="http://cdn.xiaodingdang1.com/2024/04/11/26b650690b474b42b1ddde47afd5291apng" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{userPageList.isFavorite}}" />
 							<view class="{{item.isFavorite?'discuss5Active_2':'discuss5_2'}}">收藏</view>
 						</view>
 					</button>
 					<button class="custom-button">
 						<view class="discuss5_1" id="discuss5_1" bindtap="likesCount" data-postid="{{userPageList.postId}}">
-							<image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/11/34d1f71e244043a58b7bf599cb96ee20png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{userPageList.isLike}}" />
-							<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240125/058cf0f5-7185-4671-961c-ee263c166795.png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{!userPageList.isLike}}" />
+							<image src="http://cdn.xiaodingdang1.com/2024/04/11/34d1f71e244043a58b7bf599cb96ee20png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{userPageList.isLike}}" />
+							<image src="http://cdn.xiaodingdang1.com/1/120240125/058cf0f5-7185-4671-961c-ee263c166795.png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{!userPageList.isLike}}" />
 							<view class="{{userPageList.isLike?'discuss5Active_2':'discuss5_2'}}">顶一下</view>
 						</view>
 					</button>

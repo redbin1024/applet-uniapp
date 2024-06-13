@@ -10,7 +10,7 @@
 	</view> -->
 	<!-- <view class="postpartums">
 		<view class="postpartum" bindtap="postpartum">
-			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240127/058f0bca-8fdf-42d3-8e73-1b37439277e9.png" mode="" style="width: 340rpx;height: 340rpx;"/>
+			<image src="http://cdn.xiaodingdang1.com/1/120240127/058f0bca-8fdf-42d3-8e73-1b37439277e9.png" mode="" style="width: 340rpx;height: 340rpx;"/>
 			<view class="postpartum1">
 				月子膳食28天（产后院外月子专用）
 			</view>
@@ -24,7 +24,7 @@
 			</view>
 		</view>
 		<view class="postpartum">
-			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240127/058f0bca-8fdf-42d3-8e73-1b37439277e9.png" mode="" style="width: 340rpx;height: 340rpx;"/>
+			<image src="http://cdn.xiaodingdang1.com/1/120240127/058f0bca-8fdf-42d3-8e73-1b37439277e9.png" mode="" style="width: 340rpx;height: 340rpx;"/>
 			<view class="postpartum1">
 				月子膳食28天（产后院外月子专用）
 			</view>
@@ -38,7 +38,7 @@
 			</view>
 		</view>
 		<view class="postpartum">
-			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240127/058f0bca-8fdf-42d3-8e73-1b37439277e9.png" mode="" style="width: 340rpx;height: 340rpx;"/>
+			<image src="http://cdn.xiaodingdang1.com/1/120240127/058f0bca-8fdf-42d3-8e73-1b37439277e9.png" mode="" style="width: 340rpx;height: 340rpx;"/>
 			<view class="postpartum1">
 				月子膳食28天（产后院外月子专用）
 			</view>
@@ -52,7 +52,7 @@
 			</view>
 		</view>
 		<view class="postpartum">
-			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240127/058f0bca-8fdf-42d3-8e73-1b37439277e9.png" mode="" style="width: 340rpx;height: 340rpx;"/>
+			<image src="http://cdn.xiaodingdang1.com/1/120240127/058f0bca-8fdf-42d3-8e73-1b37439277e9.png" mode="" style="width: 340rpx;height: 340rpx;"/>
 			<view class="postpartum1">
 				月子膳食28天（产后院外月子专用）
 			</view>
@@ -87,7 +87,7 @@
 				<text class="postpartumDoula1_3">简介：</text> <text class="postpartumDoula1_4">{{item.nurseProfile}}</text> 
 			 </view>
 			 <view class="postpartumDoula2">
-				 <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240127/909c4ac1-efa0-498d-b43b-eed4b50dd8b9.png" mode="" style="width: 200rpx;height: 40rpx;"/>
+				 <image src="http://cdn.xiaodingdang1.com/1/120240127/909c4ac1-efa0-498d-b43b-eed4b50dd8b9.png" mode="" style="width: 200rpx;height: 40rpx;"/>
 				 <view class="postpartumDoula2_1" bindtap="consult" data-nurseid="{{item.nurseId}}">
 					 咨询
 				 </view>

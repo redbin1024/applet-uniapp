@@ -1,6 +1,6 @@
 <view class="main">
 	<view class="head">
-		<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Check_round_fill%403x.png" mode="" style="width: 48rpx;height: 48rpx;"/>
+		<image src="http://cdn.xiaodingdang1.com/Check_round_fill%403x.png" mode="" style="width: 48rpx;height: 48rpx;"/>
 		<view class="headTitle">
 			评价完成
 		</view>
@@ -9,7 +9,7 @@
 		 <view class="headTitle">
 			 我的评价
 		 </view>
-		 <image class='stars' bindtap="changeColor" data-index='0' data-no="{{item}}" wx:for="{{stardata}}" src="{{flag[0]>=item? 'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Star%201%403x%20%283%29.png':'https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Star%201%403x%20%282%29.png'}}" />
+		 <image class='stars' bindtap="changeColor" data-index='0' data-no="{{item}}" wx:for="{{stardata}}" src="{{flag[0]>=item? 'http://cdn.xiaodingdang1.com/Star%201%403x%20%283%29.png':'http://cdn.xiaodingdang1.com/Star%201%403x%20%282%29.png'}}" />
 			<view style='margin-left: 30rpx;'>{{startext[0]}}</view>
 	</view>
 </view>

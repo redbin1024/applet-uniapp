@@ -1,6 +1,6 @@
 /* pages/pregnancyAssistant/pregnancyAssistant.wxss */
 .prosonal{
-	background: url(http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/12/983b2bc21d58475aa303a0c94d872d17png) no-repeat; 
+	background: url(http://cdn.xiaodingdang1.com/2024/04/12/983b2bc21d58475aa303a0c94d872d17png) no-repeat; 
 	background-size: 100%;
 	padding: 200rpx 24rpx 24rpx;
 }

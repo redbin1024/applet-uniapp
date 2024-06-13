@@ -3,7 +3,7 @@
 	<view class="prosonal">
 		<view class="next">
 		<view class="headImg" bindtap="next">
-			<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240201/183e1847-20bc-461e-aecf-444fe898e91f.png" mode="" style="width: 18rpx;height: 34rpx;" />
+			<image src="http://cdn.xiaodingdang1.com/1/120240201/183e1847-20bc-461e-aecf-444fe898e91f.png" mode="" style="width: 18rpx;height: 34rpx;" />
 		</view>
 		<!-- <view class="headTitle">
 			话题详情
@@ -36,7 +36,7 @@
 					<view>
 						{{item.day}}
 					</view>
-						<image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/1/120240129/75ab1863-f607-42a3-b20b-578ee17892db.png" mode="" style="width: 62rpx;height: 54rpx;" class="signImg" wx:if="{{item.isCheckin}}"/>
+						<image src="http://cdn.xiaodingdang1.com/1/120240129/75ab1863-f607-42a3-b20b-578ee17892db.png" mode="" style="width: 62rpx;height: 54rpx;" class="signImg" wx:if="{{item.isCheckin}}"/>
 					</view>
 					<view class="{{recordsInfoList.checkInRecords[6].isCheckin?'signAtive1':'sign1_2'}}" bindtap="preview">
 						 <view class="sign1_3">
@@ -61,7 +61,7 @@
 <view class="popUp" wx:if="{{getShow}}"  bindtap="closegetShow">
 	 <view class="popUp1">
 	 <view class="popImg">
-	 <image src="https://aiermuying.oss-cn-shenzhen.aliyuncs.com/Group%2048098321%403x.png" mode="" style="width: 394rpx;height: 266rpx;"/>
+	 <image src="http://cdn.xiaodingdang1.com/Group%2048098321%403x.png" mode="" style="width: 394rpx;height: 266rpx;"/>
 	 </view>
 		   <view class="popTitle1">
 				恭喜获得
@@ -84,7 +84,7 @@
 <view class="popUps" wx:if="{{signinShow}}" bindtap="lsee">
 	 <view class="popUp2">
 	 <view class="popImg">
-	 <image src="http://aiermuying.oss-cn-shenzhen.aliyuncs.com/2024/04/11/a28a957dcec54ed5830248e25e19af3bpng" mode="" style="width: 308rpx;height: 308rpx;"/>
+	 <image src="http://cdn.xiaodingdang1.com/2024/04/11/a28a957dcec54ed5830248e25e19af3bpng" mode="" style="width: 308rpx;height: 308rpx;"/>
 	 </view>
 		   <view class="popTitle2">
 				太棒了，签到成功！
