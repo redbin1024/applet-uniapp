@@ -1,5 +1,6 @@
 .main {
-	background: #f8f0f9;
+	background: #F8F9F9;
+	overflow: hidden;
 }
 
 .mainss {
@@ -30,7 +31,6 @@
 }
 
 .backContentRight {
-
 	width: 100%;
 	border-top-left-radius: 30rpx;
 	padding: 24rpx 0;
@@ -66,7 +66,7 @@
 	padding: 8rpx 20rpx;
 	border-radius: 5px 5px 5px 5px;
 	color: #777777;
-	font-size: 20rpx;
+	font-size: 28rpx;
 	margin-left: 20rpx;
 	margin-bottom: 20rpx;
 }
@@ -76,7 +76,7 @@
 	padding: 8rpx 20rpx;
 	border-radius: 5px 5px 5px 5px;
 	color: #ffffff;
-	font-size: 20rpx;
+	font-size: 28rpx;
 	margin-left: 20rpx;
 	margin-bottom: 20rpx;
 }
