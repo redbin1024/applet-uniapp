@@ -9,6 +9,7 @@ Page({
 	 * 页面的初始数据
 	 */
 	data: {
+		featuredList:[],
 		clubName:'',
 		clubHomeList:'',//查询会所主页信息
 		hotList:[],//热门话题列表
@@ -100,7 +101,7 @@ Page({
 						appid: 'wx69ea94f1b7b242c8',
 						clientId: '428a8310cd442757ae699df5d894f051',
 						grantType: 'xcx',
-						tenantId: '194338'
+						tenantId: '000000'
 					},
 					success: (response) => {
 						if(response.data.code==202){
@@ -160,6 +161,7 @@ Page({
 	 * 生命周期函数--监听页面加载
 	 */
 	onLoad: function(options) {
+		this.featuredList()
 	},
 
 	/**
@@ -373,20 +375,24 @@ Page({
 				if(res.data.code==200){
 					let data=res.data.data
 					let list=[]
-					data.videos.forEach(item=>{
-						let data={
-							type:'video',
-							url:item,
-						}
-						list.push(data)
-					}) 
-					data.clubActivityAreaPhotos.forEach(item=>{
-						let data={
-							type:'image',
-							url:item,
-						}
-						list.push(data)
-					}) 
+					if (data) {
+						data.videos.forEach(item=>{
+							let data={
+								type:'video',
+								url:item,
+							}
+							list.push(data)
+						}) 
+					}
+		   if (data) {
+				data.clubActivityAreaPhotos.forEach(item=>{
+					let data={
+						type:'image',
+						url:item,
+					}
+					list.push(data)
+				}) 
+			 }
 					this.setData({
 						list:list
 					})
@@ -515,7 +521,7 @@ Page({
 	},
 	motherSpeak(){//宝妈动态
 		wx.switchTab({
-			url: '/packageA/pages/newMotherSpeak/newMotherSpeak',
+			url: '/packageA/pages/motherSpeak/motherSpeak',
 		})
 	},
 	discountPackage(){//优惠套餐
@@ -650,5 +656,22 @@ Page({
       current: index
       // 当前显示的资源序号
     })
-  },
+	},
+	featuredList(){
+    let left=this
+    axios.get(api.featuredList).then(res => {
+      if(res.data.code==200){
+        let data=res.data.data
+        left.setData({
+          featuredList:data,
+        })
+      }else{
+        wx.showToast({
+          title:  res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+      }
+  })
+  }
 })

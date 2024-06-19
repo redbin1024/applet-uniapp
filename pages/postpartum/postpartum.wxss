@@ -66,6 +66,7 @@ font-weight: bold;
 }
 .room1{
 	margin-top: 20rpx;
+	width: 48.5%;
 }
 .roomList{
 	padding: 16rpx 20rpx;
@@ -79,6 +80,7 @@ font-weight: bold;
 }
 .roomList2{
 	display: flex;
+	flex-wrap: wrap;
 	margin-top: 12rpx;
 }
 .roomList3{
@@ -88,6 +90,7 @@ font-weight: bold;
 	border-radius: 6rpx;
 	font-size: 24rpx;
 	margin-right: 12rpx;
+	margin-bottom: 10rpx;
 }
 .roomImg{
 	border-top-left-radius: 20rpx;

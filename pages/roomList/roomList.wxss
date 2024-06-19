@@ -100,6 +100,7 @@ font-weight: bold;
 }
 .room1{
 	margin-top: 20rpx;
+	width: 48.5%;
 }
 .roomList{
 	padding: 16rpx 20rpx;
@@ -114,6 +115,7 @@ font-weight: bold;
 .roomList2{
 	display: flex;
 	margin-top: 12rpx;
+	flex-wrap: wrap;
 }
 .roomList3{
 	padding: 4rpx 8rpx;
