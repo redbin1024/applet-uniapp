@@ -1,5 +1,6 @@
 const axios = require('../../../utils/request.js');
 const api = require('../../../config/api.js');
+const config = require('../../../utils/appConfig');
 const app = getApp();
 const defaultAvatarUrl =
 	'https://mmbiz.qpic.cn/mmbiz/icTdbqWNOwNRna42FI242Lcia07jQodd2FJGIYQfG0LAJGFxM4FbnQP6yfMxBgJ0F3YRqJCJ1aPAK2dQagdusBZg/0'
@@ -98,10 +99,10 @@ Page({
 					method: 'POST',
 					data: {
 						code: res.code,
-						appid: 'wx69ea94f1b7b242c8',
+						appid: wx.getAccountInfoSync().miniProgram.appId,
 						clientId: '428a8310cd442757ae699df5d894f051',
 						grantType: 'xcx',
-						tenantId: '000000'
+						tenantId:config.clientConfig.tenantId
 					},
 					success: (response) => {
 						if(response.data.code==202){
@@ -115,6 +116,8 @@ Page({
 							that.staffPage()//查询护理团队列表
 							that.mealList()//查询月子餐列表 主页月子餐
 							that.homeBrand()//查询会所品牌介绍
+							that.featuredList()
+
 							// wx.navigateTo({
 							// 	url: '/packageA/pages/login/login?identification=1',
 							// })
@@ -130,6 +133,7 @@ Page({
 							that.staffPage()//查询护理团队列表
 							that.mealList()//查询月子餐列表 主页月子餐
 							that.homeBrand()//查询会所品牌介绍
+							that.featuredList()
 							let rolePermission=response.data.data.userInfo.rolePermission
 							// if(rolePermission.indexOf('STAFF')!=-1){
 							// 	wx.navigateTo({
@@ -161,7 +165,6 @@ Page({
 	 * 生命周期函数--监听页面加载
 	 */
 	onLoad: function(options) {
-		this.featuredList()
 	},
 
 	/**

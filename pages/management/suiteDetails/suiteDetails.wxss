@@ -241,5 +241,11 @@ canvas{
 	color: #4D669B;
 	font-size: 30rpx;
 }
+.roomFgx{
+	width: 100%;
+	height: 1rpx;
+	background: #EBEBEB;
+	margin: 24rpx 0;
+}
 
 

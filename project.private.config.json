@@ -2254,6 +2254,13 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/management/suiteDetails/suiteDetails",
+          "query": "roomId=1795392531955027969",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

@@ -95,7 +95,7 @@
 								</view>
 							</view>
 							<view class="discuss1_4">
-								{{item.clubName}}
+								{{item.createTime}}
 							</view>
 						</view>
 					</view>
@@ -120,6 +120,9 @@
 						<image class="img" src="{{res}}" bindtap="previewImage" data-url="{{item.contentPhotos}}" data-src="{{res}}" data-sources="{{item.contentPhotos}}" data-index="{{index}}" mode="aspectFill"></image>
 					</view>
 				</view>
+			</view>
+			<view class="roomFgx">
+				
 			</view>
 			</view>
 		</view>

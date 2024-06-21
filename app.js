@@ -1,6 +1,7 @@
 // app.js
 const api = require('./config/api.js');
 const axios = require('./utils/request.js');
+const config = require('./utils/appConfig');
 App({
 	onLoad(){
 		this.getUserInfo(0, (userInfo, isLogin) => {
@@ -48,6 +49,7 @@ App({
 			typeof cb == "function" && cb(this.globalData.userInfo, true);
 		} else {
 			//1.调用登录接口
+			
 			wx.login({
 				success(res) {
 					console.log("code===", res.code);
@@ -58,13 +60,13 @@ App({
 							method: 'POST',
 							data: {
 								code: res.code,
-								appid: 'wx69ea94f1b7b242c8',
+								appid:wx.getAccountInfoSync().miniProgram.appId,
 								clientId: '428a8310cd442757ae699df5d894f051',
 								grantType: 'xcx',
-								tenantId: '000000'
+								tenantId:config.clientConfig.tenantId
 							},
 							success: (response) => {
-								console.log("登录信息", response)
+								console.log("登录信息", config.clientConfig.tenantId)
 								if(response.data.code==202){
 									that.clubName()
 									that.clubInfo()

@@ -699,15 +699,13 @@
 /*宝妈说*/
 .headContent {
   height: 80rpx;
-  display: flex;
   background: #7E6DFC;
   border-top-left-radius: 20rpx;
   border-top-right-radius: 20rpx;
   padding: 0rpx 20rpx;
   justify-content: space-between;
   align-items: center;
-  position: relative;
-  z-index: 99;
+  display: flex;
 }
 
 .headContent1 {
@@ -1169,9 +1167,7 @@
   overflow: hidden;
 }
 
-.nextImg1 {
-  margin-top: -30rpx;
-}
+
 
 .fgx {
   width: 100%;

@@ -117,13 +117,11 @@
 								</view>
 								<image src="http://cdn.xiaodingdang1.com/1/120240130/84b6bf26-e4d6-4e3d-b83c-57155c90ce3a.png" mode="" style="width: 10rpx;height: 20rpx;margin-left: 8rpx;" />
 							</view>
-							<view class="nextImg1">
-								<image src="../../../images/icon/ii 1@2x.png" mode="" style="width: 96rpx;height: 128rpx;" />
-							</view>
+							<image src="http://cdn.xiaodingdang1.com/1/120240130/612aa9bb-8f06-4037-9a04-7c361032f77e.png" mode="" style="width: 84rpx;height: 84rpx;" />
 						</view>
 						<view class="swiperItem">
 							<view class="preciousMothers">
-					<view wx:for="{{featuredList}}" wx:key="index">
+					<view wx:for="{{featuredList}}" wx:key="index" bindtap="motherSpeak">
 								<view class="nexts"  bindtap="momDetails" data-postid="{{item.postId}}">
 					<view class="next1">
 					<view class="nextImg" style="width: 32rpx;height: 32rpx;">
@@ -195,7 +193,7 @@
 							</view>
 						</view>
 					</swiper-item> -->
-					<swiper-item>
+					<swiper-item >
 						<view class="headContent" bindtap="topic">
 							<view class="headContent1">
 								<view>
@@ -523,7 +521,7 @@
 							 </view>
 						 </view>
 						 <view class="nurseryTeamComtent1_5">
-							{{item.clubName}}
+							{{item.clubName?item.clubName:'---'}}
 						 </view>
 						 <view class="nurseryTeamComtent1_6">
 							简介：{{item.staffDesc}}
