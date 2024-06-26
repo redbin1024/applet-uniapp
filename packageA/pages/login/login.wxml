@@ -51,9 +51,9 @@
 				<view class="text3">
 					性别
 				</view>
-				<view class="text4">
-					<view id="text4">
-						<picker bindchange="bindPickerChange" value="{{index}}" range="{{sexList}}">
+				<view class="text4" bindchange="bindPickerChange">
+					<view id="text4" >
+						<picker  value="{{index}}" range="{{sexList}}">
 							<view class="picker">
 							{{sex}}
 							</view>

@@ -39,6 +39,7 @@ App({
 		this.getUserInfo(0, (userInfo, isLogin) => {
 
 		});
+		this.overShare()
 	},
 	globalData: {
 		userInfo: null
@@ -138,5 +139,30 @@ App({
 				})
 			}
 	})
-	}
+	},
+	overShare: function() {
+    //监听路由切换
+    wx.onAppRoute(function(res) {
+      //get加载的页面
+			let pages = getCurrentPages(),
+        //获取当前页面的对象
+        view = pages[pages.length - 1],
+        data;
+      if (view) {
+        data = view.data;
+         //这里可以过滤不需要复用的内容
+        if (!data.isOverShare) {
+          data.isOverShare = true;
+          view.onShareAppMessage = function() {
+            //你的分享配置
+            return {
+              title: wx.getStorageSync('clubName'),
+              path: 'packageA/pages/index/index?id=11111'
+            };
+          }
+        }
+      }
+    })
+  },
+	
 })

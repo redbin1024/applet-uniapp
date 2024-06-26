@@ -570,7 +570,6 @@
 						<view class="food2">
 							{{item.category}}
 						</view>
-				
 					</view>
 				</view> -->
 				<view class="monthlyDietContent">

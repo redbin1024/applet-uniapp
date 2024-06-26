@@ -8,6 +8,9 @@ Page({
    * 页面的初始数据
    */
   data: {
+    types:'',
+    pageSize:10,
+    pageNum:1,
     userId:'',
     staffInfoList:'',
     clubName:'',
@@ -77,7 +80,12 @@ Page({
    * 页面上拉触底事件的处理函数
    */
   onReachBottom() {
-
+    if(this.data.types==1){
+      this.setData({
+        pageNum: this.data.pageNum + 1,
+      })
+      this.feedPostUserPage(this.data.userId)
+    }
   },
 
   /**
@@ -110,8 +118,8 @@ Page({
   feedPostUserPage(userId){//查询指定用户朋友圈列表
     let left=this
 		let data={
-      pageSize:1000,
-      pageNum:1,
+      pageSize:left.data.pageSize,
+      pageNum:left.data.pageNum,
     }
     if (userId) {
       data.userId=userId
@@ -119,6 +127,13 @@ Page({
 		axios.get(api.feedPostUserPage,data).then(res => {
 				if(res.data.code==200){
           let data=res.data.rows
+          let types =data.length == 10 ? 1 : 2;
+          let dtnow;
+          if (left.data.pageNum == 1) {
+          dtnow = []
+          } else {
+          dtnow = left.data.userPageList
+          }
           data.forEach(item=>{
             if(item.content.length>120){
               item.packUpShow=false
@@ -131,7 +146,8 @@ Page({
             }
           })
 				  left.setData({
-						userPageList:data,
+            userPageList:dtnow.concat(data),
+            types:types
 					})
 				}else{
 					wx.showToast({
