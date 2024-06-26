@@ -349,7 +349,6 @@
   /* 将发送按钮固定在底部 */
   position: absolute;
   right: 24rpx;
-  bottom: 60rpx;
 }
 
 

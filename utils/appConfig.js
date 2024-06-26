@@ -25,12 +25,12 @@ const  grayToshopConfig ={
 const clientConfig ={
     clientId:"428a8310cd442757ae699df5d894f051",
     grantType:"xcx",
-	tenantId: "000000"
+	tenantId: "194338"
 }
 //测试环境配置
 const test = {
     //链接配置
-    baseUrl: 'https://admin.xiaodingdang1.com/api/',
+    baseUrl: 'https://test.xiaodingdang1.com/api/',
     // baseUrl: 'http://192.168.0.20:8080/',
     BaseUrl: 'https://testsss.xlvren.com/',
     base_Url: 'https://testsss.xlvren.com/',

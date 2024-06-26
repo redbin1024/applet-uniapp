@@ -131,6 +131,7 @@
 	position: absolute;
 	top: -18rpx;
 	right: 50rpx;
+	z-index: 1000;
 }
 
 .like1 {
@@ -342,3 +343,16 @@
 	color: #fff;
 	z-index: 560;
 }
+
+
+
+
+.shadow{
+	position: fixed;
+	background: rgba(0,0,0,0.3);
+	top: 0;
+	bottom: 0;
+	left: 0;
+	right: 0;
+  z-index: 99;
+	}

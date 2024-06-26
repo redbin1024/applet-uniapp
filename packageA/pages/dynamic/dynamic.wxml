@@ -89,13 +89,14 @@
 		<view class="fgx">
 		</view>
 	</view>
-
+    <view class="shadow" wx:if="{{shadowIf}}" bindtap="shadow">
+		</view>
 </view>
 <!-- <view class="comments" wx:if="{{replyShow}}"> 
   <textarea class="textarea" show-confirm-bar="{{false}}" auto-height="true" auto-focus="true" cursor-spacing='0' adjust-position="{{false}}"  	 placeholder="来说点什么吧" maxlength="1000" value="{{content}}" bindfocus="bindfocus" bindinput="bindinput" bindblur="bindblur"></textarea>
   <button type="primary" class="send_out" style="width: 100rpx;height: 60rpx;line-height: 60rpx;" disabled="{{content?false:true}}" bindtap="sendOut" >发送</button>
 </view> -->
 <view class="input-section" wx:if="{{showInput}}">
-  <input class='input_input' value="{{content}}" focus="auto" placeholder="评论" bindinput='bindinput' bindblur="onHideInput" confirm-type="send" bindconfirm="sendTextMsg"></input>
-	<button type="primary" class="send_out" style="width: 140rpx;height: 80rpx;line-height: 80rpx;margin-bottom: 5rpx;" disabled="{{content?false:true}}" bindtap="sendOut" >发送</button>
+  <input class='input_input' value="{{content}}" focus="auto" placeholder="评论" bindinput='bindinput' bindblur="sendOut" confirm-type="send" bindconfirm="sendTextMsg"></input>
+	<button type="primary" class="send_out" style="width: 140rpx;height: 80rpx;line-height: 80rpx;margin-bottom: 5rpx;" disabled="{{content?false:true}}" bindtap="sendOtu" >发送</button>
 </view>

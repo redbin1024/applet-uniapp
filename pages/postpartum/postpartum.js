@@ -8,6 +8,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    aaaa:'',
     suiteList:[],
     pageList:[],
 
@@ -17,7 +18,9 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-   
+ this.setData({
+   aaaa:options.jobInfoId
+ })
   },
 
   /**
@@ -81,7 +84,10 @@ Page({
    * 用户点击右上角分享
    */
   onShareAppMessage() {
-
+    return {
+      title:'分享',
+      path: '/pages/postpartum/postpartum?jobInfoId=111111'
+    };
   },
   postpartumNext(e){
     let projectId=e.currentTarget.dataset.projectid

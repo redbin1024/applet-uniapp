@@ -200,12 +200,12 @@ Page({
       showInput: true
     })
   },
-  //隐藏输入框
-  onHideInput() {
-    this.setData({
-      showInput: false
-    })
-  },
+  // //隐藏输入框
+  // onHideInput() {
+  //   this.setData({
+  //     showInput: false
+  //   })
+  // },
   // 评论输入框
   bindInputMsg(e){
     this.setData({
@@ -229,7 +229,8 @@ Page({
           duration: 2000//持续的时间
         })
         left.setData({
-          inputMessage:''
+          inputMessage:'',
+      showInput: false
         })
         this.getList()
       }else{
@@ -350,14 +351,14 @@ Page({
           showInput: true
         })
       },
-        //隐藏输入框
-    onHideInput() {
-      this.setData({
-        showInput: false
-      })
-      if(this.data.inputMessage==''){
-        return
-      }
-      this.send()
-    },
+    //     //隐藏输入框
+    // onHideInput() {
+    //   this.setData({
+    //     showInput: false
+    //   })
+    //   if(this.data.inputMessage==''){
+    //     return
+    //   }
+    //   this.send()
+    // },
 })

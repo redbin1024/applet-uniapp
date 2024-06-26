@@ -7,6 +7,9 @@ Page({
    * 页面的初始数据
    */
   data: {
+    showIndex:'',
+    btnIf:false,
+    shadowIf:false,
     inputMessage:'',//评论的value
     showInput:false,
 	types:'',
@@ -228,10 +231,13 @@ Page({
     let index=e.currentTarget.dataset.index
       this.setData({
         [`postPageList[${index}].show`]:!this.data.postPageList[index].show,
-        postId:postid
+        postId:postid,
+      shadowIf:!this.data.shadowIf,
+      showIndex:index
+        
     })
   },
-  upvote(e){
+  upvote(e){//点赞
     let postId=e.currentTarget.dataset.postid
     let index=e.currentTarget.dataset.index
     let left=this
@@ -243,6 +249,7 @@ Page({
           left.postPage()
             left.setData({
               [`postPageList[${index}].show`]:!left.data.postPageList[index].show,
+              shadowIf:false
             })
 				}else{
 					wx.showToast({
@@ -253,7 +260,7 @@ Page({
 				}
 		})
   },
-  ifInput(e){
+  ifInput(e){//评论
     let postId=e.currentTarget.dataset.postid
     let index=e.currentTarget.dataset.index
     let left=this
@@ -261,7 +268,8 @@ Page({
     this.setData({
       showInput:!left.data.showInput,
       [`postPageList[${index}].show`]:!left.data.postPageList[index].show,
-      replyPostId:postId
+      replyPostId:postId,
+      shadowIf:false
     })
   },
     // 获取焦点 唤起软键盘
@@ -294,7 +302,8 @@ Page({
               left.postPage()
              left.setData({
               replyShow:!left.data.replyShow,
-              content:''
+              content:'',
+              showInput: false,
              })
             }else{
               wx.showToast({
@@ -304,21 +313,35 @@ Page({
               })
             }
         })
+     
     },
     showInput() {
       this.setData({
         showInput: true
       })
     },
-      //隐藏输入框
-  onHideInput() {
-    this.setData({
-      showInput: false
-    })
-    if(this.data.content==''){
+  //     //隐藏输入框
+  // onHideInput() {
+  //   this.setData({
+  //   showInput: false,
+  //   })
+  //   if(this.data.content==''){
   
-      return
-    }
-    this.sendOut()
-  },
+  //     return
+  //   }
+  //   console.log(this.data.btnIf);
+  //   if(!this.data.btnIf){
+  //     this.sendOut()
+  //   }
+  //   this.setData({
+  //     btnIf:true,
+  //     })
+  // },
+  shadow(){
+    this.setData({
+      shadowIf:false,
+      showInput:false,
+      [`postPageList[${this.data.showIndex}].show`]:!this.data.postPageList[this.data.showIndex].show,
+    })
+  }
 })

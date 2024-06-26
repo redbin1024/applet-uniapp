@@ -375,6 +375,7 @@
     // this.feedPostUserPage(userId)
     // this.feedPostUserPage(userId) 
     this.getCustomerServiceStep()
+    this.roomFeedbackList(userId)
    },
    getCustomerServiceStep(){//获取用户服务过程天数以及对应的节点
     let left=this
