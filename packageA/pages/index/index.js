@@ -681,5 +681,11 @@ Page({
         })
       }
   })
-  }
+	},
+	momDetails(e){
+		let userId=e.currentTarget.dataset.userid
+		wx.navigateTo({
+			url: '/packageA/pages/momCommunity/momCommunity?userId='+userId,
+		})
+	}
 })

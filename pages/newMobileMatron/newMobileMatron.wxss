@@ -361,12 +361,12 @@
 .recommend{
 	margin-top: 20rpx;
 	display: flex;
-	overflow-x: auto;
+	flex-wrap: wrap;
+	justify-content: space-between;
 }
 .recommend1{
 	margin-bottom: 20rpx;
 	position: relative;
-	margin-right: 20rpx;
 	box-shadow: 0px 0px 4px 0px rgba(0,0,0,0.1);
  border-radius: 20rpx;
 }

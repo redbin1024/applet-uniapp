@@ -90,6 +90,7 @@
 						</swiper-item>
 					</block>
 				</swiper>
+
 				<!-- 自定义轮播图进度点 -->
 				<!-- <view class="dots">
                     <block wx:for="{{backgroundArr}}" wx:for-index="index" wx:key="*this">
@@ -113,7 +114,7 @@
 						<view class="headContent" bindtap="motherSpeak">
 							<view class="headContent1">
 								<view>
-									精选动态
+									宝妈说
 								</view>
 								<image src="http://cdn.xiaodingdang1.com/1/120240130/84b6bf26-e4d6-4e3d-b83c-57155c90ce3a.png" mode="" style="width: 10rpx;height: 20rpx;margin-left: 8rpx;" />
 							</view>
@@ -121,8 +122,8 @@
 						</view>
 						<view class="swiperItem">
 							<view class="preciousMothers">
-					<view wx:for="{{featuredList}}" wx:key="index" bindtap="motherSpeak">
-								<view class="nexts"  bindtap="momDetails" data-postid="{{item.postId}}">
+					<view wx:for="{{featuredList}}" wx:key="index" bindtap="momDetails" data-userid="{{item.userId}}">
+								<view class="nexts"  data-postid="{{item.postId}}">
 					<view class="next1">
 					<view class="nextImg" style="width: 32rpx;height: 32rpx;">
 						<image src="../../../images/icon/热门 6@2x (1).png" mode="" style="width: 100%;height: 100%;" />
@@ -562,7 +563,7 @@
 						</view>
 					</view>
 				</view>
-				<!-- <view class="food">
+				<view class="food">
 					<view class="food1" wx:for="{{mealList}}" wx:key="index" bindtap="monthlyDiet" wx:if="{{index==0||index==4||index==8||index==12}}">
 						<view>
 							<image src="{{item.photos[0]}}" mode="" style="width: 200rpx;height: 200rpx;border-radius: 40rpx;" />
@@ -571,8 +572,8 @@
 							{{item.category}}
 						</view>
 					</view>
-				</view> -->
-				<view class="monthlyDietContent">
+				</view>
+				<!-- <view class="monthlyDietContent">
 					<view wx:for="{{mealList}}" wx:key="index" bindtap="monthlyDiet" wx:if="{{index==0||index==1}}" class="monthlyDietContent1">
 						<image src="{{item.photos[0]}}" mode=""/>
 						<view class="maskLayer">
@@ -581,7 +582,7 @@
 							</view>
 						</view>
 					</view>
-				</view>
+				</view> -->
 				<view class="packageText">
 					<view class="packageText1">品牌介绍</view>
 					<view class="packageText2">

@@ -153,7 +153,10 @@ suiteInfo(nurseId){//查询优惠套餐列表
 },
 recoveryRecommendation(){//查询产后康复热门推荐列表
   let left=this
-        axios.get(api.recoveryRecommendation).then(res => {
+  let data={
+    limit:4
+  }
+        axios.get(api.recoveryRecommendation,data).then(res => {
             if(res.data.code==200){
               left.setData({
                 recoveryList:res.data.data,

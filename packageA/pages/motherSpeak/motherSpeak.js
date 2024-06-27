@@ -8,6 +8,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    activeHead:false,
 	types:'',
     pageSize:10,
     pageNum:1,
@@ -712,5 +713,14 @@ Page({
         })
       }
   })
-  }
+  },
+  // onPageScroll: function(e) {
+  //   // e.scrollTop 是页面在垂直方向已滚动的距离（单位px）
+  //   console.log(e.scrollTop);
+  //   if(e.scrollTop>5){
+  //     this.setData({
+  //       activeHead:true
+  //     })
+  //   }
+  // }
 })

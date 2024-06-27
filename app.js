@@ -157,7 +157,7 @@ App({
             //你的分享配置
             return {
               title: wx.getStorageSync('clubName'),
-              path: 'packageA/pages/index/index?id=11111'
+              path: '/packageA/pages/index/index?id=11111'
             };
           }
         }

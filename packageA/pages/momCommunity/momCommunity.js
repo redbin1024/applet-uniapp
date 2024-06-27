@@ -185,7 +185,7 @@
          }
      })
    } ,
-   roomFeedbackList(userId){//查询指定用户评价列表
+   roomFeedbackList(userId){//查询指户定用评列价表
      let left=this
      let data={
        pageSize:left.data.pageSizes,

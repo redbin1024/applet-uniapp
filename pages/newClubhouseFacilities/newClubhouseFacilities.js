@@ -157,7 +157,10 @@ Page({
       },
       recoveryRecommendation(){//查询产后康复热门推荐列表
         let left=this
-              axios.get(api.suiteRrecommendation).then(res => {
+        let data={
+          limit:4
+        }
+              axios.get(api.suiteRrecommendation,data).then(res => {
                   if(res.data.code==200){
                     left.setData({
                       recoveryList:res.data.data,

@@ -40,12 +40,12 @@
 .recommend{
 	margin-top: 20rpx;
 	display: flex;
-	overflow-x: auto;
+	justify-content: space-between;
+	flex-wrap: wrap;
 }
 .recommend1{
 	margin-bottom: 20rpx;
 	position: relative;
-	margin-right: 20rpx;
 }
 .tag2{
 	color: #7E6DFC;
