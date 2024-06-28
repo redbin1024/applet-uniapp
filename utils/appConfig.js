@@ -31,7 +31,7 @@ const clientConfig ={
 const test = {
     //链接配置
     baseUrl: 'https://test.xiaodingdang1.com/api/',
-    // baseUrl: 'http://192.168.0.20:8080/',
+    // baseUrl: 'http://192.168.0.12:8080/',
     BaseUrl: 'https://testsss.xlvren.com/',
     base_Url: 'https://testsss.xlvren.com/',
     toshopConfig:grayToshopConfig

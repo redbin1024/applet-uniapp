@@ -1,5 +1,5 @@
 import  wxCharts from '../../../wxcharts.js'//引入
-const axios = require('../../../utils/request.js');
+const axios = require('../../../utils/request.js').default;
 const api = require('../../../config/api.js');
 Page({
 

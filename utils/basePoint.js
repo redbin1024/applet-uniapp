@@ -1,5 +1,5 @@
 const api = require('../config/api.js');
-const axios = require('../utils/request.js');
+const axios = require('../utils/request.js').default;
 function basePoint(data) {
 	let left=this
 	axios.post(api.reportStart,data).then(res => {

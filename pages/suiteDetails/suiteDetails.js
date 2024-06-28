@@ -1,5 +1,5 @@
 // pages/suiteDetails/suiteDetails.js
-const axios = require('../../utils/request.js');
+const axios = require('../../utils/request.js').default;
 const api = require('../../config/api.js');
 const point = require('../../utils/basePoint.js');
 Page({

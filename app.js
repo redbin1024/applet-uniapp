@@ -1,56 +1,96 @@
 // app.js
 const api = require('./config/api.js');
-const axios = require('./utils/request.js');
+const axios = require('./utils/request.js').default;
 const config = require('./utils/appConfig');
+const AUTH = require('./utils/auth.js');
+
 App({
-	onLoad(){
-		this.getUserInfo(0, (userInfo, isLogin) => {
-		});
+	globalData: {
+		hasLogin: false,
+		hasBindPhone: false,
+		tenantId: "194338",
+		userInfo: null,
+	},
+	onShow: function () {
+		let options = wx.getEnterOptionsSync()
+		if (options && options.query && options.query.scene) {
+			const scene = decodeURIComponent(options.query.scene) // 处理扫小程序码进入的逻辑
+			let params = this.parseQuery(scene);
+			wx.setStorageSync('tenantId', params.tenantId);
+		} else if (options && options.query && options.query.tenantId) { //分享
+			wx.setStorageSync('tenantId', options.query.tenantId);
+		}
+		AUTH.checkHasLogined().then(isLogined => {
+			if (!isLogined) {
+				AUTH.authorize().then((res) => {
+					this.callback(res)
+				});
+			} else {
+				this.callback()
+			}
+		})
 	},
 	onLaunch() {
-		const updateManager = wx.getUpdateManager() 
+		//获取参数
+		let options = wx.getEnterOptionsSync()
+		const scene = options.scene;
+		console.log("场景值", options.scene);
+		if (scene === 1047 || scene === 1048) { //小程序码扫码或者识别进入的场景值
+			let query = decodeURIComponent(options.query.scene);
+			console.log("小程序码扫码进入的场景值", query);
+			let params = this.parseQuery(query);
+		}
+		if (scene === 1089) { //微信聊天主界面下拉，「最近使用」栏（基础库2.2.4-2.29.0版本包含「我的小程序」栏，2.29.1版本起仅为「最近使用」栏
+			console.log("微信聊天主界面下拉，「最近使用」栏", options);
+		}
+		if (scene === 1036) { //小程序中的卡片消息
+			console.log("小程序中的卡片消息", options);
+		}
+		if (scene === 1007) { //单人聊天会话中的小程序消息卡片
+			console.log("单人聊天会话中的小程序消息卡片", options);
+		}
+		if (scene === 1008) { //群聊会话中的小程序消息卡片
+			console.log("群聊会话中的小程序消息卡片", options);
+		}
+		if (scene === 1011) { //扫描二维码
+			console.log("扫描二维码", options);
+		}
+		if (scene === 1001) {//发现页小程序「最近使用」列表（基础库2.2.4-2.29.0版本包含「我的小程序」列表，2.29.1版本起仅为「最近使用」列表）
+			console.log("发现页小程序「最近使用」列表", options);
+		}
+		if (scene === 1005) { //微信首页顶部搜索框的搜索结果页
+			console.log("微信首页顶部搜索框的搜索结果页", options);
+		}
+		if (scene === 1006) { //发现栏小程序主入口搜索框的搜索结果页
+			console.log("发现栏小程序主入口搜索框的搜索结果页", options);
+		}
+
+		const updateManager = wx.getUpdateManager()
 		updateManager.onCheckForUpdate(function (res) {
-		  // 请求完新版本信息的回调
+			// 请求完新版本信息的回调
 		})
-		
+
 		updateManager.onUpdateReady(function () {
-		  wx.showModal({
-			title: '更新提示',
-			content: '新版本已经准备好，是否重启应用？',
-			success: function (res) {
-			  if (res.confirm) {
-				// 新的版本已经下载好，调用 applyUpdate 应用新版本并重启
-				updateManager.applyUpdate()
-			  }
-			}
-		  })
+			wx.showModal({
+				title: '更新提示',
+				content: '新版本已经准备好，是否重启应用？',
+				success: function (res) {
+					if (res.confirm) {
+						// 新的版本已经下载好，调用 applyUpdate 应用新版本并重启
+						updateManager.applyUpdate()
+					}
+				}
+			})
 		})
-		// 展示本地存储能力
-		const logs = wx.getStorageSync('logs') || []
-		logs.unshift(Date.now())
-		wx.setStorageSync('logs', logs)
-
-		// 登录
-		// wx.login({
-		//   success: res => {
-		//     // 发送 res.code 到后台换取 openId, sessionKey, unionId
-		//   }
-		// })
-		this.getUserInfo(0, (userInfo, isLogin) => {
-
-		});
 		this.overShare()
 	},
-	globalData: {
-		userInfo: null
-	},
-	getUserInfo: function(loginType, cb) {
+	getUserInfo: function (loginType, cb) {
 		var that = this
 		if (this.globalData.userInfo) {
 			typeof cb == "function" && cb(this.globalData.userInfo, true);
 		} else {
 			//1.调用登录接口
-			
+
 			wx.login({
 				success(res) {
 					console.log("code===", res.code);
@@ -61,48 +101,48 @@ App({
 							method: 'POST',
 							data: {
 								code: res.code,
-								appid:wx.getAccountInfoSync().miniProgram.appId,
+								appid: wx.getAccountInfoSync().miniProgram.appId,
 								clientId: '428a8310cd442757ae699df5d894f051',
 								grantType: 'xcx',
-								tenantId:config.clientConfig.tenantId
+								tenantId: that.globalData.tenantId
 							},
 							success: (response) => {
-								console.log("登录信息", config.clientConfig.tenantId)
-								if(response.data.code==202){
+								console.log("登录信息", that.globalData.tenantId)
+								if (response.data.code == 202) {
 									that.clubName()
 									that.clubInfo()
-									wx.setStorageSync('token',response.data.data.access_token)
-									wx.setStorageSync('user',response.data.data)
+									wx.setStorageSync('token', response.data.data.access_token)
+									wx.setStorageSync('user', response.data.data)
 									// wx.navigateTo({
 									// 	url: '/packageA/pages/login/login?identification=1',
 									// })
 								}
-								if(response.data.code==200){
+								if (response.data.code == 200) {
 									that.clubName()
 									that.clubInfo()
-									wx.setStorageSync('token',response.data.data.access_token)
-									wx.setStorageSync('user',response.data.data)
-							// 		let rolePermission=response.data.data.userInfo.rolePermission
-							// 			if(rolePermission.indexOf('STAFF')!=-1){
-							// 	wx.navigateTo({
-							// 		url: '/pages/serverSide/dynamic/dynamic',
-							// 	})
-							// }else if(rolePermission.indexOf('BOSS')!=-1){
-							// 	wx.navigateTo({
-							// 		url: '/pages/management/index/index',
-							// 	})
-							// }else if(rolePermission.indexOf('CUSTOMER')!=-1){
-							// 	wx.navigateTo({
-							// 		url: '/pages/clientEnd/dynamic/dynamic',
-							// 	})
-							// }else{
-							// 	wx.switchTab({
-							// 		url: '/packageA/pages/index/index',
-							// 	})
-							// }
+									wx.setStorageSync('token', response.data.data.access_token)
+									wx.setStorageSync('user', response.data.data)
+									// 		let rolePermission=response.data.data.userInfo.rolePermission
+									// 			if(rolePermission.indexOf('STAFF')!=-1){
+									// 	wx.navigateTo({
+									// 		url: '/pages/serverSide/dynamic/dynamic',
+									// 	})
+									// }else if(rolePermission.indexOf('BOSS')!=-1){
+									// 	wx.navigateTo({
+									// 		url: '/pages/management/index/index',
+									// 	})
+									// }else if(rolePermission.indexOf('CUSTOMER')!=-1){
+									// 	wx.navigateTo({
+									// 		url: '/pages/clientEnd/dynamic/dynamic',
+									// 	})
+									// }else{
+									// 	wx.switchTab({
+									// 		url: '/packageA/pages/index/index',
+									// 	})
+									// }
 								}
-			
- 
+
+
 							}
 						})
 					} else {
@@ -114,55 +154,66 @@ App({
 		}
 
 	},
-	clubName:function() {
+	clubName: function () {
 		axios.get(api.clubName).then(res => {
-			if(res.data.code==200){
-				wx.setStorageSync('clubName',res.data.data)
-			}else{
+			if (res.data.code == 200) {
+				wx.setStorageSync('clubName', res.data.data)
+			} else {
 				wx.showToast({
 					title: res.data.msg,
 					icon: 'none',
 					duration: 2000//持续的时间
 				})
 			}
-	})
+		})
 	},
-	clubInfo:function() {
+	clubInfo: function () {
 		axios.get(api.clubInfo).then(res => {
-			if(res.data.code==200){
-				wx.setStorageSync('clubInfo',res.data.data)
-			}else{
+			if (res.data.code == 200) {
+				wx.setStorageSync('clubInfo', res.data.data)
+			} else {
 				wx.showToast({
-					title:  res.data.msg,
+					title: res.data.msg,
 					icon: 'none',
 					duration: 2000//持续的时间
 				})
 			}
-	})
+		})
 	},
-	overShare: function() {
-    //监听路由切换
-    wx.onAppRoute(function(res) {
-      //get加载的页面
+	overShare: function () {
+		//监听路由切换
+		wx.onAppRoute(function (res) {
+			//get加载的页面
 			let pages = getCurrentPages(),
-        //获取当前页面的对象
-        view = pages[pages.length - 1],
-        data;
-      if (view) {
-        data = view.data;
-         //这里可以过滤不需要复用的内容
-        if (!data.isOverShare) {
-          data.isOverShare = true;
-          view.onShareAppMessage = function() {
-            //你的分享配置
-            return {
-              title: wx.getStorageSync('clubName'),
-              path: '/packageA/pages/index/index?id=11111'
-            };
-          }
-        }
-      }
-    })
-  },
-	
+				//获取当前页面的对象
+				view = pages[pages.length - 1],
+				data;
+			if (view) {
+				data = view.data;
+				//这里可以过滤不需要复用的内容
+				if (!data.isOverShare) {
+					data.isOverShare = true;
+					const tenantId = wx.getStorageSync('tenantId');
+					view.onShareAppMessage = function () {
+						//你的分享配置
+						return {
+							title: wx.getStorageSync('clubName'),
+							path: `packageA/pages/index/index?tenantId=${tenantId}`
+							// path: `packageA/pages/index/index?tenantId=000000`
+						};
+					}
+				}
+			}
+		})
+	},
+	//小程序码参数解析
+	parseQuery: function (query) {
+		let params = {};
+		let pairs = query.split('&');
+		for (let i = 0; i < pairs.length; i++) {
+			let pair = pairs[i].split('-');
+			params[pair[0]] = pair[1];
+		}
+		return params;
+	}
 })

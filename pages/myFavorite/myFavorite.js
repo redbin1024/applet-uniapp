@@ -1,5 +1,5 @@
 // pages/myFavorite/myFavorite.js
-const axios = require('../../utils/request.js');
+const axios = require('../../utils/request.js').default;
 const api = require('../../config/api.js');
 Page({
 

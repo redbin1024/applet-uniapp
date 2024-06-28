@@ -1,4 +1,4 @@
-const axios = require('../../../utils/request.js');
+const axios = require('../../../utils/request.js').default;
 const api = require('../../../config/api.js');
 const config = require('../../../utils/appConfig');
 const app = getApp();
@@ -110,13 +110,13 @@ Page({
 							wx.setStorageSync('user',response.data.data)
 							that.clubHome()//查询会所主页信息
 							that.hotList()// 热门话题列表
-							that.	communityRecord()//查询宝妈社区动态列表
+							that.communityRecord()//查询宝妈社区动态列表
 							that.postPage()//分页查询会所动态列表
 							that.packagePage()//查询优惠套餐列表
 							that.staffPage()//查询护理团队列表
 							that.mealList()//查询月子餐列表 主页月子餐
 							that.homeBrand()//查询会所品牌介绍
-							that.featuredList()
+							that.featuredList()//精选朋友圈动态列表
 
 							// wx.navigateTo({
 							// 	url: '/packageA/pages/login/login?identification=1',
@@ -164,12 +164,28 @@ Page({
 	/**
 	 * 生命周期函数--监听页面加载
 	 */
-	onLoad: function(options) {
-		wx.showToast({
-			title:  options.id,
-			icon: 'none',
-			duration: 5000//持续的时间
-		})
+	onLoad: function(query) {
+		// wx.showToast({
+		// 	title:  query.tenantId,
+		// 	icon: 'none',
+		// 	duration: 5000//持续的时间
+		// })
+		// const scene = decodeURIComponent(query.scene)
+		// console.log("index_scene参数", scene)
+		// app.globalData.tenantId = query.tenantId
+
+		app.callback = res => {
+            this.clubHome()//查询会所主页信息
+			this.hotList()// 热门话题列表
+			this.communityRecord()//查询宝妈社区动态列表
+			this.postPage()//分页查询会所动态列表
+			this.packagePage()//查询优惠套餐列表
+			this.staffPage()//查询护理团队列表
+			this.mealList()//查询月子餐列表 主页月子餐
+			this.homeBrand()//查询会所品牌介绍
+			this.featuredList()//精选朋友圈动态列表
+        }
+
 	},
 
 	/**
@@ -186,7 +202,7 @@ Page({
 		this.setData({
 			clubName:wx.getStorageSync('clubName')
 		})
-		this.getlogin()
+		// this.getlogin()
 
 		wx.getLocation({
 		success: res => {
@@ -200,7 +216,7 @@ Page({
 								longitude: res.longitude
 						},
 
-				})  
+				})
 
 		},
 
@@ -390,7 +406,7 @@ Page({
 								url:item,
 							}
 							list.push(data)
-						}) 
+						})
 					}
 		   if (data) {
 				data.clubActivityAreaPhotos.forEach(item=>{
@@ -399,7 +415,7 @@ Page({
 						url:item,
 					}
 					list.push(data)
-				}) 
+				})
 			 }
 					this.setData({
 						list:list
@@ -422,7 +438,7 @@ Page({
     let index = event.currentTarget.dataset.index
     // 既有视频又有图片用这个
     wx.previewMedia({
-      sources: maparr, 
+      sources: maparr,
       // 官方文档 : 素材展示列表 是个数组对象 一个url链接 一个type 判断这是视频还是图片
       // 接收image 和 video 所以处理数据时 最好给个type 指定 image 或者 video
       current: index
@@ -444,7 +460,7 @@ Page({
 			url: '/pages/roomList/roomList?currentIndex=1',
 		})
 
-		
+
 	},
 	monthlyDiet() { //月子膳食
 		// wx.navigateTo({
@@ -454,7 +470,7 @@ Page({
 			url: '/pages/newMonthlyDiet/newMonthlyDiet',
 		})
 
-		
+
 	},
 	nurseryTeam() { ///护理团队
 		wx.navigateTo({
@@ -469,7 +485,7 @@ Page({
 		wx.navigateTo({
 			url: '/pages/newPackageDetails/newPackageDetails?packageId='+packageId,
 		})
-		
+
 	},
 	postbirthRecovery() { //产后康复
 		// wx.navigateTo({
@@ -478,7 +494,7 @@ Page({
 		wx.navigateTo({
 			url: '/pages/postpartum/postpartum',
 		})
-		
+
 	},
 	clubFacility() { //会所设施
 		// wx.navigateTo({
@@ -487,7 +503,7 @@ Page({
 		wx.navigateTo({
 			url: '/pages/newClubhouseFacilities/newClubhouseFacilities',
 		})
-		
+
 	},
 	Starmie() { //宝妈评价
 		wx.navigateTo({
@@ -501,7 +517,7 @@ Page({
 		wx.navigateTo({
 			url: '/pages/newMobileMatronList/newMobileMatronList',
 		})
-		
+
 	},
 	sign() { //签到
 		wx.navigateTo({
@@ -540,7 +556,7 @@ Page({
 			url: '/pages/roomList/roomList?currentIndex=2',
 		})
 
-		
+
 	},
 	nurseryTeam(){//护理团队
 		wx.navigateTo({
@@ -571,7 +587,7 @@ Page({
 		wx.switchTab({
 			url: '/packageA/pages/newMotherSpeak/newMotherSpeak',
 		})
-		
+
 	},
 	fullText(){
 		wx.switchTab({
@@ -594,7 +610,7 @@ Page({
   //     url: '/pages/monthlyDiet/monthlyDiet',
   //   })
 	// },
-	previewImage: function (e) {  
+	previewImage: function (e) {
     console.log(e);
     var current=e.currentTarget.dataset.src;
     var url=e.currentTarget.dataset.url;
@@ -602,7 +618,7 @@ Page({
       current: current, // 当前显示图片的http链接
       urls:url// 需要预览的图片http链接列表
   })
-  
+
   },
 	/**
 	 * 用户头像
@@ -640,7 +656,7 @@ Page({
     // 既有视频又有图片用这个
     console.log(maparr);
     wx.previewMedia({
-      sources: maparr, 
+      sources: maparr,
       // 官方文档 : 素材展示列表 是个数组对象 一个url链接 一个type 判断这是视频还是图片
       // 接收image 和 video 所以处理数据时 最好给个type 指定 image 或者 video
       current: index
@@ -658,7 +674,7 @@ Page({
     // 既有视频又有图片用这个
     console.log(maparr);
     wx.previewMedia({
-      sources: maparr, 
+      sources: maparr,
       // 官方文档 : 素材展示列表 是个数组对象 一个url链接 一个type 判断这是视频还是图片
       // 接收image 和 video 所以处理数据时 最好给个type 指定 image 或者 video
       current: index
@@ -688,4 +704,16 @@ Page({
 			url: '/packageA/pages/momCommunity/momCommunity?userId='+userId,
 		})
 	}
+  ,
+  async loadData(){
+	this.clubHome()//查询会所主页信息
+	this.hotList()// 热门话题列表
+	this.communityRecord()//查询宝妈社区动态列表
+	this.postPage()//分页查询会所动态列表
+	this.packagePage()//查询优惠套餐列表
+	this.staffPage()//查询护理团队列表
+	this.mealList()//查询月子餐列表 主页月子餐
+	this.homeBrand()//查询会所品牌介绍
+	this.featuredList()//精选朋友圈动态列表
+  }
 })
