@@ -2261,6 +2261,24 @@
           "query": "roomId=1795392531955027969",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packageA/pages/index/index",
+          "query": "scene=tenantId-194338",
+          "launchMode": "default",
+          "scene": 1047,
+          "partialCompile": {
+            "enabled": true,
+            "pages": []
+          }
+        },
+        {
+          "name": "",
+          "pathName": "packageA/pages/index/index",
+          "query": "scene=tenantId-194338",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

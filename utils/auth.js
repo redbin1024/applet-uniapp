@@ -190,10 +190,10 @@ function loginOut(){
  * 更换商户
  * @param {商户编号} tenantId 
  */
-async function changeTenant(tenantId){
+ async function changeTenant(tenantId){
   new Promise((resolve, reject) => {
-    wx.setStorageSync('tenantId', tenantId)
     loginOut()
+    wx.setStorageSync('tenantId', tenantId)
     authorize()
     resolve()
   }).catch(e => {
@@ -253,5 +253,6 @@ module.exports = {
   loginOut: loginOut,
   checkAndAuthorize: checkAndAuthorize,
   authorize: authorize,
-  bindPhone: bindPhone
+  bindPhone: bindPhone,
+  changeTenant:changeTenant
 }

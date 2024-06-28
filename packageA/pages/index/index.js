@@ -2,6 +2,7 @@ const axios = require('../../../utils/request.js').default;
 const api = require('../../../config/api.js');
 const config = require('../../../utils/appConfig');
 const app = getApp();
+const login=require('../../../utils/auth.js')
 const defaultAvatarUrl =
 	'https://mmbiz.qpic.cn/mmbiz/icTdbqWNOwNRna42FI242Lcia07jQodd2FJGIYQfG0LAJGFxM4FbnQP6yfMxBgJ0F3YRqJCJ1aPAK2dQagdusBZg/0'
 Page({
@@ -10,6 +11,8 @@ Page({
 	 * 页面的初始数据
 	 */
 	data: {
+		cityIndex: 0,
+    cityList: ['北京', '上海', '广州', '深圳', '成都'],
 		featuredList:[],
 		clubName:'',
 		clubHomeList:'',//查询会所主页信息
@@ -184,7 +187,10 @@ Page({
 			this.mealList()//查询月子餐列表 主页月子餐
 			this.homeBrand()//查询会所品牌介绍
 			this.featuredList()//精选朋友圈动态列表
-        }
+				}
+				this.setData({
+					cityList:wx.getStorageSync('tenants')
+				})
 
 	},
 
@@ -715,5 +721,22 @@ Page({
 	this.mealList()//查询月子餐列表 主页月子餐
 	this.homeBrand()//查询会所品牌介绍
 	this.featuredList()//精选朋友圈动态列表
+	},
+	 bindPickerChange: function(e) {
+		let tenantId=e.currentTarget.dataset.tenantid
+    this.setData({
+      cityIndex: e.detail.value
+		})
+    login.changeTenant(tenantId).then((res)=>{
+      console.log(res);
+		})
+		this.hotList()// 热门话题列表
+		this.communityRecord()//查询宝妈社区动态列表
+		this.postPage()//分页查询会所动态列表
+		this.packagePage()//查询优惠套餐列表
+		this.staffPage()//查询护理团队列表
+		this.mealList()//查询月子餐列表 主页月子餐
+		this.homeBrand()//查询会所品牌介绍
+		this.featuredList()//精选朋友圈动态列表
   }
 })

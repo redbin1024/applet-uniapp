@@ -2,7 +2,15 @@
 	<view class="prosonal" style="background: url({{clubHomeList.clubBackgroundPhotos[0]}}) no-repeat; background-size: 100% 478rpx;">
 		<view class="user">
 			<view class="headtext">
-				<view class="headlabel1">{{clubHomeList.clubName}}</view>
+				<!-- <view class="headlabel1">{{clubHomeList.clubName}}</view> -->
+				<picker mode="selector" bindchange="bindPickerChange" data-tenantid="{{cityList[cityIndex].tenantId}}" value="0" range="{{cityList}}" range-key="companyName">
+						<view class="picker" class="headlabel1"> 
+							<view>
+							{{cityList[cityIndex].companyName}}
+							</view>
+								<image src="http://cdn.xiaodingdang1.com/2024/06/28/5353f1c32c544c839f6c50e843e7f668.png" mode="" style="width: 30rpx;height: 20rpx;margin-left: 10rpx;"/> 
+						</view>
+					</picker>
 				<view class="headlabel2">
 					<view wx:for="{{clubHomeList.clubTagNames}}" wx:key="index">{{item}}</view>
 				</view>
@@ -85,8 +93,8 @@
 				<swiper indicator-dots="{{indicatorDots}}" interval="{{interval}}" duration="{{duration}}" autoplay="{{autoplay}}" indicator-color="#cccccc" indicator-active-color="#fff" class="swipper1">
 					<block wx:for="{{backgroundArr}}" wx:key="*this">
 						<swiper-item>
-								<video wx:if="{{item.type == 'video'}}" class="u-wrp-bnr" src="{{item.url}}"  bindtap="preview" data-index="{{index}}"></video>
-                  <image wx:else class="u-wrp-bnr" src="{{item.url}}"  bindtap="preview" data-index="{{index}}"></image>
+							<video wx:if="{{item.type == 'video'}}" class="u-wrp-bnr" src="{{item.url}}" bindtap="preview" data-index="{{index}}"></video>
+							<image wx:else class="u-wrp-bnr" src="{{item.url}}" bindtap="preview" data-index="{{index}}"></image>
 						</swiper-item>
 					</block>
 				</swiper>
@@ -122,24 +130,24 @@
 						</view>
 						<view class="swiperItem">
 							<view class="preciousMothers">
-					<view wx:for="{{featuredList}}" wx:key="index" bindtap="momDetails" data-userid="{{item.userId}}">
-								<view class="nexts"  data-postid="{{item.postId}}">
-					<view class="next1">
-					<view class="nextImg" style="width: 32rpx;height: 32rpx;">
-						<image src="../../../images/icon/热门 6@2x (1).png" mode="" style="width: 100%;height: 100%;" />
-					</view>
-						<view class="next1_1">
-							{{item.content}}
-						</view>
-					</view>
-					<view>
-							<image src="../../../images/icon/Frame 708@2x.png" mode="" style="width: 28rpx;height: 28rpx;" wx:if="{{index==0}}"/>
-							<image src="../../../images/icon/Frame 707@2x.png" mode="" style="width: 28rpx;height: 28rpx;" wx:if="{{index!=0}}"/>
-					</view>
-				</view>		
-				<view class="fgx" wx:if="{{index<4}}">
-					</view>
-					</view>
+								<view wx:for="{{featuredList}}" wx:key="index" bindtap="momDetails" data-userid="{{item.userId}}">
+									<view class="nexts" data-postid="{{item.postId}}">
+										<view class="next1">
+											<view class="nextImg" style="width: 32rpx;height: 32rpx;">
+												<image src="../../../images/icon/热门 6@2x (1).png" mode="" style="width: 100%;height: 100%;" />
+											</view>
+											<view class="next1_1">
+												{{item.content}}
+											</view>
+										</view>
+										<view>
+											<image src="../../../images/icon/Frame 708@2x.png" mode="" style="width: 28rpx;height: 28rpx;" wx:if="{{index==0}}" />
+											<image src="../../../images/icon/Frame 707@2x.png" mode="" style="width: 28rpx;height: 28rpx;" wx:if="{{index!=0}}" />
+										</view>
+									</view>
+									<view class="fgx" wx:if="{{index<4}}">
+									</view>
+								</view>
 							</view>
 						</view>
 					</swiper-item>
@@ -194,7 +202,7 @@
 							</view>
 						</view>
 					</swiper-item> -->
-					<swiper-item >
+					<swiper-item>
 						<view class="headContent" bindtap="topic">
 							<view class="headContent1">
 								<view>
@@ -504,54 +512,54 @@
 					</view>
 				</view> -->
 				<view class="nurseryTeam" wx:for="{{staffPageList}}" wx:key="index" bindtap="nurseryTeamDetails" data-staffid="{{item.staffId}}" wx:if="{{index==0}}">
-					 <view class="nurseryTeamImg">
-						 <image src="{{item.staffPhotos[0]}}" mode=""/>
-					 </view>
-					 <view class="nurseryTeamComtent">
-						 <view class="nurseryTeamComtent1">
-							 <view class="nurseryTeamComtent1_1">
+					<view class="nurseryTeamImg">
+						<image src="{{item.staffPhotos[0]}}" mode="" />
+					</view>
+					<view class="nurseryTeamComtent">
+						<view class="nurseryTeamComtent1">
+							<view class="nurseryTeamComtent1_1">
 								{{item.staffName}}
-							 </view>
-							 <view class="nurseryTeamComtent1_2">
+							</view>
+							<view class="nurseryTeamComtent1_2">
 								{{item.staffPost}}
-							 </view>
-							 <view class="nurseryTeamComtent1_3">
-								 <view class="nurseryTeamComtent1_4" wx:for="{{item.tag}}" wx:for-item="res" wx:for-index="i" wx:key="i" wx:if="{{index<=1}}">
-									 {{res}}
-								 </view>
-							 </view>
-						 </view>
-						 <view class="nurseryTeamComtent1_5">
+							</view>
+							<view class="nurseryTeamComtent1_3">
+								<view class="nurseryTeamComtent1_4" wx:for="{{item.tag}}" wx:for-item="res" wx:for-index="i" wx:key="i" wx:if="{{index<=1}}">
+									{{res}}
+								</view>
+							</view>
+						</view>
+						<view class="nurseryTeamComtent1_5">
 							{{item.clubName?item.clubName:'---'}}
-						 </view>
-						 <view class="nurseryTeamComtent1_6">
+						</view>
+						<view class="nurseryTeamComtent1_6">
 							简介：{{item.staffDesc}}
-						 </view>
-						 <view class="nurseryTeamComtent2">
-							 <view class="nurseryTeamComtent2_1">
+						</view>
+						<view class="nurseryTeamComtent2">
+							<view class="nurseryTeamComtent2_1">
 								从业年限
-							 </view>
-							 <view class="nurseryTeamComtent2_2">
+							</view>
+							<view class="nurseryTeamComtent2_2">
 								{{item.yearsEmployment}}
-							 </view>
-							 <view class="nurseryTeamComtent2_1">
+							</view>
+							<view class="nurseryTeamComtent2_1">
 								服务人员数量
-							 </view>
-							 <view class="nurseryTeamComtent2_2">
+							</view>
+							<view class="nurseryTeamComtent2_2">
 								{{item.serviceNum}}人
-							 </view>
-						 </view>
-						 <view class="nurseryTeamComtent3">
-							 <view class="nurseryTeamComtent3_1" wx:for="{{item.tag}}" wx:for-item="res" wx:for-index="i" wx:key="i" wx:if="{{index>1}}">
+							</view>
+						</view>
+						<view class="nurseryTeamComtent3">
+							<view class="nurseryTeamComtent3_1" wx:for="{{item.tag}}" wx:for-item="res" wx:for-index="i" wx:key="i" wx:if="{{index>1}}">
 								{{res}}
-							 </view>
-						 </view>
-						 <view class="nurseryTeamComtent4_1">
+							</view>
+						</view>
+						<view class="nurseryTeamComtent4_1">
 							<view class="nurseryTeamComtent4">
-							了解详情
-						 </view>
-						 </view>
-					 </view>
+								了解详情
+							</view>
+						</view>
+					</view>
 				</view>
 				<!--月子膳食-->
 				<view class="packageText" bindtap="monthlyDiet">
