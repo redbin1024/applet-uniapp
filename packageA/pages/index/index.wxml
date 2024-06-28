@@ -1,25 +1,29 @@
 <view class="mains" bindgetphonenumber="getPhoneNumber">
-	<view class="prosonal" style="background: url({{clubHomeList.clubBackgroundPhotos[0]}}) no-repeat; background-size: 100% 478rpx;">
+	<view class="prosonal"
+		style="background: url({{clubHomeList.clubBackgroundPhotos[0]}}) no-repeat; background-size: 100% 478rpx;">
 		<view class="user">
 			<view class="headtext">
-				<!-- <view class="headlabel1">{{clubHomeList.clubName}}</view> -->
-				<picker mode="selector" bindchange="bindPickerChange" data-tenantid="{{cityList[cityIndex].tenantId}}" value="0" range="{{cityList}}" range-key="companyName">
-						<view class="picker" class="headlabel1"> 
-							<view>
-							{{cityList[cityIndex].companyName}}
-							</view>
-								<image src="http://cdn.xiaodingdang1.com/2024/06/28/5353f1c32c544c839f6c50e843e7f668.png" mode="" style="width: 30rpx;height: 20rpx;margin-left: 10rpx;"/> 
+				<view wx-if="{{cityList.length <= 0}}" class="headlabel1">{{clubHomeList.clubName}}</view>
+				<picker wx-else mode="selector" bindchange="bindPickerChange" value="tenantId" range="{{cityList}}" range-key="companyName">
+					<view class="picker" class="headlabel1">
+						<view>
+							{{clubHomeList.clubName}}
 						</view>
-					</picker>
+						<image src="http://cdn.xiaodingdang1.com/2024/06/28/5353f1c32c544c839f6c50e843e7f668.png"
+							mode="" style="width: 30rpx;height: 20rpx;margin-left: 10rpx;" />
+					</view>
+				</picker>
 				<view class="headlabel2">
 					<view wx:for="{{clubHomeList.clubTagNames}}" wx:key="index">{{item}}</view>
 				</view>
 				<view class="site">
-					<image src="http://cdn.xiaodingdang1.com/2024/04/07/c9dcc2fd0d1143bab2d63803e27ea816png" mode="" style="width: 22rpx;height: 24rpx;" />
+					<image src="http://cdn.xiaodingdang1.com/2024/04/07/c9dcc2fd0d1143bab2d63803e27ea816png" mode=""
+						style="width: 22rpx;height: 24rpx;" />
 					<view class="sites">
 						{{clubHomeList.locationCity?clubHomeList.locationCity:''}}{{clubHomeList.locationAddress?clubHomeList.locationAddress:''}}
 					</view>
-					<image src="http://cdn.xiaodingdang1.com/2024/04/08/d0b0288e7eb241afab5419544c4580c6png" style="width: 8rpx;height: 18rpx;"></image>
+					<image src="http://cdn.xiaodingdang1.com/2024/04/08/d0b0288e7eb241afab5419544c4580c6png"
+						style="width: 8rpx;height: 18rpx;"></image>
 				</view>
 			</view>
 			<view class="activity">
@@ -27,46 +31,54 @@
 					<image src="http://cdn.xiaodingdang1.com/1/120240115/582864e5-555a-4c5a-9290-05665e3179d1.png" mode="" style="width: 118rpx;height: 118rpx;" />
 				</view> -->
 				<view class="activity_2" bindtap="sign">
-					<image src="http://cdn.xiaodingdang1.com/1/120240115/ca4f3649-bea2-4acd-a4a9-6164eab57510.png" mode="" style="width: 118rpx;height: 118rpx;" />
+					<image src="http://cdn.xiaodingdang1.com/1/120240115/ca4f3649-bea2-4acd-a4a9-6164eab57510.png"
+						mode="" style="width: 118rpx;height: 118rpx;" />
 				</view>
 			</view>
 		</view>
 		<view class="balance-block">
 			<view class="headmenuright1">
 				<view class="headmenulefts" bindtap="maternitySuite">
-					<image src="http://cdn.xiaodingdang1.com/1/120240115/4640382f-1b61-437a-9c40-e47393b75a4f.png" mode="" />
+					<image src="http://cdn.xiaodingdang1.com/1/120240115/4640382f-1b61-437a-9c40-e47393b75a4f.png"
+						mode="" />
 				</view>
 				<view>
 					<view class="headmenutops" bindtap="monthlyDiet">
-						<image src="http://cdn.xiaodingdang1.com/1/120240115/348ed420-52a3-4ee8-8e36-04bac82d0467.png" mode="" />
+						<image src="http://cdn.xiaodingdang1.com/1/120240115/348ed420-52a3-4ee8-8e36-04bac82d0467.png"
+							mode="" />
 					</view>
 					<view class="headmenubottoms" bindtap="nurseryTeam">
-						<image src="http://cdn.xiaodingdang1.com/1/120240115/1d1c93d0-78f0-49c8-9dac-d9717160a1a3.png" mode="" />
+						<image src="http://cdn.xiaodingdang1.com/1/120240115/1d1c93d0-78f0-49c8-9dac-d9717160a1a3.png"
+							mode="" />
 					</view>
 				</view>
 			</view>
 			<view class="headTab">
 				<view class="headTab1" bindtap="postbirthRecovery">
 					<view class="tabImg">
-						<image src="http://cdn.xiaodingdang1.com/1/120240115/b3043b58-6874-4456-b441-b63f32e27ac5.png"></image>
+						<image src="http://cdn.xiaodingdang1.com/1/120240115/b3043b58-6874-4456-b441-b63f32e27ac5.png">
+						</image>
 					</view>
 					<view class="tabText">产后康复</view>
 				</view>
 				<view class="headTab1" bindtap="clubFacility">
 					<view class="tabImg">
-						<image src="http://cdn.xiaodingdang1.com/1/120240115/65da4230-4722-4275-a590-7f5cf71caaa5.png"></image>
+						<image src="http://cdn.xiaodingdang1.com/1/120240115/65da4230-4722-4275-a590-7f5cf71caaa5.png">
+						</image>
 					</view>
 					<view class="tabText">会所设施</view>
 				</view>
 				<view class="headTab1" bindtap="Starmie">
 					<view class="tabImg">
-						<image src="http://cdn.xiaodingdang1.com/1/120240116/effe8fd7-da93-4ec8-a52e-c5a5a5edd8d7.png"></image>
+						<image src="http://cdn.xiaodingdang1.com/1/120240116/effe8fd7-da93-4ec8-a52e-c5a5a5edd8d7.png">
+						</image>
 					</view>
 					<view class="tabText">宝妈评价</view>
 				</view>
 				<view class="headTab1" bindtap="pregnancyAssistant">
 					<view class="tabImg">
-						<image src="http://cdn.xiaodingdang1.com/1/120240115/2a747eb0-39d9-43c0-952e-939811ae7ddb.png"></image>
+						<image src="http://cdn.xiaodingdang1.com/1/120240115/2a747eb0-39d9-43c0-952e-939811ae7ddb.png">
+						</image>
 					</view>
 					<view class="tabText">孕期助手</view>
 				</view>
@@ -90,11 +102,14 @@
                         </swiper-item>
                     </block>
                 </swiper> -->
-				<swiper indicator-dots="{{indicatorDots}}" interval="{{interval}}" duration="{{duration}}" autoplay="{{autoplay}}" indicator-color="#cccccc" indicator-active-color="#fff" class="swipper1">
+				<swiper indicator-dots="{{indicatorDots}}" interval="{{interval}}" duration="{{duration}}"
+					autoplay="{{autoplay}}" indicator-color="#cccccc" indicator-active-color="#fff" class="swipper1">
 					<block wx:for="{{backgroundArr}}" wx:key="*this">
 						<swiper-item>
-							<video wx:if="{{item.type == 'video'}}" class="u-wrp-bnr" src="{{item.url}}" bindtap="preview" data-index="{{index}}"></video>
-							<image wx:else class="u-wrp-bnr" src="{{item.url}}" bindtap="preview" data-index="{{index}}"></image>
+							<video wx:if="{{item.type == 'video'}}" class="u-wrp-bnr" src="{{item.url}}"
+								bindtap="preview" data-index="{{index}}"></video>
+							<image wx:else class="u-wrp-bnr" src="{{item.url}}" bindtap="preview"
+								data-index="{{index}}"></image>
 						</swiper-item>
 					</block>
 				</swiper>
@@ -112,37 +127,47 @@
 				<view class="packageText2" bindtap="motherSpeak">
 					<view class="more">更多</view>
 					<view class="packageImg">
-						<image src="http://cdn.xiaodingdang1.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png"></image>
+						<image src="http://cdn.xiaodingdang1.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png">
+						</image>
 					</view>
 				</view>
 			</view>
 			<view class="scrollList">
-				<swiper class="swipper2" current="{{currentTab}}" indicator-dots="{{indicatorDots}}" indicator-color="#cccccc" indicator-active-color="#7E6DFC" bindchange="switchTab">
+				<swiper class="swipper2" current="{{currentTab}}" indicator-dots="{{indicatorDots}}"
+					indicator-color="#cccccc" indicator-active-color="#7E6DFC" bindchange="switchTab">
 					<swiper-item>
 						<view class="headContent" bindtap="motherSpeak">
 							<view class="headContent1">
 								<view>
 									宝妈说
 								</view>
-								<image src="http://cdn.xiaodingdang1.com/1/120240130/84b6bf26-e4d6-4e3d-b83c-57155c90ce3a.png" mode="" style="width: 10rpx;height: 20rpx;margin-left: 8rpx;" />
+								<image
+									src="http://cdn.xiaodingdang1.com/1/120240130/84b6bf26-e4d6-4e3d-b83c-57155c90ce3a.png"
+									mode="" style="width: 10rpx;height: 20rpx;margin-left: 8rpx;" />
 							</view>
-							<image src="http://cdn.xiaodingdang1.com/1/120240130/612aa9bb-8f06-4037-9a04-7c361032f77e.png" mode="" style="width: 84rpx;height: 84rpx;" />
+							<image
+								src="http://cdn.xiaodingdang1.com/1/120240130/612aa9bb-8f06-4037-9a04-7c361032f77e.png"
+								mode="" style="width: 84rpx;height: 84rpx;" />
 						</view>
 						<view class="swiperItem">
 							<view class="preciousMothers">
-								<view wx:for="{{featuredList}}" wx:key="index" bindtap="momDetails" data-userid="{{item.userId}}">
+								<view wx:for="{{featuredList}}" wx:key="index" bindtap="momDetails"
+									data-userid="{{item.userId}}">
 									<view class="nexts" data-postid="{{item.postId}}">
 										<view class="next1">
 											<view class="nextImg" style="width: 32rpx;height: 32rpx;">
-												<image src="../../../images/icon/热门 6@2x (1).png" mode="" style="width: 100%;height: 100%;" />
+												<image src="../../../images/icon/热门 6@2x (1).png" mode=""
+													style="width: 100%;height: 100%;" />
 											</view>
 											<view class="next1_1">
 												{{item.content}}
 											</view>
 										</view>
 										<view>
-											<image src="../../../images/icon/Frame 708@2x.png" mode="" style="width: 28rpx;height: 28rpx;" wx:if="{{index==0}}" />
-											<image src="../../../images/icon/Frame 707@2x.png" mode="" style="width: 28rpx;height: 28rpx;" wx:if="{{index!=0}}" />
+											<image src="../../../images/icon/Frame 708@2x.png" mode=""
+												style="width: 28rpx;height: 28rpx;" wx:if="{{index==0}}" />
+											<image src="../../../images/icon/Frame 707@2x.png" mode=""
+												style="width: 28rpx;height: 28rpx;" wx:if="{{index!=0}}" />
 										</view>
 									</view>
 									<view class="fgx" wx:if="{{index<4}}">
@@ -208,31 +233,43 @@
 								<view>
 									热门话题
 								</view>
-								<image src="http://cdn.xiaodingdang1.com/1/120240130/84b6bf26-e4d6-4e3d-b83c-57155c90ce3a.png" mode="" style="width: 10rpx;height: 20rpx;margin-left: 8rpx;" />
+								<image
+									src="http://cdn.xiaodingdang1.com/1/120240130/84b6bf26-e4d6-4e3d-b83c-57155c90ce3a.png"
+									mode="" style="width: 10rpx;height: 20rpx;margin-left: 8rpx;" />
 							</view>
-							<image src="http://cdn.xiaodingdang1.com/1/120240130/612aa9bb-8f06-4037-9a04-7c361032f77e.png" mode="" style="width: 84rpx;height: 84rpx;" />
+							<image
+								src="http://cdn.xiaodingdang1.com/1/120240130/612aa9bb-8f06-4037-9a04-7c361032f77e.png"
+								mode="" style="width: 84rpx;height: 84rpx;" />
 						</view>
 						<view class="swiperItem">
-							<view class="hotTopic" wx:for="{{hotList}}" wx:key="index" wx:for-item="dayItem" bindtap="hotTopic" data-topicId="{{dayItem.topicId}}">
-								<image src="{{dayItem.topicPhotos[0]}}" mode="" style="width:27%;height:100%;border-radius: 10rpx;" />
+							<view class="hotTopic" wx:for="{{hotList}}" wx:key="index" wx:for-item="dayItem"
+								bindtap="hotTopic" data-topicId="{{dayItem.topicId}}">
+								<image src="{{dayItem.topicPhotos[0]}}" mode=""
+									style="width:27%;height:100%;border-radius: 10rpx;" />
 								<view class="hotTopic1">
 									<view class="hotTopic2">
-										<image src="http://cdn.xiaodingdang1.com/1/120240131/9be06163-c7f4-4dad-8d3e-e0207370a79b.png" mode="" style="width: 28rpx;height: 24rpx;" />
+										<image
+											src="http://cdn.xiaodingdang1.com/1/120240131/9be06163-c7f4-4dad-8d3e-e0207370a79b.png"
+											mode="" style="width: 28rpx;height: 24rpx;" />
 										<view class="hotTopic2_1">
 											{{dayItem.topicName}}
 										</view>
 									</view>
 									<view class="hotTopic3">
-										<text class="hotTopic3_1">简介：</text> <text class="hotTopic3_2">{{dayItem.topicDescription}}</text>
+										<text class="hotTopic3_1">简介：</text> <text
+											class="hotTopic3_2">{{dayItem.topicDescription}}</text>
 									</view>
 									<view class="hotTopic4">
 										<view>
-											<image wx:for="{{dayItem.userList}}" wx:if="{{index<=4}}" wx:key="index" src="{{item.avatar}}" class="topic1Text3topic1Text3" style='margin-right: -0.8em !important;'></image>
+											<image wx:for="{{dayItem.userList}}" wx:if="{{index<=4}}" wx:key="index"
+												src="{{item.avatar}}" class="topic1Text3topic1Text3"
+												style='margin-right: -0.8em !important;'></image>
 										</view>
 										<!-- <view class="avatar-list-stacked">
 								<text wx:for="{{dayItem.userList}}" wx:key="index" class="avatar" style="background: url({{item.avatar}}) center center;background-repeat:no-repeat;background-size: cover; background-position:0px 0px;  "></text>
 							</view> -->
-										<view class="topic1Text3_1">{{dayItem.postNum<99?dayItem.postNum:'99'}} <text wx:if="{{dayItem.postNum>100}}">+</text> 人参与</view>
+										<view class="topic1Text3_1">{{dayItem.postNum<99?dayItem.postNum:'99'}} <text
+												wx:if="{{dayItem.postNum>100}}">+</text> 人参与</view>
 									</view>
 								</view>
 							</view>
@@ -380,13 +417,15 @@
 				<view class="packageText2">
 					<view class="more">更多</view>
 					<view class="packageImg">
-						<image src="http://cdn.xiaodingdang1.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png"></image>
+						<image src="http://cdn.xiaodingdang1.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png">
+						</image>
 					</view>
 				</view>
 			</view>
 			<view class="dynamic">
 				<view class="dynamicTitle" bindtap="dynamic" data-postid="{{postPageList.postId}}">
-					<image src="{{postPageList.avatar}}" mode="" style="width: 80rpx;height: 80rpx;border-radius: 50rpx;" />
+					<image src="{{postPageList.avatar}}" mode=""
+						style="width: 80rpx;height: 80rpx;border-radius: 50rpx;" />
 					<view class="dynamicTitle_1">
 						<view class="dynamicTitle_2">
 							{{postPageList.clubName}}
@@ -401,7 +440,8 @@
 				<!--视频 -->
 				<view class="img_box" wx:if="{{postPageList.videos}}">
 					<view wx:for="{{postPageList.videos}}" wx:for-item="res" wx:key="index" class="videos">
-						<video class="video" src="{{res}}" bindtap="previewUrl" data-src="{{res}}" data-index="0" controls="{{false}}"></video>
+						<video class="video" src="{{res}}" bindtap="previewUrl" data-src="{{res}}" data-index="0"
+							controls="{{false}}"></video>
 					</view>
 				</view>
 				<!-- 图片 -->
@@ -409,7 +449,8 @@
 					<view class="{{postPageList.contentPhotos.length > 1 ? 'many_img' : ''}}">
 						<!-- 遍历 -->
 						<!-- 在这里判断图片的数量是单站还是四张，分别给不同样式，来实现，一排是两张还是三张 -->
-						<view wx:for="{{postPageList.contentPhotos}}" wx:for-item="res" wx:key="index" class="img_item {{postPageList.contentPhotos.length == 1||postPageList.contentPhotos.length == 2||postPageList.contentPhotos.length == 4 ? 'many' : postPageList.contentPhotos.length>=3 ? 'four' :''}}">
+						<view wx:for="{{postPageList.contentPhotos}}" wx:for-item="res" wx:key="index"
+							class="img_item {{postPageList.contentPhotos.length == 1||postPageList.contentPhotos.length == 2||postPageList.contentPhotos.length == 4 ? 'many' : postPageList.contentPhotos.length>=3 ? 'four' :''}}">
 							<!-- 如果只有一张图片 bindload="oneImageLoad" 获取图片宽高，并计算宽高比，来判断图片的 mode 是 widthFix 还是 heightFix -->
 							<!-- <view class="video_box" wx:if="{{item.type == 2}}" style="width: {{width}}rpx;height: {{height}}rpx;">
 									<view class="video_marks" catchtap="previewImage" data-index="{{index}}" data-sources="{{item.contentPhotos}}"></view>
@@ -418,7 +459,10 @@
 							<!-- <block wx:else> -->
 							<!-- <image wx:if="{{item.contentPhotos.length == 1}}" class="img1" data-url="{{item.contentPhotos}}" data-src="{{res}}" bindtap="previewImage" bindload="oneImageLoad" src="{{res}}" data-sources="{{item.contentPhotos}}" data-index="{{index}}"></image> -->
 							<!-- 多张图片 一律使用 aspectFill 并固定宽高 -->
-							<image class="img" src="{{res}}" bindtap="previewImage" data-url="{{postPageList.contentPhotos}}" data-src="{{res}}" data-sources="{{postPageList.contentPhotos}}" data-index="{{index}}" mode="aspectFill"></image>
+							<image class="img" src="{{res}}" bindtap="previewImage"
+								data-url="{{postPageList.contentPhotos}}" data-src="{{res}}"
+								data-sources="{{postPageList.contentPhotos}}" data-index="{{index}}" mode="aspectFill">
+							</image>
 							<!-- </block> -->
 						</view>
 					</view>
@@ -444,11 +488,14 @@
 					<view class="packageText2">
 						<view class="more">更多</view>
 						<view class="packageImg">
-							<image src="http://cdn.xiaodingdang1.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png"></image>
+							<image
+								src="http://cdn.xiaodingdang1.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png">
+							</image>
 						</view>
 					</view>
 				</view>
-				<view class="packageContent" wx:for="{{packagePageList}}" wx:key="index" wx:for-item="item" bindtap="comboDetails" data-packageid="{{item.packageId}}">
+				<view class="packageContent" wx:for="{{packagePageList}}" wx:key="index" wx:for-item="item"
+					bindtap="comboDetails" data-packageid="{{item.packageId}}">
 					<view class="packageLeft">
 						<view class="packageLeftImg">
 							<image src="{{item.photos}}"></image>
@@ -485,9 +532,12 @@
 						</view> -->
 						<view class="packageRightText4_1">
 							<view class="packageRightText4_2">
-								<text style="color: #2B3151;font-size:24rpx">¥</text><text style="color:#FFA100;font-size:32rpx;font-weight: bold;margin-left: 4rpx;">{{item.packagePrice}}</text><text style="color: #2B3151;font-size:24rpx;padding-left: 8rpx;">元</text>
+								<text style="color: #2B3151;font-size:24rpx">¥</text><text
+									style="color:#FFA100;font-size:32rpx;font-weight: bold;margin-left: 4rpx;">{{item.packagePrice}}</text><text
+									style="color: #2B3151;font-size:24rpx;padding-left: 8rpx;">元</text>
 							</view>
-							<view class="packageRightText4_3_1" bindtap="comboDetails" data-packageid="{{item.packageId}}">
+							<view class="packageRightText4_3_1" bindtap="comboDetails"
+								data-packageid="{{item.packageId}}">
 								详情了解
 							</view>
 						</view>
@@ -498,7 +548,9 @@
 					<view class="packageText2">
 						<view class="more">更多</view>
 						<view class="packageImg">
-							<image src="http://cdn.xiaodingdang1.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png"></image>
+							<image
+								src="http://cdn.xiaodingdang1.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png">
+							</image>
 						</view>
 					</view>
 				</view>
@@ -511,7 +563,8 @@
 						<view class="nurseText1">{{item.staffPost}}</view>
 					</view>
 				</view> -->
-				<view class="nurseryTeam" wx:for="{{staffPageList}}" wx:key="index" bindtap="nurseryTeamDetails" data-staffid="{{item.staffId}}" wx:if="{{index==0}}">
+				<view class="nurseryTeam" wx:for="{{staffPageList}}" wx:key="index" bindtap="nurseryTeamDetails"
+					data-staffid="{{item.staffId}}" wx:if="{{index==0}}">
 					<view class="nurseryTeamImg">
 						<image src="{{item.staffPhotos[0]}}" mode="" />
 					</view>
@@ -524,7 +577,8 @@
 								{{item.staffPost}}
 							</view>
 							<view class="nurseryTeamComtent1_3">
-								<view class="nurseryTeamComtent1_4" wx:for="{{item.tag}}" wx:for-item="res" wx:for-index="i" wx:key="i" wx:if="{{index<=1}}">
+								<view class="nurseryTeamComtent1_4" wx:for="{{item.tag}}" wx:for-item="res"
+									wx:for-index="i" wx:key="i" wx:if="{{index<=1}}">
 									{{res}}
 								</view>
 							</view>
@@ -550,7 +604,8 @@
 							</view>
 						</view>
 						<view class="nurseryTeamComtent3">
-							<view class="nurseryTeamComtent3_1" wx:for="{{item.tag}}" wx:for-item="res" wx:for-index="i" wx:key="i" wx:if="{{index>1}}">
+							<view class="nurseryTeamComtent3_1" wx:for="{{item.tag}}" wx:for-item="res" wx:for-index="i"
+								wx:key="i" wx:if="{{index>1}}">
 								{{res}}
 							</view>
 						</view>
@@ -567,14 +622,18 @@
 					<view class="packageText2">
 						<view class="more">更多</view>
 						<view class="packageImg">
-							<image src="http://cdn.xiaodingdang1.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png"></image>
+							<image
+								src="http://cdn.xiaodingdang1.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png">
+							</image>
 						</view>
 					</view>
 				</view>
 				<view class="food">
-					<view class="food1" wx:for="{{mealList}}" wx:key="index" bindtap="monthlyDiet" wx:if="{{index==0||index==4||index==8||index==12}}">
+					<view class="food1" wx:for="{{mealList}}" wx:key="index" bindtap="monthlyDiet"
+						wx:if="{{index==0||index==4||index==8||index==12}}">
 						<view>
-							<image src="{{item.photos[0]}}" mode="" style="width: 200rpx;height: 200rpx;border-radius: 40rpx;" />
+							<image src="{{item.photos[0]}}" mode=""
+								style="width: 200rpx;height: 200rpx;border-radius: 40rpx;" />
 						</view>
 						<view class="food2">
 							{{item.category}}

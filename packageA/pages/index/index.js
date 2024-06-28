@@ -723,8 +723,11 @@ Page({
 		this.featuredList()//精选朋友圈动态列表
 	},
 	bindPickerChange: function (e) {
-		let tenantId = e.currentTarget.dataset.tenantid
-		console.log(tenantId)
+		let tenantId = this.data.cityList[e.detail.value].tenantId;
+		const currentTenant = wx.getStorageSync('tenantId');
+		if(currentTenant === tenantId){
+			return;
+		}
 		this.setData({
 			cityIndex: e.detail.value
 		})
