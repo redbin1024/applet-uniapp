@@ -176,6 +176,8 @@
   font-size: 44rpx;
   color: #fff;
   font-weight: bold;
+  display: flex;
+  align-items: center;
 }
 
 .headlabel2 {
