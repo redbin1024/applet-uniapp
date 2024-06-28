@@ -302,9 +302,12 @@ Page({
     userIndex:index,
     userId:userId
    })
-   wx.navigateTo({
-    url: '/packageA/pages/momCommunity/momCommunity?userId='+userId,
+   wx.switchTab({
+    url: '/packageA/pages/momCommunity/momCommunity'
   })
+  //  wx.navigateTo({
+  //   url: '/packageA/pages/momCommunity/momCommunity?userId='+userId,
+  // })
   //  this.dayList()
   // this.getCustomerServiceStep()
   //  this.feedPostUserPage()
@@ -723,4 +726,9 @@ Page({
   //     })
   //   }
   // }
+  next(){
+    wx.navigateBack({
+      delta: 1
+    });
+  }, 
 })

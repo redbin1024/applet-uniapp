@@ -42,11 +42,10 @@
      }
      point.basePoint(data)
     //  this.getCustomerServiceNode(options.userId)
-     this.arriveUserList()
-     this.roomFeedbackList(options.userId) 
-     this.setData({
-      userId:options.userId
-     })
+     
+    //  this.setData({
+    //   userId:options.userId
+    //  })
    },
  
    /**
@@ -60,7 +59,7 @@
     * 生命周期函数--监听页面显示
     */
    onShow() {
- 
+    this.arriveUserList()
    },
  
    /**
@@ -351,6 +350,8 @@
             userId:res.data.data?res.data.data[0].userId:''
           })
           left.getCustomerServiceStep()
+          left.roomFeedbackList(res.data.data.length>0?res.data.data[0].userId:null) 
+
 				}else{
 					wx.showToast({
 						title:  res.data.msg,

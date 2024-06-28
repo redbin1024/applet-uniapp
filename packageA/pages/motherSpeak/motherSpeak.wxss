@@ -17,9 +17,10 @@
 	margin-bottom: 30rpx;
 	position: fixed;
 }
-/* .headImg{
-	width: 40%;
-} */
+.headImg{
+	position: absolute;
+	left: 24rpx;
+}
 .headTitle{
 	font-size: 34rpx;
 	color: #333333;

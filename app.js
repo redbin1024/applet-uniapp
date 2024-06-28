@@ -10,6 +10,7 @@ App({
 		hasBindPhone: false,
 		tenantId: "194338",
 		userInfo: null,
+		userId:''
 	},
 	onShow: function () {
 		let options = wx.getEnterOptionsSync()

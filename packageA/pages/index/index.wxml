@@ -3,8 +3,8 @@
 		style="background: url({{clubHomeList.clubBackgroundPhotos[0]}}) no-repeat; background-size: 100% 478rpx;">
 		<view class="user">
 			<view class="headtext">
-				<view wx-if="{{cityList.length <= 0}}" class="headlabel1">{{clubHomeList.clubName}}</view>
-				<picker wx-else mode="selector" bindchange="bindPickerChange" value="tenantId" range="{{cityList}}" range-key="companyName">
+				<view wx:if="{{cityList.length <= 0}}" class="headlabel1">{{clubHomeList.clubName}}</view>
+				<picker wx:else mode="selector" bindchange="bindPickerChange" value="tenantId" range="{{cityList}}" range-key="companyName">
 					<view class="picker" class="headlabel1">
 						<view>
 							{{clubHomeList.clubName}}
@@ -152,7 +152,7 @@
 						<view class="swiperItem">
 							<view class="preciousMothers">
 								<view wx:for="{{featuredList}}" wx:key="index" bindtap="momDetails"
-									data-userid="{{item.userId}}">
+									data-userid="{{item.userId}}" data-postid="{{item.postId}}">
 									<view class="nexts" data-postid="{{item.postId}}">
 										<view class="next1">
 											<view class="nextImg" style="width: 32rpx;height: 32rpx;">
