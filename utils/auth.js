@@ -184,21 +184,7 @@ async function authorize() {
 function loginOut(){
   wx.removeStorageSync('token')
   wx.removeStorageSync('uid')
-}
-
-/**
- * 更换商户
- * @param {商户编号} tenantId 
- */
- async function changeTenant(tenantId){
-  new Promise((resolve, reject) => {
-    loginOut()
-    wx.setStorageSync('tenantId', tenantId)
-    authorize()
-    resolve()
-  }).catch(e => {
-    console.error(e)
-  })
+  wx.removeStorageSync('tenants')
 }
 
 async function checkAndAuthorize (scope) {
@@ -253,6 +239,5 @@ module.exports = {
   loginOut: loginOut,
   checkAndAuthorize: checkAndAuthorize,
   authorize: authorize,
-  bindPhone: bindPhone,
-  changeTenant:changeTenant
+  bindPhone: bindPhone
 }
