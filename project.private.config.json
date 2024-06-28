@@ -9,6 +9,13 @@
     "miniprogram": {
       "list": [
         {
+          "name": "澜悦湾体验二维码",
+          "pathName": "packageA/pages/index/index",
+          "query": "scene=tenantId-194338",
+          "launchMode": "default",
+          "scene": 1047
+        },
+        {
           "name": "",
           "pathName": "pages/monthlyDiet/monthlyDiet",
           "query": "",

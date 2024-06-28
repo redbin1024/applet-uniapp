@@ -2,6 +2,7 @@
 const axios = require('../../utils/request.js').default;
 const api = require('../../config/api.js');
 const point = require('../../utils/basePoint.js');
+const app = getApp()
 Page({
 
   /**
@@ -60,9 +61,11 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-   this.infoMerchants()//查询月子膳食信息
-   this.getItemList()//查询菜品列表
-   this.productDeliveryPage()//查询膳食套餐列表
+    app.callback = (res) => {
+      this.infoMerchants()//查询月子膳食信息
+      this.getItemList()//查询菜品列表
+      this.productDeliveryPage()//查询膳食套餐列表
+    }
   },
 
   /**
