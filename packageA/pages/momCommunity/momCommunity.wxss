@@ -267,11 +267,12 @@
 }
 .videos{
 	width: 340rpx;
-  height: 340rpx;
+	height: 340rpx;
 }
 .videos video{
 	width: 100%;
 	height: 100%;
+	border-radius: 10rpx;
 }
 .img_box .many_img {
   display: flex;

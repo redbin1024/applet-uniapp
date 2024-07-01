@@ -347,7 +347,7 @@
 				if(res.data.code==200){
 				  left.setData({
             arriveUserList:res.data.data,
-            userId:res.data.data?res.data.data[0].userId:''
+            userId:res.data.data.length>0?res.data.data[0].userId:''
           })
           left.getCustomerServiceStep()
           left.roomFeedbackList(res.data.data.length>0?res.data.data[0].userId:null) 

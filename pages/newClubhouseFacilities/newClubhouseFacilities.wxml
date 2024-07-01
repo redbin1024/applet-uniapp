@@ -11,9 +11,9 @@
 			</scroll-view>
 			<view class="parent">
 			<!-- 轮播图 -->
-			<swiper bindchange="monitorCurrent"  style="height: 342rpx;">
-				<block wx:for="{{facilities[currentIndex].banner_list}}" wx:key="i" wx:for-item="e">
-					<swiper-item >
+			<swiper bindchange="monitorCurrent"  style="height: 342rpx;" current="{{current}}">
+				<block wx:for="{{facilities[currentIndex].banner_list}}" wx:key="i" wx:for-item="e" wx:for-index="i">
+					<swiper-item>
 						<video class="detail-banner-img" wx:if="{{e.type == 'video'}}" data-src="{{facilities[currentIndex].banner_list}}" src="{{e.url}}" bindtap="preview" data-index="{{i}}"></video>
 		         <image class="detail-banner-img" wx:else src="{{e.url}}" data-src="{{facilities[currentIndex].banner_list}}" bindtap="preview" data-index="{{i}}"></image>
 					</swiper-item>

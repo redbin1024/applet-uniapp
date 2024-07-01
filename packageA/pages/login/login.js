@@ -224,6 +224,7 @@ Page({
     })
   },
   bindPickerChange: function(e) {
+    console.log(e);
     this.setData({
       index: e.detail.value,
       sex:this.data.sexList[e.detail.value]

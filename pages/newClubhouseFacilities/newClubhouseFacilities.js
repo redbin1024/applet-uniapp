@@ -102,16 +102,17 @@ Page({
       //用户点击tab时调用
       titleClick: function (e) {
         let index=e.currentTarget.dataset.index;
+        console.log(index);
         this.setData({
+          current:0,
           facilitiesList:this.data.facilities[index],
           currentIndex: e.currentTarget.dataset.index,
           category:e.currentTarget.dataset.name,
-          current:0
         })
     },
       //监听轮播图的下标
       monitorCurrent: function (e) {
-        // console.log(e.detail.current)
+        console.log(e.detail.current)
         let current = e.detail.current;
         this.setData({
           current: current

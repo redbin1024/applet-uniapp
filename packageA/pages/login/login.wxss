@@ -44,7 +44,7 @@
 }
 .text4{
 	color: #AAAAAA;
-	width: 74%;
+	width:100%;
 	position: relative;
 }
 .fgx{
@@ -56,6 +56,9 @@ background: #EBEBEB;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
+}
+picker{
+	width: 100%;
 }
 .btn{
 	width: 240rpx;

@@ -311,6 +311,9 @@ Page({
                 icon: 'none',
                 duration: 2000//持续的时间
               })
+              left.setData({
+                showInput: false,
+              })
             }
         })
      

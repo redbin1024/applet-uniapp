@@ -2286,6 +2286,27 @@
           "query": "scene=tenantId-194338",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packageA/pages/login/login",
+          "query": "userInfo=%7B%22tenantId%22%3A%22194338%22%2C%22userId%22%3A%221806527660605673473%22%2C%22unionid%22%3Anull%2C%22openid%22%3A%22ovT8V7VXcsuJuCf0teDMxy4JpR0g%22%2C%22utype%22%3A%221%22%2C%22tel%22%3Anull%2C%22nickname%22%3A%22%E5%BE%AE%E4%BF%A1%E7%94%A8%E6%88%B7%22%2C%22sex%22%3Anull%2C%22avatar%22%3A%22https%3A%2F%2Faiermuying.oss-cn-shenzhen.aliyuncs.com%2F2024%2F05%2F10%2F2ebab026a3c04265994c4687f3c5cda0jpg%22%2C%22city%22%3Anull%2C%22address%22%3Anull%2C%22lastLoginTime%22%3A%222024-06-28%2003%3A18%3A53%22%2C%22lastLoginIp%22%3Anull%2C%22ipLocation%22%3Anull%2C%22rolePermission%22%3A%5B%22USER%22%5D%2C%22dueDate%22%3Anull%2C%22birthDate%22%3Anull%2C%22suiteName%22%3A%22%22%2C%22roomNumber%22%3A%22%22%2C%22staffPost%22%3A%22%22%2C%22clubName%22%3A%22%E6%BE%9C%E6%82%A6%E6%B9%BE%E6%9C%88%E5%AD%90%E4%BC%9A%E6%89%80%22%7D&identification=2",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packageA/pages/index/index",
+          "query": "scene=tenantId-194338",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packageA/pages/index/index",
+          "query": "scene=tenantId-194338",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }
