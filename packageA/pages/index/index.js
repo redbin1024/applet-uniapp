@@ -736,14 +736,17 @@ Page({
 		if(currentTenant === tenantId){
 			return;
 		}
-		this.setData({
-			cityIndex: e.detail.value
-		})
+		// this.setData({
+		// 	cityIndex: e.detail.value
+		// })
 		
 		AUTH.loginOut();
 		wx.setStorageSync('tenantId', tenantId);
 		AUTH.authorize().then(res => {
 			this.loadData()
+			this.setData({
+				cityList: wx.getStorageSync('tenants')
+			})
 		}).catch(e => {
 			console.error(e)
 		})
