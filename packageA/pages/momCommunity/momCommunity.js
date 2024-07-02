@@ -42,6 +42,8 @@
      }
      point.basePoint(data)
     //  this.getCustomerServiceNode(options.userId)
+    this.roomFeedbackList(options.userId) 
+    this.getCustomerServiceStep(options.userId)
      
     //  this.setData({
     //   userId:options.userId
@@ -347,10 +349,9 @@
 				if(res.data.code==200){
 				  left.setData({
             arriveUserList:res.data.data,
-            userId:res.data.data.length>0?res.data.data[0].userId:''
+            // userId:res.data.data.length>0?res.data.data[0].userId:''
           })
-          left.getCustomerServiceStep()
-          left.roomFeedbackList(res.data.data.length>0?res.data.data[0].userId:null) 
+          // left.roomFeedbackList(res.data.data.length>0?res.data.data[0].userId:null) 
 
 				}else{
 					wx.showToast({
@@ -375,13 +376,13 @@
     // this.getCustomerServiceNode(userId)
     // this.feedPostUserPage(userId)
     // this.feedPostUserPage(userId) 
-    this.getCustomerServiceStep()
+    this.getCustomerServiceStep(userId)
     this.roomFeedbackList(userId)
    },
-   getCustomerServiceStep(){//获取用户服务过程天数以及对应的节点
+   getCustomerServiceStep(userId){//获取用户服务过程天数以及对应的节点
     let left=this
     let data={
-      userId:left.data.userId,
+      userId:userId,
       group:'week'
     }
 		axios.get(api.getCustomerServiceStep,data).then(res => {

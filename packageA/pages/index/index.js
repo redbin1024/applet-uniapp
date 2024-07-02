@@ -550,12 +550,12 @@ Page({
 		})
 	},
 	motherSpeak() {//宝妈动态
-		// wx.switchTab({
-		// 	url: '/packageA/pages/motherSpeak/motherSpeak',
-		// })
-		wx.navigateTo({
+		wx.switchTab({
 			url: '/packageA/pages/motherSpeak/motherSpeak',
 		})
+		// wx.navigateTo({
+		// 	url: '/packageA/pages/motherSpeak/motherSpeak',
+		// })
 	},
 	discountPackage() {//优惠套餐
 		// wx.navigateTo({
@@ -719,7 +719,6 @@ Page({
 		wx.navigateTo({
 			url: '/packageA/pages/motherSpeak/motherSpeak',
 		})
-		
 	}
 	,
 	async loadData() {
@@ -742,16 +741,30 @@ Page({
 		// this.setData({
 		// 	cityIndex: e.detail.value
 		// })
-		
+		wx.showLoading({
+			title: '正在切换商户...',
+		  })
 		AUTH.loginOut();
 		wx.setStorageSync('tenantId', tenantId);
 		AUTH.authorize().then(res => {
 			this.loadData()
+			const tenants = wx.getStorageSync('tenants');
 			this.setData({
-				cityList: wx.getStorageSync('tenants')
+				cityList: tenants,
 			})
+			wx.hideLoading();
+
+			wx.showModal({
+				title: '提示',
+				content: '商户切换成功，请手动点击右上角重新载入小程序以获取最新的商户数据',
+				success(res) {
+				  if (res.confirm) {
+
+				  } else if (res.cancel) { }
+				}
+			  })
 		}).catch(e => {
 			console.error(e)
-		})
+		});
 	}
 })

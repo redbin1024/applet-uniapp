@@ -181,10 +181,14 @@ async function authorize() {
   })
 }
 
-function loginOut(){
-  wx.removeStorageSync('token')
-  wx.removeStorageSync('uid')
-  wx.removeStorageSync('tenants')
+async function loginOut(){
+  axios.post(`${baseUrl}auth/logout`).then(response=>{
+    if(response.code === 200){
+      wx.removeStorageSync('token')
+      wx.removeStorageSync('uid')
+      wx.removeStorageSync('tenants')
+    }
+  });
 }
 
 async function checkAndAuthorize (scope) {
