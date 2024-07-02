@@ -712,9 +712,12 @@ Page({
 		// wx.navigateTo({
 		// 	url: '/packageA/pages/momCommunity/momCommunity?userId=' + userId,
 		// })
-		let postId = e.currentTarget.dataset.postid
+		// let postId = e.currentTarget.dataset.postid
+		// wx.navigateTo({
+		// 	url: '/pages/newMomDetails/newMomDetails?postId=' + postId,
+		// })
 		wx.navigateTo({
-			url: '/pages/newMomDetails/newMomDetails?postId=' + postId,
+			url: '/packageA/pages/motherSpeak/motherSpeak',
 		})
 		
 	}
