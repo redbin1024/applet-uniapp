@@ -741,7 +741,9 @@ Page({
 		// this.setData({
 		// 	cityIndex: e.detail.value
 		// })
-		
+		wx.showLoading({
+			title: '正在切换商户...',
+		  })
 		AUTH.loginOut();
 		wx.setStorageSync('tenantId', tenantId);
 		AUTH.authorize().then(res => {
@@ -750,6 +752,17 @@ Page({
 			this.setData({
 				cityList: tenants,
 			})
+			wx.hideLoading();
+
+			wx.showModal({
+				title: '提示',
+				content: '商户切换成功，请手动点击右上角重新载入小程序以获取最新的商户数据',
+				success(res) {
+				  if (res.confirm) {
+
+				  } else if (res.cancel) { }
+				}
+			  })
 		}).catch(e => {
 			console.error(e)
 		});

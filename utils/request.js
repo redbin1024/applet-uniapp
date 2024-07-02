@@ -34,7 +34,7 @@ function request(url, data = {}, head, method = "GET") {
       method: method,
       header: getHeader(head),
       success: function (res) {
-        wx.hideLoading()
+        // wx.hideLoading()
         if (res.statusCode == 200) {
 
           if (res.data.code === 401) { 
