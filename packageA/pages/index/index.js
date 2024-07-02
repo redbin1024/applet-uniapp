@@ -746,11 +746,12 @@ Page({
 		wx.setStorageSync('tenantId', tenantId);
 		AUTH.authorize().then(res => {
 			this.loadData()
+			const tenants = wx.getStorageSync('tenants');
 			this.setData({
-				cityList: wx.getStorageSync('tenants')
+				cityList: tenants,
 			})
 		}).catch(e => {
 			console.error(e)
-		})
+		});
 	}
 })
