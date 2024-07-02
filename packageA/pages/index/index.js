@@ -550,12 +550,12 @@ Page({
 		})
 	},
 	motherSpeak() {//宝妈动态
-		// wx.switchTab({
-		// 	url: '/packageA/pages/motherSpeak/motherSpeak',
-		// })
-		wx.navigateTo({
+		wx.switchTab({
 			url: '/packageA/pages/motherSpeak/motherSpeak',
 		})
+		// wx.navigateTo({
+		// 	url: '/packageA/pages/motherSpeak/motherSpeak',
+		// })
 	},
 	discountPackage() {//优惠套餐
 		// wx.navigateTo({
@@ -712,11 +712,13 @@ Page({
 		// wx.navigateTo({
 		// 	url: '/packageA/pages/momCommunity/momCommunity?userId=' + userId,
 		// })
-		let postId = e.currentTarget.dataset.postid
-		wx.navigateTo({
-			url: '/pages/newMomDetails/newMomDetails?postId=' + postId,
+		// let postId = e.currentTarget.dataset.postid
+		// wx.navigateTo({
+		// 	url: '/pages/newMomDetails/newMomDetails?postId=' + postId,
+		// })
+		wx.switchTab({
+			url: '/packageA/pages/motherSpeak/motherSpeak',
 		})
-		
 	}
 	,
 	async loadData() {

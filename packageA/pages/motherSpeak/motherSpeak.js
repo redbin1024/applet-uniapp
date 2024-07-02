@@ -302,12 +302,12 @@ Page({
     userIndex:index,
     userId:userId
    })
-   wx.switchTab({
-    url: '/packageA/pages/momCommunity/momCommunity'
-  })
-  //  wx.navigateTo({
-  //   url: '/packageA/pages/momCommunity/momCommunity?userId='+userId,
+  //  wx.switchTab({
+  //   url: '/packageA/pages/momCommunity/momCommunity'
   // })
+   wx.navigateTo({
+    url: '/packageA/pages/momCommunity/momCommunity?userId='+userId,
+  })
   //  this.dayList()
   // this.getCustomerServiceStep()
   //  this.feedPostUserPage()

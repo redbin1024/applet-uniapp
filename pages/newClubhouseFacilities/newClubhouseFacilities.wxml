@@ -33,7 +33,7 @@
 			 </view>
 			 <view class="addressInformation3">
 				  <view class="addressInformation3_1">
-						{{clubInfo.locationCity}}{{clubInfo.locationAddress}}
+						{{clubInfo.locationCity?clubInfo.locationCity:''}}{{clubInfo.locationAddress}}
 					</view>
 					<view class="addressInformation3_2">
 						<image src="http://cdn.xiaodingdang1.com/2024/04/24/0e47350773db44e2a15763305dbd2e62png" mode="" style="width: 60rpx;height: 60rpx;"/>
