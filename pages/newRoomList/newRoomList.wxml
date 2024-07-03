@@ -110,9 +110,9 @@
 				 最热房间推荐
 				</view>
 			</view>
-			<view class="newRoomList1"  bindtap="roomNext" wx:for="{{suiteList}}" wx:key="index" data-suiteid="{{item.suiteId}}" wx:if="{{index==0}}">
-			 <view>
-				 <image src="{{item.suitePhotos[0]}}" mode="" style="width: 200rpx;height: 200rpx;border-radius: 10rpx;"/>
+			<view class="newRoomList1"  wx:for="{{suiteList}}" wx:key="index"  wx:if="{{index==0}}">
+			 <view bindtap="roomNext" data-suiteid="{{item.suiteId}}">
+				 <image src="{{item.suitePhotos[0]}}"  mode="" style="width: 200rpx;height: 200rpx;border-radius: 10rpx;" />
 			 </view>
 			 <view class="newRoomList1_3">
 				 <view class="newRoomList1_1">
@@ -135,7 +135,7 @@
 					 </view>
 					 <view>
 							 <image src="http://cdn.xiaodingdang1.com/2024/07/03/9b9320a2b76644d49c7d2826f0287c1a.png" mode="" style="width: 128rpx;height: 32rpx;"/>
-							<button open-type="contact" bindcontact="handleContact" style="background: #28170C;color: #FFE88B;font-size: 24rpx;border-radius: 6rpx;padding: 12rpx 16rpx;width: 140rpx;margin-top: -11rpx;">
+							<button show-message-card='true' open-type="contact" send-message-title='{{item.roomName}}'  session-from='{{item.roomName}}' bindcontact="handleContact" style="background: #28170C;color: #FFE88B;font-size: 24rpx;border-radius: 6rpx;padding: 12rpx 16rpx;width: 140rpx;margin-top: -11rpx;">
 								获取底价
 						</button>
 					 </view>
