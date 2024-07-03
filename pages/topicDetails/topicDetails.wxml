@@ -53,10 +53,10 @@
 				</view>
 				<view class="discuss1_5" bindtap="communityBookmark" data-postid="{{item.postId}}">
 					<view wx:if="{{!item.isBookmark}}">
-					<image src="http://cdn.xiaodingdang1.com/2024/04/10/632e902e86354a9986cfdf8c49e3e5bepng" mode="" style="width: 40rpx;height: 40rpx;" />
+					<image src="http://cdn.xiaodingdang1.com/2024/07/03/c5f552fafc8e40afa72ff08fb99dd398.png" mode="" style="width: 40rpx;height: 40rpx;" />
 				</view> 
 				<view wx:if="{{item.isBookmark}}">
-					<image src="http://cdn.xiaodingdang1.com/2024/04/10/1753f585e61e43cdabd11f9f0b517fabpng" mode="" style="width: 40rpx;height: 40rpx;" />
+					<image src="http://cdn.xiaodingdang1.com/2024/07/03/008774f5f0d543fa8ac91c3271e5c96d.png" mode="" style="width: 40rpx;height: 40rpx;" />
 				</view>
 					<view class="discussTitle">收藏</view>
 				</view>

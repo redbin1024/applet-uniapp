@@ -163,6 +163,7 @@
 .foodTitle2{
 	font-size: 30rpx;
 	color: #333333;
+	font-weight: bold;
 }
 .fgx{
 	width: 2rpx;
@@ -179,13 +180,14 @@
 	display: flex;
 	justify-content:space-between;
 	margin-top: 22rpx;
+	align-items: flex-end;
 }
 .price1{
 	color: #FF7A00;
 	font-size: 32rpx;
 	width: 50%;
 	overflow: hidden;
-	font-weight: Medium;
+	font-weight: bold;
 }
 .priceBtn{
 	border-radius: 54rpx;
@@ -279,7 +281,7 @@
 	text-align: left;
 }
 .next{
-	background: #F4F6FF;
+	background: #FFF3F7;
 	padding: 12rpx 20rpx;
 	border-radius: 10rpx;
 	display: flex;

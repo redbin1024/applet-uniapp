@@ -21,7 +21,7 @@
 	height: 42rpx;
 }
 .topic1Text1_1 {
-	color: hsla(247, 96%, 71%, 1);
+	color: #FF4F61;
 	font-size: 30rpx;
 	font-weight: bold;
 }
@@ -31,6 +31,7 @@
 	font-size: 30rpx;
 	margin-left: 10rpx;
 	font-weight: Medium;
+	font-weight: bold;
 }
 
 .topic1Text2 {
@@ -102,7 +103,7 @@
 	font-size: 24rpx;
 }
 .participation{
-	background: hsla(247, 96%, 71%, 1);
+	background: #FF4F61;
 	color: #ffffff;
 	border-radius: 68rpx;
 	font-size: 24rpx;

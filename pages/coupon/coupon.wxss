@@ -62,7 +62,7 @@
 	margin-right: 8rpx;
 }
 .content_9{
-	background: #7E6DFC;
+	background: #FF4F61;
 	color: #ffffff;
 	border-radius: 6rpx;
 	font-size: 24rpx;

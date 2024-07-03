@@ -42,8 +42,8 @@
      }
      point.basePoint(data)
     //  this.getCustomerServiceNode(options.userId)
-    this.roomFeedbackList(options.userId) 
-    this.getCustomerServiceStep(options.userId)
+    // this.roomFeedbackList(options.userId) 
+    // this.getCustomerServiceStep(options.userId)
      
     //  this.setData({
     //   userId:options.userId
@@ -349,10 +349,11 @@
 				if(res.data.code==200){
 				  left.setData({
             arriveUserList:res.data.data,
-            // userId:res.data.data.length>0?res.data.data[0].userId:''
+            userId:res.data.data.length>0?res.data.data[0].userId:''
           })
-          // left.roomFeedbackList(res.data.data.length>0?res.data.data[0].userId:null) 
-
+          left.roomFeedbackList(res.data.data.length>0?res.data.data[0].userId:null) 
+          left.feedPostUserPage(res.data.data.length>0?res.data.data[0].userId:null)
+          left.getCustomerServiceStep(res.data.data.length>0?res.data.data[0].userId:null)
 				}else{
 					wx.showToast({
 						title:  res.data.msg,
@@ -375,7 +376,7 @@
     })
     // this.getCustomerServiceNode(userId)
     // this.feedPostUserPage(userId)
-    // this.feedPostUserPage(userId) 
+    this.feedPostUserPage(userId) 
     this.getCustomerServiceStep(userId)
     this.roomFeedbackList(userId)
    },

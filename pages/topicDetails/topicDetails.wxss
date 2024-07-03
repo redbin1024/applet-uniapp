@@ -60,7 +60,7 @@
 	border-radius: 100rpx;
 }
 .subscription{
-	color: #7E6DFC;
+	color:#FF4F61;
 	padding: 8rpx 28rpx;
 	background: #fff;
 	border-radius: 8rpx;
@@ -91,7 +91,7 @@
 	margin-right: 36rpx;
  }
  .title-sel-selected .line-style{
-	background: #7E6DFC;
+	background: #FF4F61;
 	height: 6rpx;
 	width: 40rpx;
 	position: relative;
@@ -194,7 +194,7 @@
 
 
 .dynamic{
-	background: #7E6DFC;
+	background: #FF4F61;
 	width: 198rpx;
 	height: 84rpx;
 	text-align: center;

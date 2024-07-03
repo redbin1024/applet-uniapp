@@ -1,6 +1,6 @@
 .head {
 	padding: 20rpx 0rpx 0 0rpx;
-	background: linear-gradient(to top right, #908FF0, #B391FF);
+	background: linear-gradient(to top right, #FC867A, #FE5B86);
 	border-top-left-radius: 20rpx;
 	border-top-right-radius: 20rpx;
 }
@@ -105,11 +105,11 @@
 	 margin: 0 20rpx;
 }
 .levelTitle{
-	color: #7E6DFC;
+	color: #FF4F61;
 	font-size: 32rpx;
 }
 .levelActive{
-	color: #000000;
+	color:#b8b5b5;
 	font-size: 32rpx;
 }
 

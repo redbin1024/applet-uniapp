@@ -2307,6 +2307,90 @@
           "query": "scene=tenantId-194338",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packageA/pages/index/index",
+          "query": "scene=tenantId-194338",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/roomDetails/roomDetails",
+          "query": "suiteId=37",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packageA/pages/index/index",
+          "query": "scene=tenantId-194338",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packageA/pages/index/index",
+          "query": "scene=tenantId-194338",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packageA/pages/index/index",
+          "query": "scene=tenantId-000000",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packageA/pages/index/index",
+          "query": "scene=tenantId-194338",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packageA/pages/index/index",
+          "query": "scene=tenantId-194338",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/roomList/roomList",
+          "query": "currentIndex=1",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packageA/pages/index/index",
+          "query": "scene=tenantId-194338",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/roomList/roomList",
+          "query": "currentIndex=1",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newRoomList/newRoomList",
+          "query": "currentIndex=1",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packageA/pages/index/index",
+          "query": "scene=tenantId-194338",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

@@ -36,13 +36,13 @@
 		<view class="content3">
 			<view class="content3_1">
 				<view class="content3_2">
-					<image src="http://cdn.xiaodingdang1.com/comment_fill%403x.png" mode="" style="width: 48rpx;height: 48rpx;" />
+					<image src="http://cdn.xiaodingdang1.com/2024/07/03/f37d41b628534dd7bf9263a68fe7f488.png" mode="" style="width: 48rpx;height: 48rpx;" />
 					<view class="content3_4">
 						{{item.bookmarkNum}}
 					</view>
 				</view>
 				<view class="content3_3">
-					<image src="http://cdn.xiaodingdang1.com/Favorite_fill%403x.png" mode="" style="width: 48rpx;height: 48rpx;" />
+					<image src="http://cdn.xiaodingdang1.com/2024/07/03/4f4255e5d09e4bc6a9b6f96676d38d9a.png" mode="" style="width: 48rpx;height: 48rpx;" />
 					<view class="content3_4">
 						{{item.likeNum}}
 					</view>

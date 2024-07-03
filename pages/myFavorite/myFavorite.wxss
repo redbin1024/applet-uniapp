@@ -109,7 +109,7 @@
 	padding: 20rpx 0 4rpx 0;
 }
 .title-sel {
-  color: #333333;
+  color: #777777;
   font-size: 32rpx;
   display: flex;
   flex-direction: column;
@@ -118,7 +118,7 @@
 	height: 56rpx;
 }
 .title-sel-selected{
- color: #7E6DFC;
+ color: #FF4F61;
  font-size: 32rpx;
  display: flex;
  flex-direction: column;
@@ -126,7 +126,7 @@
  font-weight: bold;
 }
 .title-sel-selected .line-style{
- background: #7E6DFC;
+ background: #FF4F61;
  height: 6rpx;
  width: 40rpx;
  position: relative;
@@ -153,7 +153,7 @@
 	height: 42rpx;
 }
 .topic1Text1_1 {
-	color: hsla(247, 96%, 71%, 1);
+	color: #FF4F61;
 	font-size: 30rpx;
 	font-weight: bold;
 }

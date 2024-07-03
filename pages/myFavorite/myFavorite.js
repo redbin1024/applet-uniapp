@@ -151,7 +151,7 @@ Page({
       axios.get(api.favoritePage,data).then(res => {
           if(res.data.code==200){
             left.setData({
-              favoritePageList:res.data.rows,
+              // favoritePageList:res.data.rows,
             })
           }else{
             wx.showToast({

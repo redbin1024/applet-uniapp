@@ -28,7 +28,7 @@
 			</view>
 			<!-- <view class="price2"> -->
 			<button open-type="contact" bindcontact="handleContact" style="width: 200rpx; padding: 12rpx 28rpx;border-radius: 100rpx;background: #FF4F61;color: #ffffff;font-size: 28rpx;font-weight: bold;">
-				咨询
+				咨询详情
 			</button>
 
 			<!-- </view> -->
@@ -73,7 +73,7 @@
 				</button>
 			</view>
 			<view class="facility2">
-				<view class="facility2_1">
+				<!-- <view class="facility2_1">
 					<image src="../../images/icon/洗浴用品 1@2x (1).png" mode="" style="width: 26rpx;height: 26rpx;" />
 					<view class="facility2_1_1">
 						洗浴用品
@@ -96,8 +96,146 @@
 					<view class="facility2_1_1">
 						室外景观
 					</view>
+				</view> -->
+				<view class="roomFacility">
+					<view class="roomFacility2" >
+					<view class="roomFacility1">
+						<image src="http://cdn.xiaodingdang1.com/2024/07/03/b78ea5f270d24891aafbfba5ad7c5aa3.png" mode="" style="width: 50rpx;height: 50rpx;"/>
+						<view class="roomFacilityTitle">
+							洗浴用品
+						</view>
+					</view>
+					<view class="roomFacilityFGX">
+					</view>
+					<view class="roomFacilityConment">
+						<view class="roomFacilityConment1">
+							牙刷						
+						</view>
+						<view class="roomFacilityConment1">
+							沐浴露						
+						</view>
+						<view class="roomFacilityConment1">
+							牙膏						
+						</view>
+						<view class="roomFacilityConment1">
+							洗发水						
+						</view>
+						<view class="roomFacilityConment1">
+							护发素						
+						</view>
+						<view class="roomFacilityConment1">
+							剃须刀						
+						</view>
+						<view class="roomFacilityConment1">
+							香皂						
+						</view>
+						<view class="roomFacilityConment1">
+							浴帽						
+						</view>
+						<view class="roomFacilityConment1">
+							梳子						
+						</view>
+					</view>
 				</view>
-				
+				<view class="roomFacility2" >
+					<view class="roomFacility1">
+						<image src="http://cdn.xiaodingdang1.com/2024/07/03/bc8612d0a544413e9502703276c24f91.png" mode="" style="width: 50rpx;height: 50rpx;"/>
+						<view class="roomFacilityTitle">
+							客厅家具						</view>
+					</view>
+					<view class="roomFacilityFGX">
+					</view>
+					<view class="roomFacilityConment">
+						<view class="roomFacilityConment1">
+							衣柜						
+						</view>
+						<view class="roomFacilityConment1">
+							书桌						
+						</view>
+						<view class="roomFacilityConment1">
+							茶几						
+						</view>
+					</view>
+				</view>
+				<view class="roomFacility2" >
+					<view class="roomFacility1">
+						<image src="http://cdn.xiaodingdang1.com/2024/07/03/faf01a726b4e445ead199599472a9e7e.png" mode="" style="width: 50rpx;height: 50rpx;"/>
+						<view class="roomFacilityTitle">
+							卫浴设施
+						</view>
+					</view>
+					<view class="roomFacilityFGX">
+					</view>
+					<view class="roomFacilityConment">
+						<view class="roomFacilityConment1">
+							私人浴室						
+						</view>
+						<view class="roomFacilityConment1">
+							独卫						
+						</view>
+						<view class="roomFacilityConment1">
+							吹风机						
+						</view>
+						<view class="roomFacilityConment1">
+							浴巾						
+						</view>
+						<view class="roomFacilityConment1">
+							全天热水						
+						</view>
+						<view class="roomFacilityConment1">
+							毛巾						
+						</view>
+						<view class="roomFacilityConment1">
+							拖鞋						
+						</view>
+					</view>
+				</view>
+				<view class="roomFacility2" >
+					<view class="roomFacility1">
+						<image src="http://cdn.xiaodingdang1.com/2024/07/03/8b8dc04289b7477685824327da62cd30.png" mode="" style="width: 50rpx;height: 50rpx;"/>
+						<view class="roomFacilityTitle">
+							媒体科技
+						</view>
+					</view>
+					<view class="roomFacilityFGX">
+					</view>
+					<view class="roomFacilityConment">
+						<view class="roomFacilityConment1">
+							智能客控						
+						</view>
+						<view class="roomFacilityConment1">
+							电视机						
+						</view>
+						<view class="roomFacilityConment1">
+							音响						
+						</view>
+						<view class="roomFacilityConment1">
+							卫星频道						
+						</view>
+						<view class="roomFacilityConment1">
+							有线频道						
+						</view>
+						<view class="roomFacilityConment1">
+							智能门锁						
+						</view>
+					</view>
+				</view>
+				<view class="roomFacility2" >
+					<view class="roomFacility1">
+						<image src="http://cdn.xiaodingdang1.com/2024/07/03/e2efa598045a40f5b33f4af47820bc7b.png" mode="" style="width: 50rpx;height: 50rpx;"/>
+						<view class="roomFacilityTitle">
+							室外景观
+						</view>
+					</view>
+					<view class="roomFacilityFGX">
+					</view>
+					<view class="roomFacilityConment">
+						<view class="roomFacilityConment1">
+							城景						
+						</view>
+					</view>
+				</view>
+				</view>
 			</view>
 		</view>
 		<!-- <view class="head" id="head">
@@ -154,9 +292,10 @@
 			</view>
 		</view> -->
 	</view>
-	<view class="main2">
+	<!-- <view class="main2">
 		<view class="signingGift">
-			<view class="signingGift1">
+			<view class="signingGift1" style="color: #FFFFFF;font-size: 36rpx;font-weight: bold;">
+				签约礼
 				<image src="http://cdn.xiaodingdang1.com/2024/05/30/78b4e690b3fe43d3aededb607e4d8364png" mode="" style="width: 120rpx;height: 35rpx;"/>
 			</view>
 			<view class="signingGift2"  wx:if="{{!infoList.contractGift.description&&!infoList.isExistContractGift}}">
@@ -190,10 +329,14 @@
 					已领取
 				</view>
 			</view>
+			<view>
+				 <view>
+				 </view>
+			</view>
 		</view>
-	</view>
-	<view class="main2">
-		<view class="head">
+	</view> -->
+	<!-- <view class="main2"> -->
+		<!-- <view class="head">
 			<view class="head1">
 				<view class="head1_1">
 				</view>
@@ -201,17 +344,12 @@
 					房间评论
 				</view>
 			</view>
-			<!-- <view class="head2" bindtap="more">
-				<view class="head2_1">
-					更多
-				</view>
-				<image src="http://cdn.xiaodingdang1.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png" mode="" style="width: 8rpx;height: 18rpx;" />
-			</view> -->
-		</view>
-		<view class="roomComments" wx:if="{{reviewList.length==0}}">
+	
+		</view> -->
+		<!-- <view class="roomComments" wx:if="{{reviewList.length==0}}">
 			暂无数据
-		</view>
-		<view class="roomComment" wx:for="{{reviewList}}" wx:key="index" wx:if="{{reviewList.length>0}}">
+		</view> -->
+		<!-- <view class="roomComment" wx:for="{{reviewList}}" wx:key="index" wx:if="{{reviewList.length>0}}">
 			<view class="roomComment1">
 				<view class="roomComment1_1">
 					<image src="{{item.avatar}}" mode="" style="width: 78rpx;height: 78rpx;border-radius: 50rpx;" />
@@ -236,10 +374,10 @@
 					{{item.content}}
 				</view>
 			</view>
-		</view>
-		<view class="fgx">
-		</view>
-	</view>
+		</view> -->
+		<!-- <view class="fgx">
+		</view> -->
+	<!-- </view> -->
 	<view class="main2">
 		<view class="head">
 			<view class="head1">
@@ -256,7 +394,7 @@
 			暂无数据
 		</view>
 		<view class="next" wx:for="{{questionList}}" wx:key="index" wx:if="{{questionList.length>0}}">
-			<button show-message-card='true' open-type="contact" send-message-title='{{item.questionText}}' open-type="contact" session-from='{{item.questionText}}' bindcontact="handleContact" style="width: 100%; background: #F4F6FF;padding: 0 0;text-align: right;">
+			<button show-message-card='true' open-type="contact" send-message-title='{{item.questionText}}' open-type="contact" session-from='{{item.questionText}}' bindcontact="handleContact" style="width: 100%; background: #FFF3F7;padding: 0 0;text-align: right;">
 			<view class="next3">
 			<view class="next1">
 			<view style="width: 40rpx;height: 40rpx;">

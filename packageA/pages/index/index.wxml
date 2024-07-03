@@ -68,14 +68,28 @@
 					</view>
 					<view class="tabText">会所设施</view>
 				</view>
-				<view class="headTab1" bindtap="Starmie">
+				<!-- <view class="headTab1" bindtap="Starmie">
+					<view class="tabImg">
+						<image src="http://cdn.xiaodingdang1.com/1/120240116/effe8fd7-da93-4ec8-a52e-c5a5a5edd8d7.png">
+						</image>
+					</view>
+					<view class="tabText">宝妈评价</view>
+				</view> -->
+				<!-- <view class="headTab1" bindtap="pregnancyAssistant">
+					<view class="tabImg">
+						<image src="http://cdn.xiaodingdang1.com/1/120240115/2a747eb0-39d9-43c0-952e-939811ae7ddb.png">
+						</image>
+					</view>
+					<view class="tabText">孕期助手</view>
+				</view> -->
+					<view class="headTab1" >
 					<view class="tabImg">
 						<image src="http://cdn.xiaodingdang1.com/1/120240116/effe8fd7-da93-4ec8-a52e-c5a5a5edd8d7.png">
 						</image>
 					</view>
 					<view class="tabText">宝妈评价</view>
 				</view>
-				<view class="headTab1" bindtap="pregnancyAssistant">
+				<view class="headTab1">
 					<view class="tabImg">
 						<image src="http://cdn.xiaodingdang1.com/1/120240115/2a747eb0-39d9-43c0-952e-939811ae7ddb.png">
 						</image>
@@ -125,6 +139,7 @@
 			<view class="packageText">
 				<view class="packageText1">宝妈社区</view>
 				<view class="packageText2" bindtap="motherSpeak">
+					
 					<view class="more">更多</view>
 					<view class="packageImg">
 						<image src="http://cdn.xiaodingdang1.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png">
@@ -134,7 +149,7 @@
 			</view>
 			<view class="scrollList">
 				<swiper class="swipper2" current="{{currentTab}}" indicator-dots="{{indicatorDots}}"
-					indicator-color="#cccccc" indicator-active-color="#7E6DFC" bindchange="switchTab">
+					indicator-color="#cccccc" indicator-active-color="#FE5B86" bindchange="switchTab">
 					<swiper-item>
 						<view class="headContent" bindtap="motherSpeak">
 							<view class="headContent1">
@@ -504,9 +519,9 @@
 					</view>
 					<view class="packageRight">
 						<view class="packageRightText1">
-							<view class="packageRightText2">
+							<!-- <view class="packageRightText2">
 								活动
-							</view>
+							</view> -->
 							<view class="packageRightText3">
 								{{item.packageName}}
 							</view>
@@ -532,11 +547,11 @@
 						</view> -->
 						<view class="packageRightText4_1">
 							<view class="packageRightText4_2">
-								<text style="color: #2B3151;font-size:24rpx">¥</text><text
-									style="color:#FFA100;font-size:32rpx;font-weight: bold;margin-left: 4rpx;">{{item.packagePrice}}</text><text
+								<text style="color: #2B3151;font-size:24rpx;font-weight: bold;">¥</text><text
+									style="color:#333333;font-size:32rpx;font-weight: bold;margin-left: 4rpx;font-family:fantasy;">{{item.packagePrices}}</text><text
 									style="color: #2B3151;font-size:24rpx;padding-left: 8rpx;">元</text>
 							</view>
-							<view class="packageRightText4_3_1" bindtap="comboDetails"
+							<view class="packageRightText4_3_1" 
 								data-packageid="{{item.packageId}}">
 								详情了解
 							</view>
@@ -554,7 +569,7 @@
 						</view>
 					</view>
 				</view>
-				<!-- <view class="nurseTab">
+				<view class="nurseTab">
 					<view class="nurseTab1" wx:for="{{staffPageList}}" wx:key="index" bindtap="nurseryTeamDetails" data-staffid="{{item.staffId}}">
 						<view class="nurseImg">
 							<image src="{{item.staffPhotos[0]}}"></image>
@@ -562,8 +577,8 @@
 						<view class="nurseText">{{item.staffName}}</view>
 						<view class="nurseText1">{{item.staffPost}}</view>
 					</view>
-				</view> -->
-				<view class="nurseryTeam" wx:for="{{staffPageList}}" wx:key="index" bindtap="nurseryTeamDetails"
+				</view>
+				<!-- <view class="nurseryTeam" wx:for="{{staffPageList}}" wx:key="index" bindtap="nurseryTeamDetails"
 					data-staffid="{{item.staffId}}" wx:if="{{index==0}}">
 					<view class="nurseryTeamImg">
 						<image src="{{item.staffPhotos[0]}}" mode="" />
@@ -615,7 +630,7 @@
 							</view>
 						</view>
 					</view>
-				</view>
+				</view> -->
 				<!--月子膳食-->
 				<view class="packageText" bindtap="monthlyDiet">
 					<view class="packageText1">月子膳食</view>
@@ -663,7 +678,7 @@
 						<view class="brandText2_1">
 							{{homeBrand.clubName}}
 						</view>
-						<view class="packageRightText4_3" bindtap="introduction">
+						<view class="packageRightText4_3" >
 							点击进入
 						</view>
 					</view>

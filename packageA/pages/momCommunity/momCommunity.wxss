@@ -4,7 +4,7 @@
 }
 
 .mainss {
-	background: url(http://cdn.xiaodingdang1.com/1/120240129/7670640b-a0e7-4e4d-a06c-14f2115b17d8.png) no-repeat;
+	background: url(http://cdn.xiaodingdang1.com/2024/07/03/0f1684a201694f0787f62319df11bc48.png) no-repeat;
 	background-size: 100% 478rpx;
 }
 
@@ -72,7 +72,7 @@
 }
 .activeTab{
 	display: flex;
-	background: #7E6DFC;
+	background: #FE5B86;
 	padding: 8rpx 20rpx;
 	border-radius: 5px 5px 5px 5px;
 	color: #ffffff;
@@ -189,8 +189,9 @@
 }
 
 .discuss5Active_2 {
-	color: #7E6DFC;
+	color: #FE5B86;
 	font-size: 24rpx;
+	margin-left: 4rpx;
 }
 
 .text {
@@ -367,7 +368,7 @@
 }
 .rollTextActive{
 	margin: 12rpx 0 20rpx 0;
-	color: #7E6DFC;
+	color: #FE5B86;
 	font-weight: 600;
 }
 
@@ -382,9 +383,9 @@
 	display: inline-block;
 	padding: 10rpx 40rpx;
 	border-radius: 66rpx;
-	color: #7E6DFC;
+	color: #FE5B86;
 	font-size: 32rpx;
-	border: 1px solid #7E6DFC;
+	border: 1px solid #FE5B86;
 	margin-right: 28rpx;
 	background: #fff;
 }
@@ -396,7 +397,8 @@
 	color: #fff;
 	font-size: 32rpx;
 	margin-right: 28rpx;
-	background: #7E6DFC;
+	background: #FE5B86;
+	border: none;
 }
 
 

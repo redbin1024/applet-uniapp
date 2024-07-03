@@ -36,13 +36,13 @@
 						{{clubInfo.locationCity?clubInfo.locationCity:''}}{{clubInfo.locationAddress}}
 					</view>
 					<view class="addressInformation3_2">
-						<image src="http://cdn.xiaodingdang1.com/2024/04/24/0e47350773db44e2a15763305dbd2e62png" mode="" style="width: 60rpx;height: 60rpx;"/>
+						<image src="http://cdn.xiaodingdang1.com/2024/07/03/94661a2195604588aebeb61372884f6a.png" mode="" style="width: 60rpx;height: 60rpx;"/>
 						<view class="addressInformation3_3">
 							预约房间
 						</view>
 					</view>
 					<view class="addressInformation3_2">
-						<image src="http://cdn.xiaodingdang1.com/2024/04/24/ae9ff97bcb264836b6d7aa1225186d6fpng" mode="" style="width: 60rpx;height: 60rpx;"/>
+						<image src="http://cdn.xiaodingdang1.com/2024/07/03/77074f269dde4b9492f68ee9a40fc78f.png" mode="" style="width: 60rpx;height: 60rpx;"/>
 						<view class="addressInformation3_3">
 							电话联系
 						</view>
@@ -99,7 +99,7 @@
 			<view class="tagOne1">
 				<image src="../../images/icon/Frame 2826@2x.png" mode="" style="width: 26rpx;height: 26rpx;"/>
 				<view class="tagName">
-					最热房间
+					最热套房
 				</view>
 			</view>
 			</view>

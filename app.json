@@ -89,7 +89,8 @@
     "components/preview/preview",
     "packageA/pages/newMotherSpeak/newMotherSpeak",
     "pages/newMomDetails/newMomDetails",
-    "packageA/pages/momCommunity/momCommunity"
+    "packageA/pages/momCommunity/momCommunity",
+    "pages/newRoomList/newRoomList"
   ],
   "window": {
     "backgroundTextStyle": "light",
@@ -108,32 +109,32 @@
     }
   },
   "tabBar": {
-    "selectedColor": "#7E6DFC",
+    "selectedColor": "#FE5B86",
     "color": "#b8b8b8",
     "list": [
       {
         "pagePath": "packageA/pages/index/index",
         "text": "主页",
         "iconPath": "images/tabbar/Frame 722@3x.png",
-        "selectedIconPath": "images/tabbar/Frame 722@3x (3).png"
+        "selectedIconPath": "images/tabbar/Frame 722@3x-1 (2).png"
       },
       {
-      "pagePath": "packageA/pages/motherSpeak/motherSpeak",
+        "pagePath": "packageA/pages/momCommunity/momCommunity",
         "iconPath": "images/tabbar/说事规则 1@3x.png",
         "text": "宝妈社区",
-        "selectedIconPath": "images/tabbar/说事规则 1@3x (1).png"
+        "selectedIconPath": "images/tabbar/说事规则 1@3x-1.png"
       },
       {
         "pagePath": "packageA/pages/dynamic/dynamic",
         "iconPath": "images/tabbar/Frame 722@3x (1).png",
         "text": "会所动态",
-        "selectedIconPath": "images/tabbar/Frame 722@3x (4).png"
+        "selectedIconPath": "images/tabbar/Frame 722@3x-1.png"
       },
       {
         "pagePath": "packageA/pages/user/user",
         "text": "我的",
         "iconPath": "images/tabbar/Frame 722@3x (2).png",
-        "selectedIconPath": "images/tabbar/Frame 722@3x (5).png"
+        "selectedIconPath": "images/tabbar/Frame 722@3x-2.png"
       }
     ]
   },

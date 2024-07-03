@@ -136,7 +136,7 @@
 	padding: 24rpx 24rpx 26rpx 24rpx;
 }
 .contentList1_4{
-	color: hsla(247, 96%, 71%, 1);
+	color:#FF4F61;
 }
 .contentList1_5{
 	color: hsla(0, 0%, 20%, 1);

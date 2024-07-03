@@ -3,8 +3,8 @@
   background: #F5F6FA;
 }
 .prosonal {
-  background: url(http://cdn.xiaodingdang1.com/1/120240223/52ed3814-be50-4e80-9fd8-32c15f5cac7a.png) no-repeat;
-  background-size: 100% 478rpx;
+  background: url(http://cdn.xiaodingdang1.com/2024/07/03/0f1684a201694f0787f62319df11bc48.png) no-repeat;
+  background-size: 100% 1000rpx;
 }
 
 .prosonal {
@@ -40,24 +40,24 @@
   margin-top: 40rpx;
   padding: 24rpx 24rpx 32rpx 24rpx;
   border-radius: 20rpx;
-  background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #FF9D33), color-stop(100%, #FF9D33));
-  background: -webkit-linear-gradient(top, #FFAD55 0%, #FF9D33 100%);
-  background: -o-linear-gradient(top, #FFAD55 0%, #FF9D33 100%);
-  background: -ms-linear-gradient(top, #FFAD55 0%, #FF9D33 100%);
+  background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #FFE8EB), color-stop(100%, #FFE8EB));
+  background: -webkit-linear-gradient(top, #FFE8EB 0%, #FFE8EB 100%);
+  background: -o-linear-gradient(top, #FFE8EB 0%,#FFE8EB 100%);
+  background: -ms-linear-gradient(top, #FFE8EB 0%, #FFE8EB 100%);
 }
 .sign1{
   display: flex;
   justify-content: space-between;
 }
 .sign1_1{
-  color: #ffffff;
+  color: #FF4F61;
   font-size: 28rpx;
 }
 .sign1_3{
   font-size: 44rpx;
 }
 .sign1_2{
-  color: #FCB76D;
+  color: #FF4F61;
   border-radius: 68rpx;
   background: #ffffff;
   padding: 10rpx 20rpx;
@@ -88,7 +88,7 @@
   border-radius: 20rpx;
   font-weight: bold ;
   font-size: 20rpx;
-  background: #7E6DFC;
+  background: #FF4F61;
   text-align: center;
   line-height: 80rpx;
   color: #ffffff;

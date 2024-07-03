@@ -188,7 +188,7 @@
   padding: 8rpx 12rpx;
   background: #fff;
   border-radius: 10rpx;
-  color: #7E6DFC;
+  color: #FF4F61;
   font-size: 24rpx;
   font-weight: 600;
   margin-right: 15rpx;
@@ -384,8 +384,9 @@
 }
 
 .packageRightText3 {
-  font-size: 34rpx;
+  font-size: 30rpx;
   margin-left: 8rpx;
+  font-weight: bold;
 }
 
 .packageRightText2_1 {
@@ -395,15 +396,16 @@
 }
 
 .packageRightText2_2 {
-  border: 2rpx solid #908FF0;
-  border-radius: 40rpx;
+  /* border: 2rpx solid #908FF0; */
+  border-radius: 6rpx;
   height: 30rpx;
-  color: #908FF0;
+  color: #333333;
   margin-right: 10rpx;
   font-size: 24rpx;
   text-align: center;
   line-height: 30rpx;
   padding: 4rpx 12rpx;
+  background: #EFEFEF;
 }
 
 .packageRightText3_2 {
@@ -420,12 +422,12 @@
 }
 
 .packageRightText4_3_1 {
-  background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #908FF0), color-stop(100%, #B391FF));
-  background: -webkit-linear-gradient(top, #908FF0 0%, #B391FF 100%);
-  background: -o-linear-gradient(top, #908FF0 0%, #B391FF 100%);
-  background: -ms-linear-gradient(top, #908FF0 0%, #B391FF 100%);
+  background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #FC867A), color-stop(100%,#FE5B86));
+  background: -webkit-linear-gradient(top, #FC867A 0%, #FE5B86 100%);
+  background: -o-linear-gradient(top, #FC867A 0%, #FE5B86 100%);
+  background: -ms-linear-gradient(top, #FC867A 0%, #FE5B86 100%);
   color: #fff;
-  border-radius: 50rpx;
+  border-radius: 6rpx;
   font-size: 22rpx;
   width: 128rpx;
   height: 50rpx;
@@ -434,10 +436,10 @@
 }
 
 .packageRightText4_3 {
-  background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #908FF0), color-stop(100%, #B391FF));
-  background: -webkit-linear-gradient(top, #908FF0 0%, #B391FF 100%);
-  background: -o-linear-gradient(top, #908FF0 0%, #B391FF 100%);
-  background: -ms-linear-gradient(top, #908FF0 0%, #B391FF 100%);
+  background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #FC867A), color-stop(100%, #FE5B86));
+  background: -webkit-linear-gradient(top, #FC867A 0%, #FE5B86 100%);
+  background: -o-linear-gradient(top, #FC867A 0%, #FE5B86 100%);
+  background: -ms-linear-gradient(top, #FC867A 0%, #FE5B86 100%);
   color: #fff;
   border-radius: 6rpx;
   font-size: 28rpx;
@@ -460,6 +462,7 @@
 }
 
 .nurseImg image {
+  border: 1rpx solid #ff4f61;
   width: 150rpx;
   height: 150rpx;
   border-radius: 100rpx;
@@ -701,7 +704,7 @@
 /*宝妈说*/
 .headContent {
   height: 80rpx;
-  background: #7E6DFC;
+    background: linear-gradient(to bottom,  #FC867A 0%,#FE5B86 100%);
   border-top-left-radius: 20rpx;
   border-top-right-radius: 20rpx;
   padding: 0rpx 20rpx;
@@ -1145,7 +1148,7 @@
 
 
 .nexts {
-  padding: 27rpx 10rpx;
+  padding: 24rpx 10rpx;
   border-radius: 10rpx;
   display: flex;
   justify-content: space-between;

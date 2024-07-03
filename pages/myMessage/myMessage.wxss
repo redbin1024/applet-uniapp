@@ -6,7 +6,7 @@
 }
 
 .title-sel-selected {
-	color: #7E6DFC;
+	color: #FF4F61;
 	font-size: 32rpx;
 	display: flex;
 	flex-direction: column;
@@ -16,7 +16,7 @@
 }
 
 .title-sel-selected .line-style {
-	background: #7E6DFC;
+	background: #FF4F61;
 	height: 6rpx;
 	width: 40rpx;
 	position: relative;

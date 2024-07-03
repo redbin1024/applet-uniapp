@@ -332,8 +332,14 @@ Page({
 		}
 		axios.get(api.packagePage, data).then(res => {
 			if (res.data.code == 200) {
+				let data=res.data.rows
+				data.forEach((item)=>{
+					let packagePrice1=item.packagePrice.slice(0,1)
+					let packagePrice2=item.packagePrice.slice(2,10)
+					item.packagePrices=packagePrice1+'*'+packagePrice2
+				})
 				left.setData({
-					packagePageList: res.data.rows,
+					packagePageList:data,
 				})
 			} else {
 				wx.showToast({
@@ -462,10 +468,12 @@ Page({
 		// wx.navigateTo({
 		// 	url: '/pages/maternitySuite/maternitySuite',
 		// })
+		// wx.navigateTo({
+		// 	url: '/pages/roomList/roomList?currentIndex=1',
+		// })
 		wx.navigateTo({
-			url: '/pages/roomList/roomList?currentIndex=1',
+			url: '/pages/newRoomList/newRoomList?currentIndex=1',
 		})
-
 
 	},
 	monthlyDiet() { //月子膳食
@@ -550,12 +558,12 @@ Page({
 		})
 	},
 	motherSpeak() {//宝妈动态
-		wx.switchTab({
-			url: '/packageA/pages/motherSpeak/motherSpeak',
-		})
-		// wx.navigateTo({
+		// wx.switchTab({
 		// 	url: '/packageA/pages/motherSpeak/motherSpeak',
 		// })
+		wx.navigateTo({
+			url: '/packageA/pages/motherSpeak/motherSpeak',
+		})
 	},
 	discountPackage() {//优惠套餐
 		// wx.navigateTo({

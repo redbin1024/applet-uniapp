@@ -226,16 +226,16 @@
 }
 	
 .signingGift1{
-	background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #FFE4E8), color-stop(100%, #FFF6DF));
-  background: -webkit-linear-gradient(top, #FFE4E8 0%, #FFF6DF 100%);
-  background: -o-linear-gradient(top, #FFE4E8 0%, #FFF6DF 100%);
-	background: -ms-linear-gradient(top, #FFE4E8 0%, #FFF6DF 100%);
+	background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #FF8E9A), color-stop(100%,#FF4F61));
+  background: -webkit-linear-gradient(top, #FF8E9A 0%, #FF4F61 100%);
+  background: -o-linear-gradient(top,#FF8E9A 0%, #FF4F61 100%);
+	background: -ms-linear-gradient(top, #FF8E9A 0%, #FF4F61 100%);
 	padding: 16rpx 20rpx;
 	border-top-left-radius: 20rpx;
 	border-top-right-radius: 20rpx;
 }
 .signingGift2{
-	background: #FFF7F8;
+	background: #FFEEF0;
 	padding: 16rpx 38rpx;
 	border-radius: 20rpx;
 	display: flex;
@@ -357,7 +357,7 @@
 	text-align: left;
 }
 .next{
-	background: #F4F6FF;
+	background: #FFF3F7;
 	padding: 12rpx 20rpx;
 	border-radius: 10rpx;
 	display: flex;
@@ -528,4 +528,37 @@
 	font-weight: Medium;
 	text-align: center;
 	padding: 60rpx 0;
+}
+
+/*房间设施新*/
+.roomFacility{
+	width: 100%;
+}
+.roomFacility1{
+	text-align: center;
+	width: 20%;
+}
+.roomFacility2{
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 40rpx;
+}
+.roomFacilityTitle{
+	color: #333333;
+	font-size: 24rpx;
+}
+.roomFacilityFGX{
+	width: 2rpx;
+	min-height: 116rpx;
+	background: #EBEBEB;
+}
+.roomFacilityConment{
+	width: 70%;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+}
+.roomFacilityConment1{
+	width: 33%;
 }
