@@ -39,7 +39,7 @@
 			<view class="discus">
 				<view class="discuss1">
 					<view class="discuss1_1">
-						<image src="{{item.avatar}}" mode="" style="width: 80rpx;height: 80rpx;" />
+						<image src="{{item.avatar}}" mode="" style="width: 80rpx;height: 80rpx;border-radius: 10rpx;" />
 						<view class="discuss1_2">
 							<view class="discuss1_3">
 								<view class="head1_4">
@@ -81,13 +81,13 @@
 					<button class="custom-button">
 						<view class="discuss5_1" bindtap="collect" data-postid="{{item.postId}}">
 							<image src="http://cdn.xiaodingdang1.com/2024/04/11/fc942fa7cdcd4b6db6dc5dd6e96d43b9png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{!item.isFavorite}}" />
-							<image src="http://cdn.xiaodingdang1.com/2024/04/11/26b650690b474b42b1ddde47afd5291apng" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{item.isFavorite}}" />
+							<image src="http://cdn.xiaodingdang1.com/2024/07/03/a04df81b1b87430fac608f4d651dfda4.png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{item.isFavorite}}" />
 							<view class="{{item.isFavorite?'discuss5Active_2':'discuss5_2'}}">收藏</view>
 						</view>
 					</button>
 					<button class="custom-button" >
 						<view class="discuss5_1" bindtap="like" data-postid="{{item.postId}}">
-							<image src="http://cdn.xiaodingdang1.com/2024/04/11/34d1f71e244043a58b7bf599cb96ee20png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{item.isLike}}" />
+							<image src="http://cdn.xiaodingdang1.com/2024/07/03/e915e045f143407aa4d7b4142f167389.png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{item.isLike}}" />
 							<image src="http://cdn.xiaodingdang1.com/1/120240125/058cf0f5-7185-4671-961c-ee263c166795.png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{!item.isLike}}" />
 							<view class="{{item.isLike?'discuss5Active_2':'discuss5_2'}}">顶一下</view>
 						</view>

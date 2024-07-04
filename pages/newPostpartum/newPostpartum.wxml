@@ -1,0 +1,70 @@
+<view class="main">
+		<view class="newRoomList">
+			<view class="newRoomListTitle">
+				为您推荐
+			</view>
+			<view class="newRoomListRecommend">
+				<view class="newRoomListRecommend1">
+						<image src="http://cdn.xiaodingdang1.com/2024/07/03/2a129af8ede54964aeac658d6a46ded8.png" mode="" style="width: 180rpx;height: 60rpx;"/>
+					<view class="recommendTitle">
+					 最热产康推荐
+					</view>
+				</view>
+				<view class="newRoomList1" wx:for="{{suiteList}}" wx:key="index"  wx:if="{{index==0}}">
+				 <view bindtap="postpartumNext" data-projectid="{{item.projectId}}">
+					 <image src="{{item.displayPhotos[0]}}"  mode="" style="width: 200rpx;height: 200rpx;border-radius: 10rpx;" />
+				 </view>
+				 <view class="newRoomList1_3">
+					 <view class="newRoomList1_1">
+						{{item.projectName}}
+					 </view>
+					 <view class="newRoomList1_1_1">
+						 <view class="newRoomList1_2"  wx:for="{{item.tag}}" wx:for-item="res" wx:for-index="i" wx:key="i">
+							{{res}}
+						 </view>
+					 </view>
+					 <view class="newRoomList1_4">
+						 <view>
+							 <text class="priceTag">￥</text><text class="priceTag1">{{item.prices}}</text>
+						 </view>
+						 <view>
+								 <image src="http://cdn.xiaodingdang1.com/2024/07/03/9b9320a2b76644d49c7d2826f0287c1a.png" mode="" style="width: 128rpx;height: 32rpx;"/>
+								<button show-message-card='true' open-type="contact" send-message-title='{{item.projectName}}'  session-from='{{item.projectName}}' bindcontact="handleContact" style="background: #28170C;color: #FFE88B;font-size: 24rpx;border-radius: 6rpx;padding: 12rpx 16rpx;width: 140rpx;margin-top: -11rpx;">
+									获取底价
+							</button>
+						 </view>
+					 </view>
+				 </view>
+				</view>
+			</view>
+			<view class="newRoomListTitle">
+				产后康复
+			</view>
+			<view class="newRoomList1_5" bindtap="postpartumNext" wx:for="{{pageList}}" wx:key="index" data-projectid="{{item.projectId}}">
+	
+				<view class="roomListImg">
+					 <image src="{{item.displayPhotos[0]}}" mode="aspectFill"/>
+				</view>
+				<view class="newrOOMlIST1_6">
+					<view class="newrOOMlIST1_6_1">
+						<view class="newrOOMlIST1_6_2">
+							{{item.projectName}}
+						</view>
+						<view class="newrOOMlIST1_6_3">
+							Confinement Suite
+						</view>
+					</view>
+					<view class="newrOOMlIST1_6_4">
+							<view style="display: flex;">
+								<view wx:for="{{item.tag}}" wx:for-item="res" wx:for-index="i" wx:key="i" >
+								{{res}} <text wx:if="{{i<item.tag.length-1}}">-</text>
+								</view>
+							</view>
+						<view class="newrOOMlIST1_6_5">
+							立即查看
+						</view>
+					</view>
+				</view>
+			</view>
+	</view>
+</view>

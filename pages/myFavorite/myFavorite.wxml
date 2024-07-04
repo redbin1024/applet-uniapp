@@ -32,7 +32,7 @@
 	<view wx:if="{{currentIndex==1}}">
 	<view class="content" wx:for="{{favoritePageList}}" wx:key="index">
 		<view class="content2">
-			<image src="{{item.avatar}}" mode="" style="width: 190rpx;height: 190rpx;" />
+			<image src="{{item.contentPhotos[0]}}" mode="" style="width: 190rpx;height: 190rpx;" />
 			<view class="content2_1">
 				<view class="contentTitle2_1">
 					<image src="{{item.contentPhotos[0]}}" mode="" style="width: 36rpx;height: 36rpx;border-radius: 100rpx;" />

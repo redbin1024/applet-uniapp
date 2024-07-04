@@ -52,7 +52,7 @@
 	color: #ffffff;
 	height: 34rpx;
 	border-radius: 6rpx;
-	background: #FFAD8C;
+	background: #FF4F61;
 	margin-top:8rpx;
 	padding: 4rpx 8rpx;
 	margin-right: 10rpx;
@@ -199,6 +199,7 @@
 	display: flex;
 	font-size: 30rpx;
 	align-items: center;
+	font-weight: bold;
 }
 .head1_2 {
 	display: flex;
@@ -319,7 +320,7 @@
 }
 
 .discuss5Active_2 {
-	color: #7E6DFC;
+	color: #FF4F61;
 	font-size: 24rpx;
 	margin-left: 4rpx;
 }

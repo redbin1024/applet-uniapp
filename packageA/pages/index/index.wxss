@@ -418,7 +418,7 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  margin-top: 24rpx;
+  margin-top: 34rpx;
 }
 
 .packageRightText4_3_1 {
@@ -433,6 +433,7 @@
   height: 50rpx;
   text-align: center;
   line-height: 50rpx;
+  font-weight: bold;
 }
 
 .packageRightText4_3 {
@@ -1330,4 +1331,19 @@ font-weight: Medium;
 }
 .nurseryTeamComtent1_3{
   display: flex;
+}
+
+
+.packUp{
+	color: #4D669B;
+	font-size: 30rpx;
+}
+.beyond{
+	font-size: 28rpx;
+	color: hsla(0, 0%, 20%, 1);
+	margin: 16rpx 0 10rpx 0;
+	overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
 }

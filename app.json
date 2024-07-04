@@ -90,7 +90,8 @@
     "packageA/pages/newMotherSpeak/newMotherSpeak",
     "pages/newMomDetails/newMomDetails",
     "packageA/pages/momCommunity/momCommunity",
-    "pages/newRoomList/newRoomList"
+    "pages/newRoomList/newRoomList",
+    "pages/newPostpartum/newPostpartum"
   ],
   "window": {
     "backgroundTextStyle": "light",

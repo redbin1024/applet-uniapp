@@ -87,7 +87,11 @@
 .discuss5_2{
 	margin-left: 4rpx;
 }
-
+.discuss5Active_2 {
+	color: #FE5B86;
+	font-size: 24rpx;
+	margin-left: 4rpx;
+}
 
 
 

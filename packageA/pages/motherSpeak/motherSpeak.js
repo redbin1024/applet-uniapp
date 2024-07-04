@@ -497,7 +497,7 @@ Page({
 		}
 		axios.get(api.feedPostLikes,data).then(res => {
 				if(res.data.code==200){
-          left.feedPostUserPage()
+          left.customerPage()
 				}else{
 					wx.showToast({
 						title:  res.data.msg,
@@ -515,7 +515,7 @@ Page({
 		}
 		axios.get(api.feedPostFavorite,data).then(res => {
 				if(res.data.code==200){
-          left.feedPostUserPage()
+          left.customerPage()
 				}else{
 					wx.showToast({
 						title:  res.data.msg,

@@ -358,8 +358,20 @@ Page({
 		}
 		axios.get(api.postPage, data).then(res => {
 			if (res.data.code == 200) {
+				let data=res.data.rows
+				data.forEach(item=>{
+					if(item.content.length>115){
+						item.packUpShow=false
+						item.moreBtns=true
+						item.moreBtn=true
+					}else{
+					item.packUpShow=false
+					item.moreBtns=false
+					item.moreBtn=false
+					}
+				})
 				left.setData({
-					postPageList: res.data.rows[0],
+					postPageList: data[0],
 				})
 			} else {
 				wx.showToast({
@@ -506,7 +518,7 @@ Page({
 		// 	url: '/pages/postbirthRecovery/postbirthRecovery',
 		// })
 		wx.navigateTo({
-			url: '/pages/postpartum/postpartum',
+			url: '/pages/newPostpartum/newPostpartum',
 		})
 
 	},
@@ -774,5 +786,11 @@ Page({
 		}).catch(e => {
 			console.error(e)
 		});
-	}
+	},
+	packUp(e){//收起全文
+    this.setData({
+      'postPageList.packUpShow':!this.data.postPageList.packUpShow,
+      'postPageList.moreBtns':!this.data.postPageList.moreBtns
+    })
+  },
 })

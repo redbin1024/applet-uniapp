@@ -245,7 +245,7 @@
 .score2 {
 	padding: 4rpx 8rpx;
 	color: #fff;
-	background: #B0B0FF;
+	background: #FF4F61;
 	font-size: 24rpx;
 	border-radius: 4rpx;
 	margin-right: 10rpx;
@@ -403,7 +403,7 @@
 
 
 .toLoad{
-	background: #7E6DFC;
+	background: #FF4F61;
 	color: #ffffff;
 	border-radius: 16rpx;
 	font-size: 28rpx;

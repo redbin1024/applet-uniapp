@@ -166,6 +166,7 @@ font-weight: bold;
 .newRoomListTitle{
 	color: #333333;
 	font-size: 34rpx;
+	font-weight: bold;
 }
 .newRoomListRecommend{
 margin-top: 20rpx;
@@ -247,10 +248,10 @@ margin-bottom: 40rpx;
 .newrOOMlIST1_6{
 	position: absolute;
 	background: rgba(0, 0, 0, 0.5);
-	width:100%;
-	bottom: 7rpx;
+	width:702rpx;
+	bottom: 0rpx;
 	border-radius: 10rpx;
-	height:243rpx;
+	height:250rpx;
 	color: #ffff;
 }
 .newrOOMlIST1_6_1{
@@ -282,4 +283,5 @@ margin-bottom: 40rpx;
 .roomListImg image{
 	width: 100%;
 	height: 100%;
+	border-radius: 10rpx;
 }

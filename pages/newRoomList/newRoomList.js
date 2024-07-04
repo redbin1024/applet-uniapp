@@ -199,8 +199,14 @@ Page({
         let left=this
         axios.get(api.packagerRecommendation).then(res => {
             if(res.data.code==200){
+              let data=res.data.data
+              data.forEach((item)=>{
+                let packagePrice1=item.packagePrice.slice(0,1)
+                let packagePrice2=item.packagePrice.slice(2,10)
+                item.packagePrices=packagePrice1+'*'+packagePrice2
+              })
               left.setData({
-                packageList:res.data.data,
+                packageList:data,
               })
             }else{
               wx.showToast({

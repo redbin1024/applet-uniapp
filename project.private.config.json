@@ -2391,6 +2391,13 @@
           "query": "scene=tenantId-194338",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packageA/pages/index/index",
+          "query": "scene=tenantId-194338",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

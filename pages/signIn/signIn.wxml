@@ -29,7 +29,7 @@
 		</view>
 		<view class="sign">
 			 <view class="title">
-				连续签到得好礼
+				签到得好礼
 			 </view>
 			 <view class="sign1">
 				  <view class="{{item.isCheckin?'signAtive':'sign1_1'}}" wx:for="{{recordsInfoList.checkInRecords}}" wx:key="index" bindtap="tab" data-index="{{index}}" wx:if="{{index<6}}">

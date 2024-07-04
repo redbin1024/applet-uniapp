@@ -1,0 +1,133 @@
+.main{
+	background: #F6F6F6;
+	padding-bottom: 40rpx;
+}
+
+.content{
+padding: 20rpx 24rpx;
+}
+.newRoomList{
+	padding: 24rpx 24rpx;
+}
+.newRoomListTitle{
+	color: #333333;
+	font-size: 34rpx;
+	font-weight: bold;
+}
+.newRoomListRecommend{
+margin-top: 20rpx;
+margin-bottom: 40rpx;
+}
+.newRoomListRecommend1{
+	padding: 14rpx 34rpx 12rpx 34rpx;
+	background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #FFEA96), color-stop(100%, #FFE063));
+  background: -webkit-linear-gradient(top, #FFEA96 0%, #FFE063 100%);
+  background: -o-linear-gradient(top, #FFEA96 0%,#FFE063 100%);
+	background: -ms-linear-gradient(top, #FFEA96 0%, #FFE063 100%);
+	border-top-left-radius: 20rpx;
+	border-top-right-radius: 20rpx;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+.recommendTitle{
+	font-size: 24rpx;
+	color: #333333;
+	font-weight: bold;
+}
+.newRoomList1{
+	padding: 24rpx 24rpx;
+	background: #ffff;
+	display: flex;
+	border-bottom-left-radius: 20rpx;
+	border-bottom-right-radius: 20rpx;
+	
+}
+.newRoomList1_3{
+	margin-left: 24rpx;
+	width: 100%;
+}
+.newRoomList1_1{
+	font-weight: bold;
+}
+.newRoomList1_1_1{
+	display: flex;
+	margin-top: 20rpx;
+	color: #333333;
+	font-size: 34rpx;
+	font-weight: bold;
+}
+.newRoomList1_2{
+	background: #F2F2F2;
+	font-size:24rpx ;
+	color: #333333;
+	padding: 10rpx 12rpx;
+	border-radius:6rpx ;
+	margin-right:12rpx;
+}
+.floorPrice{
+	background: #28170C;
+	color: #FFE88B;
+	font-size: 24rpx;
+	padding: 12rpx 16rpx;
+	border-radius: 6rpx;
+}
+.newRoomList1_4{
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+}
+.priceTag{
+	color: #333333;
+	font-size: 24rpx;
+	font-weight: bold;
+}
+.priceTag1{
+	color: #333333;
+	font-size: 36rpx;
+  font-family:fantasy;
+}
+.newRoomList1_5{
+	margin-top: 20rpx;
+	position: relative;
+}
+.newrOOMlIST1_6{
+	position: absolute;
+	background: rgba(0, 0, 0, 0.5);
+	width:702rpx;
+	bottom: 0rpx;
+	border-radius: 10rpx;
+	height:250rpx;
+	color: #ffff;
+}
+.newrOOMlIST1_6_1{
+	z-index: 1;
+	padding-left: 40rpx;
+	padding-top: 28rpx;
+}
+.newrOOMlIST1_6_2{
+	font-size: 32rpx;
+}
+.newrOOMlIST1_6_3{
+	font-size: 16rpx;
+	margin-left: 10rpx;
+}
+.newrOOMlIST1_6_4{
+	z-index: 1000;
+	font-size: 24rpx;
+	display: flex;
+	padding: 100rpx 40rpx 28rpx 40rpx;
+	justify-content: space-between;
+}
+.newrOOMlIST1_6_5{
+}
+
+.roomListImg{
+	width: 702rpx;
+	height: 250rpx;
+}
+.roomListImg image{
+	width: 100%;
+	height: 100%;
+	border-radius: 10rpx;
+}

@@ -3,7 +3,12 @@
 		style="background: url({{clubHomeList.clubBackgroundPhotos[0]}}) no-repeat; background-size: 100% 478rpx;">
 		<view class="user">
 			<view class="headtext">
-				<view wx:if="{{cityList.length <= 0}}" class="headlabel1">{{clubHomeList.clubName}}</view>
+				<view class="picker" class="headlabel1">
+					<view>
+						{{clubHomeList.clubName}}
+					</view>
+				</view>
+				<!-- <view wx:if="{{cityList.length <= 0}}" class="headlabel1">{{clubHomeList.clubName}}</view>
 				<picker wx:else mode="selector" bindchange="bindPickerChange" value="tenantId" range="{{cityList}}" range-key="companyName">
 					<view class="picker" class="headlabel1">
 						<view>
@@ -12,7 +17,7 @@
 						<image src="http://cdn.xiaodingdang1.com/2024/06/28/5353f1c32c544c839f6c50e843e7f668.png"
 							mode="" style="width: 30rpx;height: 20rpx;margin-left: 10rpx;" />
 					</view>
-				</picker>
+				</picker> -->
 				<view class="headlabel2">
 					<view wx:for="{{clubHomeList.clubTagNames}}" wx:key="index">{{item}}</view>
 				</view>
@@ -264,7 +269,7 @@
 								<view class="hotTopic1">
 									<view class="hotTopic2">
 										<image
-											src="http://cdn.xiaodingdang1.com/1/120240131/9be06163-c7f4-4dad-8d3e-e0207370a79b.png"
+											src="http://cdn.xiaodingdang1.com/2024/07/04/3bbd088989c84de0b746edb67e5e6b8c.png"
 											mode="" style="width: 28rpx;height: 24rpx;" />
 										<view class="hotTopic2_1">
 											{{dayItem.topicName}}
@@ -450,8 +455,9 @@
 						</view>
 					</view>
 				</view>
-				<view class="dynamicTitle_4" bindtap="dynamic" data-postid="{{postPageList.postId}}">
+				<view class="{{postPageList.moreBtns?'beyond':'dynamicTitle_4'}}" bindtap="dynamic" data-postid="{{postPageList.postId}}">
 					{{postPageList.content}} </view>
+					<view class="packUp" wx:if="{{postPageList.moreBtn}}" bindtap="packUp" data-index="{{index}}">{{postPageList.packUpShow?'收回':'展开'}}</view>
 				<!--视频 -->
 				<view class="img_box" wx:if="{{postPageList.videos}}">
 					<view wx:for="{{postPageList.videos}}" wx:for-item="res" wx:key="index" class="videos">

@@ -143,6 +143,7 @@
 	color: #FB4105;
 	font-size: 24rpx;
 	height: 34rpx;
+	font-weight: bold;
 }
 .heaad1_4{
 	color: #FF6E00;
