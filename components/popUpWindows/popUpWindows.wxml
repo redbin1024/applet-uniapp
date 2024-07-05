@@ -1,4 +1,4 @@
-<view class="popUps" wx:if="{{signinShow}}" bindtap="lsee">
+<view class="popUps" wx:if="{{signinShow}}" bindtap="deleteBtn">
 	 <view class="popUp2">
 		<image src="http://cdn.xiaodingdang1.com/2024/05/21/f93c3dd1b90446e8bde153abcb9313e1png" mode="" class="deleteBtn" bindtap="deleteBtn"/>
 	    <image src="http://cdn.xiaodingdang1.com/2024/05/20/8033fb2defda49b3ae0f53bb8d697c0fpng" mode="" style="width: 206rpx;height: 214rpx;" class="img"/>
@@ -8,8 +8,11 @@
 			<view class="title1">
 				请您确认您好的领取手机号码后，礼物可以在我的页面“优惠券”查看。
 			</view>
-			<view class="nextCoupon" bindtap="nextCoupon">
+			<view class="nextCoupon" bindtap="nextCoupon" wx:if="{{!isExistContractGift}}">
 				前往“优惠券”
+			</view>
+			<view class="nextCoupons"  wx:if="{{isExistContractGift}}">
+				已领取
 			</view>
 	 </view>
 </view>

@@ -9,25 +9,30 @@
 }
 
 .mainss {
-	padding: 114rpx 0rpx 0rpx;
+	padding: 180rpx 0rpx 0rpx;
 }
 
 .next {
 	display: flex;
 	width: 100%;
+	justify-content: center;
 	z-index: 10000;
 	margin-bottom: 30rpx;
-	padding: 0 24rpx;
+	position: fixed;
+	top: 0;
 }
 
-.headImg {
-	width: 38%;
+.headImg{
+	position: absolute;
+	left: 24rpx;
+	bottom: 20rpx;
 }
-
-.headTitle {
+.headTitle{
 	font-size: 34rpx;
 	color: #333333;
 	font-weight: bold;
+	position: absolute;
+	bottom: 20rpx;
 }
 
 .backContentRight {

@@ -5,14 +5,17 @@ Page({
    * 页面的初始数据
    */
   data: {
-    signinShow:true
+    signinShow:true,
+    isExistContractGift:true
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+     this.setData({
+      isExistContractGift:wx.getStorageSync('isExistContractGift')
+     })
   },
 
   /**
@@ -75,5 +78,7 @@ Page({
     this.setData({
       signinShow:false
     })
-  }
+    wx.removeStorageSync('isExistContractGift')
+    this.triggerEvent('childEvent', { signingShow: false });
+  },
 })

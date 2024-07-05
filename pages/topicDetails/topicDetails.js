@@ -223,5 +223,21 @@ Page({
         // 当前显示的资源序号
       })
     },
-
+    like(e){//点赞
+      let left=this
+      let data={
+        postId:e.currentTarget.dataset.postid
+      }
+      axios.put(api.saveLike,data).then(res => {
+          if(res.data.code==200){
+            left.topicInfo(left.data.topicId)//查询话题详情
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+      })
+    },
 })

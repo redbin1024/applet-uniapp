@@ -562,3 +562,10 @@
 .roomFacilityConment1{
 	width: 33%;
 }
+
+
+.signatory{
+	background: #ffffff;
+	padding: 34rpx 24rpx;
+	margin: 20rpx 0;
+}

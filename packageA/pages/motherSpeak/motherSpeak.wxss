@@ -9,6 +9,7 @@
 	z-index: 10000;
 	margin-bottom: 30rpx;
 	position: fixed;
+	top: 0;
 }
 .activeNext{
 	display: flex;
@@ -21,11 +22,14 @@
 .headImg{
 	position: absolute;
 	left: 24rpx;
+	bottom: 20rpx;
 }
 .headTitle{
 	font-size: 34rpx;
 	color: #333333;
 	font-weight: bold;
+	position: absolute;
+	bottom: 20rpx;
 }
 .mainss{
   background: url(http://cdn.xiaodingdang1.com/2024/07/03/0f1684a201694f0787f62319df11bc48.png) no-repeat;

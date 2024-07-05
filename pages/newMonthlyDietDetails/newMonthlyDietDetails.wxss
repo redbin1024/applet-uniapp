@@ -519,3 +519,9 @@
 	text-align: center;
 	padding: 60rpx 0;
 }
+
+.signatory{
+	background: #ffffff;
+	padding: 34rpx 24rpx;
+	margin: 20rpx 0;
+}

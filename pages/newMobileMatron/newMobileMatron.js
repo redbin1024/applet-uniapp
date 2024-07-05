@@ -204,7 +204,16 @@ nextDetails(e){
 },
 claim(e){
   let contractGiftId=e.currentTarget.dataset.contractgiftid
-  this.signing(contractGiftId)
+  let isExistContractGift=e.currentTarget.dataset.isexist
+  wx.setStorageSync('isExistContractGift', isExistContractGift)
+  if(!isExistContractGift){
+    this.signing(contractGiftId)
+  }else{
+    this.setData({
+      signingShow:true
+     })
+  }
+
 },
 signing(contractGiftId){
   let left=this

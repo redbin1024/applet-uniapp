@@ -88,19 +88,27 @@
 		</view>
 		<view class="discuss4">
 		</view>
-		<view class="discuss5">
-			<view class="discuss5_1">
-				<image src="http://cdn.xiaodingdang1.com/1/120240125/118c00f3-3132-46c7-83b3-628a1a90e2db.png" mode="" style="width: 26rpx;height: 26rpx;" />
-				<view class="discuss5_2">分享({{item.shareNum}})</view>
-			</view>
-			<view class="discuss5_1" bindtap="comment" data-postid="{{item.postId}}">
-				<image src="http://cdn.xiaodingdang1.com/1/120240125/bac59985-fa99-4d0a-a9bd-e216fd0635c4.png" mode="" style="width: 26rpx;height: 26rpx;" />
-				<view class="discuss5_2">评论({{item.commentNum}})</view>
-			</view>
-			<view class="discuss5_1">
-				<image src="http://cdn.xiaodingdang1.com/1/120240125/058cf0f5-7185-4671-961c-ee263c166795.png" mode="" style="width: 26rpx;height: 26rpx;" />
-				<view class="discuss5_2">点赞({{item.likeNum}})</view>
-			</view>
+		<view class="discusss5">
+			<button class="custom-button" open-type="share">
+				<view class="discuss5_1">
+					<image src="http://cdn.xiaodingdang1.com/1/120240125/118c00f3-3132-46c7-83b3-628a1a90e2db.png" mode="" style="width: 26rpx;height: 26rpx;" />
+					<view class="discuss5_2">分享</view>
+				</view>
+			</button>
+			<button class="custom-button">
+				<view class="discuss5_1" bindtap="comment" data-postid="{{item.postId}}">
+					<image src="http://cdn.xiaodingdang1.com/1/120240125/bac59985-fa99-4d0a-a9bd-e216fd0635c4.png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{!item.isFavorite}}" />
+					<image src="http://cdn.xiaodingdang1.com/2024/04/11/26b650690b474b42b1ddde47afd5291apng" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{item.isFavorite}}" />
+					<view class="{{item.isFavorite?'discuss5Active_2':'discuss5_2'}}">评论</view>
+				</view>
+			</button>
+			<button class="custom-button">
+				<view class="discuss5_1" id="discuss5_1" bindtap="like" data-postid="{{item.postId}}">
+					<image src="http://cdn.xiaodingdang1.com/2024/07/03/8b67ac62cc964b9f8d40830de110a6a1.png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{item.isLike}}" />
+					<image src="http://cdn.xiaodingdang1.com/1/120240125/058cf0f5-7185-4671-961c-ee263c166795.png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{!item.isLike}}" />
+					<view class="{{item.isLike?'discuss5Active_2':'discuss5_2'}}">顶一下</view>
+				</view>
+			</button>
 		</view>
 	</view>
 </view>

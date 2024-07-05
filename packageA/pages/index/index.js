@@ -792,5 +792,5 @@ Page({
       'postPageList.packUpShow':!this.data.postPageList.packUpShow,
       'postPageList.moreBtns':!this.data.postPageList.moreBtns
     })
-  },
+	},
 })

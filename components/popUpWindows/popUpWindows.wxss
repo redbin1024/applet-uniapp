@@ -52,6 +52,17 @@
 	font-size: 28rpx;
 	left: 5%;
 }
+.nextCoupons{
+	position: relative;
+	width: 90%;
+	height: 80rpx;
+	color: #FFFFFF;
+	background: #AAAAAA;
+	border-radius: 66rpx;
+	line-height: 80rpx;
+	font-size: 28rpx;
+	left: 5%;
+}
 .deleteBtn{
 	width: 48rpx;
 	height: 48rpx;

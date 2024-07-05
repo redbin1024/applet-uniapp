@@ -1,7 +1,7 @@
 <view class="main">
 	<view class="mainss">
-		<view class="next">
-			<view class="headImg" bindtap="next">
+	<view class="next" style="background: {{bgColor}};height: {{navStatusBarHeight}}px;">
+			<view class="headImg" bindtap="next" >
 				<image src="http://cdn.xiaodingdang1.com/2024/05/28/6957b08ed5c14cb8b479c5fcc0f48c17png" mode="" style="width: 18rpx;height: 34rpx;" />
 			</view>
 			<view class="headTitle">

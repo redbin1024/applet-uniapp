@@ -59,6 +59,13 @@
 				</view>
 			</view>
 			<view class="headTab">
+				<view class="headTab1">
+					<view class="tabImg">
+						<image src="http://cdn.xiaodingdang1.com/2024/07/05/169611673988493f9f4bcbaa1a8a0893.png">
+						</image>
+					</view>
+					<view class="tabText">宝宝请帖</view>
+				</view>
 				<view class="headTab1" bindtap="postbirthRecovery">
 					<view class="tabImg">
 						<image src="http://cdn.xiaodingdang1.com/1/120240115/b3043b58-6874-4456-b441-b63f32e27ac5.png">
@@ -94,13 +101,13 @@
 					</view>
 					<view class="tabText">宝妈评价</view>
 				</view>
-				<view class="headTab1">
+				<!-- <view class="headTab1">
 					<view class="tabImg">
 						<image src="http://cdn.xiaodingdang1.com/1/120240115/2a747eb0-39d9-43c0-952e-939811ae7ddb.png">
 						</image>
 					</view>
 					<view class="tabText">孕期助手</view>
-				</view>
+				</view> -->
 				<view class="headTab1" bindtap="distribution">
 					<view class="tabImg">
 						<image src="http://cdn.xiaodingdang1.com/%E6%9C%8D%E5%8A%A1%201%403x%20%281%29.png"></image>

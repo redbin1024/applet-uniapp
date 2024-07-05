@@ -116,7 +116,7 @@
 					<text class="contentList1_4">{{res.nickname}}：</text><text class="contentList1_5">{{res.content}}</text>
 				</view>
 				<view class="contentList1_6" id="contentList1_6" bindtap="examine" data-index="{{index}}" wx:if="{{item.commentShow==1&&item.subCommentList.length>2}}">
-					 <image src="http://cdn.xiaodingdang1.com/2024/07/04/ad0cea3ef7034d4d86ae504433666124.png" mode="" style="width: 40rpx;height: 40rpx;"/>
+					 <image src="http://cdn.xiaodingdang1.com/2024/07/04/ad0cea3ef7034d4d86ae504433666124.png" mode="" style="width: 30rpx;height: 30rpx;"/>
 					<view class="contentList1_4" >查看剩余{{item.subCommentList.length-2}}条评论</view>
 				</view>
 				</view>

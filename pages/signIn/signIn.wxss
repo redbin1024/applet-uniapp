@@ -241,10 +241,10 @@
 	width: 480rpx;
 	height: 408rpx;
 	border-radius: 60rpx;
-	background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #CFC9FF), color-stop(100%, #FFFFFF));
-  background: -webkit-linear-gradient(top, #CFC9FF 0%, #FFFFFF 100%);
-  background: -o-linear-gradient(top, #CFC9FF 0%, #FFFFFF 100%);
-	background: -ms-linear-gradient(top,  0%, #FFFFFF 100%);
+	background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #FFCCD1), color-stop(100%, #FFFFFF));
+  background: -webkit-linear-gradient(top, #FFCCD1 0%, #FFFFFF 100%);
+  background: -o-linear-gradient(top, #FFCCD1 0%, #FFFFFF 100%);
+	background: -ms-linear-gradient(top, #FFCCD1 0%, #FFFFFF 100%);
 	position: absolute;
 	z-index: 100;
 	top:478rpx;
@@ -258,10 +258,10 @@
 	text-align: center;
 	line-height: 74rpx;
 	color: #ffffff;
-	background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #7E6DFC), color-stop(100%, #758EFF));
-  background: -webkit-linear-gradient(top, #7E6DFC 0%, #758EFF 100%);
-  background: -o-linear-gradient(top, #7E6DFC 0%, #758EFF 100%);
-	background: -ms-linear-gradient(top, #7E6DFC 0%, #758EFF 100%);
+	background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #FF4F61), color-stop(100%, #FF001A));
+  background: -webkit-linear-gradient(top, #FF4F61 0%, #FF001A 100%);
+  background: -o-linear-gradient(top, #FF4F61 0%, #FF001A 100%);
+	background: -ms-linear-gradient(top, #FF4F61 0%, #FF001A 100%);
 	border-radius: 50rpx;
 	margin: 48rpx auto;
 	font-weight: bold;
@@ -271,5 +271,5 @@
 	font-size: 44rpx;
 	font-weight: bold;
 	margin-top: 148rpx;
-	color: #7E6DFC;
+	color: #ff4f61;
 }

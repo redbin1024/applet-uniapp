@@ -97,10 +97,10 @@
 	</view>
 	<view class="content" wx:for="{{pagePostList}}" wx:key="index">
 		<view class="content2">
-			<image src="{{item.avatar}}" mode="" style="width: 190rpx;height: 190rpx;" />
+			<image src="{{item.imageUrl[0]}}" mode="" style="width: 190rpx;height: 190rpx;" />
 			<view class="content2_1">
 				<view class="contentTitle2_1">
-					<image src="{{item.imageUrl[0]}}" mode="" style="width: 36rpx;height: 36rpx;border-radius: 100rpx;" />
+					<image src="{{item.avatar}}" mode="" style="width: 36rpx;height: 36rpx;border-radius: 100rpx;" />
 					<view class="contentTitle2_4">
 						{{item.topicName}}
 					</view>

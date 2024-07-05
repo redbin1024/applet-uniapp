@@ -1,5 +1,6 @@
 {
-  "usingComponents": {},
+  "usingComponents": {
+  },
   "navigationStyle": "custom",
   "navigationBarTitleText": "宝妈社区"
 }

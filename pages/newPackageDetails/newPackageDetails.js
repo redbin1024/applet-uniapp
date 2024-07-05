@@ -237,7 +237,16 @@ more(){//更多
 },
 claim(e){
   let contractGiftId=e.currentTarget.dataset.contractgiftid
-  this.signing(contractGiftId)
+  let isExistContractGift=e.currentTarget.dataset.isexist
+  wx.setStorageSync('isExistContractGift', isExistContractGift)
+  if(!isExistContractGift){
+    this.signing(contractGiftId)
+  }else{
+    this.setData({
+      signingShow:true
+     })
+  }
+
 },
 signing(contractGiftId){
   let left=this
@@ -258,5 +267,10 @@ signing(contractGiftId){
               })
             }
         })
+},
+onChildEvent(event){
+  this.setData({
+    signingShow:event.detail.signingShow
+  })
 }
 })

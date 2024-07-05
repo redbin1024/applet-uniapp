@@ -15,18 +15,20 @@
 					 <image src="{{item.displayPhotos[0]}}"  mode="" style="width: 200rpx;height: 200rpx;border-radius: 10rpx;" />
 				 </view>
 				 <view class="newRoomList1_3">
-					 <view class="newRoomList1_1">
-						{{item.projectName}}
-					 </view>
-					 <view class="newRoomList1_1_1">
-						 <view class="newRoomList1_2"  wx:for="{{item.tag}}" wx:for-item="res" wx:for-index="i" wx:key="i">
-							{{res}}
+					 <view bindtap="postpartumNext" data-projectid="{{item.projectId}}">
+						<view class="newRoomList1_1">
+							{{item.projectName}}
 						 </view>
+						 <view class="newRoomList1_1_1">
+							 <view class="newRoomList1_2"  wx:for="{{item.tag}}" wx:for-item="res" wx:for-index="i" wx:key="i">
+								{{res}}
+							 </view>
+						 </view>
+						 <view class="priceTag2">
+							<text class="priceTag">￥</text><text class="priceTag1">{{item.prices}}</text>
+						</view>
 					 </view>
 					 <view class="newRoomList1_4">
-						 <view>
-							 <text class="priceTag">￥</text><text class="priceTag1">{{item.prices}}</text>
-						 </view>
 						 <view>
 								 <image src="http://cdn.xiaodingdang1.com/2024/07/03/9b9320a2b76644d49c7d2826f0287c1a.png" mode="" style="width: 128rpx;height: 32rpx;"/>
 								<button show-message-card='true' open-type="contact" send-message-title='{{item.projectName}}'  session-from='{{item.projectName}}' bindcontact="handleContact" style="background: #28170C;color: #FFE88B;font-size: 24rpx;border-radius: 6rpx;padding: 12rpx 16rpx;width: 140rpx;margin-top: -11rpx;">

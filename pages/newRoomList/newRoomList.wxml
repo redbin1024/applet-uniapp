@@ -106,30 +106,31 @@
 				 <image src="{{item.photos}}"  mode="" style="width: 200rpx;height: 200rpx;border-radius: 10rpx;" />
 			 </view>
 			 <view class="newRoomList1_3">
-				 <view class="newRoomList1_1">
-					{{item.packageName}}
+				 <view bindtap="packageNext" data-packageid="{{item.packageId}}">
+					<view class="newRoomList1_1">
+						{{item.packageName}}
+					 </view>
+					 <view class="newRoomList1_1_1">
+						 <view class="newRoomList1_2">
+							{{item.maxArea}}㎡
+						 </view>
+						 <view class="newRoomList1_2">
+							{{item.orientation}}
+						 </view>
+						 <view class="newRoomList1_2">
+							{{item.roomType}}
+						 </view>
+					 </view>
+					 <view class="priceTag2">
+						<text class="priceTag">￥</text><text class="priceTag1">{{item.packagePrices}}</text>
+					</view>
 				 </view>
-				 <view class="newRoomList1_1_1">
-					 <view class="newRoomList1_2">
-						{{item.maxArea}}㎡
-					 </view>
-					 <view class="newRoomList1_2">
-						{{item.orientation}}
-					 </view>
-					 <view class="newRoomList1_2">
-						{{item.roomType}}
-					 </view>
-				 </view>
+			
 				 <view class="newRoomList1_4">
-					 <view>
-						 <text class="priceTag">￥</text><text class="priceTag1">{{item.packagePrices}}</text>
-					 </view>
-					 <view>
 							 <image src="http://cdn.xiaodingdang1.com/2024/07/03/9b9320a2b76644d49c7d2826f0287c1a.png" mode="" style="width: 128rpx;height: 32rpx;"/>
 							<button show-message-card='true' open-type="contact" send-message-title='{{item.packageName}}'  session-from='{{item.packageName}}' bindcontact="handleContact" style="background: #28170C;color: #FFE88B;font-size: 24rpx;border-radius: 6rpx;padding: 12rpx 16rpx;width: 140rpx;margin-top: -11rpx;">
 								获取底价
 						</button>
-					 </view>
 				 </view>
 			 </view>
 			</view>
@@ -182,6 +183,7 @@
 				 <image src="{{item.suitePhotos[0]}}"  mode="" style="width: 200rpx;height: 200rpx;border-radius: 10rpx;" />
 			 </view>
 			 <view class="newRoomList1_3">
+				 <view bindtap="roomNext" data-suiteid="{{item.suiteId}}">
 				 <view class="newRoomList1_1">
 					{{item.roomName}}
 				 </view>
@@ -196,10 +198,11 @@
 						{{item.roomType}}
 					 </view>
 				 </view>
+				 <view class="priceTag2">
+					<text class="priceTag">￥</text><text class="priceTag1">{{item.prices}}</text>
+				</view>
+				</view>
 				 <view class="newRoomList1_4">
-					 <view>
-						 <text class="priceTag">￥</text><text class="priceTag1">{{item.prices}}</text>
-					 </view>
 					 <view>
 							 <image src="http://cdn.xiaodingdang1.com/2024/07/03/9b9320a2b76644d49c7d2826f0287c1a.png" mode="" style="width: 128rpx;height: 32rpx;"/>
 							<button show-message-card='true' open-type="contact" send-message-title='{{item.roomName}}'  session-from='{{item.roomName}}' bindcontact="handleContact" style="background: #28170C;color: #FFE88B;font-size: 24rpx;border-radius: 6rpx;padding: 12rpx 16rpx;width: 140rpx;margin-top: -11rpx;">

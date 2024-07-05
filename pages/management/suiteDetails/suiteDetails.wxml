@@ -56,6 +56,22 @@
 				{{listData.staffName}}
 			</view>
 		</view>
+		<view class="list">
+			<view class="title1">
+				客单价:
+			</view>
+			<view class="title2">
+				---
+			</view>
+		</view>
+		<view class="list">
+			<view class="title1">
+			备注:
+			</view>
+			<view class="title2">
+				---
+			</view>
+		</view>
 		<!-- <view class="list">
 			<view class="title1">
 				套房情况:

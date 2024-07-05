@@ -157,6 +157,7 @@ suiteInfo(deliveryId){//查询优惠套餐列表
           }
           list.push(data)
         }) 
+        console.log(data);
         left.setData({
           infoList:data,
           banner_list:list,
@@ -240,7 +241,16 @@ nextDetails(e){
 },
 claim(e){
   let contractGiftId=e.currentTarget.dataset.contractgiftid
-  this.signing(contractGiftId)
+  let isExistContractGift=e.currentTarget.dataset.isexist
+  wx.setStorageSync('isExistContractGift', isExistContractGift)
+  if(!isExistContractGift){
+    this.signing(contractGiftId)
+  }else{
+    this.setData({
+      signingShow:true
+     })
+  }
+
 },
 signing(contractGiftId){
   let left=this
@@ -276,4 +286,9 @@ preview(event) {
     // 当前显示的资源序号
   })
 },
+onChildEvent(event){
+  this.setData({
+    signingShow:event.detail.signingShow
+  })
+}
 })

@@ -83,7 +83,11 @@
 			</view>
 		</view> -->
 	</view>
-	<view class="main2">
+
+	<view class="signatory" bindtap="claim" data-contractgiftid="{{infoList.contractGift.contractGiftId}}" data-isexist="{{infoList.isExistContractGift}}">
+		<image src="http://cdn.xiaodingdang1.com/2024/07/05/3971907104854f0089fad0bc3603e50c.png" mode="" style="width: 702rpx;height: 178rpx;"/>
+	</view>
+	<!-- <view class="main2">
 		<view class="signingGift">
 			<view class="signingGift1">
 				<image src="http://cdn.xiaodingdang1.com/2024/05/30/78b4e690b3fe43d3aededb607e4d8364png" mode="" style="width: 120rpx;height: 35rpx;"/>
@@ -120,7 +124,7 @@
 				</view>
 			</view>
 		</view>
-	</view>
+	</view> -->
 	<!-- <view class="main2"> 
 	  <view class="head">
 			 <view class="head1">
@@ -278,4 +282,5 @@
 		</view>
 	</view> -->
 <newBottom></newBottom>
-<popUpWindows wx:if="{{signingShow}}"></popUpWindows>
+<popUpWindows wx:if="{{signingShow}}" 
+bind:childEvent="onChildEvent"></popUpWindows>
