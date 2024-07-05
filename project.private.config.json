@@ -9,7 +9,14 @@
     "miniprogram": {
       "list": [
         {
-          "name": "澜悦湾体验二维码",
+          "name": "艾尔高端月子会所",
+          "pathName": "packageA/pages/index/index",
+          "query": "scene=tenantId-000000",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "澜悦湾月子会所",
           "pathName": "packageA/pages/index/index",
           "query": "scene=tenantId-194338",
           "launchMode": "default",

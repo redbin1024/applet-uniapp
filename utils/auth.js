@@ -3,7 +3,7 @@ const axios = require('./request.js').default;
 var appConfig = require("../utils/appConfig.js").test;
 const baseUrl = appConfig.baseUrl;
 
-async function checkSession(){
+async function checkSession() {
   return new Promise((resolve, reject) => {
     wx.checkSession({
       success() {
@@ -16,19 +16,39 @@ async function checkSession(){
   })
 }
 
-async function bindPhone() {
-  const token = wx.getStorageSync('token')
-  const referrer = wx.getStorageSync('referrer')
-  if (!token) {
-    return
+/**
+ * 检测是否绑定手机号
+ */
+async function checkBindPhone() {
+  const hasBindPhone = wx.getStorageSync('hasBindPhone')
+  if (!hasBindPhone) {
+    wx.navigateTo({
+      url: '/packageA/pages/login/login?identification=1',
+    })
   }
-  if (!referrer) {
-    return
-  }
-  // const res = await WXAPI.bindSeller({
-  //   token,
-  //   uid: referrer
-  // })
+}
+
+async function bindPhone(phone) {
+  new Promise((resolve, reject) => {
+    if (!phone) {
+      return reject('手机号码不能为空')
+    }
+    const uid = wx.getStorageSync('uid')
+    const data = {
+      tel: phone,
+      userId: uid
+    }
+    axios.post(api.userUpdateInfo, data).then(res => {
+      if(res.data.code === 200){
+        wx.setStorageSync('hasBindPhone', true);
+        resolve(res.data);
+      }else{
+        reject(res.data.msg);
+      }
+    }).catch(err => {
+      reject(err)
+    })
+  });
 }
 
 // 检测登录状态，返回 true / false
@@ -51,7 +71,7 @@ async function checkHasLogined() {
   return true
 }
 
-async function wxaCode(){
+async function wxaCode() {
   return new Promise((resolve, reject) => {
     wx.login({
       success(res) {
@@ -68,7 +88,7 @@ async function wxaCode(){
   })
 }
 
-async function login(page){
+async function login(page) {
   const _this = this
   wx.login({
     success: function (res) {
@@ -78,7 +98,7 @@ async function login(page){
           componentAppid,
           appid: wx.getStorageSync('appid'),
           code: res.code
-        }).then(function (res) {        
+        }).then(function (res) {
           if (res.code == 10000) {
             // 去注册
             return;
@@ -97,12 +117,12 @@ async function login(page){
           wx.setStorageSync('token', res.data.token)
           wx.setStorageSync('uid', res.data.uid)
           _this.bindSeller()
-          if ( page ) {
+          if (page) {
             page.onShow()
           }
         })
       } else {
-        WXAPI.login_wx(res.code).then(function (res) {        
+        WXAPI.login_wx(res.code).then(function (res) {
           if (res.code == 10000) {
             // 去注册
             return;
@@ -121,7 +141,7 @@ async function login(page){
           wx.setStorageSync('token', res.data.token)
           wx.setStorageSync('uid', res.data.uid)
           _this.bindSeller()
-          if ( page ) {
+          if (page) {
             page.onShow()
           }
         })
@@ -142,8 +162,8 @@ async function authorize() {
         }
         // 下面开始调用登录接口
         const tenantId = wx.getStorageSync("tenantId");
-        if(!tenantId){
-          console.log("检测到商户编号为空",tenantId)
+        if (!tenantId) {
+          console.log("检测到商户编号为空", tenantId)
           //跳转到公共页
           wx.navigateTo({
             url: '/pages/public/public',
@@ -160,12 +180,12 @@ async function authorize() {
         };
         axios.post(api.login_wx, data).then(res => {
           const data = res.data.data
-          if(res.data.code == 200 || res.data.code == 202){
+          if (res.data.code == 200 || res.data.code == 202) {
             wx.setStorageSync('token', data.access_token)
             wx.setStorageSync('uid', data.userInfo.userId)
             wx.setStorageSync('tenants', data.tenants)
             resolve(data)
-          }else{
+          } else {
             wx.showToast({
               title: res.data.msg,
               icon: 'none'
@@ -181,9 +201,9 @@ async function authorize() {
   })
 }
 
-async function loginOut(){
-  axios.post(`${baseUrl}auth/logout`).then(response=>{
-    if(response.code === 200){
+async function loginOut() {
+  axios.post(`${baseUrl}auth/logout`).then(response => {
+    if (response.code === 200) {
       wx.removeStorageSync('token')
       wx.removeStorageSync('uid')
       wx.removeStorageSync('tenants')
@@ -191,7 +211,7 @@ async function loginOut(){
   });
 }
 
-async function checkAndAuthorize (scope) {
+async function checkAndAuthorize(scope) {
   return new Promise((resolve, reject) => {
     wx.getSetting({
       success(res) {
@@ -201,7 +221,7 @@ async function checkAndAuthorize (scope) {
             success() {
               resolve() // 无返回参数
             },
-            fail(e){
+            fail(e) {
               console.error(e)
               // if (e.errMsg.indexof('auth deny') != -1) {
               //   wx.showToast({
@@ -217,7 +237,7 @@ async function checkAndAuthorize (scope) {
                 success(res) {
                   wx.openSetting();
                 },
-                fail(e){
+                fail(e) {
                   console.error(e)
                   reject(e)
                 },
@@ -228,12 +248,12 @@ async function checkAndAuthorize (scope) {
           resolve() // 无返回参数
         }
       },
-      fail(e){
+      fail(e) {
         console.error(e)
         reject(e)
       }
     })
-  })  
+  })
 }
 
 module.exports = {
@@ -243,5 +263,6 @@ module.exports = {
   loginOut: loginOut,
   checkAndAuthorize: checkAndAuthorize,
   authorize: authorize,
-  bindPhone: bindPhone
+  bindPhone: bindPhone,
+  checkBindPhone: checkBindPhone
 }

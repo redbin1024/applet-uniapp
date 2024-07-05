@@ -10,7 +10,7 @@ App({
 		hasBindPhone: false,
 		tenantId: "194338",
 		userInfo: null,
-		userId:''
+		userId: ''
 	},
 	onShow: function () {
 		let options = wx.getEnterOptionsSync()
@@ -24,12 +24,20 @@ App({
 		AUTH.checkHasLogined().then(isLogined => {
 			if (!isLogined) {
 				AUTH.authorize().then((res) => {
+					const hasBindPhone = res.userInfo.hasBindPhone;
+					const userInfo = res.userInfo;
+					wx.setStorageSync('userInfo', userInfo);
+					wx.setStorageSync('hasBindPhone', hasBindPhone);
 					this.callback(res)
+					AUTH.checkBindPhone().then(() => {});
 				});
+
+
 			} else {
-				this.callback()
+				this.callback();
+				AUTH.checkBindPhone().then(() => {});
 			}
-		})
+		});
 	},
 	onLaunch() {
 		//获取参数
