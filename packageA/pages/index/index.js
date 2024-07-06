@@ -581,10 +581,12 @@ Page({
 		// wx.navigateTo({
 		// 	url: '/pages/discountPackage/discountPackage',
 		// })
+		// wx.navigateTo({
+		// 	url: '/pages/roomList/roomList?currentIndex=2',
+		// })
 		wx.navigateTo({
-			url: '/pages/roomList/roomList?currentIndex=2',
+			url: '/pages/newRoomList/newRoomList?currentIndex=2',
 		})
-
 
 	},
 	nurseryTeam() {//护理团队
