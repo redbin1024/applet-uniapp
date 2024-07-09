@@ -79,7 +79,7 @@
 			<view wx:for="{{userStatsVisits.lastEventTrackingList}}" wx:key="index">
 				<view class="content3_1">
 					 <text>{{item.eventTime}}</text>
-					 <text class="content3_2">访问了套房详情</text>
+					 <text class="content3_2">访问了{{item.pageTitle}}</text>
 				 </view>
 				 <view class="fgx1">
 				 </view>

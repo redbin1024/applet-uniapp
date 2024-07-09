@@ -141,7 +141,7 @@ this.roomFeedbackHistory()
         })
         let data=res.data.data.rows
         data.forEach(item=>{
-          item.indexTab=item.satisfaction==2?0:item.satisfaction==3?1:item.satisfaction==3?2:''
+          item.indexTab=item.satisfaction==2?0:item.satisfaction==3?1:item.satisfaction==4?2:''
         })
         left.setData({
           listData:data

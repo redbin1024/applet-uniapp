@@ -2,5 +2,5 @@
   "usingComponents": {
     "tab":"../../../components/custom-tab-bar/index"
   },
-  "navigationBarTitleText": "待办事项"
+  "navigationBarTitleText": "投诉管理"
 }

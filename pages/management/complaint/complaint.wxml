@@ -1,7 +1,7 @@
 <view class="main"> 
 	 <view class="content">
 		  <view class="title">
-				欧式豪华套房206
+				{{roomTodoInfo.roomName}}{{roomTodoInfo.roomNumber}}
 			</view> 
 			<view class="content1">
 				<view>
@@ -15,9 +15,9 @@
 						客户满意度：
 					</view>
 					<!--满意-->
-					<image src="http://cdn.xiaodingdang1.com/Frame%2048098050%403x.png" mode="" style="width:186rpx;height: 58rpx;" wx:if="{{roomTodoInfo.resultSatisfaction==2}}"/>
+					<image src="http://cdn.xiaodingdang1.com/2024/07/09/bd36d4632dd54ceb9c7b183feaec87c5.png" mode="" style="width:186rpx;height: 58rpx;" wx:if="{{roomTodoInfo.resultSatisfaction==2}}"/>
 							<!--一般-->
-							<image src="http://cdn.xiaodingdang1.com/Frame%2048098050%403x.png" mode="" style="width:186rpx;height: 58rpx;" wx:if="{{roomTodoInfo.resultSatisfaction==3}}"/>
+							<image src="http://cdn.xiaodingdang1.com/2024/07/09/db4df27be0b74b57902ccdbdb26e2d6c.png" mode="" style="width:186rpx;height: 58rpx;" wx:if="{{roomTodoInfo.resultSatisfaction==3}}"/>
 									<!--不满意-->
 					<image src="http://cdn.xiaodingdang1.com/Frame%2048098050%403x.png" mode="" style="width:186rpx;height: 58rpx;" wx:if="{{roomTodoInfo.resultSatisfaction==4}}"/>
 				</view>

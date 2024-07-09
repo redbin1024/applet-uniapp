@@ -415,7 +415,8 @@
      dayIndex:0,
      tabindex:-1,
      taskNodeId:'',
-     pageNum:1
+     pageNum:1,
+     pageNums:1
     })
     // this.getCustomerServiceNode(userId)
     // this.feedPostUserPage(userId)
