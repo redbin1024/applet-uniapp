@@ -7,6 +7,8 @@ Page({
    * 页面的初始数据
    */
   data: {
+    pageNum:1,
+    types:'',
     roomStatus:'',
     listData:[],
     status:-1,
@@ -119,7 +121,12 @@ Page({
    * 页面上拉触底事件的处理函数
    */
   onReachBottom() {
-
+    if(this.data.types==1){
+      this.setData({
+        pageNum: this.data.pageNum + 1,
+      })
+      this.getList()
+      }
   },
 
   /**
@@ -134,7 +141,8 @@ Page({
           this.setData({
             //拿到当前索引并动态改变
             currentTab: e.currentTarget.dataset.index,
-            status:e.currentTarget.dataset.status
+            status:e.currentTarget.dataset.status,
+            pageNum:1
           })
           this.getList()
       },
@@ -150,8 +158,8 @@ Page({
       getList(){//列表
         let left=this
         let data={
-          pageSize:1000,
-          pageNum:1,
+          pageSize:10,
+          pageNum:left.data.pageNum,
         }
         if(left.data.status!=-1){
           data.status=left.data.status
@@ -163,9 +171,18 @@ Page({
              icon: 'none',
              duration: 2000//持续的时间
            })
-           left.setData({
-             listData:res.data.data
-           })
+           let data=res.data.data
+           let types =data.length == 10 ? 1 : 2;
+           let dtnow;
+           if (left.data.pageNum == 1) {
+           dtnow = []
+           } else {
+           dtnow = left.data.listData
+           }
+               left.setData({
+                listData:dtnow.concat(data),
+           types:types
+               })
          }else{
            wx.showToast({
              title: res.data.msg,

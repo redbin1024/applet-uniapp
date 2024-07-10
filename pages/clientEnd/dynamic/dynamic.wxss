@@ -193,6 +193,7 @@
 	position: absolute;
 	top: -10rpx;
 	right: 50rpx;
+	z-index: 999;
 }
 .like1{
 	display: flex;
@@ -399,3 +400,13 @@
 	color: #fff;
 	z-index: 560;
 }
+
+
+.shadow{
+	position: fixed;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	z-index: 99;
+	}

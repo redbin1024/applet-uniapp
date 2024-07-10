@@ -19,7 +19,6 @@ Page({
     this.setData({
       clubName:wx.getStorageSync('clubName')
     })
-   
   },
 
   /**

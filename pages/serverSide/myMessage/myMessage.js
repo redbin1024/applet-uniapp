@@ -67,7 +67,7 @@ Page({
   },
   notificationList(){// 查询我的消息 通知点赞列表
     let left=this
-    axios.get(api.notificationList).then(res => {
+    axios.get(api.notificationList,{status:0}).then(res => {
       if(res.data.code==200){
         wx.showToast({
           title: res.data.msg,

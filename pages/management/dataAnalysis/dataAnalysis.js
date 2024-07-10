@@ -7,6 +7,8 @@ Page({
    * 页面的初始数据
    */
   data: {
+    pageNum:1,
+    types:'',
     userStatsList:[],
     selected:3,//默认选中首页
     color: "#777777",
@@ -93,7 +95,12 @@ Page({
    * 页面上拉触底事件的处理函数
    */
   onReachBottom() {
-
+    if(this.data.types==1){
+      this.setData({
+        pageNum: this.data.pageNum + 1,
+      })
+      this.userStatsList()
+      }
   },
 
   /**
@@ -120,14 +127,23 @@ Page({
   userStatsList(){//查询微信访问用户列表
     let left=this
     let data={
-      pageSize:1000,
-      pageNum:1
+      pageSize:10,
+      pageNum:left.data.pageNum
     }
           axios.get(api.userStatsList,data).then(res => {
               if(res.data.code==200){
-                left.setData({
-                  userStatsList:res.data.rows,
-                })
+                let data=res.data.rows
+                let types =data.length == 10 ? 1 : 2;
+                let dtnow;
+                if (left.data.pageNum == 1) {
+                dtnow = []
+                } else {
+                dtnow = left.data.userStatsList
+                }
+                    left.setData({
+                      userStatsList:dtnow.concat(data),
+                types:types
+                    })
               }else{
                 wx.showToast({
                   title:  res.data.msg,

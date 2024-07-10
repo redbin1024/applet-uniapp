@@ -8,6 +8,8 @@ Page({
    * 页面的初始数据
    */
   data: {
+    types:'',
+    pageNum:1,
     statusNumber:'',
     occupancy:'',
     selected: 0,//默认选中首页
@@ -116,7 +118,12 @@ Page({
    * 页面上拉触底事件的处理函数
    */
   onReachBottom() {
-
+    if(this.data.types==1){
+      this.setData({
+        pageNum: this.data.pageNum + 1,
+      })
+      this.getList()
+      }
   },
 
   /**
@@ -131,7 +138,8 @@ Page({
           this.setData({
             //拿到当前索引并动态改变
             occupancyStatus: e.currentTarget.dataset.index,
-            occupancy:occupancyStatus
+            occupancy:occupancyStatus,
+            pageNum:1
           })
           this.getList()
       },
@@ -154,8 +162,8 @@ Page({
       getList(){//列表
         let left=this
         let data={
-          pageSize:1000,
-          pageNum:1,
+          pageSize:10,
+          pageNum:left.data.pageNum,
         }
         if(left.data.occupancyStatus!=''){
           data.occupancyStatus=left.data.occupancy
@@ -167,8 +175,17 @@ Page({
              icon: 'none',
              duration: 2000//持续的时间
            })
+           let data=res.data.data
+           let types =data.length == 10 ? 1 : 2;
+           let dtnow;
+           if (left.data.pageNum == 1) {
+             dtnow = []
+           } else {
+           dtnow = left.data.listData
+           }
            left.setData({
-             listData:res.data.data
+             listData:dtnow.concat(data),
+             types:types
            })
          }else{
            wx.showToast({

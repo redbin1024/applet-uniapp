@@ -86,6 +86,7 @@
 		</view>
 		<view class="fgx">
 		</view>
+		<view class="shadow" wx:if="{{shadowIf}}" bindtap="shadow"></view>
 	</view>
 	<view style="height: 150rpx;">
 		

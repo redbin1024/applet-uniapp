@@ -56,6 +56,7 @@
 	justify-content: space-between;
 	position: relative;
 	margin-bottom: 12rpx;
+	z-index: 999;
 }
 .dynamicTitle1_3_1{
 	font-size: 24rpx;
@@ -403,3 +404,13 @@
 	color: #fff;
 	z-index: 560;
 }
+
+
+.shadow{
+	position: fixed;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	z-index: 99;
+	}

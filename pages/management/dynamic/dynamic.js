@@ -7,6 +7,9 @@ Page({
    * 页面的初始数据
    */
   data: {
+    types:'',
+    showIndex:'',
+    shadowIf:false,
 	types:'',
     pageSize:10,
     pageNum:1,
@@ -210,7 +213,9 @@ Page({
       let postid=e.currentTarget.dataset.postid
       this.setData({
         [`listData[${index}].show`]:!listData[index].show,
-        postId:postid
+        postId:postid,
+        shadowIf:!this.data.shadowIf,
+        showIndex:index
       })
   },
   // overallLike(){
@@ -233,9 +238,8 @@ Page({
       }
     });
     this.setData({
-      listData:listData
-    })
-    this.setData({
+      listData:listData,
+      shadowIf:false,
       showInput: true
     })
   },
@@ -269,10 +273,14 @@ Page({
         })
         left.setData({
           inputMessage:'',
-          showInput: false
+          showInput: false,
+          showInput: false,
         })
         this.getList()
       }else{
+        left.setData({
+          showInput: false,
+        })
         wx.showToast({
           title: res.data.msg,
           icon: 'none',
@@ -290,7 +298,9 @@ Page({
       }
     });
     this.setData({
-      listData:listData
+      listData:listData,
+      showInput:!left.data.showInput,
+      shadowIf:false
     })
     let data={
       postId:left.data.postId,
@@ -380,6 +390,13 @@ showInput() {
     showInput: true
   })
 },
+shadow(){
+  this.setData({
+    shadowIf:false,
+    showInput:false,
+    [`listData[${this.data.showIndex}].show`]:!this.data.listData[this.data.showIndex].show,
+  })
+}
 //   //隐藏输入框
 // onHideInput() {
 // this.setData({
