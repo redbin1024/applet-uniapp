@@ -139,7 +139,7 @@ Page({
         pageSize:1000,
         pageNum:1,
         topicId:topicId,
-        orderType:left.data.currentIndex
+        orderType:left.data.currentIndex==1?2:1
       }
       axios.get(api.communityRecord,data).then(res => {
           if(res.data.code==200){

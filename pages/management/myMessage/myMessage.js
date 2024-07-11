@@ -67,7 +67,7 @@ Page({
   },
   getList(){//列表
     let left=this
-   axios.get(api.notificationList,{type:'LIKES',status:0}).then(res => {
+   axios.get(api.notificationList,{type:'LIKES'}).then(res => {
      if(res.data.code==200){
        wx.showToast({
          title: res.data.msg,

@@ -240,6 +240,7 @@
   display: flex;
 	justify-content: space-around;
 	padding: 20rpx 0 40rpx 0;
+	z-index: 999;
 }
 .tabImg{
 	width: 50rpx;

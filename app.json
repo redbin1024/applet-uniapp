@@ -91,7 +91,9 @@
     "pages/newMomDetails/newMomDetails",
     "packageA/pages/momCommunity/momCommunity",
     "pages/newRoomList/newRoomList",
-    "pages/newPostpartum/newPostpartum"
+    "pages/newPostpartum/newPostpartum",
+    "pages/management/newDataAnalysis/newDataAnalysis",
+    "pages/management/autoFitMore/autoFitMore"
   ],
   "window": {
     "backgroundTextStyle": "light",

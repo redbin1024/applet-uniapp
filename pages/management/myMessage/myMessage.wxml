@@ -28,7 +28,9 @@
 				</view>
 			</view>
 			<view class="content2">
-				<image src="{{item.postPhotos[0]}}" mode="" style="width: 140rpx;height: 140rpx;"/>
+				<view style="width: 140rpx;height: 140rpx;">
+					<image src="{{item.postPhotos[0]}}" mode="" style="width: 140rpx;height: 140rpx;"/>
+				</view>
 				<view class="content2_3">
 				<text class="content2_1">{{item.author}}：</text> <text class="content2_2">{{item.postContent}}</text> 
 				</view>
