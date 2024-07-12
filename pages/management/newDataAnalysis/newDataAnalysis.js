@@ -210,5 +210,19 @@ wx.getSystemInfo({
    wx.navigateTo({
      url: '/pages/management/autoFitMore/autoFitMore',
    })
-  }
+  },
+  analysisDetails(e){
+    let name=e.currentTarget.dataset.name
+    wx.navigateTo({
+      url: '/pages/management/analysisDetails/analysisDetails?name='+name,
+    })
+  },
+  phoneCall(){
+    wx.makePhoneCall({
+      phoneNumber:'13923702554',
+      success: function () {
+      console.log("成功拨打电话")
+      },
+      })
+  },
 })

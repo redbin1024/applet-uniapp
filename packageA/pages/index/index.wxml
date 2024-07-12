@@ -134,7 +134,7 @@
 						<swiper-item>
 							<video wx:if="{{item.type == 'video'}}" class="u-wrp-bnr" src="{{item.url}}"
 								bindtap="preview" data-index="{{index}}"></video>
-							<image wx:else class="u-wrp-bnr" src="{{item.url}}" bindtap="preview"
+							<image wx:else class="u-wrp-bnr" src="{{item.url}}" bindtap="activityDetails"
 								data-index="{{index}}"></image>
 						</swiper-item>
 					</block>

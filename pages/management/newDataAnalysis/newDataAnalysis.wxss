@@ -171,3 +171,13 @@
   position: absolute;
   bottom: 20rpx;
 }
+
+
+.phoneCall{
+  background: #d9e0f1;
+  padding: 12rpx 14rpx;
+  border-radius: 8rpx;
+  color: #3F6FFF;
+  font-size: 28rpx;
+  font-weight: bold;
+}

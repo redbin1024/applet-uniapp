@@ -22,24 +22,24 @@
   </view>
   <view class="content">
     <view class="content1">
-      <view class="content1_1">
-        <image src="http://cdn.xiaodingdang1.com/2024/07/11/14cfddf9efba48d88537f7d2ac281bea.png" mode="" style="width:352rpx;height:248rpx"/>
+      <view class="content1_1" bindtap="analysisDetails" data-name="月子套房">
+        <image src="http://cdn.xiaodingdang1.com/2024/07/12/435658352ef54cf88cad361f8f0c8fce.png" mode="" style="width:352rpx;height:248rpx"/>
       </view>
       <view class="content1_2">
-        <view>
-        <image src="http://cdn.xiaodingdang1.com/2024/07/11/6e7a31d8725c469180383143c2ce4438.png" mode="" style="width: 312rpx;height: 116rpx;"/>
+        <view bindtap="analysisDetails" data-name="月子膳食">
+        <image src="http://cdn.xiaodingdang1.com/2024/07/12/c382e4b46a7d495695df0775a2d0c038.png" mode="" style="width: 312rpx;height: 116rpx;"/>
         </view>
-        <view>
-        <image src="http://cdn.xiaodingdang1.com/2024/07/11/e08dd62e67b54108bc582cc35996090d.png" mode="" style="width: 326rpx;height: 116rpx;"/>
+        <view bindtap="analysisDetails" data-name="护理团队">
+        <image src="http://cdn.xiaodingdang1.com/2024/07/12/d1591292371945338ce007e286770a2e.png" mode="" style="width: 326rpx;height: 116rpx;"/>
         </view>
       </view>
     </view>
     <view class="content2">
-      <view>
-        <image src="http://cdn.xiaodingdang1.com/2024/07/11/3539e45f5cd942409287ab367f1191c6.png" mode="" style="width: 340rpx;height: 132rpx;"/>
+      <view bindtap="analysisDetails" data-name="产后康复">
+        <image src="http://cdn.xiaodingdang1.com/2024/07/12/e9e873a5a3bc4db2b47f8dc662253f57.png" mode="" style="width: 340rpx;height: 132rpx;"/>
       </view>
-      <view>
-        <image src="http://cdn.xiaodingdang1.com/2024/07/11/d6869cf85a4045a6840b5e62bc80e137.png" mode=""style="width: 340rpx;height: 132rpx;"/>
+      <view bindtap="analysisDetails" data-name="宝马社区">
+        <image src="http://cdn.xiaodingdang1.com/2024/07/12/ad776d2982e443fbbee89e70f711c1ec.png" mode=""style="width: 340rpx;height: 132rpx;"/>
       </view>
     </view>
   </view>
@@ -54,8 +54,8 @@
       <image src="http://cdn.xiaodingdang1.com/2024/07/11/7b199e7614964ca8b9f2fc1170cfd70f.png" mode="" style="width: 10rpx;height: 18rpx;"/>
     </view>
   </view>
-  <view class="list" wx:for="{{userStatsList}}" wx:key="index" bindtap="next" data-userid="{{item.userId}}">
-  <view class="list1">
+  <view class="list" wx:for="{{userStatsList}}" wx:key="index">
+  <view class="list1"  bindtap="next" data-userid="{{item.userId}}">
     <image src="{{item.avatar}}" mode="" style="width: 110rpx;height: 110rpx;border-radius: 50rpx;"/>
   <view class="list2">
     <view class="name">
@@ -66,7 +66,9 @@
     </view>
   </view>
   </view>
-  <image src="http://cdn.xiaodingdang1.com/2024/05/17/208b5300b7894b24be5b22a2af6945d8png" mode="" style="width: 38rpx;height: 38rpx;"/>
+  <view class="phoneCall" bindtap="phoneCall">
+    联系客户
+  </view>
   </view>
 </view>
 <view class="blank"> 

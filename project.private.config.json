@@ -2489,6 +2489,20 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/management/analysisDetails/analysisDetails",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/management/analysisDetails/analysisDetails",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

@@ -795,4 +795,9 @@ Page({
       'postPageList.moreBtns':!this.data.postPageList.moreBtns
     })
 	},
+	activityDetails(){
+		wx.navigateTo({
+			url: '/pages/activityDetails/activityDetails',
+		})
+	}
 })

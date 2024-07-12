@@ -93,7 +93,9 @@
     "pages/newRoomList/newRoomList",
     "pages/newPostpartum/newPostpartum",
     "pages/management/newDataAnalysis/newDataAnalysis",
-    "pages/management/autoFitMore/autoFitMore"
+    "pages/management/autoFitMore/autoFitMore",
+    "pages/management/analysisDetails/analysisDetails",
+    "pages/activityDetails/activityDetails"
   ],
   "window": {
     "backgroundTextStyle": "light",
