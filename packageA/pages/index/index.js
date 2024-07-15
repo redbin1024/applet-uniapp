@@ -795,9 +795,10 @@ Page({
       'postPageList.moreBtns':!this.data.postPageList.moreBtns
     })
 	},
-	activityDetails(){
+	activityDetails(e){
+		let clubActivities=e.currentTarget.dataset.clubactivities
 		wx.navigateTo({
-			url: '/pages/activityDetails/activityDetails',
+			url: '/pages/activityDetails/activityDetails?clubActivities='+JSON.stringify(clubActivities),
 		})
 	}
 })

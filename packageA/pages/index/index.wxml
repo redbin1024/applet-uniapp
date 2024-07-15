@@ -135,7 +135,7 @@
 							<video wx:if="{{item.type == 'video'}}" class="u-wrp-bnr" src="{{item.url}}"
 								bindtap="preview" data-index="{{index}}"></video>
 							<image wx:else class="u-wrp-bnr" src="{{item.url}}" bindtap="activityDetails"
-								data-index="{{index}}"></image>
+								data-index="{{index}}" data-clubactivities="{{clubHomeList.clubActivities[index]}}"></image>
 						</swiper-item>
 					</block>
 				</swiper>

@@ -5,14 +5,17 @@ Page({
    * 页面的初始数据
    */
   data: {
-
+    photos:[]
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+    let photos=JSON.parse(options.clubActivities).photos
+    this.setData({
+      photos:photos
+    })
   },
 
   /**

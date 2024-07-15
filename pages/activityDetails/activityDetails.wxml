@@ -1,2 +1,3 @@
-<!--pages/activityDetails/activityDetails.wxml-->
-<text>pages/activityDetails/activityDetails.wxml</text>
+<view >
+	<image src="{{item}}" mode="" wx:for="{{photos}}" wx:key="index" style="width: 750rpx;margin-bottom: 20rpx;"/>
+</view>
