@@ -52,6 +52,8 @@
     //  this.setData({
     //   userId:options.userId
     //  })
+    this.arriveUserList()
+
    },
  
    /**
@@ -104,7 +106,6 @@
             console.log(err);
           }
         })
-    this.arriveUserList()
    },
  
    /**

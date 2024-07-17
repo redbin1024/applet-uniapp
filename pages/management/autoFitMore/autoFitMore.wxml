@@ -17,8 +17,8 @@
    
     </view>
   </view>
-  <view class="list" wx:for="{{userStatsList}}" wx:key="index" bindtap="next" data-userid="{{item.userId}}">
-  <view class="list1">
+  <view class="list" wx:for="{{userStatsList}}" wx:key="index">
+  <view class="list1"  bindtap="next" data-userid="{{item.userId}}">
     <image src="{{item.avatar}}" mode="" style="width: 110rpx;height: 110rpx;border-radius: 50rpx;"/>
   <view class="list2">
     <view class="name">
@@ -29,7 +29,7 @@
     </view>
   </view>
   </view>
-  <view class="phoneCall" bindtap="phoneCall">
+  <view class="phoneCall" bindtap="phoneCall" data-tel="{{item.tel}}">
     联系客户
   </view>
   </view>

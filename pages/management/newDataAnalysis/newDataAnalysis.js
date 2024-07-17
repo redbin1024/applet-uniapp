@@ -215,9 +215,11 @@ wx.getSystemInfo({
       url: '/pages/management/analysisDetails/analysisDetails?name='+name+'&module='+modules,
     })
   },
-  phoneCall(){
+  phoneCall(e){
+    let tel=e.currentTarget.dataset.tel 
+    console.log(tel);
     wx.makePhoneCall({
-      phoneNumber:'13923702554',
+      phoneNumber:tel,
       success: function () {
       console.log("成功拨打电话")
       },

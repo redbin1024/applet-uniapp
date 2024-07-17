@@ -95,7 +95,9 @@
     "pages/management/newDataAnalysis/newDataAnalysis",
     "pages/management/autoFitMore/autoFitMore",
     "pages/management/analysisDetails/analysisDetails",
-    "pages/activityDetails/activityDetails"
+    "pages/activityDetails/activityDetails",
+    "pages/tailAfter/index/index",
+    "components/navigation/navigation"
   ],
   "window": {
     "backgroundTextStyle": "light",

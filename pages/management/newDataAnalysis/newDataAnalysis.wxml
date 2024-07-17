@@ -66,7 +66,7 @@
     </view>
   </view>
   </view>
-  <view class="phoneCall" bindtap="phoneCall">
+  <view class="phoneCall" bindtap="phoneCall" data-tel="{{item.tel}}">
     联系客户
   </view>
   </view>

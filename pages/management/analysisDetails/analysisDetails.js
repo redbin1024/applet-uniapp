@@ -201,9 +201,10 @@ wx.getSystemInfo({
       url: '/pages/management/analysisDetails/analysisDetails',
     })
   },
-  phoneCall(){
+  phoneCall(e){
+    let tel=e.currentTarget.dataset.tel 
     wx.makePhoneCall({
-      phoneNumber:'13923702554',
+      phoneNumber:tel,
       success: function () {
       console.log("成功拨打电话")
       },
