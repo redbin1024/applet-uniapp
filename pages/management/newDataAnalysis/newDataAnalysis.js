@@ -36,7 +36,7 @@ Page({
         text: "动态"
       },
       {
-        pagePath: "/pages/management/dataAnalysis/dataAnalysis",
+        pagePath: "/pages/management/newDataAnalysis/newDataAnalysis",
         iconPath: "http://cdn.xiaodingdang1.com/2024/05/17/46f41ef093484c1e9547d6cf618ade59png",
         selectedIconPath: "http://cdn.xiaodingdang1.com/2024/05/17/742bf57a4d70465b8a31d565f8ca180bpng",
         text: "数据分析"
@@ -100,10 +100,6 @@ wx.getSystemInfo({
       //  // 状态栏加导航栏
       //  wx.setStorageSync('navStatusBarHeight', res.statusBarHeight+ (platform === 'android' ? 48 : 44) )
     }
-    console.log(this.data.menu);
-    console.log(this.data.navBarHeight);
-    console.log(this.data.navStatusBarHeight);
-
   }, fail(err) {
     console.log(err);
   }
@@ -172,7 +168,7 @@ wx.getSystemInfo({
       pageSize:10,
       pageNum:left.data.pageNum
     }
-          axios.get(api.userStatsList,data).then(res => {
+          axios.get(api.lastList,data).then(res => {
               if(res.data.code==200){
                 let data=res.data.rows
                 let types =data.length == 10 ? 1 : 2;
@@ -207,14 +203,16 @@ wx.getSystemInfo({
     }
   },
   autoFitMore(){//最近访问更多
+    let title='最近访问'
    wx.navigateTo({
-     url: '/pages/management/autoFitMore/autoFitMore',
+     url: '/pages/management/autoFitMore/autoFitMore?title='+title+'&type=1',
    })
   },
   analysisDetails(e){
     let name=e.currentTarget.dataset.name
+    let modules=e.currentTarget.dataset.module
     wx.navigateTo({
-      url: '/pages/management/analysisDetails/analysisDetails?name='+name,
+      url: '/pages/management/analysisDetails/analysisDetails?name='+name+'&module='+modules,
     })
   },
   phoneCall(){

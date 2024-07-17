@@ -5,13 +5,13 @@
   <view class="headImg" >
   </view>
   <view class="headTitle">
-    最近访问
+    {{title}}
   </view>
 </view>
 <view class="main">
   <view class="autoFit">
     <view class="autoFitTitle">
-      最近访问
+      {{title}}
     </view>
     <view class="autoFit1" >
    

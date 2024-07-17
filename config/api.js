@@ -121,4 +121,7 @@ module.exports = {
    customerTasks: baseUrl + 'mp/customer_service_step/get_customer_tasks',// 查询指定客户的待完成任务节点
    getstepnodeList: baseUrl + 'mp/customer_service_step/get_step_node_list',// 获取所有节点
    getCustomerServiceNode: baseUrl + 'mp/customer_service_step/get_customer_service_node',// 获取所有节点
+
+   lastList: baseUrl + 'mp/user_stats/last_list',// 查询最近访问用户列表
+   mList: baseUrl + 'mp/user_stats/m_list',// 根据模块类型查询访问最多、访问最长用户列表
   }

@@ -34,7 +34,7 @@ Page({
         text: "动态"
       },
       {
-        pagePath: "/pages/management/dataAnalysis/dataAnalysis",
+        pagePath: "/pages/management/newDataAnalysis/newDataAnalysis",
         iconPath: "http://cdn.xiaodingdang1.com/2024/05/17/46f41ef093484c1e9547d6cf618ade59png",
         selectedIconPath: "http://cdn.xiaodingdang1.com/2024/05/17/742bf57a4d70465b8a31d565f8ca180bpng",
         text: "数据分析"
@@ -112,6 +112,7 @@ Page({
   nav(e) {
     const data = e.currentTarget.dataset
     const url = data.path
+    console.log(url);
     if (url){
       wx.redirectTo({
         url:url,

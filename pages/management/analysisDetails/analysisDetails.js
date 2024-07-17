@@ -11,8 +11,10 @@ Page({
     navStatusBarHeight:'',
     pageNum:1,
     types:'',
-    userStatsList:[],
-    navTitle:''
+    longestList:[],//访问时间最长
+    maxList:[],//浏览次数最多
+    navTitle:'',
+    module:''
   },
 
   /**
@@ -20,9 +22,11 @@ Page({
    */
   onLoad(options) {
     this.setData({
-      navTitle:options.name
+      navTitle:options.name,
+      module:options.module
     })
-  this.userStatsList()
+  this.longestList()//访问时间最长
+  this.maxList()//浏览次数最多
   },
 
   /**
@@ -104,12 +108,7 @@ wx.getSystemInfo({
    * 页面上拉触底事件的处理函数
    */
   onReachBottom() {
-    if(this.data.types==1){
-      this.setData({
-        pageNum: this.data.pageNum + 1,
-      })
-      this.userStatsList()
-      }
+  
   },
 
   /**
@@ -133,25 +132,42 @@ wx.getSystemInfo({
       url: '/pages/management/dataAnalysisDetails/dataAnalysisDetails?userId='+userId,
     })
   },
-  userStatsList(){//查询微信访问用户列表
+  longestList(){//访问时间最长
     let left=this
     let data={
-      pageSize:10,
-      pageNum:left.data.pageNum
+      pageSize:5,
+      pageNum:left.data.pageNum,
+      orderBy:'view_time',
+      module:left.data.module
     }
-          axios.get(api.userStatsList,data).then(res => {
+          axios.get(api.mList,data).then(res => {
               if(res.data.code==200){
                 let data=res.data.rows
-                let types =data.length == 10 ? 1 : 2;
-                let dtnow;
-                if (left.data.pageNum == 1) {
-                dtnow = []
-                } else {
-                dtnow = left.data.userStatsList
-                }
                     left.setData({
-                      userStatsList:dtnow.concat(data),
-                types:types
+                      longestList:data,
+                    })
+              }else{
+                wx.showToast({
+                  title:  res.data.msg,
+                  icon: 'none',
+                  duration: 2000//持续的时间
+                })
+              }
+          })
+  },
+  maxList(){//浏览次数最多
+    let left=this
+    let data={
+      pageSize:5,
+      pageNum:left.data.pageNum,
+      orderBy:'view_num',
+      module:left.data.module
+    }
+          axios.get(api.mList,data).then(res => {
+              if(res.data.code==200){
+                let data=res.data.rows
+                    left.setData({
+                      maxList:data,
                     })
               }else{
                 wx.showToast({
@@ -173,9 +189,11 @@ wx.getSystemInfo({
       })
     }
   },
-  autoFitMore(){//最近访问更多
+  autoFitMore(e){//最近访问更多
+    let title=e.currentTarget.dataset.title
+    let type=e.currentTarget.dataset.type
    wx.navigateTo({
-     url: '/pages/management/autoFitMore/autoFitMore',
+     url: '/pages/management/autoFitMore/autoFitMore?title='+title+'&type='+type+'&module='+this.data.module,
    })
   },
   analysisDetails(){

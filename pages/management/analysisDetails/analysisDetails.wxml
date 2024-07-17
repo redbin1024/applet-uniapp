@@ -14,14 +14,14 @@
     <view class="autoFitTitle">
       访问时间最长
     </view>
-    <view class="autoFit1" bindtap="autoFitMore">
+    <view class="autoFit1" bindtap="autoFitMore" data-title="访问时间最长" data-type="2">
       <view class="autoFit1_1">
         更多
       </view>
       <image src="http://cdn.xiaodingdang1.com/2024/07/11/7b199e7614964ca8b9f2fc1170cfd70f.png" mode="" style="width: 10rpx;height: 18rpx;"/>
     </view>
   </view>
-  <view class="list" wx:for="{{userStatsList}}" wx:key="index" bindtap="next" data-userid="{{item.userId}}" wx:if="{{index<5}}">
+  <view class="list" wx:for="{{longestList}}" wx:key="index" bindtap="next" data-userid="{{item.userId}}" wx:if="{{index<5}}">
   <view class="list1">
     <image src="{{item.avatar}}" mode="" style="width: 110rpx;height: 110rpx;border-radius: 50rpx;"/>
   <view class="list2">
@@ -43,14 +43,14 @@
     <view class="autoFitTitle">
       浏览次数最多
     </view>
-    <view class="autoFit1" bindtap="autoFitMore">
+    <view class="autoFit1" bindtap="autoFitMore" data-title="浏览次数最多" data-type="3">
       <view class="autoFit1_1">
         更多
       </view>
       <image src="http://cdn.xiaodingdang1.com/2024/07/11/7b199e7614964ca8b9f2fc1170cfd70f.png" mode="" style="width: 10rpx;height: 18rpx;"/>
     </view>
   </view>
-  <view class="list" wx:for="{{userStatsList}}" wx:key="index" bindtap="next" data-userid="{{item.userId}}" wx:if="{{index<5}}">
+  <view class="list" wx:for="{{maxList}}" wx:key="index" bindtap="next" data-userid="{{item.userId}}" wx:if="{{index<5}}">
   <view class="list1">
     <image src="{{item.avatar}}" mode="" style="width: 110rpx;height: 110rpx;border-radius: 50rpx;"/>
   <view class="list2">

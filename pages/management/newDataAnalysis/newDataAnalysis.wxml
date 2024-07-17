@@ -22,23 +22,23 @@
   </view>
   <view class="content">
     <view class="content1">
-      <view class="content1_1" bindtap="analysisDetails" data-name="月子套房">
+      <view class="content1_1" bindtap="analysisDetails" data-name="月子套房" data-module="room">
         <image src="http://cdn.xiaodingdang1.com/2024/07/12/435658352ef54cf88cad361f8f0c8fce.png" mode="" style="width:352rpx;height:248rpx"/>
       </view>
       <view class="content1_2">
-        <view bindtap="analysisDetails" data-name="月子膳食">
+        <view bindtap="analysisDetails" data-name="月子膳食" data-module="meal">
         <image src="http://cdn.xiaodingdang1.com/2024/07/12/c382e4b46a7d495695df0775a2d0c038.png" mode="" style="width: 312rpx;height: 116rpx;"/>
         </view>
-        <view bindtap="analysisDetails" data-name="护理团队">
+        <view bindtap="analysisDetails" data-name="护理团队" data-module="staff">
         <image src="http://cdn.xiaodingdang1.com/2024/07/12/d1591292371945338ce007e286770a2e.png" mode="" style="width: 326rpx;height: 116rpx;"/>
         </view>
       </view>
     </view>
     <view class="content2">
-      <view bindtap="analysisDetails" data-name="产后康复">
+      <view bindtap="analysisDetails" data-name="产后康复" data-module="recovery">
         <image src="http://cdn.xiaodingdang1.com/2024/07/12/e9e873a5a3bc4db2b47f8dc662253f57.png" mode="" style="width: 340rpx;height: 132rpx;"/>
       </view>
-      <view bindtap="analysisDetails" data-name="宝马社区">
+      <view bindtap="analysisDetails" data-name="宝妈社区" data-module="community">
         <image src="http://cdn.xiaodingdang1.com/2024/07/12/ad776d2982e443fbbee89e70f711c1ec.png" mode=""style="width: 340rpx;height: 132rpx;"/>
       </view>
     </view>

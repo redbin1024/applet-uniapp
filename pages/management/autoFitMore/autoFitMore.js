@@ -12,13 +12,24 @@ Page({
     pageNum:1,
     types:'',
     userStatsList:[],
+    ifType:'',
+    title:'',
+    module:''
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-  this.userStatsList()
+    let title=options.title
+    let type=options.type
+    let modules=options.module
+    this.setData({
+      title:title,
+      ifType:type,
+      module:modules
+    })
+      this.userStatsList()
   },
 
   /**
@@ -141,7 +152,11 @@ wx.getSystemInfo({
       pageSize:10,
       pageNum:left.data.pageNum
     }
-          axios.get(api.userStatsList,data).then(res => {
+    if(left.data.ifType!=1){
+      data.orderBy=left.data.ifType==2?'view_time':'view_num'
+      data.module=left.data.module
+    }
+          axios.get(left.data.ifType==1?api.lastList:api.mList,data).then(res => {
               if(res.data.code==200){
                 let data=res.data.rows
                 let types =data.length == 10 ? 1 : 2;

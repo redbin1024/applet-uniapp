@@ -426,3 +426,13 @@
 .imgActive{
 	width: 140rpx;height: 140rpx;border-radius: 100rpx;
 }
+
+
+.tagName{
+	padding:4rpx 16rpx;
+	background: #FF4F61;
+	border-radius: 2px 2px 2px 2px;
+	color: #ffffff;
+	font-size: 24rpx;
+	margin-left: 10rpx;
+}
