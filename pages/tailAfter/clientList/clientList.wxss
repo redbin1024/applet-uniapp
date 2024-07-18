@@ -1,0 +1,94 @@
+/* pages/management/dataAnalysis/dataAnalysis.wxss */
+.main {
+  padding: 20rpx 24rpx;
+  background: linear-gradient(to bottom, #C6D8FA, #F3F3F4);
+}
+
+
+.list {
+  border-radius: 20rpx;
+  background: #fff;
+  padding: 24rpx 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.list1 {
+  display: flex;
+}
+
+.list2 {
+  margin-left: 24rpx;
+}
+
+.list3 {
+  color: #777777;
+  margin-top: 24rpx;
+  font-size: 32rpx;
+}
+
+.phone {
+  margin-left: 12rpx;
+}
+
+.name {
+  color: #333333;
+  font-size: 32rpx;
+  font-weight: Medium;
+}
+
+.normal1 {
+  display: flex;
+  background: #fff;
+  border-radius: 100rpx;
+  width: 150rpx;
+  height: 40rpx;
+  align-items: center;
+  justify-content: center;
+  margin-top: 24rpx;
+}
+
+.title {
+  font-size: 36rpx;
+  color: #333333;
+  font-weight: bold;
+}
+
+.normal {
+  color: #000000;
+  font-size: 24rpx;
+  margin-left: 8rpx;
+}
+
+.content {
+  padding: 14rpx 14rpx;
+  border-radius: 20rpx;
+  background: hsla(0, 0%, 100%, 0.6);
+  border-radius: 30rpx;
+  border: 1rpx solid hsla(0, 0%, 100%, 1);
+  box-shadow: -8rpx -8rpx -8rpx hsla(0, 0%, 96%, 0.5);
+  margin: 20rpx 0;
+}
+.content1{
+  display: flex;
+}
+.content1_1{
+}
+.content1_2{
+  text-align: right;
+}
+.content2{
+  display: flex;
+}
+.phoneCall{
+	display: flex;
+	align-items: center;
+  background: #d9e0f1;
+  padding: 12rpx 14rpx;
+  border-radius: 8rpx;
+  color: #3F6FFF;
+  font-size: 28rpx;
+  font-weight: bold;
+}

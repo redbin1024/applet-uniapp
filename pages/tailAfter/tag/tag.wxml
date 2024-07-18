@@ -1,0 +1,21 @@
+<view class="main">
+	<view class="tagTitle">
+		常用标签（3）
+	</view>
+	<view class="tag">
+		<view wx:for="{{tagList}}" wx:key="index" class="{{item.check?'tagActive':'tagList'}}" bindtap="selTag" data-index="{{index}}">
+			<view class="tagKb">
+			</view>
+			<view class="circle" wx:if="{{index!=0}}">
+			</view>
+			<view class="tagName">
+				{{item.name}}
+			</view>
+		</view>
+	</view>
+</view>
+<view class="btn">
+	<view class="btnCofig">
+		确定
+	</view>
+</view>

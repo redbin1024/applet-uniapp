@@ -1,0 +1,99 @@
+.main{
+	background: #F8F9F9;
+	height: 100vh;
+}
+.headImg{
+  background: url(http://cdn.xiaodingdang1.com/Group%2048098130%403x.png) no-repeat;
+  background-size: 100% 478rpx;
+}
+.headImg {
+  padding: 216rpx 24rpx 24rpx;
+}
+.headTitle{
+	display: flex;
+	justify-content: space-between;
+}
+.headTitle1{
+	margin-left: 16rpx;
+	color: #FFFFFF;
+}
+.name{
+	font-weight: bold;
+	font-size: 32rpx;
+}
+.time{
+	font-size: 28rpx;
+	margin-top: 26rpx;
+}
+.status{
+	background: #FFFFFF;
+	border-radius: 20rpx;
+	padding: 58rpx 68rpx 40rpx 68rpx;
+	margin-top: 40rpx;
+	display: flex;
+	justify-content: space-between;
+	text-align: center;
+}
+.figure{
+	font-size: 56rpx;
+	color: #000000;
+	font-weight: bold;
+}
+.statusName{
+	margin-top: 10rpx;
+	color: #777777;
+	font-size: 32rpx;
+	font-weight: bold;
+}
+.fgx{
+	width: 1rpx;
+	height: 92rpx;
+	background: #EBEBEB;
+	margin-left: 45rpx;
+	margin-top:40rpx;
+}
+.status1{
+	display: flex;
+}
+.next{
+	margin-top: 20rpx;
+	background: #FFFFFF;
+	border-radius: 20rpx;
+	padding: 26rpx 28rpx;
+}
+.next1{
+	display: flex;
+	align-items: center;
+}
+.next2{
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+.nextName{
+	color: #333333;
+	font-size: 32rpx;
+	font-weight: bold;
+}
+.more{
+	display: flex;
+	color: #AAAAAA;
+	font-size: 26rpx;
+}
+.dot{
+	 width: 14rpx;
+	 height: 14rpx;
+	 border-radius: 80rpx;
+	 background:#FF0000 ;
+}
+.next3{
+	display: flex;
+	align-items: center;
+	font-size: 24rpx;
+	color: #333333;
+}
+.fgxs{
+	width: 100%;
+	height: 2rpx;
+	background: #EBEBEB;
+}

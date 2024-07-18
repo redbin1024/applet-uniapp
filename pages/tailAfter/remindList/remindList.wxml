@@ -1,0 +1,27 @@
+<view class="main">
+	<view class="list" wx:for="{{[1,2,3,4]}}" wx:key="index">
+		<view class="title">
+			2024年12月21日 21：12
+		</view>
+		<view class="list1">
+			<view class="dot">
+			</view>
+			<view class="title1">
+				事项提醒：
+			</view>
+			<view class="title2">
+				跟进李小姐
+			</view>
+		</view>
+		<view class="list1">
+			<view id="dot">
+			</view>
+			<view class="title1">
+				备注：
+			</view>
+			<view class="title2">
+				暂无
+			</view>
+		</view>
+	</view>
+</view>

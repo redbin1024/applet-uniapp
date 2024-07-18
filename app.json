@@ -97,7 +97,17 @@
     "pages/management/analysisDetails/analysisDetails",
     "pages/activityDetails/activityDetails",
     "pages/tailAfter/index/index",
-    "components/navigation/navigation"
+    "components/navigation/navigation",
+    "components/bottomTab/bottomTab",
+    "pages/tailAfter/dataAnalysis/dataAnalysis",
+    "pages/tailAfter/my/my",
+    "pages/tailAfter/leadClient/leadClient",
+    "pages/tailAfter/addThread/addThread",
+    "pages/tailAfter/clientList/clientList",
+    "pages/tailAfter/tag/tag",
+    "pages/tailAfter/remind/remind",
+    "pages/tailAfter/remindList/remindList",
+    "pages/tailAfter/allocation/allocation"
   ],
   "window": {
     "backgroundTextStyle": "light",

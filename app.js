@@ -10,7 +10,9 @@ App({
 		hasBindPhone: false,
 		tenantId: "194338",
 		userInfo: null,
-		userId: ''
+		userId: '',
+		system: '',
+    capsule: ''
 	},
 	onShow: function () {
 		let options = wx.getEnterOptionsSync()
@@ -92,6 +94,15 @@ App({
 			})
 		})
 		this.overShare()
+		   // 在 app.js 中全局获取一次系统和胶囊信息
+   // 获取系统信息
+   wx.getSystemInfo({
+    success: res => {
+			this.globalData.system = res
+    }
+  })
+  // 获取胶囊信息
+  this.globalData.capsule = wx.getMenuButtonBoundingClientRect()
 	},
 	getUserInfo: function (loginType, cb) {
 		var that = this

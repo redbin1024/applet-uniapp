@@ -1,6 +1,7 @@
 {
   "usingComponents": {
-    "navigation": "/components/navigation/navigation"
+    "navigation": "/components/navigation/navigation",
+    "bottomTab": "/components/bottomTab/bottomTab"
   },
   "navigationStyle": "custom"
 }

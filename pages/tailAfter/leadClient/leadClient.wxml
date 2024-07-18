@@ -1,0 +1,149 @@
+<view class="main">
+		<scroll-view scroll-x="true" class="tab-h" scroll-left="{{scrollLeft}}">
+			<view class="{{tabIndex==index?'active':'tabList'}}" data-index="{{index}}" bindtap="tab" data-date="{{item.date}}" data-enddate="{{item.endDate}}" wx:for="{{listTab}}" wx:key="index">{{item.name}}(130)</view>
+		</scroll-view>
+		<view wx:for="{{[1,2,3,4]}}" wx:key="index" class="list">
+			<view class="round" wx:if="{{compileShow}}"> 
+				<view class="{{roundIndex!=index?'activerounds':'rounds'}}" bindtap="round" data-index="{{index}}"> 
+				</view>
+			</view>
+			<view class="{{compileShow?'threadLists':'threadListComp'}}" >
+			<view >
+			<view class="threadList"> 
+				<view class="threadList1"> 
+					<view class="threadList1_1">
+						<view class="threadList1_1_1">
+							刘辉
+						</view>
+						<view class="threadList1_1_2">
+							26岁
+						</view>
+					</view>
+					<view class="threadList1_2">
+						待分配
+					</view>
+				</view>
+				<view class="threadList2">
+					<view class="threadList2_1">
+						18483828123
+					</view>
+					<view class="threadList2_2">
+						(浙江-温州)
+					</view>
+					<view class="threadList2_3" bindtap="copy" data-copy="138828282828">
+						复制
+					</view>
+				</view>
+				<view class="threadList3">
+					<view class="threadList2_1">
+						06-20 15:57
+					</view>
+					<view class="threadList2_2">
+						06-20 15:57
+					</view>
+				</view>
+				<view class="threadList4">
+					<view class="threadList4_1">
+					线索阶段：新线索
+					</view>
+					<view class="threadList4_2">
+						<view class="threadList4_3">
+							线索标签：
+						</view>
+						<view class="threadList4_4">
+							高意向
+						</view>
+					</view>
+				</view>
+				<view class="threadList5">
+					<view>
+					预产期：2024-06-22
+					</view>
+					<view>
+						负责人：小李
+					</view>
+				</view>
+			</view>
+		</view>
+			<view class="fgx" wx:if="{{!compileShow}}">
+			</view>
+			<view class="threadList6" wx:if="{{!compileShow}}">
+				<view class="threadList6_1">
+					<image src="http://cdn.xiaodingdang1.com/2024/07/18/da17a511019844d29cf774f6ee3f7ae8.png" mode="" style="width: 24rpx;height: 24rpx;"/>
+					<view class="threadList6_3">
+						打电话
+					</view>
+				</view>
+				<view class="threadList6_1" bindtap="stage">
+					<image src="http://cdn.xiaodingdang1.com/2024/07/18/378f3982239440659f849b95531d656e.png" mode="" style="width: 24rpx;height: 24rpx;"/>
+					<view class="threadList6_3">
+						改阶段
+					</view>
+				</view>
+	
+				<view class="threadList6_1" bindtap="tag">
+					<image src="http://cdn.xiaodingdang1.com/2024/07/18/8551ea8a274a45f3884d56f7facf559f.png" mode="" style="width: 24rpx;height: 24rpx;"/>
+					<view class="threadList6_3">
+						打标签
+					</view>
+				</view>
+				<view class="threadList6_1">
+					<image src="http://cdn.xiaodingdang1.com/2024/07/18/759d6fc6840046338c2edb077b5082e2.png" mode="" style="width: 24rpx;height: 24rpx;"/>
+					<view class="threadList6_3">
+						提醒我
+					</view>
+				</view>
+			</view>
+		</view>
+		</view>
+		<view class="blank">
+		</view>
+
+</view>
+<view class="threadList8" wx:if="{{compileShow}}">
+	<view class="threadList8_1" bindtap="add">
+		<image src="http://cdn.xiaodingdang1.com/2024/07/18/378f3982239440659f849b95531d656e.png" mode="" style="width: 50rpx;height: 50rpx;"/>
+		<view class="threadList8_2">
+			改阶段
+		</view>
+	</view>
+	<view class="threadList8_1" bindtap="compile">
+		<image src="http://cdn.xiaodingdang1.com/2024/07/18/8551ea8a274a45f3884d56f7facf559f.png" mode="" style="width: 50rpx;height: 50rpx;"/>
+		<view class="threadList8_2">
+			打标签
+		</view>   
+	</view>
+	<view class="threadList8_1" bindtap="cancel">
+		<view class="threadList8_3">
+			取消编辑
+		</view>   
+	</view>
+</view>
+<view class="threadList7" wx:if="{{!compileShow}}">
+	<view class="threadList7_1" bindtap="add">
+		<image src="http://cdn.xiaodingdang1.com/2024/07/18/01f673d1a4094aeeab2ae91d1ca18f0e.png" mode="" style="width: 50rpx;height: 50rpx;"/>
+		<view class="threadList7_2">
+			新建线索
+		</view>
+	</view>
+	<view class="threadList7_1" bindtap="compile">
+		<image src="http://cdn.xiaodingdang1.com/2024/07/18/b50733a81c854885bf008c4c6bfb4d0b.png" mode="" style="width: 50rpx;height: 50rpx;"/>
+		<view class="threadList7_2">
+			批量编辑
+		</view>   
+	</view>
+</view>
+<view class="popUp" bindtap="popUp" wx:if="{{showUp}}">
+	 <view class="popUpContent">
+		  <view class="popTitle">
+				修改线索阶段
+			</view>
+			<view wx:for="{{[1,2,3,4,5,6,7,8]}}" wx:key="index" bindtap="selPop">
+				<view class="fgx">
+				</view>
+				<view class="{{index==popIndex?'activePop':'popTitle1'}}">
+					新线索
+				</view>
+			</view>
+	 </view>
+</view>

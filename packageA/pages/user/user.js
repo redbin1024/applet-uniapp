@@ -187,6 +187,11 @@ Page({
 					})
 				}
 		})
+  },
+  tailAfter(){//客资跟踪
+    wx.navigateTo({
+      url: '/pages/tailAfter/index/index',
+    })
   }
   
 })
