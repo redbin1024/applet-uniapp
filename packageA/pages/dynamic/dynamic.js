@@ -7,6 +7,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    listData:'',
     showIndex:'',
     btnIf:false,
     shadowIf:false,
@@ -50,6 +51,7 @@ Page({
    */
   onLoad(options) {
     this.postPage()//分页查询会所动态列表
+    this.homeBrand()
   },
 
   /**
@@ -346,5 +348,26 @@ Page({
       showInput:false,
       [`postPageList[${this.data.showIndex}].show`]:!this.data.postPageList[this.data.showIndex].show,
     })
-  }
+  },
+  homeBrand(){
+    let left=this
+    axios.get(api.homeBrand).then(res => {
+      if(res.data.code==200){
+        wx.showToast({
+          title: res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+        left.setData({
+          listData:res.data.data
+        })
+      }else{
+        wx.showToast({
+          title: res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+      }
+  })
+  },
 })

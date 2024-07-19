@@ -1,18 +1,22 @@
-.mains {}
+.mains {
 
-.backgroundPicture{
-	background: url(http://cdn.xiaodingdang1.com/2024/06/28/ba8423bd075a485688e6fbc33dee38f0.jpg) no-repeat;
-	background-size: 100% 474px;
 }
+.content{
+	border-top-left-radius: 20rpx;
+	border-top-right-radius: 20rpx;
+	background: #fff;
+	padding: 30rpx 0;
+}
+
 .backgroundPicture1{
-	padding: 150rpx 30rpx 80rpx 30rpx;
+	padding: 150rpx 30rpx 60rpx 30rpx;
 }
 .back{
 	display: flex;
 }
 .backTX{
-	width: 188rpx;
-	height: 180rpx;
+	width: 110rpx;
+	height: 110rpx;
 }
 .backTX1{
 	margin-left: 20rpx;
@@ -24,16 +28,16 @@
 }
 .backTitle{
 	color: #fff;
-	font-size: 36rpx;
+	font-size: 28rpx;
 	font-weight: bold;
 }
 .backTag{
 	display: flex;
-	margin-top: 30rpx;
+	margin-top: 20rpx;
 }
 .backTag view{
-	padding: 16rpx 20rpx;
-	border-radius: 20rpx;
+	padding: 8rpx 12rpx;
+	border-radius: 10rpx;
 	background: #fff;
 	color: #FF4F61;
 	font-size: 28rpx;
@@ -42,7 +46,12 @@
 }
 .backContent{
 	color: #fff;
-	margin-top: 30rpx;
+	margin-top: 24rpx;
+	font-size: 24rpx;
+	overflow: hidden;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
 }
 
 
@@ -57,6 +66,7 @@
 .dynamicTitle {
 	display: flex;
 	margin: 24rpx 24rpx;
+
 }
 
 .dynamicTitle1 {
