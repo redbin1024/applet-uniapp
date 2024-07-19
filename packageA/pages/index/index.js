@@ -191,9 +191,7 @@ Page({
 		this.setData({
 			cityList: wx.getStorageSync('tenants')
 		})
-
 	},
-
 	/**
 	 * 生命周期函数--监听页面初次渲染完成
 	 */
@@ -332,14 +330,14 @@ Page({
 		}
 		axios.get(api.packagePage, data).then(res => {
 			if (res.data.code == 200) {
-				let data=res.data.rows
-				data.forEach((item)=>{
-					let packagePrice1=item.packagePrice.slice(0,1)
-					let packagePrice2=item.packagePrice.slice(2,10)
-					item.packagePrices=packagePrice1+'*'+packagePrice2
+				let data = res.data.rows
+				data.forEach((item) => {
+					let packagePrice1 = item.packagePrice.slice(0, 1)
+					let packagePrice2 = item.packagePrice.slice(2, 10)
+					item.packagePrices = packagePrice1 + '*' + packagePrice2
 				})
 				left.setData({
-					packagePageList:data,
+					packagePageList: data,
 				})
 			} else {
 				wx.showToast({
@@ -358,16 +356,16 @@ Page({
 		}
 		axios.get(api.postPage, data).then(res => {
 			if (res.data.code == 200) {
-				let data=res.data.rows
-				data.forEach(item=>{
-					if(item.content.length>115){
-						item.packUpShow=false
-						item.moreBtns=true
-						item.moreBtn=true
-					}else{
-					item.packUpShow=false
-					item.moreBtns=false
-					item.moreBtn=false
+				let data = res.data.rows
+				data.forEach(item => {
+					if (item.content.length > 115) {
+						item.packUpShow = false
+						item.moreBtns = true
+						item.moreBtn = true
+					} else {
+						item.packUpShow = false
+						item.moreBtns = false
+						item.moreBtn = false
 					}
 				})
 				left.setData({
@@ -486,7 +484,15 @@ Page({
 		wx.navigateTo({
 			url: '/pages/newRoomList/newRoomList?currentIndex=1',
 		})
+		wx.requestSubscribeMessage({
+			tmplIds: ['IOn9fTPeoURr_o8AfB70jHQcbWr8SAn3MI1v_thi-dY'],
+			success(res) {
 
+			},
+			fail(res) {
+				console.log(res)
+			}
+		});
 	},
 	monthlyDiet() { //月子膳食
 		// wx.navigateTo({
@@ -757,7 +763,7 @@ Page({
 	bindPickerChange: function (e) {
 		let tenantId = this.data.cityList[e.detail.value].tenantId;
 		const currentTenant = wx.getStorageSync('tenantId');
-		if(currentTenant === tenantId){
+		if (currentTenant === tenantId) {
 			return;
 		}
 		// this.setData({
@@ -765,7 +771,7 @@ Page({
 		// })
 		wx.showLoading({
 			title: '正在切换商户...',
-		  })
+		})
 		AUTH.loginOut();
 		wx.setStorageSync('tenantId', tenantId);
 		AUTH.authorize().then(res => {
@@ -780,25 +786,25 @@ Page({
 				title: '提示',
 				content: '商户切换成功，请手动点击右上角重新载入小程序以获取最新的商户数据',
 				success(res) {
-				  if (res.confirm) {
+					if (res.confirm) {
 
-				  } else if (res.cancel) { }
+					} else if (res.cancel) { }
 				}
-			  })
+			})
 		}).catch(e => {
 			console.error(e)
 		});
 	},
-	packUp(e){//收起全文
-    this.setData({
-      'postPageList.packUpShow':!this.data.postPageList.packUpShow,
-      'postPageList.moreBtns':!this.data.postPageList.moreBtns
-    })
+	packUp(e) {//收起全文
+		this.setData({
+			'postPageList.packUpShow': !this.data.postPageList.packUpShow,
+			'postPageList.moreBtns': !this.data.postPageList.moreBtns
+		})
 	},
-	activityDetails(e){
-		let clubActivities=e.currentTarget.dataset.clubactivities
+	activityDetails(e) {
+		let clubActivities = e.currentTarget.dataset.clubactivities
 		wx.navigateTo({
-			url: '/pages/activityDetails/activityDetails?clubActivities='+JSON.stringify(clubActivities),
+			url: '/pages/activityDetails/activityDetails?clubActivities=' + JSON.stringify(clubActivities),
 		})
 	}
 })

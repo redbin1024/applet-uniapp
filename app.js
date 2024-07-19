@@ -12,7 +12,7 @@ App({
 		userInfo: null,
 		userId: '',
 		system: '',
-    capsule: ''
+		capsule: ''
 	},
 	onShow: function () {
 		let options = wx.getEnterOptionsSync()
@@ -31,13 +31,13 @@ App({
 					wx.setStorageSync('userInfo', userInfo);
 					wx.setStorageSync('hasBindPhone', hasBindPhone);
 					this.callback(res)
-					AUTH.checkBindPhone().then(() => {});
+					AUTH.checkBindPhone().then(() => { });
 				});
 
 
 			} else {
 				this.callback();
-				AUTH.checkBindPhone().then(() => {});
+				AUTH.checkBindPhone().then(() => { });
 			}
 		});
 	},
@@ -94,15 +94,16 @@ App({
 			})
 		})
 		this.overShare()
-		   // 在 app.js 中全局获取一次系统和胶囊信息
-   // 获取系统信息
-   wx.getSystemInfo({
-    success: res => {
-			this.globalData.system = res
-    }
-  })
-  // 获取胶囊信息
-  this.globalData.capsule = wx.getMenuButtonBoundingClientRect()
+		// 在 app.js 中全局获取一次系统和胶囊信息
+		// 获取系统信息
+		wx.getSystemInfo({
+			success: res => {
+				this.globalData.system = res
+			}
+		})
+
+		// 获取胶囊信息
+		this.globalData.capsule = wx.getMenuButtonBoundingClientRect()
 	},
 	getUserInfo: function (loginType, cb) {
 		var that = this
@@ -235,5 +236,5 @@ App({
 			params[pair[0]] = pair[1];
 		}
 		return params;
-	}
+	},
 })
