@@ -1,4 +1,29 @@
 <view class="main">
+	<view class="backgroundPicture">
+		<view class="backgroundPicture1">
+		 <view class="back">
+			 <view class="backTX">
+				 <image src="http://cdn.xiaodingdang1.com/2024/06/28/ba8423bd075a485688e6fbc33dee38f0.jpg" mode="aspectFill" />
+			 </view>
+			 <view class="backTX1">
+				 <view class="backTitle">
+					澜悦湾月子会所
+				 </view>
+				 <view class="backTag">
+					   <view>
+							 六年品质
+						 </view>
+						 <view>
+							 五星级房间 
+						 </view>
+				 </view>
+			 </view>
+		 </view>
+		 <view class="backContent">
+			澜悦湾联合乐团办了个胎教音乐会，超赞的！这不只是一堆音符🎵串起来，而是我们给小宝贝的头份大礼。跟着音乐的节拍，我们的心也跟着起舞，一起踏入了温馨、自然又和谐的世界，就像一幅暖暖的亲情画。来，我们一起感受那份纯纯的爱，给未来的小小音乐家最好的开场白！
+		 </view>
+		</view>
+	</view>
 	<view class="mains" wx:for="{{postPageList}}" wx:key="index">
 		<view class="dynamicTitle">
 			<view>

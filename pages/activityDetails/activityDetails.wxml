@@ -1,3 +1,3 @@
-<view >
-	<image src="{{item}}" mode="" wx:for="{{photos}}" wx:key="index" style="width: 750rpx;margin-bottom: 20rpx;"/>
+<view wx:for="{{photos}}" wx:key="index">
+	<image src="{{item}}" mode="widthFix" class="detailsImg"/>
 </view>
