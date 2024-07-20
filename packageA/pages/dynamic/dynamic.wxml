@@ -3,18 +3,15 @@
 		<view class="backgroundPicture1">
 		 <view class="back">
 			 <view class="backTX">
-				 <image src="{{listData.clubFacilityPhotos[0]}}" mode="aspectFill" />
+				 <image src="{{listData.logo}}" mode="aspectFill" />
 			 </view>
 			 <view class="backTX1">
 				 <view class="backTitle">
 					{{listData.clubName}}
 				 </view>
 				 <view class="backTag">
-					   <view>
-							 六年品质
-						 </view>
-						 <view>
-							 五星级房间 
+					   <view wx:for="{{listData.tags}}" wx:key="index">
+							 {{item}}
 						 </view>
 				 </view>
 			 </view>

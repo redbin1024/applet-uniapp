@@ -21,7 +21,8 @@
 				<view class="headlabel2">
 					<view wx:for="{{clubHomeList.clubTagNames}}" wx:key="index">{{item}}</view>
 				</view>
-				<view class="site">
+				<!-- <view class="site" bindtap="controltap"> -->
+					<view class="site">
 					<image src="http://cdn.xiaodingdang1.com/2024/04/07/c9dcc2fd0d1143bab2d63803e27ea816png" mode=""
 						style="width: 22rpx;height: 24rpx;" />
 					<view class="sites">

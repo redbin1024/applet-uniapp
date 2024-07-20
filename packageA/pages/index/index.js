@@ -806,5 +806,58 @@ Page({
 		wx.navigateTo({
 			url: '/pages/activityDetails/activityDetails?clubActivities=' + JSON.stringify(clubActivities),
 		})
-	}
+	},
+	controltap(){
+		/**
+		 * 打开地图
+		 */
+		  // wx.getLocation({
+		  //   type: 'gcj02', // 默认为 wgs84 返回 gps 坐标，gcj02 返回可用于 wx.openLocation 的坐标
+		  //   success: function (res) {
+		  // 	  console.log(res);
+		  //     wx.openLocation({
+		  //       latitude:28.198746, // 纬度，范围为-90~90，负数表示南纬
+		  //       longitude: res.longitude, // 经度，范围为-180~180，负数表示西经
+		  //       scale: 28, // 缩放比例          
+		  //     })
+		  //   }
+		  // })
+		  wx.getLocation({
+			  //定位类型 wgs84, gcj02
+			  type: 'gcj02',
+			  success: function(res) {
+				console.log(res)
+				wx.openLocation({
+				  //当前经纬度
+				  latitude: res.latutude,
+				  longitude: res.longitude,
+				  //缩放级别默认28
+				  scale: 28,
+				  //位置名
+				  name: '测试地址',
+				  //详细地址
+				  address: '火星路24号',
+				  //成功打印信息
+				  success: function(res) {
+					console.log(res)
+				  },
+				  //失败打印信息
+				  fail: function(err) {
+					console.log(err)
+				  },
+				  //完成打印信息
+				  complete: function(info){
+					console.log(info)
+				  },
+				})
+		 
+			  },
+			  fail: function(err) {
+				console.log(err)
+			  },
+			  complete: function(info) {
+				console.log(info)
+			  },
+			})
+		  },
 })

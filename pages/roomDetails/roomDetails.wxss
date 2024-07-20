@@ -560,8 +560,9 @@
 }
 .roomFacilityConment1{
 	width: 33%;
-	font-size: 26rpx;
-	margin-bottom: 12rpx;
+	font-size: 24rpx;
+	margin-bottom: 16rpx;
+	color: #333333;
 }
 
 
