@@ -1,5 +1,7 @@
 const axios = require('../../../utils/request.js').default;
 const api = require('../../../config/api.js');
+const config = require('../../../utils/appConfig');
+const AUTH = require('../../../utils/auth.js')
 Page({
 
   /**
@@ -44,7 +46,6 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad: function(options) {
-
   },
 
   /**
@@ -58,6 +59,7 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow: function() {
+	AUTH.checkBindPhone().then(() => { });
     this.recordsInfo()//获取当前登录用户签到信息
     this.userInfo()
     this.setData({
@@ -192,6 +194,5 @@ Page({
     wx.navigateTo({
       url: '/pages/tailAfter/index/index',
     })
-  }
-  
+  },
 })

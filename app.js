@@ -15,6 +15,7 @@ App({
 		capsule: ''
 	},
 	onShow: function () {
+		this.getUserInfo()
 		let options = wx.getEnterOptionsSync()
 		if (options && options.query && options.query.scene) {
 			const scene = decodeURIComponent(options.query.scene) // 处理扫小程序码进入的逻辑
@@ -31,13 +32,13 @@ App({
 					wx.setStorageSync('userInfo', userInfo);
 					wx.setStorageSync('hasBindPhone', hasBindPhone);
 					this.callback(res)
-					AUTH.checkBindPhone().then(() => { });
+					// AUTH.checkBindPhone().then(() => { });
 				});
 
 
 			} else {
 				this.callback();
-				AUTH.checkBindPhone().then(() => { });
+				// AUTH.checkBindPhone().then(() => { });
 			}
 		});
 	},

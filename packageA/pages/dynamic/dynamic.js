@@ -1,6 +1,8 @@
 // packageA/pages/dynamic/dynamic.js
 const axios = require('../../../utils/request.js').default;
 const api = require('../../../config/api.js');
+const config = require('../../../utils/appConfig');
+const AUTH = require('../../../utils/auth.js')
 Page({
 
   /**
@@ -65,6 +67,7 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
+	AUTH.checkBindPhone().then(() => { });
   },
 
   /**

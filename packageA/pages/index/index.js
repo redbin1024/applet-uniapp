@@ -94,7 +94,6 @@ Page({
 		let that = this
 		wx.login({
 			success(res) {
-				console.log("code===", res.code);
 				if (res.code) {
 					//发起网络请求
 					wx.request({
@@ -207,24 +206,6 @@ Page({
 			clubName: wx.getStorageSync('clubName')
 		})
 		// this.getlogin()
-
-		wx.getLocation({
-			success: res => {
-				console.log('11111111111111');
-				console.log("位置信息：" + res.latitude);
-				this.setData({
-					myLoacltion: res,
-					startPoint: {
-						name: "我的位置",
-						latitude: res.latitude,
-						longitude: res.longitude
-					},
-
-				})
-
-			},
-
-		})
 	},
 
 	/**
@@ -474,7 +455,100 @@ Page({
 			current: current
 		})
 	},
-	maternitySuite() { //月子套房
+	sumBindTap(e){
+		let type=e.currentTarget.dataset.type
+		AUTH.checkBindPhone().then(() => { });
+								if(type==1){//月子套房
+									wx.navigateTo({
+										url: '/pages/newRoomList/newRoomList?currentIndex=1',
+									})
+									wx.requestSubscribeMessage({
+										tmplIds: ['IOn9fTPeoURr_o8AfB70jHQcbWr8SAn3MI1v_thi-dY'],
+										success(res) {
+							
+										},
+										fail(res) {
+											console.log(res)
+										}
+									});
+								}else if (type==2) {//月子膳食
+									wx.navigateTo({
+										url: '/pages/newMonthlyDiet/newMonthlyDiet',
+									})
+								}else if(type==3){///护理团队
+									wx.navigateTo({
+										url: '/pages/nurseryTeam/nurseryTeam',
+									})
+								}else if (type==4) {//产后康复
+									wx.navigateTo({
+										url: '/pages/newPostpartum/newPostpartum',
+									})
+								}else if(type==5){//会所设施
+									wx.navigateTo({
+										url: '/pages/newClubhouseFacilities/newClubhouseFacilities',
+									})
+								}else if (type==6) {//移动月嫂
+									wx.navigateTo({
+										url: '/pages/newMobileMatronList/newMobileMatronList',
+									})
+								}else if (type==7) {//宝妈社区更多
+									wx.navigateTo({
+										url: '/packageA/pages/motherSpeak/motherSpeak',
+									})
+								}else if(type==8){//热门话题
+									wx.navigateTo({
+										url: '/pages/topic/topic',
+									})
+								}else if(type==9){//商家动态
+									wx.switchTab({
+										url: '/packageA/pages/dynamic/dynamic',
+									})
+								}else if(type==10){//优惠套餐更多
+									wx.navigateTo({
+										url: '/pages/newRoomList/newRoomList?currentIndex=2',
+									})
+								}else if (type==11) {//优惠套餐详情
+									let packageId = e.currentTarget.dataset.packageid
+									wx.navigateTo({
+										url: '/pages/newPackageDetails/newPackageDetails?packageId=' + packageId,
+									})
+								}else if (type==12) {//护理团队详情
+									let staffId = e.currentTarget.dataset.staffid
+									wx.navigateTo({
+										url: '/pages/nurseryTeamDetails/nurseryTeamDetails?staffId=' + staffId,
+									})
+								}else if(type==13){//月子膳食
+									wx.navigateTo({
+										url: '/pages/newMonthlyDiet/newMonthlyDiet',
+									})
+								}else if(type==14){//品牌介绍
+									wx.navigateTo({
+										url: '/pages/introduction/introduction',
+									})
+								}else if(type==15){
+									wx.navigateTo({
+										url: '/packageA/pages/motherSpeak/motherSpeak',
+									})
+								}else if(type==16){
+									let topicId = e.currentTarget.dataset.topicid
+									wx.navigateTo({
+										url: '/pages/topicDetails/topicDetails?topicId=' + topicId,
+									})
+								}else if(type==17){//签到
+									wx.navigateTo({
+										url: '/pages/signIn/signIn',
+									})
+								}else if(type==18){
+									let clubActivities = e.currentTarget.dataset.clubactivities
+									wx.navigateTo({
+										url: '/pages/activityDetails/activityDetails?clubActivities=' + JSON.stringify(clubActivities),
+									})
+								}
+				
+		
+	},
+	maternitySuite(e) { //月子套房
+		
 		// wx.navigateTo({
 		// 	url: '/pages/maternitySuite/maternitySuite',
 		// })
@@ -670,15 +744,6 @@ Page({
 		})
 	},
 
-	/**
-	 * 用户手机号
-	 * @param {Object} e
-	 */
-	getPhoneNumber(e) {
-		console.log(e.detail.code)  // 动态令牌
-		console.log(e.detail.errMsg) // 回调信息（成功失败都会返回）
-		console.log(e.detail.errno)  // 错误码（失败时返回）
-	},
 	log(e) {
 		console.log('打印', e);  //e为子组件传递回来的参数
 	},
@@ -808,35 +873,20 @@ Page({
 		})
 	},
 	controltap(){
-		/**
-		 * 打开地图
-		 */
-		  // wx.getLocation({
-		  //   type: 'gcj02', // 默认为 wgs84 返回 gps 坐标，gcj02 返回可用于 wx.openLocation 的坐标
-		  //   success: function (res) {
-		  // 	  console.log(res);
-		  //     wx.openLocation({
-		  //       latitude:28.198746, // 纬度，范围为-90~90，负数表示南纬
-		  //       longitude: res.longitude, // 经度，范围为-180~180，负数表示西经
-		  //       scale: 28, // 缩放比例          
-		  //     })
-		  //   }
-		  // })
 		  wx.getLocation({
 			  //定位类型 wgs84, gcj02
 			  type: 'gcj02',
 			  success: function(res) {
-				console.log(res)
 				wx.openLocation({
 				  //当前经纬度
-				  latitude: res.latutude,
-				  longitude: res.longitude,
+				  latitude: 28.19742214626736,
+				  longitude: 112.99555772569444,
 				  //缩放级别默认28
 				  scale: 28,
 				  //位置名
-				  name: '测试地址',
+				  name: '壹号座品A座',
 				  //详细地址
-				  address: '火星路24号',
+				  address: '八一路399-19号',
 				  //成功打印信息
 				  success: function(res) {
 					console.log(res)
