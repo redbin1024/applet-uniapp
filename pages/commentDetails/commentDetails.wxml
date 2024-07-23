@@ -37,13 +37,13 @@
 	</view> -->
 	
 								<!--视频 -->
-								<view class="img_box" wx:if="{{item.videos[0]}}">
+								<view class="img_box" wx:if="{{communityInfo.videos[0]}}">
 					<view  wx:key="index" class="videos">
-						<video class="video" src="{{item.videos[0]}}" bindtap="preview" data-src="{{item.videos[0]}}" data-index="0" ontrols="{{false}}"></video>
+						<video class="video" src="{{communityInfo.videos[0]}}" bindtap="preview" data-src="{{communityInfo.videos[0]}}" data-index="0" ontrols="{{false}}"></video>
 					</view>
 				</view>
 				<!-- 图片 -->
-				<view class="img_box" wx:if="{{!item.videos[0]}}">
+				<view class="img_box" wx:if="{{!communityInfo.videos[0]}}">
 					<view class="{{communityInfo.imageUrl.length > 1 ? 'many_img' : ''}}">
 						<view wx:for="{{communityInfo.imageUrl}}" wx:for-item="res" wx:key="index" class="img_item {{communityInfo.imageUrl.length == 1||communityInfo.imageUrl.length == 2||communityInfo.imageUrl.length == 4 ? 'many' : communityInfo.imageUrl.length>=3 ? 'four' :''}}">
 							<image class="img" src="{{res}}" bindtap="previewImage" data-url="{{communityInfo.imageUrl}}" data-src="{{res}}" data-sources="{{communityInfo.imageUrl}}" data-index="{{index}}" mode="aspectFill"></image>

@@ -261,7 +261,7 @@
 	bottom: 0rpx;
 	left: 0rpx;
 	right: 0rpx;
-	z-index: 500;
+	z-index: 1500;
 	background: #f2f2f2;
 }
 
@@ -369,7 +369,7 @@
 	bottom: 0rpx;
 	left: 0rpx;
 	right: 0rpx;
-	z-index: 500;
+	z-index: 1500;
 	background: #f2f2f2;
 }
 

@@ -88,6 +88,7 @@ module.exports = {
   checkinInfo: baseUrl + 'mp/check_in/info',//查询礼品信息
   customerPage: baseUrl + 'mp/feed_post/customer_page',//分页查询所有宝妈和护理人员动态列表 已经排除会所动态
   featuredList: baseUrl + 'mp/feed_post/featured_list',//查询精选动态列表
+  geocodes: baseUrl + 'mp/club/geocodes',//获取地理/逆地理编码
   //客户端
   feedPostAdd: baseUrl + 'mp/feed_post/add',// 动态发布
   feedPostPage: baseUrl + 'mp/feed_post/page',// 查询朋友圈列表

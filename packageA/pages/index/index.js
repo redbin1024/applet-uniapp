@@ -11,6 +11,8 @@ Page({
 	 * 页面的初始数据
 	 */
 	data: {
+		latitude:'',
+		longitude:'',
 		cityIndex: 0,
 		cityList: ['北京', '上海', '广州', '深圳', '成都'],
 		featuredList: [],
@@ -396,6 +398,27 @@ Page({
 			}
 		})
 	},
+	geocodes(address) {// 获取地理/逆地理编码
+		let left = this
+		let data = {
+			address:address
+		}
+		axios.get(api.geocodes, data).then(res => {
+			if (res.data.code == 200) {
+				let location=res.data.data.location.split(',')
+				left.setData({
+					latitude: location[1],
+				  longitude: location[0],
+				})
+			} else {
+				wx.showToast({
+					title: res.data.msg,
+					icon: 'none',
+					duration: 2000//持续的时间
+				})
+			}
+		})
+	},
 	clubHome() {//查询会所主页信息
 		let left = this
 		axios.get(api.clubInfo).then(res => {
@@ -427,6 +450,8 @@ Page({
 					clubHomeList: res.data.data,
 					backgroundArr: list
 				})
+				let address=res.data.data.locationCity?res.data.data.locationCity:''+res.data.data.locationAddress?res.data.data.locationAddress:''
+				left.geocodes(address)
 			} else {
 				wx.showToast({
 					title: res.data.msg,
@@ -457,7 +482,13 @@ Page({
 	},
 	sumBindTap(e){
 		let type=e.currentTarget.dataset.type
-		AUTH.checkBindPhone().then(() => { });
+	  const hasBindPhone = wx.getStorageSync('hasBindPhone')
+  if (!hasBindPhone) {
+    wx.navigateTo({
+      url: '/packageA/pages/login/login?identification=1',
+		})
+		return
+  }
 								if(type==1){//月子套房
 									wx.navigateTo({
 										url: '/pages/newRoomList/newRoomList?currentIndex=1',
@@ -873,20 +904,21 @@ Page({
 		})
 	},
 	controltap(){
+		let left=this
 		  wx.getLocation({
 			  //定位类型 wgs84, gcj02
 			  type: 'gcj02',
 			  success: function(res) {
 				wx.openLocation({
 				  //当前经纬度
-				  latitude: 28.19742214626736,
-				  longitude: 112.99555772569444,
+				  latitude: Number(left.data.latitude),
+				  longitude: Number(left.data.longitude),
 				  //缩放级别默认28
 				  scale: 28,
 				  //位置名
-				  name: '壹号座品A座',
+				  name: left.data.clubHomeList.locationCity,
 				  //详细地址
-				  address: '八一路399-19号',
+				  address: left.data.clubHomeList.locationAddress,
 				  //成功打印信息
 				  success: function(res) {
 					console.log(res)
