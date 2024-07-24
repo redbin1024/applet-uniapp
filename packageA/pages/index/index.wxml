@@ -3,7 +3,7 @@
 		style="background: url({{clubHomeList.clubBackgroundPhotos[0]}}) no-repeat; background-size: 100% 478rpx;">
 		<view class="user">
 			<view class="headtext">
-				<view class="picker" class="headlabel1">
+				<view class="headlabel1">
 					<view>
 						{{clubHomeList.clubName}}
 					</view>

@@ -1,11 +1,19 @@
 // pages/tailAfter/index/index.js
 const App = getApp();
+const axios = require('../../../utils/request.js').default;
+const api = require('../../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
+    countList:'',
+    workResultList:'',
+    myPageList:[],
+    pageSize:10,
+    pageNum:1,
+    types:'',
     navbarHeight:'',
     bgColor:'',
     tabIndex:1,
@@ -25,6 +33,9 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    this.getWorkResult()
+    this.myPage()
+    this.getpendingCustomerCount()
     this.setData({
       navbarHeight: (App.globalData.capsule.top - App.globalData.system.statusBarHeight) * 2 + App.globalData.capsule.height + App.globalData.system.statusBarHeight, 
     })
@@ -87,7 +98,7 @@ Page({
   onPageScroll:function(e) {
     if(e.scrollTop>0){
       this.setData({
-        bgColor:'linear-gradient(to right,#FF3413,#FF924D)'
+        bgColor:'#ffffff'
       })
     }else if(e.scrollTop<2){
       this.setData({
@@ -95,10 +106,15 @@ Page({
       })
     }
   },
-  leadClient(){
+  leadClient(){//线索客户
     wx.navigateTo({
       url: '/pages/tailAfter/leadClient/leadClient',
     })
+  },
+  clientList(){//客户管理
+wx.navigateTo({
+  url: '/pages/tailAfter/clientList/clientList',
+})
   },
   copy(e){//复制
     let data=e.currentTarget.dataset.copy
@@ -120,5 +136,75 @@ Page({
         })
       }
     })
+  },
+  myPage(){//分页查询会所动态列表
+    wx.showLoading({
+      title: '加载中',
+      })
+		let left=this
+		let data={
+			pageSize:left.data.pageSize,
+			pageNum:left.data.pageNum
+		}
+		axios.get(api.myPage,data).then(res => {
+			if(res.data.code==200){
+		  let data=res.data.rows
+		  let types =data.length == 10 ? 1 : 2;
+		  let dtnow;
+		  if (left.data.pageNum == 1) {
+			dtnow = []
+		  } else {
+			dtnow = left.data.postPageList
+		  }
+				  left.setData({
+            myPageList:dtnow.concat(data),
+			types:types
+          })
+          wx.hideLoading()
+				}else{
+					wx.showToast({
+						title:  res.data.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+  },
+  AllThread(){
+    wx.navigateTo({
+      url: '/pages/tailAfter/leadClient/leadClient?differentiate='+this.data.tabIndex,
+    })
+  },
+  getWorkResult(){//获取个人工作成果
+    let left=this
+    axios.get(api.getWorkResult).then(res => {
+			if(res.data.code==200){
+				  left.setData({
+            workResultList:res.data.data
+          })
+				}else{
+					wx.showToast({
+						title:  res.data.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+  },
+  getpendingCustomerCount(){//获取待跟进客户数量
+    let left=this
+    axios.get(api.getpendingCustomerCount).then(res => {
+			if(res.data.code==200){
+				  left.setData({
+            countList:res.data.data
+          })
+				}else{
+					wx.showToast({
+						title:  res.data.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
   }
 })

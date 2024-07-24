@@ -125,4 +125,13 @@ module.exports = {
 
    lastList: baseUrl + 'mp/user_stats/last_list',// 查询最近访问用户列表
    mList: baseUrl + 'mp/user_stats/m_list',// 根据模块类型查询访问最多、访问最长用户列表
+
+   //客资跟踪
+   getWorkResult: baseUrl + 'mp/customer_track/get_work_result',// 获取个人工作成果
+   getpendingCustomerCount: baseUrl + 'mp/customer_track/get_pending_customer_count',// 获取待跟进客户数量
+   myPage: baseUrl + 'mp/customer_track/my_page',// 分页查询个人客资列表
+   followedUpPage: baseUrl + 'mp/customer_track/followed_up_page',// 分页查询客户列表
+   createCustomer: baseUrl + 'mp/customer_track/create_customer',// 新增客资线索
+   
+
   }

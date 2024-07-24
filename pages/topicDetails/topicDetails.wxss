@@ -3,7 +3,10 @@
   background-size: 100% 468rpx;
 }
 .main{
-	padding: 174rpx 24rpx 24rpx;
+	padding: 174rpx 0rpx 24rpx;
+}
+.mainss{
+	padding: 0 24rpx;
 }
 .next{
 	display: flex;

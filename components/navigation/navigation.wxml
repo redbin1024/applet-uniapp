@@ -1,6 +1,6 @@
 <view class="navbar" style="background:{{background}};height:{{navbarHeight}}px">
   <view style="height:{{capsuleHeight}}px;top:{{capsuleTop}}px;" class="arrow-content">
-    <view class="arrow" wx:if="{{isSowArrow}}" bindtap="handleGoToBack"></view>
+    <view class="arrow" style="border: 5rpx solid {{color}};  width: 20rpx;height: 20rpx;border-right-color:transparent;border-bottom-color:transparent;transform: rotate(-45deg);" wx:if="{{isSowArrow}}" bindtap="handleGoToBack" ></view>
   </view>
-  <view class="text" style="height:{{capsuleHeight}}px;top:{{capsuleTop}}px">{{title}}</view>
+  <view class="text" style="height:{{capsuleHeight}}px;top:{{capsuleTop}}px;color:{{color}}">{{title}}</view>
 </view>

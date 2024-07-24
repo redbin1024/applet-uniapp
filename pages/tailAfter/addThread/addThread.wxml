@@ -6,7 +6,7 @@
 					客户姓名
 				</view>
 				<view>
-					<input type="text" placeholder="请输入"/>
+					<input type="text" placeholder="请输入" bindinput="bindInput" data-name="from.name"/>
 				</view>
 			</view>
 			<view class="fgx">
@@ -18,7 +18,7 @@
 					电话
 				</view>
 				<view>
-					<input type="text" placeholder="请输入"/>
+					<input type="text" placeholder="请输入" bindinput="bindInput" data-name="from.tel"/>
 				</view>
 			</view>
 			<view class="fgx">
@@ -27,10 +27,10 @@
 		<view>
 			<view class="content1">
 				<view class="name">
-					线索来源
+					微信
 				</view>
 				<view>
-					<input type="text" placeholder="请输入"/>
+					<input type="text" placeholder="请输入" bindinput="bindInput" data-name="from.wechat"/>
 				</view>
 			</view>
 			<view class="fgx">
@@ -42,7 +42,7 @@
 					年龄
 				</view>
 				<view>
-					<input type="text" placeholder="请输入"/>
+					<input type="text" placeholder="请输入"  bindinput="bindInput" data-name="from.age"/>
 				</view>
 			</view>
 		</view>
@@ -56,7 +56,11 @@
 					性别
 				</view>
 				<view>
-					<input type="text" placeholder="请输入"/>
+					 <picker bindchange="bindPickerChange" value="{{index}}" range="{{array}}">
+           <view class="picker">
+             {{from.gender}}
+           </view>
+         </picker>
 				</view>
 			</view>
 			<view class="fgx">
@@ -68,7 +72,11 @@
 					客户标签
 				</view>
 				<view>
-					<input type="text" placeholder="请输入"/>
+					<picker bindchange="bindTags" value="{{index}}" range="{{tagsList}}">
+						<view class="picker">
+							{{from.tags}}
+						</view>
+					</picker>
 				</view>
 			</view>
 			<view class="fgx">
@@ -80,7 +88,7 @@
 					线索来源
 				</view>
 				<view>
-					<input type="text" placeholder="请输入"/>
+					<input type="text" placeholder="请输入" bindinput="bindInput" data-name="from.source"/>
 				</view>
 			</view>
 			<view class="fgx">
@@ -92,14 +100,18 @@
 					预产期
 				</view>
 				<view>
-					<input type="text" placeholder="请输入"/>
+					<picker mode="date" value="{{date}}" start="2015-09-01" end="2017-09-01" bindchange="bindDateChange">
+						<view class="picker">
+						{{from.time}}
+						</view>
+					</picker>
 				</view>
 			</view>
 		</view>
 	</view>
 </view>
 <view class="btn">
-	<view class="btnCofig">
+	<view class="btnCofig" bindtap="add">
 		确定
 	</view>
 </view>

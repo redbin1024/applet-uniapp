@@ -11,14 +11,14 @@
   display: flex;
   align-items: center;
 }
-.arrow{
+/* .arrow{
   width: 20rpx;
   height: 20rpx;
   border: 5rpx solid #FFFFFF;
   border-right-color:transparent;
   border-bottom-color:transparent;
   transform: rotate(-45deg);
-}
+} */
 .text{
   position: absolute;
   left: 0;

@@ -1,8 +1,8 @@
 <view class="main">
 		<scroll-view scroll-x="true" class="tab-h" scroll-left="{{scrollLeft}}">
-			<view class="{{tabIndex==index?'active':'tabList'}}" data-index="{{index}}" bindtap="tab" data-date="{{item.date}}" data-enddate="{{item.endDate}}" wx:for="{{listTab}}" wx:key="index">{{item.name}}(130)</view>
+			<view class="{{tabIndex==index?'active':'tabList'}}" data-index="{{index}}" bindtap="tab" data-status="{{item.followUpStatus}}" wx:for="{{listTab}}" wx:key="index">{{item.name}}(130)</view>
 		</scroll-view>
-		<view wx:for="{{[1,2,3,4]}}" wx:key="index" class="list">
+		<view wx:for="{{myPageList}}" wx:key="index" class="list">
 			<view class="round" wx:if="{{compileShow}}"> 
 				<view class="{{roundIndex!=index?'activerounds':'rounds'}}" bindtap="round" data-index="{{index}}"> 
 				</view>
@@ -13,54 +13,54 @@
 				<view class="threadList1"> 
 					<view class="threadList1_1">
 						<view class="threadList1_1_1">
-							刘辉
+							{{item.name}}
 						</view>
 						<view class="threadList1_1_2">
-							26岁
+							{{item.age}}岁
 						</view>
 					</view>
 					<view class="threadList1_2">
-						待分配
+						{{item.leadStatus=='FOLLOWED_UP'?'已跟进':item.leadStatus=='NOT_FOLLOWED_UP'?'待跟进':''}}
 					</view>
 				</view>
 				<view class="threadList2">
 					<view class="threadList2_1">
-						18483828123
+						{{item.tel}}
 					</view>
 					<view class="threadList2_2">
-						(浙江-温州)
+						{{item.address}}
 					</view>
-					<view class="threadList2_3" bindtap="copy" data-copy="138828282828">
+					<view class="threadList2_3" bindtap="copy" data-copy="{{item.tel}}">
 						复制
 					</view>
 				</view>
 				<view class="threadList3">
 					<view class="threadList2_1">
-						06-20 15:57
+						{{item.assignmentDate}}
 					</view>
 					<view class="threadList2_2">
-						06-20 15:57
+						{{item.source}}
 					</view>
 				</view>
 				<view class="threadList4">
 					<view class="threadList4_1">
-					线索阶段：新线索
+					线索阶段：{{item.leadStage}}
 					</view>
 					<view class="threadList4_2">
 						<view class="threadList4_3">
 							线索标签：
 						</view>
 						<view class="threadList4_4">
-							高意向
+							{{item.tags}}
 						</view>
 					</view>
 				</view>
 				<view class="threadList5">
 					<view>
-					预产期：2024-06-22
+					预产期：没有字段
 					</view>
 					<view>
-						负责人：小李
+						负责人：{{item.followerName}}
 					</view>
 				</view>
 			</view>

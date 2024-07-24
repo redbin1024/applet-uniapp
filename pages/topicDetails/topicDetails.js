@@ -7,6 +7,8 @@ Page({
    * 页面的初始数据
    */
   data: {
+    bgColor:'',
+    color:'#ffffff',
     topicId:'',
     communityRecord:[],
     topicInfo:'',
@@ -239,5 +241,18 @@ Page({
             })
           }
       })
+    },
+    onPageScroll:function(e) {
+      if(e.scrollTop>0){
+        this.setData({
+          bgColor:'linear-gradient(to right,#FFFFFF,#FFFFFF)',
+          color:'black'
+        })
+      }else if(e.scrollTop<2){
+        this.setData({
+          bgColor:'',
+          color:'#ffffff'
+        })
+      }
     },
 })

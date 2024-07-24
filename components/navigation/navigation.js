@@ -14,7 +14,11 @@ Component({
     isSowArrow:{
       type: Boolean,
       value: true
-    }
+    },
+    color:{
+      type: String,
+      value: ''
+    },
   },
   data:{
     capsuleTop: '', //胶囊距离屏幕顶部的距离
