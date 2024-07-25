@@ -82,3 +82,9 @@
 	width: 30rpx;
 	height: 30rpx;
 }
+.activecircle{
+	border-radius: 100rpx;
+	width: 30rpx;
+	height: 30rpx;
+	background: #3F6FFF;
+}

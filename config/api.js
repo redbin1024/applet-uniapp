@@ -132,6 +132,14 @@ module.exports = {
    myPage: baseUrl + 'mp/customer_track/my_page',// 分页查询个人客资列表
    followedUpPage: baseUrl + 'mp/customer_track/followed_up_page',// 分页查询客户列表
    createCustomer: baseUrl + 'mp/customer_track/create_customer',// 新增客资线索
-   
-
+   changeStage: baseUrl + 'mp/customer_track/change_stage',// 更改阶段
+   changeTag: baseUrl + 'mp/customer_track/change_tag',// 更改标签
+   createReminder: baseUrl + 'mp/customer_track/create_reminder',// 创建提醒事项
+   customerFollowUp: baseUrl + 'mp/customer_track/customer_follow_up',// 跟进客户
+   getMyReminders: baseUrl + 'mp/customer_track/get_my_reminders',// 获取我的提醒事项
+   operationLogs: baseUrl + 'mp/customer_track/operation_logs',// 分页查询操作记录列表
+   batchChangeTag: baseUrl + 'mp/customer_track/batch_change_tag',// 批量更改标签
+   batchChangeStage: baseUrl + 'mp/customer_track/batch_change_stage',// 批量更改阶段
+   userPage: baseUrl + 'mp/customer_track/user_page',// 分页查询销售员列表
+   assignLead: baseUrl + 'mp/customer_track/assign_lead',// 分配线索
   }

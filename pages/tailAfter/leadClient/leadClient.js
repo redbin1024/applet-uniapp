@@ -7,6 +7,36 @@ Page({
    * 页面的初始数据
    */
   data: {
+    batch:'',
+    customerIds:[],
+    stageStatus:'',
+    stageStatusList:[
+    {
+    code:'NEW_LEAD',
+    name:'新线索'
+    },
+    {
+    code:'PENDING_COMMUNICATION',
+    name:'待再次沟通'
+    },
+    {
+    code:'INTERESTED',
+    name:'有意向'
+    },
+    {
+    code:'DEAL_CLOSED',
+    name:'已成交'
+    },
+    {
+    code:'INVALID_LEAD',
+    name:'无效线索'
+    },
+    {
+     code:'SECONDARY_LEAD',
+     name:'二次线索'
+    },
+    ],
+    customerId:'',
     followUpStatus:'',
     myPageList:[],
     types:'',
@@ -127,21 +157,83 @@ Page({
       showUp:!this.data.showUp
     })
   },
-  stage(){//改阶段
+  remind(e){//提醒我
+    let customerId=e.currentTarget.dataset.customerid
+    wx.navigateTo({
+      url: '/pages/tailAfter/remind/remind?customerId='+customerId,
+    })
+  },
+  stage(e){//改阶段
+    let customerId=e.currentTarget.dataset.customerid
+    let stageStatus=e.currentTarget.dataset.stagestatus
+    let batch=e.currentTarget.dataset.batch
+
     this.setData({
-      showUp:!this.data.showUp
+      showUp:!this.data.showUp,
+      customerId:customerId,
+      stageStatus:stageStatus,
+      batch:batch
     })
   },
   selPop(e){
     let index=e.currentTarget.dataset.index
+    let code=e.currentTarget.dataset.code
     this.setData({
       popIndex:index
     })
+    if(this.data.batch==1){
+      this.changeStage(code)
+    }else{
+      let customerIds=[]
+      this.data.myPageList.forEach(item=>{
+        if(item.check){
+          customerIds.push(item.customerId)
+        }
+      })
+      if(customerIds.length==0){
+        wx.showToast({
+          title: '请选择需要修改阶段的数据',
+         icon:"none",
+         mask:"true"//是否设置点击蒙版，防止点击穿透
+       })
+       return
+      }
+      this.setData({
+        customerIds:customerIds
+      })
+      this.batchChangeStage(code)
+    }
   },
-  tag(){//打标签
-    wx.navigateTo({
-      url: '/pages/tailAfter/tag/tag',
-    })
+  tag(e){//打标签
+    let customerId=e.currentTarget.dataset.customerid
+    let tagBatch=e.currentTarget.dataset.tagbatch
+    if(tagBatch==1){
+      wx.navigateTo({
+        url: '/pages/tailAfter/tag/tag?customerId='+customerId+'&tagBatch='+tagBatch,
+      })
+    }else{
+      let customerIds=[]
+      this.data.myPageList.forEach(item=>{
+        if(item.check){
+          customerIds.push(item.customerId)
+        }
+      })
+      if(customerIds.length==0){
+        wx.showToast({
+          title: '请选择需要修改标签的数据',
+         icon:"none",
+         mask:"true"//是否设置点击蒙版，防止点击穿透
+       })
+       return
+      }
+      this.setData({
+        compileShow:!this.data.compileShow
+      })
+      wx.navigateTo({
+        url: '/pages/tailAfter/tag/tag?customerIds='+JSON.stringify(customerIds)+'&tagBatch='+tagBatch,
+      })
+    }
+   
   },
   compile(){//批量编辑
     this.setData({
@@ -156,7 +248,7 @@ Page({
   round(e){//批量编辑选中
     let index=e.currentTarget.dataset.index
     this.setData({
-      roundIndex:index
+      [`myPageList[${index}].check`]:!this.data.myPageList[index].check,
     })
   },
   copy(e){
@@ -200,7 +292,10 @@ Page({
 			dtnow = []
 		  } else {
 			dtnow = left.data.myPageList
-		  }
+      }
+       data.forEach(item => {
+         item.check=false
+       });
 				  left.setData({
             myPageList:dtnow.concat(data),
 			types:types
@@ -236,7 +331,10 @@ Page({
 			dtnow = []
 		  } else {
 			dtnow = left.data.myPageList
-		  }
+      }
+      data.forEach(item => {
+        item.check=false
+      });
 				  left.setData({
             myPageList:dtnow.concat(data),
 			types:types
@@ -251,4 +349,95 @@ Page({
 				}
 		})
   },
+  phoneCall(e){
+    let tel=e.currentTarget.dataset.tel
+    wx.makePhoneCall({
+      phoneNumber:tel,
+      success: function () {
+      },
+      })
+  },
+  changeStage(stageStatus){//更改阶段
+    wx.showLoading({
+      title: '加载中',
+      })
+		let left=this
+		let data={
+			customerId:left.data.customerId,
+			stageStatus:stageStatus
+    }
+		axios.post(api.changeStage,data).then(res => {
+			if(res.data.code==200){
+        wx.showToast({
+          title:  "更改阶段成功",
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+        if(left.data.differentiate==1){
+          left.followedUpPage(left.data.followUpStatus)
+        }else{
+          left.myPage(left.data.followUpStatus)
+        }
+          wx.hideLoading()
+				}else{
+					wx.showToast({
+						title:  res.data.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+  },
+  batchChangeStage(stageStatus){//批量更改阶段
+    wx.showLoading({
+      title: '加载中',
+      })
+		let left=this
+		let data={
+			customerIds:left.data.customerIds,
+			stageStatus:stageStatus
+    }
+		axios.post(api.batchChangeStage,data).then(res => {
+			if(res.data.code==200){
+        wx.showToast({
+          title:  "更改阶段成功",
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+        left.setData({
+          compileShow:!left.data.compileShow
+        })
+        if(left.data.differentiate==1){
+          left.followedUpPage(left.data.followUpStatus)
+        }else{
+          left.myPage(left.data.followUpStatus)
+        }
+          wx.hideLoading()
+				}else{
+					wx.showToast({
+						title:  res.data.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+  },
+  followUp(e){//写跟进
+    let customerId=e.currentTarget.dataset.customerid
+    wx.navigateTo({
+      url: '/pages/tailAfter/followUp/followUp?customerId='+customerId,
+    })
+  },
+  log(e){
+    let customerId=e.currentTarget.dataset.customerid
+    wx.navigateTo({
+      url: '/pages/tailAfter/operationLog/operationLog?customerId='+customerId,
+    })
+  },
+  allocation(e){//分配线索
+    let customerId=e.currentTarget.dataset.customerid
+    wx.navigateTo({
+      url: '/pages/tailAfter/allocation/allocation?customerId='+customerId,
+    })
+  }
 })

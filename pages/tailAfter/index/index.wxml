@@ -116,7 +116,7 @@
 			</view>
 		 </view>
 	</view>
-	<view class="thread">
+	<!-- <view class="thread">
 		<view class="thread1">
 			团队全部线索
 		</view>
@@ -126,8 +126,8 @@
 			</view>
 			<image src="http://cdn.xiaodingdang1.com/2024/07/18/cab105d2c43f42458207c35edc40170b.png" mode="" style="width: 8rpx;height: 14rpx;margin-left: 10rpx;"/>
 		</view>
-	</view>
-	<view class="threadLists">
+	</view> -->
+	<!-- <view class="threadLists">
 	<view class="threadList"> 
 		<view class="threadList1"> 
 			<view class="threadList1_1">
@@ -190,7 +190,7 @@
 			</view>
 		</view>
 	</view>
-</view>
+</view> -->
 </view>
 </view>
 </view>

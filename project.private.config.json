@@ -2657,6 +2657,48 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/tailAfter/tag/tag",
+          "query": "customerId=1795370036875071490",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/tailAfter/remind/remind",
+          "query": "customerId=1795370036875071490",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/tailAfter/leadClient/leadClient",
+          "query": "differentiate=1",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/tailAfter/followUp/followUp",
+          "query": "customerId=1795370036875071490",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/tailAfter/operationLog/operationLog",
+          "query": "customerId=1795370036875071490",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/tailAfter/allocation/allocation",
+          "query": "customerId=1795370036875071490",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

@@ -16,23 +16,45 @@ Page({
     types:'',
     navbarHeight:'',
     bgColor:'',
-    tabIndex:1,
-    tabLists:[
-      {
-        name:'团队管理',
-        index:1
-      },
-      {
-        name:'个人跟进',
-        index:2
-      },
-    ],
+    tabIndex:'',
+    tabLists:[]
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    let rolePermission= wx.getStorageSync('userInfo').rolePermission
+    console.log(rolePermission);
+    rolePermission.forEach(item=>{
+      if (item=='SALES') {//个人
+        let list=[
+          {
+            name:'个人跟进',
+            index:2
+          },
+        ]
+         this.setData({
+          tabIndex:2,
+          tabLists:list
+         })
+      }else if(item=='USER'){//团队 SALES_MANAGER
+        let list=[
+          {
+            name:'团队管理',
+            index:1
+          },
+          {
+            name:'个人跟进',
+            index:2
+          },
+        ]
+        this.setData({
+          tabIndex:1,
+          tabLists:list
+         })
+      }
+    })
     this.getWorkResult()
     this.myPage()
     this.getpendingCustomerCount()
@@ -108,7 +130,7 @@ Page({
   },
   leadClient(){//线索客户
     wx.navigateTo({
-      url: '/pages/tailAfter/leadClient/leadClient',
+      url: '/pages/tailAfter/leadClient/leadClient?differentiate='+this.data.tabIndex,
     })
   },
   clientList(){//客户管理

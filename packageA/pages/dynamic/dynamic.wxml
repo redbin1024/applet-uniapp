@@ -1,16 +1,14 @@
 <view class="main">
-	<view class="backgroundPicture" style="background: url({{listData.clubFacilityPhotos[0]}}) no-repeat; background-size: 100% 570rpx;">
+	<view class="backgroundPicture" style="background: url({{listData.clubBackgroundPhotos[0]}}) no-repeat; background-size: 100% 750rpx;">
+		<view class="blackChinned">
 		<view class="backgroundPicture1">
 		 <view class="back">
-			 <view class="backTX">
-				 <image src="{{listData.logo}}" mode="aspectFill" />
-			 </view>
 			 <view class="backTX1">
 				 <view class="backTitle">
 					{{listData.clubName}}
 				 </view>
 				 <view class="backTag">
-					   <view wx:for="{{listData.tags}}" wx:key="index">
+					   <view wx:for="{{listData.clubTagNames}}" wx:key="index">
 							 {{item}}
 						 </view>
 				 </view>
@@ -18,6 +16,7 @@
 		 </view>
 		 <view class="backContent">
 			{{listData.clubDescription}}
+		 </view>
 		 </view>
 		</view>
 		<view class="content">

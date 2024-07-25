@@ -17,7 +17,7 @@ Page({
       gender:'请选择',
       tags:'请选择',
       source:'',
-      time:'请选择'
+      dueDate:'请选择'
 
     }
   },
@@ -129,7 +129,7 @@ Page({
         duration: 2000//持续的时间
       })
       return
-    }else if(data.time=='请选择'){
+    }else if(data.dueDate=='请选择'){
       wx.showToast({
         title:  '请选择预产期',
         icon: 'none',
@@ -171,7 +171,7 @@ Page({
   },
   bindDateChange: function(e) {//预产期
     this.setData({
-      'from.time': e.detail.value
+      'from.dueDate': e.detail.value
     })
   },
   bindInput(e){//输入框

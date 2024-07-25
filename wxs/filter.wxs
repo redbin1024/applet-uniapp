@@ -1,0 +1,42 @@
+// 线索阶段
+function leadStage(val) {
+  switch (val) {
+    case 'NEW_LEAD':
+      return '新线索'
+    case 'PENDING_COMMUNICATION':
+      return '待再次沟通'
+    case 'INTERESTED':
+      return '有意向'
+    case 'DEAL_CLOSED':
+      return '已成交'
+    case 'INVALID_LEAD':
+      return '无效线索'
+    case 'SECONDARY_LEAD':
+      return '二次线索'
+    default:
+      return ''
+  }
+}
+//角色
+function rolePermission(val) {
+  switch (val) {
+    case 'USER':
+      return '用户'
+    case 'CUSTOMER':
+      return '客户'
+    case 'STAFF':
+      return '员工'
+    case 'BOSS':
+      return '老板'
+    case 'SALES':
+      return '销售员工'
+    case 'SALES_MANAGER':
+      return '销售主管'
+    default:
+      return ''
+  }
+}
+module.exports = {
+  leadStage:leadStage,
+  rolePermission:rolePermission
+}

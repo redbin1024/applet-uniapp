@@ -354,7 +354,7 @@ Page({
   },
   homeBrand(){
     let left=this
-    axios.get(api.homeBrand).then(res => {
+    axios.get(api.clubInfo).then(res => {
       if(res.data.code==200){
         wx.showToast({
           title: res.data.msg,

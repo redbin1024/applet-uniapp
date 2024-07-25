@@ -150,10 +150,16 @@
 	font-size: 24rpx;
 	color: #333333;
 	display: flex;
+	justify-content: space-between;
+	align-items: center;
 }
 
-.threadList5 view {
-	width: 50%;
+.followUp{
+	padding: 6rpx 20rpx;
+	border-radius: 6rpx;
+color: #ffffff;
+background:#3F6FFF ;
+font-size: 28rpx;
 }
 
 .threadList6 {

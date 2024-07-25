@@ -1,7 +1,7 @@
 <view class="main">
-	<view class="list" wx:for="{{[1,2,3,4]}}" wx:key="index">
+	<view class="list" wx:for="{{myReminders}}" wx:key="index">
 		<view class="title">
-			2024年12月21日 21：12
+			{{item.reminderDate}}
 		</view>
 		<view class="list1">
 			<view class="dot">
@@ -10,7 +10,7 @@
 				事项提醒：
 			</view>
 			<view class="title2">
-				跟进李小姐
+				{{item.title}}
 			</view>
 		</view>
 		<view class="list1">
@@ -20,7 +20,7 @@
 				备注：
 			</view>
 			<view class="title2">
-				暂无
+				{{item.description?item.description:'暂无'}}
 			</view>
 		</view>
 	</view>

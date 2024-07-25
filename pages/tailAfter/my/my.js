@@ -7,56 +7,15 @@ Page({
    * 页面的初始数据
    */
   data: {
-    clubName:'',
     userList:'',
-    roomStatus:'',
-    selected: 4,//默认选中首页
-    color: "#777777",
-    selectedColor: "#3F6FFF",
-    backgroundColor: "#ffffff",
-    list: [
-      {
-        pagePath: "/pages/management/index/index",
-        iconPath: "http://cdn.xiaodingdang1.com/Frame%20722%403x%20%289%29.png",
-        selectedIconPath: "http://cdn.xiaodingdang1.com/Frame%20722%403x%20%286%29.png",
-        text: "首页"
-      },
-      {
-        pagePath: "/pages/management/backlog/backlog",
-        iconPath: "http://cdn.xiaodingdang1.com/%E6%B8%85%E5%8D%95_%E4%BF%A1%E6%81%AF_%E8%AE%BE%E5%A4%87%E5%9F%BA%E7%A1%80%E4%BF%A1%E6%81%AF_%E5%B7%A5%E5%8D%95%E4%BF%A1%E6%81%AF%201%403x%20%281%29.png ",
-        selectedIconPath: "http://cdn.xiaodingdang1.com/%E6%B8%85%E5%8D%95_%E4%BF%A1%E6%81%AF_%E8%AE%BE%E5%A4%87%E5%9F%BA%E7%A1%80%E4%BF%A1%E6%81%AF_%E5%B7%A5%E5%8D%95%E4%BF%A1%E6%81%AF%201%403x.png",
-        text: "投诉管理"
-      },
-      {
-        pagePath: "/pages/management/dynamic/dynamic",
-        iconPath: "http://cdn.xiaodingdang1.com/Frame%20722%403x%20%2810%29.png ",
-        selectedIconPath: "http://cdn.xiaodingdang1.com/Frame%20722%403x%20%287%29.png",
-        text: "动态"
-      },
-      {
-        // pagePath: "/pages/management/dataAnalysis/dataAnalysis",
-        pagePath: "/pages/management/newDataAnalysis/newDataAnalysis",
-        iconPath: "http://cdn.xiaodingdang1.com/2024/05/17/46f41ef093484c1e9547d6cf618ade59png",
-        selectedIconPath: "http://cdn.xiaodingdang1.com/2024/05/17/742bf57a4d70465b8a31d565f8ca180bpng",
-        text: "数据分析"
-      },
-      {
-        pagePath: "/pages/management/my/my",
-        iconPath: "http://cdn.xiaodingdang1.com/Frame%20722%403x%20%2811%29.png",
-        selectedIconPath: "http://cdn.xiaodingdang1.com/Frame%20722%403x%20%288%29.png ",
-        text: "我的"
-      },
-
-    ],
+    workResult:'',
+    myReminders:[]
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    this.setData({
-      clubName:wx.getStorageSync('clubName')
-    })
   },
 
   /**
@@ -70,8 +29,9 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-    this.roomStatus()
+    this.getWorkResult()
     this.userInfo()
+    this.getMyReminders()
   },
 
   /**
@@ -108,42 +68,12 @@ Page({
   onShareAppMessage() {
 
   },
-  staffDynamic(){//员工动态
-    wx.navigateTo({
-      url: '/pages/management/staffDynamic/staffDynamic',
-    })
-  },
-  customerDynamics(){//客户动态
-    wx.navigateTo({
-      url: '/pages/management/customerDynamics/customerDynamics',
-    })
-  },
-  myMessage(){//我的消息
-    wx.navigateTo({
-      url: '/pages/management/myMessage/myMessage',
-    })
-
-  },
-  nav(e) {
-    const data = e.currentTarget.dataset
-    const url = data.path
-    if (url){
-      wx.redirectTo({
-        url:url,
-      })
-    }
-  },
-  roomStatus(){//获取房间待办状态数量统计
+  getWorkResult(){//获取个人工作成果
     let left=this
-   axios.get(api.roomStatus).then(res => {
+   axios.get(api.getWorkResult).then(res => {
      if(res.data.code==200){
-       wx.showToast({
-         title: res.data.msg,
-         icon: 'none',
-         duration: 2000//持续的时间
-       })
        left.setData({
-        roomStatus:res.data.data
+        workResult:res.data.data
        })
      }else{
        wx.showToast({
@@ -154,6 +84,22 @@ Page({
      }
  })
  },
+ getMyReminders(){//获取我的提醒事项
+  let left=this
+ axios.get(api.getMyReminders).then(res => {
+   if(res.data.code==200){
+     left.setData({
+      myReminders:res.data.data
+     })
+   }else{
+     wx.showToast({
+       title: res.data.msg,
+       icon: 'none',
+       duration: 2000//持续的时间
+     })
+   }
+})
+},
  userInfo(){//获取登录用户信息
   let left=this
   axios.get(api.userInfo).then(res => {
@@ -175,9 +121,14 @@ Page({
     }
 })
 },
-login(){
+myMessage(){
   wx.navigateTo({
-    url: '/packageA/pages/login/login?identification=4' ,
+    url: '/pages/tailAfter/remindList/remindList',
   })
 }
+// login(){
+//   wx.navigateTo({
+//     url: '/packageA/pages/login/login?identification=4' ,
+//   })
+// }
 })
