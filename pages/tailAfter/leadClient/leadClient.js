@@ -38,6 +38,7 @@ Page({
     ],
     customerId:'',
     followUpStatus:'',
+    assignmentStatus:'',
     myPageList:[],
     types:'',
     pageSize:10,
@@ -59,6 +60,20 @@ Page({
       {
         name:'已跟进',
         followUpStatus:'FOLLOWED_UP'
+      },
+    ],
+    listTab1:[
+      {
+        name:'全部',
+        assignmentStatus:''
+      },
+      {
+        name:'已分配',
+        assignmentStatus:'ALLOCATED'
+      },
+      {
+        name:'未分配',
+        assignmentStatus:'NOT_ALLOCATED'
       },
     ],
     differentiate:''
@@ -85,7 +100,7 @@ Page({
    */
   onShow() {
     if(this.data.differentiate==1){
-      this.followedUpPage(this.data.followUpStatus)
+      this.followedUpPage(this.data.assignmentStatus)
     }else{
       this.myPage(this.data.followUpStatus)
     }
@@ -121,7 +136,7 @@ Page({
         pageNum: this.data.pageNum + 1,
       })
       if(this.data.differentiate==1){
-        this.followedUpPage(this.data.followUpStatus)
+        this.followedUpPage(this.data.assignmentStatus)
       }else{
         this.myPage(this.data.followUpStatus)
       }
@@ -135,14 +150,18 @@ Page({
 
   },
   tab(e){
+    this.setData({
+      pageNum:1
+    })
     let index= e.currentTarget.dataset.index
-    let followUpStatus= e.currentTarget.dataset.status
+    let status= e.currentTarget.dataset.status
     this.setData({
       tabIndex:index,
-      followUpStatus:followUpStatus
+      followUpStatus:status,
+      assignmentStatus:status
     })
     if(this.data.differentiate==1){
-      this.followedUpPage(this.data.followUpStatus)
+      this.followedUpPage(this.data.assignmentStatus)
     }else{
       this.myPage(this.data.followUpStatus)
     }
@@ -320,7 +339,7 @@ Page({
 			pageNum:left.data.pageNum
     }
     if(followUpStatus!=''){
-      data.followUpStatus=followUpStatus
+      data.assignmentStatus=followUpStatus
     }
 		axios.get(api.followedUpPage,data).then(res => {
 			if(res.data.code==200){
@@ -374,7 +393,7 @@ Page({
           duration: 2000//持续的时间
         })
         if(left.data.differentiate==1){
-          left.followedUpPage(left.data.followUpStatus)
+          left.followedUpPage(left.data.assignmentStatus)
         }else{
           left.myPage(left.data.followUpStatus)
         }
@@ -408,7 +427,7 @@ Page({
           compileShow:!left.data.compileShow
         })
         if(left.data.differentiate==1){
-          left.followedUpPage(left.data.followUpStatus)
+          left.followedUpPage(left.data.assignmentStatus)
         }else{
           left.myPage(left.data.followUpStatus)
         }

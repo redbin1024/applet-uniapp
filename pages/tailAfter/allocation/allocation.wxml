@@ -16,7 +16,7 @@
 			{{item.staffPost}}
 		 </view>
 		 <view class="list2_1">
-			已有客资：暂无条
+			已有客资：{{item.followUpNum}}条
 		 </view>
 	 </view>
 </view>

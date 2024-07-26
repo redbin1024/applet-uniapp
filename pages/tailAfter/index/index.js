@@ -38,7 +38,7 @@ Page({
           tabIndex:2,
           tabLists:list
          })
-      }else if(item=='USER'){//团队 SALES_MANAGER
+      }else if(item=='SALES_MANAGER'){//团队 
         let list=[
           {
             name:'团队管理',

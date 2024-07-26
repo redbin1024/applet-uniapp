@@ -1,7 +1,7 @@
 <wxs src="../../../wxs/filter.wxs" module="filter"></wxs>
 <view class="main">
 		<scroll-view scroll-x="true" class="tab-h" scroll-left="{{scrollLeft}}">
-			<view class="{{tabIndex==index?'active':'tabList'}}" data-index="{{index}}" bindtap="tab" data-status="{{item.followUpStatus}}" wx:for="{{listTab}}" wx:key="index">{{item.name}}(130)</view>
+			<view class="{{tabIndex==index?'active':'tabList'}}" data-index="{{index}}" bindtap="tab" data-status="{{differentiate==2?item.followUpStatus:item.assignmentStatus}}" wx:for="{{differentiate==2?listTab:listTab1}}" wx:key="index">{{item.name}}(130)</view>
 		</scroll-view>
 		<view wx:for="{{myPageList}}" wx:key="index" class="list" >
 			<view class="round" wx:if="{{compileShow}}"> 
@@ -20,8 +20,11 @@
 							{{item.age}}岁
 						</view>
 					</view>
-					<view class="threadList1_2">
+					<view class="threadList1_2" wx:if="{{differentiate==2}}">
 						{{item.leadStatus=='FOLLOWED_UP'?'已跟进':item.leadStatus=='NOT_FOLLOWED_UP'?'待跟进':''}}
+					</view>
+					<view class="threadList1_2" wx:if="{{differentiate==1}}">
+						{{item.assignmentStatus=='ALLOCATED'?'已分配':item.assignmentStatus=='NOT_ALLOCATED'?'未分配':''}}
 					</view>
 				</view>
 				<view class="threadList2">
@@ -55,12 +58,19 @@
 							{{item.tags}}
 						</view>
 					</view>
-					<view class="threadList4_2" wx:if="{{differentiate==2}}">
-						<view class="threadList4_3">
+					<view class="threadList4_5" wx:for="{{[1,2,3]}}" wx:if="{{differentiate==2}}">
+						<view class="threadList4_3" wx:if="{{index==0}}">
 							跟进记录：
 						</view>
-						<view class="threadList4_4">
-							{{item.tags}}
+						<view class="threadList4_3" wx:if="{{index!=0}}">
+						</view>
+						<view   class="threadList4_6">
+							<view>
+								{{item.followUpDate}}
+							</view>
+							<view>
+								{{item.notes}}
+							</view>
 						</view>
 					</view>
 				</view>
@@ -68,7 +78,7 @@
 					<view>
 					预产期：{{item.dueDate}}
 					</view>
-					<view wx:if="{{differentiate==2}}">
+					<view>
 						负责人：{{item.followerName}}
 					</view>
 					<view class="followUp" bindtap="followUp" data-customerid="{{item.customerId}}" wx:if="{{differentiate==2}}">
@@ -92,12 +102,12 @@
 						打电话
 					</view>
 				</view>
-				<view class="threadList6_1" bindtap="remind"  data-customerid="{{item.customerId}}">
+				<!-- <view class="threadList6_1" bindtap="remind"  data-customerid="{{item.customerId}}">
 					<image src="http://cdn.xiaodingdang1.com/2024/07/25/aec883fdf67e4cfc84ead61e6999ae82.png" mode="" style="width: 24rpx;height: 24rpx;"/>
 					<view class="threadList6_3" style="color: #F84343;">
 						删除
 					</view>
-				</view>
+				</view> -->
 			</view>
 			<view class="threadList6" wx:if="{{!compileShow&&differentiate==2}}" >
 				<view class="threadList6_1" bindtap="phoneCall" data-tel="{{item.tel}}">

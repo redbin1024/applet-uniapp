@@ -92,79 +92,7 @@ Page({
 		],
 		userInfo: {},
 	},
-	getlogin() {
-		let that = this
-		wx.login({
-			success(res) {
-				if (res.code) {
-					//发起网络请求
-					wx.request({
-						url: api.login_wx,
-						method: 'POST',
-						data: {
-							code: res.code,
-							appid: wx.getAccountInfoSync().miniProgram.appId,
-							clientId: '428a8310cd442757ae699df5d894f051',
-							grantType: 'xcx',
-							tenantId: config.clientConfig.tenantId
-						},
-						success: (response) => {
-							if (response.data.code == 202) {
-								wx.setStorageSync('token', response.data.data.access_token)
-								wx.setStorageSync('user', response.data.data)
-								that.clubHome()//查询会所主页信息
-								that.hotList()// 热门话题列表
-								that.communityRecord()//查询宝妈社区动态列表
-								that.postPage()//分页查询会所动态列表
-								that.packagePage()//查询优惠套餐列表
-								that.staffPage()//查询护理团队列表
-								that.mealList()//查询月子餐列表 主页月子餐
-								that.homeBrand()//查询会所品牌介绍
-								that.featuredList()//精选朋友圈动态列表
 
-								// wx.navigateTo({
-								// 	url: '/packageA/pages/login/login?identification=1',
-								// })
-							}
-							if (response.data.code == 200) {
-								wx.setStorageSync('token', response.data.data.access_token)
-								wx.setStorageSync('user', response.data.data)
-								that.clubHome()//查询会所主页信息
-								that.hotList()// 热门话题列表
-								that.communityRecord()//查询宝妈社区动态列表
-								that.postPage()//分页查询会所动态列表
-								that.packagePage()//查询优惠套餐列表
-								that.staffPage()//查询护理团队列表
-								that.mealList()//查询月子餐列表 主页月子餐
-								that.homeBrand()//查询会所品牌介绍
-								that.featuredList()
-								let rolePermission = response.data.data.userInfo.rolePermission
-								// if(rolePermission.indexOf('STAFF')!=-1){
-								// 	wx.navigateTo({
-								// 		url: '/pages/serverSide/dynamic/dynamic',
-								// 	})
-								// }else if(rolePermission.indexOf('BOSS')!=-1){
-								// 	wx.navigateTo({
-								// 		url: '/pages/management/index/index',
-								// 	})
-								// }else if(rolePermission.indexOf('CUSTOMER')!=-1){
-								// 	wx.navigateTo({
-								// 		url: '/pages/clientEnd/dynamic/dynamic',
-								// 	})
-								// }else{
-								// 	wx.switchTab({
-								// 		url: '/packageA/pages/index/index',
-								// 	})
-								// }
-							}
-						}
-					})
-				} else {
-					console.log('登录失败！' + res.errMsg)
-				}
-			}
-		})
-	},
 	/**
 	 * 生命周期函数--监听页面加载
 	 */
@@ -207,7 +135,6 @@ Page({
 		this.setData({
 			clubName: wx.getStorageSync('clubName')
 		})
-		// this.getlogin()
 	},
 
 	/**

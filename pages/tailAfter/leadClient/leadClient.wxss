@@ -137,6 +137,7 @@
 .threadList4_3 {
 	color: #777777;
 	font-size: 24rpx;
+	width: 19%;
 }
 
 .threadList4_4 {
@@ -145,7 +146,16 @@
 	color: #3F6FFF;
 	padding: 6rpx 6rpx;
 }
-
+.threadList4_5{
+	display: flex;
+	flex-flow: wrap;
+	margin-top: 20rpx;
+}
+.threadList4_6{
+	width: 80%;
+	color: #777777;
+	font-size: 24rpx;
+}
 .threadList5 {
 	font-size: 24rpx;
 	color: #333333;
