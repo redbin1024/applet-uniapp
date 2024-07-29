@@ -2699,6 +2699,13 @@
           "query": "customerId=1795370036875071490",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/tailAfter/allocation/allocation",
+          "query": "customerIds=%5B%221795370036875071490%22%2C%221795369648977448962%22%5D&tagbatch=2",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

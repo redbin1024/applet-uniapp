@@ -58,7 +58,7 @@
 							{{item.tags}}
 						</view>
 					</view>
-					<view class="threadList4_5" wx:for="{{[1,2,3]}}" wx:if="{{differentiate==2}}">
+					<view class="threadList4_5" wx:for="{{item.followUpLogs}}" wx:if="{{differentiate==2}}" wx:key="index">
 						<view class="threadList4_3" wx:if="{{index==0}}">
 							跟进记录：
 						</view>
@@ -90,7 +90,7 @@
 			<view class="fgx" wx:if="{{!compileShow}}">
 			</view>
 			<view class="threadList6" wx:if="{{!compileShow&&differentiate==1}}" >
-				<view class="threadList6_1" bindtap="allocation"  data-customerid="{{item.customerId}}">
+				<view class="threadList6_1" bindtap="allocation" data-tagbatch="1"  data-customerid="{{item.customerId}}">
 					<image src="http://cdn.xiaodingdang1.com/2024/07/25/1fb9ea1212f843bd92b67d8d5fd6dd9d.png" mode="" style="width: 24rpx;height: 24rpx;"/>
 					<view class="threadList6_3">
 						待分配
@@ -162,7 +162,7 @@
 	</view>
 </view>
 <view class="threadList8" wx:if="{{compileShow&&differentiate==1}}">
-	<view class="threadList8_1" bindtap="allocation">
+	<view class="threadList8_1" bindtap="allocation" data-tagbatch="2">
 		<image src="http://cdn.xiaodingdang1.com/2024/07/25/1fb9ea1212f843bd92b67d8d5fd6dd9d.png" mode="" style="width: 50rpx;height: 50rpx;"/>
 		<view class="threadList8_2">
 			分配线索

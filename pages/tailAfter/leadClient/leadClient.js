@@ -454,9 +454,37 @@ Page({
     })
   },
   allocation(e){//分配线索
-    let customerId=e.currentTarget.dataset.customerid
-    wx.navigateTo({
-      url: '/pages/tailAfter/allocation/allocation?customerId='+customerId,
-    })
+    let tagbatch=e.currentTarget.dataset.tagbatch
+    if(tagbatch==1){
+      let customerId=e.currentTarget.dataset.customerid
+      wx.navigateTo({
+        url: '/pages/tailAfter/allocation/allocation?customerId='+customerId+'&tagbatch='+tagbatch,
+      })
+      this.setData({
+        compileShow:!this.data.compileShow
+      })
+    }else if(tagbatch==2){
+      let customerIds=[]
+      this.data.myPageList.forEach(item=>{
+        if(item.check){
+          customerIds.push(item.customerId)
+        }
+      })
+      if(customerIds.length==0){
+        wx.showToast({
+          title: '请选择需要分配线索的数据',
+         icon:"none",
+         mask:"true"//是否设置点击蒙版，防止点击穿透
+       })
+       return
+      }
+      this.setData({
+        compileShow:!this.data.compileShow
+      })
+      wx.navigateTo({
+        url: '/pages/tailAfter/allocation/allocation?customerIds='+JSON.stringify(customerIds)+'&tagbatch='+tagbatch,
+      })
+    }
+
   }
 })

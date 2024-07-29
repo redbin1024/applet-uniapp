@@ -12,16 +12,27 @@ Page({
     types:'',
     userPageList:[],
     followerId:'',
-    circleIndex:-1
+    circleIndex:-1,
+    customerIds:[],
+    tagbatch:''
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-this.setData({
-  customerId:options.customerId
-})
+    if(options.tagbatch==1){
+      this.setData({
+        customerId:options.customerId,
+        tagbatch:options.tagbatch
+      })
+    }else{
+      this.setData({
+        customerIds:JSON.parse(options.customerIds),
+        tagbatch:options.tagbatch
+      })
+    }
+
 this.userPage()
   },
 
@@ -125,11 +136,17 @@ this.userPage()
       })
       return
     }
+    let tagbatch=this.data.tagbatch
     let data={
-      customerId:this.data.customerId,
       followerId:this.data.followerId
     }
-    axios.post(api.assignLead,data).then(res => {
+    if(tagbatch==1){
+        data.customerId=this.data.customerId
+    }
+    if(tagbatch==2){
+      data.customerIds=this.data.customerIds
+  }
+    axios.post(tagbatch==1?api.assignLead:api,data).then(res => {
       if(res.data.code==200){
         wx.showToast({
           title:  "分配成功",

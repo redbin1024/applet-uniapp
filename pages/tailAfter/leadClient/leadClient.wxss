@@ -137,7 +137,7 @@
 .threadList4_3 {
 	color: #777777;
 	font-size: 24rpx;
-	width: 19%;
+	width: 21%;
 }
 
 .threadList4_4 {
