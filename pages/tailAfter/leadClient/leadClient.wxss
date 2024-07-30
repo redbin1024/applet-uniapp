@@ -163,7 +163,13 @@
 	justify-content: space-between;
 	align-items: center;
 }
-
+.threadList9{
+	font-size: 24rpx;
+	color: #333333;
+	display: flex;
+	justify-content: space-around;
+	align-items: center;
+}
 .followUp{
 	padding: 6rpx 20rpx;
 	border-radius: 6rpx;

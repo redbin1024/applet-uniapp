@@ -74,7 +74,7 @@
 						</view>
 					</view>
 				</view>
-				<view class="threadList5">
+				<view class="{{month==2?'threadList5':'threadList9'}}">
 					<view>
 					预产期：{{item.dueDate}}
 					</view>

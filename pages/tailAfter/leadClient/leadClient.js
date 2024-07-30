@@ -460,9 +460,9 @@ Page({
       wx.navigateTo({
         url: '/pages/tailAfter/allocation/allocation?customerId='+customerId+'&tagbatch='+tagbatch,
       })
-      this.setData({
-        compileShow:!this.data.compileShow
-      })
+      // this.setData({
+      //   compileShow:!this.data.compileShow
+      // })
     }else if(tagbatch==2){
       let customerIds=[]
       this.data.myPageList.forEach(item=>{

@@ -146,7 +146,8 @@ this.userPage()
     if(tagbatch==2){
       data.customerIds=this.data.customerIds
   }
-    axios.post(tagbatch==1?api.assignLead:api,data).then(res => {
+  let url=tagbatch==1?api.assignLead:api.batchAssignLead
+    axios.post(url,data).then(res => {
       if(res.data.code==200){
         wx.showToast({
           title:  "分配成功",

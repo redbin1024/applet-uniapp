@@ -142,4 +142,5 @@ module.exports = {
    batchChangeStage: baseUrl + 'mp/customer_track/batch_change_stage',// 批量更改阶段
    userPage: baseUrl + 'mp/customer_track/user_page',// 分页查询销售员列表
    assignLead: baseUrl + 'mp/customer_track/assign_lead',// 分配线索
+   batchAssignLead: baseUrl + 'mp/customer_track/batch_assign_lead',// 批量分配线索
   }
