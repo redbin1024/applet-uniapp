@@ -17,7 +17,8 @@ Page({
     navbarHeight:'',
     bgColor:'',
     tabIndex:'',
-    tabLists:[]
+    tabLists:[],
+    assignmentStats:''
   },
 
   /**
@@ -58,6 +59,7 @@ Page({
     this.getWorkResult()
     this.myPage()
     this.getpendingCustomerCount()
+    this.getAssignmentStats()
     this.setData({
       navbarHeight: (App.globalData.capsule.top - App.globalData.system.statusBarHeight) * 2 + App.globalData.capsule.height + App.globalData.system.statusBarHeight, 
     })
@@ -116,6 +118,7 @@ Page({
     this.setData({
 	  tabIndex:index,
     })
+    this.getAssignmentStats()
   },
   onPageScroll:function(e) {
     if(e.scrollTop>0){
@@ -233,5 +236,22 @@ wx.navigateTo({
     wx.navigateTo({
       url: '/pages/tailAfter/addThread/addThread',
     })
+  },
+  getAssignmentStats(){//查询客资分配统计 全部、待分配、已分配
+    let left=this
+    axios.get(api.getAssignmentStats).then(res => {
+			if(res.data.code==200){
+        left.setData({
+          assignmentStats:res.data.data
+        })
+          wx.hideLoading()
+				}else{
+					wx.showToast({
+						title:  res.data.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
   }
 })

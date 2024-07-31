@@ -91,7 +91,7 @@
 			</view>
 			<view class="backlog1">
 				<view>
-					{{countList?countList:0}}
+					{{assignmentStats.notAllocatedNum?assignmentStats.notAllocatedNum:0}}
 				</view>
 				<image src="http://cdn.xiaodingdang1.com/2024/07/18/cab105d2c43f42458207c35edc40170b.png" mode="" style="width: 8rpx;height: 14rpx;margin-left: 10rpx;"/>
 			</view>
@@ -102,7 +102,7 @@
 			</view>
 			<view class="backlog1">
 				<view>
-					{{countList?countList:0}}
+					{{assignmentStats.notFollowedUpNum?assignmentStats.notFollowedUpNum:0}}
 				</view>
 				<image src="http://cdn.xiaodingdang1.com/2024/07/18/cab105d2c43f42458207c35edc40170b.png" mode="" style="width: 8rpx;height: 14rpx;margin-left: 10rpx;"/>
 			</view>
