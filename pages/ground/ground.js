@@ -11,7 +11,7 @@ Page({
       },
       {
         type: "video",
-        src: "./image/video.mp4",
+        src: "http://cdn.xiaodingdang1.com/2024/07/06/4d2067394a994c9a81bab59f065f868f.mp4",
       },
     
       {
