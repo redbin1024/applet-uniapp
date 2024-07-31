@@ -51,7 +51,7 @@
 								</view>
 							</view>
 							<view class="discuss1_4">
-								{{item.clubName}}
+								{{item.clubName}}111
 							</view>
 						</view>
 					</view>

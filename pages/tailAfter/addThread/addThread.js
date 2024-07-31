@@ -7,6 +7,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    addShow:true,
     array: ['男', '女'],
     tagsList:['高意向','中意向','低意向'],
     from:{
@@ -94,7 +95,15 @@ Page({
         duration: 2000//持续的时间
       })
       return
-    }else if(data.wechat==''){
+    }else if(!/^1[3456789]\d{9}$/.test(data.tel)){
+      wx.showToast({
+        title:  '请填写正确的手机号',
+        icon: 'none',
+        duration: 2000//持续的时间
+      })
+      return
+    }
+    else if(data.wechat==''){
       wx.showToast({
         title:  '请填写微信',
         icon: 'none',
@@ -137,6 +146,9 @@ Page({
       })
       return
     }
+    left.setData({
+      addShow:false
+    })
     axios.post(api.createCustomer,data).then(res => {
 			if(res.data.code==200){
 				wx.showToast({
@@ -150,6 +162,9 @@ Page({
           })
         },2000)
 				}else{
+          left.setData({
+            addShow:true
+          })
 					wx.showToast({
 						title:  res.data.msg,
 						icon: 'none',

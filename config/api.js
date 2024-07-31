@@ -143,4 +143,5 @@ module.exports = {
    userPage: baseUrl + 'mp/customer_track/user_page',// 分页查询销售员列表
    assignLead: baseUrl + 'mp/customer_track/assign_lead',// 分配线索
    batchAssignLead: baseUrl + 'mp/customer_track/batch_assign_lead',// 批量分配线索
+   getAssignmentStats: baseUrl + 'mp/customer_track/getAssignmentStats',// 查询客资分配统计 全部、待分配、已分配
   }

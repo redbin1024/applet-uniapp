@@ -7,6 +7,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    assignmentStats:'',
     batch:'',
     customerIds:[],
     stageStatus:'',
@@ -51,29 +52,35 @@ Page({
     listTab:[
       {
         name:'全部',
-        followUpStatus:''
+        followUpStatus:'',
+        num:0
       },
       {
         name:'待跟进',
-        followUpStatus:'NOT_FOLLOWED_UP'
+        followUpStatus:'NOT_FOLLOWED_UP',
+        num:0
       },
       {
         name:'已跟进',
-        followUpStatus:'FOLLOWED_UP'
+        followUpStatus:'FOLLOWED_UP',
+        num:0
       },
     ],
     listTab1:[
       {
         name:'全部',
-        assignmentStatus:''
+        assignmentStatus:'',
+        num:0
       },
       {
         name:'已分配',
-        assignmentStatus:'ALLOCATED'
+        assignmentStatus:'ALLOCATED',
+        num:0
       },
       {
         name:'未分配',
-        assignmentStatus:'NOT_ALLOCATED'
+        assignmentStatus:'NOT_ALLOCATED',
+        num:0
       },
     ],
     differentiate:''
@@ -104,6 +111,7 @@ Page({
     }else{
       this.myPage(this.data.followUpStatus)
     }
+    this.getAssignmentStats()
   },
 
   /**
@@ -486,5 +494,36 @@ Page({
       })
     }
 
+  },
+  getAssignmentStats(){//查询客资分配统计 全部、待分配、已分配
+    let left=this
+    axios.get(api.getAssignmentStats).then(res => {
+			if(res.data.code==200){
+        left.setData({
+          assignmentStats:res.data.data
+        })
+        console.log(res.data.data);
+        if(left.data.differentiate==2){
+          left.setData({
+            [`listTab[${0}].num`]:res.data.data.total,
+            [`listTab[${1}].num`]:res.data.data.notFollowedUpNum,
+            [`listTab[${2}].num`]:res.data.data.followedUpNum
+          })
+        }else if(left.data.differentiate==1){
+          left.setData({
+            [`listTab1[${0}].num`]:res.data.data.total,
+            [`listTab1[${1}].num`]:res.data.data.allocatedNum,
+            [`listTab1[${2}].num`]:res.data.data.notAllocatedNum
+          }) 
+        }
+          wx.hideLoading()
+				}else{
+					wx.showToast({
+						title:  res.data.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
   }
 })

@@ -7,6 +7,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    addShow:true,
     tagBatch:'',
     customerIds:[],
     customerId:'',
@@ -150,8 +151,11 @@ Page({
 		let left=this
 		let data={
 			customerIds:left.data.customerIds,
-			stageStatus:left.data.tag
+			tag:left.data.tag
     }
+    left.setData({
+      addShow:false
+    })
 		axios.post(api.batchChangeTag,data).then(res => {
 			if(res.data.code==200){
         wx.showToast({
@@ -166,6 +170,9 @@ Page({
         },2000)
           wx.hideLoading()
 				}else{
+          left.setData({
+            addShow:true
+          })
 					wx.showToast({
 						title:  res.data.msg,
 						icon: 'none',

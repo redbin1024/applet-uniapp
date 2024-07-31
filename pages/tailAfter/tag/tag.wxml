@@ -29,7 +29,7 @@
 	</view>
 </view>
 <view class="btn">
-	<view class="btnCofig" bindtap="cofig">
+	<view class="btnCofig" bindtap="cofig" wx:if="{{addShow}}">
 		确定
 	</view>
 </view>

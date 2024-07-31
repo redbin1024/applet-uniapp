@@ -7,6 +7,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    addShow:true,
     customerId:'',
     pageNum:1,
     types:'',
@@ -128,6 +129,7 @@ this.userPage()
   })
   },
   cofig(){
+    let left=this
     if(this.data.circleIndex==-1){
       wx.showToast({
         title:  "请选择需要分配的人",
@@ -146,6 +148,9 @@ this.userPage()
     if(tagbatch==2){
       data.customerIds=this.data.customerIds
   }
+  left.setData({
+    addShow:false
+  })
   let url=tagbatch==1?api.assignLead:api.batchAssignLead
     axios.post(url,data).then(res => {
       if(res.data.code==200){
@@ -160,6 +165,9 @@ this.userPage()
           })
         },2000)
       }else{
+        left.setData({
+          addShow:true
+        })
         wx.showToast({
           title:  res.data.msg,
           icon: 'none',

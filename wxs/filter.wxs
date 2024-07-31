@@ -1,4 +1,19 @@
 // 线索阶段
+function operationType(val) {
+  switch (val) {
+    case 'FOLLOW_UP':
+      return '跟进记录'
+    case 'CHANGE_STAGE':
+      return '修改线索阶段'
+    case 'CHANGE_ASSIGNMENT_STATUS':
+      return '修改分配状态'
+    case 'CHANGE_TAG':
+      return '修改标签'
+    default:
+      return ''
+  }
+}
+// 线索阶段
 function leadStage(val) {
   switch (val) {
     case 'NEW_LEAD':
@@ -38,5 +53,6 @@ function rolePermission(val) {
 }
 module.exports = {
   leadStage:leadStage,
-  rolePermission:rolePermission
+  rolePermission:rolePermission,
+  operationType:operationType
 }

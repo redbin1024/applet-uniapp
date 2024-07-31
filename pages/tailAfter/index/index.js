@@ -228,5 +228,10 @@ wx.navigateTo({
 					})
 				}
 		})
+  },
+  add(){//新增线索
+    wx.navigateTo({
+      url: '/pages/tailAfter/addThread/addThread',
+    })
   }
 })

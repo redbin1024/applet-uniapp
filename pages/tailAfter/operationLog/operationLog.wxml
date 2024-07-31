@@ -1,3 +1,4 @@
+<wxs src="../../../wxs/filter.wxs" module="filter"></wxs>
 <view class="main">
 	 <view class="list" wx:for="{{operationLogsList}}" wx:key="index">
 		 <view class="list1">
@@ -12,7 +13,7 @@
 				操作类型：
 			 </view>
 			 <view class="title3">
-				{{item.operationType}}
+				{{filter.operationType(item.operationType)}}
 			 </view>
 		 </view>
 		 <view class="list2">
