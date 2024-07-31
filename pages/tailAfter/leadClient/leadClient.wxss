@@ -109,7 +109,6 @@
 .threadList2_3 {
 	margin-left: 10rpx;
 	color: #3F6FFF;
-	z-index: 99;
 }
 
 .threadList3 {
