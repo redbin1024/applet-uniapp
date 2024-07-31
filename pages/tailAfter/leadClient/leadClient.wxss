@@ -3,6 +3,13 @@
 	padding: 20rpx 24rpx;
 	z-index: 9;
 }
+.mains{
+	height: 90vh;
+	overflow: hidden;
+	background: #eceeee;
+	padding: 20rpx 24rpx;
+	z-index: 9;
+}
 
 .tab-h {
 	width: 100%;
@@ -237,7 +244,7 @@ font-size: 28rpx;
 	bottom: 0;
 	left: 0;
 	background-color: rgba(0, 0, 0, 0.2);
-	z-index: 99;
+	z-index: 999;
 }
 
 .popUpContent {

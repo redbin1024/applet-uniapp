@@ -217,6 +217,7 @@ Page({
           customerIds.push(item.customerId)
         }
       })
+      console.log(customerIds);
       if(customerIds.length==0){
         wx.showToast({
           title: '请选择需要修改阶段的数据',

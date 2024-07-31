@@ -1,0 +1,14 @@
+<view class="popUps"  bindtap="deleteBtn">
+	<view class="popUp2">
+	 <image src="http://cdn.xiaodingdang1.com/2024/05/21/f93c3dd1b90446e8bde153abcb9313e1png" mode="" class="deleteBtn" bindtap="deleteBtn"/>
+	  <view class="popUpsContent">
+			<image src="../../images/icon/资源 10@3x 1@3x.png" mode="" style="width: 184rpx;height: 184rpx;"/>
+			<view class="popUpsTitle">
+				手机号码快速登录，省时又省心，即刻开启您的精彩旅程!
+			</view>
+			<view class="nextCoupon" bindtap="nextCoupon" >
+				授权手机号码一键登录
+			</view>
+		</view>
+	</view>
+</view>

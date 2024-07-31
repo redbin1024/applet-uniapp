@@ -1,5 +1,5 @@
 <wxs src="../../../wxs/filter.wxs" module="filter"></wxs>
-<view class="main">
+<view class="{{showUp?'mains':'main'}}">
 		<scroll-view scroll-x="true" class="tab-h" scroll-left="{{scrollLeft}}">
 			<view class="{{tabIndex==index?'active':'tabList'}}" data-index="{{index}}" bindtap="tab" data-status="{{differentiate==2?item.followUpStatus:item.assignmentStatus}}" wx:for="{{differentiate==2?listTab:listTab1}}" wx:key="index">{{item.name}}({{item.num}})</view>
 		</scroll-view>
@@ -81,7 +81,7 @@
 					<view>
 						负责人：{{item.followerName}}
 					</view>
-					<view class="followUp" bindtap="followUp" data-customerid="{{item.customerId}}" wx:if="{{differentiate==2}}">
+					<view class="followUp" catchtap="followUp" data-customerid="{{item.customerId}}" wx:if="{{differentiate==2}}">
 						写跟进
 					</view>
 				</view>
