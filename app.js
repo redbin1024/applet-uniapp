@@ -15,7 +15,7 @@ App({
 		capsule: ''
 	},
 	onShow: function () {
-		this.getUserInfo()
+		// this.getUserInfo()
 		let options = wx.getEnterOptionsSync()
 		if (options && options.query && options.query.scene) {
 			const scene = decodeURIComponent(options.query.scene) // 处理扫小程序码进入的逻辑
@@ -212,6 +212,15 @@ App({
 				data;
 			if (view) {
 				data = view.data;
+				if(view.route === 'packageA/pages/ground/ground'){
+					view.onShareAppMessage = function () {
+						return {
+							title: wx.getStorageSync('clubName'),
+							path: `packageA/pages/ground/ground?tenantId=${tenantId}`
+						};
+					}
+					return;
+				}
 				//这里可以过滤不需要复用的内容
 				if (!data.isOverShare) {
 					data.isOverShare = true;

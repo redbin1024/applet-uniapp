@@ -103,8 +103,8 @@ Page({
     //   console.log("来自右上角转发菜单");
     // }
     return {
-      title: '自定义分享标题',
-      path: 'pages/ground/ground',
+      title: '产品手册',
+      path: 'packageA/pages/ground/ground',
       // 可以添加其他自定义内容，‌如imageUrl等
     };
   }
