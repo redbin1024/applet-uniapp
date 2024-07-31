@@ -1,33 +1,33 @@
+<wxs src="../../../wxs/filter.wxs" module="filter"></wxs>
 <view class="main">
-	<view class="search">
+	<!-- <view class="search">
 		<image src="http://cdn.xiaodingdang1.com/2024/07/18/f1732927a47e40ca9fd138cc594a3043.png" mode="" style="width: 28rpx;height: 28rpx;"/>
 		<input type="text" placeholder="搜索负责人" class="searchInp"/>
-	</view>
-	<view class="list" wx:for="{{[1,2,3,4,5]}}" wx:key="index"> 
+	</view> -->
+	<view class="list" wx:for="{{userPageList}}" wx:key="index"> 
 	 <view class="list1">
-		<image src="http://cdn.xiaodingdang1.com/2024/07/18/f1732927a47e40ca9fd138cc594a3043.png" mode="" style="width: 80rpx;height: 80rpx;border-radius: 100rpx; border: 1rpx solid black;"/>
+		<image src="{{item.avatar}}" mode="" style="width: 80rpx;height: 80rpx;border-radius: 100rpx; border: 1rpx solid black;"/>
 <view class="list3">
 	<view class="list3_1">
-		澜悦湾月子中心销售小王
+		{{item.clubName}}{{filter.rolePermission(item.rolePermission)}}{{item.nickname}}
 	 </view>
 	 <view class="list2">
 		 <view>
-			普通员工
+			{{item.staffPost}}
 		 </view>
 		 <view class="list2_1">
-			已有客资：5条
+			已有客资：{{item.followUpNum}}条
 		 </view>
 	 </view>
 </view>
 		
 	 </view>
-	 <view class="circle">
-		 
+	 <view class="{{circleIndex==index?'activecircle':'circle'}}" bindtap="circle" data-userid="{{item.userId}}" data-index="{{index}}">
 	 </view>
 	</view>
 </view>
 <view class="btn">
-	<view class="btnCofig">
+	<view class="btnCofig" bindtap="cofig" wx:if="{{addShow}}">
 		确定
 	</view>
 </view>

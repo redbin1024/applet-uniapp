@@ -28,9 +28,9 @@
 				<view class="achievement3">
 					新增线索
 				</view>
-				<view class="achievement4">
+				<view class="achievement4" bindtap="add">
 					<view>
-						16
+						{{workResultList.newLead?workResultList.newLead:0}}
 					</view>
 					<image src="http://cdn.xiaodingdang1.com/2024/07/18/cab105d2c43f42458207c35edc40170b.png" mode="" style="width: 8rpx;height: 14rpx;margin-left: 10rpx;"/>
 				</view>
@@ -40,7 +40,7 @@
 					有进展
 				</view>
 				<view class="achievement4">
-						16
+					{{workResultList.total?workResultList.total:0}}
 				</view>
 			</view>
 		</view>
@@ -48,33 +48,33 @@
 		<view class="achievement5">
 			<view class="achievement5_1">
 				<view class="achievement6">
-					新增线索
+					待再次沟通
 				</view>
-				<view class="achievement7">
+				<view class="achievement7"  bindtap="leadClient">
 					<view>
-						16
+						{{workResultList.pendingCommunication?workResultList.pendingCommunication:0}}
 					</view>
 					<image src="http://cdn.xiaodingdang1.com/2024/07/18/cab105d2c43f42458207c35edc40170b.png" mode="" style="width: 8rpx;height: 14rpx;margin-left: 10rpx;"/>
 				</view>
 			</view>
 			<view class="achievement5_2">
 				<view class="achievement6">
-					新增线索
+					有意向
 				</view>
-				<view class="achievement7">
+				<view class="achievement7"  bindtap="leadClient">
 					<view>
-						16
+						{{workResultList.interested?workResultList.interested:0}}
 					</view>
 					<image src="http://cdn.xiaodingdang1.com/2024/07/18/cab105d2c43f42458207c35edc40170b.png" mode="" style="width: 8rpx;height: 14rpx;margin-left: 10rpx;"/>
 				</view>
 			</view>
 			<view class="achievement5_3">
 				<view class="achievement6">
-					新增线索
+					已成交
 				</view>
-				<view class="achievement7">
+				<view class="achievement7"  bindtap="leadClient">
 					<view>
-						16
+						{{workResultList.dealClosed?workResultList.dealClosed:0}}
 					</view>
 					<image src="http://cdn.xiaodingdang1.com/2024/07/18/cab105d2c43f42458207c35edc40170b.png" mode="" style="width: 8rpx;height: 14rpx;margin-left: 10rpx;"/>
 				</view>
@@ -85,13 +85,24 @@
 		<view class="backlogTitle">
 			我的待办
 		</view>
-		<view class="backlog">
+		<view class="backlog" wx:if="{{tabIndex==1}}">
 			<view>
 				待分配
 			</view>
 			<view class="backlog1">
 				<view>
-					16
+					{{countList?countList:0}}
+				</view>
+				<image src="http://cdn.xiaodingdang1.com/2024/07/18/cab105d2c43f42458207c35edc40170b.png" mode="" style="width: 8rpx;height: 14rpx;margin-left: 10rpx;"/>
+			</view>
+		</view>
+		<view class="backlog" wx:if="{{tabIndex==2}}">
+			<view>
+				待跟进
+			</view>
+			<view class="backlog1">
+				<view>
+					{{countList?countList:0}}
 				</view>
 				<image src="http://cdn.xiaodingdang1.com/2024/07/18/cab105d2c43f42458207c35edc40170b.png" mode="" style="width: 8rpx;height: 14rpx;margin-left: 10rpx;"/>
 			</view>
@@ -108,7 +119,7 @@
 					线索客户
 				 </view>
 			 </view>
-			 <view class="tool1">
+			 <view class="tool1" bindtap="clientList">
 				<image src="http://cdn.xiaodingdang1.com/2024/07/18/2e48fbe2d2ae476e8e741444f35303d4.png" mode="" style="width: 100rpx;height: 100rpx;"/>
 				<view class="toolTitle">
 					客户管理
@@ -116,18 +127,18 @@
 			</view>
 		 </view>
 	</view>
-	<view class="thread">
+	<!-- <view class="thread">
 		<view class="thread1">
 			团队全部线索
 		</view>
-		<view class="thread2">
+		<view class="thread2" bindtap="AllThread">
 			<view>
 				全部
 			</view>
 			<image src="http://cdn.xiaodingdang1.com/2024/07/18/cab105d2c43f42458207c35edc40170b.png" mode="" style="width: 8rpx;height: 14rpx;margin-left: 10rpx;"/>
 		</view>
-	</view>
-	<view class="threadLists">
+	</view> -->
+	<!-- <view class="threadLists">
 	<view class="threadList"> 
 		<view class="threadList1"> 
 			<view class="threadList1_1">
@@ -190,7 +201,7 @@
 			</view>
 		</view>
 	</view>
-</view>
+</view> -->
 </view>
 </view>
 </view>

@@ -30,15 +30,28 @@
 	margin-bottom: 20rpx;
 	display: flex;
 	align-items: center;
-	color: #3F85FF;
+	color: #333333;
 	margin-right: 2%;
-	border: 1rpx solid #EBEBEB;
+	border: 1rpx solid #3F6FFF;
+	background: #d4dbf3;
 }
 .tagKb{
 	width: 10%;
 }
 .circle{
 	background-color: #3F85FF;
+	width: 20rpx;
+	height: 20rpx;
+	border-radius: 100rpx;
+}
+.circle1{
+	background-color: #0BBD71;
+	width: 20rpx;
+	height: 20rpx;
+	border-radius: 100rpx;
+}
+.circle2{
+	background-color: #F84343;
 	width: 20rpx;
 	height: 20rpx;
 	border-radius: 100rpx;

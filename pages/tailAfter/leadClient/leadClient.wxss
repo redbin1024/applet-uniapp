@@ -35,6 +35,7 @@
 .list{
 	display: flex;
 	align-items: center;
+	z-index: 9;
 }
 .threadLists {
 	border-radius: 10rpx;
@@ -108,6 +109,7 @@
 .threadList2_3 {
 	margin-left: 10rpx;
 	color: #3F6FFF;
+	z-index: 99;
 }
 
 .threadList3 {
@@ -137,6 +139,7 @@
 .threadList4_3 {
 	color: #777777;
 	font-size: 24rpx;
+	width: 21%;
 }
 
 .threadList4_4 {
@@ -145,15 +148,36 @@
 	color: #3F6FFF;
 	padding: 6rpx 6rpx;
 }
-
+.threadList4_5{
+	display: flex;
+	flex-flow: wrap;
+	margin-top: 20rpx;
+}
+.threadList4_6{
+	width: 80%;
+	color: #777777;
+	font-size: 24rpx;
+}
 .threadList5 {
 	font-size: 24rpx;
 	color: #333333;
 	display: flex;
+	justify-content: space-between;
+	align-items: center;
 }
-
-.threadList5 view {
-	width: 50%;
+.threadList9{
+	font-size: 24rpx;
+	color: #333333;
+	display: flex;
+	justify-content: space-around;
+	align-items: center;
+}
+.followUp{
+	padding: 6rpx 20rpx;
+	border-radius: 6rpx;
+color: #ffffff;
+background:#3F6FFF ;
+font-size: 28rpx;
 }
 
 .threadList6 {
@@ -266,6 +290,7 @@
 	width: 100%;
 	justify-content: space-around;
 	align-items: center;
+	z-index: 999;
 }
 .threadList8_1 {
 	text-align: center;

@@ -43,6 +43,14 @@
 	margin-top: 10rpx;
 }
 /*动态收藏*/
+.tagName{
+	padding:4rpx 16rpx;
+	background: #7E6DFC;
+	border-radius: 2px 2px 2px 2px;
+	color: #ffffff;
+	font-size: 24rpx;
+	margin-left: 10rpx;
+}
 .title1{
 	color: #333333;
 	font-weight: bold;

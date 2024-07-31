@@ -1,7 +1,9 @@
  // pages/motherSpeak/motherSpeak.js
  const axios = require('../../../utils/request.js').default;
  const api = require('../../../config/api.js');
+ const config = require('../../../utils/appConfig');
  const point = require('../../../utils/basePoint.js');
+ const AUTH = require('../../../utils/auth.js')
  Page({
  
    /**
@@ -51,7 +53,7 @@
      
     //  this.setData({
     //   userId:options.userId
-    //  })
+	//  })
     this.arriveUserList()
 
    },
@@ -67,6 +69,7 @@
     * 生命周期函数--监听页面显示
     */
    onShow() {
+	AUTH.checkBindPhone().then(() => { });
          // 获取手机系统信息
          wx.getSystemInfo({
           success: res => {
@@ -204,6 +207,8 @@
            item.moreBtns=false
            item.moreBtn=false
            }
+           var timearr = item.createTime.replace(" ", ":").replace(/\:/g, "-").split("-");
+           item.createTimes=timearr[1]+'/'+timearr[2]+' '+timearr[3]+':'+timearr[4]
          })
     let dtnows=dtnow.concat(data)
 		   left.setData({
@@ -483,4 +488,5 @@
       })
     }
   },
+
  })

@@ -112,8 +112,8 @@
            <view>
              <image src="http://cdn.xiaodingdang1.com/ic_home_%E6%9B%B4%E5%A4%9A_default%403x.png" mode="" style="width: 12rpx;height: 22rpx;"/>
            </view>
-         </view> -->
-         <!-- <view class="next1" bindtap="serverSide">
+         </view>
+         <view class="next1" bindtap="serverSide">
            <view class="next2">
              <image src="http://cdn.xiaodingdang1.com/Group%2048098045%403x.png" mode="" style="width: 40rpx;height: 40rpx;"/>
              <view class="next2_1">
@@ -123,7 +123,7 @@
            <view>
              <image src="http://cdn.xiaodingdang1.com/ic_home_%E6%9B%B4%E5%A4%9A_default%403x.png" mode="" style="width: 12rpx;height: 22rpx;"/>
            </view>
-         </view> -->
+         </view>
             <view class="next1" bindtap="tailAfter">
            <view class="next2">
              <image src="http://cdn.xiaodingdang1.com/Group%2048098045%403x.png" mode="" style="width: 40rpx;height: 40rpx;"/>

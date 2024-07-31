@@ -1,12 +1,15 @@
 // packageA/pages/dynamic/dynamic.js
 const axios = require('../../../utils/request.js').default;
 const api = require('../../../config/api.js');
+const config = require('../../../utils/appConfig');
+const AUTH = require('../../../utils/auth.js')
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
+    listData:'',
     showIndex:'',
     btnIf:false,
     shadowIf:false,
@@ -50,6 +53,7 @@ Page({
    */
   onLoad(options) {
     this.postPage()//分页查询会所动态列表
+    this.homeBrand()
   },
 
   /**
@@ -63,6 +67,7 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
+	AUTH.checkBindPhone().then(() => { });
   },
 
   /**
@@ -346,5 +351,26 @@ Page({
       showInput:false,
       [`postPageList[${this.data.showIndex}].show`]:!this.data.postPageList[this.data.showIndex].show,
     })
-  }
+  },
+  homeBrand(){
+    let left=this
+    axios.get(api.clubInfo).then(res => {
+      if(res.data.code==200){
+        wx.showToast({
+          title: res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+        left.setData({
+          listData:res.data.data
+        })
+      }else{
+        wx.showToast({
+          title: res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+      }
+  })
+  },
 })

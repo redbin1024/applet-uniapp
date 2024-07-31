@@ -1,35 +1,57 @@
 // pages/tailAfter/tag/tag.js
+const axios = require('../../../utils/request.js').default;
+const api = require('../../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
+    addShow:true,
+    tagBatch:'',
+    customerIds:[],
+    customerId:'',
+    tag:'',
      tagList:[
        {
-         name:'全选',
-         check:false
-       },
-       {
         name:'高意向',
-        check:false
       },
       {
         name:'中意向',
-        check:false
       },
       {
         name:'低意向',
-        check:false
       },
-     ]
+     ],
+     tagList1:[
+      {
+       name:'非本人',
+     },
+     {
+       name:'无意愿',
+     },
+     {
+       name:'联系不上',
+     },
+    ]
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+    if(options.tagBatch==1){
+      this.setData({
+        customerId:options.customerId,
+        tagBatch:options.tagBatch
+       })
+    }else{
+      this.setData({
+        customerIds:JSON.parse(options.customerIds),
+        tagBatch:options.tagBatch
+       })
+    }
+  
   },
 
   /**
@@ -82,18 +104,112 @@ Page({
   },
   selTag(e){
     let index=e.currentTarget.dataset.index
-      let tagList= this.data.tagList
-    if(index==0){
-      tagList.forEach(item=>{
-        item.check=!item.check
-      })
-      this.setData({
-        tagList:tagList
-      })
+    let tag=e.currentTarget.dataset.tag
+    this.setData({
+      tag:tag
+    })
+    // if(index==0){
+    //   tagList.forEach(item=>{
+    //     item.check=!item.check
+    //   })
+    //   this.setData({
+    //     tagList:tagList
+    //   })
+    // }else{
+    //   this.setData({
+    //     [`tagList[${index}].check`]:!this.data.tagList[index].check,
+    //   })
+    // }
+  },
+  cofig(){//确定
+    if(this.data.tagBatch==1){
+      if(this.data.tag==''){
+        wx.showToast({
+          title:  "请选择标签",
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+        return
+      }
+      this.changeTag()
     }else{
-      this.setData({
-        [`tagList[${index}].check`]:!this.data.tagList[index].check,
-      })
+      if(this.data.tag==''){
+        wx.showToast({
+          title:  "请选择标签",
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+        return
+      }
+     this.batchChangeTag()
     }
-  }
+  },
+  batchChangeTag(){//批量更改标签
+    wx.showLoading({
+      title: '加载中',
+      })
+		let left=this
+		let data={
+			customerIds:left.data.customerIds,
+			tag:left.data.tag
+    }
+    left.setData({
+      addShow:false
+    })
+		axios.post(api.batchChangeTag,data).then(res => {
+			if(res.data.code==200){
+        wx.showToast({
+          title:  "更改标签成功",
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+        setTimeout(()=>{
+          wx.navigateBack({
+            delta: 1
+          })
+        },2000)
+          wx.hideLoading()
+				}else{
+          left.setData({
+            addShow:true
+          })
+					wx.showToast({
+						title:  res.data.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+  },
+  changeTag(){//更改标签
+    wx.showLoading({
+      title: '加载中',
+      })
+		let left=this
+		let data={
+			customerId:left.data.customerId,
+			tag:left.data.tag
+    }
+		axios.post(api.changeTag,data).then(res => {
+			if(res.data.code==200){
+        wx.showToast({
+          title:  "更改标签成功",
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+        setTimeout(()=>{
+          wx.navigateBack({
+            delta: 1
+          })
+        },2000)
+          wx.hideLoading()
+				}else{
+					wx.showToast({
+						title:  res.data.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+  },
 })

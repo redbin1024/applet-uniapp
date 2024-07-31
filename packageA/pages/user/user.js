@@ -1,5 +1,7 @@
-const axios = require("../../../utils/request.js").default;
-const api = require("../../../config/api.js");
+const axios = require('../../../utils/request.js').default;
+const api = require('../../../config/api.js');
+const config = require('../../../utils/appConfig');
+const AUTH = require('../../../utils/auth.js')
 Page({
   /**
    * 页面的初始数据
@@ -43,7 +45,8 @@ Page({
   /**
    * 生命周期函数--监听页面加载
    */
-  onLoad: function (options) {},
+  onLoad: function(options) {
+  },
 
   /**
    * 生命周期函数--监听页面初次渲染完成
@@ -53,9 +56,10 @@ Page({
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow: function () {
-    this.recordsInfo(); //获取当前登录用户签到信息
-    this.userInfo();
+  onShow: function() {
+	AUTH.checkBindPhone().then(() => { });
+    this.recordsInfo()//获取当前登录用户签到信息
+    this.userInfo()
     this.setData({
       clubName: wx.getStorageSync("clubName"),
     });

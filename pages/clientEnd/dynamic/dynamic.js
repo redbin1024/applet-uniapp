@@ -252,7 +252,6 @@ Page({
         left.setData({
           inputMessage:'',
           showInput: false,
-          showInput:false
         })
         this.getList()
       }else{

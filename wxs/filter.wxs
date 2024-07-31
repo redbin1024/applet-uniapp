@@ -1,0 +1,58 @@
+// 线索阶段
+function operationType(val) {
+  switch (val) {
+    case 'FOLLOW_UP':
+      return '跟进记录'
+    case 'CHANGE_STAGE':
+      return '修改线索阶段'
+    case 'CHANGE_ASSIGNMENT_STATUS':
+      return '修改分配状态'
+    case 'CHANGE_TAG':
+      return '修改标签'
+    default:
+      return ''
+  }
+}
+// 线索阶段
+function leadStage(val) {
+  switch (val) {
+    case 'NEW_LEAD':
+      return '新线索'
+    case 'PENDING_COMMUNICATION':
+      return '待再次沟通'
+    case 'INTERESTED':
+      return '有意向'
+    case 'DEAL_CLOSED':
+      return '已成交'
+    case 'INVALID_LEAD':
+      return '无效线索'
+    case 'SECONDARY_LEAD':
+      return '二次线索'
+    default:
+      return ''
+  }
+}
+//角色
+function rolePermission(val) {
+  switch (val) {
+    case 'USER':
+      return '用户'
+    case 'CUSTOMER':
+      return '客户'
+    case 'STAFF':
+      return '员工'
+    case 'BOSS':
+      return '老板'
+    case 'SALES':
+      return '销售员工'
+    case 'SALES_MANAGER':
+      return '销售主管'
+    default:
+      return ''
+  }
+}
+module.exports = {
+  leadStage:leadStage,
+  rolePermission:rolePermission,
+  operationType:operationType
+}

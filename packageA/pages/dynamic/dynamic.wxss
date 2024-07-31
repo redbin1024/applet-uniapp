@@ -1,8 +1,73 @@
-.mains {}
+.mains {
+
+}
+.content{
+	border-top-left-radius: 20rpx;
+	border-top-right-radius: 20rpx;
+	background: #fff;
+	padding: 30rpx 0;
+}
+.blackChinned{
+	background: rgba(0, 0, 0, 0.3);
+	height: 750rpx;
+}
+.backgroundPicture1{
+	padding: 295rpx 30rpx 78rpx 30rpx;
+}
+.back{
+	display: flex;
+}
+.backTX{
+	width: 110rpx;
+	height: 110rpx;
+}
+
+.backTX image{
+	width: 100%;
+	height: 100%;
+	border-radius: 20rpx;
+}
+.backTitle{
+	color: #fff;
+	font-size: 56rpx;
+	font-weight: bold;
+}
+.backTag{
+	display: flex;
+	margin-top: 20rpx;
+}
+.backTag view{
+	padding: 8rpx 12rpx;
+	border-radius: 10rpx;
+	background: #fff;
+	color: #FF4F61;
+	font-size: 24rpx;
+	font-weight: bold;
+	margin-right: 20rpx;
+}
+.backContent{
+	color: #fff;
+	margin-top:40rpx;
+	font-size: 28rpx;
+	overflow: hidden;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 4;
+}
+
+
+
+
+
+
+
+
+
 
 .dynamicTitle {
 	display: flex;
 	margin: 24rpx 24rpx;
+
 }
 
 .dynamicTitle1 {

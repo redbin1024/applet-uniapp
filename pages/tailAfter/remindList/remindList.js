@@ -1,18 +1,20 @@
 // pages/tailAfter/remindList/remindList.js
+const axios = require('../../../utils/request.js').default;
+const api = require('../../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
-
+    myReminders:[]
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+   this.getMyReminders()
   },
 
   /**
@@ -62,5 +64,21 @@ Page({
    */
   onShareAppMessage() {
 
-  }
+  },
+  getMyReminders(){//获取我的提醒事项
+    let left=this
+   axios.get(api.getMyReminders).then(res => {
+     if(res.data.code==200){
+       left.setData({
+        myReminders:res.data.data
+       })
+     }else{
+       wx.showToast({
+         title: res.data.msg,
+         icon: 'none',
+         duration: 2000//持续的时间
+       })
+     }
+  })
+  },
 })

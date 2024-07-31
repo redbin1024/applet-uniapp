@@ -88,6 +88,7 @@ module.exports = {
   checkinInfo: baseUrl + 'mp/check_in/info',//查询礼品信息
   customerPage: baseUrl + 'mp/feed_post/customer_page',//分页查询所有宝妈和护理人员动态列表 已经排除会所动态
   featuredList: baseUrl + 'mp/feed_post/featured_list',//查询精选动态列表
+  geocodes: baseUrl + 'mp/club/geocodes',//获取地理/逆地理编码
   //客户端
   feedPostAdd: baseUrl + 'mp/feed_post/add',// 动态发布
   feedPostPage: baseUrl + 'mp/feed_post/page',// 查询朋友圈列表
@@ -124,4 +125,23 @@ module.exports = {
 
    lastList: baseUrl + 'mp/user_stats/last_list',// 查询最近访问用户列表
    mList: baseUrl + 'mp/user_stats/m_list',// 根据模块类型查询访问最多、访问最长用户列表
+
+   //客资跟踪
+   getWorkResult: baseUrl + 'mp/customer_track/get_work_result',// 获取个人工作成果
+   getpendingCustomerCount: baseUrl + 'mp/customer_track/get_pending_customer_count',// 获取待跟进客户数量
+   myPage: baseUrl + 'mp/customer_track/my_page',// 分页查询个人客资列表
+   followedUpPage: baseUrl + 'mp/customer_track/followed_up_page',// 分页查询客户列表
+   createCustomer: baseUrl + 'mp/customer_track/create_customer',// 新增客资线索
+   changeStage: baseUrl + 'mp/customer_track/change_stage',// 更改阶段
+   changeTag: baseUrl + 'mp/customer_track/change_tag',// 更改标签
+   createReminder: baseUrl + 'mp/customer_track/create_reminder',// 创建提醒事项
+   customerFollowUp: baseUrl + 'mp/customer_track/customer_follow_up',// 跟进客户
+   getMyReminders: baseUrl + 'mp/customer_track/get_my_reminders',// 获取我的提醒事项
+   operationLogs: baseUrl + 'mp/customer_track/operation_logs',// 分页查询操作记录列表
+   batchChangeTag: baseUrl + 'mp/customer_track/batch_change_tag',// 批量更改标签
+   batchChangeStage: baseUrl + 'mp/customer_track/batch_change_stage',// 批量更改阶段
+   userPage: baseUrl + 'mp/customer_track/user_page',// 分页查询销售员列表
+   assignLead: baseUrl + 'mp/customer_track/assign_lead',// 分配线索
+   batchAssignLead: baseUrl + 'mp/customer_track/batch_assign_lead',// 批量分配线索
+   getAssignmentStats: baseUrl + 'mp/customer_track/getAssignmentStats',// 查询客资分配统计 全部、待分配、已分配
   }

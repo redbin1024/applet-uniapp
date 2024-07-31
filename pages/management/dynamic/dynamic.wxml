@@ -119,6 +119,6 @@
   <button type="primary" class="send_out" style="width: 100rpx;height: 60rpx;line-height: 60rpx;" disabled="{{inputMessage?false:true}}" bindtap="send" >发送</button>
 </view> -->
 <view class="input-section" wx:if="{{showInput}}">
-  <input class='input_input' value="{{inputMessage}}" focus="auto" placeholder="评论" bindinput='bindinput' bindblur="send" confirm-type="send" bindconfirm="sendTextMsg"></input>
+  <input class='input_input' value="{{inputMessage}}" focus="auto" placeholder="评论111" bindinput='bindinput' bindblur="send" confirm-type="send" bindconfirm="sendTextMsg"></input>
 	<button type="primary" class="send_out" style="width: 140rpx;height: 80rpx;line-height: 80rpx;margin-bottom: 5rpx;" disabled="{{inputMessage?false:true}}" bindtap="send">发送</button>
 </view>

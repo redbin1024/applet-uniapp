@@ -1,12 +1,14 @@
 <view class="main">
-	<view class="next">
+	<!-- <view class="next">
 		<view class="headImg" bindtap="next">
 			<image src="http://cdn.xiaodingdang1.com/1/120240201/183e1847-20bc-461e-aecf-444fe898e91f.png" mode="" style="width: 18rpx;height: 34rpx;" />
 		</view>
 		<view class="headTitle">
 			话题详情
 		</view>
-	</view>
+	</view> -->
+	<navigation background="{{bgColor}}" color="{{color}}" title='话题详情' isSowArrow="{{true}}"></navigation>
+	<view class="mainss">
 	<view class="headTitle1">
 		<image src="{{topicInfo.topicPhotos[0]}}" mode="" style="width:130rpx;height: 130rpx;border-radius: 10rpx;" />
 		<view class="headTitle1_1">
@@ -111,6 +113,7 @@
 			</button>
 		</view>
 	</view>
+</view>
 </view>
 
 <view class="blank"></view>

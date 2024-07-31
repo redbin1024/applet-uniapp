@@ -11,6 +11,8 @@ Page({
 	 * 页面的初始数据
 	 */
 	data: {
+		latitude:'',
+		longitude:'',
 		cityIndex: 0,
 		cityList: ['北京', '上海', '广州', '深圳', '成都'],
 		featuredList: [],
@@ -90,80 +92,7 @@ Page({
 		],
 		userInfo: {},
 	},
-	getlogin() {
-		let that = this
-		wx.login({
-			success(res) {
-				console.log("code===", res.code);
-				if (res.code) {
-					//发起网络请求
-					wx.request({
-						url: api.login_wx,
-						method: 'POST',
-						data: {
-							code: res.code,
-							appid: wx.getAccountInfoSync().miniProgram.appId,
-							clientId: '428a8310cd442757ae699df5d894f051',
-							grantType: 'xcx',
-							tenantId: config.clientConfig.tenantId
-						},
-						success: (response) => {
-							if (response.data.code == 202) {
-								wx.setStorageSync('token', response.data.data.access_token)
-								wx.setStorageSync('user', response.data.data)
-								that.clubHome()//查询会所主页信息
-								that.hotList()// 热门话题列表
-								that.communityRecord()//查询宝妈社区动态列表
-								that.postPage()//分页查询会所动态列表
-								that.packagePage()//查询优惠套餐列表
-								that.staffPage()//查询护理团队列表
-								that.mealList()//查询月子餐列表 主页月子餐
-								that.homeBrand()//查询会所品牌介绍
-								that.featuredList()//精选朋友圈动态列表
 
-								// wx.navigateTo({
-								// 	url: '/packageA/pages/login/login?identification=1',
-								// })
-							}
-							if (response.data.code == 200) {
-								wx.setStorageSync('token', response.data.data.access_token)
-								wx.setStorageSync('user', response.data.data)
-								that.clubHome()//查询会所主页信息
-								that.hotList()// 热门话题列表
-								that.communityRecord()//查询宝妈社区动态列表
-								that.postPage()//分页查询会所动态列表
-								that.packagePage()//查询优惠套餐列表
-								that.staffPage()//查询护理团队列表
-								that.mealList()//查询月子餐列表 主页月子餐
-								that.homeBrand()//查询会所品牌介绍
-								that.featuredList()
-								let rolePermission = response.data.data.userInfo.rolePermission
-								// if(rolePermission.indexOf('STAFF')!=-1){
-								// 	wx.navigateTo({
-								// 		url: '/pages/serverSide/dynamic/dynamic',
-								// 	})
-								// }else if(rolePermission.indexOf('BOSS')!=-1){
-								// 	wx.navigateTo({
-								// 		url: '/pages/management/index/index',
-								// 	})
-								// }else if(rolePermission.indexOf('CUSTOMER')!=-1){
-								// 	wx.navigateTo({
-								// 		url: '/pages/clientEnd/dynamic/dynamic',
-								// 	})
-								// }else{
-								// 	wx.switchTab({
-								// 		url: '/packageA/pages/index/index',
-								// 	})
-								// }
-							}
-						}
-					})
-				} else {
-					console.log('登录失败！' + res.errMsg)
-				}
-			}
-		})
-	},
 	/**
 	 * 生命周期函数--监听页面加载
 	 */
@@ -191,9 +120,7 @@ Page({
 		this.setData({
 			cityList: wx.getStorageSync('tenants')
 		})
-
 	},
-
 	/**
 	 * 生命周期函数--监听页面初次渲染完成
 	 */
@@ -207,25 +134,6 @@ Page({
 	onShow: function () {
 		this.setData({
 			clubName: wx.getStorageSync('clubName')
-		})
-		// this.getlogin()
-
-		wx.getLocation({
-			success: res => {
-				console.log('11111111111111');
-				console.log("位置信息：" + res.latitude);
-				this.setData({
-					myLoacltion: res,
-					startPoint: {
-						name: "我的位置",
-						latitude: res.latitude,
-						longitude: res.longitude
-					},
-
-				})
-
-			},
-
 		})
 	},
 
@@ -332,14 +240,14 @@ Page({
 		}
 		axios.get(api.packagePage, data).then(res => {
 			if (res.data.code == 200) {
-				let data=res.data.rows
-				data.forEach((item)=>{
-					let packagePrice1=item.packagePrice.slice(0,1)
-					let packagePrice2=item.packagePrice.slice(2,10)
-					item.packagePrices=packagePrice1+'*'+packagePrice2
+				let data = res.data.rows
+				data.forEach((item) => {
+					let packagePrice1 = item.packagePrice.slice(0, 1)
+					let packagePrice2 = item.packagePrice.slice(2, 10)
+					item.packagePrices = packagePrice1 + '*' + packagePrice2
 				})
 				left.setData({
-					packagePageList:data,
+					packagePageList: data,
 				})
 			} else {
 				wx.showToast({
@@ -358,16 +266,16 @@ Page({
 		}
 		axios.get(api.postPage, data).then(res => {
 			if (res.data.code == 200) {
-				let data=res.data.rows
-				data.forEach(item=>{
-					if(item.content.length>115){
-						item.packUpShow=false
-						item.moreBtns=true
-						item.moreBtn=true
-					}else{
-					item.packUpShow=false
-					item.moreBtns=false
-					item.moreBtn=false
+				let data = res.data.rows
+				data.forEach(item => {
+					if (item.content.length > 115) {
+						item.packUpShow = false
+						item.moreBtns = true
+						item.moreBtn = true
+					} else {
+						item.packUpShow = false
+						item.moreBtns = false
+						item.moreBtn = false
 					}
 				})
 				left.setData({
@@ -417,6 +325,27 @@ Page({
 			}
 		})
 	},
+	geocodes(address) {// 获取地理/逆地理编码
+		let left = this
+		let data = {
+			address:address
+		}
+		axios.get(api.geocodes, data).then(res => {
+			if (res.data.code == 200) {
+				let location=res.data.data.location.split(',')
+				left.setData({
+					latitude: location[1],
+				  longitude: location[0],
+				})
+			} else {
+				wx.showToast({
+					title: res.data.msg,
+					icon: 'none',
+					duration: 2000//持续的时间
+				})
+			}
+		})
+	},
 	clubHome() {//查询会所主页信息
 		let left = this
 		axios.get(api.clubInfo).then(res => {
@@ -448,6 +377,8 @@ Page({
 					clubHomeList: res.data.data,
 					backgroundArr: list
 				})
+				let address=res.data.data.locationCity?res.data.data.locationCity:''+res.data.data.locationAddress?res.data.data.locationAddress:''
+				left.geocodes(address)
 			} else {
 				wx.showToast({
 					title: res.data.msg,
@@ -476,7 +407,106 @@ Page({
 			current: current
 		})
 	},
-	maternitySuite() { //月子套房
+	sumBindTap(e){
+		let type=e.currentTarget.dataset.type
+	  const hasBindPhone = wx.getStorageSync('hasBindPhone')
+  if (!hasBindPhone) {
+    wx.navigateTo({
+      url: '/packageA/pages/login/login?identification=1',
+		})
+		return
+  }
+								if(type==1){//月子套房
+									wx.navigateTo({
+										url: '/pages/newRoomList/newRoomList?currentIndex=1',
+									})
+									wx.requestSubscribeMessage({
+										tmplIds: ['IOn9fTPeoURr_o8AfB70jHQcbWr8SAn3MI1v_thi-dY'],
+										success(res) {
+							
+										},
+										fail(res) {
+											console.log(res)
+										}
+									});
+								}else if (type==2) {//月子膳食
+									wx.navigateTo({
+										url: '/pages/newMonthlyDiet/newMonthlyDiet',
+									})
+								}else if(type==3){///护理团队
+									wx.navigateTo({
+										url: '/pages/nurseryTeam/nurseryTeam',
+									})
+								}else if (type==4) {//产后康复
+									wx.navigateTo({
+										url: '/pages/newPostpartum/newPostpartum',
+									})
+								}else if(type==5){//会所设施
+									wx.navigateTo({
+										url: '/pages/newClubhouseFacilities/newClubhouseFacilities',
+									})
+								}else if (type==6) {//移动月嫂
+									wx.navigateTo({
+										url: '/pages/newMobileMatronList/newMobileMatronList',
+									})
+								}else if (type==7) {//宝妈社区更多
+									wx.navigateTo({
+										url: '/packageA/pages/motherSpeak/motherSpeak',
+									})
+								}else if(type==8){//热门话题
+									wx.navigateTo({
+										url: '/pages/topic/topic',
+									})
+								}else if(type==9){//商家动态
+									wx.switchTab({
+										url: '/packageA/pages/dynamic/dynamic',
+									})
+								}else if(type==10){//优惠套餐更多
+									wx.navigateTo({
+										url: '/pages/newRoomList/newRoomList?currentIndex=2',
+									})
+								}else if (type==11) {//优惠套餐详情
+									let packageId = e.currentTarget.dataset.packageid
+									wx.navigateTo({
+										url: '/pages/newPackageDetails/newPackageDetails?packageId=' + packageId,
+									})
+								}else if (type==12) {//护理团队详情
+									let staffId = e.currentTarget.dataset.staffid
+									wx.navigateTo({
+										url: '/pages/nurseryTeamDetails/nurseryTeamDetails?staffId=' + staffId,
+									})
+								}else if(type==13){//月子膳食
+									wx.navigateTo({
+										url: '/pages/newMonthlyDiet/newMonthlyDiet',
+									})
+								}else if(type==14){//品牌介绍
+									wx.navigateTo({
+										url: '/pages/introduction/introduction',
+									})
+								}else if(type==15){
+									wx.navigateTo({
+										url: '/packageA/pages/motherSpeak/motherSpeak',
+									})
+								}else if(type==16){
+									let topicId = e.currentTarget.dataset.topicid
+									wx.navigateTo({
+										url: '/pages/topicDetails/topicDetails?topicId=' + topicId,
+									})
+								}else if(type==17){//签到
+									wx.navigateTo({
+										url: '/pages/signIn/signIn',
+									})
+								}else if(type==18){
+									let clubActivities = e.currentTarget.dataset.clubactivities
+									wx.navigateTo({
+										url: '/pages/activityDetails/activityDetails?clubActivities=' + JSON.stringify(clubActivities),
+									})
+								}
+				
+		
+	},
+	maternitySuite(e) { //月子套房
+		
 		// wx.navigateTo({
 		// 	url: '/pages/maternitySuite/maternitySuite',
 		// })
@@ -486,7 +516,15 @@ Page({
 		wx.navigateTo({
 			url: '/pages/newRoomList/newRoomList?currentIndex=1',
 		})
+		wx.requestSubscribeMessage({
+			tmplIds: ['IOn9fTPeoURr_o8AfB70jHQcbWr8SAn3MI1v_thi-dY'],
+			success(res) {
 
+			},
+			fail(res) {
+				console.log(res)
+			}
+		});
 	},
 	monthlyDiet() { //月子膳食
 		// wx.navigateTo({
@@ -669,15 +707,6 @@ Page({
 		})
 	},
 
-	/**
-	 * 用户手机号
-	 * @param {Object} e
-	 */
-	getPhoneNumber(e) {
-		console.log(e.detail.code)  // 动态令牌
-		console.log(e.detail.errMsg) // 回调信息（成功失败都会返回）
-		console.log(e.detail.errno)  // 错误码（失败时返回）
-	},
 	log(e) {
 		console.log('打印', e);  //e为子组件传递回来的参数
 	},
@@ -762,7 +791,7 @@ Page({
 	bindPickerChange: function (e) {
 		let tenantId = this.data.cityList[e.detail.value].tenantId;
 		const currentTenant = wx.getStorageSync('tenantId');
-		if(currentTenant === tenantId){
+		if (currentTenant === tenantId) {
 			return;
 		}
 		// this.setData({
@@ -770,7 +799,7 @@ Page({
 		// })
 		wx.showLoading({
 			title: '正在切换商户...',
-		  })
+		})
 		AUTH.loginOut();
 		wx.setStorageSync('tenantId', tenantId);
 		AUTH.authorize().then(res => {
@@ -785,25 +814,64 @@ Page({
 				title: '提示',
 				content: '商户切换成功，请手动点击右上角重新载入小程序以获取最新的商户数据',
 				success(res) {
-				  if (res.confirm) {
+					if (res.confirm) {
 
-				  } else if (res.cancel) { }
+					} else if (res.cancel) { }
 				}
-			  })
+			})
 		}).catch(e => {
 			console.error(e)
 		});
 	},
-	packUp(e){//收起全文
-    this.setData({
-      'postPageList.packUpShow':!this.data.postPageList.packUpShow,
-      'postPageList.moreBtns':!this.data.postPageList.moreBtns
-    })
-	},
-	activityDetails(e){
-		let clubActivities=e.currentTarget.dataset.clubactivities
-		wx.navigateTo({
-			url: '/pages/activityDetails/activityDetails?clubActivities='+JSON.stringify(clubActivities),
+	packUp(e) {//收起全文
+		this.setData({
+			'postPageList.packUpShow': !this.data.postPageList.packUpShow,
+			'postPageList.moreBtns': !this.data.postPageList.moreBtns
 		})
-	}
+	},
+	activityDetails(e) {
+		let clubActivities = e.currentTarget.dataset.clubactivities
+		wx.navigateTo({
+			url: '/pages/activityDetails/activityDetails?clubActivities=' + JSON.stringify(clubActivities),
+		})
+	},
+	controltap(){
+		let left=this
+		  wx.getLocation({
+			  //定位类型 wgs84, gcj02
+			  type: 'gcj02',
+			  success: function(res) {
+				wx.openLocation({
+				  //当前经纬度
+				  latitude: Number(left.data.latitude),
+				  longitude: Number(left.data.longitude),
+				  //缩放级别默认28
+				  scale: 28,
+				  //位置名
+				  name: left.data.clubHomeList.locationCity,
+				  //详细地址
+				  address: left.data.clubHomeList.locationAddress,
+				  //成功打印信息
+				  success: function(res) {
+					console.log(res)
+				  },
+				  //失败打印信息
+				  fail: function(err) {
+					console.log(err)
+				  },
+				  //完成打印信息
+				  complete: function(info){
+					console.log(info)
+				  },
+				})
+		 
+			  },
+			  fail: function(err) {
+				console.log(err)
+			  },
+			  complete: function(info) {
+				console.log(info)
+			  },
+			})
+		  },
 })

@@ -5,7 +5,7 @@
 				月份选择
 			</view>
 			<view class="section">
-				<picker mode="date" value="{{date}}" start="2015-09-01" end="2017-09-01" bindchange="bindDateChange">
+				<picker mode="date" value="{{date}}" start="09-01" end="09-01" bindchange="bindDateChange">
 					<view class="picker">
 					  {{date?date:'请选择月份'}}
 					</view>
@@ -28,11 +28,11 @@
 		</view>
 	</view>
 	<view class="remark">
-		<textarea value="{{remark}}" placeholder="请填写备注" class="textarea"/>
+		<textarea value="{{description}}" bindinput="bindinput" placeholder="请填写备注" class="textarea"/>
 	</view>
 </view>
 <view class="btn">
-	<view class="btnCofig">
+	<view class="btnCofig" bindtap="cofig">
 		确定
 	</view>
 </view>

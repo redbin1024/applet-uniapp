@@ -6,7 +6,7 @@
 					{{userList.nickname}}/普通员工
 				</view>
 				<view class="time">
-					{{clubName}}
+					{{userList.clubName}}
 				</view>
 			</view>
 			<image src="{{userList.avatar}}" mode="" style="width: 110rpx;height: 110rpx;border-radius: 100rpx;" />
@@ -15,30 +15,30 @@
 			<view class="status1">
 				<view>
 					<view class="figure">
-						{{roomStatus.processed}}
+						{{workResult.newLead?workResult.newLead:0}}
 					</view>
 					<view class="statusName">
-						待处理
+						新增线索
 					</view>
 				</view>
 			</view>
 			<view class="status1">
 				<view>
 					<view class="figure" >
-						{{roomStatus.processedIng}}
+						{{workResult.total?workResult.total:0}}
 					</view>
 					<view class="statusName">
-						处理中
+						有进展
 					</view>
 				</view>
 			</view>
 			<view class="status1">
 				<view>
 					<view class="figure" >
-						{{roomStatus.processedNot}}
+						{{workResult.pendingCommunication?workResult.pendingCommunication:0}}
 					</view>
 					<view class="statusName">
-						已处理
+						待跟进
 					</view>
 				</view>
 			</view>
@@ -55,13 +55,13 @@
 						<image src="http://cdn.xiaodingdang1.com/Iconly%EF%BC%8FLight%EF%BC%8FArrow%20-%20Right%202%403x.png" mode="" style="width: 30rpx;height: 30rpx;"/>
 					</view>
 			</view>
-			<view wx:for="{{[1,2,3]}}" wx:key="index">
+			<view wx:for="{{myReminders}}" wx:key="index" wx:if="{{index<=5}}">
 			<view class="next3">
 				<view class="dot">
 				</view>
 				<image src="http://cdn.xiaodingdang1.com/2024/07/18/394d9431de3d48b89988aab0eb44cedd.png" mode="" style="width: 30rpx;height: 30rpx;margin: 20rpx 10rpx;"/>
  				<view>
-					2024年12月21日21:31（与李女士沟通）
+					{{item.reminderDate}}（{{item.description}}）
 				</view>
 			</view>
 			<view class="fgxs">

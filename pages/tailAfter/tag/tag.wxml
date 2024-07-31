@@ -1,12 +1,26 @@
 <view class="main">
 	<view class="tagTitle">
-		常用标签（3）
+		常用标签（{{tagList.length}}）
 	</view>
 	<view class="tag">
-		<view wx:for="{{tagList}}" wx:key="index" class="{{item.check?'tagActive':'tagList'}}" bindtap="selTag" data-index="{{index}}">
+		<view wx:for="{{tagList}}" wx:key="index" class="{{tag==item.name?'tagActive':'tagList'}}" bindtap="selTag" data-index="{{index}}" data-tag="{{item.name}}">
 			<view class="tagKb">
 			</view>
-			<view class="circle" wx:if="{{index!=0}}">
+			<view class="{{index==0?'circle':index==1?'circle1':'circle2'}}">
+			</view>
+			<view class="tagName">
+				{{item.name}}
+			</view>
+		</view>
+	</view>
+	<view class="tagTitle">
+		无效（{{tagList1.length}}）
+	</view>
+	<view class="tag">
+		<view wx:for="{{tagList1}}" wx:key="index" class="{{tag==item.name?'tagActive':'tagList'}}" bindtap="selTag" data-index="{{index}}" data-tag="{{item.name}}">
+			<view class="tagKb">
+			</view>
+			<view class="{{index==0?'circle':index==1?'circle1':'circle2'}}">
 			</view>
 			<view class="tagName">
 				{{item.name}}
@@ -15,7 +29,7 @@
 	</view>
 </view>
 <view class="btn">
-	<view class="btnCofig">
+	<view class="btnCofig" bindtap="cofig" wx:if="{{addShow}}">
 		确定
 	</view>
 </view>
