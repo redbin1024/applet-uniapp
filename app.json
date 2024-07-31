@@ -107,7 +107,10 @@
     "pages/tailAfter/tag/tag",
     "pages/tailAfter/remind/remind",
     "pages/tailAfter/remindList/remindList",
-    "pages/tailAfter/allocation/allocation"
+    "pages/tailAfter/allocation/allocation",
+    "pages/babyInvitation/babyInvitation",
+    "pages/invitationMake/Alice/Alice",
+    "pages/ground/ground"
   ],
   "window": {
     "backgroundTextStyle": "light",

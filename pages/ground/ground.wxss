@@ -1,0 +1,59 @@
+.list_content {
+    width: 100vw;
+    /* height: 100vh; */
+      position: relative;
+      background-position: 0 0, 200px 0, 400px 0;
+      background-size: auto
+  }
+  .content {
+    width: 100%;
+    height: auto;
+    background-repeat: no-repeat;
+      background-position: 0 0, 200px 0, 400px 0; 
+      display: flex;
+      justify-content: center;
+  }
+  .videoClass{
+      margin: 10rpx;
+      width: 743rpx;
+      height: 442rpx;
+  }
+  .img{
+    display: block;
+      width: 100%;
+    object-fit: cover;
+  }
+  .groundImg0{
+      height: 774rpx;
+  }
+  .groundImg2{
+      height: 380rpx;
+  }
+  .groundImg3{
+      height: 995rpx;
+  }
+  .groundImg4{
+      height: 810rpx;
+  }
+  .groundImg5{
+      height: 1210rpx;
+  }
+  .groundImg6{
+      height: 2092rpx;
+  }
+  .groundImg7{
+      height: 1103rpx;
+  }
+  .groundImg8{
+      height: 978rpx;
+  }
+  
+  .groundImg9{
+      height: 1496rpx;
+  }
+  .groundImg10{
+      height: 2138rpx;
+  }
+  .groundImg11{
+      height: 2456rpx;
+  }

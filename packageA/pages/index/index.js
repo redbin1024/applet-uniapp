@@ -522,6 +522,11 @@ Page({
 		})
 
 	},
+	postInvitation(){ //宝宝请帖
+		// wx.navigateTo({
+		// 	url: '/pages/babyInvitation/babyInvitation',
+		// })
+	},
 	clubFacility() { //会所设施
 		// wx.navigateTo({
 		// 	url: '/pages/clubFacility/clubFacility',

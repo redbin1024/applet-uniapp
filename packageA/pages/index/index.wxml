@@ -59,7 +59,7 @@
 				</view>
 			</view>
 			<view class="headTab">
-				<view class="headTab1">
+				<view class="headTab1" bindtap="postInvitation">
 					<view class="tabImg">
 						<image src="http://cdn.xiaodingdang1.com/2024/07/05/169611673988493f9f4bcbaa1a8a0893.png">
 						</image>
