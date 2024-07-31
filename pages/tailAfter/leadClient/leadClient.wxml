@@ -34,7 +34,7 @@
 					<view class="threadList2_2">
 						{{item.address}}
 					</view>
-					<view class="threadList2_3" bindtap="copy" data-copy="{{item.tel}}">
+					<view class="threadList2_3" catchtap="copy" data-copy="{{item.tel}}">
 						复制
 					</view>
 				</view>

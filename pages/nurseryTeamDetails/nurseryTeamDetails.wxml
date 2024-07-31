@@ -50,8 +50,11 @@
 									<view class="head1_3">{{item.staffPost}}</view>
 								</view>
 							</view>
+							<!-- <view class="discuss1_4">
+								{{item.clubName}}
+							</view> -->
 							<view class="discuss1_4">
-								{{item.clubName}}111
+								{{item.createTimes}}
 							</view>
 						</view>
 					</view>

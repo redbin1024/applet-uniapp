@@ -456,6 +456,7 @@ Page({
     })
   },
   log(e){
+    console.log(e);
     let customerId=e.currentTarget.dataset.customerid
     wx.navigateTo({
       url: '/pages/tailAfter/operationLog/operationLog?customerId='+customerId,

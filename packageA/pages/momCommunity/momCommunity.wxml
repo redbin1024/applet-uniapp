@@ -57,8 +57,11 @@
 							<view class="tagName" wx:if="{{item.type=='CLUB'}}">会所 </view>
 
 						</view>
-						<view class="mother1Text1">
+						<!-- <view class="mother1Text1">
 							{{item.clubName}}
+						</view> -->
+						<view class="mother1Text1">
+							{{item.createTimes}}
 						</view>
 					</view>
 

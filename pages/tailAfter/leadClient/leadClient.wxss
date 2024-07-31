@@ -100,7 +100,6 @@
 	display: flex;
 	font-size: 24rpx;
 	margin-top: 20rpx;
-	position: relative;
 }
 
 .threadList2_2 {
@@ -110,9 +109,7 @@
 .threadList2_3 {
 	margin-left: 10rpx;
 	color: #3F6FFF;
-	position: absolute;
-	right: 20rpx;
-	z-index: 999;
+	z-index: 99;
 }
 
 .threadList3 {
@@ -293,6 +290,7 @@ font-size: 28rpx;
 	width: 100%;
 	justify-content: space-around;
 	align-items: center;
+	z-index: 999;
 }
 .threadList8_1 {
 	text-align: center;

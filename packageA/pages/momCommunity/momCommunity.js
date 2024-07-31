@@ -207,6 +207,8 @@
            item.moreBtns=false
            item.moreBtn=false
            }
+           var timearr = item.createTime.replace(" ", ":").replace(/\:/g, "-").split("-");
+           item.createTimes=timearr[1]+'/'+timearr[2]+' '+timearr[3]+':'+timearr[4]
          })
     let dtnows=dtnow.concat(data)
 		   left.setData({

@@ -15,7 +15,7 @@
 				<view class="next2">
 					<image src="http://cdn.xiaodingdang1.com/%E8%AF%84%E5%88%86%20%281%29%201%403x.png" alt="" style="width: 56rpx;height: 56rpx;"/>
 					<view class="nextTitle">
-						我的评价
+						我的投诉
 					</view>
 				</view>
 				<image src="http://cdn.xiaodingdang1.com/Iconly%EF%BC%8FLight%EF%BC%8FArrow%20-%20Right%202%403x.png" alt="" style="width: 40rpx;height: 40rpx;"/>
@@ -24,7 +24,7 @@
 				<view class="next2">
 					<image src="http://cdn.xiaodingdang1.com/2024/05/14/540fad0cb78040aa81e74dea9ee3564fpng" alt="" style="width: 56rpx;height: 56rpx;"/>
 					<view class="nextTitle">
-						历史评价
+						历史投诉
 					</view>
 				</view>
 				<image src="http://cdn.xiaodingdang1.com/Iconly%EF%BC%8FLight%EF%BC%8FArrow%20-%20Right%202%403x.png" alt="" style="width: 40rpx;height: 40rpx;"/>

@@ -188,7 +188,7 @@ Page({
 		let left=this
 		let data={
 			customerId:left.data.customerId,
-			stageStatus:left.data.tag
+			tag:left.data.tag
     }
 		axios.post(api.changeTag,data).then(res => {
 			if(res.data.code==200){
