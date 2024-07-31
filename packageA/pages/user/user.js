@@ -126,7 +126,7 @@ Page({
   },
   onJump() {
     wx.navigateTo({
-      url: "/pages/ground/ground",
+      url: "/packageA/pages/ground/ground",
     });
   },
   clientEnd() {

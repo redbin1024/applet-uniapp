@@ -110,10 +110,10 @@
     "pages/tailAfter/allocation/allocation",
     "pages/babyInvitation/babyInvitation",
     "pages/invitationMake/Alice/Alice",
-    "pages/ground/ground",
     "pages/tailAfter/followUp/followUp",
     "pages/tailAfter/operationLog/operationLog",
-    "components/popUp/popUp"
+    "components/popUp/popUp",
+    "packageA/pages/ground/ground"
   ],
   "window": {
     "backgroundTextStyle": "light",
