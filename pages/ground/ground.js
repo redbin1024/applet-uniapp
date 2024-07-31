@@ -7,7 +7,7 @@ Page({
     list: [
       {
         type: "img",
-        src: "./image/电子手册01_01.png",
+        src: "http://cdn.xiaodingdang1.com/2024/07/31/8b7e91d14ac1481db509e149ebd29d93.png",
       },
       {
         type: "video",
@@ -16,43 +16,43 @@ Page({
     
       {
         type: "img",
-        src: "./image/电子手册01_03.png",
+        src: "http://cdn.xiaodingdang1.com/2024/07/31/cbd21237753048f8a6baef1a8ce705a5.png",
       },
       {
         type: "img",
-        src: "./image/电子手册01_04.png",
+        src: "http://cdn.xiaodingdang1.com/2024/07/31/0f927a4ab1b2499cbf65d35f244d6776.png",
       },
       {
         type: "img",
-        src: "./image/电子手册01_05.png",
+        src: "http://cdn.xiaodingdang1.com/2024/07/31/94b179128f004a5bba7b30130d44aaf0.png",
       },
       {
         type: "img",
-        src: "./image/电子手册01_06.png",
+        src: "http://cdn.xiaodingdang1.com/2024/07/31/3630b7f7f5624defaf2da64b054bad71.png",
       },
       {
         type: "img",
-        src: "./image/电子手册01_07.png",
+        src: "http://cdn.xiaodingdang1.com/2024/07/31/e554eb790f5445f38ee85991ad234c74.png",
       },
       {
         type: "img",
-        src: "./image/电子手册01_08.png",
+        src: "http://cdn.xiaodingdang1.com/2024/07/31/b1e8a943c7b54515b5896e168d8bafab.png",
       },
       {
         type: "img",
-        src: "./image/电子手册01_09.png",
+        src: "http://cdn.xiaodingdang1.com/2024/07/31/f5ee1b4b56f74334b215b5e1dbb922a8.png",
       },
       {
         type: "img",
-        src: "./image/电子手册01_10.png",
+        src: "http://cdn.xiaodingdang1.com/2024/07/31/2429095062904acd9287460fcb852937.png",
       },
       {
         type: "img",
-        src: "./image/电子手册01_11.png",
+        src: "http://cdn.xiaodingdang1.com/2024/07/31/91a5a0beccfd45cca03131e470240915.png",
       },
       {
         type: "img",
-        src: "./image/电子手册01_12.png",
+        src: "http://cdn.xiaodingdang1.com/2024/07/31/d21b6bbac40048399e6a6c93a30629d0.png",
       },
     ],
   },
@@ -95,5 +95,18 @@ Page({
   /**
    * 用户点击右上角分享
    */
-  onShareAppMessage() {},
+  onShareAppMessage: function (res) {
+    // if (res.from === 'button') {
+    //   console.log("来自页面内转发按钮");
+    //   console.log(res.target);
+    // } else {
+    //   console.log("来自右上角转发菜单");
+    // }
+    return {
+      title: '自定义分享标题',
+      path: 'pages/ground/ground',
+      // 可以添加其他自定义内容，‌如imageUrl等
+    };
+  }
+  
 });
