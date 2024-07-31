@@ -112,7 +112,8 @@
     "pages/invitationMake/Alice/Alice",
     "pages/ground/ground",
     "pages/tailAfter/followUp/followUp",
-    "pages/tailAfter/operationLog/operationLog"
+    "pages/tailAfter/operationLog/operationLog",
+    "components/popUp/popUp"
   ],
   "window": {
     "backgroundTextStyle": "light",

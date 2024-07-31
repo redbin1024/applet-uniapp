@@ -85,7 +85,7 @@
 		<view class="backlogTitle">
 			我的待办
 		</view>
-		<view class="backlog" wx:if="{{tabIndex==1}}">
+		<view class="backlog" wx:if="{{tabIndex==1}}" bindtap="leadClient">
 			<view>
 				待分配
 			</view>
@@ -96,7 +96,7 @@
 				<image src="http://cdn.xiaodingdang1.com/2024/07/18/cab105d2c43f42458207c35edc40170b.png" mode="" style="width: 8rpx;height: 14rpx;margin-left: 10rpx;"/>
 			</view>
 		</view>
-		<view class="backlog" wx:if="{{tabIndex==2}}">
+		<view class="backlog" wx:if="{{tabIndex==2}}" bindtap="leadClient">
 			<view>
 				待跟进
 			</view>
