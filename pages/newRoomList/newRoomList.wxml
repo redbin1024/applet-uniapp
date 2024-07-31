@@ -214,7 +214,7 @@
 			</view>
 		</view>
 		<view class="newRoomListTitle">
-			月子套房
+			月子套餐
 		</view>
 		<view class="newRoomList1_5" bindtap="roomNext" wx:for="{{pageList}}" wx:key="index" data-suiteid="{{item.suiteId}}">
 

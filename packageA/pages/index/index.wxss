@@ -1,7 +1,6 @@
 .prosonal {
   background-size: 100% 478rpx;
 }
-
 .site {
   font-size: 24rpx;
   color: #FFFFFF;

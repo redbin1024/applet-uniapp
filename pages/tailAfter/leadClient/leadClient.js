@@ -203,6 +203,9 @@ Page({
     })
   },
   selPop(e){
+    this.setData({
+      pageNum:1
+    })
     let index=e.currentTarget.dataset.index
     let code=e.currentTarget.dataset.code
     this.setData({
@@ -233,6 +236,9 @@ Page({
     }
   },
   tag(e){//打标签
+    this.setData({
+      pageNum:1
+    })
     let customerId=e.currentTarget.dataset.customerid
     let tagBatch=e.currentTarget.dataset.tagbatch
     if(tagBatch==1){
@@ -451,19 +457,24 @@ Page({
 		})
   },
   followUp(e){//写跟进
+    this.setData({
+      pageNum:1
+    })
     let customerId=e.currentTarget.dataset.customerid
     wx.navigateTo({
       url: '/pages/tailAfter/followUp/followUp?customerId='+customerId,
     })
   },
   log(e){
-    console.log(e);
     let customerId=e.currentTarget.dataset.customerid
     wx.navigateTo({
       url: '/pages/tailAfter/operationLog/operationLog?customerId='+customerId,
     })
   },
   allocation(e){//分配线索
+    this.setData({
+      pageNum:1
+    })
     let tagbatch=e.currentTarget.dataset.tagbatch
     if(tagbatch==1){
       let customerId=e.currentTarget.dataset.customerid

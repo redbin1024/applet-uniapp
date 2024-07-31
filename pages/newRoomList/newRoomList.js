@@ -14,10 +14,10 @@ Page({
     currentIndex:1,
     tabList:[
       {
-        name:'房间'
+        name:'单间'
       },
       {
-        name:'套餐'
+        name:'套房'
       }
     ],
   },

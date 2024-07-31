@@ -44,7 +44,7 @@
 		<view class="balance-block">
 			<view class="headmenuright1">
 				<view class="headmenulefts" bindtap="sumBindTap" data-type="1">
-					<image src="http://cdn.xiaodingdang1.com/1/120240115/4640382f-1b61-437a-9c40-e47393b75a4f.png"
+					<image src="http://cdn.xiaodingdang1.com/2024/07/31/4cb5342fcd1f4fd9a908016aa9fb9f01.png"
 						mode="" />
 				</view>
 				<view>
@@ -94,12 +94,19 @@
 					</view>
 					<view class="tabText">孕期助手</view>
 				</view> -->
-					<view class="headTab1" >
+					<!-- <view class="headTab1" >
 					<view class="tabImg">
 						<image src="http://cdn.xiaodingdang1.com/1/120240116/effe8fd7-da93-4ec8-a52e-c5a5a5edd8d7.png">
 						</image>
 					</view>
 					<view class="tabText">宝妈评价</view>
+				</view> -->
+				<view class="headTab1"  bindtap="sumBindTap" data-type="14">
+					<view class="tabImg">
+						<image src="http://cdn.xiaodingdang1.com/2024/07/31/70c3e33ce76841dc88fd831dd18e7fed.png">
+						</image>
+					</view>
+					<view class="tabText">品牌介绍</view>
 				</view>
 				<!-- <view class="headTab1">
 					<view class="tabImg">
