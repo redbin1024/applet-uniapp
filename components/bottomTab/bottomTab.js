@@ -18,12 +18,12 @@ Component({
         selectedIconPath: "http://cdn.xiaodingdang1.com/2024/07/18/f5618f0e43c749c0a51e69711cc72c4a.png",
         text: "数据跟踪"
       },
-      {
-        pagePath: "/pages/tailAfter/dataAnalysis/dataAnalysis",
-        iconPath: "http://cdn.xiaodingdang1.com/2024/07/18/e74a2ac9c74b434c967bef2eb28e99ca.png",
-        selectedIconPath: "http://cdn.xiaodingdang1.com/%E6%B8%85%E5%8D%95_%E4%BF%A1%E6%81%AF_%E8%AE%BE%E5%A4%87%E5%9F%BA%E7%A1%80%E4%BF%A1%E6%81%AF_%E5%B7%A5%E5%8D%95%E4%BF%A1%E6%81%AF%201%403x.png",
-        text: "数据分析"
-      },
+      // {
+      //   pagePath: "/pages/tailAfter/dataAnalysis/dataAnalysis",
+      //   iconPath: "http://cdn.xiaodingdang1.com/2024/07/18/e74a2ac9c74b434c967bef2eb28e99ca.png",
+      //   selectedIconPath: "http://cdn.xiaodingdang1.com/%E6%B8%85%E5%8D%95_%E4%BF%A1%E6%81%AF_%E8%AE%BE%E5%A4%87%E5%9F%BA%E7%A1%80%E4%BF%A1%E6%81%AF_%E5%B7%A5%E5%8D%95%E4%BF%A1%E6%81%AF%201%403x.png",
+      //   text: "数据分析"
+      // },
       {
         pagePath: "/pages/tailAfter/my/my",
         iconPath: "http://cdn.xiaodingdang1.com/2024/07/18/b1b260c0f21748b284bb108422dee2cd.png",

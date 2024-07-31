@@ -60,7 +60,7 @@
 				<view class="dot">
 				</view>
 				<image src="http://cdn.xiaodingdang1.com/2024/07/18/394d9431de3d48b89988aab0eb44cedd.png" mode="" style="width: 30rpx;height: 30rpx;margin: 20rpx 10rpx;"/>
- 				<view>
+ 				<view style="width: 100%;">
 					{{item.reminderDate}}（{{item.description}}）
 				</view>
 			</view>
