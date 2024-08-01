@@ -4,15 +4,15 @@ const config = require('../../../utils/appConfig');
 const app = getApp();
 const AUTH = require('../../../utils/auth.js')
 const defaultAvatarUrl =
-	'https://mmbiz.qpic.cn/mmbiz/icTdbqWNOwNRna42FI242Lcia07jQodd2FJGIYQfG0LAJGFxM4FbnQP6yfMxBgJ0F3YRqJCJ1aPAK2dQagdusBZg/0'
+	'https://mmbiz.qpic.cn/mmbiz/icTdbqWNOwNRna42FI242Lcia07jQodd2FJGIYQfG0LAJGFxM4FbnQP6yfMxBgJ0F3YRqJCJ1aPAK2dQagdusBZg/0';
 Page({
 
 	/**
 	 * 页面的初始数据
 	 */
 	data: {
-		latitude:'',
-		longitude:'',
+		latitude: '',
+		longitude: '',
 		cityIndex: 0,
 		cityList: ['北京', '上海', '广州', '深圳', '成都'],
 		featuredList: [],
@@ -116,10 +116,12 @@ Page({
 			this.mealList()//查询月子餐列表 主页月子餐
 			this.homeBrand()//查询会所品牌介绍
 			this.featuredList()//精选朋友圈动态列表
+
+			this.navTenant();
 		}
 		this.setData({
 			cityList: wx.getStorageSync('tenants')
-		})
+		});
 	},
 	/**
 	 * 生命周期函数--监听页面初次渲染完成
@@ -328,14 +330,14 @@ Page({
 	geocodes(address) {// 获取地理/逆地理编码
 		let left = this
 		let data = {
-			address:address
+			address: address
 		}
 		axios.get(api.geocodes, data).then(res => {
 			if (res.data.code == 200) {
-				let location=res.data.data.location.split(',')
+				let location = res.data.data.location.split(',')
 				left.setData({
 					latitude: location[1],
-				  longitude: location[0],
+					longitude: location[0],
 				})
 			} else {
 				wx.showToast({
@@ -377,7 +379,7 @@ Page({
 					clubHomeList: res.data.data,
 					backgroundArr: list
 				})
-				let address=res.data.data.locationCity?res.data.data.locationCity:''+res.data.data.locationAddress?res.data.data.locationAddress:''
+				let address = res.data.data.locationCity ? res.data.data.locationCity : '' + res.data.data.locationAddress ? res.data.data.locationAddress : ''
 				left.geocodes(address)
 			} else {
 				wx.showToast({
@@ -407,106 +409,106 @@ Page({
 			current: current
 		})
 	},
-	sumBindTap(e){
-		let type=e.currentTarget.dataset.type
-	  const hasBindPhone = wx.getStorageSync('hasBindPhone')
-  if (!hasBindPhone) {
-    wx.navigateTo({
-      url: '/packageA/pages/login/login?identification=1',
-		})
-		return
-  }
-								if(type==1){//月子套房
-									wx.navigateTo({
-										url: '/pages/newRoomList/newRoomList?currentIndex=1',
-									})
-									wx.requestSubscribeMessage({
-										tmplIds: ['IOn9fTPeoURr_o8AfB70jHQcbWr8SAn3MI1v_thi-dY'],
-										success(res) {
-							
-										},
-										fail(res) {
-											console.log(res)
-										}
-									});
-								}else if (type==2) {//月子膳食
-									wx.navigateTo({
-										url: '/pages/newMonthlyDiet/newMonthlyDiet',
-									})
-								}else if(type==3){///护理团队
-									wx.navigateTo({
-										url: '/pages/nurseryTeam/nurseryTeam',
-									})
-								}else if (type==4) {//产后康复
-									wx.navigateTo({
-										url: '/pages/newPostpartum/newPostpartum',
-									})
-								}else if(type==5){//会所设施
-									wx.navigateTo({
-										url: '/pages/newClubhouseFacilities/newClubhouseFacilities',
-									})
-								}else if (type==6) {//移动月嫂
-									wx.navigateTo({
-										url: '/pages/newMobileMatronList/newMobileMatronList',
-									})
-								}else if (type==7) {//宝妈社区更多
-									wx.navigateTo({
-										url: '/packageA/pages/motherSpeak/motherSpeak',
-									})
-								}else if(type==8){//热门话题
-									wx.navigateTo({
-										url: '/pages/topic/topic',
-									})
-								}else if(type==9){//商家动态
-									wx.switchTab({
-										url: '/packageA/pages/dynamic/dynamic',
-									})
-								}else if(type==10){//优惠套餐更多
-									wx.navigateTo({
-										url: '/pages/newRoomList/newRoomList?currentIndex=2',
-									})
-								}else if (type==11) {//优惠套餐详情
-									let packageId = e.currentTarget.dataset.packageid
-									wx.navigateTo({
-										url: '/pages/newPackageDetails/newPackageDetails?packageId=' + packageId,
-									})
-								}else if (type==12) {//护理团队详情
-									let staffId = e.currentTarget.dataset.staffid
-									wx.navigateTo({
-										url: '/pages/nurseryTeamDetails/nurseryTeamDetails?staffId=' + staffId,
-									})
-								}else if(type==13){//月子膳食
-									wx.navigateTo({
-										url: '/pages/newMonthlyDiet/newMonthlyDiet',
-									})
-								}else if(type==14){//品牌介绍
-									wx.navigateTo({
-										url: '/pages/introduction/introduction',
-									})
-								}else if(type==15){
-									wx.navigateTo({
-										url: '/packageA/pages/motherSpeak/motherSpeak',
-									})
-								}else if(type==16){
-									let topicId = e.currentTarget.dataset.topicid
-									wx.navigateTo({
-										url: '/pages/topicDetails/topicDetails?topicId=' + topicId,
-									})
-								}else if(type==17){//签到
-									wx.navigateTo({
-										url: '/pages/signIn/signIn',
-									})
-								}else if(type==18){
-									let clubActivities = e.currentTarget.dataset.clubactivities
-									wx.navigateTo({
-										url: '/pages/activityDetails/activityDetails?clubActivities=' + JSON.stringify(clubActivities),
-									})
-								}
-				
-		
+	sumBindTap(e) {
+		let type = e.currentTarget.dataset.type
+		const hasBindPhone = wx.getStorageSync('hasBindPhone')
+		if (!hasBindPhone) {
+			wx.navigateTo({
+				url: '/packageA/pages/login/login?identification=1',
+			})
+			return
+		}
+		if (type == 1) {//月子套房
+			wx.navigateTo({
+				url: '/pages/newRoomList/newRoomList?currentIndex=1',
+			})
+			wx.requestSubscribeMessage({
+				tmplIds: ['IOn9fTPeoURr_o8AfB70jHQcbWr8SAn3MI1v_thi-dY'],
+				success(res) {
+
+				},
+				fail(res) {
+					console.log(res)
+				}
+			});
+		} else if (type == 2) {//月子膳食
+			wx.navigateTo({
+				url: '/pages/newMonthlyDiet/newMonthlyDiet',
+			})
+		} else if (type == 3) {///护理团队
+			wx.navigateTo({
+				url: '/pages/nurseryTeam/nurseryTeam',
+			})
+		} else if (type == 4) {//产后康复
+			wx.navigateTo({
+				url: '/pages/newPostpartum/newPostpartum',
+			})
+		} else if (type == 5) {//会所设施
+			wx.navigateTo({
+				url: '/pages/newClubhouseFacilities/newClubhouseFacilities',
+			})
+		} else if (type == 6) {//移动月嫂
+			wx.navigateTo({
+				url: '/pages/newMobileMatronList/newMobileMatronList',
+			})
+		} else if (type == 7) {//宝妈社区更多
+			wx.navigateTo({
+				url: '/packageA/pages/motherSpeak/motherSpeak',
+			})
+		} else if (type == 8) {//热门话题
+			wx.navigateTo({
+				url: '/pages/topic/topic',
+			})
+		} else if (type == 9) {//商家动态
+			wx.switchTab({
+				url: '/packageA/pages/dynamic/dynamic',
+			})
+		} else if (type == 10) {//优惠套餐更多
+			wx.navigateTo({
+				url: '/pages/newRoomList/newRoomList?currentIndex=2',
+			})
+		} else if (type == 11) {//优惠套餐详情
+			let packageId = e.currentTarget.dataset.packageid
+			wx.navigateTo({
+				url: '/pages/newPackageDetails/newPackageDetails?packageId=' + packageId,
+			})
+		} else if (type == 12) {//护理团队详情
+			let staffId = e.currentTarget.dataset.staffid
+			wx.navigateTo({
+				url: '/pages/nurseryTeamDetails/nurseryTeamDetails?staffId=' + staffId,
+			})
+		} else if (type == 13) {//月子膳食
+			wx.navigateTo({
+				url: '/pages/newMonthlyDiet/newMonthlyDiet',
+			})
+		} else if (type == 14) {//品牌介绍
+			wx.navigateTo({
+				url: '/pages/introduction/introduction',
+			})
+		} else if (type == 15) {
+			wx.navigateTo({
+				url: '/packageA/pages/motherSpeak/motherSpeak',
+			})
+		} else if (type == 16) {
+			let topicId = e.currentTarget.dataset.topicid
+			wx.navigateTo({
+				url: '/pages/topicDetails/topicDetails?topicId=' + topicId,
+			})
+		} else if (type == 17) {//签到
+			wx.navigateTo({
+				url: '/pages/signIn/signIn',
+			})
+		} else if (type == 18) {
+			let clubActivities = e.currentTarget.dataset.clubactivities
+			wx.navigateTo({
+				url: '/pages/activityDetails/activityDetails?clubActivities=' + JSON.stringify(clubActivities),
+			})
+		}
+
+
 	},
 	maternitySuite(e) { //月子套房
-		
+
 		// wx.navigateTo({
 		// 	url: '/pages/maternitySuite/maternitySuite',
 		// })
@@ -560,7 +562,7 @@ Page({
 		})
 
 	},
-	postInvitation(){ //宝宝请帖
+	postInvitation() { //宝宝请帖
 		// wx.navigateTo({
 		// 	url: '/pages/babyInvitation/babyInvitation',
 		// })
@@ -835,43 +837,71 @@ Page({
 			url: '/pages/activityDetails/activityDetails?clubActivities=' + JSON.stringify(clubActivities),
 		})
 	},
-	controltap(){
-		let left=this
-		  wx.getLocation({
-			  //定位类型 wgs84, gcj02
-			  type: 'gcj02',
-			  success: function(res) {
+	controltap() {
+		let left = this
+		wx.getLocation({
+			//定位类型 wgs84, gcj02
+			type: 'gcj02',
+			success: function (res) {
 				wx.openLocation({
-				  //当前经纬度
-				  latitude: Number(left.data.latitude),
-				  longitude: Number(left.data.longitude),
-				  //缩放级别默认28
-				  scale: 28,
-				  //位置名
-				  name: left.data.clubHomeList.locationCity,
-				  //详细地址
-				  address: left.data.clubHomeList.locationAddress,
-				  //成功打印信息
-				  success: function(res) {
-					console.log(res)
-				  },
-				  //失败打印信息
-				  fail: function(err) {
-					console.log(err)
-				  },
-				  //完成打印信息
-				  complete: function(info){
-					console.log(info)
-				  },
+					//当前经纬度
+					latitude: Number(left.data.latitude),
+					longitude: Number(left.data.longitude),
+					//缩放级别默认28
+					scale: 28,
+					//位置名
+					name: left.data.clubHomeList.locationCity,
+					//详细地址
+					address: left.data.clubHomeList.locationAddress,
+					//成功打印信息
+					success: function (res) {
+						console.log(res)
+					},
+					//失败打印信息
+					fail: function (err) {
+						console.log(err)
+					},
+					//完成打印信息
+					complete: function (info) {
+						console.log(info)
+					},
 				})
-		 
-			  },
-			  fail: function(err) {
+
+			},
+			fail: function (err) {
 				console.log(err)
-			  },
-			  complete: function(info) {
+			},
+			complete: function (info) {
 				console.log(info)
-			  },
-			})
-		  },
+			},
+		})
+	},
+	navTenant() {
+		const that = this;
+		AUTH.getTenants().then(response => {
+			const tenant = response.data.data[0]
+			// 只有在澜月湾的时候提示跳转
+			if(tenant && wx.getStorageSync('tenantId') === '194338'){
+				wx.showModal({
+					title: '提示',
+					content: `系统检测到您之前访问了${tenant.companyName}, 是否要切换到${tenant.companyName}?`,
+					success(res) {
+						if (res.confirm) {
+							AUTH.loginOut();
+							wx.setStorageSync('tenantId', tenant.tenantId);
+							AUTH.authorize().then((res) => {
+								that.loadData();
+								const hasBindPhone = res.userInfo.hasBindPhone;
+								const userInfo = res.userInfo;
+								wx.setStorageSync('userInfo', userInfo);
+								wx.setStorageSync('hasBindPhone', hasBindPhone);
+							});
+						} else if (res.cancel) {
+	
+						}
+					}
+				});
+			}
+		});
+	}
 })

@@ -28,6 +28,12 @@ async function checkBindPhone() {
   }
 }
 
+// 最近使用的小程序切换
+async function getTenants() {
+  const response = axios.get(`${baseUrl}mp/user/tenants`);
+  return response;
+}
+
 async function bindPhone(phone) {
   new Promise((resolve, reject) => {
     if (!phone) {
@@ -39,10 +45,10 @@ async function bindPhone(phone) {
       userId: uid
     }
     axios.post(api.userUpdateInfo, data).then(res => {
-      if(res.data.code === 200){
+      if (res.data.code === 200) {
         wx.setStorageSync('hasBindPhone', true);
         resolve(res.data);
-      }else{
+      } else {
         reject(res.data.msg);
       }
     }).catch(err => {
@@ -204,9 +210,9 @@ async function authorize() {
 async function loginOut() {
   axios.post(`${baseUrl}auth/logout`).then(response => {
     if (response.code === 200) {
-      wx.removeStorageSync('token')
-      wx.removeStorageSync('uid')
-      wx.removeStorageSync('tenants')
+      wx.removeStorageSync('token');
+      wx.removeStorageSync('uid');
+      wx.removeStorageSync('tenants');
     }
   });
 }
@@ -264,5 +270,6 @@ module.exports = {
   checkAndAuthorize: checkAndAuthorize,
   authorize: authorize,
   bindPhone: bindPhone,
-  checkBindPhone: checkBindPhone
+  checkBindPhone: checkBindPhone,
+  getTenants: getTenants
 }
