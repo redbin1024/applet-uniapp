@@ -124,3 +124,4 @@
   <input class='input_input' value="{{content}}" focus="auto" placeholder="评论" bindinput='bindinput' bindblur="sendOut" confirm-type="send" bindconfirm="sendTextMsg"></input>
 	<button type="primary" class="send_out" style="width: 140rpx;height: 80rpx;line-height: 80rpx;margin-bottom: 5rpx;" disabled="{{content?false:true}}" bindtap="sendOtu" >发送</button>
 </view>
+<popUp wx:if="{{notLogShow}}"></popUp>

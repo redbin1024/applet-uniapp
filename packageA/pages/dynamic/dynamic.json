@@ -1,5 +1,7 @@
 {
-  "usingComponents": {},
+  "usingComponents": {
+    "popUp":"../../../components/popUp/popUp"
+  },
   "navigationBarTitleText": "动态",
   "navigationStyle": "custom"
 }

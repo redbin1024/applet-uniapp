@@ -229,7 +229,7 @@ App({
 						//你的分享配置
 						return {
 							title: wx.getStorageSync('clubName'),
-							path: `packageA/pages/index/index?tenantId=${tenantId}`
+							path:view.route+'?tenantId='+tenantId
 							// path: `packageA/pages/index/index?tenantId=000000`
 						};
 					}

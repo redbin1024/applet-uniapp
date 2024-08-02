@@ -27,7 +27,7 @@ Page({
    */
   onLoad(options) {
    this.setData({
-    currentIndex:options.currentIndex
+    currentIndex:options?options.currentIndex:1 
    })
  
   },
@@ -134,7 +134,7 @@ Page({
       suitePage(){//查询月子套房列表
         let left=this
         let data={
-          pageSize:100,
+          pageSize:100, 
           pageNum:1,
           onlineStatus:true
         }
@@ -142,6 +142,11 @@ Page({
             if(res.data.code==200){
               left.setData({
                 pageList:res.data.data.rows,
+              })
+              wx.showToast({
+                title:  res.data.msg,
+                icon: 'none',
+                duration: 2000//持续的时间
               })
             }else{
               wx.showToast({

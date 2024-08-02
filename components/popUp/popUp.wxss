@@ -21,15 +21,14 @@
 
 .nextCoupon{
 	position: relative;
-	width: 60%;
-	height: 88rpx;
+	width: 70%;
 	color: #FFFFFF;
 	background: #FF4F61;
 	border-radius: 66rpx;
-	line-height: 88rpx;
-	font-size: 28rpx;
-	left: 20%;
+	font-size:30rpx;
 	top: 44rpx;
+	left: 15%;
+	padding: 28rpx 0;
 }
 .popUpsContent{
 	position: relative;

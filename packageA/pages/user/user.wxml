@@ -136,6 +136,7 @@
       </view>
       </view>
       </view>
+      <popUp wx:if="{{notLogShow}}"></popUp>
          <!-- <view class="next1" bindtap="clientEnd">
          <view class="next1" bindtap="clientEnd">
            <view class="next2">
