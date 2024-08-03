@@ -10,6 +10,7 @@
     * 页面的初始数据
     */
    data: {
+    notLogShow:false,
     bgColor:'',
     menu:'',
     navBarHeight:'',
@@ -69,7 +70,17 @@
     * 生命周期函数--监听页面显示
     */
    onShow() {
-	AUTH.checkBindPhone().then(() => { });
+    const hasBindPhone = wx.getStorageSync('hasBindPhone')
+		if (!hasBindPhone) {
+			this.setData({
+				notLogShow:!this.data.notLogShow
+			})
+		}else{
+			this.setData({
+				notLogShow:!hasBindPhone
+			})
+		}
+	// AUTH.checkBindPhone().then(() => { });
          // 获取手机系统信息
          wx.getSystemInfo({
           success: res => {
@@ -101,9 +112,6 @@
               //  // 状态栏加导航栏
               //  wx.setStorageSync('navStatusBarHeight', res.statusBarHeight+ (platform === 'android' ? 48 : 44) )
             }
-            console.log(this.data.menu);
-            console.log(this.data.navBarHeight);
-            console.log(this.data.navStatusBarHeight);
      
           }, fail(err) {
             console.log(err);

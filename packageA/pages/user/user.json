@@ -1,4 +1,6 @@
 {
-  "usingComponents": {},
+  "usingComponents": {
+    "popUp":"../../../components/popUp/popUp"
+  },
   "navigationStyle": "custom"
 }

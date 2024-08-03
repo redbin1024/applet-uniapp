@@ -57,7 +57,17 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow: function() {
-	AUTH.checkBindPhone().then(() => { });
+  // AUTH.checkBindPhone().then(() => { });
+  const hasBindPhone = wx.getStorageSync('hasBindPhone')
+  if (!hasBindPhone) {
+    this.setData({
+      notLogShow:!this.data.notLogShow
+    })
+  }else{
+    this.setData({
+      notLogShow:!hasBindPhone
+    })
+  }
     this.recordsInfo()//获取当前登录用户签到信息
     this.userInfo()
     this.setData({

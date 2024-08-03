@@ -93,7 +93,7 @@
 				<view class="threadList6_1" bindtap="allocation" data-tagbatch="1"  data-customerid="{{item.customerId}}">
 					<image src="http://cdn.xiaodingdang1.com/2024/07/25/1fb9ea1212f843bd92b67d8d5fd6dd9d.png" mode="" style="width: 24rpx;height: 24rpx;"/>
 					<view class="threadList6_3">
-						待分配
+						{{item.assignmentStatus=='ALLOCATED'?'转线索':'待分配'}}
 					</view>
 				</view>
 				<view class="threadList6_1" bindtap="phoneCall" data-tel="{{item.tel}}">

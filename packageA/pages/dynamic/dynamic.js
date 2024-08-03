@@ -9,6 +9,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    notLogShow:false,
     listData:'',
     showIndex:'',
     btnIf:false,
@@ -67,7 +68,17 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-	AUTH.checkBindPhone().then(() => { });
+    const hasBindPhone = wx.getStorageSync('hasBindPhone')
+		if (!hasBindPhone) {
+			this.setData({
+				notLogShow:!this.data.notLogShow
+			})
+		}else{
+			this.setData({
+				notLogShow:!hasBindPhone
+			})
+		}
+	// AUTH.checkBindPhone().then(() => { });
   },
 
   /**

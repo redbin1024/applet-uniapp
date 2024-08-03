@@ -2748,6 +2748,13 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "components/popUp/popUp",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

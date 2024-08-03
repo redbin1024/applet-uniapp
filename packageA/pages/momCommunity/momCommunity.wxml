@@ -176,3 +176,4 @@
 		</view>
 	</view>
 </view>
+<popUp wx:if="{{notLogShow}}"></popUp>

@@ -11,6 +11,7 @@ Page({
 	 * 页面的初始数据
 	 */
 	data: {
+    notLogShow:false,
 		latitude: '',
 		longitude: '',
 		cityIndex: 0,
@@ -137,6 +138,16 @@ Page({
 		this.setData({
 			clubName: wx.getStorageSync('clubName')
 		})
+		const hasBindPhone = wx.getStorageSync('hasBindPhone')
+		if (!hasBindPhone) {
+			this.setData({
+				notLogShow:!this.data.notLogShow
+			})
+		}else{
+			this.setData({
+				notLogShow:!hasBindPhone
+			})
+		}
 	},
 
 	/**
@@ -413,8 +424,11 @@ Page({
 		let type = e.currentTarget.dataset.type
 		const hasBindPhone = wx.getStorageSync('hasBindPhone')
 		if (!hasBindPhone) {
-			wx.navigateTo({
-				url: '/packageA/pages/login/login?identification=1',
+			// wx.navigateTo({
+			// 	url: '/packageA/pages/login/login?identification=1',
+			// })
+			this.setData({
+				notLogShow:!this.data.notLogShow
 			})
 			return
 		}

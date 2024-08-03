@@ -1,14 +1,14 @@
-<view class="popUps"  bindtap="deleteBtn">
+<view class="popUps"  bindtap="deleteBtn" wx:if="{{popUpShow}}">
 	<view class="popUp2">
-	 <image src="http://cdn.xiaodingdang1.com/2024/05/21/f93c3dd1b90446e8bde153abcb9313e1png" mode="" class="deleteBtn" bindtap="deleteBtn"/>
+	 <image src="http://cdn.xiaodingdang1.com/2024/05/21/f93c3dd1b90446e8bde153abcb9313e1png" mode="" class="deleteBtn" catchtap="deleteBtns"/>
 	  <view class="popUpsContent">
-			<image src="../../images/icon/资源 10@3x 1@3x.png" mode="" style="width: 184rpx;height: 184rpx;"/>
+			<image src="http://cdn.xiaodingdang1.com/2024/08/02/8a7395b70d2540128c0cfe5b8ba2fc1d.png" mode="" style="width: 184rpx;height: 184rpx;"/>
 			<view class="popUpsTitle">
 				手机号码快速登录，省时又省心，即刻开启您的精彩旅程!
 			</view>
-			<view class="nextCoupon" bindtap="nextCoupon" >
+			<button open-type="getPhoneNumber" bindgetphonenumber="getPhoneNumber"  style="width: 70%; background: #FF4F61;color: #ffff; border-radius: 130rpx;margin-top: 50rpx;">
 				授权手机号码一键登录
-			</view>
+			</button>
 		</view>
 	</view>
 </view>
