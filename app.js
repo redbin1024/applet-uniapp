@@ -31,6 +31,7 @@ App({
 					const userInfo = res.userInfo;
 					wx.setStorageSync('userInfo', userInfo);
 					wx.setStorageSync('hasBindPhone', hasBindPhone);
+					this.clubName();
 					this.callback(res)
 					// AUTH.checkBindPhone().then(() => { });
 				});
@@ -38,6 +39,7 @@ App({
 
 			} else {
 				this.callback();
+				this.clubName();
 				// AUTH.checkBindPhone().then(() => { });
 			}
 		});
