@@ -12,7 +12,7 @@
     </view>
   </view>
   </view>
-  <image src="http://cdn.xiaodingdang1.com/2024/05/17/8277e9f53b7644938357d179fd539f7bpng" mode="" style="width: 78rpx;height: 78rpx;"/>
+  <image src="http://cdn.xiaodingdang1.com/2024/05/17/8277e9f53b7644938357d179fd539f7bpng" mode="" style="width: 78rpx;height: 78rpx;" bindtap="phoneCall" data-tel="{{userStatsVisits.tel}}"/>
   </view>
 	 </view>
 	 <view class="title">
@@ -57,7 +57,7 @@
 					 <text class="title4">【{{item.moduleName}}】</text><text class="title5">{{item.viewNum}}次</text>
 				 </view>
 				 <view class="content2_1" wx:for="{{item.pageStats}}" wx:for-item="res" wx:for-index="i" wx:key="index">
-					 <text class="title4">{{res.pageTitle}}</text><text class="title5">{{res.pageNum}}次</text>
+					 <text class="title4">{{res.pageTitle}}</text><text class="title5">{{item.durationStr}}</text>
 				 </view>
 				</view>
 				<view class="content2_1">

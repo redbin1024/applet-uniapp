@@ -9,10 +9,10 @@
 }
 .blackChinned{
 	background: rgba(0, 0, 0, 0.3);
-	height: 750rpx;
+	height: 502rpx;
 }
 .backgroundPicture1{
-	padding: 295rpx 30rpx 78rpx 30rpx;
+	padding: 180rpx 30rpx 78rpx 30rpx;
 }
 .back{
 	display: flex;
@@ -52,7 +52,7 @@
 	overflow: hidden;
 	display: -webkit-box;
 	-webkit-box-orient: vertical;
-	-webkit-line-clamp: 4;
+	-webkit-line-clamp: 2;
 }
 
 
@@ -419,4 +419,20 @@
 	left: 0;
 	right: 0;
 	z-index: 99;
+	}
+
+
+
+
+
+
+
+
+	.newLike{
+		display: flex;
+		align-items: center;
+	}
+	.newLike_1{
+		font-size: 28rpx;
+		color: #777777;
 	}

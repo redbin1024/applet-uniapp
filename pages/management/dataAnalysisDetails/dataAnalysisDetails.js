@@ -84,4 +84,14 @@ Page({
               }
           })
   },
+  phoneCall(e){
+    let tel=e.currentTarget.dataset.tel 
+    console.log(tel);
+    wx.makePhoneCall({
+      phoneNumber:tel,
+      success: function () {
+      console.log("成功拨打电话")
+      },
+      })
+  },
 })

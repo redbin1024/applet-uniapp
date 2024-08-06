@@ -1,5 +1,5 @@
 <view class="main">
-	<view class="backgroundPicture" style="background: url({{listData.clubBackgroundPhotos[0]}}) no-repeat; background-size: 100% 750rpx;">
+	<view class="backgroundPicture" style="background: url({{listData.clubBackgroundPhotos[0]}}) no-repeat; background-size: 100% 502rpx;">
 		<view class="blackChinned">
 		<view class="backgroundPicture1">
 		 <view class="back">
@@ -51,10 +51,10 @@
 							<view class="dynamicTitle1_3_1">
 								{{item.hisTimeStr}}
 							</view>
-							<view bindtap="like" data-index="{{index}}" data-postid="{{item.postId}}">
+							<!-- <view bindtap="like" data-index="{{index}}" data-postid="{{item.postId}}">
 								<image src="http://cdn.xiaodingdang1.com/1/120240115/2db46e59-414e-48cc-85a4-fc8559a13a9c.png" mode="" style="width: 42rpx;height: 22rpx;" />
-							</view>
-							<view class="like" wx:if="{{item.show}}">
+							</view> -->
+							<!-- <view class="like" wx:if="{{item.show}}">
 								<view class="like1" bindtap="upvote" data-postid="{{item.postId}}" data-index="{{index}}">
 									<image src="http://cdn.xiaodingdang1.com/%E7%82%B9%E8%B5%9E%20%282%29%201%403x%20%283%29.png" mode="" style="width: 26rpx;height: 26rpx;" />
 									<view class="like1_1">
@@ -69,6 +69,12 @@
 										评论
 									</view>
 								</view>
+							</view> -->
+							<view class="newLike" bindtap="upvote" data-postid="{{item.postId}}" data-index="{{index}}">
+								<image src="http://cdn.xiaodingdang1.com/2024/08/05/48a6d929cc5a4092b6cf3ca53a2a91e6.png" mode="" style="width: 26rpx;height: 26rpx;" />
+									<view class="newLike_1">
+										赞
+									</view>
 							</view>
 						</view>
 						<view class="likeContent" wx:if="{{item.comments.length>0||item.likeUsers.length>0}}">
