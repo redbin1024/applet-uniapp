@@ -1,0 +1,13 @@
+/* pages/invitation/invitation.wxss */
+.empty{
+	margin:202rpx auto;
+	text-align: center;
+}
+.popImage{
+	width: 288rpx;
+	height: 310rpx;
+}
+.popupOnline{
+	font-size: 36rpx;
+	color: #333333;
+}

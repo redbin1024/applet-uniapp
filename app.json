@@ -113,7 +113,8 @@
     "pages/tailAfter/followUp/followUp",
     "pages/tailAfter/operationLog/operationLog",
     "components/popUp/popUp",
-    "packageA/pages/ground/ground"
+    "packageA/pages/ground/ground",
+    "pages/invitation/invitation"
   ],
   "window": {
     "backgroundTextStyle": "light",

@@ -2755,6 +2755,13 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/invitation/invitation",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

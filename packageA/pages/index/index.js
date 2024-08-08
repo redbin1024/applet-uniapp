@@ -517,6 +517,10 @@ Page({
 			wx.navigateTo({
 				url: '/pages/activityDetails/activityDetails?clubActivities=' + JSON.stringify(clubActivities),
 			})
+		}else if (type == 19) {//宝宝请帖
+			wx.navigateTo({
+				url: '/pages/invitation/invitation',
+			})
 		}
 
 
