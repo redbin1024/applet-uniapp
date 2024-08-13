@@ -1,0 +1,89 @@
+<view class="main">
+	<view class="contentTab">
+		<view class="{{index+1 == currentIndex ? 'title-sel-selected' : 'title-sel'}}" wx:for="{{tabList}}" wx:key="index" data-index="{{index+1}}" bindtap="titleClick">
+			{{item.name}}
+			<hr class="line-style" />
+		</view>
+	</view>
+	<view class="list" wx:for="{{[1,2,3,4]}}" wx:key="index">
+		<view class="list1">
+			<view  class="list1_1">
+				已跟进
+			</view>
+			<view  class="list1_2">
+				张三
+			</view>
+			<view  class="list1_3">
+				13923702554
+			</view>
+		
+		</view>
+		<view class="list2">
+			<view class="list2_1">
+				<image src="http://cdn.xiaodingdang1.com/2024/08/13/45533ff4558642da8b6072d52185d4a1.png" mode="" style="width: 30rpx;height: 30rpx;"/>
+				<view class="list2_2">
+				 意向度：<text style="color: #1456F0;">高意向</text>
+				</view>
+			</view>
+			<view class="list2_1">
+			 <image src="http://cdn.xiaodingdang1.com/2024/08/13/45533ff4558642da8b6072d52185d4a1.png" mode="" style="width: 30rpx;height: 30rpx;"/>
+			 <view class="list2_2">
+				 提醒状态：<text style="color: #1456F0;">已提醒</text>
+			 </view>
+		 </view>
+		</view>
+		<view class="list2">
+		 <view class="list2_1">
+			 <image src="http://cdn.xiaodingdang1.com/2024/08/13/45533ff4558642da8b6072d52185d4a1.png" mode="" style="width: 30rpx;height: 30rpx;"/>
+			 <view class="list2_2">
+				 负责人 : 王安雨
+			 </view>
+		 </view>
+		 <view class="list2_1">
+			<image src="http://cdn.xiaodingdang1.com/2024/08/13/45533ff4558642da8b6072d52185d4a1.png" mode="" style="width: 30rpx;height: 30rpx;"/>
+			<view class="list2_2">
+			 分配者：管理员
+			</view>
+		</view>
+	 </view>
+	 <view class="list2">
+		 <view class="list2_3">
+			 <image src="http://cdn.xiaodingdang1.com/2024/08/13/45533ff4558642da8b6072d52185d4a1.png" mode="" style="width: 30rpx;height: 30rpx;"/>
+			 <view class="list2_4">
+				 预产时间：2022-01-26
+			 </view>
+		 </view>
+	 </view>
+	 <view class="list2">
+		 <view class="list2_3">
+			 <image src="http://cdn.xiaodingdang1.com/2024/08/13/45533ff4558642da8b6072d52185d4a1.png" mode="" style="width: 30rpx;height: 30rpx;"/>
+			 <view class="list2_4">
+				 创建时间：2022-01-26  15:58:12
+			 </view>
+		 </view>
+	 </view>
+	 <view class="list3">
+	 </view>
+	 <view class="list4">
+		 <view class="list4_1">
+			 <image src="http://cdn.xiaodingdang1.com/2024/08/13/4235cd7216be4b66958530dc6cfb4fe2.png" mode="" style="width: 24rpx;height: 24rpx;"/>
+			 <view class="list4_2">
+				 打电话
+			 </view>
+		 </view>
+		 <view class="list4_1">
+			<image src="http://cdn.xiaodingdang1.com/2024/08/13/b4a013006cdd4140a616b67c554f43b3.png" mode="" style="width: 24rpx;height: 24rpx;"/>
+			<view  class="list4_4">
+				写跟进
+			</view>
+		</view>
+		 <view class="list4_1">
+			 <image src="http://cdn.xiaodingdang1.com/2024/08/13/266c58565d244b02ae814b228b6e006a.png" mode="" style="width: 24rpx;height: 24rpx;"/>
+			 <view  class="list4_3">
+				 提醒我
+			 </view>
+		 </view>
+
+	 </view>
+ </view>
+</view>

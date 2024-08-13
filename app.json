@@ -114,7 +114,10 @@
     "pages/tailAfter/operationLog/operationLog",
     "components/popUp/popUp",
     "packageA/pages/ground/ground",
-    "pages/invitation/invitation"
+    "pages/invitation/invitation",
+    "pages/newTailAfter/index/index",
+    "components/newBottomTab/newBottomTab",
+    "pages/newTailAfter/myClient/myClient"
   ],
   "window": {
     "backgroundTextStyle": "light",

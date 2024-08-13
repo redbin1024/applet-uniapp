@@ -125,14 +125,14 @@
           </view>
         </view> -->
 
-        <!-- <view class="next1" bindtap="tailAfter">
+        <view class="next1" bindtap="tailAfter">
           <view class="next2">
             <image src="http://cdn.xiaodingdang1.com/Group%2048098045%403x.png" mode="" style="width: 40rpx;height: 40rpx;"/>
             <view class="next2_1">
              客资跟踪
             </view>
           </view>
-          </view> -->
+          </view>
       </view>
       </view>
       </view>
