@@ -1,0 +1,108 @@
+<view class="main">
+	<view class="title">
+		客户姓名
+	</view>
+	<view class="import">
+		<input type="text" class="inp" placeholder="请输入客户姓名"/>
+	</view>
+	<view class="title">
+		年龄
+	</view>
+	<view class="import">
+		<input type="text" class="inp" placeholder="请输入宝妈年龄"/>
+	</view>
+	<view class="title">
+		宝妈生日
+	</view>
+	<view class="import">
+		<input type="text" class="inp" placeholder="请输入宝妈生日"/>
+	</view>
+	<view class="title">
+		<text style="color: #FF0000;">*</text> 联系方式
+	</view>
+	<view class="import">
+		<input type="text" class="inp" placeholder="请输入联系方式"/>
+	</view>
+	<view class="title">
+		<text style="color: #FF0000;">*</text> 线索来源
+	</view>
+	<view class="import">
+		<input type="text" class="inp" placeholder="请输入线索来源"/>
+	</view>
+	<view class="title">
+		<text style="color: #FF0000;">*</text> 客户标签
+	</view>
+	<view class="import" bindtap="tag">
+		<view>
+			请选择客户标签
+		</view>
+		<image src="http://cdn.xiaodingdang1.com/2024/08/14/eec3b3d9c4cf41caa8ba35574fd1354c.png" mode="" style="width: 12rpx;height: 20rpx;"/>
+	</view>
+	<view class="title">
+		<text style="color: #FF0000;">*</text> 预产期
+	</view>
+	<view class="import">
+		<view>
+			<picker mode="date" value="{{date}}" bindchange="bindDateChange">
+				<view class="picker">
+					{{date}}
+				</view>
+			</picker>
+		</view>
+		<image src="http://cdn.xiaodingdang1.com/2024/08/14/eec3b3d9c4cf41caa8ba35574fd1354c.png" mode="" style="width: 12rpx;height: 20rpx;"/>
+	</view>
+	<view class="more" bindtap="more" wx:if="{{!moreShow}}">
+		<view>
+			填写更多信息
+		</view>
+		<image src="http://cdn.xiaodingdang1.com/2024/08/14/54b6f8bb30434dda9ba41ec5d7c8e022.png" mode="" style="width:58rpx;height: 48rpx;"/>
+	</view>
+	<view wx:if="{{moreShow}}">
+	<view class="title">
+		<text style="color: #FF0000;">*</text> 写跟进
+	</view>
+	<view class="import">
+	  <textarea value="" placeholder="请填写跟进..." style="height:180rpx ;"/>
+	</view>
+	<view class="title">
+	地址
+	</view>
+	<view class="import">
+		<input type="text" class="inp" placeholder="请输入地址"/>
+	</view>
+	<view class="title">
+	意向房型
+	</view>
+	<view class="import">
+		<view>
+			
+			<picker bindchange="bindPickerChange" value="{{index}}" range="{{array}}" data-type="1"> 
+				<view class="picker">
+					{{houseType}}
+				</view>
+			</picker>
+		</view>
+		<image src="http://cdn.xiaodingdang1.com/2024/08/14/eec3b3d9c4cf41caa8ba35574fd1354c.png" mode="" style="width: 12rpx;height: 20rpx;"/>
+	</view>
+	<view class="title">
+		意向套餐
+	</view>
+	<view class="import">
+		<view>
+			<picker bindchange="bindPickerChange" value="{{index}}" range="{{arrays}}" data-type="2">
+				<view class="picker">
+					{{setMeal}}
+				</view>
+			</picker>
+		</view>
+		<image src="http://cdn.xiaodingdang1.com/2024/08/14/eec3b3d9c4cf41caa8ba35574fd1354c.png" mode="" style="width: 12rpx;height: 20rpx;"/>
+	</view>
+</view>
+</view>
+<view class="blank">
+</view>
+<view class="btn">
+	<view class="btnCofig" bindtap="add">
+		确定
+	</view>
+</view>

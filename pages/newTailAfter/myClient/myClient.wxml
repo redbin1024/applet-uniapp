@@ -5,6 +5,7 @@
 			<hr class="line-style" />
 		</view>
 	</view>
+	<view class="lists">
 	<view class="list" wx:for="{{[1,2,3,4]}}" wx:key="index">
 		<view class="list1">
 			<view  class="list1_1">
@@ -86,4 +87,5 @@
 
 	 </view>
  </view>
+</view>
 </view>

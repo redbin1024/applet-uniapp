@@ -2,6 +2,9 @@
 	background: #FAFAFA;
 	padding-bottom: 40rpx;
 }
+.lists{
+	padding: 32rpx 32rpx;
+}
 .contentTab{
 	display: flex;
 	align-items: center;

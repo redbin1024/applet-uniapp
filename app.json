@@ -117,7 +117,9 @@
     "pages/invitation/invitation",
     "pages/newTailAfter/index/index",
     "components/newBottomTab/newBottomTab",
-    "pages/newTailAfter/myClient/myClient"
+    "pages/newTailAfter/myClient/myClient",
+    "pages/newTailAfter/addClient/addClient",
+    "pages/newTailAfter/tag/tag"
   ],
   "window": {
     "backgroundTextStyle": "light",

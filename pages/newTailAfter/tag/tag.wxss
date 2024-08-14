@@ -1,0 +1,94 @@
+.main{
+	padding: 0 24rpx;
+}
+.tagTitle{
+	font-size: 34rpx;
+	color: #333333;
+	font-weight: bold;
+	margin-top: 30rpx;
+}
+.tag{
+	display: flex;
+	flex-wrap: wrap;
+	margin-top: 20rpx;
+}
+.tagList{
+	padding: 12rpx 40rpx;
+	margin-bottom: 20rpx;
+	display: flex;
+	align-items: center;
+	color: #333333;
+	background: #F3F4F8;
+	border-radius: 8rpx;
+	margin-right: 20rpx;
+}
+.tagActive{
+	padding: 12rpx 40rpx;
+	border-radius: 8rpx;
+	margin-right: 20rpx;
+	margin-bottom: 20rpx;
+	display: flex;
+	align-items: center;
+	color: #ffffff;
+	background: #ff4f61;
+}
+.tagKb{
+	width: 10%;
+}
+.circle{
+	background-color: #3F85FF;
+	width: 20rpx;
+	height: 20rpx;
+	border-radius: 100rpx;
+}
+.circle1{
+	background-color: #0BBD71;
+	width: 20rpx;
+	height: 20rpx;
+	border-radius: 100rpx;
+}
+.circle2{
+	background-color: #F84343;
+	width: 20rpx;
+	height: 20rpx;
+	border-radius: 100rpx;
+}
+.tagName{
+	margin-left: 10rpx;
+	font-size: 28rpx;
+}
+.btn{
+	width: 100%;
+	position: fixed;
+	bottom: 0;
+	padding: 20rpx 24rpx 68rpx 24rpx;
+	background: #FFFFFF;
+}
+.btnCofig{
+	width: 94%;
+	height: 80rpx;
+	line-height: 80rpx;
+	text-align: center;
+	background: #ff4f61;
+	border-radius: 100rpx;
+	color: #FFFFFF;
+}
+
+.scheme{
+	background: #eed1d4;
+	border-radius: 8rpx;
+	color: #FF4F61;
+	font-size: 28rpx;
+	border: 1rpx solid #FF4F61;
+	margin-top: 20rpx;
+	width: 152rpx;
+	height: 64rpx;
+	text-align: center;
+	line-height: 64rpx;
+}
+.follow{
+	padding: 24rpx 24rpx;
+	border: 1rpx solid #FF4F61;
+	border-radius: 20rpx;
+	margin-top: 18rpx ;
+}

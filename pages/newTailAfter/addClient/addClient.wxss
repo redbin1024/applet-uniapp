@@ -1,0 +1,44 @@
+.main{
+	padding: 20rpx 32rpx 20rpx 32rpx;
+	background: #F1F3F4;
+}
+.title{
+	color: #333333;
+	font-weight: bold;
+	font-size: 30rpx;
+	margin-top: 20rpx;
+}
+.import{
+	background: #ffff;
+	margin-top: 20rpx;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 26rpx 26rpx;
+
+}
+.blank{
+	height: 170rpx;
+}
+.btn{
+	width: 100%;
+	position: fixed;
+	bottom: 0;
+	padding: 20rpx 24rpx 68rpx 24rpx;
+	background: #FFFFFF;
+	z-index: 999;
+}
+.btnCofig{
+	width: 94%;
+	height: 80rpx;
+	line-height: 80rpx;
+	text-align: center;
+	background: #ff4f61;
+	border-radius: 10rpx;
+	color: #FFFFFF;
+}
+.more{
+	color: #3F6FFF;
+	text-align: center;
+	margin-top: 20rpx;
+}
