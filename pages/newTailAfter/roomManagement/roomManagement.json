@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "newBottomTab": "/components/newBottomTab/newBottomTab"
+  },
+  "navigationBarTitleText": "房间管理"
+}

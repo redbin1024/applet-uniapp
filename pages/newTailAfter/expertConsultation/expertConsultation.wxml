@@ -1,0 +1,23 @@
+<navigation background="{{bgColor}}" title='专家咨询' isSowArrow="{{true}}"></navigation>
+<view class="main">
+  <view class="consult">
+		<view class="consult1">
+			<image src="http://cdn.xiaodingdang1.com/2024/08/15/8403469f0082443fa1fbc360c6cbb0bb.jpg" mode="" style="width: 270rpx;height: 262rpx;"/>
+		  <view class="consult1_1">
+				李天平
+			</view>
+			<view class="consult1_2">
+				微信号：22584521
+			</view>
+		</view>
+		<view class="consult1" id="consult">
+			<image src="http://cdn.xiaodingdang1.com/2024/08/15/8403469f0082443fa1fbc360c6cbb0bb.jpg" mode="" style="width: 270rpx;height: 262rpx;"/>
+		  <view class="consult1_1">
+				李天平
+			</view>
+			<view class="consult1_2">
+				微信号：22584521
+			</view>
+		</view>
+	</view>
+</view>

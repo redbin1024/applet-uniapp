@@ -30,7 +30,7 @@
 	display: flex;
 	align-items: center;
 	color: #ffffff;
-	background: #ff4f61;
+	background: #3F6FFF;
 }
 .tagKb{
 	width: 10%;
@@ -69,17 +69,17 @@
 	height: 80rpx;
 	line-height: 80rpx;
 	text-align: center;
-	background: #ff4f61;
+	background: #3F6FFF;
 	border-radius: 100rpx;
 	color: #FFFFFF;
 }
 
 .scheme{
-	background: #eed1d4;
+	background: #d9dff5;
 	border-radius: 8rpx;
-	color: #FF4F61;
+	color: #3F6FFF;
 	font-size: 28rpx;
-	border: 1rpx solid #FF4F61;
+	border: 1rpx solid #3F6FFF;
 	margin-top: 20rpx;
 	width: 152rpx;
 	height: 64rpx;
@@ -88,7 +88,64 @@
 }
 .follow{
 	padding: 24rpx 24rpx;
-	border: 1rpx solid #FF4F61;
+	border: 1rpx solid #3F6FFF;
 	border-radius: 20rpx;
 	margin-top: 18rpx ;
 }
+
+
+
+.popUps{
+	position: fixed;
+	top:0;
+	right:0;
+	bottom:0;
+	left:0;
+	background-color: rgba(0,0,0,0.2);
+	z-index:99;
+}
+.popUp2{
+	width: 80%;
+	height: 730rpx;
+	border-radius: 60rpx;
+	background: #FFFFFF;
+	position: absolute;
+	z-index: 100;
+	top:20%;
+	left: 10%;
+}
+.popImg{
+	text-align: right;
+	margin-top: 40rpx;
+	margin-right: 40rpx;
+}
+.popImg1{
+	width: 40rpx;
+	height: 40rpx;
+	right: 48rpx;
+	top: 48rpx;
+}
+.popTitle{
+	text-align: center;
+	color: #333333;
+	font-size: 34rpx;
+	font-weight: bold;
+	margin-top: 20rpx;
+	margin-bottom: 50rpx;
+}
+.popTitle1{
+	width: 460rpx;
+	height: 78rpx;
+	background: #E3EAFF;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin: 24rpx auto;
+  border-radius: 100rpx;
+}
+.popTitle1_1{
+	color: #333333;
+	font-size: 28rpx;
+	margin-left: 8rpx;
+}
+

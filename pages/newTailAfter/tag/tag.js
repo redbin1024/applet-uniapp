@@ -7,6 +7,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    signinShow:true,
     addShow:true,
     tagBatch:'',
     customerIds:[],
@@ -215,4 +216,19 @@ Page({
 				}
 		})
   },
+  scheme(){//解决方案
+    this.setData({
+      signinShow:!this.data.signinShow
+    })
+  },
+  lsee(){
+    this.setData({
+      signinShow:!this.data.signinShow
+    })
+  },
+  systemScheme(){//系统方案
+    wx.navigateTo({
+      url: '/pages/newTailAfter/systemScheme/systemScheme',
+    })
+  }
 })

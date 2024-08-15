@@ -38,19 +38,19 @@
 				 </view>
 				 <view class="instrument1">
 					 <view class="instrument1_1">
-						 <image src="http://cdn.xiaodingdang1.com/2024/08/13/f78d33f466174da883e423e749b65454.png" mode="" style="width: 100rpx;height: 100rpx;"/>
+						 <image src="http://cdn.xiaodingdang1.com/2024/08/15/00551b7e821e4678b1bc6aa44c5100ab.png" mode="" style="width: 100rpx;height: 100rpx;"/>
 						 <view class="instrument1_2">
 							 新增客户
 						 </view>
 					 </view>
 					 <view class="instrument1_1" bindtap="myClient">
-						<image src="http://cdn.xiaodingdang1.com/2024/08/13/9a119fc598e3426da99fb65c247c29b3.png" mode="" style="width: 100rpx;height: 100rpx;"/>
+						<image src="http://cdn.xiaodingdang1.com/2024/08/15/8c825f10335a41e4b73c7a74b05141a7.png" mode="" style="width: 100rpx;height: 100rpx;"/>
 						<view class="instrument1_2">
 							我的客户
 						</view>
 					</view>
 					<view class="instrument1_1">
-						<image src="http://cdn.xiaodingdang1.com/2024/08/13/8c0b80a3a2dc4f81bd10742e73cd9ce3.png" mode="" style="width: 100rpx;height: 100rpx;"/>
+						<image src="http://cdn.xiaodingdang1.com/2024/08/15/8bf192ee52f341eb88a99009f0a64648.png" mode="" style="width: 100rpx;height: 100rpx;"/>
 						<view class="instrument1_2">
 							房间管理
 						</view>

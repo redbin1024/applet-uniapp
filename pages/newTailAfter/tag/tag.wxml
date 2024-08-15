@@ -1,6 +1,6 @@
 <view class="main">
 	<view class="tagTitle">
-		意向度
+		<text style="color: #FF0000;">*</text> 意向度
 	</view>
 	<view class="tag">
 		<view wx:for="{{tagList}}" wx:key="index" class="{{tag==item.name?'tagActive':'tagList'}}" bindtap="selTag" data-index="{{index}}" data-tag="{{item.name}}">
@@ -10,7 +10,7 @@
 		</view>
 	</view>
 	<view class="tagTitle">
-		客户标签
+		<text style="color: #FF0000;">*</text>客户标签
 	</view>
 	<view class="tag">
 		<view wx:for="{{tagList1}}" wx:key="index" class="{{tag==item.name?'tagActive':'tagList'}}" bindtap="selTag" data-index="{{index}}" data-tag="{{item.name}}">
@@ -22,7 +22,7 @@
 	<view>
 		<text style="color: #333333;font-size: 28rpx;font-weight: bold;">价格不透明：</text> <text style="color: #333333;font-size: 28rpx;">部分月子中心在价格方面可能存在透明度不足的问题，如隐性消费、套餐内容不明确等。这些问题会让客户感到不安和不满，进而影响他们的意向度。</text>
 	</view>
-	<view class="scheme">
+	<view class="scheme" bindtap="scheme">
 		解决方案
 	</view>
 	<view class="tagTitle">
@@ -35,5 +35,33 @@
 <view class="btn">
 	<view class="btnCofig" bindtap="cofig" wx:if="{{addShow}}">
 		确定
+	</view>
+</view>
+<view class="popUps" wx:if="{{signinShow}}" bindtap="lsee">
+	<view class="popUp2">
+	<view class="popImg">
+	<image src="http://cdn.xiaodingdang1.com/2024/08/15/561242a7510f40bd8e0a5dc03ec0e791.png" mode="" class="popImg1"/>
+	</view>
+		<view class="popTitle">
+			请选择您喜欢的解决方案
+		</view>
+		<view class="popTitle1" catchtap="systemScheme">
+			<image src="http://cdn.xiaodingdang1.com/2024/08/15/0f17a1dda9b64e69979faca4156f7364.png" mode="" style="width: 32rpx;height: 30rpx;"/>
+			<view class="popTitle1_1">
+				系统方案
+			</view>
+		</view>
+		<view class="popTitle1">
+			<image src="http://cdn.xiaodingdang1.com/2024/08/15/5e7a65a379b5459f961052d648484299.png" mode="" style="width: 32rpx;height: 30rpx;"/>
+			<view class="popTitle1_1">
+				专家咨询
+			</view>
+		</view>
+		<view class="popTitle1">
+			<image src="http://cdn.xiaodingdang1.com/2024/08/15/4785e1371eea4057a7756376432e37b1.png" mode="" style="width: 32rpx;height: 30rpx;"/>
+			<view class="popTitle1_1">
+				专业话术
+			</view>
+		</view>
 	</view>
 </view>

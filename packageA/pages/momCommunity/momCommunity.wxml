@@ -25,15 +25,15 @@
 					</view>
 				</view>
 			</view>
-			<view class="tabList">
+			<!-- <view class="tabList">
 				<scroll-view scroll-x="true" class="tab-h" scroll-left="{{scrollLeft}}">
 					<view class="tab-item {{dayIndex==index?'border-triangle-bottom':''}}" data-current="{{index}}" data-taskname="{{item.dayName}}" bindtap="swichNav" data-date="{{item.date}}" data-enddate="{{item.endDate}}" data-startdate="{{item.startDate}}" data-feedpostid="{{item.feedPostId}}" wx:for="{{dayList}}" wx:key="index">{{item.dayName}}</view>
 				</scroll-view>
-			</view>
+			</view> -->
 	<view class="tabList">
-		<view class="tag">
+		<!-- <view class="tag">
 			标签:
-		</view>
+		</view> -->
 		<view class="{{tabindex==-1?'activeTab':'tabList1'}}" bindtap="all">
 			全部
 		</view>
@@ -64,7 +64,6 @@
 							{{item.createTimes}}
 						</view>
 					</view>
-
 				</view>
 				<!-- <view class="mother2" bindtap="momDetails">
 					{{item.content}}

@@ -22,6 +22,6 @@
 	height: 50rpx;
 }
 .text-active{
-	color: #ff4f61;
+	color: #3F6FFF;
 	text-align: center;
 }

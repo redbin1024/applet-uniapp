@@ -67,7 +67,7 @@
 
 .tabList1 {
 	display: flex;
-	background: #e7e7e7;
+	background: #F1F1F1;
 	padding: 8rpx 20rpx;
 	border-radius: 5px 5px 5px 5px;
 	color: #777777;
@@ -77,10 +77,13 @@
 }
 .activeTab{
 	display: flex;
-	background: #FE5B86;
+  background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #FFEDEB), color-stop(100%, #FFF3EB));
+  background: -webkit-linear-gradient(top, #FFEDEB 0%, #FFF3EB 100%);
+  background: -o-linear-gradient(top, #FFEDEB 0%, #FFF3EB 100%);
+  background: -ms-linear-gradient(top, #FFEDEB 0%, #FFF3EB 100%);
 	padding: 8rpx 20rpx;
 	border-radius: 5px 5px 5px 5px;
-	color: #ffffff;
+	color: #F1503D;
 	font-size: 28rpx;
 	margin-left: 20rpx;
 	margin-bottom: 20rpx;
@@ -89,8 +92,8 @@
 	padding: 24rpx 24rpx;
 	background: #fff;
 	border-radius: 20rpx;
-	margin-bottom: 20rpx;
 	min-height: 316rpx;
+	margin: 20rpx 20rpx;
 }
 
 .mother1 {
@@ -286,24 +289,30 @@
 	flex-wrap: wrap;
 }
 .img_item.four {
-  width: 220rpx;
-  height: 220rpx;
+  width: 32%;
+  height: 200rpx;
   margin-bottom: 10rpx;
   border-radius: 16rpx;
 	overflow: hidden;
-	margin-right: 10rpx;
 }
 .img_item.four image {
   width: 100%;
 	height: 100%;
 }
-.img_item.four:nth-child(2n) {
+.img_item.four:nth-child(2) {
+	margin: 0 1%;
+}
+.img_item.four:nth-child(5) {
+	margin: 0 1%;
+}
+.img_item.four:nth-child(8) {
+	margin: 0 1%;
 }
 
 
 
 .img_item.many{
-	width: 340rpx;
+	width: 48%;
   height: 340rpx;
   margin-bottom: 10rpx;
   border-radius: 10px;
@@ -314,7 +323,8 @@
   width: 100%;
   height: 100%;
 }
-.img_item.many:nth-child(3n) {
+.img_item.many:nth-child(2n) {
+	margin-left: 1%;
 }
 
 

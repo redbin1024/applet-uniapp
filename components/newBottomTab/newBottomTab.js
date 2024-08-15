@@ -8,26 +8,26 @@ Component({
     },
   },
   data:{
-    color: "#777777",
-    selectedColor: "#ff4f61",
+    color: "#AAAAAA",
+    selectedColor: "#3F6FFF",
     backgroundColor: "#ffffff",
     list: [
       {
-        pagePath: "/pages/tailAfter/index/index",
-        iconPath: "http://cdn.xiaodingdang1.com/2024/07/18/793217e1b8dd4ee993e17de67c58e916.png",
-        selectedIconPath: "http://cdn.xiaodingdang1.com/2024/08/13/3c4d7eb1a13942ee9c0f2e3c662f287e.png",
+        pagePath: "/pages/newTailAfter/index/index",
+        iconPath: "http://cdn.xiaodingdang1.com/2024/08/15/6a0f46d3badc41e58c15a4b6905efe58.png",
+        selectedIconPath: "http://cdn.xiaodingdang1.com/2024/08/15/44f68d72734b450b8556eb0baca1fc39.png",
         text: "客资跟踪"
       },
       {
-        pagePath: "/pages/tailAfter/dataAnalysis/dataAnalysis",
-        iconPath: "http://cdn.xiaodingdang1.com/2024/07/18/e74a2ac9c74b434c967bef2eb28e99ca.png",
-        selectedIconPath: "http://cdn.xiaodingdang1.com/%E6%B8%85%E5%8D%95_%E4%BF%A1%E6%81%AF_%E8%AE%BE%E5%A4%87%E5%9F%BA%E7%A1%80%E4%BF%A1%E6%81%AF_%E5%B7%A5%E5%8D%95%E4%BF%A1%E6%81%AF%201%403x.png",
+        pagePath: "/pages/newTailAfter/roomManagement/roomManagement",
+        iconPath: "http://cdn.xiaodingdang1.com/2024/08/15/c009088bca6c44ed8d58ff0d562e77d2.png",
+        selectedIconPath: "http://cdn.xiaodingdang1.com/2024/08/15/2283a52c5078459d813eff524bd30d63.png",
         text: "房间管理"
       },
       {
-        pagePath: "/pages/tailAfter/my/my",
-        iconPath: "http://cdn.xiaodingdang1.com/2024/07/18/b1b260c0f21748b284bb108422dee2cd.png",
-        selectedIconPath: "http://cdn.xiaodingdang1.com/2024/07/18/617358edcf7b437db62d1146f10a043c.png",
+        pagePath: "/pages/newTailAfter/my/my",
+        iconPath: "http://cdn.xiaodingdang1.com/2024/08/15/74422d31eb434d6bba7978b868e72563.png",
+        selectedIconPath: "http://cdn.xiaodingdang1.com/2024/08/15/713cf3c8b9024f8fa3934eb06aa9c7fe.png",
         text: "我的"
       }
     ],

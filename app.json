@@ -119,7 +119,13 @@
     "components/newBottomTab/newBottomTab",
     "pages/newTailAfter/myClient/myClient",
     "pages/newTailAfter/addClient/addClient",
-    "pages/newTailAfter/tag/tag"
+    "pages/newTailAfter/tag/tag",
+    "pages/newTailAfter/systemScheme/systemScheme",
+    "pages/newTailAfter/expertConsultation/expertConsultation",
+    "pages/newTailAfter/professionalSpeech/professionalSpeech",
+    "pages/newTailAfter/eventReminder/eventReminder",
+    "pages/newTailAfter/my/my",
+    "pages/newTailAfter/roomManagement/roomManagement"
   ],
   "window": {
     "backgroundTextStyle": "light",

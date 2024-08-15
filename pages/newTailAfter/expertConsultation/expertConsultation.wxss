@@ -1,0 +1,28 @@
+.main{
+	background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #C6D8FA), color-stop(100%, #F3F3F4));
+  background: -webkit-linear-gradient(top, #C6D8FA 0%, #F3F3F4 100%);
+  background: -o-linear-gradient(top, #C6D8FA 0%, #F3F3F4 100%);
+	background: -ms-linear-gradient(top, #C6D8FA 0%, #F3F3F4 100%);
+	padding: 180rpx 24rpx 24rpx;
+}
+.consult{
+	background: #F9F9F9;
+	opacity: 0.8;
+	padding: 42rpx 0;
+	border-radius: 20rpx;
+}
+.consult1{
+	text-align: center;
+	font-size:28rpx ;
+	color: #333333;
+	font-weight: bold;
+}
+.consult1_1{
+margin-top: 12rpx;
+}
+.consult1_2{
+	margin-top: 10rpx;
+	}
+	#consult{
+		margin-top: 150rpx;
+	}

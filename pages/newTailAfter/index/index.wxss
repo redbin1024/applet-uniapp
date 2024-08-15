@@ -4,15 +4,16 @@
 	padding-bottom: 40rpx;
 }
 .mains{
-	background: url(http://cdn.xiaodingdang1.com/2024/08/13/d28bb182f7624c8eac46ed6321aefde9.png) no-repeat;
-	background-size: 100% 986rpx;
+	background: -webkit-gradient(linear, left top, left bottom, color-stop(10%, #C6D8FA), color-stop(50%, #F3F3F4));
+  background: -webkit-linear-gradient(top, #C6D8FA 10%, #F3F3F4 50%);
+  background: -o-linear-gradient(top, #C6D8FA 10%, #F3F3F4 50%);
+	background: -ms-linear-gradient(top, #C6D8FA 10%, #F3F3F4 50%);
 	padding: 180rpx 0rpx 0rpx;
 }
 .content{
 	padding: 0 32rpx;
 }
 .inform{
-	border: 1rpx solid #ff4f61;
 	border-radius: 20rpx;
 	margin-top: 30rpx;
 	padding: 36rpx 24rpx;

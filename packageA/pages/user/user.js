@@ -209,4 +209,9 @@ Page({
       url: "/pages/tailAfter/index/index",
     });
   },
+  newTailAfter(){
+    wx.navigateTo({
+      url: "/pages/newTailAfter/index/index",
+    });
+  }
 });
