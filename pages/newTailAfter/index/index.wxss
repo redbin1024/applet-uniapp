@@ -194,3 +194,18 @@ margin-left: 8rpx;
 	.black{
 		height: 150rpx;
 	}
+	.writeFollow{
+		display: flex;
+		justify-content: flex-end;
+		margin-top: 20rpx;
+	}
+	.writeFollow1{
+		color: #ffffff;
+		background: #3F6FFF;
+		border-radius: 6rpx;
+		width: 124rpx;
+		height: 52rpx;
+		text-align: center;
+		line-height: 52rpx;
+		font-size: 28rpx;
+	}

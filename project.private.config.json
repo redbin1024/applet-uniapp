@@ -2895,6 +2895,20 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newTailAfter/index/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newTailAfter/tag/tag",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

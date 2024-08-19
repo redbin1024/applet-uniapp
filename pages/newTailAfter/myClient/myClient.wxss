@@ -14,7 +14,7 @@
 	justify-content: space-between;
 }
 .title-sel-selected{
-	color: #333333;
+	color: #3F6FFF;
 	font-size: 32rpx;
 	display: flex;
 	flex-direction: column;
@@ -23,7 +23,7 @@
 	margin-right: 36rpx;
  }
  .title-sel-selected .line-style{
-	background: #FE5B86;
+	background: #3F6FFF;
 	height: 8rpx;
 	width: 30rpx;
 	position: relative;
@@ -131,4 +131,19 @@ margin-left: 8rpx;
 	.list4_4{
 		color: #0BBD71;
 	margin-left: 8rpx;
+	}
+	.writeFollow{
+		display: flex;
+		justify-content: flex-end;
+		margin-top: 20rpx;
+	}
+	.writeFollow1{
+		color: #ffffff;
+		background: #3F6FFF;
+		border-radius: 6rpx;
+		width: 124rpx;
+		height: 52rpx;
+		text-align: center;
+		line-height: 52rpx;
+		font-size: 28rpx;
 	}

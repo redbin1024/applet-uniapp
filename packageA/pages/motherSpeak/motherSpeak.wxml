@@ -149,15 +149,15 @@
 
 
 		<view class="backContentRight" wx:if="{{tabIndex==2}}">
-			<view class="roll">
+			<!-- <view class="roll">
 				<view class="rollImg" wx:for="{{arriveUserList}}" wx:key="index" bindtap="user" data-userid="{{item.userId}}" data-index="{{index}}">
 					<image src="{{item.avatar}}" mode="" style="width: 120rpx;height: 120rpx;border-radius: 100rpx;" />
 					<view class="{{index==userIndex?'rollTextActive':'rollText'}}">
 						{{item.nickname}}
 					</view>
 				</view>
-			</view>
-			<view class="main2">
+			</view> -->
+			<!-- <view class="main2">
 				<view class="head">
 					<view class="head1">
 						<view class="head1_1">
@@ -183,9 +183,44 @@
 						<image src="http://cdn.xiaodingdang1.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png" mode="" style="width: 8rpx;height: 18rpx;" />
 					</view>
 				</view>
+			</view> -->
+
+			<view class="node">
+				 <view class="nodeTitle">
+					精选服务节点
+				 </view>
+				 <view class="nodeTitle1">
+					真实服务细节 让住过的宝妈亲口告诉您
+				 </view>
+				 <view class="nodeImg">
+				 <image src="http://cdn.xiaodingdang1.com/2024/08/19/d59e52ec4b9941738502a793f3cfa2bc.png" mode="" style="width: 154rpx;height: 182rpx;"/>
+				 </view>
+				<view class="nodeNext" wx:for="{{featuredList}}" wx:key="index" bindtap="momDetails" data-postid="{{item.postId}}">
+				<view class="nodeNext1">
+					<view class="next1">
+						<view class="nextImg" style="width: 30rpx;height: 30rpx;">
+							<image src="http://cdn.xiaodingdang1.com/2024/08/19/e369ae0a7ba8473a896503c247fb0140.png" mode="" style="width: 100%;height: 100%;" />
+						</view>
+						<view class="nodeNext2">
+							{{item.content}}
+						</view>
+					</view>
+					<view>
+						<image src="http://cdn.xiaodingdang1.com/1/120240115/2ee8ae21-7a8f-45d9-a490-fc0879a0d56b.png" mode="" style="width: 8rpx;height: 18rpx;" />
+					</view>
+				</view>
+				<view class="nodeFGX">
+				</view>
+			</view>
+
 			</view>
 			<view class="preciousMother" wx:for="{{userPageList}}" wx:key="index">
+				<image src="http://cdn.xiaodingdang1.com/2024/08/19/0e0811dd2839421cbdd5bed46a85a5d0.png" mode="" style="height: 48rpx;width: 100%;" wx:if="{{item.type=='USER'}}"/>
+				<image src="http://cdn.xiaodingdang1.com/2024/08/19/6212dff4d4864ea7933a978eb8d576e0.png" mode="" style="height: 48rpx;width: 100%;" wx:if="{{item.type=='CLUB'}}"/>
+				<image src="http://cdn.xiaodingdang1.com/2024/08/19/a4419237fb47479eaaa96ed79968bee3.png" mode="" style="height: 48rpx;width: 100%;" wx:if="{{item.type=='STAFF'}}"/>
+				<view class="preciousMother1">
 				<view class="mother1">
+					<view class="mother3">
 					<image src="{{item.avatar}}" mode="" style="width: 80rpx;height: 80rpx;border-radius: 100rpx;" bindtap="momCommunity" data-userid="{{item.userId}}" />
 					<view class="mother1_2">
 						<view style="display: flex;">
@@ -194,16 +229,21 @@
 								<image src="http://cdn.xiaodingdang1.com/1/120240125/5b82ebb2-4d5c-43ae-83b8-f4621e4f3336.png" mode="" style="width: 40rpx;height: 34rpx;" class="head1Img" />
 								<view class="head1_3">{{item.staffPost}}</view>
 							</view>
-							<view class="tagName" wx:if="{{item.type=='USER'}}">
+							<!-- <view class="tagName" wx:if="{{item.type=='USER'}}">
 								宝妈
-							</view>
-							<view class="tagName" wx:if="{{item.type=='CLUB'}}">会所 </view>
+							</view> -->
+							<image src="http://cdn.xiaodingdang1.com/2024/08/19/b5f1bce08849448a959ba0571a2e5a34.png" mode="" style="width: 128rpx;height: 60rpx;margin-left: 10rpx;" wx:if="{{item.type=='USER'}}"/>
+							<!-- <view class="tagName" wx:if="{{item.type=='CLUB'}}">会所 </view> -->
+							<image src="http://cdn.xiaodingdang1.com/2024/08/19/4fb0a2dc7df44055b9d8bf7172d1d054.png" mode="" style="width: 72rpx;height: 38rpx;margin-left: 10rpx;" wx:if="{{item.type=='CLUB'}}"/>
 						</view>
 						<view class="mother1Text1">
 							{{clubName}}
 						</view>
 					</view>
-
+				</view>
+				<view class="lengthStay" wx:if="{{item.type=='USER'}}">
+					<image src="http://cdn.xiaodingdang1.com/2024/08/19/b80cb47b30584efab9355937d50292c2.png" mode="" style="width: 190rpx;height: 88rpx;"/>
+				</view>
 				</view>
 				<view class="{{item.moreBtns?'beyond':'mother2'}}" bindtap="momDetails" data-postid="{{item.postId}}">
 					{{item.content}}
@@ -258,6 +298,7 @@
 						</button>
 					</view>
 				</view>
+			</view>
 			</view>
 			<!-- <view class="text">
 				妈妈评分

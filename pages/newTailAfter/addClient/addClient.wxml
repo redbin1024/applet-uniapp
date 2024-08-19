@@ -38,8 +38,13 @@
 		</view>
 		<image src="http://cdn.xiaodingdang1.com/2024/08/14/eec3b3d9c4cf41caa8ba35574fd1354c.png" mode="" style="width: 12rpx;height: 20rpx;"/>
 	</view>
-	<view class="title">
-		<text style="color: #FF0000;">*</text> 预产期
+	<view class="title1">
+		<view>
+			<text style="color: #FF0000;">*</text> 预产期
+		</view>
+		<view class="title1_1">
+			解决方案
+		</view>
 	</view>
 	<view class="import">
 		<view>
@@ -55,7 +60,7 @@
 		<view>
 			填写更多信息
 		</view>
-		<image src="http://cdn.xiaodingdang1.com/2024/08/14/54b6f8bb30434dda9ba41ec5d7c8e022.png" mode="" style="width:58rpx;height: 48rpx;"/>
+		<image src="http://cdn.xiaodingdang1.com/2024/08/19/a6c37893ecf743e69fc6e7888195225c.png" mode="" style="width:58rpx;height: 48rpx;"/>
 	</view>
 	<view wx:if="{{moreShow}}">
 	<view class="title">

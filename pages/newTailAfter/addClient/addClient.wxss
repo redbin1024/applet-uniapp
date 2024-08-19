@@ -8,6 +8,18 @@
 	font-size: 30rpx;
 	margin-top: 20rpx;
 }
+.title1{
+	color: #333333;
+	font-weight: bold;
+	font-size: 30rpx;
+	margin-top: 20rpx;
+	display: flex;
+	justify-content: space-between;
+}
+.title1_1{
+	color: #3F6FFF;
+	font-size: 28rpx;
+}
 .import{
 	background: #ffff;
 	margin-top: 20rpx;
@@ -33,8 +45,8 @@
 	height: 80rpx;
 	line-height: 80rpx;
 	text-align: center;
-	background: #ff4f61;
-	border-radius: 10rpx;
+	background: #3F6FFF;
+	border-radius: 100rpx;
 	color: #FFFFFF;
 }
 .more{

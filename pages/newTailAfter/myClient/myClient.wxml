@@ -63,6 +63,11 @@
 			 </view>
 		 </view>
 	 </view>
+	 <view class="writeFollow">
+		<view class="writeFollow1">
+		写跟进
+		</view>
+	</view>
 	 <view class="list3">
 	 </view>
 	 <view class="list4">

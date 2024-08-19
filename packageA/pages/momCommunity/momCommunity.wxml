@@ -42,7 +42,12 @@
 		</view>
 	</view>
 			<view class="preciousMother" wx:for="{{userPageList}}" wx:key="index">
+				<image src="http://cdn.xiaodingdang1.com/2024/08/19/0e0811dd2839421cbdd5bed46a85a5d0.png" mode="" style="height: 48rpx;width: 100%;" wx:if="{{item.type=='USER'}}"/>
+				<image src="http://cdn.xiaodingdang1.com/2024/08/19/6212dff4d4864ea7933a978eb8d576e0.png" mode="" style="height: 48rpx;width: 100%;" wx:if="{{item.type=='CLUB'}}"/>
+				<image src="http://cdn.xiaodingdang1.com/2024/08/19/a4419237fb47479eaaa96ed79968bee3.png" mode="" style="height: 48rpx;width: 100%;" wx:if="{{item.type=='STAFF'}}"/>
+				<view class="preciousMother1">
 				<view class="mother1">
+					<view class="mother3">
 					<image src="{{item.avatar}}" mode="" style="width: 80rpx;height: 80rpx;border-radius: 100rpx;" />
 					<view class="mother1_2">
 						<view style="display: flex;">
@@ -51,11 +56,12 @@
 								<image src="http://cdn.xiaodingdang1.com/1/120240125/5b82ebb2-4d5c-43ae-83b8-f4621e4f3336.png" mode="" style="width: 40rpx;height: 34rpx;" class="head1Img" />
 								<view class="head1_3">{{item.staffPost}}</view>
 							</view>
-							<view class="tagName" wx:if="{{item.type=='USER'}}">
+							<!-- <view class="tagName" wx:if="{{item.type=='USER'}}">
 								宝妈
-							</view>
-							<view class="tagName" wx:if="{{item.type=='CLUB'}}">会所 </view>
-
+							</view> -->
+							<image src="http://cdn.xiaodingdang1.com/2024/08/19/b5f1bce08849448a959ba0571a2e5a34.png" mode="" style="width: 128rpx;height: 60rpx;margin-left: 10rpx;" wx:if="{{item.type=='USER'}}"/>
+							<!-- <view class="tagName" wx:if="{{item.type=='CLUB'}}">会所 </view> -->
+              <image src="http://cdn.xiaodingdang1.com/2024/08/19/4fb0a2dc7df44055b9d8bf7172d1d054.png" mode="" style="width: 72rpx;height: 38rpx;margin-left: 10rpx;" wx:if="{{item.type=='CLUB'}}"/>
 						</view>
 						<!-- <view class="mother1Text1">
 							{{item.clubName}}
@@ -65,9 +71,27 @@
 						</view>
 					</view>
 				</view>
+
+					<view class="lengthStay" wx:if="{{item.type=='USER'}}">
+						<image src="http://cdn.xiaodingdang1.com/2024/08/19/b80cb47b30584efab9355937d50292c2.png" mode="" style="width: 190rpx;height: 88rpx;"/>
+					</view>
+				</view>
 				<!-- <view class="mother2" bindtap="momDetails">
 					{{item.content}}
 				</view> -->
+				<view wx:if="{{item.type=='STAFF'}}">
+					<view class="ageLimit">
+					从业年限<text class="ageLimit1">3年</text>服务人员数量<text class="ageLimit2">1152人</text>
+					</view>
+					<view class="ageLimit3">
+						<view class="ageLimit5">
+							人员标签
+						</view>
+						<view wx:for='{{[1,2,3]}}' wx:key="index" class="ageLimit4">
+							专业育婴师
+						</view>
+					</view>
+				</view>
 				<view class="{{item.moreBtns?'beyond':'mother2'}}" bindtap="momDetails" data-postid="{{item.postId}}">
 				{{item.content}}
 			</view>
@@ -138,6 +162,7 @@
 				</view>
 				</view>
 			</view>
+			</view>
 			<view class="toLoad" bindtap="toLoad" wx:if="{{toLoadShow}}">
 				加载更多数据
 			</view>
@@ -146,6 +171,7 @@
 			</view>
 			<view class="preciousMothers" wx:for="{{roomFeedbackList}}" wx:key="index">
 				<view class="mother1">
+					<view class="mother3">
 					<image src="{{item.avatar}}" mode="" style="width: 80rpx;height: 80rpx;border-radius: 100rpx;" />
 					<view class="mother1_2">
 						<view style="display: flex;">
@@ -158,6 +184,7 @@
 						<view class="mother1Text1">
 							{{item.clubName}}
 						</view>
+					</view>
 					</view>
 				</view>
 				<view class="score">

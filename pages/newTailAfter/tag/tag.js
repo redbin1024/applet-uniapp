@@ -7,13 +7,14 @@ Page({
    * 页面的初始数据
    */
   data: {
-    signinShow:true,
+    signinShow:false,
     addShow:true,
     tagBatch:'',
     customerIds:[],
     customerId:'',
     tag:'',
-     tagList:[
+    tag1:'',
+    tagList:[
        {
         name:'高意向',
       },
@@ -105,6 +106,13 @@ Page({
    */
   onShareAppMessage() {
 
+  },
+  selTag1(e){
+    let index=e.currentTarget.dataset.index
+    let tag=e.currentTarget.dataset.tag
+    this.setData({
+      tag1:tag
+    })
   },
   selTag(e){
     let index=e.currentTarget.dataset.index
