@@ -8,6 +8,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    newTabIndex:0,
     menu:'',
     navBarHeight:'',
     navStatusBarHeight:'',
@@ -785,4 +786,26 @@ Page({
       })
     }
   },
+  newTab(e){
+    let index=e.currentTarget.dataset.index
+    this.setData({
+      newTabIndex:index
+    })
+  },
+  headTab(e){
+    let index=e.currentTarget.dataset.index
+    this.setData({
+      tabIndex:index,
+      pageNum:1,
+      types:''
+      })
+       if(index==1){
+        this.hotList()
+        this.communityRecord()
+       }
+       if(index==2){
+        this.arriveUserList()
+        this.customerPage()
+       }
+  }
 })

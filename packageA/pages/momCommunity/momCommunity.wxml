@@ -52,14 +52,15 @@
 					<view class="mother1_2">
 						<view style="display: flex;">
 							<view class="mother1Text2">{{item.nickname}}</view>
-							<view class="head1_2" wx:if="{{item.type=='STAFF'}}">
+							<!-- <view class="head1_2" wx:if="{{item.type=='STAFF'}}">
 								<image src="http://cdn.xiaodingdang1.com/1/120240125/5b82ebb2-4d5c-43ae-83b8-f4621e4f3336.png" mode="" style="width: 40rpx;height: 34rpx;" class="head1Img" />
 								<view class="head1_3">{{item.staffPost}}</view>
-							</view>
+							</view> -->
+							<image src="http://cdn.xiaodingdang1.com/2024/08/20/9d5d73050d974a55b07f5982484179bf.png" mode="" style="width: 175rpx;height: 38rpx;margin-left: 10rpx;" wx:if="{{item.type=='STAFF'}}"/>
 							<!-- <view class="tagName" wx:if="{{item.type=='USER'}}">
 								宝妈
 							</view> -->
-							<image src="http://cdn.xiaodingdang1.com/2024/08/19/b5f1bce08849448a959ba0571a2e5a34.png" mode="" style="width: 128rpx;height: 60rpx;margin-left: 10rpx;" wx:if="{{item.type=='USER'}}"/>
+							<image src="http://cdn.xiaodingdang1.com/2024/08/19/b5f1bce08849448a959ba0571a2e5a34.png" mode="" style="width: 108rpx;height: 38rpx;margin-left: 10rpx;" wx:if="{{item.type=='USER'}}"/>
 							<!-- <view class="tagName" wx:if="{{item.type=='CLUB'}}">会所 </view> -->
               <image src="http://cdn.xiaodingdang1.com/2024/08/19/4fb0a2dc7df44055b9d8bf7172d1d054.png" mode="" style="width: 72rpx;height: 38rpx;margin-left: 10rpx;" wx:if="{{item.type=='CLUB'}}"/>
 						</view>
@@ -73,7 +74,10 @@
 				</view>
 
 					<view class="lengthStay" wx:if="{{item.type=='USER'}}">
-						<image src="http://cdn.xiaodingdang1.com/2024/08/19/b80cb47b30584efab9355937d50292c2.png" mode="" style="width: 190rpx;height: 88rpx;"/>
+						入住第19天
+					</view>
+					<view class="lengthStays" wx:if="{{item.type=='STAFF'}}">
+						入住第19天
 					</view>
 				</view>
 				<!-- <view class="mother2" bindtap="momDetails">

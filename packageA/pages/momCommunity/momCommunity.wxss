@@ -225,7 +225,26 @@
 	justify-content: space-between;
 }
 .lengthStay{
-	text-align: right;
+	background: url(http://cdn.xiaodingdang1.com/2024/08/20/c707e0287940456787f1cef4f1dec273.png) no-repeat;
+	width: 190rpx;
+	height: 88rpx;
+	background-size: 100% 100%;
+	color: #ff4f61;
+	font-size: 26rpx;
+	font-weight: bold;
+	text-align: center;
+	line-height: 100rpx;
+}
+.lengthStays{
+	background: url(http://cdn.xiaodingdang1.com/2024/08/20/46a44753a8844ba1880758c8fc1cbfc0.png) no-repeat;
+	width: 190rpx;
+	height: 88rpx;
+	background-size: 100% 100%;
+	color: #FF6C11;
+	font-size: 26rpx;
+	font-weight: bold;
+	text-align: center;
+	line-height: 100rpx;
 }
 .mother3{
 	display: flex;

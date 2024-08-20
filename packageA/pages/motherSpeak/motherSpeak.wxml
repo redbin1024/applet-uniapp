@@ -8,14 +8,29 @@
 				宝妈社区
 			</view>
 		</view>
-		<view class="contentTab">
+		<view class="headTab">
+			<view bindtap="headTab" data-index="2">
+				<image src="http://cdn.xiaodingdang1.com/2024/08/20/95eb9d5d5e4b4006a5e16d55bef6aaf1.png" mode="" style="width: 146rpx;height: 58rpx;" wx:if="{{tabIndex==2}}"/>
+				<view wx:if="{{tabIndex!=2}}" class="headTab1">
+					宝妈社区
+				</view>
+			</view>
+			<view bindtap="headTab" data-index="1">
+				<image src="http://cdn.xiaodingdang1.com/2024/08/20/4fcba90da7e34a40816a8de777b3478f.png" mode="" style="width: 146rpx;height: 58rpx;" wx:if="{{tabIndex==1}}"/>
+				<view wx:if="{{tabIndex!=1}}" class="headTab1">
+					热门话题
+				</view>
+			</view>
+		</view>
+		<!-- <view class="contentTab">
 			<view class="contentTabs">
 				<view class="{{item.index == tabIndex ? 'title-sel-selected' : 'title-sel'}}" wx:for="{{tabLists}}" wx:key="index" data-index="{{item.index}}" bindtap="titleClick">
 					{{item.name}}
 					<hr class="line-style" />
 				</view>
 			</view>
-		</view>
+
+		</view> -->
 		<!-- <view class="tab">
 			<view class="{{tabIndex==2?'tabActivRight':'tabs'}}" bindtap="tabRight">
 				宝妈动态
@@ -212,7 +227,26 @@
 				<view class="nodeFGX">
 				</view>
 			</view>
-
+			</view>
+			<view class="newTab">
+				<view class="newTab1" bindtap="newTab" data-index="0">
+					<image src="http://cdn.xiaodingdang1.com/2024/08/20/6f4a239a37c543baa0009d9d1968c7e7.png" mode="" style="width: 72rpx;height: 51rpx;" wx:if="{{newTabIndex==0}}"/>
+					<view  wx:if="{{newTabIndex!=0}}" class="newTab2">
+						推荐
+					</view>
+				</view>
+				<view class="newTab1" bindtap="newTab" data-index="1">
+					<image src="http://cdn.xiaodingdang1.com/2024/08/20/fdd7771e41914216b57af03d4caada3a.png" mode="" style="width: 108rpx;height: 51rpx;"  wx:if="{{newTabIndex==1}}"/>
+					<view  wx:if="{{newTabIndex!=1}}" class="newTab2">
+						宝妈说
+					</view>
+				</view>
+				<view class="newTab1" bindtap="newTab" data-index="2">
+					<image src="http://cdn.xiaodingdang1.com/2024/08/20/d44c29e9e38c4be4aae86875d2097ab9.png" mode="" style="width: 144rpx;height: 51rpx;"  wx:if="{{newTabIndex==2}}"/>
+					<view  wx:if="{{newTabIndex!=2}}" class="newTab2">
+						会所动态
+					</view>
+				</view>
 			</view>
 			<view class="preciousMother" wx:for="{{userPageList}}" wx:key="index">
 				<image src="http://cdn.xiaodingdang1.com/2024/08/19/0e0811dd2839421cbdd5bed46a85a5d0.png" mode="" style="height: 48rpx;width: 100%;" wx:if="{{item.type=='USER'}}"/>
@@ -225,14 +259,15 @@
 					<view class="mother1_2">
 						<view style="display: flex;">
 							<view class="mother1Text2">{{item.nickname}}</view>
-							<view class="head1_2" wx:if="{{item.type=='STAFF'}}">
+							<!-- <view class="head1_2" wx:if="{{item.type=='STAFF'}}">
 								<image src="http://cdn.xiaodingdang1.com/1/120240125/5b82ebb2-4d5c-43ae-83b8-f4621e4f3336.png" mode="" style="width: 40rpx;height: 34rpx;" class="head1Img" />
 								<view class="head1_3">{{item.staffPost}}</view>
-							</view>
+							</view> -->
+							<image src="http://cdn.xiaodingdang1.com/2024/08/20/9d5d73050d974a55b07f5982484179bf.png" mode="" style="width: 175rpx;height: 38rpx;margin-left: 10rpx;" wx:if="{{item.type=='STAFF'}}"/>
 							<!-- <view class="tagName" wx:if="{{item.type=='USER'}}">
 								宝妈
 							</view> -->
-							<image src="http://cdn.xiaodingdang1.com/2024/08/19/b5f1bce08849448a959ba0571a2e5a34.png" mode="" style="width: 128rpx;height: 60rpx;margin-left: 10rpx;" wx:if="{{item.type=='USER'}}"/>
+							<image src="http://cdn.xiaodingdang1.com/2024/08/20/28fe622b429246c1b9529cd1f6a82b3d.png" mode="" style="width: 108rpx;height: 38rpx;margin-left: 10rpx;" wx:if="{{item.type=='USER'}}"/>
 							<!-- <view class="tagName" wx:if="{{item.type=='CLUB'}}">会所 </view> -->
 							<image src="http://cdn.xiaodingdang1.com/2024/08/19/4fb0a2dc7df44055b9d8bf7172d1d054.png" mode="" style="width: 72rpx;height: 38rpx;margin-left: 10rpx;" wx:if="{{item.type=='CLUB'}}"/>
 						</view>
@@ -242,7 +277,10 @@
 					</view>
 				</view>
 				<view class="lengthStay" wx:if="{{item.type=='USER'}}">
-					<image src="http://cdn.xiaodingdang1.com/2024/08/19/b80cb47b30584efab9355937d50292c2.png" mode="" style="width: 190rpx;height: 88rpx;"/>
+					入住第19天
+				</view>
+				<view class="lengthStays" wx:if="{{item.type=='STAFF'}}">
+					入住第19天
 				</view>
 				</view>
 				<view class="{{item.moreBtns?'beyond':'mother2'}}" bindtap="momDetails" data-postid="{{item.postId}}">
