@@ -210,7 +210,7 @@
 				 <view class="nodeImg">
 				 <image src="http://cdn.xiaodingdang1.com/2024/08/19/d59e52ec4b9941738502a793f3cfa2bc.png" mode="" style="width: 154rpx;height: 182rpx;"/>
 				 </view>
-				<view class="nodeNext" wx:for="{{featuredList}}" wx:key="index" bindtap="momDetails" data-postid="{{item.postId}}">
+				<view class="nodeNext" wx:for="{{nodeList}}" wx:key="index" bindtap="momDetails" data-postid="{{item.postId}}">
 				<view class="nodeNext1">
 					<view class="next1">
 						<view class="nextImg" style="width: 30rpx;height: 30rpx;">
@@ -229,19 +229,19 @@
 			</view>
 			</view>
 			<view class="newTab">
-				<view class="newTab1" bindtap="newTab" data-index="0">
+				<view class="newTab1" bindtap="newTab" data-index="0" data-type="ALL">
 					<image src="http://cdn.xiaodingdang1.com/2024/08/20/6f4a239a37c543baa0009d9d1968c7e7.png" mode="" style="width: 72rpx;height: 51rpx;" wx:if="{{newTabIndex==0}}"/>
 					<view  wx:if="{{newTabIndex!=0}}" class="newTab2">
 						推荐
 					</view>
 				</view>
-				<view class="newTab1" bindtap="newTab" data-index="1">
+				<view class="newTab1" bindtap="newTab" data-index="1" data-type="USER">
 					<image src="http://cdn.xiaodingdang1.com/2024/08/20/fdd7771e41914216b57af03d4caada3a.png" mode="" style="width: 108rpx;height: 51rpx;"  wx:if="{{newTabIndex==1}}"/>
 					<view  wx:if="{{newTabIndex!=1}}" class="newTab2">
 						宝妈说
 					</view>
 				</view>
-				<view class="newTab1" bindtap="newTab" data-index="2">
+				<view class="newTab1" bindtap="newTab" data-index="2" data-type="CLUB">
 					<image src="http://cdn.xiaodingdang1.com/2024/08/20/d44c29e9e38c4be4aae86875d2097ab9.png" mode="" style="width: 144rpx;height: 51rpx;"  wx:if="{{newTabIndex==2}}"/>
 					<view  wx:if="{{newTabIndex!=2}}" class="newTab2">
 						会所动态
@@ -277,11 +277,24 @@
 					</view>
 				</view>
 				<view class="lengthStay" wx:if="{{item.type=='USER'}}">
-					入住第19天
+					入住第{{item.liveDays}}天
 				</view>
-				<view class="lengthStays" wx:if="{{item.type=='STAFF'}}">
+				<!-- <view class="lengthStays" wx:if="{{item.type=='STAFF'}}">
 					入住第19天
+				</view> -->
 				</view>
+				<view wx:if="{{item.type=='STAFF'}}">
+					<view class="ageLimit">
+					从业年限<text class="ageLimit1">{{item.staffInfo.yearsEmployment}}</text>服务人员数量<text class="ageLimit2">{{item.staffInfo.serviceNum}}人</text>
+					</view>
+					<view class="ageLimit3">
+						<view class="ageLimit5">
+							人员标签
+						</view>
+						<view wx:for='{{item.staffInfo.staffTags}}' wx:key="index" class="ageLimit4">
+							{{item}}
+						</view>
+					</view>
 				</view>
 				<view class="{{item.moreBtns?'beyond':'mother2'}}" bindtap="momDetails" data-postid="{{item.postId}}">
 					{{item.content}}

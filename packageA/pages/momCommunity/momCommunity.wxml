@@ -74,25 +74,25 @@
 				</view>
 
 					<view class="lengthStay" wx:if="{{item.type=='USER'}}">
-						入住第19天
+						入住第{{item.liveDays}}天
 					</view>
-					<view class="lengthStays" wx:if="{{item.type=='STAFF'}}">
+					<!-- <view class="lengthStays" wx:if="{{item.type=='STAFF'}}">
 						入住第19天
-					</view>
+					</view> -->
 				</view>
 				<!-- <view class="mother2" bindtap="momDetails">
 					{{item.content}}
 				</view> -->
 				<view wx:if="{{item.type=='STAFF'}}">
 					<view class="ageLimit">
-					从业年限<text class="ageLimit1">3年</text>服务人员数量<text class="ageLimit2">1152人</text>
+					从业年限<text class="ageLimit1">{{item.staffInfo.yearsEmployment}}</text>服务人员数量<text class="ageLimit2">{{item.staffInfo.serviceNum}}人</text>
 					</view>
 					<view class="ageLimit3">
 						<view class="ageLimit5">
 							人员标签
 						</view>
-						<view wx:for='{{[1,2,3]}}' wx:key="index" class="ageLimit4">
-							专业育婴师
+						<view wx:for='{{item.staffInfo.staffTags}}' wx:key="index" class="ageLimit4">
+							{{item}}
 						</view>
 					</view>
 				</view>

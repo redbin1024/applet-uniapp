@@ -8,6 +8,8 @@ Page({
    * 页面的初始数据
    */
   data: {
+    typeTab:'ALL',
+    nodeList:[],
     newTabIndex:0,
     menu:'',
     navBarHeight:'',
@@ -112,6 +114,7 @@ Page({
       this.arriveUserList()
       this.customerPage()
       this.featuredList()
+      this.featuredNodList()
     }
     this.setData({
       clubName:wx.getStorageSync('clubName')
@@ -711,6 +714,7 @@ Page({
 		let data={
       pageSize:left.data.pageSize,
       pageNum:left.data.pageNum,
+      type:left.data.typeTab
     }
     // if(left.data.date){
     //   data.date=left.data.date
@@ -788,9 +792,12 @@ Page({
   },
   newTab(e){
     let index=e.currentTarget.dataset.index
+    let type=e.currentTarget.dataset.type
     this.setData({
-      newTabIndex:index
+      newTabIndex:index,
+      typeTab:type
     })
+    this.customerPage()
   },
   headTab(e){
     let index=e.currentTarget.dataset.index
@@ -807,5 +814,24 @@ Page({
         this.arriveUserList()
         this.customerPage()
        }
-  }
+  },
+  featuredNodList(){//查询精选节点列表
+    let left=this
+    let data={
+      limit:5,
+    }
+		axios.get(api.featuredNodList,data).then(res => {
+				if(res.data.code==200){
+				  left.setData({
+						nodeList:res.data.data,
+          })
+				}else{
+					wx.showToast({
+						title:  res.data.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+  },
 })

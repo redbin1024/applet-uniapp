@@ -1010,3 +1010,43 @@ border-radius: 50%;
 	font-weight: bold;
 	height: 58rpx;
 }
+
+
+.ageLimit{
+	color: #AAAAAA;
+	font-size: 28rpx;
+	font-weight: bold;
+	margin: 16rpx 0;
+}
+.ageLimit1{
+	color: #ff6c11;
+	margin: 0 26rpx 0 8rpx;
+}
+.ageLimit2{
+	color: #ff6c11;
+	margin-left: 8rpx;
+}
+.ageLimit3{
+	display: flex;
+	align-items: center;
+	padding: 8rpx 8rpx;
+	border-radius: 10rpx;
+	background: #FFF1ED;
+}
+.ageLimit4{
+	color: #ff6c11;
+	font-size: 24rpx;
+	margin: 0 12rpx;
+	font-weight: bold;
+}
+.ageLimit5{
+	padding: 4rpx 8rpx;
+	border-radius: 10rpx;
+	background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #FFAA00), color-stop(100%, #F96323));
+  background: -webkit-linear-gradient(top, #FFAA00 0%, #F96323 100%);
+  background: -o-linear-gradient(top, #FFAA00 0%, #F96323 100%);
+	background: -ms-linear-gradient(top, #FFAA00 0%, #F96323 100%);
+	font-size: 24rpx;
+	color: #ffffff;
+	font-weight: bold;
+}
