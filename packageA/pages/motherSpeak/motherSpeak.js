@@ -742,6 +742,8 @@ Page({
            item.moreBtns=false
            item.moreBtn=false
            }
+           var timearr = item.createTime.replace(" ", ":").replace(/\:/g, "-").split("-");
+           item.createTimes=timearr[1]+'/'+timearr[2]+' '+timearr[3]+':'+timearr[4]
          })
           left.setData({
 			userPageList:dtnow.concat(data),
@@ -795,7 +797,8 @@ Page({
     let type=e.currentTarget.dataset.type
     this.setData({
       newTabIndex:index,
-      typeTab:type
+      typeTab:type,
+      pageNum:1
     })
     this.customerPage()
   },
