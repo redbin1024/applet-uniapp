@@ -10,6 +10,7 @@
     * 页面的初始数据
     */
    data: {
+    toLoadShows:true,
     isLoading:false,
     notLogShow:false,
     bgColor:'',
@@ -150,12 +151,22 @@
     * 页面上拉触底事件的处理函数
     */
    onReachBottom() {
-	if(this.data.feedbackType==1){
-		this.setData({
-			pageNums: this.data.pageNums + 1,
-		})
-		this.roomFeedbackList(this.data.userId)
-	  }
+	// if(this.data.feedbackType==1){
+	// 	this.setData({
+	// 		pageNums: this.data.pageNums + 1,
+  //   })
+  //   console.log(this.data.pageNums);
+	// 	this.roomFeedbackList(this.data.userId)
+	//   }
+   },
+   toLoads(){
+    if(this.data.feedbackType==1){
+      this.setData({
+        pageNums: this.data.pageNums + 1,
+      })
+      console.log(this.data.pageNums);
+      this.roomFeedbackList(this.data.userId)
+      }
    },
    toLoad(){
     if(this.data.types==1){
@@ -271,6 +282,11 @@
              roomFeedbackList:dtnows,
              feedbackType:types
            })
+           if(data.length==0){
+            left.setData({
+              toLoadShows:false
+            })
+          }
          }else{
            wx.showToast({
              title:  res.data.msg,

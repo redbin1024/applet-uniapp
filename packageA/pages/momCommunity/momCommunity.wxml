@@ -207,6 +207,9 @@
 					{{item.content}}
 				</view>
 			</view>
+			<view class="toLoads" bindtap="toLoads" wx:if="{{toLoadShows}}">
+				加载更多数据
+			</view>
 		</view>
 	</view>
 </view>

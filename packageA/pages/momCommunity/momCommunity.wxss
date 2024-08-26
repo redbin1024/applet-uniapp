@@ -460,6 +460,17 @@
 	margin: 0 auto;
 }
 
+.toLoads{
+	background: #FF4F61;
+	color: #ffffff;
+	border-radius: 16rpx;
+	font-size: 28rpx;
+	width: 266rpx;
+	height: 68rpx;
+	text-align: center;
+	line-height: 68rpx;
+	margin: 20rpx auto;
+}
 
 .rollImgs{
 	width: 120rpx;height: 120rpx;border-radius: 100rpx;
