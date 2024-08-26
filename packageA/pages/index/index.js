@@ -118,7 +118,7 @@ Page({
 			this.homeBrand()//查询会所品牌介绍
 			this.featuredList()//精选朋友圈动态列表
 
-			this.navTenant();
+			// this.navTenant();
 		}
 		this.setData({
 			cityList: wx.getStorageSync('tenants')

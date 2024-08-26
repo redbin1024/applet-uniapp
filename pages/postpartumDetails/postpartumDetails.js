@@ -199,7 +199,7 @@ reviewList(){//查询商家总体评价列表
 recoveryRecommendation(){//查询套房热门推荐列表
   let left=this
   let data={
-    limit:4
+    limit:2
   }
         axios.get(api.suiteRrecommendation,data).then(res => {
             if(res.data.code==200){
