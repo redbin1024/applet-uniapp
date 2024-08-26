@@ -10,6 +10,7 @@
     * 页面的初始数据
     */
    data: {
+    isLoading:false,
     notLogShow:false,
     bgColor:'',
     menu:'',
@@ -173,9 +174,12 @@
    },
 
    feedPostUserPage(userId){//查询指定用户朋友圈列表
-    wx.showLoading({
-      title: '加载中',
-      })
+    // wx.showLoading({
+    //   title: '加载中',
+    //   })
+    this.setData({
+      isLoading:true
+    })
      let left=this
      let data={
        pageSize:left.data.pageSize,
@@ -233,7 +237,9 @@
               toLoadShow:true
             })
           }
-           wx.hideLoading()
+           left.setData({
+            isLoading:false
+           })
          }else{
            wx.showToast({
              title:  res.data.msg,

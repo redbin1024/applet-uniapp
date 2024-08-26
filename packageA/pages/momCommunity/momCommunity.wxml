@@ -211,3 +211,8 @@
 	</view>
 </view>
 <popUp wx:if="{{notLogShow}}"></popUp>
+<view class="loading-mask" wx:if="{{isLoading}}">
+  <view class="loading-content">
+    <text>数据加载中...</text>
+  </view>
+</view>
