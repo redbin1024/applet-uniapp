@@ -1,0 +1,155 @@
+<view class="main">
+	<view class="headTab">
+		<view wx:for="{{tabList}}" wx:key="index" bindtap="tab" data-index="{{index}}" class="{{tabIndex==index?'tabActive':'tab'}}">
+			{{item.name}}
+		</view>
+	</view>
+	<view wx:if="{{tabIndex==0}}">
+	<scroll-view scroll-x="true" class="tab-h" scroll-left="{{scrollLeft}}">
+	 <view class="tab-item {{dayIndex==index?'border-triangle-bottom':''}}" data-current="{{index}}" data-taskname="{{item.dayName}}" bindtap="swichNav"  wx:for="{{dayList}}" wx:key="index">{{item.dayName}}</view>
+ </scroll-view>
+ <view class="status1">
+	 <view class="status">
+		 <view class="status1_1">
+		 </view>
+		 <view class="status2">
+			 已入住
+		 </view>
+	 </view>
+	 <view class="status">
+		 <view class="status1_2">
+		 </view>
+		 <view class="status2">
+			 已预定
+		 </view>
+	 </view>
+	 <view class="status">
+		 <view class="status1_3">
+		 </view>
+		 <view class="status2">
+			 已换房
+		 </view>
+	 </view>
+	 <view class="status">
+		 <view class="status1_4">
+		 </view>
+		 <view class="status2">
+			 已退房
+		 </view>
+	 </view>
+ </view>
+ <view class="title">
+	 豪华套房
+ </view>
+ <scroll-view scroll-x="true" scroll-left="{{scrollLeft}}">
+	 <view class="container">
+		 <view class="table">
+			 <view class="table-row">
+				 <view class="table-cell-1">时间</view>
+				 <view class="table-cell-2">周一</view>
+				 <view class="table-cell-2">周二</view>
+				 <view class="table-cell-2">周三</view>
+				 <view class="table-cell-2">周四</view>
+				 <view class="table-cell-2">周五</view>
+			 </view>
+			 <view class="table-row">
+				 <view class="table-cell-1">8:00</view>
+				 <view class="table-cell-3">课程1</view>
+				 <view class="table-cell-3">课程2</view>
+				 <view class="table-cell-3">课程3</view>
+				 <view class="table-cell-3">课程4</view>
+				 <view class="table-cell-3">课程5</view>
+			 </view>
+			 <view class="table-row">
+				 <view class="table-cell-1">8:00</view>
+				 <view class="table-cell-3">课程1</view>
+				 <view class="table-cell-3">课程2</view>
+				 <view class="table-cell-3">课程3</view>
+				 <view class="table-cell-3">课程4</view>
+				 <view class="table-cell-3">课程5</view>
+			 </view>
+			 <view class="table-row">
+				 <view class="table-cell-1">8:00</view>
+				 <view class="table-cell-3">课程1</view>
+				 <view class="table-cell-3">课程2</view>
+				 <view class="table-cell-3">课程3</view>
+				 <view class="table-cell-3">课程4</view>
+				 <view class="table-cell-3">课程5</view>
+			 </view>
+			 <view class="table-row">
+				 <view class="table-cell-1">8:00</view>
+				 <view class="table-cell-3">课程1</view>
+				 <view class="table-cell-3">课程2</view>
+				 <view class="table-cell-3">课程3</view>
+				 <view class="table-cell-3">课程4</view>
+				 <view class="table-cell-3">课程5</view>
+			 </view>
+			 <!-- 其他时间段和周天的数据填充 -->
+		 </view>
+	 </view>
+</scroll-view>
+</view>
+<view wx:if="{{tabIndex==1}}">
+ <view class="status3">
+	 <view class="status">
+		 <view class="status1_1">
+		 </view>
+		 <view class="status2">
+			 已入住(17)
+		 </view>
+	 </view>
+	 <view class="status">
+		 <view class="status1_2">
+		 </view>
+		 <view class="status2">
+			 已预定(18)
+		 </view>
+	 </view>
+	 <view class="status">
+		 <view class="status1_4">
+		 </view>
+		 <view class="status2">
+			 空闲(19)
+		 </view>
+	 </view>
+ </view>
+ <view class="list">
+	 <view class="listTitle">
+		 豪华套房（入住2）
+	 </view>
+	 <view class="list4">
+		 <view class="list1">
+				<view class="list1_1">
+				 8001
+				</view>
+				<view class="list1_2">
+				 王子怡
+				</view>
+				<view class="list1_3">
+				 入住4天
+				</view>
+		 </view>
+		 <view class="list2">
+			 <view class="list1_1">
+				8001
+			 </view>
+			 <view class="list1_2">
+				王子怡
+			 </view>
+			 <view class="list1_3">
+				入住4天
+			 </view>
+		</view>
+		<view class="list3">
+		 <view class="list1_4">
+			8001
+		 </view>
+		 <view class="list1_5">
+			 空房
+		 </view>
+	</view>
+	 </view>
+ </view>
+</view>
+</view>
+<newBottomTab selected='2'></newBottomTab>

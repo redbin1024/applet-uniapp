@@ -204,8 +204,8 @@
       data.endDate=left.data.endDate
       data.startDate=left.data.startDate
      }else{
-      data.endDate=left.data.dayList.length>0?left.data.dayList[0].endDate:''
-      data.startDate=left.data.dayList.length>0?left.data.dayList[0].startDate:''
+      data.endDate=left.data.dayList.length>0&&left.data.dayList[0].endDate?left.data.dayList[0].endDate:''
+      data.startDate=left.data.dayList.length>0&&left.data.dayList[0].startDate?left.data.dayList[0].startDate:''
      }
      if(left.data.taskNodeId){
        data.taskNodeId=left.data.taskNodeId

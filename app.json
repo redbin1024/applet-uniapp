@@ -125,7 +125,13 @@
     "pages/newTailAfter/professionalSpeech/professionalSpeech",
     "pages/newTailAfter/eventReminder/eventReminder",
     "pages/newTailAfter/my/my",
-    "pages/newTailAfter/roomManagement/roomManagement"
+    "pages/newTailAfter/roomManagement/roomManagement",
+    "pages/bossTerminal/index/index",
+    "pages/bossTerminal/list/list",
+    "components/bossBottomTab/bossBottomTab",
+    "pages/bossTerminal/roomManagement/roomManagement",
+    "pages/bossTerminal/my/my",
+    "pages/bossTerminal/listDetails/listDetails"
   ],
   "window": {
     "backgroundTextStyle": "light",
