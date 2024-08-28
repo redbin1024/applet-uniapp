@@ -1,2 +1,4 @@
 
-   <web-view src="https://qingtie.xiaodingdang1.com/index.html"></web-view>
+<view>
+   <web-view  src="{{ src}}"></web-view>
+</view>

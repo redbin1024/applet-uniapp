@@ -6,28 +6,53 @@ Page({
   data: {
     list: [
       {
-        image: "./image/freecompress-传统3.jpg",
-        title: "title",
+        image: "http://cdn.xiaodingdang1.com/2024/08/28/586a27925ffa4a43a20ec1bc6b6dbc9e.png",
+        title: "爱丽丝",
         tips: "tips",
+        src:'https://qingtie.xiaodingdang1.com/%E7%88%B1%E4%B8%BD%E4%B8%9D/alice.html',
         id: 1,
       },
       {
-        image: "./image/freecompress-传统3.jpg",
-        title: "title",
+        image: "http://cdn.xiaodingdang1.com/2024/08/28/08a31dea5fd24b38a8e0f2df0d3bb59c.png",
+        title: "传统",
         tips: "tip22s",
+        src:'https://qingtie.xiaodingdang1.com/传统/tradition.html',
         id: 2,
       },
       {
-        image: "./image/freecompress-传统3.jpg",
-        title: "title",
+        image: "http://cdn.xiaodingdang1.com/2024/08/28/6e1ba12468694c0ca6bbef3372d1bab6.png",
+        title: "法式",
         tips: "tips",
+        src:'https://qingtie.xiaodingdang1.com/法式/french.html',
         id: 3,
       },
       {
-        image: "./image/freecompress-传统3.jpg",
-        title: "title",
-        tips: "tips",
+        image: "http://cdn.xiaodingdang1.com/2024/08/28/528a30be99b44cc5b47f58a33984b4a2.png",
+        title: "丘比特",
+        tips: "tips", 
+        src:'https://qingtie.xiaodingdang1.com/丘比特/cupid.html',
         id: 4,
+      },
+      {
+        image: "http://cdn.xiaodingdang1.com/2024/08/28/7627927847c04980a526e9b1f4b23f3d.png",
+        title: "秋天",
+        tips: "tips", 
+        src:'https://qingtie.xiaodingdang1.com/秋天/autumn.html',
+        id: 5,
+      },
+      {
+        image: "http://cdn.xiaodingdang1.com/2024/08/28/729beb75bfb94daeb1833de299cae82a.png",
+        title: "星球",
+        tips: "tips", 
+        src:'https://qingtie.xiaodingdang1.com/星球/star.html',
+        id: 6,
+      },
+      {
+        image: "http://cdn.xiaodingdang1.com/2024/08/28/ed1eb09aa82643b0b8eaebac5cbb9e9e.png",
+        title: "长颈鹿",
+        tips: "tips", 
+        src:'https://qingtie.xiaodingdang1.com/长颈鹿/giraffe.html',
+        id: 7,
       },
     ],
   },
@@ -72,10 +97,10 @@ Page({
    */
   onShareAppMessage() {},
   onJump(e){
-    let id = e.currentTarget.dataset.id
+    let src = e.currentTarget.dataset.src
     // 跳转详情页
     wx.navigateTo({
-			url: '/pages/invitationMake/Alice/Alice?id=' + id,
+			url: '/pages/invitationMake/Alice/Alice?src=' + src,
 		})
   }
 });
