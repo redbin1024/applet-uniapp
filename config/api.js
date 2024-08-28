@@ -145,4 +145,8 @@ module.exports = {
    assignLead: baseUrl + 'mp/customer_track/assign_lead',// 分配线索
    batchAssignLead: baseUrl + 'mp/customer_track/batch_assign_lead',// 批量分配线索
    getAssignmentStats: baseUrl + 'mp/customer_track/getAssignmentStats',// 查询客资分配统计 全部、待分配、已分配
+
+
+
+   tags: baseUrl + 'mp/customer_track/tags',// 查询客户标签列表
   }

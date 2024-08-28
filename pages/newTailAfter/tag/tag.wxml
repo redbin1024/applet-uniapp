@@ -3,7 +3,7 @@
 		<text style="color: #FF0000;">*</text> 意向度
 	</view>
 	<view class="tag">
-		<view wx:for="{{tagList}}" wx:key="index" class="{{tag==item.name?'tagActive':'tagList'}}" bindtap="selTag" data-index="{{index}}" data-tag="{{item.name}}">
+		<view wx:for="{{tagList}}" wx:key="index" class="{{customerOperateBO.intentLeve==item.name?'tagActive':'tagList'}}" bindtap="selTag" data-index="{{index}}" data-tag="{{item.name}}">
 			<view class="tagName">
 				{{item.name}}
 			</view>
@@ -26,10 +26,10 @@
 		解决方案
 	</view>
 	<view class="tagTitle">
-	<text style="color: #F84343;">*</text> 写跟进
+   写跟进
 	</view>
 	<view class="follow">
-	<textarea value="" placeholder="请填写跟进..."/>
+	<textarea value="{{customerOperateBO.followUpLog}}" bindinput="bindInput" placeholder="请填写跟进..."/>
 	</view>
 </view>
 <view class="btn">
@@ -45,19 +45,19 @@
 		<view class="popTitle">
 			请选择您喜欢的解决方案
 		</view>
-		<view class="popTitle1" catchtap="systemScheme">
+		<view class="popTitle1" catchtap="systemScheme" data-type="1">
 			<image src="http://cdn.xiaodingdang1.com/2024/08/15/0f17a1dda9b64e69979faca4156f7364.png" mode="" style="width: 32rpx;height: 30rpx;"/>
 			<view class="popTitle1_1">
 				系统方案
 			</view>
 		</view>
-		<view class="popTitle1">
+		<view class="popTitle1" catchtap="systemScheme" data-type="2">
 			<image src="http://cdn.xiaodingdang1.com/2024/08/15/5e7a65a379b5459f961052d648484299.png" mode="" style="width: 32rpx;height: 30rpx;"/>
 			<view class="popTitle1_1">
 				专家咨询
 			</view>
 		</view>
-		<view class="popTitle1">
+		<view class="popTitle1" catchtap="systemScheme" data-type="3"> 
 			<image src="http://cdn.xiaodingdang1.com/2024/08/15/4785e1371eea4057a7756376432e37b1.png" mode="" style="width: 32rpx;height: 30rpx;"/>
 			<view class="popTitle1_1">
 				专业话术
