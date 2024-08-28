@@ -1,5 +1,5 @@
 <view class="list_content">
-  <view class="content" wx:for="{{ list }}" wx:key="{{id}}" bindtap="onJump" data-id="{{item.id}}">
+  <view class="content" wx:for="{{ list }}" wx:key="{{src}}" bindtap="onJump" data-src="{{item.src}}">
     <image src="{{ item.image }}" mode="" />
     <span>翻页</span>
     <p class="title">{{ item.title }}</p>
