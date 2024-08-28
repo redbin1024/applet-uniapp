@@ -1,0 +1,92 @@
+<view class="main">
+	<view class="headImg">
+		<view class="headTitle" bindtap="login">
+			<view class="headTitle1">
+				<view class="name">
+					{{userList.nickname}}/普通员工
+				</view>
+				<view class="time">
+					{{userList.clubName}}
+				</view>
+			</view>
+			<image src="{{userList.avatar}}" mode="" style="width: 110rpx;height: 110rpx;border-radius: 100rpx;" />
+		</view>
+		<!-- <view class="status">
+			<view class="status1">
+				<view>
+					<view class="figure">
+						{{workResult.newLead?workResult.newLead:0}}
+					</view>
+					<view class="statusName">
+						新增线索
+					</view>
+				</view>
+			</view>
+			<view class="status1">
+				<view>
+					<view class="figure" >
+						{{workResult.total?workResult.total:0}}
+					</view>
+					<view class="statusName">
+						有进展
+					</view>
+				</view>
+			</view>
+			<view class="status1">
+				<view>
+					<view class="figure" >
+						{{workResult.pendingCommunication?workResult.pendingCommunication:0}}
+					</view>
+					<view class="statusName">
+						待跟进
+					</view>
+				</view>
+			</view>
+		</view> -->
+		<!-- <view class="next">
+			<view class="next2" id="next2" bindtap="myMessage">
+          <view class="next1">
+						<view class="nextName">我的事项</view>
+					</view>
+					<view class="more">
+						<view>
+							更多
+						</view>
+						<image src="http://cdn.xiaodingdang1.com/Iconly%EF%BC%8FLight%EF%BC%8FArrow%20-%20Right%202%403x.png" mode="" style="width: 30rpx;height: 30rpx;"/>
+					</view>
+			</view>
+			<view wx:for="{{myReminders}}" wx:key="index" wx:if="{{index<=5}}">
+			<view class="next3">
+				<view class="dot">
+				</view>
+				<image src="http://cdn.xiaodingdang1.com/2024/07/18/394d9431de3d48b89988aab0eb44cedd.png" mode="" style="width: 30rpx;height: 30rpx;margin: 20rpx 10rpx;"/>
+ 				<view style="width: 100%;">
+					{{item.reminderDate}}（{{item.description}}）
+				</view>
+			</view>
+			<view class="fgxs">
+			</view>
+		</view>
+		</view> -->
+		<view class="instrument">
+			<view class="instrumentTitle">
+				管理工具
+			</view>
+			<view class="instrument1">
+				<view class="instrument1_1" bindtap="capital">
+				 <image src="http://cdn.xiaodingdang1.com/2024/08/27/5fa087445cbc4113a93c135c424cfc03.png" mode="" style="width: 100rpx;height: 100rpx;"/>
+				 <view class="instrument1_2">
+					 全部线索
+				 </view>
+			 </view>
+			 <view class="instrument1_1">
+				 <image src="http://cdn.xiaodingdang1.com/2024/08/27/b46b5ae9bdb142719ca7ad91bbbc761e.png" mode="" style="width: 100rpx;height: 100rpx;"/>
+				 <view class="instrument1_2">
+					 房间管理
+				 </view>
+			 </view>
+			</view>
+	 </view>
+	</view>
+</view>
+<bottomTab selected='3'></bottomTab>

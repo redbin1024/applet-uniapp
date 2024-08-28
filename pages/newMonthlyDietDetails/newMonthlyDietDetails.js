@@ -196,7 +196,7 @@ suiteInfo(deliveryId){//查询优惠套餐列表
 recoveryRecommendation(){//查询产后康复热门推荐列表
   let left=this
   let data={
-    limit:4
+    limit:2
   }
         axios.get(api.recoveryRecommendation,data).then(res => {
             if(res.data.code==200){

@@ -161,6 +161,11 @@ Page({
       url: "/pages/coupon/coupon",
     });
   },
+  bossTerminal(){
+    wx.navigateTo({
+      url: '/pages/bossTerminal/index/index',
+    })
+  },
   recordsInfo() {
     //获取当前登录用户签到信息
     let left = this;

@@ -1,0 +1,135 @@
+<navigation background="{{bgColor}}" title='客资跟踪详情' isSowArrow="{{false}}"></navigation>
+<view class="main">
+	<view class="mains">
+		<view class="list" wx:for="{{[1]}}" wx:key="index" bindtap="details">
+	<view class="list1">
+		<view  class=" list1_2">
+			<view>
+			 陆川云
+			</view>
+			<view class="phone">
+			 18631412548
+			</view>
+		</view>
+		<view  class="list1_1">
+			张三
+		</view>
+	</view>
+
+	<view class="list2">
+	 <view class="list2_1">
+		 <view class="list2_2">
+			线索来源：小红书
+		 </view>
+	 </view>
+	 <view class="list2_1">
+		<view class="list2_2">
+			客户标签：意向良好
+		</view>
+	</view>
+ </view>
+ 
+ <view class="list2">
+	<view class="list2_1">
+		<view class="list2_2">
+			业务负责人 :王安雨
+		</view>
+	</view>
+	<view class="list2_1">
+	 <view class="list2_2">
+		分配者：管理员
+	 </view>
+ </view>
+</view>
+ <view class="list2">
+	 <view class="list2_3">
+		 <image src="http://cdn.xiaodingdang1.com/2024/08/13/45533ff4558642da8b6072d52185d4a1.png" mode="" style="width: 30rpx;height: 30rpx;"/>
+		 <view class="list2_4">
+			预产时间：2022-01-26
+		 </view>
+	 </view>
+ </view>
+ <view class="list2">
+	<view class="list2_3">
+		<image src="http://cdn.xiaodingdang1.com/2024/08/13/45533ff4558642da8b6072d52185d4a1.png" mode="" style="width: 30rpx;height: 30rpx;"/>
+		<view class="list2_4">
+			客户生日：2000-04-05
+		</view>
+	</view>
+</view>
+<view class="list2">
+	<view class="list2_3">
+		<image src="http://cdn.xiaodingdang1.com/2024/08/13/45533ff4558642da8b6072d52185d4a1.png" mode="" style="width: 30rpx;height: 30rpx;"/>
+		<view class="list2_4">
+			创建时间：2022-01-26 15:58:12
+		</view>
+	</view>
+</view>
+</view>
+<view class="contentTab">
+	<view class="{{index == currentIndex ? 'title-sel-selected' : 'title-sel'}}" wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick">
+		{{item.name}}
+		<hr class="line-style" />
+	</view>
+</view>
+<view class="recordList" wx:for="{{[1,2,3,4]}}" wx:key="index" wx:if="{{currentIndex==1}}">
+	 <view class="recordList2">
+		 <view class="fgx">
+		 </view>
+		 <view class="recordList1">
+			2024年12月20日 21:12
+		 </view>
+	 </view>
+	 <view class="recordList3">
+		 <view class="recordList3_1">
+			操作人员：
+		 </view>
+		 <view class="recordList3_2">
+			 小李
+		 </view>
+	 </view>
+	 <view class="recordList3">
+		<view class="recordList3_1">
+			跟进记录：
+		</view>
+		<view class="recordList3_2">
+			这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录
+		</view>
+	</view>
+</view>
+<view class="recordList" wx:for="{{[1,2,3,4]}}" wx:key="index" wx:if="{{currentIndex==0}}">
+	<view class="recordList2">
+		<view class="fgx">
+		</view>
+		<view class="recordList1">
+		 2024年12月20日 21:12
+		</view>
+	</view>
+	<view class="recordList3">
+		<view class="recordList3_1">
+			操作类型：
+		</view>
+		<view class="recordList3_2">
+			小李
+		</view>
+	</view>
+	<view class="recordList3">
+	 <view class="recordList3_1">
+		操作人员：
+	 </view>
+	 <view class="recordList3_2">
+		 这是一条跟进记录
+	 </view>
+ </view>
+ <view class="recordList3">
+	<view class="recordList3_1">
+		日志内容：
+	</view>
+	<view class="recordList3_2">
+		这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录
+	</view>
+</view>
+</view>
+	</view>
+	</view>
+	

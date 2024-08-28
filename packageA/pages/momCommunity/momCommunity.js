@@ -10,6 +10,8 @@
     * 页面的初始数据
     */
    data: {
+    toLoadShows:true,
+    isLoading:false,
     notLogShow:false,
     bgColor:'',
     menu:'',
@@ -149,12 +151,22 @@
     * 页面上拉触底事件的处理函数
     */
    onReachBottom() {
-	if(this.data.feedbackType==1){
-		this.setData({
-			pageNums: this.data.pageNums + 1,
-		})
-		this.roomFeedbackList(this.data.userId)
-	  }
+	// if(this.data.feedbackType==1){
+	// 	this.setData({
+	// 		pageNums: this.data.pageNums + 1,
+  //   })
+  //   console.log(this.data.pageNums);
+	// 	this.roomFeedbackList(this.data.userId)
+	//   }
+   },
+   toLoads(){
+    if(this.data.feedbackType==1){
+      this.setData({
+        pageNums: this.data.pageNums + 1,
+      })
+      console.log(this.data.pageNums);
+      this.roomFeedbackList(this.data.userId)
+      }
    },
    toLoad(){
     if(this.data.types==1){
@@ -173,9 +185,12 @@
    },
 
    feedPostUserPage(userId){//查询指定用户朋友圈列表
-    wx.showLoading({
-      title: '加载中',
-      })
+    // wx.showLoading({
+    //   title: '加载中',
+    //   })
+    this.setData({
+      isLoading:true
+    })
      let left=this
      let data={
        pageSize:left.data.pageSize,
@@ -189,8 +204,8 @@
       data.endDate=left.data.endDate
       data.startDate=left.data.startDate
      }else{
-      data.endDate=left.data.dayList.length>0?left.data.dayList[0].endDate:''
-      data.startDate=left.data.dayList.length>0?left.data.dayList[0].startDate:''
+      data.endDate=left.data.dayList.length>0&&left.data.dayList[0].endDate?left.data.dayList[0].endDate:''
+      data.startDate=left.data.dayList.length>0&&left.data.dayList[0].startDate?left.data.dayList[0].startDate:''
      }
      if(left.data.taskNodeId){
        data.taskNodeId=left.data.taskNodeId
@@ -233,7 +248,9 @@
               toLoadShow:true
             })
           }
-           wx.hideLoading()
+           left.setData({
+            isLoading:false
+           })
          }else{
            wx.showToast({
              title:  res.data.msg,
@@ -265,6 +282,11 @@
              roomFeedbackList:dtnows,
              feedbackType:types
            })
+           if(data.length==0){
+            left.setData({
+              toLoadShows:false
+            })
+          }
          }else{
            wx.showToast({
              title:  res.data.msg,

@@ -1,0 +1,87 @@
+// pages/newTailAfter/index/index.js
+Page({
+
+  /**
+   * 页面的初始数据
+   */
+  data: {
+    bgColor:''
+  },
+
+  /**
+   * 生命周期函数--监听页面加载
+   */
+  onLoad(options) {
+
+  },
+
+  /**
+   * 生命周期函数--监听页面初次渲染完成
+   */
+  onReady() {
+
+  },
+
+  /**
+   * 生命周期函数--监听页面显示
+   */
+  onShow() {
+
+  },
+
+  /**
+   * 生命周期函数--监听页面隐藏
+   */
+  onHide() {
+
+  },
+
+  /**
+   * 生命周期函数--监听页面卸载
+   */
+  onUnload() {
+
+  },
+
+  /**
+   * 页面相关事件处理函数--监听用户下拉动作
+   */
+  onPullDownRefresh() {
+
+  },
+
+  /**
+   * 页面上拉触底事件的处理函数
+   */
+  onReachBottom() {
+
+  },
+
+  /**
+   * 用户点击右上角分享
+   */
+  onShareAppMessage() {
+
+  },
+  onPageScroll:function(e) {
+    if(e.scrollTop>0){
+      this.setData({
+        bgColor:'#ffffff'
+      })
+    }else if(e.scrollTop<2){
+      this.setData({
+        bgColor:''
+      })
+    }
+  },
+  myClient(){//我的客户
+    wx.navigateTo({
+      url: '/pages/newTailAfter/myClient/myClient',
+    })
+  },
+  capital(){//客资跟踪
+    wx.navigateTo({
+      url: '/pages/bossTerminal/list/list',
+    })
+  }
+})

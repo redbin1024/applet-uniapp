@@ -66,22 +66,26 @@
 }
 
 .tabList1 {
-	display: flex;
 	background: #F1F1F1;
-	padding: 8rpx 20rpx;
+	padding: 0rpx 20rpx;
 	border-radius: 5px 5px 5px 5px;
 	color: #777777;
 	font-size: 28rpx;
 	margin-left: 20rpx;
 	margin-bottom: 20rpx;
+	height: 61rpx;
+	display: flex;
+	align-items: center;
 }
 .activeTab{
 	display: flex;
+	align-items: center;
+	height: 61rpx;
   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #FFEDEB), color-stop(100%, #FFF3EB));
   background: -webkit-linear-gradient(top, #FFEDEB 0%, #FFF3EB 100%);
   background: -o-linear-gradient(top, #FFEDEB 0%, #FFF3EB 100%);
   background: -ms-linear-gradient(top, #FFEDEB 0%, #FFF3EB 100%);
-	padding: 8rpx 20rpx;
+	padding: 0rpx 20rpx;
 	border-radius: 5px 5px 5px 5px;
 	color: #F1503D;
 	font-size: 28rpx;
@@ -456,6 +460,17 @@
 	margin: 0 auto;
 }
 
+.toLoads{
+	background: #FF4F61;
+	color: #ffffff;
+	border-radius: 16rpx;
+	font-size: 28rpx;
+	width: 266rpx;
+	height: 68rpx;
+	text-align: center;
+	line-height: 68rpx;
+	margin: 20rpx auto;
+}
 
 .rollImgs{
 	width: 120rpx;height: 120rpx;border-radius: 100rpx;
@@ -513,4 +528,35 @@
 	font-size: 24rpx;
 	color: #ffffff;
 	font-weight: bold;
+}
+
+.refined{
+	margin-left: 10rpx;
+}
+
+
+
+
+/* 遮罩层样式 */
+.loading-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+	z-index: 1000;
+	color: #fff;
+}
+ 
+/* 加载内容样式 */
+.loading-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  border-radius: 5px;
 }

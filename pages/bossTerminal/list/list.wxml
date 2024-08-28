@@ -1,0 +1,101 @@
+<navigation background="{{bgColor}}" title='客资跟踪' isSowArrow="{{false}}"></navigation>
+<view class="main">
+	<view class="mains">
+		<view class="heads">
+			<view class="headInput">
+				<image src="http://cdn.xiaodingdang1.com/2024/08/27/4e9e9b0169f74d07b0ce135a3855dce0.png" mode="" style="width: 24rpx;height: 24rpx;"/>
+				<input type="text" placeholder="请输入意向度、客户、负责人等搜索" class="headInput1"/>
+				<view class="search">
+					搜索
+				</view>
+				</view>
+				<view class="contentTab">
+					<view class="{{index+1 == currentIndex ? 'title-sel-selected' : 'title-sel'}}" wx:for="{{tabList}}" wx:key="index" data-index="{{index+1}}" bindtap="titleClick">
+						{{item.name}}
+						<hr class="line-style" />
+					</view>
+				</view>
+				<view class="principal1">
+					<picker bindchange="bindPickerChange" value="{{index}}" range="{{array}}">
+						<view class="principal">
+							<text class="principalTitle">筛选：</text><text class="principalTitle1">负责人</text>	 
+						</view>
+					</picker>
+					<picker bindchange="bindPickerChange" value="{{index}}" range="{{array}}">
+					<view class="principal">
+						<text class="principalTitle">排序：</text><text class="principalTitle1">{{array[index]}}</text>	 
+					</view>
+				</picker>
+				</view>
+		</view>
+<view class="list" wx:for="{{[1,2,3,4]}}" wx:key="index" bindtap="details">
+	<view class="list1">
+		<view  class=" list1_2">
+			<view>
+			 陆川云
+			</view>
+			<view class="phone">
+			 18631412548
+			</view>
+		</view>
+		<view  class="list1_1">
+			张三
+		</view>
+	</view>
+	<view class="operation">
+		<view class="operation1">
+			<view>
+				操作日志:
+			</view>
+			<view>
+				添加标签
+			</view>
+		</view>
+		<view class="operation2">
+		 <view>
+			 操作时间:
+		 </view>
+		 <view>
+		 2024.04.02 10:00:00
+		 </view>
+	 </view>
+	</view>
+	<view class="contrast">
+		<view class="contrast1">
+			低
+		</view>
+		<view class="contrast3">
+			→
+		</view>
+		<view class="contrast2">
+			高
+		</view>
+	</view>
+	<view class="list2">
+	 <view class="list2_1">
+		 <image src="http://cdn.xiaodingdang1.com/2024/08/13/45533ff4558642da8b6072d52185d4a1.png" mode="" style="width: 30rpx;height: 30rpx;"/>
+		 <view class="list2_2">
+			 业务负责人 :王安雨
+		 </view>
+	 </view>
+	 <view class="list2_1">
+		<image src="http://cdn.xiaodingdang1.com/2024/08/13/45533ff4558642da8b6072d52185d4a1.png" mode="" style="width: 30rpx;height: 30rpx;"/>
+		<view class="list2_2">
+		 分配者：管理员
+		</view>
+	</view>
+ </view>
+ <view class="list2">
+	 <view class="list2_3">
+		 <image src="http://cdn.xiaodingdang1.com/2024/08/13/45533ff4558642da8b6072d52185d4a1.png" mode="" style="width: 30rpx;height: 30rpx;"/>
+		 <view class="list2_4">
+			 创建时间：2022-01-26  15:58:12
+		 </view>
+	 </view>
+ </view>
+ <view class="list3">
+ </view>
+</view>
+</view>
+</view>
+<newBottomTab selected='1'></newBottomTab>
