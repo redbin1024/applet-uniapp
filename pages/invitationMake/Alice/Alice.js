@@ -50,7 +50,17 @@ Page({
   /**
    * 用户点击右上角分享
    */
-  onShareAppMessage() {
-
-  },
+  onShareAppMessage: function (res) {
+    // if (res.from === 'button') {
+    //   console.log("来自页面内转发按钮");
+    //   console.log(res.target);
+    // } else {
+    //   console.log("来自右上角转发菜单");
+    // }
+    return {
+      title: '宝宝请帖',
+      path: 'pages/invitationMake/Alice/Alice',
+      // 可以添加其他自定义内容，‌如imageUrl等
+    };
+  }
 });

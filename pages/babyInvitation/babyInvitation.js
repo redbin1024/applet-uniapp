@@ -30,7 +30,7 @@ Page({
         image: "http://cdn.xiaodingdang1.com/2024/08/28/528a30be99b44cc5b47f58a33984b4a2.png",
         title: "丘比特",
         tips: "tips", 
-        src:'https://qingtie.xiaodingdang1.com丘比特/cupid.html',
+        src:'https://qingtie.xiaodingdang1.com/丘比特/cupid.html',
         id: 4,
       },
       {

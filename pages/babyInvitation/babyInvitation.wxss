@@ -61,6 +61,7 @@ span {
   position: absolute;
   bottom: 19%;
   right: 10%;
+  padding:5rpx 5rpx;
   display: flex;
   align-items: center;
   justify-content: center;
