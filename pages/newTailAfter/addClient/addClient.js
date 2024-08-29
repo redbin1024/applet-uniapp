@@ -17,11 +17,11 @@ Page({
       name:'',
       tel:'',
       age:'',
-      tags:'请选择',
       source:'',
       dueDate:'请选择',
+      momBirthday:'请选择',
       customerOperateBO:{
-        customerTagId:'',
+        customerId:'',
         followUpLog:'',
         customerTagId:'',
         intentLeve:''
@@ -47,7 +47,9 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-
+    this.setData({
+      'from.customerOperateBO':wx.getStorageSync('customerOperateBO')
+    })
   },
 
   /**
@@ -115,14 +117,8 @@ Page({
   add(){
     let left=this
     let data=left.data.from
-    if(data.name==''){
-      wx.showToast({
-        title:  '请填写客户姓名',
-        icon: 'none',
-        duration: 2000//持续的时间
-      })
-      return
-    }else if(data.tel==''){
+    console.log(data);
+   if(data.tel==''){
       wx.showToast({
         title:  '请填写电话',
         icon: 'none',
@@ -137,37 +133,16 @@ Page({
       })
       return
     }
-    else if(data.wechat==''){
-      wx.showToast({
-        title:  '请填写微信',
-        icon: 'none',
-        duration: 2000//持续的时间
-      })
-      return
-    }else if(data.age==''){
-      wx.showToast({
-        title:  '请填写年龄',
-        icon: 'none',
-        duration: 2000//持续的时间
-      })
-      return
-    }else if(data.gender=='请选择'){
-      wx.showToast({
-        title:  '请选择性别',
-        icon: 'none',
-        duration: 2000//持续的时间
-      })
-      return
-    }else if(data.tags=='请选择'){
-      wx.showToast({
-        title:  '请选择客户标签',
-        icon: 'none',
-        duration: 2000//持续的时间
-      })
-      return
-    }else if(data.source==''){
+    else if(data.source==''){
       wx.showToast({
         title:  '请填写线索来源',
+        icon: 'none',
+        duration: 2000//持续的时间
+      })
+      return
+    }else if(data.customerOperateBO.customerTagId==''){
+      wx.showToast({
+        title:  '请选择客户标签',
         icon: 'none',
         duration: 2000//持续的时间
       })
@@ -195,6 +170,7 @@ Page({
             delta:1
           })
         },2000)
+        wx.removeStorageSync('customerOperateBO')
 				}else{
           left.setData({
             addShow:true
@@ -223,11 +199,22 @@ Page({
       'from.dueDate': e.detail.value
     })
   },
+  bindDateChanges: function(e) {//宝妈生日
+    this.setData({
+      'from.momBirthday': e.detail.value
+    })
+  },
   bindInput(e){//输入框
     let name=e.currentTarget.dataset.name
     let value=e.detail.value
     this.setData({
       [`${name}`]:value
+    })
+  },
+  bindInputs(e){
+    let value=e.detail.value
+    this.setData({
+      'from.customerOperateBO.followUpLog':value
     })
   }
 })

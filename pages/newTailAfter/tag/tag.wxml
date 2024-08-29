@@ -13,9 +13,9 @@
 		<text style="color: #FF0000;">*</text>客户标签
 	</view>
 	<view class="tag">
-		<view wx:for="{{tagList1}}" wx:key="index" class="{{tag1==item.name?'tagActive':'tagList'}}" bindtap="selTag1" data-index="{{index}}" data-tag="{{item.name}}">
+		<view wx:for="{{tagList1}}" wx:key="index" class="{{tagIndex==index?'tagActive':'tagList'}}" bindtap="selTag1" data-index="{{index}}" data-tag="{{item.tagName}}" data-id="{{item.id}}">
 			<view class="tagName">
-				{{item.name}}
+				{{item.tagName}}
 			</view>
 		</view>
 	</view>

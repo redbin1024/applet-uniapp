@@ -9,10 +9,10 @@
 			 <view class="fgx"></view>
 		 </view>
 		 <view class="cause2">
-			价格透明度不足
+			{{listData.name}}
 		 </view>
 		 <view class="cause3">
-			 部分月子中心在价格方面可能存在透明度不足的问题，如隐性消费、套餐内容不明确等。这些问题会让客户感到不安和不满，进而影响他们的意向度。
+			{{listData.desc}}
 		 </view>
 	</view>
 	<view class="cause">
@@ -37,4 +37,5 @@
 	</view>
 	<view class="fgx"></view>
 </view>
+<image src="{{listData.images}}" mode=""/>
 </view>

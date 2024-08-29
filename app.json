@@ -131,7 +131,8 @@
     "components/bossBottomTab/bossBottomTab",
     "pages/bossTerminal/roomManagement/roomManagement",
     "pages/bossTerminal/my/my",
-    "pages/bossTerminal/listDetails/listDetails"
+    "pages/bossTerminal/listDetails/listDetails",
+    "pages/newTailAfter/followUp/followUp"
   ],
   "window": {
     "backgroundTextStyle": "light",

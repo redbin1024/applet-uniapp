@@ -125,7 +125,17 @@ myMessage(){
   wx.navigateTo({
     url: '/pages/tailAfter/remindList/remindList',
   })
-}
+},
+myClient(){//我的客户
+  wx.navigateTo({
+    url: '/pages/newTailAfter/myClient/myClient',
+  })
+},
+addClient(){//新增客户
+  wx.navigateTo({
+    url: '/pages/newTailAfter/addClient/addClient',
+  })
+},
 // login(){
 //   wx.navigateTo({
 //     url: '/packageA/pages/login/login?identification=4' ,

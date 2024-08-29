@@ -1,12 +1,12 @@
 <navigation background="{{bgColor}}" title='专业话术' isSowArrow="{{true}}"></navigation>
 <view class="main">
-  <view class="consult" wx:for="{{[1,2,3,4]}}" wx:key="index">
+  <view class="consult" wx:for="{{listData}}" wx:key="index">
 		<view class="consult1" >
 		 <view class="consult1_1">
-			 话术一
+			 {{item.name}}
 		 </view>
 		 <view class="consult1_2">
-			“我们非常理解您对价格透明度的关注。为了消除您的顾虑，我们会详细解释每一项服务的费用，并确保没有任何隐性消费。我们的目标是让您明明白白消费，安安心心享受服务。”
+			{{item.desc}}
 		 </view>
 		</view>
 	</view>

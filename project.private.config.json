@@ -2937,6 +2937,13 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newTailAfter/eventReminder/eventReminder",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

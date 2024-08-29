@@ -7,12 +7,13 @@ Page({
    * 页面的初始数据
    */
   data: {
-    tagIndex:'',
+    tagIndex:-1,
     customerOperateBO:{
       customerId:'',
       followUpLog:'',
       customerTagId:'',
-      intentLeve:''
+      intentLeve:'',
+      customerTag:''
     },
     signinShow:false,
     addShow:true,
@@ -104,14 +105,18 @@ Page({
   selTag1(e){
     let index=e.currentTarget.dataset.index
     let tag=e.currentTarget.dataset.tag
+    let id=e.currentTarget.dataset.id
     this.setData({
       tag1:tag,
-      tagIndex:index
+      tagIndex:index,
+      'customerOperateBO.customerTagId':id,
+      'customerOperateBO.customerTag':tag
     })
   },
   selTag(e){
     let index=e.currentTarget.dataset.index
     let tag=e.currentTarget.dataset.tag
+    console.log(tag);
     this.setData({
       'customerOperateBO.intentLeve':tag
     })
@@ -131,7 +136,7 @@ Page({
   },
   cofig(){//确定
     let customerOperateBO=this.data.customerOperateBO
-    if(customerOperateBO.intentLeve=''){
+    if(customerOperateBO.intentLeve==''){
       wx.showToast({
         title:  "请选择意向度标签",
         icon: 'none',
@@ -139,7 +144,7 @@ Page({
       })
       return
     }
-    if(customerOperateBO.customerTagId=''){
+    if(customerOperateBO.customerTagId==''){
       wx.showToast({
         title:  "请选择客户标签",
         icon: 'none',
@@ -147,6 +152,11 @@ Page({
       })
       return
     }
+    wx.setStorageSync('customerOperateBO',customerOperateBO)
+    wx.navigateBack({
+      delta:1
+    })
+
   },
   batchChangeTag(){//批量更改标签
     wx.showLoading({
@@ -229,19 +239,25 @@ Page({
   systemScheme(e){//系统方案
     console.log(e);
     let type=e.currentTarget.dataset.type
-    let listData=[]
     if(type==1){
-      listData=this.data.tagList1[this.data.tagIndex].solution
+     let listData=this.data.tagList1[this.data.tagIndex].solution
+      wx.navigateTo({
+        url: '/pages/newTailAfter/systemScheme/systemScheme?listData='+JSON.stringify(listData) ,
+      })
     }
     if(type==2){
-      listData=this.data.tagList1[this.data.tagIndex].expertList
+      let listData=this.data.tagList1[this.data.tagIndex].expertList
+      wx.navigateTo({
+        url: '/pages/newTailAfter/expertConsultation/expertConsultation?listData='+JSON.stringify(listData),
+      })
     }
     if(type==3){
-      listData=this.data.tagList1[this.data.tagIndex].professionalList
+     let listData=this.data.tagList1[this.data.tagIndex].professionalList
+      wx.navigateTo({
+        url: '/pages/newTailAfter/professionalSpeech/professionalSpeech?listData='+JSON.stringify(listData),
+      })
     }
-    wx.navigateTo({
-      url: '/pages/newTailAfter/systemScheme/systemScheme?listData='+listData,
-    })
+  
   },
   tags(name){//查询客户标签
     let left=this
