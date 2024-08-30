@@ -1,18 +1,26 @@
 // pages/newTailAfter/index/index.js
+const axios = require('../../../utils/request.js').default;
+const api = require('../../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
-    bgColor:''
+    bgColor:'',
+    pageSize:10,
+    pageNum:1,
+    types:'',
+    myPageList:[],
+    getMyReminders:[]
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+      this.getList()
+      this.getMyReminders()
   },
 
   /**
@@ -54,7 +62,12 @@ Page({
    * 页面上拉触底事件的处理函数
    */
   onReachBottom() {
-
+    if(this.data.types==1){
+      this.setData({
+        pageNum: this.data.pageNum + 1,
+      })
+      this.getList()
+      }
   },
 
   /**
@@ -74,14 +87,95 @@ Page({
       })
     }
   },
-  myClient(){//我的客户
+    myClient(){//我的客户
+        wx.navigateTo({
+          url: '/pages/bossTerminal/roomManagement/roomManagement',
+        })
+      },
+      capital(){//客资跟踪
+        wx.navigateTo({
+          url: '/pages/bossTerminal/list/list',
+        })
+      },
+    
+  getList(){
+    wx.showLoading({
+      title: '加载中',
+      })
+		let left=this
+		let data={
+			pageSize:left.data.pageSize,
+			pageNum:left.data.pageNum
+    }
+    axios.get(api.allPage,data).then(res => {
+			if(res.data.code==200){
+        let data=res.data.rows
+        let types =data.length == 10 ? 1 : 2;
+        let dtnow;
+        if (left.data.pageNum == 1) {
+        dtnow = []
+        } else {
+        dtnow = left.data.myPageList
+        }
+         data.forEach(item => {
+           item.check=false
+         });
+            left.setData({
+              myPageList:dtnow.concat(data),
+        types:types
+            })
+            wx.hideLoading()
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+		})
+  },
+  getMyReminders(){
+    let left=this
+    axios.get(api.getMyReminders).then(res => {
+			if(res.data.code==200){
+              left.setData({
+                getMyReminders:res.data.data
+              })
+            wx.hideLoading()
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+		})
+  },
+  followUp(e){//写跟进
+    let customerId=e.currentTarget.dataset.id
     wx.navigateTo({
-      url: '/pages/newTailAfter/myClient/myClient',
+      url: '/pages/newTailAfter/followUp/followUp?customerId='+customerId,
     })
   },
-  capital(){//客资跟踪
+  eventReminder(e){//事项提醒
+    let customerId=e.currentTarget.dataset.id
     wx.navigateTo({
-      url: '/pages/bossTerminal/list/list',
+      url: '/pages/newTailAfter/eventReminder/eventReminder?customerId='+customerId,
     })
-  }
+  },
+  phoneCall(e){
+    let tel=e.currentTarget.dataset.tel
+    wx.makePhoneCall({
+      phoneNumber:tel,
+      success: function () {
+      console.log("成功拨打电话")
+      },
+      })
+  },
+  details(e){
+    let customerId=e.currentTarget.dataset.id
+    wx.navigateTo({
+      url: '/pages/bossTerminal/listDetails/listDetails?customerId='+customerId,
+    })
+  },
 })

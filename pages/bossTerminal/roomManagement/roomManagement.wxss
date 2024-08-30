@@ -98,12 +98,6 @@
 	font-weight: bold;
 	margin-top: 28rpx;
 }
-
-
-
-.container {
-}
- 
 .table-row {
   display: flex;
   justify-content: space-between;
@@ -116,7 +110,7 @@
   width: 14%; /* 假设一周有5天，每天有4个时间段，可根据实际调整宽度 */
   border: 1px solid #ccc;
   box-sizing: border-box;
-  height: 50px;
+  height: 100px;
 }
  
 .table-cell:nth-child(1),

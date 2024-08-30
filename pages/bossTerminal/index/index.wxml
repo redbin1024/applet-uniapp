@@ -8,7 +8,18 @@
 						<image src="http://cdn.xiaodingdang1.com/2024/08/23/67ace539e3244b76b69be4a5c3641cdf.png" mode="" style="width: 94rpx;height: 94rpx;"/>
 					</view>
 					<view class="inform3">
-						 <view class="inform1">
+						<view class="inform1" wx:for="{{getMyReminders}}" wx:key="index">
+							<view class="{{item.status?'inform1_2':'inform1_1'}}">
+								{{item.status?'已跟进':'未跟进'}}
+							</view>
+							<view class="inform1_3">
+								{{item.title}}
+							</view>
+							<view class="inform1_4">
+							 <image src="http://cdn.xiaodingdang1.com/2024/08/13/d7b6bb05b08149e3975da8ae4a49ec33.png" mode="" style="width: 9rpx;height: 18rpx;"/>
+						 </view>
+						</view>
+						 <!-- <view class="inform1">
 							 <view class="inform1_1">
 								 未跟进
 							 </view>
@@ -18,8 +29,8 @@
 							 <view class="inform1_4">
 								<image src="http://cdn.xiaodingdang1.com/2024/08/13/d7b6bb05b08149e3975da8ae4a49ec33.png" mode="" style="width: 9rpx;height: 18rpx;"/>
 							</view>
-						 </view>
-						 <view class="inform1" id="inform1">
+						 </view> -->
+						 <!-- <view class="inform1" id="inform1">
 							<view class="inform1_2">
 								未跟进
 							</view>
@@ -29,7 +40,7 @@
 							<view class="inform1_4">
 							 <image src="http://cdn.xiaodingdang1.com/2024/08/13/d7b6bb05b08149e3975da8ae4a49ec33.png" mode="" style="width: 9rpx;height: 18rpx;"/>
 						 </view>
-						</view>
+						</view> -->
 					</view>
 			</view>
 			<view class="instrument">
@@ -54,7 +65,7 @@
 			<view>
 				<view class="allPersonal">
 					  <view class="allPersonal_1">
-							个人全部线索
+							全部线索
 						</view>
 						<view class="allPersonal_2">
 							<view class="allPersonal_3">
@@ -65,18 +76,18 @@
 							</view>
 						</view>
 				</view>
-				<view class="list" wx:for="{{[1,2,3,4]}}" wx:key="index">
+				<view class="list" wx:for="{{myPageList}}" wx:key="index" bindtap="details" data-id="{{item.customerId}}">
 					 <view class="list1">
 						 <view  class=" list1_2">
 							 <view>
-								陆川云
+								{{item.name}}
 							 </view>
 							 <view class="phone">
-								18631412548
+								{{item.tel}}
 							 </view>
 						 </view>
-						 <view  class="list1_1">
-							 张三
+						 <view  class="{{item.intention=='高意向'?'list1_1':item.intention=='中意向'?'list1_3':'list1_4'}}">
+							 {{item.intention}}
 						 </view>
 					 </view>
 					 <view class="operation">
@@ -93,7 +104,7 @@
 								操作时间:
 							</view>
 							<view>
-							2024.04.02 10:00:00
+						{{item.lastOperateTime}}
 							</view>
 						</view>
 					 </view>
@@ -110,41 +121,41 @@
 					 </view>
 					 <view class="list2">
 						<view class="list2_1">
-							<image src="http://cdn.xiaodingdang1.com/2024/08/13/45533ff4558642da8b6072d52185d4a1.png" mode="" style="width: 30rpx;height: 30rpx;"/>
+							<image src="http://cdn.xiaodingdang1.com/2024/08/30/8170a30be230451dad93eb20109b0e14.png" mode="" style="width: 30rpx;height: 30rpx;"/>
 							<view class="list2_2">
-								业务负责人 :王安雨
+								业务负责人 :{{item.createTime}}
 							</view>
 						</view>
 						<view class="list2_1">
-						 <image src="http://cdn.xiaodingdang1.com/2024/08/13/45533ff4558642da8b6072d52185d4a1.png" mode="" style="width: 30rpx;height: 30rpx;"/>
+						 <image src="http://cdn.xiaodingdang1.com/2024/08/30/d7e598a5e69c48159ba86b3c2998af2a.png" mode="" style="width: 30rpx;height: 30rpx;"/>
 						 <view class="list2_2">
-							分配者：管理员
+							分配者：{{item.assignmentName}}
 						 </view>
 					 </view>
 					</view>
 					<view class="list2">
 						<view class="list2_3">
-							<image src="http://cdn.xiaodingdang1.com/2024/08/13/45533ff4558642da8b6072d52185d4a1.png" mode="" style="width: 30rpx;height: 30rpx;"/>
+							<image src="http://cdn.xiaodingdang1.com/2024/08/30/2e90d7272c184095b9531190f1974363.png" mode="" style="width: 30rpx;height: 30rpx;"/>
 							<view class="list2_4">
-								创建时间：2022-01-26  15:58:12
+								创建时间：{{item.createTime}}
 							</view>
 						</view>
 					</view>
 					<view class="writeFollow">
-						<view class="writeFollow1">
+						<view class="writeFollow1" bindtap="followUp" data-id="{{item.customerId}}">
 						写跟进
 						</view>
 					</view>
 					<view class="list3">
 					</view>
 					<view class="list4">
-						<view class="list4_1">
+						<view class="list4_1" bindtap="phoneCall" data-tel="{{item.tel}}">
 							<image src="http://cdn.xiaodingdang1.com/2024/08/13/4235cd7216be4b66958530dc6cfb4fe2.png" mode="" style="width: 24rpx;height: 24rpx;"/>
 							<view class="list4_2">
 								打电话
 							</view>
 						</view>
-						<view class="list4_1">
+						<view class="list4_1" bindtap="eventReminder" data-id="{{item.customerId}}">
 							<image src="http://cdn.xiaodingdang1.com/2024/08/13/266c58565d244b02ae814b228b6e006a.png" mode="" style="width: 24rpx;height: 24rpx;"/>
 							<view  class="list4_3">
 								提醒我

@@ -30,6 +30,8 @@
 .inform1{
 	display: flex;
 	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 10rpx;
 }
 .inform1_1{
 	background: #FFEBEB;
@@ -118,6 +120,18 @@
 .list1_1{
 	background: #E8EEFF;
 	color: #1456F0;
+	padding: 8rpx 18rpx;
+	border-radius: 6rpx;
+}
+.list1_3{
+	background: #f0d6c6;
+	color: #FF6C11;
+	padding: 8rpx 18rpx;
+	border-radius: 6rpx;
+}
+.list1_4{
+	background: #f3cdcd;
+	color: #F84343;
 	padding: 8rpx 18rpx;
 	border-radius: 6rpx;
 }
