@@ -392,6 +392,7 @@ Page({
 				})
 				let address = res.data.data.locationCity ? res.data.data.locationCity : '' + res.data.data.locationAddress ? res.data.data.locationAddress : ''
 				left.geocodes(address)
+				wx.setStorageSync('servicePhone', res.data.data.servicePhone)
 			} else {
 				wx.showToast({
 					title: res.data.msg,
