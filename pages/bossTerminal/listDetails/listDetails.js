@@ -7,6 +7,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    customerId:'',
     detailList:'',
     followedLogList:[],
     logList:[],
@@ -29,8 +30,11 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    this.operationLogs()
+    this.setData({
+      customerId:options.customerId
+    })
     this.customerDetail(options.customerId)
+    this.operationLogs()
   },
 
   /**
@@ -127,7 +131,8 @@ Page({
           let left=this
           let data={
             pageSize:left.data.pageSize,
-            pageNum:left.data.pageNum
+            pageNum:left.data.pageNum,
+            customerId:left.data.customerId
           }
           axios.get(api.operationLogs,data).then(res => {
             if(res.data.code==200){
@@ -164,7 +169,8 @@ Page({
           let left=this
           let data={
             pageSize:left.data.pageSize,
-            pageNum:left.data.pageNum
+            pageNum:left.data.pageNum,
+            customerId:left.data.customerId
           }
           axios.get(api.followedLogs,data).then(res => {
             if(res.data.code==200){

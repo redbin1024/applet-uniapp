@@ -134,7 +134,7 @@
 						</view>
 					</view>
 					<view class="writeFollow">
-						<view class="writeFollow1" bindtap="followUp" data-id="{{item.customerId}}">
+						<view class="writeFollow1" catchtap="followUp" data-id="{{item.customerId}}">
 						写跟进
 						</view>
 					</view>
@@ -147,7 +147,7 @@
 								打电话
 							</view>
 						</view>
-						<view class="list4_1" bindtap="eventReminder" data-id="{{item.customerId}}">
+						<view class="list4_1" catchtap="eventReminder" data-id="{{item.customerId}}">
 							<image src="http://cdn.xiaodingdang1.com/2024/08/13/266c58565d244b02ae814b228b6e006a.png" mode="" style="width: 24rpx;height: 24rpx;"/>
 							<view  class="list4_3">
 								提醒我
