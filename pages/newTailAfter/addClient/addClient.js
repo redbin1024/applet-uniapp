@@ -87,6 +87,7 @@ Page({
 
   },
   bindDateChange: function(e) {//预产期
+    console.log(e.detail.value);
       this.setData({
         'from.dueDate': e.detail.value
       })
@@ -194,11 +195,11 @@ Page({
       'from.tags': e.detail.value==0?'高意向':e.detail.value==1?'中意向':'低意向'
     })
   },
-  bindDateChange: function(e) {//预产期
-    this.setData({
-      'from.dueDate': e.detail.value
-    })
-  },
+  // bindDateChange: function(e) {//预产期
+  //   this.setData({
+  //     'from.dueDate': e.detail.value
+  //   })
+  // },
   bindDateChanges: function(e) {//宝妈生日
     this.setData({
       'from.momBirthday': e.detail.value

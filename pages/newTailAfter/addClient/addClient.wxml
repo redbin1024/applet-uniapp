@@ -40,9 +40,9 @@
 			解决方案
 		</view>
 	</view>
-	<view class="import" bindchange="bindDateChange">
+	<view class="import" >
 		<view>
-			<picker mode="date" value="{{from.dueDate}}" >
+			<picker mode="date" value="{{from.dueDate}}" bindchange="bindDateChange">
 				<view class="picker">
 					{{from.dueDate}}
 				</view>
@@ -81,13 +81,13 @@
 		</picker>
 		<image src="http://cdn.xiaodingdang1.com/2024/08/14/eec3b3d9c4cf41caa8ba35574fd1354c.png" mode="" style="width: 12rpx;height: 20rpx;"/>
 	</view>
-	<view class="title">
+	<!-- <view class="title">
 	地址
 	</view>
 	<view class="import">
 		<input type="text" class="inp" placeholder="请输入地址" bindinput="bindInput" data-name="from.name"/>
-	</view>
-	<view class="title">
+	</view> -->
+	<!-- <view class="title">
 	意向房型
 	</view>
 	<view class="import">
@@ -100,8 +100,8 @@
 			</picker>
 		</view>
 		<image src="http://cdn.xiaodingdang1.com/2024/08/14/eec3b3d9c4cf41caa8ba35574fd1354c.png" mode="" style="width: 12rpx;height: 20rpx;"/>
-	</view>
-	<view class="title">
+	</view> -->
+	<!-- <view class="title">
 		意向套餐
 	</view>
 	<view class="import">
@@ -113,7 +113,7 @@
 			</picker>
 		</view>
 		<image src="http://cdn.xiaodingdang1.com/2024/08/14/eec3b3d9c4cf41caa8ba35574fd1354c.png" mode="" style="width: 12rpx;height: 20rpx;"/>
-	</view>
+	</view> -->
 </view>
 </view>
 <view class="blank">
