@@ -2944,6 +2944,20 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newGuestCapital/index/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newGuestCapital/guestCapital/guestCapital",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

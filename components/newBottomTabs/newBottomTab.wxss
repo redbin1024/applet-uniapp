@@ -1,0 +1,29 @@
+.tabbar image{
+  display: block;
+	margin: 0 auto 0rpx;
+}
+.tabTitle{
+  font-size: 20rpx;
+}
+.cu-bar{
+  position: fixed;
+  bottom: 34rpx;
+  width: 90%;
+  color: #000 !important;
+  background-color: #fff;
+  display: flex;
+	justify-content: space-around;
+	padding: 20rpx 0 20rpx 0;
+  z-index: 999;
+  left: 5%;
+  border-radius: 100rpx;
+  opacity: 0.7;
+}
+.tabImg{
+	width: 50rpx;
+	height: 50rpx;
+}
+.text-active{
+	color: #3F6FFF;
+	text-align: center;
+}
