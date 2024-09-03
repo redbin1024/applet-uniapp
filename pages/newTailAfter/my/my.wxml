@@ -73,7 +73,7 @@
 				销售工具
 			</view>
 			<view class="instrument1">
-				<view class="instrument1_1">
+				<view class="instrument1_1" bindtap="addClient">
 					<image src="http://cdn.xiaodingdang1.com/2024/08/15/00551b7e821e4678b1bc6aa44c5100ab.png" mode="" style="width: 100rpx;height: 100rpx;"/>
 					<view class="instrument1_2">
 						新增客户

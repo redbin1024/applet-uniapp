@@ -131,7 +131,13 @@
     "components/bossBottomTab/bossBottomTab",
     "pages/bossTerminal/roomManagement/roomManagement",
     "pages/bossTerminal/my/my",
-    "pages/bossTerminal/listDetails/listDetails"
+    "pages/bossTerminal/listDetails/listDetails",
+    "pages/newTailAfter/followUp/followUp",
+    "pages/newGuestCapital/index/index",
+    "components/newBottomTabs/newBottomTab",
+    "pages/newGuestCapital/my/my",
+    "pages/newGuestCapital/guestCapital/guestCapital",
+    "pages/salesSection/index/index"
   ],
   "window": {
     "backgroundTextStyle": "light",

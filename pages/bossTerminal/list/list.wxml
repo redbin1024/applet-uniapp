@@ -4,21 +4,21 @@
 		<view class="heads">
 			<view class="headInput">
 				<image src="http://cdn.xiaodingdang1.com/2024/08/27/4e9e9b0169f74d07b0ce135a3855dce0.png" mode="" style="width: 24rpx;height: 24rpx;"/>
-				<input type="text" placeholder="请输入意向度、客户、负责人等搜索" class="headInput1"/>
-				<view class="search">
+				<input type="text" placeholder="请输入意向度、客户、负责人等搜索" class="headInput1" bindinput="bindinput"/>
+				<view class="search" bindtap="search">
 					搜索
 				</view>
 				</view>
 				<view class="contentTab">
-					<view class="{{index+1 == currentIndex ? 'title-sel-selected' : 'title-sel'}}" wx:for="{{tabList}}" wx:key="index" data-index="{{index+1}}" bindtap="titleClick">
+					<view class="{{index+1 == currentIndex ? 'title-sel-selected' : 'title-sel'}}" wx:for="{{tabList}}" wx:key="index" data-index="{{index+1}}" data-name="{{item.name}}" bindtap="titleClick">
 						{{item.name}}
 						<hr class="line-style" />
 					</view>
 				</view>
 				<view class="principal1">
-					<picker bindchange="bindPickerChange" value="{{index}}" range="{{array}}">
+					<picker bindchange="bindUser" value="{{index}}" data-user="{{userList}}" range-key="nickname" range="{{userList}}">
 						<view class="principal">
-							<text class="principalTitle">筛选：</text><text class="principalTitle1">负责人</text>	 
+							<text class="principalTitle">筛选：</text><text class="principalTitle1">{{followerName}}</text>	 
 						</view>
 					</picker>
 					<picker bindchange="bindPickerChange" value="{{index}}" range="{{array}}">
@@ -28,18 +28,18 @@
 				</picker>
 				</view>
 		</view>
-<view class="list" wx:for="{{[1,2,3,4]}}" wx:key="index" bindtap="details">
+<view class="list" wx:for="{{myPageList}}" wx:key="index" bindtap="details" data-id="{{item.customerId}}">
 	<view class="list1">
 		<view  class=" list1_2">
 			<view>
-			 陆川云
+			 {{item.name}}
 			</view>
 			<view class="phone">
-			 18631412548
+			 {{item.tel}}
 			</view>
 		</view>
-		<view  class="list1_1">
-			张三
+		<view  class="{{item.intention=='高意向'?'list1_1':item.intention=='中意向'?'list1_3':'list1_4'}}">
+			{{item.intentLeve}}
 		</view>
 	</view>
 	<view class="operation">
@@ -56,7 +56,7 @@
 			 操作时间:
 		 </view>
 		 <view>
-		 2024.04.02 10:00:00
+		 {{item.lastOperateTime}}
 		 </view>
 	 </view>
 	</view>
@@ -73,23 +73,23 @@
 	</view>
 	<view class="list2">
 	 <view class="list2_1">
-		 <image src="http://cdn.xiaodingdang1.com/2024/08/13/45533ff4558642da8b6072d52185d4a1.png" mode="" style="width: 30rpx;height: 30rpx;"/>
+		 <image src="http://cdn.xiaodingdang1.com/2024/08/30/8170a30be230451dad93eb20109b0e14.png" mode="" style="width: 30rpx;height: 30rpx;"/>
 		 <view class="list2_2">
-			 业务负责人 :王安雨
+			 业务负责人 :{{item.followerName}}
 		 </view>
 	 </view>
 	 <view class="list2_1">
-		<image src="http://cdn.xiaodingdang1.com/2024/08/13/45533ff4558642da8b6072d52185d4a1.png" mode="" style="width: 30rpx;height: 30rpx;"/>
+		<image src="http://cdn.xiaodingdang1.com/2024/08/30/d7e598a5e69c48159ba86b3c2998af2a.png" mode="" style="width: 30rpx;height: 30rpx;"/>
 		<view class="list2_2">
-		 分配者：管理员
+		 分配者：{{item.assignmentName}}
 		</view>
 	</view>
  </view>
  <view class="list2">
 	 <view class="list2_3">
-		 <image src="http://cdn.xiaodingdang1.com/2024/08/13/45533ff4558642da8b6072d52185d4a1.png" mode="" style="width: 30rpx;height: 30rpx;"/>
+		 <image src="http://cdn.xiaodingdang1.com/2024/08/30/2e90d7272c184095b9531190f1974363.png" mode="" style="width: 30rpx;height: 30rpx;"/>
 		 <view class="list2_4">
-			 创建时间：2022-01-26  15:58:12
+			 创建时间：{{item.createTime}}
 		 </view>
 	 </view>
  </view>

@@ -64,8 +64,9 @@ Page({
 
   },
   phoneCall(){
+   let servicePhone= wx.getStorageSync('servicePhone')
     wx.makePhoneCall({
-      phoneNumber:'13923702554',
+      phoneNumber:servicePhone,
       success: function () {
       console.log("成功拨打电话")
       },

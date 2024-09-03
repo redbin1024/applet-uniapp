@@ -1,0 +1,141 @@
+<navigation background="{{bgColor}}" title='客资跟踪' isSowArrow="{{true}}"></navigation>
+<view class="main">
+	<view class="mains">
+	<view class="content">
+		 <image src="http://cdn.xiaodingdang1.com/2024/09/02/ca3cf0d10e2b4754a8df696c533bd3e1.png" mode="" style="width: 100%;height: 340rpx;"/>
+		 <view class="inform">
+			 <view class="title">
+				消息通知
+			 </view>
+			 <view class="inform1">
+				 <view class="inform1_1">
+					 <view class="inform1_2">
+						 新操作
+					 </view>
+					 <view class="inform1_3">
+						小李刚刚添加了一个标签
+					 </view>
+				 </view>
+				 <view class="inform1_4">
+					 15分钟前
+				 </view>
+			 </view>
+			 <view class="inform1">
+				<view class="inform1_1">
+					<view class="inform1_2">
+						新操作
+					</view>
+					<view class="inform1_3">
+					 小李刚刚添加了一个标签
+					</view>
+				</view>
+				<view class="inform1_4">
+					15分钟前
+				</view>
+			</view>
+		 </view>
+		 <view class="inform">
+			 <view class="inform2">
+				<view class="title">
+					线索数据
+				</view>
+				<view class="inform2_1">
+					<view class="inform2_2">
+						本月
+					</view>
+					<image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
+				</view>
+			 </view>
+			 <view class="inform2_3">
+				 <view class="inform2_4">
+					 <view class="inform2_5">
+						 投放
+					 </view>
+					 <view class="inform2_6">
+						 <view class="inform2_7">
+							 123
+						 </view>
+						 <image src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png" mode="" style="width: 6rpx;height: 13rpx;"/>
+					 </view>
+				 </view>
+				 <view class="inform2_4">
+					<view class="inform2_5">
+						毛客
+					</view>
+					<view class="inform2_6">
+						<view class="inform2_7">
+							123
+						</view>
+						<image src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png" mode="" style="width: 6rpx;height: 13rpx;"/>
+					</view>
+				</view>
+				<view class="inform2_4">
+					<view class="inform2_5">
+						有效
+					</view>
+					<view class="inform2_6">
+						<view class="inform2_7">
+							123
+						</view>
+						<image src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png" mode="" style="width: 6rpx;height: 13rpx;"/>
+					</view>
+				</view>
+			 </view>
+			 <view class="inform2_3">
+				<view class="inform2_4">
+					<view class="inform2_5">
+						到店
+					</view>
+					<view class="inform2_6">
+						<view class="inform2_7">
+							123
+						</view>
+						<image src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png" mode="" style="width: 6rpx;height: 13rpx;"/>
+					</view>
+				</view>
+				<view class="inform2_4">
+				 <view class="inform2_5">
+					成交
+				 </view>
+				 <view class="inform2_6">
+					 <view class="inform2_7">
+						 123
+					 </view>
+					 <image src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png" mode="" style="width: 6rpx;height: 13rpx;"/>
+				 </view>
+			 </view>
+			 <view class="inform2_4">
+				 <view class="inform2_5">
+					金额
+				 </view>
+				 <view class="inform2_6">
+					 <view class="inform2_7">
+						 123
+					 </view>
+					 <image src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png" mode="" style="width: 6rpx;height: 13rpx;"/>
+				 </view>
+			 </view>
+			</view>
+		</view>
+		<view class="contentTab">
+			<view wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick">
+				<view class="{{currentIndex==index?'title-sel-selected':'title-sel-selecteds'}}" wx:if="{{index==0}}">
+					{{item.name}}
+				</view>
+				<view class="{{currentIndex==index?'title-sel-selected1':'title-sel-selecteds1'}}" wx:if="{{index==1}}">
+					{{item.name}}
+				</view>
+				<view class="{{currentIndex==index?'title-sel-selected2':'title-sel-selecteds2'}}" wx:if="{{index==2}}">
+					{{item.name}}
+				</view>
+				<view class="line-style" wx:if="{{currentIndex==0}}">
+				</view>
+				<view class="line-style1" wx:if="{{currentIndex==1}}">
+				</view>
+				<view class="line-style2" wx:if="{{currentIndex==2}}">
+				</view>
+			</view>
+		</view>
+	</view>
+</view>
+</view>

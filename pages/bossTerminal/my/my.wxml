@@ -79,7 +79,7 @@
 					 全部线索
 				 </view>
 			 </view>
-			 <view class="instrument1_1">
+			 <view class="instrument1_1" bindtap="myClient">
 				 <image src="http://cdn.xiaodingdang1.com/2024/08/27/b46b5ae9bdb142719ca7ad91bbbc761e.png" mode="" style="width: 100rpx;height: 100rpx;"/>
 				 <view class="instrument1_2">
 					 房间管理

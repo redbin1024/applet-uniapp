@@ -3,38 +3,32 @@
 		客户姓名
 	</view>
 	<view class="import">
-		<input type="text" class="inp" placeholder="请输入客户姓名"/>
+		<input type="text" class="inp" placeholder="请输入客户姓名" bindinput="bindInput" data-name="from.name"/>
 	</view>
-	<view class="title">
-		年龄
-	</view>
-	<view class="import">
-		<input type="text" class="inp" placeholder="请输入宝妈年龄"/>
-	</view>
-	<view class="title">
-		宝妈生日
-	</view>
-	<view class="import">
-		<input type="text" class="inp" placeholder="请输入宝妈生日"/>
-	</view>
+
 	<view class="title">
 		<text style="color: #FF0000;">*</text> 联系方式
 	</view>
 	<view class="import">
-		<input type="text" class="inp" placeholder="请输入联系方式"/>
+		<input type="text" class="inp" placeholder="请输入联系方式" bindinput="bindInput" data-name="from.tel"/>
 	</view>
 	<view class="title">
 		<text style="color: #FF0000;">*</text> 线索来源
 	</view>
 	<view class="import">
-		<input type="text" class="inp" placeholder="请输入线索来源"/>
+		<input type="text" class="inp" placeholder="请输入线索来源" bindinput="bindInput" data-name="from.source"/>
 	</view>
-	<view class="title">
-		<text style="color: #FF0000;">*</text> 客户标签
+	<view class="title1">
+		<view>
+			<text style="color: #FF0000;">*</text> 客户标签
+		</view>
+		<view class="title1_1">
+			{{from.customerOperateBO.intentLeve}}
+		</view>
 	</view>
 	<view class="import" bindtap="tag">
 		<view>
-			请选择客户标签
+			{{from.customerOperateBO.customerTag?from.customerOperateBO.customerTag:'请选择客户标签'}}
 		</view>
 		<image src="http://cdn.xiaodingdang1.com/2024/08/14/eec3b3d9c4cf41caa8ba35574fd1354c.png" mode="" style="width: 12rpx;height: 20rpx;"/>
 	</view>
@@ -46,15 +40,21 @@
 			解决方案
 		</view>
 	</view>
-	<view class="import">
+	<view class="import" >
 		<view>
-			<picker mode="date" value="{{date}}" bindchange="bindDateChange">
+			<picker mode="date" value="{{from.dueDate}}" bindchange="bindDateChange">
 				<view class="picker">
-					{{date}}
+					{{from.dueDate}}
 				</view>
 			</picker>
 		</view>
 		<image src="http://cdn.xiaodingdang1.com/2024/08/14/eec3b3d9c4cf41caa8ba35574fd1354c.png" mode="" style="width: 12rpx;height: 20rpx;"/>
+	</view>
+	<view class="title">
+	写跟进
+	</view>
+	<view class="import">
+	  <textarea value="{{from.customerOperateBO.followUpLog}}" placeholder="请填写跟进..." style="height:180rpx ;" bindinput="bindInputs" data-name="from.customerOperateBO.followUpLog"/>
 	</view>
 	<view class="more" bindtap="more" wx:if="{{!moreShow}}">
 		<view>
@@ -63,19 +63,31 @@
 		<image src="http://cdn.xiaodingdang1.com/2024/08/19/a6c37893ecf743e69fc6e7888195225c.png" mode="" style="width:58rpx;height: 48rpx;"/>
 	</view>
 	<view wx:if="{{moreShow}}">
+
 	<view class="title">
-		<text style="color: #FF0000;">*</text> 写跟进
+		年龄
 	</view>
 	<view class="import">
-	  <textarea value="" placeholder="请填写跟进..." style="height:180rpx ;"/>
+		<input type="text" class="inp" placeholder="请输入宝妈年龄" bindinput="bindInput" data-name="from.age"/>
 	</view>
 	<view class="title">
+		宝妈生日
+	</view>
+	<view class="import">
+		<picker mode="date" value="{{from.momBirthday}}" bindchange="bindDateChanges">
+			<view class="picker">
+				{{from.momBirthday}}
+			</view>
+		</picker>
+		<image src="http://cdn.xiaodingdang1.com/2024/08/14/eec3b3d9c4cf41caa8ba35574fd1354c.png" mode="" style="width: 12rpx;height: 20rpx;"/>
+	</view>
+	<!-- <view class="title">
 	地址
 	</view>
 	<view class="import">
-		<input type="text" class="inp" placeholder="请输入地址"/>
-	</view>
-	<view class="title">
+		<input type="text" class="inp" placeholder="请输入地址" bindinput="bindInput" data-name="from.name"/>
+	</view> -->
+	<!-- <view class="title">
 	意向房型
 	</view>
 	<view class="import">
@@ -88,8 +100,8 @@
 			</picker>
 		</view>
 		<image src="http://cdn.xiaodingdang1.com/2024/08/14/eec3b3d9c4cf41caa8ba35574fd1354c.png" mode="" style="width: 12rpx;height: 20rpx;"/>
-	</view>
-	<view class="title">
+	</view> -->
+	<!-- <view class="title">
 		意向套餐
 	</view>
 	<view class="import">
@@ -101,7 +113,7 @@
 			</picker>
 		</view>
 		<image src="http://cdn.xiaodingdang1.com/2024/08/14/eec3b3d9c4cf41caa8ba35574fd1354c.png" mode="" style="width: 12rpx;height: 20rpx;"/>
-	</view>
+	</view> -->
 </view>
 </view>
 <view class="blank">

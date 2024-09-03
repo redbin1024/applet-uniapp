@@ -1,21 +1,21 @@
 <view class="main">
 	<view class="contentTab">
-		<view class="{{index+1 == currentIndex ? 'title-sel-selected' : 'title-sel'}}" wx:for="{{tabList}}" wx:key="index" data-index="{{index+1}}" bindtap="titleClick">
+		<view class="{{index+1 == currentIndex ? 'title-sel-selected' : 'title-sel'}}" wx:for="{{tabList}}" wx:key="index" data-name="{{item.name}}" data-index="{{index+1}}" bindtap="titleClick">
 			{{item.name}}
 			<hr class="line-style" />
 		</view>
 	</view>
 	<view class="lists">
-	<view class="list" wx:for="{{[1,2,3,4]}}" wx:key="index">
+	<view class="list" wx:for="{{myPageList}}" wx:key="index">
 		<view class="list1">
 			<view  class="list1_1">
-				已跟进
+				{{item.followUpStatus=='FOLLOWED_UP'?'已跟进':item.followUpStatus=='NOT_FOLLOWED_UP'?'待跟进':''}}
 			</view>
 			<view  class="list1_2">
-				张三
+				{{item.name}}
 			</view>
 			<view  class="list1_3">
-				13923702554
+				{{item.tel}}
 			</view>
 		
 		</view>
@@ -23,13 +23,13 @@
 			<view class="list2_1">
 				<image src="http://cdn.xiaodingdang1.com/2024/08/13/45533ff4558642da8b6072d52185d4a1.png" mode="" style="width: 30rpx;height: 30rpx;"/>
 				<view class="list2_2">
-				 意向度：<text style="color: #1456F0;">高意向</text>
+				 意向度：<text style="color: #1456F0;">{{item.intentLeve}}</text>
 				</view>
 			</view>
 			<view class="list2_1">
 			 <image src="http://cdn.xiaodingdang1.com/2024/08/13/45533ff4558642da8b6072d52185d4a1.png" mode="" style="width: 30rpx;height: 30rpx;"/>
 			 <view class="list2_2">
-				 提醒状态：<text style="color: #1456F0;">已提醒</text>
+				 提醒状态：<text style="color: #1456F0;">{{item.reminderStatus?'已提醒':'未提醒'}}</text>
 			 </view>
 		 </view>
 		</view>
@@ -37,13 +37,13 @@
 		 <view class="list2_1">
 			 <image src="http://cdn.xiaodingdang1.com/2024/08/13/45533ff4558642da8b6072d52185d4a1.png" mode="" style="width: 30rpx;height: 30rpx;"/>
 			 <view class="list2_2">
-				 负责人 : 王安雨
+				 负责人 : {{item.followerName}}
 			 </view>
 		 </view>
 		 <view class="list2_1">
 			<image src="http://cdn.xiaodingdang1.com/2024/08/13/45533ff4558642da8b6072d52185d4a1.png" mode="" style="width: 30rpx;height: 30rpx;"/>
 			<view class="list2_2">
-			 分配者：管理员
+			 分配者：{{item.assignmentName}}
 			</view>
 		</view>
 	 </view>
@@ -51,7 +51,7 @@
 		 <view class="list2_3">
 			 <image src="http://cdn.xiaodingdang1.com/2024/08/13/45533ff4558642da8b6072d52185d4a1.png" mode="" style="width: 30rpx;height: 30rpx;"/>
 			 <view class="list2_4">
-				 预产时间：2022-01-26
+				 预产时间：{{item.dueDate}}
 			 </view>
 		 </view>
 	 </view>
@@ -59,31 +59,31 @@
 		 <view class="list2_3">
 			 <image src="http://cdn.xiaodingdang1.com/2024/08/13/45533ff4558642da8b6072d52185d4a1.png" mode="" style="width: 30rpx;height: 30rpx;"/>
 			 <view class="list2_4">
-				 创建时间：2022-01-26  15:58:12
+				 创建时间：{{item.createTime}}
 			 </view>
 		 </view>
 	 </view>
 	 <view class="writeFollow">
-		<view class="writeFollow1">
+		<view class="writeFollow1" catchtap="followUp" data-id="{{item.customerId}}">
 		写跟进
 		</view>
 	</view>
 	 <view class="list3">
 	 </view>
 	 <view class="list4">
-		 <view class="list4_1">
+		 <view class="list4_1" bindtap="phoneCall" data-tel="{{item.tel}}">
 			 <image src="http://cdn.xiaodingdang1.com/2024/08/13/4235cd7216be4b66958530dc6cfb4fe2.png" mode="" style="width: 24rpx;height: 24rpx;"/>
 			 <view class="list4_2">
 				 打电话
 			 </view>
 		 </view>
-		 <view class="list4_1">
+		 <!-- <view class="list4_1" catchtap="followUp" data-id="{{item.customerId}}">
 			<image src="http://cdn.xiaodingdang1.com/2024/08/13/b4a013006cdd4140a616b67c554f43b3.png" mode="" style="width: 24rpx;height: 24rpx;"/>
 			<view  class="list4_4">
 				写跟进
 			</view>
-		</view>
-		 <view class="list4_1">
+		</view> -->
+		 <view class="list4_1" catchtap="eventReminder" data-id="{{item.customerId}}">
 			 <image src="http://cdn.xiaodingdang1.com/2024/08/13/266c58565d244b02ae814b228b6e006a.png" mode="" style="width: 24rpx;height: 24rpx;"/>
 			 <view  class="list4_3">
 				 提醒我

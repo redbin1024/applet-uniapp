@@ -7,6 +7,14 @@ Page({
    * 页面的初始数据
    */
   data: {
+    tagIndex:-1,
+    customerOperateBO:{
+      customerId:'',
+      followUpLog:'',
+      customerTagId:'',
+      intentLeve:'',
+      customerTag:''
+    },
     signinShow:false,
     addShow:true,
     tagBatch:'',
@@ -25,20 +33,7 @@ Page({
         name:'低意向',
       },
      ],
-     tagList1:[
-      {
-       name:'价格不透明',
-     },
-     {
-       name:'销售功利心太强',
-     },
-     {
-      name:'口碑与推荐',
-    },
-    {
-      name:'服务质量参差不齐',
-    },
-    ]
+     tagList1:[]
   },
 
   /**
@@ -110,16 +105,22 @@ Page({
   selTag1(e){
     let index=e.currentTarget.dataset.index
     let tag=e.currentTarget.dataset.tag
+    let id=e.currentTarget.dataset.id
     this.setData({
-      tag1:tag
+      tag1:tag,
+      tagIndex:index,
+      'customerOperateBO.customerTagId':id,
+      'customerOperateBO.customerTag':tag
     })
   },
   selTag(e){
     let index=e.currentTarget.dataset.index
     let tag=e.currentTarget.dataset.tag
+    console.log(tag);
     this.setData({
-      tag:tag
+      'customerOperateBO.intentLeve':tag
     })
+    this.tags(tag)
     // if(index==0){
     //   tagList.forEach(item=>{
     //     item.check=!item.check
@@ -134,27 +135,28 @@ Page({
     // }
   },
   cofig(){//确定
-    if(this.data.tagBatch==1){
-      if(this.data.tag==''){
-        wx.showToast({
-          title:  "请选择标签",
-          icon: 'none',
-          duration: 2000//持续的时间
-        })
-        return
-      }
-      this.changeTag()
-    }else{
-      if(this.data.tag==''){
-        wx.showToast({
-          title:  "请选择标签",
-          icon: 'none',
-          duration: 2000//持续的时间
-        })
-        return
-      }
-     this.batchChangeTag()
+    let customerOperateBO=this.data.customerOperateBO
+    if(customerOperateBO.intentLeve==''){
+      wx.showToast({
+        title:  "请选择意向度标签",
+        icon: 'none',
+        duration: 2000//持续的时间
+      })
+      return
     }
+    if(customerOperateBO.customerTagId==''){
+      wx.showToast({
+        title:  "请选择客户标签",
+        icon: 'none',
+        duration: 2000//持续的时间
+      })
+      return
+    }
+    wx.setStorageSync('customerOperateBO',customerOperateBO)
+    wx.navigateBack({
+      delta:1
+    })
+
   },
   batchChangeTag(){//批量更改标签
     wx.showLoading({
@@ -234,9 +236,49 @@ Page({
       signinShow:!this.data.signinShow
     })
   },
-  systemScheme(){//系统方案
-    wx.navigateTo({
-      url: '/pages/newTailAfter/systemScheme/systemScheme',
+  systemScheme(e){//系统方案
+    console.log(e);
+    let type=e.currentTarget.dataset.type
+    if(type==1){
+     let listData=this.data.tagList1[this.data.tagIndex].solution
+      wx.navigateTo({
+        url: '/pages/newTailAfter/systemScheme/systemScheme?listData='+JSON.stringify(listData) ,
+      })
+    }
+    if(type==2){
+      let listData=this.data.tagList1[this.data.tagIndex].expertList
+      wx.navigateTo({
+        url: '/pages/newTailAfter/expertConsultation/expertConsultation?listData='+JSON.stringify(listData),
+      })
+    }
+    if(type==3){
+     let listData=this.data.tagList1[this.data.tagIndex].professionalList
+      wx.navigateTo({
+        url: '/pages/newTailAfter/professionalSpeech/professionalSpeech?listData='+JSON.stringify(listData),
+      })
+    }
+  
+  },
+  tags(name){//查询客户标签
+    let left=this
+		axios.get(api.tags).then(res => {
+			if(res.data.code==200){
+        left.setData({
+          tagList1:res.data.data
+        })
+				}else{
+					wx.showToast({
+						title:  res.data.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+  },
+  bindInput(e){
+    let value=e.detail.value
+    this.setData({
+      'customerOperateBO.followUpLog':value
     })
   }
 })

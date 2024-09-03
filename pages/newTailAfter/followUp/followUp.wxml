@@ -1,0 +1,13 @@
+<view class="main">
+	<view class="remark">
+		<view class="title">
+			写跟进
+		</view>
+		<textarea value="{{notes}}" bindinput="bindinput" placeholder="请填写您的跟进" class="textarea"/>
+	</view>
+</view>
+<view class="btn">
+	<view class="btnCofig" bindtap="cofig">
+		确定
+	</view>
+</view>

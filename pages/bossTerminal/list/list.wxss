@@ -105,6 +105,18 @@
 	padding: 8rpx 18rpx;
 	border-radius: 6rpx;
 }
+.list1_3{
+	background: #f0d6c6;
+	color: #FF6C11;
+	padding: 8rpx 18rpx;
+	border-radius: 6rpx;
+}
+.list1_4{
+	background: #f3cdcd;
+	color: #F84343;
+	padding: 8rpx 18rpx;
+	border-radius: 6rpx;
+}
 .list1_2{
 	display: flex;
 	color: #333333;

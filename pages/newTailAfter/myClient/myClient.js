@@ -1,10 +1,17 @@
 // pages/newTailAfter/myClient/myClient.js
+const axios = require('../../../utils/request.js').default;
+const api = require('../../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
+    intentLeve:'',
+    pageSize:10,
+    pageNum:1,
+    types:'',
+    myPageList:[],
     currentIndex:1,
     tabList:[
       {
@@ -67,7 +74,12 @@ Page({
    * 页面上拉触底事件的处理函数
    */
   onReachBottom() {
-
+    if(this.data.types==1){
+      this.setData({
+        pageNum: this.data.pageNum + 1,
+      })
+      this.getList()
+      }
   },
 
   /**
@@ -79,9 +91,72 @@ Page({
       //用户点击tab时调用
       titleClick: function (e) {
         let index= e.currentTarget.dataset.index
+        let intentLeve= e.currentTarget.dataset.name
           this.setData({
             //拿到当前索引并动态改变
             currentIndex:index,
+            intentLeve:intentLeve
+          })
+          this.getList()
+      },
+      getList(){
+        wx.showLoading({
+          title: '加载中',
+          })
+        let left=this
+        let data={
+          pageSize:left.data.pageSize,
+          pageNum:left.data.pageNum
+        }
+        if(left.data.intentLeve!='全部'){
+          data.intentLeve=left.data.intentLeve
+        }
+        axios.get(api.myPage,data).then(res => {
+          if(res.data.code==200){
+            let data=res.data.rows
+            let types =data.length == 10 ? 1 : 2;
+            let dtnow;
+            if (left.data.pageNum == 1) {
+            dtnow = []
+            } else {
+            dtnow = left.data.myPageList
+            }
+             data.forEach(item => {
+               item.check=false
+             });
+                left.setData({
+                  myPageList:dtnow.concat(data),
+            types:types
+                })
+                wx.hideLoading()
+              }else{
+                wx.showToast({
+                  title:  res.data.msg,
+                  icon: 'none',
+                  duration: 2000//持续的时间
+                })
+              }
+        })
+      },
+      followUp(e){//写跟进
+        let customerId=e.currentTarget.dataset.id
+        wx.navigateTo({
+          url: '/pages/newTailAfter/followUp/followUp?customerId='+customerId,
+        })
+      },
+      eventReminder(e){//事项提醒
+        let customerId=e.currentTarget.dataset.id
+        wx.navigateTo({
+          url: '/pages/newTailAfter/eventReminder/eventReminder?customerId='+customerId,
+        })
+      },
+      phoneCall(e){
+        let tel=e.currentTarget.dataset.tel
+        wx.makePhoneCall({
+          phoneNumber:tel,
+          success: function () {
+          console.log("成功拨打电话")
+          },
           })
       },
 })

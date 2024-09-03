@@ -125,7 +125,17 @@ myMessage(){
   wx.navigateTo({
     url: '/pages/tailAfter/remindList/remindList',
   })
-}
+},
+ capital(){//客资跟踪
+      wx.navigateTo({
+        url: '/pages/bossTerminal/list/list',
+      })
+    },
+  myClient(){//我的客户
+        wx.navigateTo({
+          url: '/pages/bossTerminal/roomManagement/roomManagement',
+        })
+      },
 // login(){
 //   wx.navigateTo({
 //     url: '/packageA/pages/login/login?identification=4' ,

@@ -218,5 +218,15 @@ Page({
     wx.navigateTo({
       url: "/pages/newTailAfter/index/index",
     });
+  },
+  newGuestCapital(){
+    wx.navigateTo({
+      url: "/pages/newGuestCapital/index/index",
+    });
+  },
+  salesSection(){
+    wx.navigateTo({
+      url: '/pages/salesSection/index/index',
+    })
   }
 });

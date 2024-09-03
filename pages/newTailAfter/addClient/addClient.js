@@ -1,4 +1,6 @@
 // pages/newTailAfter/addClient/addClient.js
+const axios = require('../../../utils/request.js').default;
+const api = require('../../../config/api.js');
 Page({
 
   /**
@@ -10,7 +12,21 @@ Page({
     array:['一室一厅','两室一厅'],
     setMeal:'请选择意向套餐',
     arrays:['套餐a','套餐b'],
-    moreShow:false
+    moreShow:false,
+    from:{
+      name:'',
+      tel:'',
+      age:'',
+      source:'',
+      dueDate:'请选择',
+      momBirthday:'请选择',
+      customerOperateBO:{
+        customerId:'',
+        followUpLog:'',
+        customerTagId:'',
+        intentLeve:''
+      }
+    }
   },
 
   /**
@@ -31,7 +47,9 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-
+    this.setData({
+      'from.customerOperateBO':wx.getStorageSync('customerOperateBO')
+    })
   },
 
   /**
@@ -69,8 +87,9 @@ Page({
 
   },
   bindDateChange: function(e) {//预产期
+    console.log(e.detail.value);
       this.setData({
-        date: e.detail.value
+        'from.dueDate': e.detail.value
       })
   },
   bindPickerChange: function(e) {//意向房型 意向套餐
@@ -94,6 +113,109 @@ Page({
   tag(){//客户标签
     wx.navigateTo({
       url: '/pages/newTailAfter/tag/tag',
+    })
+  },
+  add(){
+    let left=this
+    let data=left.data.from
+    console.log(data);
+   if(data.tel==''){
+      wx.showToast({
+        title:  '请填写电话',
+        icon: 'none',
+        duration: 2000//持续的时间
+      })
+      return
+    }else if(!/^1[3456789]\d{9}$/.test(data.tel)){
+      wx.showToast({
+        title:  '请填写正确的手机号',
+        icon: 'none',
+        duration: 2000//持续的时间
+      })
+      return
+    }
+    else if(data.source==''){
+      wx.showToast({
+        title:  '请填写线索来源',
+        icon: 'none',
+        duration: 2000//持续的时间
+      })
+      return
+    }else if(data.customerOperateBO.customerTagId==''){
+      wx.showToast({
+        title:  '请选择客户标签',
+        icon: 'none',
+        duration: 2000//持续的时间
+      })
+      return
+    }else if(data.dueDate=='请选择'){
+      wx.showToast({
+        title:  '请选择预产期',
+        icon: 'none',
+        duration: 2000//持续的时间
+      })
+      return
+    }
+    left.setData({
+      addShow:false
+    })
+    axios.post(api.createCustomer,data).then(res => {
+			if(res.data.code==200){
+				wx.showToast({
+          title:  "新增成功",
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+        setTimeout(()=>{
+          wx.navigateBack({
+            delta:1
+          })
+        },2000)
+        wx.removeStorageSync('customerOperateBO')
+				}else{
+          left.setData({
+            addShow:true
+          })
+					wx.showToast({
+						title:  res.data.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+		})
+  },
+  bindPickerChange: function(e) {//性别
+    this.setData({
+      'from.gender': e.detail.value==0?'男':'女'
+    })
+  },
+  bindTags: function(e) {//客户标签
+    console.log(e);
+    this.setData({
+      'from.tags': e.detail.value==0?'高意向':e.detail.value==1?'中意向':'低意向'
+    })
+  },
+  // bindDateChange: function(e) {//预产期
+  //   this.setData({
+  //     'from.dueDate': e.detail.value
+  //   })
+  // },
+  bindDateChanges: function(e) {//宝妈生日
+    this.setData({
+      'from.momBirthday': e.detail.value
+    })
+  },
+  bindInput(e){//输入框
+    let name=e.currentTarget.dataset.name
+    let value=e.detail.value
+    this.setData({
+      [`${name}`]:value
+    })
+  },
+  bindInputs(e){
+    let value=e.detail.value
+    this.setData({
+      'from.customerOperateBO.followUpLog':value
     })
   }
 })
