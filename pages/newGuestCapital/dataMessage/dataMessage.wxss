@@ -1,0 +1,77 @@
+.main {
+	z-index: 999;
+	background: -webkit-gradient(linear, left top, left bottom, color-stop(10%, #C6D8FA), color-stop(100%, #F3F3F4));
+	background: -webkit-linear-gradient(top, #C6D8FA 10%, #F3F3F4 100%);
+	background: -o-linear-gradient(top, #C6D8FA 10%, #F3F3F4 100%);
+	background: -ms-linear-gradient(top, #C6D8FA 10%, #F3F3F4 100%);
+}
+
+.mains {
+	background: url(http://cdn.xiaodingdang1.com/2024/09/02/35a90af25a8e4896bc756453e0d58314.png) no-repeat;
+	background-size: 100% auto;
+	padding: 180rpx 32rpx 0 32rpx;
+}
+
+.content {}
+
+.inform {
+	background: #ffffff;
+	border-radius: 20rpx;
+	padding: 28rpx 26rpx;
+	margin-top: 20rpx;
+}
+
+.title {
+	font-size: 32rpx;
+	color: #333333;
+	font-weight: bold;
+	margin-bottom: 8rpx;
+}
+.inform2 {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.inform2_1 {
+	display: flex;
+	align-items: center;
+	padding: 10rpx 20rpx;
+	border-radius: 12rpx;
+	background: #faf9f9;
+}
+
+.inform2_2 {
+	
+	margin-right: 52rpx;
+	color: #333333;
+	font-size: 28rpx;
+}
+.inform2_4{
+	color: #333333;
+	font-size: 28rpx;
+}
+.inform2_5{
+	color: #FF6C11;
+	font-size: 28rpx;
+	margin-top: 10rpx;
+	margin-bottom: 32rpx ;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

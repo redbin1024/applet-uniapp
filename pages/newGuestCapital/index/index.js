@@ -78,5 +78,15 @@ Page({
     wx.navigateTo({
       url: '/pages/newGuestCapital/guestCapital/guestCapital',
     })
+  },
+  room(){//房态管理
+    wx.navigateTo({
+      url: '/pages/newGuestCapital/room/room',
+    })
+  },
+  dataMessage(){//会所数据
+    wx.navigateTo({
+      url: '/pages/newGuestCapital/dataMessage/dataMessage',
+    })
   }
 })
