@@ -23,7 +23,7 @@ Component({
     },
     heightCustom:{
       type:Number,
-      value:200
+      value:0
     },
     backgroundImg:{
       type: String,

@@ -222,7 +222,7 @@
 .screen {
 	display: flex;
 
-	margin-top: 36rpx;
+	margin-top: 50rpx;
 }
 
 .screen .left,
