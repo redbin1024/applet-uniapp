@@ -136,7 +136,8 @@
     "pages/newGuestCapital/index/index",
     "components/newBottomTabs/newBottomTab",
     "pages/newGuestCapital/my/my",
-    "pages/newGuestCapital/guestCapital/guestCapital"
+    "pages/newGuestCapital/guestCapital/guestCapital",
+    "pages/salesSection/index/index"
   ],
   "window": {
     "backgroundTextStyle": "light",
