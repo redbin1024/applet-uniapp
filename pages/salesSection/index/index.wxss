@@ -1,1 +1,466 @@
 /* pages/salesSection/index/index.wxss */
+.main {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+}
+
+.main .header_img {
+	width: 686rpx;
+	height: 340rpx;
+	position: absolute;
+	z-index: 100;
+	left: 0;
+	right: 0;
+	margin: auto;
+	top: 182rpx;
+}
+
+.content {
+
+	position: absolute;
+	top: 560rpx;
+	/* width: 100vw; */
+	left: 0;
+	padding-left: 32rpx;
+	padding-right: 32rpx;
+
+}
+
+.title {
+	font-family: PingFang SC, PingFang SC;
+	font-weight: 500;
+	font-size: 32rpx;
+	color: #333333;
+	line-height: 38rpx;
+}
+
+.intention {
+	display: flex;
+	margin-top: 20rpx;
+	flex-wrap: wrap;
+}
+
+.intention image {
+	width: 8rpx;
+	height: 10rpx;
+	object-fit: cover;
+	vertical-align: middle;
+}
+
+.list {
+	width: 30%;
+}
+
+.problemtitle {
+	width: 100%;
+	font-family: PingFang SC, PingFang SC;
+	font-weight: 400;
+	font-size: 28rpx;
+	color: #333333;
+	line-height: 33rpx;
+	margin-bottom: 16rpx;
+	margin-top: 24rpx;
+}
+
+.list_title {
+	font-family: PingFang SC, PingFang SC;
+	font-weight: 400;
+	font-size: 28rpx;
+	color: #333333;
+	line-height: 33rpx;
+	text-align: left;
+}
+
+.list_item .list .number {
+	font-family: D-DIN-DIN, D-DIN-DIN;
+	font-weight: bold;
+	font-size: 32rpx;
+	color: #F84343;
+	line-height: 38rpx;
+	margin-top: 8rpx;
+	margin-right: 8rpx;
+}
+
+.list_item {
+	width: 100%;
+	display: flex;
+	flex-wrap: wrap;
+}
+
+.problemList {
+	width: 28%;
+}
+
+.list_item .problemList:nth-child(2),
+.list_item .problemList:nth-child(3) {
+	width: 18%;
+}
+
+.problem_ti {
+	font-family: PingFang SC, PingFang SC;
+	font-weight: 400;
+	font-size: 24rpx;
+	color: #777777;
+	line-height: 28rpx;
+}
+
+.problem_number {
+	font-family: PingFang SC, PingFang SC;
+	font-weight: 600;
+	font-size: 28rpx;
+	color: #FF6C11;
+	line-height: 33rpx;
+	margin-right: 8rpx;
+}
+
+.number_con {
+	margin-top: 8rpx;
+}
+
+.extension,
+.clue {
+	width: 386rpx;
+	height: 46rpx;
+	background: linear-gradient(270deg, rgba(255, 235, 235, 0) 0%, #FFEBEB 100%);
+	border-radius: 100rpx 100rpx 100rpx 100rpx;
+	font-family: PingFang SC, PingFang SC;
+	font-weight: 400;
+	font-size: 24rpx;
+	color: #F84343;
+	line-height: 28rpx;
+	padding: 6rpx 14rpx;
+}
+
+.clue {
+	background: linear-gradient(270deg, rgba(224, 255, 242, 0) 0%, #E0FFF2 100%);
+	border-radius: 100rpx 100rpx 100rpx 100rpx;
+	color: #0BBD71;
+}
+
+.tips {
+	margin-top: 72rpx;
+	margin-bottom: 72rpx;
+}
+
+.tips .list {
+	display: flex;
+	width: 100%;
+	align-items: center;
+	position: relative;
+}
+
+.tips .list:nth-child(2) {
+	margin-top: 28rpx;
+}
+
+.tips .list p {
+	font-family: PingFang SC, PingFang SC;
+	font-weight: 400;
+	font-size: 24rpx;
+	color: #333333;
+	line-height: 28rpx;
+}
+
+.tips .list span {
+	width: 100rpx;
+	height: 40rpx;
+	display: flex;
+	align-items: center;
+}
+
+.name {
+	color: #3f6fff;
+}
+
+.day {
+	color: #f84343;
+}
+
+.number {
+	color: #0BBD71;
+}
+
+.tips .list image {
+	width: 10rpx;
+	height: 18rpx;
+	/* border-radius: 0rpx 0rpx 0rpx 0rpx; */
+	/* border: 3rpx solid #777777; */
+	position: absolute;
+	right: 0;
+}
+
+.clue_content .clue_header {
+	display: flex;
+	/* justify-content: space-between; */
+
+}
+
+.clue_title {
+	font-family: PingFang SC, PingFang SC;
+	font-weight: 500;
+	font-size: 34rpx;
+	color: #333333;
+	line-height: 40rpx;
+}
+
+.clue_icon span {
+	font-family: PingFang SC, PingFang SC;
+	font-weight: 400;
+	font-size: 28rpx;
+	color: #AAAAAA;
+	line-height: 33rpx;
+	margin-right: 12rpx;
+}
+
+.clue_icon image {
+	width: 8rpx;
+	height: 18rpx;
+
+}
+
+.screen {
+	display: flex;
+
+	margin-top: 36rpx;
+}
+
+.screen .left,
+.screen .right {
+	display: flex;
+	align-items: center;
+}
+
+.screen .left span {
+	font-family: PingFang SC, PingFang SC;
+	font-weight: 400;
+	font-size: 28rpx;
+	color: #333333;
+	line-height: 33rpx;
+	margin-right: 8rpx;
+}
+
+.screen .left image {
+	width: 24rpx;
+	height: 24rpx;
+}
+
+.screen .right {
+	font-family: PingFang SC, PingFang SC;
+	font-weight: 400;
+	font-size: 28rpx;
+	color: #777777;
+	line-height: 33rpx;
+	margin-left: 60rpx;
+}
+
+.screen .right span {
+	color: #000;
+	margin-left: 10rpx;
+}
+
+.follow-up,
+.not-followed-up,
+.not-reminded,
+.reminded {
+	background: #E8EEFF;
+	border-radius: 6rpx 6rpx 6rpx 6rpx;
+	font-family: PingFang SC, PingFang SC;
+	font-weight: 400;
+	font-size: 24rpx;
+	color: #1456F0;
+	padding: 8rpx 18rpx;
+	margin-right: 20rpx;
+}
+
+.not-reminded {
+	background: #EBEBEB;
+	border-radius: 6rpx 6rpx 6rpx 6rpx;
+	color: #AAAAAA;
+}
+
+.reminded {
+	background: rgba(63, 111, 255, 0.1);
+	border-radius: 6rpx 6rpx 6rpx 6rpx;
+	color: #3F6FFF;
+}
+
+.clue_content_list .clue_header {
+	display: flex;
+	justify-content: flex-start;
+	align-items: center;
+	margin-top: 54rpx;
+	margin-bottom: 28rpx;
+}
+
+.not-followed-up {
+	background: rgba(248, 67, 67, 0.1);
+	border-radius: 6rpx 6rpx 6rpx 6rpx;
+	color: #F84343;
+}
+
+.name_con {
+	font-family: PingFang SC, PingFang SC;
+	font-weight: 400;
+	font-size: 30rpx;
+	color: #000000;
+	line-height: 35rpx;
+	display: flex;
+}
+
+.clue_itme_content {
+	display: flex;
+	flex-wrap: wrap;
+}
+
+.name_con .clue_name {
+	margin-right: 12rpx;
+	display: flex;
+}
+
+.clue_item {
+	display: flex;
+	align-items: center;
+	width: 50%;
+}
+
+.clue_item .clue_icon {
+	width: 30rpx;
+	height: 30rpx;
+	margin-right: 0;
+}
+
+.clue_item .info {
+	margin: 24rpx 16rpx;
+	font-family: PingFang SC, PingFang SC;
+	font-weight: 400;
+	font-size: 28rpx;
+	color: #646A73;
+	line-height: 33rpx;
+}
+
+.info_text {
+	margin: 0 !important;
+}
+
+.clue_item .clue_icon {
+	font-family: PingFang SC, PingFang SC;
+	font-weight: 400;
+	font-size: 28rpx;
+	color: #646A73;
+	line-height: 33rpx;
+}
+
+.clue_content .clue_item:last-child {
+	width: 100%;
+	position: relative;
+}
+
+.onbtn {
+	background: #3F6FFF;
+	border-radius: 6rpx 6rpx 6rpx 6rpx;
+	font-family: PingFang SC, PingFang SC;
+	font-weight: 400;
+	font-size: 28rpx;
+	color: #FFFFFF;
+	padding: 6rpx 20rpx;
+	position: absolute;
+	right: 0;
+}
+
+.clue_footer .clue_btn,
+.btn_list {
+	display: flex;
+
+}
+
+.btn_list {
+	width: 35%;
+	margin: 24rpx 0;
+	justify-content: center;
+	align-items: center;
+}
+
+.clue_icon {
+	width: 24rpx;
+	height: 24rpx;
+	margin-right: 12rpx;
+}
+
+.btn_text {
+	font-family: PingFang SC, PingFang SC;
+	font-weight: 400;
+	font-size: 28rpx;
+	color: #333333;
+	line-height: 33rpx;
+}
+
+.blue {
+	color: #3f6fff;
+}
+
+.red {
+	color: #f84343;
+}
+
+.segmentation {
+	border: 1rpx solid #D0D3D5;
+	margin: 24rpx 0;
+}
+
+
+.clue_content .clue_header .tab:nth-child(1) {
+	margin-left: 0;
+
+}
+
+.tab {
+	display: flex;
+	width: 20%;
+	margin-left: 54rpx;
+	font-family: PingFang SC, PingFang SC;
+	font-weight: 400;
+	font-size: 28rpx;
+	color: #FF6C11;
+	line-height: 33rpx;
+	width: 20%;
+	position: relative;
+}
+
+.tab-active {
+	font-size: 36rpx;
+	width: 30%;
+	font-weight: bold;
+}
+
+.suspension {
+	width: 138rpx;
+	height: 138rpx;
+	background: #3F6FFF;
+	border-radius: 0rpx 0rpx 0rpx 0rpx;
+	font-family: PingFang SC, PingFang SC;
+	font-weight: 400;
+	font-size: 28rpx;
+	color: #FFFFFF;
+	line-height: 33rpx;
+	position: fixed;
+	right: 0;
+	bottom: 25%;
+	border-radius: 50%;
+	/* padding: 30rpx; */
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.suspension p {
+	width: 50%;
+	text-align: center;
+}
+.tab_sl{
+	height: 4rpx;
+    width: 100rpx;
+    position: absolute;
+    left: 11px;
+    bottom: -10px;
+}

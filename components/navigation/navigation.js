@@ -1,4 +1,6 @@
 // navbar.js
+
+
 // 获取应用实例
 const App = getApp();
 Component({
@@ -19,6 +21,18 @@ Component({
       type: String,
       value: ''
     },
+    heightCustom:{
+      type:Number,
+      value:200
+    },
+    backgroundImg:{
+      type: String,
+      value: ''
+    },
+    isFixed:{
+      type: Boolean,
+      value: true
+    }
   },
   data:{
     capsuleTop: '', //胶囊距离屏幕顶部的距离
