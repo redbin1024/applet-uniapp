@@ -54,6 +54,7 @@
 	<view class="list_3">
 		跟进记录
 	</view>
+	<view wx:for="{{list}}" wx:key="index" >
 	<view class="list_4">
 		<view class="list_5">
 			2024年12月20日 21:12
@@ -62,8 +63,15 @@
 			价格不透明
 		</view>
 	</view>
-	<view class="list_7">
+	<view class="list_7" >
 		这是一条这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录跟进记录
+	</view>
+</view>
+	<view class="unfold" wx:if="{{list.length>0}}">
+		<view class="unfold1">
+			展开
+		</view>
+		<image src="http://cdn.xiaodingdang1.com/2024/09/04/57905075dca143319f6b2e6dbf3f7b70.png" mode="" style="width: 22rpx;height: 14rpx;"/>
 	</view>
 	<view class="list"> 
 		<view class="list_1">
@@ -161,21 +169,23 @@
 	</view>
 	<view class="fgx">
 	</view>
-	<view>
-		<view>
+	<view class="blank">
+	</view>
+	<view class="bottomBtn">
+		<view class="bottomBtn_1">
 			负责人：销售A
 		</view>
-		<view>
+		<view class="bottomBtn_2">
 			<image src="http://cdn.xiaodingdang1.com/2024/09/03/a65a44359ef74440a5399cd8563c4034.png" mode="" style="width: 24rpx;height: 24rpx;"/>
-			<view>
+			<view class="bottomBtn_3">
 				联系他
 			</view>
 		</view>
-		<view>
+		<view class="bottomBtn_4">
 			<image src="http://cdn.xiaodingdang1.com/2024/09/03/959662683c29484bab0d5bde98c08c40.png" mode="" style="width: 24rpx;height: 24rpx;"/>
-			<view>
+			<view class="bottomBtn_5">
 				点赞
 			</view>
 		</view>
-	</view>
+</view>
 </view>
