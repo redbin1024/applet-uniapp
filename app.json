@@ -141,7 +141,10 @@
     "pages/newGuestCapital/room/room",
     "pages/newGuestCapital/inform/inform",
     "pages/newGuestCapital/dataMessage/dataMessage",
-    "pages/newGuestCapital/customerDetails/customerDetails"
+    "pages/newGuestCapital/customerDetails/customerDetails",
+    "pages/salesSection/message/index",
+    "pages/salesSection/addCustom/index",
+    "pages/salesSection/followUp/index"
   ],
   "window": {
     "backgroundTextStyle": "light",

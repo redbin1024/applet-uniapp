@@ -62,7 +62,15 @@
                         </view>
                     </view>
                     <view class="right">
-                        <view>提醒状态: <span>全部</span> </view>
+
+                        <picker bindchange="bindPickerChange" value="{{remindIndex}}" range="{{remindList}}">
+                            <view class="picker">
+                                提醒状态: <span>{{remindList[remindIndex]}}</span>
+                                <image
+                                    src="http://cdn.xiaodingdang1.com/2024/09/04/02355be628434f89a391294d986a8e98.png">
+                                </image>
+                            </view>
+                        </picker>
                     </view>
                 </view>
                 <view class="clue_content_list">
@@ -153,7 +161,7 @@
             </view>
         </view>
     </view>
-    <view class="suspension">
+    <view class="suspension" bindtap="onAddCustom">
         <p>新增客户</p>
     </view>
 </view>

@@ -1,0 +1,73 @@
+.main {
+	background: #Fff;
+	padding: 26rpx 32rpx;
+	margin-top: 108rpx;
+}
+
+.label_top {
+	margin-top: 40rpx;
+}
+
+.header {
+	font-family: PingFang SC, PingFang SC;
+	font-weight: 500;
+	font-size: 34rpx;
+	color: rgb(51, 51, 51);
+	display: flex
+}
+
+.icon {
+	color: #FF0000;
+}
+
+.list_content {
+	display: flex;
+	flex-wrap: wrap;
+	margin: 20rpx 0 40rpx 0;
+	overflow: hidden;
+}
+
+.list {
+	font-family: PingFang SC, PingFang SC;
+	font-weight: 400;
+	font-size: 28rpx;
+	color: #333333;
+	margin-right: 20rpx;
+	padding: 12rpx 40rpx;
+	margin-top: 20rpx;
+}
+
+.list_active {
+	color: #FFFFFF;
+	background: #3F6FFF;
+	border-radius: 8rpx 8rpx 8rpx 8rpx;
+}
+
+.label {}
+.expand {
+	font-family: PingFang SC, PingFang SC;
+	font-weight: 500;
+	font-size: 30rpx;
+	color: #3F6FFF;
+	width: 100%;
+	text-align: center;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+}
+
+.expand p {
+	width: 100%;
+}
+
+.expand image {
+	height: 13.87rpx;
+	width: 18rpx;
+	margin-top: 12rpx;
+}
+textarea {
+	background: #FFFFFF;
+	border-radius: 23rpx;
+	border: 2rpx solid #3F6FFF;
+	padding: 26rpx 24rpx;
+}

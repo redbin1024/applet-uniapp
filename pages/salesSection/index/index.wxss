@@ -409,6 +409,11 @@
 	background: #D0D3D5;
 	height: 1rpx;
 }
+.right image{
+	width: 18rpx;
+	height: 20rpx;
+	margin-left: 52rpx;
+}
 
 
 .clue_content .clue_header .tab:nth-child(1) {

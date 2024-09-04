@@ -1,0 +1,60 @@
+<navigation background="{{bgColor}}" title='跟进记录' isSowArrow="{{true}}"></navigation>
+<view class="main">
+	<view class="label_top">
+		<view class="header">
+			<span class="icon">*</span>
+			<view class="label">
+				意向度
+			</view>
+		</view>
+		<view class="list_content">
+			<view wx:for="{{intentionList}}" wx:key="index"
+				class="{{intentionActive==index?'list list_active':'list'}}">
+				{{item}}
+			</view>
+
+		</view>
+	</view>
+	<view class="label_top">
+		<view class="header">
+			<span class="icon">*</span>
+			<view class="label">
+				客户标签
+			</view>
+		</view>
+		<view class="list_content" style="height: {{isExpant?'170rpx':'auto'}};margin-bottom:0">
+			<view wx:for="{{labelList}}" wx:key="index"
+				class="{{listIndex==index?'list list_active':'list'}}">
+				{{item}}
+			</view>
+			
+		</view>
+		<view class="expand" bindtap="onClickEx" data-id="{{isExpant}}">
+			<p>展开</p>
+			<image src="http://cdn.xiaodingdang1.com/2024/09/04/7f6802ec5f9f440a913049c0fe180941.png"></image>
+	</view>
+
+	
+	</view>
+
+	<view class="label_top">
+		<view class="header">
+			<view class="label">
+				写跟进
+			</view>
+		</view>
+		<view  style="padding: 26rpx 0">
+			<textarea maxlength="-1" 	auto-height placeholder="请填写跟进..." />
+	</view>
+	</view>
+	<view class="label_top">
+		<view class="header">
+			<view class="label">
+				跟进历史
+			</view>
+		</view>
+		<view  style="padding: 26rpx 0">
+		
+	</view>
+	</view>
+</view>

@@ -1,0 +1,30 @@
+<navigation background="{{bgColor}}" title='消息通知' isSowArrow="{{true}}"></navigation>
+<view class="main">
+    <view class="tabList">
+        <view class="{{item.id==tabActive?'tab-active tab':'tab'}}" wx:for="{{ tabList }}" wx:key="{{id}}" bindtap="onJump" data-id="{{item.id}}">{{item.title}}</view>
+    </view>
+    <view wx:for="{{[1,2,3,4,5]}}" wx:key="index" class="mains">
+        <view class="dates">
+            <view class="date">
+                2024年8月30日 17:39
+            </view>
+        </view>
+        <view class="content">
+            <view class="content_1">
+                <view class="content_2">
+                    <image src="http://cdn.xiaodingdang1.com/2024/09/03/246c8abf42324f1db52f5b4e3dc68714.png" mode=""
+                        style="width: 52rpx;height: 52rpx;" />
+                    <view class="content_3">
+                        {{tabActive==1?'线索分配':'操作延期'}}
+                    </view>
+                </view>
+                <view class="content_4">
+                    小李更换了标签
+                </view>
+            </view>
+            <view class="content_5" bindtap="look">
+                查看
+            </view>
+        </view>
+    </view>
+</view>
