@@ -1,7 +1,7 @@
 .main{
 	background: #Fff;
 	padding: 26rpx 32rpx;
-    margin-top: 108rpx;
+    margin-top: 128rpx;
 }
 .mains{
 	margin-bottom: 20rpx;

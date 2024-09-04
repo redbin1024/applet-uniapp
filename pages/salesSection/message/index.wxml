@@ -1,8 +1,8 @@
 <navigation background="{{bgColor}}" title='消息通知' isSowArrow="{{true}}"></navigation>
 <view class="main">
-    <view class="tabList">
+    <!-- <view class="tabList">
         <view class="{{item.id==tabActive?'tab-active tab':'tab'}}" wx:for="{{ tabList }}" wx:key="{{id}}" bindtap="onJump" data-id="{{item.id}}">{{item.title}}</view>
-    </view>
+    </view> -->
     <view wx:for="{{[1,2,3,4,5]}}" wx:key="index" class="mains">
         <view class="dates">
             <view class="date">

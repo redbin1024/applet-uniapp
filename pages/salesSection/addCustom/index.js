@@ -7,8 +7,6 @@ Page({
   data: {
     pickerHidden: true,
     chosen: '',
-    head: ['美国', '中国', '巴西', '日本'],
-    headIndex: 0,
     date: '2016-09-01',
     intentionList: ['高意向', "中意向", "低意向"],
     intentionIndex: 0,
@@ -102,12 +100,6 @@ Page({
     console.log('form发生了reset事件，携带数据为：', e.detail.value)
     this.setData({
       chosen: ''
-    })
-  },
-  bindPickerChange: function (e) {
-    console.log('picker发送选择改变，携带值为', e.detail.value)
-    this.setData({
-      index: e.detail.value
     })
   },
   bindPickerDateChange: function (e) {

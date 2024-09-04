@@ -6,10 +6,27 @@ Page({
    */
   data: {
     intentionList: ['高意向', "中意向", "低意向"],
-    intentionActive:0,
+    intentionActive: 0,
     labelList: ['价格不透明', '价格不透明', '价格不透明', '价格不透明', '价格不透明', '价格不透明', '价格不透明', '价格不透明', '价格不透明', '价格不透明'],
-    listIndex:0,
-    isExpant: true
+    listIndex: 0,
+    isExpant: true,
+    //步骤条数据
+    stepList: [
+      {
+        title: "主题",
+        text:'这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录'
+      },
+      {
+        title: "主题",
+        text:'这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录'
+      },
+      {
+        title: "主题",
+        text:'这是一条跟进记条跟进记录这是一条跟'
+      }
+    ]
+
+
   },
 
   /**
@@ -73,5 +90,8 @@ Page({
     this.setData({
       isExpant: !id
     })
-  }
+  },
+  formSubmit(e) {
+    console.log('form发生了submit事件，携带数据为：', e.detail.value)
+  },
 })

@@ -1,60 +1,75 @@
 <navigation background="{{bgColor}}" title='跟进记录' isSowArrow="{{true}}"></navigation>
 <view class="main">
-	<view class="label_top">
-		<view class="header">
-			<span class="icon">*</span>
-			<view class="label">
-				意向度
+	<form bindsubmit="formSubmit">
+		<view class="label_top">
+			<view class="header">
+				<span class="icon">*</span>
+				<view class="label">
+					意向度
+				</view>
+			</view>
+			<view class="list_content">
+				<view wx:for="{{intentionList}}" wx:key="index" 
+					class="{{intentionActive==index?'list list_active':'list'}}">
+					{{item}}
+				</view>
+
 			</view>
 		</view>
-		<view class="list_content">
-			<view wx:for="{{intentionList}}" wx:key="index"
-				class="{{intentionActive==index?'list list_active':'list'}}">
-				{{item}}
+		<view class="label_top">
+			<view class="header">
+				<view class="label">
+					写跟进
+				</view>
+			</view>
+			<view style="padding: 26rpx 0">
+				<textarea maxlength="150" name="follow" style="height: 200rpx;" placeholder="请填写跟进..." />
+			</view>
+		</view>
+		<view class="label_top">
+			<view class="header">
+				<span class="icon">*</span>
+				<view class="label">
+					客户标签
+				</view>
+			</view>
+			<view class="list_content" style="height: {{isExpant?'170rpx':'auto'}};margin-bottom:0">
+				<view wx:for="{{labelList}}" wx:key="index" class="{{listIndex==index?'list list_active':'list'}}">
+					{{item}}
+				</view>
+
+			</view>
+			<view class="expand" bindtap="onClickEx" data-id="{{isExpant}}">
+				<p>展开</p>
+				<image src="http://cdn.xiaodingdang1.com/2024/09/04/7f6802ec5f9f440a913049c0fe180941.png"></image>
 			</view>
 
-		</view>
-	</view>
-	<view class="label_top">
-		<view class="header">
-			<span class="icon">*</span>
-			<view class="label">
-				客户标签
-			</view>
-		</view>
-		<view class="list_content" style="height: {{isExpant?'170rpx':'auto'}};margin-bottom:0">
-			<view wx:for="{{labelList}}" wx:key="index"
-				class="{{listIndex==index?'list list_active':'list'}}">
-				{{item}}
-			</view>
-			
-		</view>
-		<view class="expand" bindtap="onClickEx" data-id="{{isExpant}}">
-			<p>展开</p>
-			<image src="http://cdn.xiaodingdang1.com/2024/09/04/7f6802ec5f9f440a913049c0fe180941.png"></image>
-	</view>
 
-	
-	</view>
+		</view>
 
-	<view class="label_top">
-		<view class="header">
-			<view class="label">
-				写跟进
+		<view class="label_top">
+			<view class="header">
+				<view class="label">
+					跟进历史
+				</view>
+			</view>
+			<view style="padding: 26rpx 0">
+				<view class="step" wx:key="{{item}}" wx:for="{{stepList}}">
+					<view class="item_left">
+						<view class="line " hidden="{{index==stepList.length-1}}"></view>
+						<view class="iconbox">
+							<view class="circle "></view>
+						</view>
+					</view>
+					<view class="item_right">
+						<view class="item_title" hidden="{{item.title==''}}">{{item.title}}</view>
+						<view class="item_content">
+							<view class='cntext' hidden="{{item.text==''}}">{{item.text}}</view>
+						</view>
+					</view>
+				</view>
 			</view>
 		</view>
-		<view  style="padding: 26rpx 0">
-			<textarea maxlength="-1" 	auto-height placeholder="请填写跟进..." />
-	</view>
-	</view>
-	<view class="label_top">
-		<view class="header">
-			<view class="label">
-				跟进历史
-			</view>
-		</view>
-		<view  style="padding: 26rpx 0">
-		
-	</view>
-	</view>
+		<button class="btn_class" formType="submit">确定</button>
+	</form>
 </view>
