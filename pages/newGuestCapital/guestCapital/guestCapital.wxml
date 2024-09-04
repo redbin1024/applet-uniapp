@@ -39,7 +39,7 @@
 				<view class="title">
 					线索数据
 				</view>
-				<view class="inform2_1">
+				<view class="inform2_1" bindtap="pullDown">
 					<view class="inform2_2">
 						本月
 					</view>
@@ -301,5 +301,26 @@
 		<view class="confirmBtn">
 			确定
 		</view>
+	</view>
+</view>
+<view class="pull-down" wx:if="{{pullDownShow}}">
+	<view class="pull-down1">
+		<view class="downBtn">
+			<view class="downBtn1">
+				取消
+			</view>
+			<view class="downBtn2">
+				确定
+			</view>
+		</view>
+		<view class="downfgx">
+		</view>
+		 <view wx:for="{{downList}}" wx:key="index">
+			 <view class="downName">
+				 {{item.name}}
+			 </view>
+			 <view class="downfgx">
+			 </view>
+		 </view>
 	</view>
 </view>

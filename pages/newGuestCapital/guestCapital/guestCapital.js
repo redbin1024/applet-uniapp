@@ -5,6 +5,17 @@ Page({
    * 页面的初始数据
    */
   data: {
+    pullDownShow:true,
+    downList:[{
+      name:'本月'
+    },
+    {
+      name:'本周'
+    },
+    {
+      name:'当天'
+    },
+  ],
     popUpShow:false,
     bgColor:'',
     currentIndex:0,
@@ -103,6 +114,11 @@ Page({
     popUpShow(){//查看客户备注
       this.setData({
         popUpShow:!this.data.popUpShow
+      })
+    },
+    pullDown(){
+      this.setData({
+        pullDownShow:!this.data.pullDownShow
       })
     }
 })
