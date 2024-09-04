@@ -137,7 +137,11 @@
     "components/newBottomTabs/newBottomTab",
     "pages/newGuestCapital/my/my",
     "pages/newGuestCapital/guestCapital/guestCapital",
-    "pages/salesSection/index/index"
+    "pages/salesSection/index/index",
+    "pages/newGuestCapital/room/room",
+    "pages/newGuestCapital/inform/inform",
+    "pages/newGuestCapital/dataMessage/dataMessage",
+    "pages/newGuestCapital/customerDetails/customerDetails"
   ],
   "window": {
     "backgroundTextStyle": "light",

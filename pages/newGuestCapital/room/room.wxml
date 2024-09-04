@@ -1,0 +1,314 @@
+<view class="main">
+	<view class="headTab">
+		<view wx:for="{{tabList}}" wx:key="index" bindtap="tab" data-index="{{index}}" class="{{tabIndex==index?'tabActive':'tab'}}">
+			{{item.name}}
+		</view>
+	</view>
+	<view wx:if="{{tabIndex==0}}">
+	<view class="inquire">
+		<view class="inquire_1">
+			选择时间
+		</view>
+		<view class="inquire_2">
+			<picker mode="date" value="{{date1}}"  bindchange="bindDateChange">
+				<view class="picker">
+				 {{date1}}
+				</view>
+			</picker>
+			<view>
+				--
+			</view>
+			<picker mode="date" value="{{date2}}"  bindchange="bindDateChanges">
+				<view class="picker">
+				{{date2}}
+				</view>
+			</picker>
+		</view>
+		<view class="fgx">
+		</view>
+		<view class="inquire2">
+			<view class="inquire2_1">
+				<view class="inquire_1">
+					选择房型
+				</view>
+				<view class="inquire2_3">
+					<view class="inquire2_4">
+						全部
+					</view>
+					<image src="http://cdn.xiaodingdang1.com/2024/09/03/3ea1cc29c09b42d8ad3c307b0804fc98.png" mode="" style="width: 24rpx;height: 14rpx;"/>
+				</view>
+			</view>
+			<view class="inquire2_2">
+				<view class="inquire_1">
+						全部
+				</view>
+				<view class="inquire2_3">
+					<view class="inquire2_4">
+						全部
+					</view>
+					<image src="http://cdn.xiaodingdang1.com/2024/09/03/3ea1cc29c09b42d8ad3c307b0804fc98.png" mode="" style="width: 24rpx;height: 14rpx;"/>
+				</view>
+			</view>
+		</view>
+		<view class="fgx">
+		</view>
+		<view class="inquireBtn">
+			查询
+		</view>
+	</view>
+	<view class="status1">
+		<view class="status">
+			<view class="status1_1">
+			</view>
+			<view class="status2">
+				空房
+			</view>
+		</view>
+		<view class="status">
+			<view class="status1_2">
+			</view>
+			<view class="status2">
+				保留
+			</view>
+		</view>
+		<view class="status">
+			<view class="status1_3">
+			</view>
+			<view class="status2">
+				待入住
+			</view>
+		</view>
+		<view class="status">
+			<view class="status1_4">
+			</view>
+			<view class="status2">
+				入住
+			</view>
+		</view>
+	</view>
+	<view class="housList">
+	<view class="hous"  wx:for="{{[1,2,3,4,5,6]}}" wx:key="index">
+		<!-- <view>
+			<view class="housType" >
+				房型
+			</view>
+		</view> -->
+		<view class="housType1">
+			<view class="housType1_1">
+				10{{index+1}}
+			</view>
+			<view class="housType1_2">
+				VIP房
+			</view>
+		</view>
+		<view class="hous1" wx:for="{{[1,2,3,4,5,6]}}" wx:key="index"> 
+			<view class="hous1_1">
+				<view class="hous1_2">
+					1月5日
+				</view>
+				<view class="hous1_2">
+					小王
+				</view>
+			</view>
+			<view class="hous1_3">
+				
+			</view>
+			<view class="hous1_4">
+				<view class="hous1_5">
+					1月5日
+				</view>
+				<view class="hous1_6">
+					小王
+				</view>
+			</view>
+		</view>
+	</view>
+</view>
+</view>
+<view wx:if="{{tabIndex==1}}">
+	<view class="inquire">
+		<view class="inquire2">
+			<view class="inquire2_1">
+				<view class="inquire_1">
+					时间
+				</view>
+				<view class="inquire2_3">
+					<view class="inquire2_4">
+						全部
+					</view>
+					<image src="http://cdn.xiaodingdang1.com/2024/09/03/3ea1cc29c09b42d8ad3c307b0804fc98.png" mode="" style="width: 24rpx;height: 14rpx;"/>
+				</view>
+			</view>
+			<view class="inquire2_2">
+				<view class="inquire_1">
+						房间
+				</view>
+				<view class="inquire2_3">
+					<view class="inquire2_4">
+						全部
+					</view>
+					<image src="http://cdn.xiaodingdang1.com/2024/09/03/3ea1cc29c09b42d8ad3c307b0804fc98.png" mode="" style="width: 24rpx;height: 14rpx;"/>
+				</view>
+			</view>
+		</view>
+		<view class="fgx">
+		</view>
+		<view class="inquireBtn">
+			查询
+		</view>
+	</view>
+	<view class="status1">
+		<view class="status">
+			<view class="status1_1">
+			</view>
+			<view class="status2">
+				空房
+			</view>
+		</view>
+		<view class="status">
+			<view class="status1_2">
+			</view>
+			<view class="status2">
+				保留
+			</view>
+		</view>
+		<view class="status">
+			<view class="status1_3">
+			</view>
+			<view class="status2">
+				待入住
+			</view>
+		</view>
+		<view class="status">
+			<view class="status1_4">
+			</view>
+			<view class="status2">
+				入住
+			</view>
+		</view>
+	</view>
+	<view class="room" wx:for="{{[1,2,3,4]}}" wx:key="index">
+		<view class="roomTitle">
+			 <text class="roomNane">1楼</text>  <text class="roomName1">（空闲11，保留0，待入住0，入住0）</text>
+		</view>
+		<view class="roomList2">
+			<view   wx:for="{{listData}}" wx:key="index">
+				<view class="roomList3_1"  wx:if="{{item.type==1}}" bindtap="room">
+					<view class="roomList3_2">
+						1001
+					</view>
+					<view class="roomList3_3">
+						空房
+					</view>
+				</view>
+				<view class="roomList4_1"  wx:if="{{item.type==2}}">
+					<view class="roomList4_2">
+						1001
+					</view>
+					<view class="roomList4_3">
+						<view class="roomList4_4">
+							周刊
+						</view>
+						<view class="roomList4_5">
+							4/28
+						</view>
+					</view>
+				</view>
+				<view class="roomList5_1"  wx:if="{{item.type==3}}">
+					<view class="roomList5_2">
+						1001
+					</view>
+					<view class="roomList5_3">
+						<view class="roomList5_4">
+							周刊
+						</view>
+						<view class="roomList5_5">
+							4/28
+						</view>
+					</view>
+				</view>
+				<view class="roomList6_1"  wx:if="{{item.type==4}}">
+					<view class="roomList6_2">
+						1001
+					</view>
+					<view class="roomList6_3">
+						<view class="roomList4_4">
+							周刊
+						</view>
+						<view class="roomList6_5">
+							4/28
+						</view>
+					</view>
+				</view>
+			</view>
+			</view>
+	</view>
+</view>
+</view>
+
+<view class="popUp" wx:if="{{popUpShow}}" bindtap="room">
+	<view class="popUpContent">
+		 <view class="popTitle">
+			 客户信息
+		 </view>
+		 <view class="popList">
+			 <view class="popList1">
+				客户姓名:
+			 </view>
+			 <view class="popList2">
+				 小李
+			 </view>
+		 </view>
+		 <view class="popList">
+			<view class="popList1">
+				联系方式:
+			</view>
+			<view class="popList2">
+				13585465124
+			</view>
+		</view>
+		<view class="popList">
+			<view class="popList1">
+				金额:
+			</view>
+			<view class="popList2">
+				小红书
+			</view>
+		</view>
+		<view class="popList">
+			<view class="popList1">
+				入住房型:
+			</view>
+			<view class="popList2">
+				小李
+			</view>
+		</view>
+		<view class="popList">
+			<view class="popList1">
+				入住房号:
+			</view>
+			<view class="popList2">
+				2024年2月12日
+			</view>
+		</view>
+		<view class="popList">
+			<view class="popList1">
+				入住时间:
+			</view>
+			<view class="popList2">
+				高意向
+			</view>
+		</view>
+		<view class="popList">
+			<view class="popList1">
+				结束时间:
+			</view>
+			<view class="popList2">
+				高意向
+			</view>
+		</view>
+		<view class="confirmBtn">
+			确定
+		</view>
+	</view>
+</view>

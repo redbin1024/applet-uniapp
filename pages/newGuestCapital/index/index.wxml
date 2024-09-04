@@ -26,7 +26,7 @@
 				<image src="http://cdn.xiaodingdang1.com/2024/09/02/3c8daf2df85b467e9ea2753766dfdce2.png" mode="" style="width:164rpx;height: 164rpx;"/>
 			</view>
 		</view>
-		<view class="next">
+		<view class="next" bindtap="room">
 			<view class="next1">
 				<view class="next1_1">
 					房态管理
@@ -39,7 +39,7 @@
 				<image src="http://cdn.xiaodingdang1.com/2024/09/02/ced19c5fb3584923aedddde1747a039c.png" mode="" style="width:164rpx;height: 164rpx;"/>
 			</view>
 		</view>
-		<view class="next">
+		<view class="next" bindtap="dataMessage">
 			<view class="next1">
 				<view class="next1_1">
 					会所数据

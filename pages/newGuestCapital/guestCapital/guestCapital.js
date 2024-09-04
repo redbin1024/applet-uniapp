@@ -5,6 +5,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    popUpShow:false,
     bgColor:'',
     currentIndex:0,
     tabList:[
@@ -94,4 +95,14 @@ Page({
           currentIndex:index,
         })
     },
+    inform(){//消息通知
+      wx.navigateTo({
+        url: '/pages/newGuestCapital/inform/inform',
+      })
+    },
+    popUpShow(){//查看客户备注
+      this.setData({
+        popUpShow:!this.data.popUpShow
+      })
+    }
 })

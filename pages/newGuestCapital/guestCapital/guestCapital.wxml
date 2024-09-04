@@ -7,7 +7,7 @@
 			 <view class="title">
 				消息通知
 			 </view>
-			 <view class="inform1">
+			 <view class="inform1" bindtap="inform">
 				 <view class="inform1_1">
 					 <view class="inform1_2">
 						 新操作
@@ -121,21 +121,185 @@
 			<view wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick">
 				<view class="{{currentIndex==index?'title-sel-selected':'title-sel-selecteds'}}" wx:if="{{index==0}}">
 					{{item.name}}
+					<view class="line-style" wx:if="{{currentIndex==0}}">
+					</view>
 				</view>
 				<view class="{{currentIndex==index?'title-sel-selected1':'title-sel-selecteds1'}}" wx:if="{{index==1}}">
 					{{item.name}}
+				<view class="line-style1" wx:if="{{currentIndex==1}}">
+				</view>
 				</view>
 				<view class="{{currentIndex==index?'title-sel-selected2':'title-sel-selecteds2'}}" wx:if="{{index==2}}">
 					{{item.name}}
+					<view class="line-style2" wx:if="{{currentIndex==2}}">
+					</view>
 				</view>
-				<view class="line-style" wx:if="{{currentIndex==0}}">
+			</view>
+		</view>
+		<view class="informIf1">
+			<view class="informIf">
+				<view class="informIf_1">
+					筛选:
 				</view>
-				<view class="line-style1" wx:if="{{currentIndex==1}}">
+				<view class="informIf_2">
+					负责人
 				</view>
-				<view class="line-style2" wx:if="{{currentIndex==2}}">
+				<image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
+			</view>
+			<view class="informIf">
+				<view class="informIf_1">
+					筛选:
+				</view>
+				<view class="informIf_2">
+					本月
+				</view>
+				<image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
+			</view>
+		</view>
+		<view class="list">
+			<view class="list1"  wx:for="{{[1,2,3,4]}}" wx:key="index">
+				<view class="list1_1">
+					<view class="list1_5">
+						<view class="list1_2">路三十四</view>
+						<view class="list1_3">139292929299</view>
+					</view>
+					<view class="list1_4">
+						高意向
+					</view>
+				</view>
+				<view class="list2"> 
+					<view class="list2_1">
+						<view class="list2_5">
+							操作日志:
+						</view>
+						<view class="list2_4">
+							添加标签
+						</view>
+					</view>
+					<view class="list2_2">
+						<view class="list2_6">
+							操作时间:
+						</view>
+						<view class="list2_3">
+							2024:03:042024:111111111111111111111111111
+						</view>
+					</view>
+				</view>
+				<view class="tag">
+					<view class="tag_1">
+						低
+					</view>
+					<view class="tag_2">
+						→
+					</view>
+					<view class="tag_3">
+						高
+					</view>
+				</view>
+				<view class="list3">
+					<view class="list3_1">
+						<view class="list3_2">
+							<image src="http://cdn.xiaodingdang1.com/2024/09/03/21b9b93982bc421fb4cf954843b38c97.png" mode="" style="width:30rpx;height:30rpx"/>
+							<view class="list3_3">
+								业务负责人：
+							</view>
+						</view>
+						<view class="list3_4">
+							皖赣语
+						</view>
+					</view>
+					<view class="list3_1">
+						<view class="list3_2">
+							<image src="http://cdn.xiaodingdang1.com/2024/09/03/b5eebcde28f64602ad6f2c062c148543.png" mode="" style="width:30rpx;height:30rpx"/>
+							<view class="list3_3">
+								分配者：
+							</view>
+						</view>
+						<view class="list3_4">
+							皖赣语
+						</view>
+					</view>
+				</view>
+				<view class="list4">
+					<view class="list3_1">
+						<view class="list3_2">
+							<image src="http://cdn.xiaodingdang1.com/2024/09/03/21b9b93982bc421fb4cf954843b38c97.png" mode="" style="width:30rpx;height:30rpx"/>
+							<view class="list3_3">
+								创建时间：
+							</view>
+						</view>
+						<view class="list3_5">
+							2022-01-26 15:58:12
+						</view>
+					</view>
+				</view>
+				<view class="list5">
+					<view class="list5_1" bindtap="popUpShow">
+						查看客户备注
+					</view>
 				</view>
 			</view>
 		</view>
 	</view>
 </view>
+</view>
+
+
+<view class="popUp" wx:if="{{popUpShow}}" bindtap="popUpShow">
+	<view class="popUpContent">
+		 <view class="popTitle">
+			 客户信息
+		 </view>
+		 <view class="popList">
+			 <view class="popList1">
+				客户姓名:
+			 </view>
+			 <view class="popList2">
+				 小李
+			 </view>
+		 </view>
+		 <view class="popList">
+			<view class="popList1">
+				联系方式:
+			</view>
+			<view class="popList2">
+				13585465124
+			</view>
+		</view>
+		<view class="popList">
+			<view class="popList1">
+				线索来源:
+			</view>
+			<view class="popList2">
+				小红书
+			</view>
+		</view>
+		<view class="popList">
+			<view class="popList1">
+				负责人:
+			</view>
+			<view class="popList2">
+				小李
+			</view>
+		</view>
+		<view class="popList">
+			<view class="popList1">
+				预产期:
+			</view>
+			<view class="popList2">
+				2024年2月12日
+			</view>
+		</view>
+		<view class="popList">
+			<view class="popList1">
+				意向度:
+			</view>
+			<view class="popList2">
+				高意向
+			</view>
+		</view>
+		<view class="confirmBtn">
+			确定
+		</view>
+	</view>
 </view>
