@@ -36,25 +36,25 @@
 		<view class="fgx"></view>
 		<view class="tag">
 			<view class="tagOne">
-				<image src="../../images/icon/Frame 2826@2x.png" mode="" style="width: 26rpx;height: 26rpx;" />
+				<image src="http://cdn.xiaodingdang1.com/2024/09/04/9468d471ef2c4cbfb79a62336ff0300f.png" mode="" style="width: 26rpx;height: 26rpx;" />
 				<view class="tagName">
 					最受欢迎房间
 				</view>
 			</view>
 			<view class="tagTwo">
-				<image src="../../images/icon/指南针 1@2x (1).png" mode="" style="width: 32rpx;height: 32rpx;" />
+				<image src="http://cdn.xiaodingdang1.com/2024/09/04/d73403503b5b45939ea78475038c1c6f.png" mode="" style="width: 32rpx;height: 32rpx;" />
 				<view class="tagName">
 					{{infoList.orientation}}
 				</view>
 			</view>
 			<view class="tagTwo">
-				<image src="../../images/icon/面积-线 1@2x.png" mode="" style="width: 32rpx;height: 32rpx;" />
+				<image src="http://cdn.xiaodingdang1.com/2024/09/04/7c8fa74f406c4d9ab608aa900c312ffa.png" mode="" style="width: 32rpx;height: 32rpx;" />
 				<view class="tagName">
 					{{infoList.maxArea}}m²
 				</view>
 			</view>
 			<view class="tagTwo">
-				<image src="../../images/icon/房子 (1) 1@2x (1).png" mode="" style="width: 32rpx;height: 32rpx;" />
+				<image src="http://cdn.xiaodingdang1.com/2024/09/04/c1800a1771984e15ac73db0c4dcb973f.png" mode="" style="width: 32rpx;height: 32rpx;" />
 				<view class="tagName">
 					{{infoList.bedType}}
 				</view>
@@ -74,7 +74,7 @@
 			</view>
 			<view class="facility2">
 				<!-- <view class="facility2_1">
-					<image src="../../images/icon/洗浴用品 1@2x (1).png" mode="" style="width: 26rpx;height: 26rpx;" />
+					<image src="http://cdn.xiaodingdang1.com/2024/09/04/a1315e37915c4336ae129e45dfe456bc.png" mode="" style="width: 26rpx;height: 26rpx;" />
 					<view class="facility2_1_1">
 						洗浴用品
 					</view>
@@ -279,7 +279,7 @@
 						<view class="roomComment1_3">
 							{{item.nickname}}
 						</view>
-						<image src="../../images/icon/Frame 2699@2x.png" mode="" style="width: 28rpx; height: 28rpx;" wx:for="{{item.overallRating}}" wx:key="index" />
+						<image src="http://cdn.xiaodingdang1.com/2024/09/04/b376457b2da04b42baa5e9f98baae515.png" mode="" style="width: 28rpx; height: 28rpx;" wx:for="{{item.overallRating}}" wx:key="index" />
 					</view>
 				</view>
 				<view class="roomComment1_4">
@@ -376,7 +376,7 @@
 					</view>
 				</view>
 				<view class="tagOne1">
-					<image src="../../images/icon/Frame 2826@2x.png" mode="" style="width: 26rpx;height: 26rpx;" />
+					<image src="http://cdn.xiaodingdang1.com/2024/09/04/9468d471ef2c4cbfb79a62336ff0300f.png" mode="" style="width: 26rpx;height: 26rpx;" />
 					<view class="tagName">
 						最热产康
 					</view>

@@ -179,7 +179,7 @@
 						<view class="roomComment1_3">
 							{{item.nickname}}
 						</view>
-						<image src="../../images/icon/Frame 2699@2x.png" mode="" style="width: 28rpx; height: 28rpx;" wx:for="{{item.overallRating}}" wx:key="index"/>
+						<image src="http://cdn.xiaodingdang1.com/2024/09/04/b376457b2da04b42baa5e9f98baae515.png" mode="" style="width: 28rpx; height: 28rpx;" wx:for="{{item.overallRating}}" wx:key="index"/>
 					</view>
 				</view>
 				<view class="roomComment1_4">
@@ -220,7 +220,7 @@
 			<view class="next3">
 			<view class="next1">
 			<view style="width: 40rpx;height: 40rpx;">
-				<image src="../../images/icon/Group 48098705@2x.png" mode="" style="width: 100%;height: 100%;" />
+				<image src="http://cdn.xiaodingdang1.com/2024/09/04/c81e0c80ad804a6bbb98f7360299ff5d.png" mode="" style="width: 100%;height: 100%;" />
 			</view>
 				<view class="next1_1">
 					{{item.questionText}}
@@ -279,7 +279,7 @@
 				</view>
 			</view>
 			<view class="tagOne1">
-				<image src="../../images/icon/Frame 2826@2x.png" mode="" style="width: 26rpx;height: 26rpx;"/>
+				<image src="http://cdn.xiaodingdang1.com/2024/09/04/9468d471ef2c4cbfb79a62336ff0300f.png" mode="" style="width: 26rpx;height: 26rpx;"/>
 				<view class="tagName">
 					最热套房
 				</view>

@@ -1,11 +1,112 @@
 // pages/newGuestCapital/guestCapital/guestCapital.js
+import * as echarts from '../../../packageB/pages/ec-canvas/ec-canvas'
+
+function initChart(canvas, width, height) {
+  const chart = echarts.init(canvas, null, {
+    width: width,
+    height: height
+  });
+  canvas.setChart(chart);
+
+  var option = {
+    title: {
+      text: '',
+      left: 'center'
+    },
+    tooltip: {
+      trigger: 'item'
+    },
+    legend: {
+      orient: '',
+      x: 'right', // 可设定图例在左、右、居中
+      y: 'center', // 可设定图例在上、下、居中
+      left: 'right'
+    },
+    series: [
+      {
+        name: 'Access From',
+        type: 'pie',
+        radius: '50%',
+        center: ['30%', '50%'], // 调整图位置，[0]左右，[1]上下
+        data: [
+          { value: 1048, name: '组织处理' },
+          { value: 735, name: '扣减薪酬' },
+          { value: 580, name: '禁入限制' },
+          { value: 484, name: '党纪政务处分' },
+          { value: 300, name: '移送国家' },
+          { value: 300, name: '其他' }
+        ],
+        emphasis: {
+          itemStyle: {
+            shadowBlur: 10,
+            shadowOffsetX: 0,
+            shadowColor: 'rgba(0, 0, 0, 0.5)'
+          }
+        },
+        labelLine: {
+          normal: {
+              show: false,
+          }
+      },
+      label: {
+        normal: {
+            show: false,
+        }
+    },
+      }
+    ]
+};
+  chart.setOption(option);
+  return chart;
+}
+function histogram(canvas, width, height) {
+  const chart = echarts.init(canvas, null, {
+    width: width,
+    height: height
+  });
+  canvas.setChart(chart);
+
+  var option = {
+    xAxis: {
+      type: 'category',
+      data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+    },
+    yAxis: {
+      type: 'value'
+    },
+    series: [
+      {
+        data: [120, 200, 150, 80, 70, 110, 130],
+        type: 'bar'
+      }
+    ]
+};
+  chart.setOption(option);
+  return chart;
+}
+
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
+    tabIndex:0,
     bgColor:'',
+    ec: {
+      onInit: initChart
+    },
+    zz:{
+      onInit:histogram
+    },
+    listTab:[
+      {
+        name:'渠道分析'
+      },
+      {
+        name:'员工管理'
+      }
+    ]
   },
 
   /**
@@ -74,4 +175,11 @@ Page({
       })
     }
   },
+  tab(e){
+    let index=e.currentTarget.dataset.index
+    this.setData({
+      tabIndex:index
+    })
+  }
+
 })
