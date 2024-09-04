@@ -404,8 +404,10 @@
 }
 
 .segmentation {
-	border: 1rpx solid #D0D3D5;
+	/* border: 1rpx solid #D0D3D5; */
 	margin: 24rpx 0;
+	background: #D0D3D5;
+	height: 1rpx;
 }
 
 

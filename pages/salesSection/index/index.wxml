@@ -1,6 +1,6 @@
 <navigation background="{{bgColor}}"
     backgroundImg="{{'http://cdn.xiaodingdang1.com/2024/09/03/c83092b60eac4ee79ffe4b4ede4bd41f.png'}}" title='客资跟踪'
-    isSowArrow="{{true}}" color="#fff" isFixed="{{false}}"></navigation>
+    isSowArrow="{{true}}" color="#fff" isFixed="{{false}}" heightCustom="{{200}}"></navigation>
 <view class="main">
     <view class="header">
         <image src="http://cdn.xiaodingdang1.com/2024/09/03/5879212826004a0b98932239fc3c7168.png" mode=""
