@@ -223,4 +223,13 @@ Page({
           // 当前显示的资源序号
         })
       },
+      phoneCall(){
+        let servicePhone= wx.getStorageSync('servicePhone')
+         wx.makePhoneCall({
+           phoneNumber:servicePhone,
+           success: function () {
+           console.log("成功拨打电话")
+           },
+           })
+       },
 })

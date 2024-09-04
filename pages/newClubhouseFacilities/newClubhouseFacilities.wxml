@@ -35,18 +35,33 @@
 				  <view class="addressInformation3_1">
 						{{clubInfo.locationCity?clubInfo.locationCity:''}}{{clubInfo.locationAddress}}
 					</view>
-					<view class="addressInformation3_2">
+					<!-- <view class="addressInformation3_2">
 						<image src="http://cdn.xiaodingdang1.com/2024/07/03/94661a2195604588aebeb61372884f6a.png" mode="" style="width: 60rpx;height: 60rpx;"/>
 						<view class="addressInformation3_3">
 							预约房间
 						</view>
+					</view> -->
+					<view class="addressInformation3_7">
+						<button open-type="contact" bindcontact="handleContact" style="width: 200rpx; margin:0 0;text-align: center;color: #333333;font-size: 24rpx; background:#FFF0F2;">
+							<image src="http://cdn.xiaodingdang1.com/2024/07/03/94661a2195604588aebeb61372884f6a.png" mode="" style="width: 60rpx;height: 60rpx;"/>
+							<view class="addressInformation3_3">
+								预约房间
+							</view>
+						</button>
+						<button bindtap="phoneCall" style="width: 200rpx; margin:0 0;text-align: center;color: #333333;font-size: 24rpx;background:#FFF0F2;">
+							<image src="http://cdn.xiaodingdang1.com/2024/07/03/77074f269dde4b9492f68ee9a40fc78f.png" mode="" style="width: 60rpx;height: 60rpx;"/>
+							<view class="addressInformation3_3">
+								电话联系
+							</view>
+						</button>
 					</view>
-					<view class="addressInformation3_2">
+					
+					<!-- <view class="addressInformation3_2" bindtap="phoneCall">
 						<image src="http://cdn.xiaodingdang1.com/2024/07/03/77074f269dde4b9492f68ee9a40fc78f.png" mode="" style="width: 60rpx;height: 60rpx;"/>
 						<view class="addressInformation3_3">
 							电话联系
 						</view>
-					</view>
+					</view> -->
 			 </view>
 		</view>
 		<view class="brief">

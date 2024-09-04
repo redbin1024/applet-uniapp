@@ -208,9 +208,16 @@
 	background: #FFF0F2;
 	margin-top: 20rpx;
 	display: flex;
-	justify-content: space-between;
+	align-items: center;
 }
-
+.addressInformation3_7{
+	display: flex;
+	flex: 1;
+}
+.btnys{
+	display: flex;
+	justify-content: space-around;
+}
 
 .brief{
 	padding:36rpx 24rpx ;
@@ -230,6 +237,7 @@
 }
 .addressInformation3_2{
 	text-align: center;
+	width: 150rpx;
 }
 .addressInformation3_3{
 	color: #333333;
