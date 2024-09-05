@@ -1,27 +1,29 @@
-<navigation background="{{'#fff'}}"
-    backgroundImg="{{'http://cdn.xiaodingdang1.com/2024/09/03/c83092b60eac4ee79ffe4b4ede4bd41f.png'}}" title='客资跟踪'
-    isSowArrow="{{true}}" color="#fff" heightCustom="{{200}}"></navigation>
+<navigation background="{{bgColor}}" title='客资跟踪' isSowArrow="{{true}}"></navigation>
 <view class="main">
-    <view class="header">
-        <image src="http://cdn.xiaodingdang1.com/2024/09/03/5879212826004a0b98932239fc3c7168.png" mode=""
-            class="header_img" />
-        <view class="content">
-            <p class="title">我的客户</p>
-            <view class="intention">
-                <view class="list_item">
-                    <view class="list" wx:for="{{ intentionList }}" wx:key="{{id}}" bindtap="onJump"
-                        data-id="{{item.id}}">
-                        <p class="list_title">{{ item.title }}</p>
-                        <view class="number_con">
-                            <p class="number" data-index="{{id}}" style="color:{{item.id==2?'#FF6C11':item.id==3?'#0BBD71':'#F84343'}}" >{{ item.number }}</p>
-                            <image src="http://cdn.xiaodingdang1.com/2024/09/03/c291f470ab0a4fbd8bf880eac02f30a2.png"
-                                mode="" />
+    <view class="mains">
+        <view class="header">
+            <image src="http://cdn.xiaodingdang1.com/2024/09/03/5879212826004a0b98932239fc3c7168.png" mode=""
+                class="header_img" />
+            <view class="content">
+                <p class="title">我的客户</p>
+                <view class="intention">
+                    <view class="list_item">
+                        <view class="list" wx:for="{{ intentionList }}" wx:key="{{id}}" bindtap="onJump"
+                            data-id="{{item.id}}">
+                            <p class="list_title">{{ item.title }}</p>
+                            <view class="number_con">
+                                <p class="number" data-index="{{id}}"
+                                    style="color:{{item.id==2?'#FF6C11':item.id==3?'#0BBD71':'#F84343'}}">{{ item.number
+                                    }}</p>
+                                <image
+                                    src="http://cdn.xiaodingdang1.com/2024/09/03/c291f470ab0a4fbd8bf880eac02f30a2.png"
+                                    mode="" />
+                            </view>
                         </view>
                     </view>
-                </view>
-                <view class="list_item">
-                    <p class="problemtitle">线索阶段</p>
-                    <!-- <view class="problemList" wx:for="{{ problemList }}" wx:key="{{id}}" bindtap="onJump"
+                    <view class="list_item">
+                        <p class="problemtitle">线索阶段</p>
+                        <!-- <view class="problemList" wx:for="{{ problemList }}" wx:key="{{id}}" bindtap="onJump"
                         data-id="{{item.id}}">
                         <view class="problem_ti">
                             {{ item.title }}
@@ -32,131 +34,135 @@
                                 mode="" />
                         </view>
                     </view> -->
-                </view>
-            </view>
-            <view class="tips">
-                <view class="list" wx:for="{{ tipsList }}" wx:key="{{id}}" bindtap="onJump" data-id="{{item.id}}">
-                    <span class="{{item.type==0?'extension':'clue'}}">{{item.type==0?"提醒延期":'新线索'}}</span>
-                    <p wx:if="{{item.type==0}}">客户<i class="name"> {{item.name}}</i>已<i class="day">{{item.day}}</i>天未跟进
-                    </p>
-                    <p wx:else>有<i class="number"> {{item.number}}</i>条新线索已分配给您</p>
-                    <image src="http://cdn.xiaodingdang1.com/2024/09/03/0ff8e2fb2c5449c3a6672915242485ac.png" />
-                </view>
-            </view>
-            <view class="clue_content">
-                <view class="clue_header">
-                    <view class="tabList" style="color:{{item.id==1?'#3f6fff':item.id==3?'#0BBD71':item.id==4?'#AAAAAA':'#FF6C11'}}"
-                        wx:for="{{ tabList }}" wx:key="{{id}}" bindtap="onLab" data-id="{{item.id}}"
-                        class="{{item.id==tabActive?'tab-active tab':'tab'}}">
-                        <view>{{item.name}}({{item.number}})</view>
-                        <view wx:if="{{item.id==tabActive}}" class="tab_sl"
-                            style="background:{{item.id==1?'#3f6fff':item.id==3?'#0BBD71':item.id==4?'#AAAAAA':'#FF6C11'}}"></view>
                     </view>
                 </view>
-                <view class="screen">
-                    <view class="left">
-                        <span>本月</span>
-                        <view class="scr_icon">
-                            <image src="{{sortIcon}}" />
-                        </view>
-                    </view>
-                    <view class="right">
-
-                        <picker bindchange="bindPickerChange" value="{{remindIndex}}" range="{{remindList}}">
-                            <view class="picker">
-                                提醒状态: <span>{{remindList[remindIndex]}}</span>
-                                <image
-                                    src="http://cdn.xiaodingdang1.com/2024/09/04/02355be628434f89a391294d986a8e98.png">
-                                </image>
-                            </view>
-                        </picker>
+                <view class="tips">
+                    <view class="list" wx:for="{{ tipsList }}" wx:key="{{id}}" bindtap="onJump" data-id="{{item.id}}">
+                        <span class="{{item.type==0?'extension':'clue'}}">{{item.type==0?"提醒延期":'新线索'}}</span>
+                        <p wx:if="{{item.type==0}}">客户<i class="name"> {{item.name}}</i>已<i
+                                class="day">{{item.day}}</i>天未跟进
+                        </p>
+                        <p wx:else>有<i class="number"> {{item.number}}</i>条新线索已分配给您</p>
+                        <image src="http://cdn.xiaodingdang1.com/2024/09/03/0ff8e2fb2c5449c3a6672915242485ac.png" />
                     </view>
                 </view>
-                <view class="clue_content_list">
-                    <view class="clue_list" wx:for="{{ clueList }}" wx:key="{{id}}" bindtap="onJumpClue"
-                        data-id="{{item.id}}">
-                        <view class="clue_header">
-                            <span
-                                class="{{item.type==0?'follow-up':'not-followed-up'}}">{{item.type==0?'已跟进':'未跟进'}}</span>
-                            <view class="name_con">
-                                <view class="clue_name">
-                                    {{item.name}}
-                                </view>
-                                <view>
-                                    {{item.phone}}
-                                </view>
+                <view class="clue_content">
+                    <view class="clue_header">
+                        <view class="tabList"
+                            style="color:{{item.id==1?'#3f6fff':item.id==3?'#0BBD71':item.id==4?'#AAAAAA':'#FF6C11'}}"
+                            wx:for="{{ tabList }}" wx:key="{{id}}" bindtap="onLab" data-id="{{item.id}}"
+                            class="{{item.id==tabActive?'tab-active tab':'tab'}}">
+                            <view>{{item.name}}({{item.number}})</view>
+                            <view wx:if="{{item.id==tabActive}}" class="tab_sl"
+                                style="background:{{item.id==1?'#3f6fff':item.id==3?'#0BBD71':item.id==4?'#AAAAAA':'#FF6C11'}}">
                             </view>
                         </view>
-                        <view class="clue_itme_content">
-                            <view class="clue_item">
-                                <image class="clue_icon"
-                                    src="http://cdn.xiaodingdang1.com/2024/09/03/f3f0b8dcbaec498a93e4f6fa2046b0da.png" />
-                                <view class="info">
-                                    意向度：
-                                </view>
-
-                                <view class="text_info">
-                                    高意向
-                                </view>
+                    </view>
+                    <view class="screen">
+                        <view class="left">
+                            <span>本月</span>
+                            <view class="scr_icon">
+                                <image src="{{sortIcon}}" />
                             </view>
-                            <view class="clue_item">
-                                <image class="clue_icon"
-                                    src="http://cdn.xiaodingdang1.com/2024/09/03/58e97051ddee49f1ae046ba2f23d884a.png" />
-                                <view class="info">
-                                    提醒状态：
+                        </view>
+                        <view class="right">
+
+                            <picker bindchange="bindPickerChange" value="{{remindIndex}}" range="{{remindList}}">
+                                <view class="picker">
+                                    提醒状态: <span>{{remindList[remindIndex]}}</span>
+                                    <image
+                                        src="http://cdn.xiaodingdang1.com/2024/09/04/02355be628434f89a391294d986a8e98.png">
+                                    </image>
                                 </view>
+                            </picker>
+                        </view>
+                    </view>
+                    <view class="clue_content_list">
+                        <view class="clue_list" wx:for="{{ clueList }}" wx:key="{{id}}" bindtap="onJumpClue"
+                            data-id="{{item.id}}">
+                            <view class="clue_header">
                                 <span
-                                    class="{{item.state==0?'reminded':'not-reminded'}}">{{item.state==0?'已开启':'未开启'}}</span>
-                            </view>
-                            <view class="clue_item">
-                                <image class="clue_icon"
-                                    src="http://cdn.xiaodingdang1.com/2024/09/03/67b1b3457513448e8e162b4e68001b00.png" />
-                                <view class="info">
-                                    分配者：
+                                    class="{{item.type==0?'follow-up':'not-followed-up'}}">{{item.type==0?'已跟进':'未跟进'}}</span>
+                                <view class="name_con">
+                                    <view class="clue_name">
+                                        {{item.name}}
+                                    </view>
+                                    <view>
+                                        {{item.phone}}
+                                    </view>
                                 </view>
-                                <view class="info_text info">管理员</view>
                             </view>
-                            <view class="clue_item">
-                                <image class="clue_icon"
-                                    src="http://cdn.xiaodingdang1.com/2024/09/03/b97eb37975aa40ffa68844d6680000ca.png" />
-                                <view class="info">
-                                    是否到店：
-                                </view>
-                                <view class="info_text info">{{item.store==0?'是':'否'}}</view>
-                            </view>
-                            <view class="clue_item">
-                                <image class="clue_icon"
-                                    src="http://cdn.xiaodingdang1.com/2024/09/03/f3f0b8dcbaec498a93e4f6fa2046b0da.png" />
-                                <view class="info">
-                                    预产时间：
-                                </view>
-                                <view class="info_text info">{{item.time}}</view>
-                                <view class="onbtn" bindtap="onClick" data-id="{{item.id}}">写跟进</view>
-                            </view>
-                        </view>
-                        <view class="segmentation" />
-                        <view class="clue_footer">
-                            <view class="clue_btn">
-                                <view class="btn_list">
+                            <view class="clue_itme_content">
+                                <view class="clue_item">
                                     <image class="clue_icon"
-                                        src="http://cdn.xiaodingdang1.com/2024/09/03/eb550760ef044972ac1ad62d5cb209d7.png" />
-                                    <view class="btn_text blue">打电话</view>
+                                        src="http://cdn.xiaodingdang1.com/2024/09/03/f3f0b8dcbaec498a93e4f6fa2046b0da.png" />
+                                    <view class="info">
+                                        意向度：
+                                    </view>
+
+                                    <view class="text_info">
+                                        高意向
+                                    </view>
                                 </view>
-                                <view class="btn_list" bindtap="onJumpChexk" data-id="1">
+                                <view class="clue_item">
                                     <image class="clue_icon"
-                                        src="http://cdn.xiaodingdang1.com/2024/09/03/75be7bd5aaaf4687b42b8f542231e9bb.png" />
-                                    <view class="btn_text red">修改提醒</view>
+                                        src="http://cdn.xiaodingdang1.com/2024/09/03/58e97051ddee49f1ae046ba2f23d884a.png" />
+                                    <view class="info">
+                                        提醒状态：
+                                    </view>
+                                    <span
+                                        class="{{item.state==0?'reminded':'not-reminded'}}">{{item.state==0?'已开启':'未开启'}}</span>
                                 </view>
-                                <view class="btn_list" bindtap="onJumpChexk" data-id="2">
+                                <view class="clue_item">
                                     <image class="clue_icon"
-                                        src="http://cdn.xiaodingdang1.com/2024/09/03/5a320bad32d4401fad58d8d4acc1c0d9.png" />
-                                    <view class="btn_text">查看</view>
+                                        src="http://cdn.xiaodingdang1.com/2024/09/03/67b1b3457513448e8e162b4e68001b00.png" />
+                                    <view class="info">
+                                        分配者：
+                                    </view>
+                                    <view class="info_text info">管理员</view>
+                                </view>
+                                <view class="clue_item">
+                                    <image class="clue_icon"
+                                        src="http://cdn.xiaodingdang1.com/2024/09/03/b97eb37975aa40ffa68844d6680000ca.png" />
+                                    <view class="info">
+                                        是否到店：
+                                    </view>
+                                    <view class="info_text info">{{item.store==0?'是':'否'}}</view>
+                                </view>
+                                <view class="clue_item">
+                                    <image class="clue_icon"
+                                        src="http://cdn.xiaodingdang1.com/2024/09/03/f3f0b8dcbaec498a93e4f6fa2046b0da.png" />
+                                    <view class="info">
+                                        预产时间：
+                                    </view>
+                                    <view class="info_text info">{{item.time}}</view>
+                                    <view class="onbtn" bindtap="onClick" data-id="{{item.id}}">写跟进</view>
+                                </view>
+                            </view>
+                            <view class="segmentation" />
+                            <view class="clue_footer">
+                                <view class="clue_btn">
+                                    <view class="btn_list">
+                                        <image class="clue_icon"
+                                            src="http://cdn.xiaodingdang1.com/2024/09/03/eb550760ef044972ac1ad62d5cb209d7.png" />
+                                        <view class="btn_text blue">打电话</view>
+                                    </view>
+                                    <view class="btn_list" bindtap="onJumpChexk" data-id="1">
+                                        <image class="clue_icon"
+                                            src="http://cdn.xiaodingdang1.com/2024/09/03/75be7bd5aaaf4687b42b8f542231e9bb.png" />
+                                        <view class="btn_text red">修改提醒</view>
+                                    </view>
+                                    <view class="btn_list" bindtap="onJumpChexk" data-id="2">
+                                        <image class="clue_icon"
+                                            src="http://cdn.xiaodingdang1.com/2024/09/03/5a320bad32d4401fad58d8d4acc1c0d9.png" />
+                                        <view class="btn_text">查看</view>
+                                    </view>
                                 </view>
                             </view>
                         </view>
                     </view>
-                </view>
 
+                </view>
             </view>
         </view>
     </view>

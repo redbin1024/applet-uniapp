@@ -1,20 +1,28 @@
-/* pages/salesSection/index/index.wxss */
 .main {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
-	
+	z-index: 999;
+	/* background: -webkit-gradient(linear, left top, left bottom, color-stop(10%, #C6D8FA), color-stop(100%, #F3F3F4)); */
+	/* background: -webkit-linear-gradient(top, #C6D8FA 10%, #F3F3F4 100%); */
+	/* background: -o-linear-gradient(top, #C6D8FA 10%, #F3F3F4 100%);
+	background: -ms-linear-gradient(top, #C6D8FA 10%, #F3F3F4 100%); */
+}
+
+.mains {
+	background: url(http://cdn.xiaodingdang1.com/2024/09/02/35a90af25a8e4896bc756453e0d58314.png) no-repeat;
+	background-size: 100% auto;
+	/* padding: 180rpx 32rpx 0 32rpx; */
+	height: 544rpx;
 }
 
 .main .header_img {
 	width: 686rpx;
 	height: 340rpx;
-	position: fixed;
+	position: absolute;
 	z-index: 100;
 	left: 0;
 	right: 0;
 	margin: auto;
 	top: 182rpx;
+	z-index: 1;
 }
 
 .content {
@@ -27,9 +35,11 @@
 	padding-right: 32rpx;
 
 }
-.clue_content_list{
-	margin-bottom:250rpx;
+
+.clue_content_list {
+	margin-bottom: 250rpx;
 }
+
 .title {
 	font-family: PingFang SC, PingFang SC;
 	font-weight: 500;
@@ -475,7 +485,8 @@
 	left: 11px;
 	bottom: -10px;
 }
-.footer_btn{
+
+.footer_btn {
 	position: fixed;
 	bottom: 0rpx;
 	width: 92%;
@@ -486,17 +497,20 @@
 	justify-content: space-between;
 	z-index: 9;
 }
-.footer_icon{
+
+.footer_icon {
 	width: 50rpx;
 	height: 50rpx;
 }
-.footer_text{
+
+.footer_text {
 	font-family: PingFang SC, PingFang SC;
-font-weight: 400;
-font-size: 24rpx;
-color: #777777;
+	font-weight: 400;
+	font-size: 24rpx;
+	color: #777777;
 }
-.footer_list{
+
+.footer_list {
 	width: 50%;
 	text-align: center;
 }
