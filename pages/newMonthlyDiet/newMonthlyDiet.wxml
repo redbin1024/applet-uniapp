@@ -158,7 +158,7 @@
 			<view class="next3">
 			<view class="next1">
 			<view style="width: 40rpx;height: 40rpx;">
-				<image src="../../images/icon/Group 48098705@2x.png" mode="" style="width: 100%;height: 100%;" />
+				<image src="http://cdn.xiaodingdang1.com/2024/09/04/c81e0c80ad804a6bbb98f7360299ff5d.png" mode="" style="width: 100%;height: 100%;" />
 			</view>
 				<view class="next1_1">
 					{{item.questionText}}
