@@ -1,9 +1,14 @@
+
+page{
+	background: -ms-linear-gradient(top, #C6D8FA 10%, #F3F3F4 100%);
+}
 .main {
 	z-index: 999;
 	/* background: -webkit-gradient(linear, left top, left bottom, color-stop(10%, #C6D8FA), color-stop(100%, #F3F3F4)); */
 	/* background: -webkit-linear-gradient(top, #C6D8FA 10%, #F3F3F4 100%); */
 	/* background: -o-linear-gradient(top, #C6D8FA 10%, #F3F3F4 100%);
 	background: -ms-linear-gradient(top, #C6D8FA 10%, #F3F3F4 100%); */
+	background: -ms-linear-gradient(top, #C6D8FA 10%, #F3F3F4 100%);
 }
 
 .mains {
@@ -489,7 +494,7 @@
 .footer_btn {
 	position: fixed;
 	bottom: 0rpx;
-	width: 92%;
+	width: 100%;
 	display: flex;
 	align-items: center;
 	background: #ffff;
