@@ -1,0 +1,101 @@
+/* pages/salesSection/signing/index.wxss */
+.main {
+	padding: 0rpx 32rpx;
+	margin-top: 118rpx;
+}
+
+.form_group {
+	font-family: PingFang SC, PingFang SC;
+	font-weight: 400;
+	font-size: 28rpx;
+	color: #8F959E;
+	display: flex;
+	justify-content: space-between;
+}
+
+.form_label {
+	font-family: PingFang SC, PingFang SC;
+	font-weight: 400;
+	font-size: 28rpx;
+	color: rgb(51, 51, 51)
+}
+
+.form_con {
+	display: flex;
+	align-items: center;
+}
+
+input {
+	text-align: right;
+}
+
+.icon {
+	color: rgb(255, 0, 0);
+
+}
+
+picker {
+	width: 100%;
+}
+
+.picker {
+	width: 100%;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	font-family: PingFang SC, PingFang SC;
+	font-weight: 400;
+	font-size: 28rpx;
+	color: #333333;
+}
+
+.form_input {
+	padding: 26rpx 24rpx;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.right-icon {
+	height: 10rpx;
+	width: 24rpx;
+	margin-left: 12rpx;
+}
+
+radio {
+	font-family: PingFang SC, PingFang SC;
+	font-weight: 400;
+	font-size: 28rpx;
+	color: #000000;
+}
+
+.group,
+.group_list {
+	display: flex;
+	align-items: center;
+	/* width: 30%; */
+}
+
+.group .group_list:nth-child(2) {
+	margin-left: 50rpx;
+}
+
+.group_list i {
+	width: 24rpx;
+	height: 24rpx;
+	border-radius: 50%;
+	margin-right: 8rpx;
+	background: rgb(235, 235, 235);
+	display: block;
+}
+
+.group_list span {
+	font-family: PingFang SC, PingFang SC;
+	font-weight: 400;
+	font-size: 28rpx;
+	color: #000000;
+}
+
+.active {
+	background: #3F6FFF !important;
+}

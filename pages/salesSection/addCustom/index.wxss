@@ -2,6 +2,8 @@
 .main {
 	margin-top: 108rpx;
 	padding: 32rpx;
+	
+	padding-bottom: 200rpx;
 }
 
 .form_group {
@@ -110,10 +112,18 @@ textarea {
 	color: #FFFFFF;
 	padding: 20rpx 0;
 	width: 100% !important;
-	margin-bottom: 68rpx;
+	/* margin-bottom: 68rpx; */
 }
-.btn-area{
-	/* position: fixed;
-	bottom: 68rpx;
-	width: 90%; */
+
+.btn-area {
+	position: fixed;
+	bottom: 0rpx;
+	width: 92%;
+	display: flex;
+	align-items: center;
+	background: #ffff;
+	padding: 30rpx 0 54rpx 0;
+	justify-content: space-between;
+	z-index: 9;
+	/* height: 68rpx; */
 }

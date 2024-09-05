@@ -80,7 +80,7 @@ Page({
         id: 2,
       },
     ],
-    remindList:['全部','提醒','未提醒'],
+    remindList:['全部','已开启','未开启'],
     remindIndex:0,
     tabList: [
       {
@@ -197,4 +197,9 @@ Page({
       remindIndex: e.detail.value
     })
   },
+  onJumpChexk() {
+    wx.navigateTo({
+      url: '/pages/salesSection/viewDetail/index',
+    })
+  }
 });

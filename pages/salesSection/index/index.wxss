@@ -3,6 +3,7 @@
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: center;
+	
 }
 
 .main .header_img {
@@ -24,9 +25,10 @@
 	left: 0;
 	padding-left: 32rpx;
 	padding-right: 32rpx;
-
 }
-
+.clue_content_list{
+	margin-bottom: 100rpx;
+}
 .title {
 	font-family: PingFang SC, PingFang SC;
 	font-weight: 500;
@@ -221,7 +223,6 @@
 
 .screen {
 	display: flex;
-
 	margin-top: 50rpx;
 }
 
@@ -409,7 +410,8 @@
 	background: #D0D3D5;
 	height: 1rpx;
 }
-.right image{
+
+.right image {
 	width: 18rpx;
 	height: 20rpx;
 	margin-left: 52rpx;
@@ -464,10 +466,11 @@
 	width: 50%;
 	text-align: center;
 }
-.tab_sl{
+
+.tab_sl {
 	height: 4rpx;
-    width: 100rpx;
-    position: absolute;
-    left: 11px;
-    bottom: -10px;
+	width: 100rpx;
+	position: absolute;
+	left: 11px;
+	bottom: -10px;
 }

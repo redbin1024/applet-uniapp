@@ -1,0 +1,128 @@
+<navigation background="{{'#fff'}}" title='客户详情' isSowArrow="{{true}}"></navigation>
+<view class="main">
+    <form bindsubmit="formSubmit">
+        <view class="form_group">
+            <view class="form_con">
+                <span class="icon">*</span>
+                <view class="form_label">姓名</view>
+            </view>
+            <view class="form_input">
+                <input class="weui-input"  name="phone" placeholder="请输入姓名" />
+            </view>
+        </view>
+        <view class="form_group">
+            <view class="form_con">
+                <span class="icon">*</span>
+                <view class="form_label">联系方式</view>
+            </view>
+            <view class="form_input">
+                <input class="weui-input" name="phone" placeholder="请输入手机号或微信号" />
+            </view>
+        </view>
+        <view class="form_group">
+            <view class="form_con">
+                <span class="icon">*</span>
+                <view class="form_label">线索来源</view>
+            </view>
+            <view class="form_input">
+                <input class="weui-input" name="phone" placeholder="请输入线索来源" />
+            </view>
+        </view>
+        <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">预产期</view>
+            </view>
+            <view class="form_input">
+                <input class="weui-input" name="date" placeholder="请输入预产期" />
+            </view>
+        </view>
+        <view class="form_group">
+            <view class="record_content">
+                <view class="form_con">
+                    <view class="form_label" style="color: #AAAAAA;">跟进记录</view>
+                </view>
+                <view class="record_list">
+                    <view wx:for="{{['1','2','3']}}" wx:key="index">
+                        <view class="header">
+                            <view class="date">
+                                2024年12月20日 21:12
+                            </view>
+                            <span class="tips">价格不透明</span>
+                        </view>
+                        <view class="text">
+                            这是一条这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录跟进记录
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">是否为有效客户</view>
+            </view>
+            <view class="form_input">
+                <input class="weui-input" name="date" placeholder="请输入" />
+            </view>
+        </view>
+        <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">是否到店</view>
+            </view>
+            <view class="form_input">
+                <input class="weui-input" name="date" placeholder="请输入" />
+            </view>
+        </view>
+        <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">年龄</view>
+            </view>
+            <view class="form_input">
+                <input class="weui-input" name="date" placeholder="请输入年龄" />
+            </view>
+        </view>
+        <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">宝妈生日</view>
+            </view>
+            <view class="form_input">
+                <input class="weui-input" name="date" placeholder="请输入宝妈生日" />
+            </view>
+        </view>
+        <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">地址</view>
+            </view>
+            <view class="form_input">
+                <input class="weui-input" name="date" placeholder="请输入地址" />
+            </view>
+        </view>
+        <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">意向房型</view>
+            </view>
+            <view class="form_input">
+                <input class="weui-input" name="date" placeholder="请输入意向房型" />
+            </view>
+        </view>
+        <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">意向套餐</view>
+            </view>
+            <view class="form_input">
+                <input class="weui-input" name="date" placeholder="请输入意向套餐" />
+            </view>
+        </view>
+        <view class="form_group" style="color:rgb(170,170,170);">
+            <view class="form_con">
+                <view class="form_label" style="color:rgb(170,170,170);">创建时间</view>
+            </view>
+            <view class="form_input">
+								<!-- <input class="weui-input" name="createDate" placeholder="请输入" /> -->
+								1222222
+            </view>
+        </view>
+        <view class="btn-area">
+            <button class="btn_class" formType="submit">确定</button>
+          </view>
+    </form>
+</view>

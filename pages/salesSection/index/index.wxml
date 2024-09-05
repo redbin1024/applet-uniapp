@@ -1,4 +1,4 @@
-<navigation background="{{bgColor}}"
+<navigation background="{{'#fff'}}"
     backgroundImg="{{'http://cdn.xiaodingdang1.com/2024/09/03/c83092b60eac4ee79ffe4b4ede4bd41f.png'}}" title='客资跟踪'
     isSowArrow="{{true}}" color="#fff" isFixed="{{false}}" heightCustom="{{200}}"></navigation>
 <view class="main">
@@ -107,7 +107,7 @@
                                     提醒状态：
                                 </view>
                                 <span
-                                    class="{{item.state==0?'reminded':'not-reminded'}}">{{item.state==0?'已提醒':'未提醒'}}</span>
+                                    class="{{item.state==0?'reminded':'not-reminded'}}">{{item.state==0?'已开启':'未开启'}}</span>
                             </view>
                             <view class="clue_item">
                                 <image class="clue_icon"
@@ -148,7 +148,7 @@
                                         src="http://cdn.xiaodingdang1.com/2024/09/03/75be7bd5aaaf4687b42b8f542231e9bb.png" />
                                     <view class="btn_text red">修改提醒</view>
                                 </view>
-                                <view class="btn_list">
+                                <view class="btn_list" bindtap="onJumpChexk">
                                     <image class="clue_icon"
                                         src="http://cdn.xiaodingdang1.com/2024/09/03/5a320bad32d4401fad58d8d4acc1c0d9.png" />
                                     <view class="btn_text">查看</view>

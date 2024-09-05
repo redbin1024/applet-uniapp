@@ -1,4 +1,4 @@
-<navigation background="{{bgColor}}" title='跟进记录' isSowArrow="{{true}}"></navigation>
+<navigation background="{{'#fff'}}" title='跟进记录' isSowArrow="{{true}}"></navigation>
 <view class="main">
 	<form bindsubmit="formSubmit">
 		<view class="label_top">

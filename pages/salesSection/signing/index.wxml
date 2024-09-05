@@ -1,0 +1,116 @@
+<navigation background="{{'#fff'}}" title='签约管理' isSowArrow="{{true}}"></navigation>
+<view class="main">
+    <form bindsubmit="formSubmit">
+        <view class="form_group">
+            <view class="form_con">
+                <span class="icon">*</span>
+                <view class="form_label">选择套餐</view>
+            </view>
+            <view class="form_input">
+                <picker mode="date" bindchange="bindPickerChange" value="{{date}}">
+                    <view class="picker">
+                        选择套餐{{date[index]}}
+                        <image class="right-icon"
+                            src="http://cdn.xiaodingdang1.com/2024/09/04/3969c8df6655434ca8abbd5d5ebcdac1.png" />
+                    </view>
+
+                </picker>
+            </view>
+        </view>
+        <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">套餐价格</view>
+            </view>
+            <view class="form_input">
+                <input name="price" placeholder="请输入" />
+            </view>
+        </view>
+        <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">实收</view>
+            </view>
+            <view class="form_input" style="width: 70%;">
+
+                <view class="group">
+                    <view class="group_list" wx:for="{{priceList}}" wx:key="{{inex}}" bindtap="onClick"
+                        data-id="{{index}}">
+                        <i class="{{activeIndex==item.id?'active':''}}"></i><span>{{item.title}}</span>
+                    </view>
+                </view>
+
+                <input name="money" style="width: 120rpx;" placeholder="请输入" />
+            </view>
+        </view>
+        <view class="form_group">
+            <view class="form_con">
+                <span class="icon">*</span>
+                <view class="form_label">服务开始时间</view>
+            </view>
+            <view class="form_input">
+                <picker mode="date" bindchange="bindPickerChange" value="{{date}}">
+                    <view class="picker">
+                        选择套餐{{date[index]}}
+                        <image class="right-icon"
+                            src="http://cdn.xiaodingdang1.com/2024/09/04/3969c8df6655434ca8abbd5d5ebcdac1.png" />
+                    </view>
+
+                </picker>
+            </view>
+        </view>
+        <view class="form_group">
+            <view class="form_con">
+                <span class="icon">*</span>
+                <view class="form_label">服务结束时间</view>
+            </view>
+            <view class="form_input">
+                <picker mode="date" bindchange="bindPickerChange" value="{{date}}">
+                    <view class="picker">
+                        选择套餐{{date[index]}}
+                        <image class="right-icon"
+                            src="http://cdn.xiaodingdang1.com/2024/09/04/3969c8df6655434ca8abbd5d5ebcdac1.png" />
+                    </view>
+
+                </picker>
+            </view>
+        </view>
+        <view class="form_group">
+            <view class="form_con">
+                <span class="icon">*</span>
+                <view class="form_label">签约房型</view>
+            </view>
+            <view class="form_input">
+                <picker mode="date" bindchange="bindPickerChange" value="{{date}}">
+                    <view class="picker">
+                        选择{{date[index]}}
+                        <image class="right-icon"
+                            src="http://cdn.xiaodingdang1.com/2024/09/04/3969c8df6655434ca8abbd5d5ebcdac1.png" />
+                    </view>
+
+                </picker>
+            </view>
+        </view>
+        <view class="form_group" style="flex-wrap: wrap;">
+            <view class="form_con" style="padding: 26rpx 0;">
+                <view class="form_label">签约备注</view>
+            </view>
+            <view class="form_input">
+                <textarea maxlength="150" style="height: 200rpx;" placeholder="请填写跟进..." />
+            </view>
+        </view>
+        <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">签约时间</view>
+            </view>
+            <view class="form_input">
+                <picker mode="date" bindchange="bindPickerChange" value="{{date}}">
+                    <view class="picker">
+                        选择{{date[index]}}
+                        <image class="right-icon"
+                            src="http://cdn.xiaodingdang1.com/2024/09/04/3969c8df6655434ca8abbd5d5ebcdac1.png" />
+                    </view>
+
+                </picker>
+            </view>
+        </view>
+    </form>
+</view>
