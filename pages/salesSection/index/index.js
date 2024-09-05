@@ -80,7 +80,7 @@ Page({
         id: 2,
       },
     ],
-    remindList: ['全部', '已开启', '未开启'],
+    remindList: ["全部", "已开启", "未开启"],
     remindIndex: 0,
     tabList: [
       {
@@ -98,8 +98,13 @@ Page({
         name: "低意向",
         number: 2,
       },
+      {
+        id: 4,
+        name: "全部",
+        number: 2,
+      },
     ],
-    tabActive: 1
+    tabActive: 1,
   },
 
   // "usingComponents": {
@@ -108,42 +113,42 @@ Page({
   /**
    * 生命周期函数--监听页面加载
    */
-  onLoad(options) { },
+  onLoad(options) {},
 
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
-  onReady() { },
+  onReady() {},
 
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow() { },
+  onShow() {},
 
   /**
    * 生命周期函数--监听页面隐藏
    */
-  onHide() { },
+  onHide() {},
 
   /**
    * 生命周期函数--监听页面卸载
    */
-  onUnload() { },
+  onUnload() {},
 
   /**
    * 页面相关事件处理函数--监听用户下拉动作
    */
-  onPullDownRefresh() { },
+  onPullDownRefresh() {},
 
   /**
    * 页面上拉触底事件的处理函数
    */
-  onReachBottom() { },
+  onReachBottom() {},
 
   /**
    * 用户点击右上角分享
    */
-  onShareAppMessage() { },
+  onShareAppMessage() {},
   onPageScroll: function (e) {
     if (e.scrollTop > 0) {
       this.setData({
@@ -155,15 +160,29 @@ Page({
       });
     }
   },
+  onLab(e){
+    let id = e.currentTarget.dataset.id;
+    this.setData({
+      tabActive: id,
+    });
+  },
+  onJumpPerson(e) {
+    let id = e.currentTarget.dataset.id;
+    if (id == 1) {
+      wx.navigateTo({
+        url: "/pages/salesSection/person/index",
+      });
+    }
+  },
   onJump(e) {
     let id = e.currentTarget.dataset.id;
     switch (id) {
       case 8:
       case 9:
         wx.navigateTo({
-          url: '/pages/salesSection/message/index?id=' + id,
-        })
-        break
+          url: "/pages/salesSection/message/index?id=" + id,
+        });
+        break;
     }
     console.log(id);
     // 跳转详情页
@@ -183,30 +202,30 @@ Page({
     //写跟进
     let id = e.currentTarget.dataset.id;
     wx.navigateTo({
-      url: '/pages/salesSection/followUp/index?id=' + id,
-    })
+      url: "/pages/salesSection/followUp/index?id=" + id,
+    });
   },
   onAddCustom() {
     wx.navigateTo({
-      url: '/pages/salesSection/addCustom/index',
-    })
+      url: "/pages/salesSection/addCustom/index",
+    });
   },
   bindPickerChange: function (e) {
-    console.log('picker发送选择改变，携带值为', e.detail.value)
+    console.log("picker发送选择改变，携带值为", e.detail.value);
     this.setData({
-      remindIndex: e.detail.value
-    })
+      remindIndex: e.detail.value,
+    });
   },
   onJumpChexk(e) {
     let id = e.currentTarget.dataset.id;
     if (id == 1) {
       wx.navigateTo({
-        url: '/pages/salesSection/remind/index',
-      })
+        url: "/pages/salesSection/remind/index",
+      });
     } else {
       wx.navigateTo({
-        url: '/pages/salesSection/viewDetail/index',
-      })
+        url: "/pages/salesSection/viewDetail/index",
+      });
     }
-  }
+  },
 });

@@ -114,7 +114,7 @@ id:2},
   onitemDetail(e){
     let id = e.currentTarget.dataset.id;
     wx.navigateTo({
-      url: '/pages/salesSection/signing/index',
+      url: `/pages/salesSection/signing/index?id='${id}&person=false`,
     })
   }
 })

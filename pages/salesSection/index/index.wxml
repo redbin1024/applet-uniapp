@@ -1,6 +1,6 @@
 <navigation background="{{'#fff'}}"
     backgroundImg="{{'http://cdn.xiaodingdang1.com/2024/09/03/c83092b60eac4ee79ffe4b4ede4bd41f.png'}}" title='客资跟踪'
-    isSowArrow="{{true}}" color="#fff" isFixed="{{false}}" heightCustom="{{200}}"></navigation>
+    isSowArrow="{{true}}" color="#fff" heightCustom="{{200}}"></navigation>
 <view class="main">
     <view class="header">
         <image src="http://cdn.xiaodingdang1.com/2024/09/03/5879212826004a0b98932239fc3c7168.png" mode=""
@@ -13,15 +13,15 @@
                         data-id="{{item.id}}">
                         <p class="list_title">{{ item.title }}</p>
                         <view class="number_con">
-                            <p class="number">{{ item.number }}</p>
+                            <p class="number" data-index="{{id}}" style="color:{{item.id==2?'#FF6C11':item.id==3?'#0BBD71':'#F84343'}}" >{{ item.number }}</p>
                             <image src="http://cdn.xiaodingdang1.com/2024/09/03/c291f470ab0a4fbd8bf880eac02f30a2.png"
                                 mode="" />
                         </view>
                     </view>
                 </view>
                 <view class="list_item">
-                    <p class="problemtitle">问题分类TOP</p>
-                    <view class="problemList" wx:for="{{ problemList }}" wx:key="{{id}}" bindtap="onJump"
+                    <p class="problemtitle">线索阶段</p>
+                    <!-- <view class="problemList" wx:for="{{ problemList }}" wx:key="{{id}}" bindtap="onJump"
                         data-id="{{item.id}}">
                         <view class="problem_ti">
                             {{ item.title }}
@@ -31,7 +31,7 @@
                             <image src="http://cdn.xiaodingdang1.com/2024/09/03/c291f470ab0a4fbd8bf880eac02f30a2.png"
                                 mode="" />
                         </view>
-                    </view>
+                    </view> -->
                 </view>
             </view>
             <view class="tips">
@@ -45,13 +45,12 @@
             </view>
             <view class="clue_content">
                 <view class="clue_header">
-
-                    <view class="tabList" style="color:{{item.id==1?'#3f6fff':item.id==3?'#0BBD71':'#FF6C11'}}"
+                    <view class="tabList" style="color:{{item.id==1?'#3f6fff':item.id==3?'#0BBD71':item.id==4?'#AAAAAA':'#FF6C11'}}"
                         wx:for="{{ tabList }}" wx:key="{{id}}" bindtap="onLab" data-id="{{item.id}}"
                         class="{{item.id==tabActive?'tab-active tab':'tab'}}">
                         <view>{{item.name}}({{item.number}})</view>
                         <view wx:if="{{item.id==tabActive}}" class="tab_sl"
-                            style="background:{{item.id==1?'#3f6fff':item.id==3?'#0BBD71':'#FF6C11'}}"></view>
+                            style="background:{{item.id==1?'#3f6fff':item.id==3?'#0BBD71':item.id==4?'#AAAAAA':'#FF6C11'}}"></view>
                     </view>
                 </view>
                 <view class="screen">
@@ -138,7 +137,7 @@
                         <view class="segmentation" />
                         <view class="clue_footer">
                             <view class="clue_btn">
-                                <view class="btn_list" >
+                                <view class="btn_list">
                                     <image class="clue_icon"
                                         src="http://cdn.xiaodingdang1.com/2024/09/03/eb550760ef044972ac1ad62d5cb209d7.png" />
                                     <view class="btn_text blue">打电话</view>
@@ -163,5 +162,14 @@
     </view>
     <view class="suspension" bindtap="onAddCustom">
         <p>新增客户</p>
+    </view>
+    <view class="footer_btn">
+        <view class="footer_list" wx:for="{{['首页', '我的']}}" wx:key="index" data-id="{{index}}" bindtap="onJumpPerson">
+            <image class="footer_icon" data-id="{{index}}"
+                src="{{index==0?'http://cdn.xiaodingdang1.com/2024/09/05/be861056dd3c45d4b934d0eaa5859d04.png':'http://cdn.xiaodingdang1.com/2024/09/05/8dce8469fff14718bbdd8dd393ae7263.png'}}" />
+            <view class="footer_text_tools" data-id="{{index}}" style="color:{{index==0?'#3F6FFF':'#777777'}}">
+                {{item}}
+            </view>
+        </view>
     </view>
 </view>

@@ -9,7 +9,7 @@
 .main .header_img {
 	width: 686rpx;
 	height: 340rpx;
-	position: absolute;
+	position: fixed;
 	z-index: 100;
 	left: 0;
 	right: 0;
@@ -25,9 +25,10 @@
 	left: 0;
 	padding-left: 32rpx;
 	padding-right: 32rpx;
+
 }
 .clue_content_list{
-	margin-bottom: 100rpx;
+	margin-bottom:250rpx;
 }
 .title {
 	font-family: PingFang SC, PingFang SC;
@@ -57,12 +58,12 @@
 .problemtitle {
 	width: 100%;
 	font-family: PingFang SC, PingFang SC;
-	font-weight: 400;
-	font-size: 28rpx;
+	font-weight: 500;
+	font-size: 32rpx;
 	color: #333333;
-	line-height: 33rpx;
+	line-height: 38rpx;
 	margin-bottom: 16rpx;
-	margin-top: 24rpx;
+	margin-top: 40rpx;
 }
 
 .list_title {
@@ -438,7 +439,7 @@
 
 .tab-active {
 	font-size: 36rpx;
-	width: 30%;
+	width: 26%;
 	font-weight: bold;
 }
 
@@ -453,7 +454,7 @@
 	color: #FFFFFF;
 	line-height: 33rpx;
 	position: fixed;
-	right: 0;
+	right: 36rpx;
 	bottom: 25%;
 	border-radius: 50%;
 	/* padding: 30rpx; */
@@ -473,4 +474,29 @@
 	position: absolute;
 	left: 11px;
 	bottom: -10px;
+}
+.footer_btn{
+	position: fixed;
+	bottom: 0rpx;
+	width: 92%;
+	display: flex;
+	align-items: center;
+	background: #ffff;
+	padding: 30rpx 0 54rpx 0;
+	justify-content: space-between;
+	z-index: 9;
+}
+.footer_icon{
+	width: 50rpx;
+	height: 50rpx;
+}
+.footer_text{
+	font-family: PingFang SC, PingFang SC;
+font-weight: 400;
+font-size: 24rpx;
+color: #777777;
+}
+.footer_list{
+	width: 50%;
+	text-align: center;
 }

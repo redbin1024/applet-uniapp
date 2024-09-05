@@ -21,12 +21,20 @@ Page({
       { title: "交定金", id: 0 },
       { title: "交合同金", id: 1 },
     ],
+    //个人中心的签约管理不显示
+    priceShow:true
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
-  onLoad(options) {},
+  onLoad(options) {
+    let data = options
+    this.setData({
+      priceShow: !options.person,
+    });
+    console.log(this.data.priceShow);
+  },
 
   /**
    * 生命周期函数--监听页面初次渲染完成

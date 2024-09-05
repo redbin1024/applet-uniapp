@@ -34,7 +34,7 @@
 				</view>
 			</view>
 			<view class="list_1" wx:if="{{activeTab}}" style="justify-content: flex-end;">
-				<view class="btn_submit" bindtap="onSubmit" data-id="{{index}}">
+				<view class="btn_submit" catchtap="onSubmit" data-id="{{index}}">
 					确认到店
 				</view>
 			</view>

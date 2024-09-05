@@ -1,5 +1,6 @@
-.main {
 
+
+.main {
 	margin-top: 118rpx;
 	position: absolute;
 	top: 40rpx;
@@ -8,6 +9,7 @@
 
 .content {
 	padding: 0rpx 32rpx;
+	/* margin-top: -400rpx; */
 }
 
 .header {
@@ -76,6 +78,9 @@
 	flex-wrap: wrap;
 	margin-top: 20rpx;
 	padding: 26rpx 28rpx;
+	border-radius: 20rpx 20rpx 20rpx 20rpx;
+border: 2rpx solid #FFFFFF;
+background: #FFFFFF;
 }
 
 .tools_list {
@@ -116,9 +121,18 @@
 .footer {
 	position: fixed;
 	bottom: 50rpx;
-	width: 90%;
+	width: 100%;
 	display: flex;
+	background: #fff;
+	left: 0;
+	bottom: 0;
+	padding: 20rpx;
+	padding-bottom: 40rpx;
+	padding: 30rpx 0 54rpx 0;
+
 }
+	
+
 
 .footer_text_tools {
 	font-family: PingFang SC, PingFang SC;
@@ -131,3 +145,6 @@
 	width: 50%;
 	text-align: center;
 }
+page{
+	background: #F3F4F8;
+	}

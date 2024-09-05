@@ -45,10 +45,10 @@
             </view>
         </view>
         <view class="footer">
-            <view class="footer_list" wx:for="{{['首页', '我的']}}" wx:key="index">
+            <view class="footer_list" wx:for="{{['首页', '我的']}}" wx:key="index" data-id="{{index}}" bindtap="onJumpHome">
                 <image class="footer_icon" data-id="{{index}}"
                     src="{{index==0?'http://cdn.xiaodingdang1.com/2024/09/05/8353210e9c0e4ebc8694822a33f5e86b.png':'http://cdn.xiaodingdang1.com/2024/09/05/e7777f5e9ade47a9addc22bd94b20989.png'}}" />
-                <view class="footer_text_tools" style="color:{{item=='首页'?'#777777':'#3F6FFF'}}">
+                <view class="footer_text_tools" data-id="{{index}}" style="color:{{index==0?'#777777':'#3F6FFF'}}">
                     {{item}}
                 </view>
             </view>
