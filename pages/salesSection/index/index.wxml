@@ -8,7 +8,7 @@
                 <p class="title">我的客户</p>
                 <view class="intention">
                     <view class="list_item">
-                        <view class="list" wx:for="{{ intentionList }}" wx:key="{{id}}" bindtap="onJump"
+                        <view class="list" wx:for="{{ intentionList }}" wx:key="id" bindtap="onJump"
                             data-id="{{item.id}}">
                             <p class="list_title">{{ item.title }}</p>
                             <view class="number_con">
@@ -37,7 +37,7 @@
                     </view>
                 </view>
                 <view class="tips">
-                    <view class="list" wx:for="{{ tipsList }}" wx:key="{{id}}" bindtap="onJump" data-id="{{item.id}}">
+                    <view class="list" wx:for="{{ tipsList }}" wx:key="id" bindtap="onJump" data-id="{{item.id}}">
                         <span class="{{item.type==0?'extension':'clue'}}">{{item.type==0?"提醒延期":'新线索'}}</span>
                         <p wx:if="{{item.type==0}}">客户<i class="name"> {{item.name}}</i>已<i
                                 class="day">{{item.day}}</i>天未跟进
@@ -50,7 +50,7 @@
                     <view class="clue_header">
                         <view class="tabList"
                             style="color:{{item.id==1?'#3f6fff':item.id==3?'#0BBD71':item.id==4?'#AAAAAA':'#FF6C11'}}"
-                            wx:for="{{ tabList }}" wx:key="{{id}}" bindtap="onLab" data-id="{{item.id}}"
+                            wx:for="{{ tabList }}" wx:key="id" bindtap="onLab" data-id="{{item.id}}"
                             class="{{item.id==tabActive?'tab-active tab':'tab'}}">
                             <view>{{item.name}}({{item.number}})</view>
                             <view wx:if="{{item.id==tabActive}}" class="tab_sl"
@@ -78,7 +78,7 @@
                         </view>
                     </view>
                     <view class="clue_content_list">
-                        <view class="clue_list" wx:for="{{ clueList }}" wx:key="{{id}}" bindtap="onJumpClue"
+                        <view class="clue_list" wx:for="{{ clueList }}" wx:key="id" bindtap="onJumpClue"
                             data-id="{{item.id}}">
                             <view class="clue_header">
                                 <span

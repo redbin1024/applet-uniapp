@@ -40,7 +40,7 @@
 
 			</view>
 			<view class="expand" bindtap="onClickEx" data-id="{{isExpant}}">
-				<p>展开</p>
+				<p>{{isExpant?'展开':'收回'}}</p>
 				<image src="http://cdn.xiaodingdang1.com/2024/09/04/7f6802ec5f9f440a913049c0fe180941.png"></image>
 			</view>
 
@@ -54,7 +54,7 @@
 				</view>
 			</view>
 			<view style="padding: 26rpx 0">
-				<view class="step" wx:key="{{item}}" wx:for="{{stepList}}">
+				<view class="step" wx:key="{{index}}" wx:for="{{stepList}}">
 					<view class="item_left">
 						<view class="line " hidden="{{index==stepList.length-1}}"></view>
 						<view class="iconbox">
