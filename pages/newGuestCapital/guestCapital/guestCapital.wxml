@@ -303,13 +303,13 @@
 		</view>
 	</view>
 </view>
-<view class="pull-down" wx:if="{{pullDownShow}}">
-	<view class="pull-down1">
+<view class="pull-down" wx:if="{{pullDownShow}}" bindtap="pullDown">
+	<view class="pull-down1" >
 		<view class="downBtn">
-			<view class="downBtn1">
+			<view class="downBtn1" catchtap="pullDown">
 				取消
 			</view>
-			<view class="downBtn2">
+			<view class="downBtn2" catchtap="confirm">
 				确定
 			</view>
 		</view>

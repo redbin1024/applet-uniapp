@@ -1,0 +1,87 @@
+<view class="main">
+	<view class="listTitle">
+		<view class="listTitle1">
+			选择套餐
+		</view>
+		<view class="listTitle2">
+			aaaaa
+		</view>
+	</view>
+	<view class="fgx">
+	</view>
+	<view class="listTitle">
+		<view class="listTitle1">
+			套餐价格
+		</view>
+		<view class="listTitle2">
+			aaaaa
+		</view>
+	</view>
+	<view class="fgx">
+	</view>
+	<view class="listTitle">
+		<view class="listTitle1">
+			实收
+		</view>
+		<view class="listTitle2">
+			aaaaa
+		</view>
+	</view>
+	<view class="fgx">
+	</view>
+	<view class="listTitle">
+		<view class="listTitle1">
+			服务开始时间
+		</view>
+		<view class="listTitle2">
+			aaaaa
+		</view>
+	</view>
+	<view class="fgx">
+	</view>
+	<view class="listTitle">
+		<view class="listTitle1">
+			服务结束时间
+		</view>
+		<view class="listTitle2">
+			aaaaa
+		</view>
+	</view>
+	<view class="fgx">
+	</view>
+	<view class="listTitle">
+		<view class="listTitle1">
+			签约房型
+		</view>
+		<view class="listTitle2">
+			aaaaa
+		</view>
+	</view>
+	<view class="fgx">
+	</view>
+	<view class="listTitle">
+		<view class="listTitle1">
+			签约备注
+		</view>
+		<view class="listTitle2">
+			aaaaa
+		</view>
+	</view>
+	<view class="fgx">
+	</view>
+	<view class="listTitle">
+		<view class="listTitle1">
+			签约时间
+		</view>
+		<view class="listTitle2">
+			aaaaa
+		</view>
+	</view>
+	<view class="fgx">
+	</view>
+	<view class="blank">
+	</view>
+</view>
+<view class="btn" bindtap="phoneCall">
+	联系销售A
+</view>

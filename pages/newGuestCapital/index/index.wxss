@@ -1,13 +1,13 @@
 .main{
 	background: url(http://cdn.xiaodingdang1.com/2024/09/02/5b5630d411c943458715c8477759c045.png) no-repeat;
 	background-size: 100% auto;
-	height: 100vh;
 }
 .content{
 	padding:180rpx 32rpx 0 32rpx;
 }
 .title{
 	color: #3259ce;
+
 	font-size: 68rpx;
 	font-weight: bold;
 	text-align: center;
@@ -42,4 +42,7 @@
 	font-size: 36rpx;
 	color: #FFFFFF;
 	margin-top: 28rpx;
+}
+.blank{
+	height: 200rpx;
 }

@@ -14,14 +14,14 @@ Component({
     list: [
       {
         pagePath: "/pages/newGuestCapital/index/index",
-        iconPath: "http://cdn.xiaodingdang1.com/2024/08/15/6a0f46d3badc41e58c15a4b6905efe58.png",
-        selectedIconPath: "http://cdn.xiaodingdang1.com/2024/08/15/44f68d72734b450b8556eb0baca1fc39.png",
+        iconPath: "http://cdn.xiaodingdang1.com/2024/09/05/a0100ac261dd48239c730abfcbf1e572.png",
+        selectedIconPath: "http://cdn.xiaodingdang1.com/2024/09/05/810ec1424b4b4b19a6863e4f5e13593c.png",
         text: "首页"
       },
       {
         pagePath: "/pages/newGuestCapital/my/my",
-        iconPath: "http://cdn.xiaodingdang1.com/2024/08/15/74422d31eb434d6bba7978b868e72563.png",
-        selectedIconPath: "http://cdn.xiaodingdang1.com/2024/08/15/713cf3c8b9024f8fa3934eb06aa9c7fe.png",
+        iconPath: "http://cdn.xiaodingdang1.com/2024/09/05/492e3e715b4749dd817f1f0a56249026.png",
+        selectedIconPath: "http://cdn.xiaodingdang1.com/2024/09/05/4d765774860c49cf852729c998c260b7.png",
         text: "我的"
       }
     ],

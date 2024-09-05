@@ -52,7 +52,9 @@
 				<image src="http://cdn.xiaodingdang1.com/2024/09/02/8d6000df72e64ca09ea45b6bfb6dc8b3.png" mode="" style="width:164rpx;height: 164rpx;"/>
 			</view>
 		</view>
+		<view class="blank">
+			
+		</view>
 		</view>
 </view>
-
 <newBottomTab selected="0"></newBottomTab>

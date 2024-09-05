@@ -1,0 +1,137 @@
+<view class="main">
+	 <view class="headTab">
+		 <view wx:for="{{tabList}}" wx:key="index" class="{{index==tabIndex?'activeTab':'tab'}}" bindtap="tab" data-index="{{index}}">
+			 {{item.name}}
+		 </view>
+	 </view>
+	 <view class="content">
+		 <view class="list" wx:if="{{tabIndex==0}}">
+			 <view class="listTitle">
+				 <text>陆川云</text>
+				 <text class="listTitle1">18631412548</text>
+			 </view>
+			 <view class="lists1">
+				 <view class="list1">
+					 <view class="list1_1">
+						 <view class="list1_2">
+							 定
+						 </view>
+						 <view class="list1_3">
+							实收：
+						 </view>
+					 </view>
+					 <view>
+						113254元
+					 </view>
+				 </view>
+				 <view class="list1">
+					签约人：销售A
+				 </view>
+			 </view>
+			 <view class="list2">
+				 <view>
+					签约套餐：
+				 </view>
+				 <view>
+					雅致单间豪华套餐
+				 </view>
+			 </view>
+			 <view class="list2">
+				<view>
+					签约时间：
+				</view>
+				<view>
+					2022-01-26  15:58:12
+				</view>
+			</view>
+			<view class="list2">
+				<view>
+					服务开始时间：
+				</view>
+				<view>
+					2022-01-26  12:00:00
+				</view>
+			</view>
+			<view class="fgx">
+			</view>
+			<view class="list3">
+				<view class="list3_1" bindtap="phoneCall">
+					<image src="http://cdn.xiaodingdang1.com/2024/09/05/2d9b7ed86f7c4972ad38e60ca9f29de9.png" mode="" style="width: 24rpx;height: 24rpx;"/>
+					<view class="list3_3">
+						类型销售
+					</view>
+				</view>
+				<view class="list3_2" bindtap="log">
+					<image src="http://cdn.xiaodingdang1.com/2024/09/05/0671aee3d873476baece6c1dbcb7096e.png" mode="" style="width: 24rpx;height: 28rpx;"/>
+					<view class="list3_3">
+						查看
+					</view>
+				</view>
+			</view>
+		 </view>
+		 <view class="list" wx:if="{{tabIndex==1}}">
+			<view class="listTitle">
+				<text>陆川云</text>
+				<text class="listTitle1">18631412548</text>
+			</view>
+			<view class="lists1">
+				<view class="list1">
+					<view class="list1_1">
+						<view class="list1_2_1">
+							合
+						</view>
+						<view class="list1_3">
+						 实收：
+						</view>
+					</view>
+					<view>
+					 113254元
+					</view>
+				</view>
+				<view class="list1">
+				 签约人：销售A
+				</view>
+			</view>
+			<view class="list2">
+				<view>
+				 签约套餐：
+				</view>
+				<view>
+				 雅致单间豪华套餐
+				</view>
+			</view>
+			<view class="list2">
+			 <view>
+				 签约时间：
+			 </view>
+			 <view>
+				 2022-01-26  15:58:12
+			 </view>
+		 </view>
+		 <view class="list2">
+			 <view>
+				 服务开始时间：
+			 </view>
+			 <view>
+				 2022-01-26  12:00:00
+			 </view>
+		 </view>
+		 <view class="fgx">
+		 </view>
+		 <view class="list3">
+			 <view class="list3_1" bindtap="phoneCall">
+				 <image src="http://cdn.xiaodingdang1.com/2024/09/05/2d9b7ed86f7c4972ad38e60ca9f29de9.png" mode="" style="width: 24rpx;height: 24rpx;"/>
+				 <view class="list3_3">
+					 类型销售
+				 </view>
+			 </view>
+			 <view class="list3_2" bindtap="log">
+				 <image src="http://cdn.xiaodingdang1.com/2024/09/05/0671aee3d873476baece6c1dbcb7096e.png" mode="" style="width: 24rpx;height: 28rpx;"/>
+				 <view class="list3_3">
+					 查看
+				 </view>
+			 </view>
+		 </view>
+		</view>
+	 </view>
+</view>

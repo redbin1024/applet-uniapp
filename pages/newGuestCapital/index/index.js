@@ -1,4 +1,6 @@
 // pages/newGuestCapital/index/index.js
+const axios = require('../../../utils/request.js').default;
+const api = require('../../../config/api.js');
 Page({
 
   /**
@@ -88,5 +90,6 @@ Page({
     wx.navigateTo({
       url: '/pages/newGuestCapital/dataMessage/dataMessage',
     })
-  }
+  },
+  
 })

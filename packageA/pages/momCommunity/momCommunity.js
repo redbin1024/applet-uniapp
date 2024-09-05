@@ -212,8 +212,9 @@
      }
      axios.get(api.customerServiceStep,data).then(res => {
          if(res.data.code==200){
-		  let data=res.data.rows
-		  let types =data.length == 10 ? 1 : 2;
+      let data=res.data.rows
+      if (data!=null) {
+		  let types =data!=null?data.length == 10 ? 1 : 2:'';
 		  let dtnow;
 		  if (left.data.pageNum == 1) {
 			dtnow = []
@@ -251,6 +252,11 @@
            left.setData({
             isLoading:false
            })
+          }else{
+            left.setData({
+              isLoading:false
+             })
+          }
          }else{
            wx.showToast({
              title:  res.data.msg,
@@ -270,6 +276,7 @@
      axios.get(api.roomFeedbackList,data).then(res => {
          if(res.data.code==200){
           let data=res.data.data.rows
+          if(data!=null){
           let types =data.length == 2 ? 1 : 2;
           let dtnow;
           if (left.data.pageNums == 1) {
@@ -287,6 +294,7 @@
               toLoadShows:false
             })
           }
+        }
          }else{
            wx.showToast({
              title:  res.data.msg,
