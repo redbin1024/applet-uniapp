@@ -7,32 +7,19 @@
 			 <view class="title">
 				消息通知
 			 </view>
-			 <view class="inform1" bindtap="inform">
+			 <view class="inform1" bindtap="inform" wx:for="{{getMyReminders}}" wx:key="index">
 				 <view class="inform1_1">
-					 <view class="inform1_2">
-						 新操作
+					 <view class="{{item.status=='NEW_ACTION'?'inform1_2':'inform1_5'}}">
+						 {{item.status=='NEW_ACTION'?'新操作':item.status=='DELAYED'?'已延期':''}}
 					 </view>
 					 <view class="inform1_3">
-						小李刚刚添加了一个标签
+						{{item.title}}
 					 </view>
 				 </view>
 				 <view class="inform1_4">
-					 15分钟前
+					 {{item.reminderDate}}
 				 </view>
 			 </view>
-			 <view class="inform1">
-				<view class="inform1_1">
-					<view class="inform1_2">
-						新操作
-					</view>
-					<view class="inform1_3">
-					 小李刚刚添加了一个标签
-					</view>
-				</view>
-				<view class="inform1_4">
-					15分钟前
-				</view>
-			</view>
 		 </view>
 		 <view class="inform">
 			 <view class="inform2">
@@ -157,14 +144,14 @@
 			</view>
 		</view>
 		<view class="list">
-			<view class="list1"  wx:for="{{[1,2,3,4]}}" wx:key="index">
+			<view class="list1"  wx:for="{{myPageList}}" wx:key="index">
 				<view class="list1_1">
 					<view class="list1_5">
-						<view class="list1_2">路三十四</view>
-						<view class="list1_3">139292929299</view>
+						<view class="list1_2">{{item.name}}</view>
+						<view class="list1_3">{{item.tel}}</view>
 					</view>
 					<view class="list1_4">
-						高意向
+						{{item.intentLeve}}
 					</view>
 				</view>
 				<view class="list2"> 

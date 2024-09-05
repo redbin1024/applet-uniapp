@@ -53,6 +53,19 @@
 	text-align: center;
 	line-height: 46rpx;
 }
+.inform1_5{
+	color: #3F6FFF;
+	font-size: 24rpx;
+	background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #FFEBEB), color-stop(100%, #FFEBEB));
+	background: -webkit-linear-gradient(top, #FFEBEB 0%, #FFEBEB 100%);
+	background: -o-linear-gradient(top, #FFEBEB 0%, #FFEBEB 100%);
+	background: -ms-linear-gradient(top, #FFEBEB 0%, #FFEBEB 100%);
+	border-radius: 100rpx;
+	width: 100rpx;
+	height: 46rpx;
+	text-align: center;
+	line-height: 46rpx;
+}
 
 .inform1_3 {
 	color: #333333;

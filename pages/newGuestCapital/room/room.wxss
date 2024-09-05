@@ -157,30 +157,30 @@
 }
 .hous1_1{
 	width: 122rpx;
-	height: 80rpx;
+	height: 70rpx;
 	background: #e68585;
 	border-top-left-radius: 20rpx;
 	border-bottom-left-radius: 20rpx;
 	color: #000000;
 	font-size: 24rpx;
 	text-align: center;
-	line-height: 40rpx;
+	line-height:35rpx;
 }
 .hous1_3{
 	width: 270rpx;
-	height: 80rpx;
+	height: 70rpx;
 	background: #F84343;
 }
 .hous1_4{
 	width: 122rpx;
-	height: 80rpx;
+	height: 70rpx;
 	background: #e68585;
 	border-top-right-radius: 20rpx;
 	border-bottom-right-radius: 20rpx;
 	color: #000000;
 	font-size: 24rpx;
 	text-align: center;
-	line-height: 40rpx;
+	line-height: 43rpx;
 }
 
 

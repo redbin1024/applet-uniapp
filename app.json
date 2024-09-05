@@ -154,6 +154,14 @@
     "pages/newGuestCapital/signContract/signContract",
     "pages/newGuestCapital/messageNotification/messageNotification"
   ],
+  "subPackages": [
+    {
+      "root": "sub-pages/demos",
+      "pages": [
+        "dataMessage/dataMessage"
+      ]
+    }
+  ],
   "window": {
     "backgroundTextStyle": "light",
     "navigationBarBackgroundColor": "#fff",

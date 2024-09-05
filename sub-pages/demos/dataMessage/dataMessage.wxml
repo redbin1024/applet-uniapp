@@ -1,0 +1,156 @@
+<navigation background="{{bgColor}}" title='客资跟踪' isSowArrow="{{true}}"></navigation>
+<view class="main">
+	<view class="mains">
+	<view class="content">
+		 <image src="http://cdn.xiaodingdang1.com/2024/09/02/ca3cf0d10e2b4754a8df696c533bd3e1.png" mode="" style="width: 100%;height: 340rpx;"/>
+		 <view class="inform">
+			 <view class="inform2">
+				<view class="title">
+					营收分析
+				</view>
+				<view class="inform2_1">
+					<view class="inform2_2">
+						本月
+					</view>
+					<image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
+				</view>
+			 </view>
+			 <view class="inform2_3">
+				 <view class="inform2_4">
+					 营收
+				 </view>
+				 <view class="inform2_5">
+					45814.40
+				 </view>
+			 </view>
+			 <view class="title">
+				营收结构
+			</view>
+			<view class="container">
+				<ec-canvas id="mychart-dom-bar" canvas-id="mychart-bar" ec="{{ ec }}"></ec-canvas>
+			</view>
+		</view>
+			<view class="tab">
+				<view wx:for="{{listTab}}" wx:key="index" class="{{index==tabIndex?'activeTab':'tabs'}}" bindtap="tab" data-index="{{index}}">
+					{{item.name}}
+				</view>
+			</view>
+			<view  wx:if="{{tabIndex==0}}">
+		<view class="informs">
+			<view class="informs_3">
+			<view class="informs_4">
+				<view class="informs2_3">
+					<view class="inform2_4">
+						投放
+					</view>
+					<view class="inform2_5">
+					 45814.40
+					</view>
+				</view>
+				<view class="informs2_3">
+					<view class="inform2_4">
+						订单数
+					</view>
+					<view class="inform2_5">
+					 45814.40
+					</view>
+				</view>
+			</view>
+			<view class="inform2">
+				<view class="inform2_1">
+					<view class="inform2_2">
+						本月
+					</view>
+					<image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
+				</view>
+			 </view>
+			 </view>
+			 <view class="informs2_3">
+				<view class="inform2_4">
+					转化率
+				</view>
+				<view class="inform2_5">
+				 45814.40
+				</view>
+			</view>
+			<view class="title">
+			 发布
+		 </view>
+		 <view class="container">
+			 <ec-canvas id="mychart-dom-bar" canvas-id="mychart-bar" ec="{{ zz }}"></ec-canvas>
+		 </view>
+	 </view>
+	 <view class="inform">
+		<view class="inform2">
+		 <view class="title">
+			套餐统计
+		 </view>
+		 <view class="inform2_1">
+			 <view class="inform2_2">
+				 本月
+			 </view>
+			 <image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
+		 </view>
+		</view>
+	 <view class="container">
+		 <ec-canvas id="mychart-dom-bar" canvas-id="mychart-bar" ec="{{ zz }}"></ec-canvas>
+	 </view>
+ </view>
+</view>
+<view  wx:if="{{tabIndex==1}}">
+	<view class="informs">
+		<view class="informs_3">
+		<view class="informs_4">
+			<view class="informs2_3">
+				<view class="inform2_4">
+					签约总数
+				</view>
+				<view class="inform2_5">
+				 45814.40
+				</view>
+			</view>
+			<view class="informs2_3">
+				<view class="inform2_4">
+					转化率
+				</view>
+				<view class="inform2_5">
+				 45814.40
+				</view>
+			</view>
+		</view>
+		<view class="inform2">
+			<view class="inform2_1">
+				<view class="inform2_2">
+					本月
+				</view>
+				<image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
+			</view>
+		 </view>
+		 </view>
+		<view class="title">
+			各员工签约数
+	 </view>
+	 <view class="container">
+		 <ec-canvas id="mychart-dom-bar" canvas-id="mychart-bar" ec="{{ zz }}"></ec-canvas>
+	 </view>
+ </view>
+ <view class="inform">
+	<view class="inform2">
+	 <view class="title">
+		套餐统计
+	 </view>
+	 <view class="inform2_1">
+		 <view class="inform2_2">
+			 本月
+		 </view>
+		 <image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
+	 </view>
+	</view>
+ <view class="container">
+	 <ec-canvas id="mychart-dom-bar" canvas-id="mychart-bar" ec="{{ zz }}"></ec-canvas>
+ </view>
+</view>
+</view>
+	</view>
+</view>
+</view>
