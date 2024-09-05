@@ -7,7 +7,7 @@
                 <view class="form_label">姓名</view>
             </view>
             <view class="form_input">
-                <input class="weui-input"  name="phone" placeholder="请输入姓名" />
+                <input class="weui-input" name="phone" placeholder="请输入姓名" />
             </view>
         </view>
         <view class="form_group">
@@ -117,12 +117,12 @@
                 <view class="form_label" style="color:rgb(170,170,170);">创建时间</view>
             </view>
             <view class="form_input">
-								<!-- <input class="weui-input" name="createDate" placeholder="请输入" /> -->
-								1222222
+                <!-- <input class="weui-input" name="createDate" placeholder="请输入" /> -->
+                1222222
             </view>
         </view>
         <view class="btn-area">
             <button class="btn_class" formType="submit">确定</button>
-          </view>
+        </view>
     </form>
 </view>

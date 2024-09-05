@@ -80,8 +80,8 @@ Page({
         id: 2,
       },
     ],
-    remindList:['全部','已开启','未开启'],
-    remindIndex:0,
+    remindList: ['全部', '已开启', '未开启'],
+    remindIndex: 0,
     tabList: [
       {
         id: 1,
@@ -197,9 +197,16 @@ Page({
       remindIndex: e.detail.value
     })
   },
-  onJumpChexk() {
-    wx.navigateTo({
-      url: '/pages/salesSection/viewDetail/index',
-    })
+  onJumpChexk(e) {
+    let id = e.currentTarget.dataset.id;
+    if (id == 1) {
+      wx.navigateTo({
+        url: '/pages/salesSection/remind/index',
+      })
+    } else {
+      wx.navigateTo({
+        url: '/pages/salesSection/viewDetail/index',
+      })
+    }
   }
 });

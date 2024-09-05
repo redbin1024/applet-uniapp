@@ -74,4 +74,18 @@ Page({
       activeIndex: id,
     });
   },
+  formSubmit(e) {
+    console.log('form发生了submit事件，携带数据为：', e.detail.value)
+    wx.showModal({
+      title: '我是标题', //提示的标题
+      content: '我是内容', //提示的内容
+      success: function(res) {
+        if(res.confirm) {
+          console.log('用户点击了确定')
+        } else if (res.cancel) {
+          console.log('用户点击了取消')
+        }
+      }
+    })
+  },
 });

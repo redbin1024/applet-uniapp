@@ -24,9 +24,8 @@ Page({
         title: "主题",
         text:'这是一条跟进记条跟进记录这是一条跟'
       }
-    ]
-
-
+    ],
+    signinShow:false
   },
 
   /**
@@ -93,5 +92,31 @@ Page({
   },
   formSubmit(e) {
     console.log('form发生了submit事件，携带数据为：', e.detail.value)
+    this.setData({
+      signinShow:!this.data.signinShow
+    })
+  },
+  systemScheme(e){//系统方案
+    console.log(e);
+    let type=e.currentTarget.dataset.type
+    if(type==1){
+     let listData=this.data.tagList1[this.data.tagIndex].solution
+      wx.navigateTo({
+        url: '/pages/newTailAfter/systemScheme/systemScheme?listData='+JSON.stringify(listData) ,
+      })
+    }
+    if(type==2){
+      let listData=this.data.tagList1[this.data.tagIndex].expertList
+      wx.navigateTo({
+        url: '/pages/newTailAfter/expertConsultation/expertConsultation?listData='+JSON.stringify(listData),
+      })
+    }
+    if(type==3){
+     let listData=this.data.tagList1[this.data.tagIndex].professionalList
+      wx.navigateTo({
+        url: '/pages/newTailAfter/professionalSpeech/professionalSpeech?listData='+JSON.stringify(listData),
+      })
+    }
+  
   },
 })

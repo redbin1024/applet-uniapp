@@ -1,6 +1,7 @@
 <navigation background="{{'#fff'}}" title='签约管理' isSowArrow="{{true}}"></navigation>
 <view class="main">
     <form bindsubmit="formSubmit">
+        <!-- <icon class="icon-box-img" type="success" size="93"></icon> -->
         <view class="form_group">
             <view class="form_con">
                 <span class="icon">*</span>
@@ -41,6 +42,9 @@
                 <input name="money" style="width: 120rpx;" placeholder="请输入" />
             </view>
         </view>
+        <view class="spice">
+
+        </view>
         <view class="form_group">
             <view class="form_con">
                 <span class="icon">*</span>
@@ -62,9 +66,14 @@
                 <span class="icon">*</span>
                 <view class="form_label">服务结束时间</view>
             </view>
-            <view class="form_input">
+            <view class="form_input" style="width: 60%;">
+                <view class="input_label">
+                    共
+                    <input name="price" placeholder="请输入" />
+                    天
+                </view>
                 <picker mode="date" bindchange="bindPickerChange" value="{{date}}">
-                    <view class="picker">
+                    <view class="picker" style="text-align: right;">
                         选择套餐{{date[index]}}
                         <image class="right-icon"
                             src="http://cdn.xiaodingdang1.com/2024/09/04/3969c8df6655434ca8abbd5d5ebcdac1.png" />
@@ -89,6 +98,9 @@
                 </picker>
             </view>
         </view>
+        <view class="spice">
+
+        </view>
         <view class="form_group" style="flex-wrap: wrap;">
             <view class="form_con" style="padding: 26rpx 0;">
                 <view class="form_label">签约备注</view>
@@ -96,6 +108,9 @@
             <view class="form_input">
                 <textarea maxlength="150" style="height: 200rpx;" placeholder="请填写跟进..." />
             </view>
+        </view>
+        <view class="spice">
+
         </view>
         <view class="form_group">
             <view class="form_con">
@@ -111,6 +126,12 @@
 
                 </picker>
             </view>
+        </view>
+        <view class="spice">
+
+        </view>
+        <view class="btn-area">
+            <button class="btn_class" formType="submit">确认签约</button>
         </view>
     </form>
 </view>

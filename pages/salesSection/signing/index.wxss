@@ -2,8 +2,19 @@
 .main {
 	padding: 0rpx 32rpx;
 	margin-top: 118rpx;
+	padding-bottom: 200rpx;
 }
-
+.input_label{
+	display: flex;
+}
+.input_label input{
+	text-align: center;
+	width: 100rpx;
+}
+.spice{
+	height: 1rpx;
+	background:#EBEBEB ;
+}
 .form_group {
 	font-family: PingFang SC, PingFang SC;
 	font-weight: 400;
@@ -41,12 +52,13 @@ picker {
 .picker {
 	width: 100%;
 	display: flex;
-	justify-content: space-between;
+	justify-content: flex-end;
 	align-items: center;
 	font-family: PingFang SC, PingFang SC;
 	font-weight: 400;
 	font-size: 28rpx;
 	color: #333333;
+	
 }
 
 .form_input {
@@ -98,4 +110,28 @@ radio {
 
 .active {
 	background: #3F6FFF !important;
+}
+.btn_class {
+	background: #3F6FFF;
+	border-radius: 96rpx 96rpx 96rpx 96rpx;
+	font-family: PingFang SC, PingFang SC;
+	font-weight: 500;
+	font-size: 28rpx;
+	color: #FFFFFF;
+	padding: 20rpx 0;
+	width: 100% !important;
+	/* margin-bottom: 68rpx; */
+}
+
+.btn-area {
+	position: fixed;
+	bottom: 0rpx;
+	width: 92%;
+	display: flex;
+	align-items: center;
+	background: #ffff;
+	padding: 30rpx 0 54rpx 0;
+	justify-content: space-between;
+	z-index: 9;
+	/* height: 68rpx; */
 }

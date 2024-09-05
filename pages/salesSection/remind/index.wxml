@@ -1,0 +1,53 @@
+<navigation background="{{ '#fff' }}" title="事项提醒" isSowArrow="{{ true }}"></navigation>
+<view class="main">
+    <form bindsubmit="formSubmit">
+        <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">选择套餐</view>
+            </view>
+            <view class="form_input">
+                <picker mode="date" bindchange="bindPickerChange" value="{{ date }}">
+                    <view class="picker">
+                        选择套餐{{ date[index] }}
+                        <image class="right-icon"
+                            src="http://cdn.xiaodingdang1.com/2024/09/05/4e71de9a60cb4872b420cac243700ff3.png" />
+                    </view>
+                </picker>
+            </view>
+        </view>
+        <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">时间选择</view>
+            </view>
+            <view class="form_input">
+                <picker mode="date" bindchange="bindPickerChange" value="{{ date }}">
+                    <view class="picker">
+                        选择套餐{{ date[index] }}
+                        <image class="right-icon"
+                            src="http://cdn.xiaodingdang1.com/2024/09/05/4e71de9a60cb4872b420cac243700ff3.png" />
+                    </view>
+                </picker>
+            </view>
+        </view>
+        <view class="form_group" style="flex-wrap: wrap">
+            <view class="form_input text_input">
+                <textarea maxlength="150" style="height: 200rpx" placeholder="请填写事项提醒..." />
+            </view>
+        </view>
+        <view class="form_group" style="flex-wrap: wrap">
+            <view class="form_con" style="width: 100%">
+                <view class="form_label title">2024年12月21日 21：12</view>
+            </view>
+            <view class="form_input" style="flex-wrap: wrap; padding-left: 0">
+                <view class="label_content" wx:for="{{ ['1', '2', '3'] }}" wx:key="index">
+                    <i></i>
+                    <view class="tips"> 事项提醒: </view>
+                    <view class="text"> 跟进李小姐 </view>
+                </view>
+            </view>
+        </view>
+        <view class="btn-area">
+            <button class="btn_class" formType="submit">确定</button>
+        </view>
+    </form>
+</view>

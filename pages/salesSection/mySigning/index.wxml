@@ -1,0 +1,74 @@
+<navigation background="{{'#fff'}}" title='签约管理' isSowArrow="{{true}}"></navigation>
+<view class="main">
+	<view class="tab_list">
+		<view class="tab {{activeTab==index?'activeTab':''}}" wx:for="{{['已交定金', '已交合同金']}}" wx:key="index"
+			data-id="{{index}}" bindtap="onTabChange">
+			{{item}}
+		</view>
+	</view>
+	<view class="content_list">
+		<view class="list" wx:for="{{['1', '2','3','4']}}" wx:key="index" bindtap="onitemDetail" data-id="{{index}}">
+			<view class="name_header">
+				陆川云 18631412548
+			</view>
+			<view class="list_1">
+				<image class="list_tips"
+					src="{{activeTab==0?'http://cdn.xiaodingdang1.com/2024/09/05/cfb0cc1c53ed41a9abfd48db1f0c5a48.png':'http://cdn.xiaodingdang1.com/2024/09/05/440d46eade8545d987ec68fae28bf43e.png'}}" />
+				<view class="list_1_text">
+					实收：113254元
+				</view>
+			</view>
+			<view class="list_1">
+				<view class="list_1_text">
+					签约套餐：雅致单间豪华套餐
+				</view>
+			</view>
+			<view class="list_1">
+				<view class="list_1_text">
+					签约时间：2022-01-26 15:58:12
+				</view>
+			</view>
+			<view class="list_1">
+				<view class="list_1_text">
+					服务开始时间：2022-01-26 12:00:00
+				</view>
+			</view>
+			<view class="list_1" wx:if="{{activeTab}}" style="justify-content: flex-end;">
+				<view class="btn_submit" bindtap="onSubmit" data-id="{{index}}">
+					确认到店
+				</view>
+			</view>
+			<view class="splice">
+			</view>
+			<view class="footer_list">
+				<view class="footer_tab" wx:for="{{footerList}}" wx:key="index" bindtap="onFooterBtn" data-id="{{index}}">
+					<image src="{{item.src}}" class="footer_icon" mode="" />
+
+					<view class="footer_text {{item.id==1?'blue':item.id==2?'red':''}} ">
+						{{item.title}}
+					</view>
+				</view>
+			</view>
+		</view>
+	</view>
+<view class="pop_model" wx:if="{{visibility}}">
+	<view class="pop_main">
+	<view class="pop_title">
+		确认到店
+	</view>
+	<view class="pop_content">
+		确认客户已到店吗？
+	</view>
+	<view class="pop_footer">
+		<view class="fooyer_submit pop_btn" bindtap="onPopSubmit">
+			确认
+		</view>
+		<view class="fooyer_cancel pop_btn" bindtap="onPopCancel">
+			取消
+		</view>
+	</view>
+	</view>
+</view>
+
+	
+</view>

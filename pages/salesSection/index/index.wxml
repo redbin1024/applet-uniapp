@@ -138,17 +138,17 @@
                         <view class="segmentation" />
                         <view class="clue_footer">
                             <view class="clue_btn">
-                                <view class="btn_list">
+                                <view class="btn_list" >
                                     <image class="clue_icon"
                                         src="http://cdn.xiaodingdang1.com/2024/09/03/eb550760ef044972ac1ad62d5cb209d7.png" />
                                     <view class="btn_text blue">打电话</view>
                                 </view>
-                                <view class="btn_list">
+                                <view class="btn_list" bindtap="onJumpChexk" data-id="1">
                                     <image class="clue_icon"
                                         src="http://cdn.xiaodingdang1.com/2024/09/03/75be7bd5aaaf4687b42b8f542231e9bb.png" />
                                     <view class="btn_text red">修改提醒</view>
                                 </view>
-                                <view class="btn_list" bindtap="onJumpChexk">
+                                <view class="btn_list" bindtap="onJumpChexk" data-id="2">
                                     <image class="clue_icon"
                                         src="http://cdn.xiaodingdang1.com/2024/09/03/5a320bad32d4401fad58d8d4acc1c0d9.png" />
                                     <view class="btn_text">查看</view>
