@@ -59,7 +59,7 @@
                         </view>
                     </view>
                     <view class="screen">
-                        <view class="left">
+                        <view class="left" bindtap="onMoon">
                             <span>本月</span>
                             <view class="scr_icon">
                                 <image src="{{sortIcon}}" />

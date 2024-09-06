@@ -166,6 +166,9 @@ Page({
       tabActive: id,
     });
   },
+  onMoon(){
+    
+  },
   onJumpPerson(e) {
     let id = e.currentTarget.dataset.id;
     if (id == 1) {

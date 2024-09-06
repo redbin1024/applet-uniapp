@@ -1,129 +1,193 @@
 // pages/salesSection/addCustom/index.js
+const axios = require("../../../utils/request.js").default;
+const api = require("../../../config/api.js");
 Page({
-
   /**
    * 页面的初始数据
    */
   data: {
     pickerHidden: true,
-    chosen: '',
-    date: '2016-09-01',
-    intentionList: ['高意向', "中意向", "低意向"],
+    chosen: "",
+    date: "2016-09-01",
+    momdate: "",
+    intentionList: ["高意向", "中意向", "低意向"],
     intentionIndex: 0,
-    labelList: ['价格不透明', '价格不透明', '价格不透明', '价格不透明', '价格不透明', '价格不透明', '价格不透明', '价格不透明', '价格不透明', '价格不透明'],
-    custom: ['是', '否'],
+    labelList: [
+      "价格不透明",
+      "价格不透明",
+      "价格不透明",
+      "价格不透明",
+      "价格不透明",
+      "价格不透明",
+      "价格不透明",
+      "价格不透明",
+      "价格不透明",
+      "价格不透明",
+    ],
+    custom: ["是", "否"],
     customIndex: 0,
-    isExpant: true
+    activeLabel: 0,
+    isExpant: true,
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+    this.getTags();
   },
 
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
-  onReady() {
-
-  },
+  onReady() {},
 
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow() {
-
-  },
+  onShow() {},
 
   /**
    * 生命周期函数--监听页面隐藏
    */
-  onHide() {
-
-  },
+  onHide() {},
 
   /**
    * 生命周期函数--监听页面卸载
    */
-  onUnload() {
-
-  },
+  onUnload() {},
 
   /**
    * 页面相关事件处理函数--监听用户下拉动作
    */
-  onPullDownRefresh() {
-
-  },
+  onPullDownRefresh() {},
 
   /**
    * 页面上拉触底事件的处理函数
    */
-  onReachBottom() {
-
-  },
+  onReachBottom() {},
 
   /**
    * 用户点击右上角分享
    */
-  onShareAppMessage() {
-
-  },
+  onShareAppMessage() {},
   pickerConfirm(e) {
     this.setData({
-      pickerHidden: true
-    })
+      pickerHidden: true,
+    });
     this.setData({
-      chosen: e.detail.value
-    })
+      chosen: e.detail.value,
+    });
   },
 
   pickerCancel() {
     this.setData({
-      pickerHidden: true
-    })
+      pickerHidden: true,
+    });
   },
 
   pickerShow() {
     this.setData({
-      pickerHidden: false
-    })
+      pickerHidden: false,
+    });
   },
 
   formSubmit(e) {
-    console.log('form发生了submit事件，携带数据为：', e.detail.value)
+    console.log("form发生了submit事件，携带数据为：", e.detail.value);
+    let data = e.detail.value;
+    let param = {
+      name: data.name,
+      momBirthday: data.momBirthday,
+      tel: data.tel,
+      source: data.source,
+      dueDate: data.dueDate,
+      customerOperateBO: {
+        followUpLog: data.followUpLog,
+        customerTagId: this.data.activeLabel,
+        intentLeve: this.data.intentionList[this.data.intentionIndex],
+      },
+      intentSuiteId: 0,
+      intentPackageId: 0,
+      address: data.address,
+      isValid: e.detail.value.customIndex == 0 ? true : false,
+    };
+
+    axios
+      .post(api.createCustomerSale, param)
+      .then((res) => {
+        if (res.data.code == 200) {
+          wx.showToast({
+            title: "新增成功",
+            icon: "success",
+            duration: 2000,
+          });
+        } else {
+          wx.showToast({
+            title: `${res.data.msg}`,
+            icon: "none",
+            duration: 2000,
+          });
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+    console.log(param, "===");
   },
 
   formReset(e) {
-    console.log('form发生了reset事件，携带数据为：', e.detail.value)
+    console.log("form发生了reset事件，携带数据为：", e.detail.value);
     this.setData({
-      chosen: ''
-    })
+      chosen: "",
+    });
   },
   bindPickerDateChange: function (e) {
-    console.log('picker发送选择改变，携带值为', e.detail.value)
+    console.log("picker发送选择改变，携带值为", e.detail.value);
     this.setData({
-      date: e.detail.value
-    })
+      date: e.detail.value,
+    });
+  },
+  bindPickerMomChange: function (e) {
+    console.log("picker发送选择改变，携带值为", e.detail.value);
+    this.setData({
+      momdate: e.detail.value,
+    });
   },
   bindPickerIntentionChange: function (e) {
-    console.log('picker发送选择改变，携带值为', e.detail.value)
+    console.log("picker发送选择改变，携带值为", e.detail.value);
     this.setData({
-      intentionIndex: e.detail.value
-    })
+      intentionIndex: e.detail.value,
+    });
   },
   bindPickerCustomChange: function (e) {
-    console.log('picker发送选择改变，携带值为', e.detail.value)
+    console.log("picker发送选择改变，携带值为", e.detail.value);
     this.setData({
-      customIndex: e.detail.value
-    })
+      customIndex: e.detail.value,
+    });
   },
   onClickEx(e) {
     let id = e.currentTarget.dataset.id;
     this.setData({
-      isExpant: !id
-    })
-  }
-})
+      isExpant: !id,
+    });
+  },
+  onClickLabel(e) {
+    let item = e.currentTarget.dataset.item;
+    console.log(item);
+    this.setData({
+      activeLabel: item.id,
+    });
+  },
+  getTags() {
+    axios
+      .get(api.tagsList)
+      .then((res) => {
+        if (res.data.code == 200) {
+          this.setData({
+            labelList: res.data.data,
+          });
+        }
+      })
+      .catch((error) => {});
+  },
+});

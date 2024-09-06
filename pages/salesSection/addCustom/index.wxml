@@ -14,7 +14,7 @@
                 <view class="form_label">联系方式</view>
             </view>
             <view class="form_input">
-                <input class="weui-input" name="phone"   placeholder="请输入手机号或微信号" />
+                <input class="weui-input" name="tel"   placeholder="请输入手机号或微信号" />
             </view>
 
         </view>
@@ -33,7 +33,7 @@
                 <view class="form_label">预产期</view>
             </view>
             <view class="form_input">
-                <picker mode="date" bindchange="bindPickerDateChange" value="{{date}}">
+                <picker mode="date" name="dueDate" bindchange="bindPickerDateChange" value="{{date}}">
                     <view class="picker">
                         请选择预产期：{{date}}
                         <image class="right-icon"
@@ -65,19 +65,19 @@
         <view class="form_group">
             <view class="form_label">写跟进</view>
             <view class="form_input" style="padding: 26rpx 0">
-                <textarea maxlength="150" style="height: 200rpx;" placeholder="请填写跟进..." />
+                <textarea maxlength="150" style="height: 200rpx;" name="followUpLog" placeholder="请填写跟进..." />
             </view>
 
         </view>
         <view class="form_group">
             <view class="form_label">客户标签</view>
-            <view class="form_input" style="padding:0;flex-wrap: wrap;">
+            <view class="form_input" style="padding:0;flex-wrap: wrap;" wx:if="{{labelList.length>1}}">
                 <view class="label_content" style="height: {{isExpant?'170rpx':'auto'}}">
-                    <view class="label_tips" wx:for="{{ labelList }}" wx:key="{{index}}" data-id="{{index}}">{{item}}
+                    <view class="label_tips {{activeLabel==item.id?'active_label':''}} " wx:for="{{ labelList }}" wx:key="id" data-item="{{item}}"  bindtap="onClickLabel">{{item.tagName}}
                     </view>
                 </view>
-                <view class="expand" bindtap="onClickEx" data-id="{{isExpant}}">
-                    <p>展开</p>
+                <view class="expand" bindtap="onClickEx" data-id="{{isExpant}}" >
+                    <p>{{isExpant?'展开':'收回'}}</p>
                     <image src="http://cdn.xiaodingdang1.com/2024/09/04/7f6802ec5f9f440a913049c0fe180941.png"></image>
                 </view>
             </view>
@@ -88,7 +88,7 @@
                 <view class="form_label">是否为有效客户</view>
             </view>
             <view class="form_input">
-                <picker bindchange="bindPickerCustomChange" value="{{customIndex}}" range="{{custom}}">
+                <picker bindchange="bindPickerCustomChange" name="isValid" value="{{customIndex}}" range="{{custom}}">
                     <view class="picker">
                         请选择：{{custom[customIndex]}}
                         <image class="right-icon"
@@ -102,7 +102,7 @@
         <view class="form_group">
             <view class="form_label">年龄</view>
             <view class="form_input">
-                <input class="weui-input"   placeholder="请输入年龄" />
+                <input class="weui-input"  name="age" placeholder="请输入年龄" />
             </view>
 
         </view>
@@ -111,9 +111,9 @@
                 <view class="form_label">宝妈生日</view>
             </view>
             <view class="form_input">
-                <picker mode="date" bindchange="bindPickerDateChange" value="{{date}}">
+                <picker mode="date" name="momBirthday" bindchange="bindPickerMomChange" value="{{momdate}}">
                     <view class="picker">
-                        请选择：{{date}}
+                        请选择：{{momdate}}
                         <image class="right-icon"
                             src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
                     </view>
@@ -126,7 +126,7 @@
         <view class="form_group">
             <view class="form_label">地址</view>
             <view class="form_input">
-                <input class="weui-input"   placeholder="请输入地址" />
+                <input class="weui-input" name="address"  placeholder="请输入地址" />
             </view>
 
         </view>
@@ -135,7 +135,7 @@
                 <view class="form_label">意向房型</view>
             </view>
             <view class="form_input">
-                <picker bindchange="bindPickerCustomChange" value="{{customIndex}}" range="{{custom}}">
+                <picker bindchange="bindPickerCustomChange" name="intentSuiteId" value="{{customIndex}}" range="{{custom}}">
                     <view class="picker">
                         请选择：{{custom[customIndex]}}
                         <image class="right-icon"
@@ -151,7 +151,7 @@
                 <view class="form_label">意向套餐</view>
             </view>
             <view class="form_input">
-                <picker bindchange="bindPickerCustomChange" value="{{customIndex}}" range="{{custom}}">
+                <picker bindchange="bindPickerCustomChange" name="intentPackageId" value="{{customIndex}}" range="{{custom}}">
                     <view class="picker">
                         请选择：{{custom[customIndex]}}
                         <image class="right-icon"
