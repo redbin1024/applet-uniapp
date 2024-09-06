@@ -46,7 +46,7 @@ Page({
        name:'房态管理'
      }
     ],
-    tabIndex:1,
+    tabIndex:0,
     date1:'请选择开始时间',
     date2:'请选择结束时间'
   },

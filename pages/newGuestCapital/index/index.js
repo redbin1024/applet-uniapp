@@ -88,7 +88,7 @@ Page({
   },
   dataMessage(){//会所数据
     wx.navigateTo({
-      url: '/pages/newGuestCapital/dataMessage/dataMessage',
+      url: '/sub-pages/demos/dataMessage/dataMessage',
     })
   },
   
