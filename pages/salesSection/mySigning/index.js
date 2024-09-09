@@ -1,120 +1,144 @@
-
-
-// pages/salesSection/mySigning/index.js
+const axios = require("../../../utils/request.js").default;
+const api = require("../../../config/api.js");
 Page({
-
   /**
    * 页面的初始数据
    */
   data: {
-    visibility:false,
-    activeTab:0,
-    footerList:[{
-      title:'打电话',
-      src:'http://cdn.xiaodingdang1.com/2024/09/05/42583e54553741759cc4af5b4874c2f5.png',
-      id:1,
-    },{
-title:'修改提醒',
-src:'http://cdn.xiaodingdang1.com/2024/09/05/a3382fec973c4b319d5f259f36da970f.png',
-id:2},
+    visibility: false,
+    activeTab: 0,
+    customerId: 0,
+    footerList: [
+      {
+        title: "打电话",
+        src: "http://cdn.xiaodingdang1.com/2024/09/05/42583e54553741759cc4af5b4874c2f5.png",
+        id: 1,
+      },
+      // {
+      //   title: "修改提醒",
+      //   src: "http://cdn.xiaodingdang1.com/2024/09/05/a3382fec973c4b319d5f259f36da970f.png",
+      //   id: 2,
+      // },
 
-{
-  title:'查看',
-  src:'http://cdn.xiaodingdang1.com/2024/09/05/2c97eb0be3054288925c14f05ffd6bd5.png',
-  id:3
-}]
+      {
+        title: "查看",
+        src: "http://cdn.xiaodingdang1.com/2024/09/05/2c97eb0be3054288925c14f05ffd6bd5.png",
+        id: 3,
+      },
+    ],
+    list: [],
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
-  onLoad(options) {
-
-  },
+  onLoad(options) {},
 
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
-  onReady() {
-
-  },
+  onReady() {},
 
   /**
    * 生命周期函数--监听页面显示
    */
   onShow() {
-
+    this.getList();
   },
 
   /**
    * 生命周期函数--监听页面隐藏
    */
-  onHide() {
-
-  },
+  onHide() {},
 
   /**
    * 生命周期函数--监听页面卸载
    */
-  onUnload() {
-
-  },
+  onUnload() {},
 
   /**
    * 页面相关事件处理函数--监听用户下拉动作
    */
-  onPullDownRefresh() {
-
-  },
+  onPullDownRefresh() {},
 
   /**
    * 页面上拉触底事件的处理函数
    */
-  onReachBottom() {
-
-  },
+  onReachBottom() {},
 
   /**
    * 用户点击右上角分享
    */
-  onShareAppMessage() {
-
-  },
-  onTabChange(e){
+  onShareAppMessage() {},
+  onTabChange(e) {
     let id = e.currentTarget.dataset.id;
     this.setData({
-      activeTab:id
-    })
+      activeTab: id,
+    });
+    this.getList()
   },
-  onSubmit(e){
+  onSubmit(e) {
     let id = e.currentTarget.dataset.id;
     console.log(id);
     this.setData({
-      visibility:true
-    })
+      visibility: true,
+      customerId: id,
+    });
   },
-  onPopCancel(){
+  onPopCancel() {
     this.setData({
-      visibility:false
-    })
+      visibility: false,
+    });
   },
-  onPopSubmit(){
-    this.onPopCancel()
+  onPopSubmit() {
+    axios
+      .get(api.confirmArrivedAtStore, { ...this.data.customerId })
+      .then((res) => {
+        if (res.data.code == 200) {
+          wx.showToast({
+            title: "操作成功",
+            icon: "success",
+            duration: 2000,
+          });
+        } else {
+          wx.showToast({
+            title: `${res.data.msg}`,
+            icon: "none",
+            duration: 2000,
+          });
+        }
+      });
+    this.onPopCancel();
   },
-  onFooterBtn(e){
+  onFooterBtn(e) {
     let id = e.currentTarget.dataset.id;
-    switch(id){
+    switch (id) {
       case 2:
         wx.navigateTo({
-          url: '/pages/salesSection/viewDetail/index',
-        })
+          url: "/pages/salesSection/viewDetail/index",
+        });
     }
-   
   },
-  onitemDetail(e){
-    let id = e.currentTarget.dataset.id;
+  onitemDetail(e) {
+    let data = e.currentTarget.dataset
+    console.log(data,e);
     wx.navigateTo({
-      url: `/pages/salesSection/signing/index?id='${id}&person=false`,
-    })
-  }
-})
+      url: `/pages/salesSection/signing/index?id=${data.id}&person=false&tapId=${this.data.activeTab}&customerId=${data.customerid}`,
+    });
+  },
+  getList() {
+    wx.showLoading({
+      title: "加载中",
+    });
+    axios
+      .get(api.contractList, { actualPaymentType: this.data.activeTab })
+      .then((res) => {
+        if (res.data.code == 200) {
+          wx.hideLoading();
+          this.setData({
+            list: res.data.data,
+          });
+        }
+      });
+  },
+});

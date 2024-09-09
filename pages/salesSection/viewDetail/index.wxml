@@ -174,10 +174,10 @@
 	<view class="blank">
 	</view>
 	<view class="bottomBtn">
-		<view class="bottomBtn_1" bindtap="onJump" data-id="1">
+		<view class="bottomBtn_1" bindtap="onJump" data-index="1" data-id="{{deatil.customerId}}">
 			签约
 		</view>
-		<view class="bottomBtn_2" bindtap="onJump" data-id="2">
+		<view class="bottomBtn_2" bindtap="onJump" data-index="2" data-id="{{deatil.customerId}}">
 			修改
 		</view>
 	</view>

@@ -154,6 +154,16 @@ module.exports = {
 
   createCustomerSale: baseUrl + "/mp/customer_track/create_customer", //销售端新增客户
   tagsList: baseUrl + "mp/customer_track/tags", //查询客户标签列表
-  myStats:baseUrl + "mp/customer_track/my_stats",//我的客户统计 
-  notification:baseUrl + "mp/customer_track/notification_list", //查询销售系统通知提醒列表 
+  myStats: baseUrl + "mp/customer_track/my_stats", //我的客户统计
+  notification: baseUrl + "mp/customer_track/notification_list", //查询销售系统通知提醒列表
+  packageList: baseUrl + "mp/package/list", //套餐列表
+  contract: baseUrl + "mp/customer_track/contract", //客户签约
+  customerOperate: baseUrl + "mp/customer_track/customer_operate", //跟进客户
+  contractList: baseUrl + "mp/customer_track/contract_list", //查询客户签约列表
+  confirmArrivedAtStore: baseUrl + "mp/customer_track/confirmArrivedAtStore", //确认到店
+  collectContractPayment: baseUrl + "mp/customer_track/collectContractPayment", //收取合同金
+  contractDetail: baseUrl + "mp/customer_track/contract_detail", //查询客户签约详情
+  createReminder: baseUrl + "mp/customer_track/create_reminder",  //创建或修改提醒事项
+  getReminder: baseUrl + "mp/customer_track/get_reminder_by_id", //获取提醒事项详情 
+  updateDetail: baseUrl + "mp/customer_track/update_detail",  //修改客户详情
 };

@@ -1,9 +1,24 @@
-// pages/salesSection/person/index.js
+const axios = require("../../../utils/request.js").default;
+const api = require("../../../config/api.js");
 Page({
   /**
    * 页面的初始数据
    */
-  data: {},
+  data: {
+    intentionList:[{
+      title:'高意向',
+      Number:0
+    },
+    {
+      title:'中意向',
+      Number:0
+    },
+    {
+      title:'低意向',
+      Number:0
+    }],
+    userInfo:{}
+  },
 
   /**
    * 生命周期函数--监听页面加载
@@ -18,7 +33,10 @@ Page({
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow() {},
+  onShow() {
+    this.getMyStats();
+    this.userInfo()
+  },
 
   /**
    * 生命周期函数--监听页面隐藏
@@ -64,5 +82,33 @@ Page({
         url: "/pages/salesSection/index/index",
       });
     }
+  },
+  getMyStats() {
+    axios.get(api.myStats).then((res) => {
+      if (res.data.code == 200) {
+        let data = res.data.data;
+        this.setData({
+          "intentionList[0].number": data.highIntent,
+          "intentionList[1].number": data.mediumIntent,
+          "intentionList[2].number": data.lowIntent
+        });
+      }
+    });
+  },
+  userInfo() {
+    let left = this;
+    axios.get(api.userInfo).then((res) => {
+      if (res.data.code == 200) {
+        left.setData({
+          userInfo: res.data.data,
+        });
+      } else {
+        wx.showToast({
+          title: res.data.msg,
+          icon: "none",
+          duration: 2000, //持续的时间
+        });
+      }
+    });
   },
 });

@@ -55,14 +55,15 @@ Page({
    */
   onShareAppMessage() {},
   onJump(e) {
+    let data = e.currentTarget.dataset
     let id = e.currentTarget.dataset.id;
-    if (id == 1) {
+    if (data.index == 1) {
       wx.navigateTo({
-        url: "/pages/salesSection/signing/index",
+        url: "/pages/salesSection/signing/index?customerId="+id,
       });
     } else {
       wx.navigateTo({
-        url: "/pages/salesSection/editCustom/index",
+        url: "/pages/salesSection/editCustom/index?id="+id,
       });
     }
   },

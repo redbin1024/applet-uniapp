@@ -7,45 +7,45 @@
 		</view>
 	</view>
 	<view class="content_list">
-		<view class="list" wx:for="{{['1', '2','3','4']}}" wx:key="index" bindtap="onitemDetail" data-id="{{index}}">
+		<view class="list" wx:for="{{list}}" wx:key="index" bindtap="onFooterBtn" data-id="{{index}}">
 			<view class="name_header">
-				陆川云 18631412548
+				 {{item.customerName}} {{item.tel}}
 			</view>
 			<view class="list_1">
 				<image class="list_tips"
 					src="{{activeTab==0?'http://cdn.xiaodingdang1.com/2024/09/05/cfb0cc1c53ed41a9abfd48db1f0c5a48.png':'http://cdn.xiaodingdang1.com/2024/09/05/440d46eade8545d987ec68fae28bf43e.png'}}" />
 				<view class="list_1_text">
-					实收：113254元
+					实收：{{item.paymentAmount}}元
 				</view>
 			</view>
 			<view class="list_1">
 				<view class="list_1_text">
-					签约套餐：雅致单间豪华套餐
+					签约套餐：{{item.mealPlan}}
 				</view>
 			</view>
 			<view class="list_1">
 				<view class="list_1_text">
-					签约时间：2022-01-26 15:58:12
+					签约时间：{{item.contractSignDate}}
 				</view>
 			</view>
 			<view class="list_1">
 				<view class="list_1_text">
-					服务开始时间：2022-01-26 12:00:00
+					服务开始时间：{{item.serviceStartDate}}
 				</view>
 			</view>
 			<view class="list_1" wx:if="{{activeTab}}" style="justify-content: flex-end;">
-				<view class="btn_submit" catchtap="onSubmit" data-id="{{index}}">
+				<view class="btn_submit" catchtap="onSubmit" data-id="{{item.customerId}}">
 					确认到店
 				</view>
 			</view>
 			<view class="splice">
 			</view>
 			<view class="footer_list">
-				<view class="footer_tab" wx:for="{{footerList}}" wx:key="index" bindtap="onFooterBtn" data-id="{{index}}">
-					<image src="{{item.src}}" class="footer_icon" mode="" />
+				<view class="footer_tab" wx:for="{{footerList}}" wx:key="index"  wx:for-item="stu" catchtap="onitemDetail" data-customerId="{{item.customerId}}" data-id="{{item.id}}">
+					<image src="{{stu.src}}" class="footer_icon" mode="" />
 
-					<view class="footer_text {{item.id==1?'blue':item.id==2?'red':''}} ">
-						{{item.title}}
+					<view class="footer_text {{stu.id==1?'blue':stu.id==2?'red':''}} ">
+						{{stu.title}}
 					</view>
 				</view>
 			</view>

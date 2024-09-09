@@ -8,6 +8,7 @@ Page({
   data: {
     intentionList: ['高意向', "中意向", "低意向"],
     intentionActive: 0,
+    listId:0,
     labelList: [],
     listIndex: 0,
     isExpant: true,
@@ -39,7 +40,7 @@ Page({
    */
   onLoad(options) {
     this.setData({
-      listIndex: options.customerTagId,
+      listId: options.customerTagId,
       customerId: options.customerId
     })
     this.data.intentionList.map((item, index) => {
@@ -113,6 +114,11 @@ Page({
       intentionActive: id
     })
   },
+  closeTap(){
+    this.setData({
+      signinShow: false
+    })
+  },
   formSubmit(e) {
     console.log('form发生了submit事件，携带数据为：', e.detail.value)
     this.setData({
@@ -122,7 +128,7 @@ Page({
       followUpLog: e.detail.value.follow,
       intentLeve: this.data.intentionList[this.data.intentionActive],
       customerId: this.data.customerId,
-      customerTagId: this.data.listIndex
+      customerTagId: this.data.listId
     }
     axios.post(api.customerOperate,param).then((res) => {
       if (res.data.code == 200) {
@@ -141,22 +147,22 @@ Page({
     })
   },
   systemScheme(e) {//系统方案
-    console.log(e);
     let type = e.currentTarget.dataset.type
+
     if (type == 1) {
-      let listData = this.data.tagList1[this.data.tagIndex].solution
+      let listData = this.data.labelList[this.data.listIndex].solution
       wx.navigateTo({
         url: '/pages/newTailAfter/systemScheme/systemScheme?listData=' + JSON.stringify(listData),
       })
     }
     if (type == 2) {
-      let listData = this.data.tagList1[this.data.tagIndex].expertList
+      let listData = this.data.labelList[this.data.listIndex].expertList
       wx.navigateTo({
         url: '/pages/newTailAfter/expertConsultation/expertConsultation?listData=' + JSON.stringify(listData),
       })
     }
     if (type == 3) {
-      let listData = this.data.tagList1[this.data.tagIndex].professionalList
+      let listData = this.data.labelList[this.data.listIndex].professionalList
       wx.navigateTo({
         url: '/pages/newTailAfter/professionalSpeech/professionalSpeech?listData=' + JSON.stringify(listData),
       })
@@ -171,6 +177,7 @@ Page({
           this.setData({
             labelList: res.data.data,
           });
+          console.log(this.data.labelList[this.data.listIndex],'111111');
         }
       })
       .catch((error) => { });
@@ -178,7 +185,8 @@ Page({
   onClickLabel(e) {
     let item = e.currentTarget.dataset.item;
     this.setData({
-      listIndex: item.id,
+      listIndex: item.index,
+      listId :item.id
     });
   },
   followedLogs(id) {

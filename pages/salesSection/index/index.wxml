@@ -76,7 +76,7 @@
                         </view>
                     </view>
                     <view class="clue_content_list">
-                        <view class="clue_list" wx:for="{{ clueList }}" wx:key="{{item.customerId}}" bindtap="onJumpClue"
+                        <view class="clue_list" wx:for="{{ clueList }}" wx:key="id" bindtap="onJumpClue"
                             data-id="{{item.customerId}}">
                             <view class="clue_header">
                                 <span
@@ -145,10 +145,10 @@
                                             src="http://cdn.xiaodingdang1.com/2024/09/03/eb550760ef044972ac1ad62d5cb209d7.png" />
                                         <view class="btn_text blue">打电话</view>
                                     </view>
-                                    <view class="btn_list" bindtap="onJumpChexk" data-index="1">
+                                    <view class="btn_list" bindtap="onJumpChexk" data-index="1" data-id="{{item.reminderId}}" data-customerId="{{item.customerId}}">
                                         <image class="clue_icon"
                                             src="http://cdn.xiaodingdang1.com/2024/09/03/75be7bd5aaaf4687b42b8f542231e9bb.png" />
-                                        <view class="btn_text red">修改提醒</view>
+                                        <view class="btn_text red">{{item.reminderId?'修改提醒':'创建提醒'}} </view>
                                     </view>
                                     <view class="btn_list" bindtap="onJumpChexk" data-index="2"  data-id="{{item.customerId}}">
                                         <image class="clue_icon"

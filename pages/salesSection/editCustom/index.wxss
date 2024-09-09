@@ -92,3 +92,12 @@ input {
 	z-index: 9;
 	/* height: 68rpx; */
 }
+.unfold {
+	text-align: center;
+	margin-top: 20rpx;
+}
+
+.unfold1 {
+	font-size: 30rpx;
+	color: #3f6fff;
+}

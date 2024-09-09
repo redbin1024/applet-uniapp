@@ -84,7 +84,7 @@ Page({
       },
     ],
     remindList: ["全部", "已开启", "未开启"],
-    remindIndex: "",
+    remindIndex: 0,
     tabList: [
       {
         id: 0,
@@ -259,7 +259,7 @@ Page({
     let index = data.index;
     if (index == 1) {
       wx.navigateTo({
-        url: "/pages/salesSection/remind/index",
+        url: `/pages/salesSection/remind/index?reminderId=${data.id}&customerId=${data.customerid}`,
       });
     } else {
       wx.navigateTo({

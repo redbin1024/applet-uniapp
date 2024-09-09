@@ -7,7 +7,7 @@
             <view class="header_left">
                 <view class="title_content">
                     <view class="title">
-                        澜悦湾月子中心销售小王
+                        {{userInfo.clubName}}
                     </view>
                     /
                     <view class="name">
@@ -15,19 +15,19 @@
                     </view>
                 </view>
                 <view class="tips">
-                    澜悦湾月子中心
+                    {{userInfo.clubName}}
                 </view>
             </view>
-            <image class="picture" src="http://cdn.xiaodingdang1.com/2024/09/05/addbe208d2594e31b0f2983b765b0333.png"
+            <image class="picture" src="{{userInfo.avatar}}"
                 mode="" />
         </view>
         <view class="center">
-            <view class="list" wx:for="{{['高意向', '中意向', '低意向']}}" wx:key="index">
+            <view class="list" wx:for="{{intentionList}}" wx:key="index">
                 <view class="number">
-                    13
+                    {{item.number}}
                 </view>
                 <view class="list_text">
-                    {{item}}
+                    {{item.title}}
                 </view>
             </view>
         </view>
