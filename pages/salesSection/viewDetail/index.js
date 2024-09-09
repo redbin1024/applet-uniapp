@@ -1,16 +1,24 @@
-// pages/salesSection/viewDetail/index.js
+const axios = require("../../../utils/request.js").default;
+const api = require("../../../config/api.js");
 Page({
   /**
    * 页面的初始数据
    */
   data: {
     list: [1, 2, 3, 4],
+    customerId: 0,
+    deatil: {},
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
-  onLoad(options) {},
+  onLoad(options) {
+    this.setData({
+      customerId: options.id,
+    });
+    this.getDetail({ customerId:options.id });
+  },
 
   /**
    * 生命周期函数--监听页面初次渲染完成
@@ -57,5 +65,14 @@ Page({
         url: "/pages/salesSection/editCustom/index",
       });
     }
+  },
+  getDetail(data) {
+    axios.get(api.customerDetail, data).then((res) => {
+      if (res.data.code == 200) {
+        this.setData({
+          deatil: res.data.data,
+        });
+      }
+    });
   },
 });

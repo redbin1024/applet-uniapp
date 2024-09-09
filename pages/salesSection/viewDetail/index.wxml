@@ -8,7 +8,7 @@
 			</view>
 		</view>
 		<view class="list_2">
-			录制搜索
+			{{deatil.name || ''}}
 		</view>
 	</view>
 	<view class="fgx">
@@ -21,7 +21,7 @@
 			</view>
 		</view>
 		<view class="list_2">
-			录制搜索
+			{{deatil.tel || ''}}
 		</view>
 	</view>
 	<view class="fgx">
@@ -30,11 +30,11 @@
 		<view class="list_1">
 			<text class="required">*</text>
 			<view class="list_2">
-				线索来源
+				线索来源 
 			</view>
 		</view>
 		<view class="list_2">
-			录制搜索
+			{{deatil.source || ''}}
 		</view>
 	</view>
 	<view class="fgx">
@@ -46,7 +46,7 @@
 			</view>
 		</view>
 		<view class="list_2">
-			录制搜索
+			{{deatil.dueDate || ''}}
 		</view>
 	</view>
 	<view class="fgx">
@@ -54,20 +54,20 @@
 	<view class="list_3">
 		跟进记录
 	</view>
-	<view wx:for="{{list}}" wx:key="index">
+	<view wx:for="{{deatil.followUpLogs}}" wx:key="index">
 		<view class="list_4">
 			<view class="list_5">
-				2024年12月20日 21:12
+			 {{item.followUpDate}}
 			</view>
 			<view class="list_6">
-				价格不透明
+				 {{item.customerTagName}}
 			</view>
 		</view>
 		<view class="list_7">
-			这是一条这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录跟进记录
+			 {{item.notes}}
 		</view>
 	</view>
-	<view class="unfold" wx:if="{{list.length>0}}">
+	<view class="unfold" wx:if="{{deatil.followUpLogs.length>0}}">
 		<view class="unfold1">
 			展开
 		</view>
@@ -81,7 +81,7 @@
 			</view>
 		</view>
 		<view class="list_2">
-			是
+			{{deatil.isValid?'是':'否'}}
 		</view>
 	</view>
 	<view class="fgx">
@@ -93,7 +93,7 @@
 			</view>
 		</view>
 		<view class="list_2">
-			是
+			{{deatil.isArrivedAtStore?'是':'否'}}
 		</view>
 	</view>
 	<view class="fgx">
@@ -105,7 +105,7 @@
 			</view>
 		</view>
 		<view class="list_2">
-			23
+			{{deatil.age || ''}}
 		</view>
 	</view>
 	<view class="fgx">
@@ -117,7 +117,7 @@
 			</view>
 		</view>
 		<view class="list_2">
-			1999-05-04
+			 {{deatil.momBirthday || ''}}
 		</view>
 	</view>
 	<view class="fgx">
@@ -130,12 +130,12 @@
 			</view>
 		</view>
 		<view class="list_2">
-			湖南省长沙市雨花区
+			 {{deatil.address || ''}}
 		</view>
 	</view>
 	<view class="fgx">
 	</view>
-	<view class="list">
+	<!-- <view class="list">
 		<view class="list_1">
 			<view class="list_2">
 				意向房型
@@ -144,10 +144,10 @@
 		<view class="list_2">
 			雅致单间
 		</view>
-	</view>
+	</view> -->
 	<view class="fgx">
 	</view>
-	<view class="list">
+	<!-- <view class="list">
 		<view class="list_1">
 			<view class="list_2">
 				意向套餐
@@ -156,7 +156,7 @@
 		<view class="list_2">
 			尊享阳大房间
 		</view>
-	</view>
+	</view> -->
 	<view class="fgx">
 	</view>
 	<view class="list">
@@ -166,7 +166,7 @@
 			</view>
 		</view>
 		<view class="list_2">
-			2024-05-23
+		 {{deatil.createTime || ''}}
 		</view>
 	</view>
 	<view class="fgx">

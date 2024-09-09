@@ -38,7 +38,7 @@ page{
 	left: 0;
 	padding-left: 32rpx;
 	padding-right: 32rpx;
-
+	width: 90%;
 }
 
 .clue_content_list {
@@ -209,6 +209,8 @@ page{
 }
 
 .clue_content .clue_header {
+	width: 100%;
+	justify-content: space-between;
 	display: flex;
 	/* justify-content: space-between; */
 
@@ -442,13 +444,13 @@ page{
 .tab {
 	display: flex;
 	width: 20%;
-	margin-left: 54rpx;
+	/* margin-left: 54rpx; */
 	font-family: PingFang SC, PingFang SC;
 	font-weight: 400;
 	font-size: 28rpx;
 	color: #FF6C11;
 	line-height: 33rpx;
-	width: 20%;
+	/* width: 20%; */
 	position: relative;
 }
 

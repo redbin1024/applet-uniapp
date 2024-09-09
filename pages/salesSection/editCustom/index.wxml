@@ -96,22 +96,22 @@
                 <input class="weui-input" name="date" placeholder="请输入地址" />
             </view>
         </view>
-        <view class="form_group">
+        <!-- <view class="form_group">
             <view class="form_con">
                 <view class="form_label">意向房型</view>
             </view>
             <view class="form_input">
                 <input class="weui-input" name="date" placeholder="请输入意向房型" />
-            </view>
-        </view>
-        <view class="form_group">
+            </view> -->
+        <!-- </view> -->
+        <!-- <view class="form_group">
             <view class="form_con">
                 <view class="form_label">意向套餐</view>
             </view>
             <view class="form_input">
                 <input class="weui-input" name="date" placeholder="请输入意向套餐" />
             </view>
-        </view>
+        </view> -->
         <view class="form_group" style="color:rgb(170,170,170);">
             <view class="form_con">
                 <view class="form_label" style="color:rgb(170,170,170);">创建时间</view>

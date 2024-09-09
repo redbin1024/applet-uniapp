@@ -153,5 +153,7 @@ module.exports = {
   tags: baseUrl + "mp/customer_track/tags", // 查询客户标签列表
 
   createCustomerSale: baseUrl + "/mp/customer_track/create_customer", //销售端新增客户
-  tagsList: baseUrl + "/mp/customer_track/tags", //查询客户标签列表
+  tagsList: baseUrl + "mp/customer_track/tags", //查询客户标签列表
+  myStats:baseUrl + "mp/customer_track/my_stats",//我的客户统计 
+  notification:baseUrl + "mp/customer_track/notification_list", //查询销售系统通知提醒列表 
 };

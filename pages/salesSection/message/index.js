@@ -1,4 +1,5 @@
-// pages/salesSection/message/index.js
+const axios = require("../../../utils/request.js").default;
+const api = require("../../../config/api.js");
 Page({
 
   /**
@@ -15,12 +16,14 @@ Page({
       title:'操作延期',
       id:2
     }],
+    list:[]
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    this.getNotification()
 
   },
   onPageScroll: function (e) {
@@ -84,5 +87,18 @@ Page({
   },
   onJump(e){
     let id = e.currentTarget.dataset.id;
-  }
+    wx.navigateTo({
+      url: "/pages/salesSection/viewDetail/index?id=" + id,
+    });
+  },
+  getNotification() {
+    axios.get(api.notification, { type: "DELAYED" }).then((res) => {
+      if (res.data.code == 200) {
+        let data = res.data;
+        this.setData({
+          list: data.data,
+        });
+      }
+    });
+  },
 })

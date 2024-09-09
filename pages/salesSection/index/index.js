@@ -1,4 +1,5 @@
-// pages/salesSection/index/index.js
+const axios = require("../../../utils/request.js").default;
+const api = require("../../../config/api.js");
 Page({
   /**
    * 页面的初始数据
@@ -58,8 +59,10 @@ Page({
         id: 9,
       },
     ],
-    sortIcon:
-      "http://cdn.xiaodingdang1.com/2024/09/03/d6015f8d760644129eb2ef90270e0177.png", //升序
+    // sortIcon:
+    //   "http://cdn.xiaodingdang1.com/2024/09/03/d6015f8d760644129eb2ef90270e0177.png", //升序
+    //   sortIcon:true,
+    types: "",
     clueList: [
       {
         type: 0, //0已跟进，1未
@@ -81,30 +84,33 @@ Page({
       },
     ],
     remindList: ["全部", "已开启", "未开启"],
-    remindIndex: 0,
+    remindIndex: "",
     tabList: [
       {
-        id: 1,
+        id: 0,
         name: "高意向",
         number: 1,
       },
       {
-        id: 2,
+        id: 1,
         name: "中意向",
         number: 1,
       },
       {
-        id: 3,
+        id: 2,
         name: "低意向",
         number: 2,
       },
       {
-        id: 4,
+        id: 3,
         name: "全部",
         number: 2,
       },
     ],
-    tabActive: 1,
+    intentLeve: 0,
+    pageSize: 10,
+    pageNum: 1,
+    orderByType: 1, // 1=时间降序；2=时间升序；
   },
 
   // "usingComponents": {
@@ -113,7 +119,9 @@ Page({
   /**
    * 生命周期函数--监听页面加载
    */
-  onLoad(options) {},
+  onLoad(options) {
+    // this.getPageList();
+  },
 
   /**
    * 生命周期函数--监听页面初次渲染完成
@@ -123,7 +131,11 @@ Page({
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow() {},
+  onShow() {
+    this.getPageList();
+    this.getMyStats();
+    this.getNotification();
+  },
 
   /**
    * 生命周期函数--监听页面隐藏
@@ -143,7 +155,18 @@ Page({
   /**
    * 页面上拉触底事件的处理函数
    */
-  onReachBottom() {},
+  /**
+   * 页面上拉触底事件的处理函数
+   */
+  onReachBottom() {
+    console.log(3333);
+    if (this.data.types == 1) {
+      this.setData({
+        pageNum: data.pageNum + 1,
+      });
+      this.getPageList();
+    }
+  },
 
   /**
    * 用户点击右上角分享
@@ -160,14 +183,26 @@ Page({
       });
     }
   },
-  onLab(e){
+  onLab(e) {
     let id = e.currentTarget.dataset.id;
+    console.log(id);
     this.setData({
-      tabActive: id,
+      intentLeve: id,
     });
+    this.getPageList();
   },
-  onMoon(){
-    
+  onMoon() {
+    let type;
+    if (this.data.orderByType == 1) {
+      type = 2;
+    } else {
+      type = 1;
+    }
+    this.setData({
+      orderByType: type,
+    });
+    console.log(type);
+    this.getPageList();
   },
   onJumpPerson(e) {
     let id = e.currentTarget.dataset.id;
@@ -179,15 +214,15 @@ Page({
   },
   onJump(e) {
     let id = e.currentTarget.dataset.id;
-    switch (id) {
-      case 8:
-      case 9:
-        wx.navigateTo({
-          url: "/pages/salesSection/message/index?id=" + id,
-        });
-        break;
-    }
-    console.log(id);
+    // switch (id) {
+    //   case 8:
+    //   case 9:
+    wx.navigateTo({
+      url: "/pages/salesSection/message/index",
+    });
+    // break;
+    // }
+    // console.log(id);
     // 跳转详情页
     // wx.navigateTo({
     // 	url: '/pages/invitationMake/Alice/Alice?src=' + src,
@@ -195,17 +230,16 @@ Page({
   },
   onJumpClue(e) {
     let id = e.currentTarget.dataset.id;
-    console.log(id);
     // 跳转详情页
-    // wx.navigateTo({
-    // 	url: '/pages/invitationMake/Alice/Alice?src=' + src,
-    // })
+    wx.navigateTo({
+      url: "/pages/salesSection/viewDetail/index?id=" + id,
+    });
   },
   onClick(e) {
     //写跟进
-    let id = e.currentTarget.dataset.id;
+    let item = e.currentTarget.dataset.item;
     wx.navigateTo({
-      url: "/pages/salesSection/followUp/index?id=" + id,
+      url: `/pages/salesSection/followUp/index?customerId=${item.customerId}&intentLeve=${item.intentLeve}&customerTagId=${item.customerTagId}`,
     });
   },
   onAddCustom() {
@@ -218,17 +252,101 @@ Page({
     this.setData({
       remindIndex: e.detail.value,
     });
+    this.getPageList();
   },
   onJumpChexk(e) {
-    let id = e.currentTarget.dataset.id;
-    if (id == 1) {
+    let data = e.currentTarget.dataset;
+    let index = data.index;
+    if (index == 1) {
       wx.navigateTo({
         url: "/pages/salesSection/remind/index",
       });
     } else {
       wx.navigateTo({
-        url: "/pages/salesSection/viewDetail/index",
+        url: "/pages/salesSection/viewDetail/index?id=" + data.id,
       });
     }
+  },
+  getPageList() {
+    wx.showLoading({
+      title: "加载中",
+    });
+    let _this = this;
+    let leve =
+      _this.data.tabList[this.data.intentLeve].name !== "全部"
+        ? _this.data.tabList[this.data.intentLeve].name
+        : "";
+    let type = "";
+
+    switch (this.data.remindIndex) {
+      case "0":
+        type = "";
+        break;
+      case "1":
+        type = true;
+        break;
+      case "2":
+        type = false;
+        break;
+    }
+    let data = {
+      pageSize: _this.data.pageSize,
+      pageNum: _this.data.pageNum,
+      reminderStatus: type,
+      orderByType: _this.data.orderByType,
+      intentLeve: leve,
+    };
+    axios.get(api.myPage, data).then((res) => {
+      if (res.data.code == 200) {
+        let data = res.data.rows;
+        let types = data.length == 10 ? 1 : 2;
+        let dtnow;
+        if (_this.data.pageNum == 1) {
+          dtnow = [];
+        } else {
+          dtnow = _this.data.clueList;
+        }
+
+        _this.setData({
+          clueList: dtnow.concat(data),
+          types: types,
+        });
+        wx.hideLoading();
+      } else {
+        wx.showToast({
+          title: res.data.msg,
+          icon: "none",
+          duration: 2000, //持续的时间
+        });
+      }
+    });
+  },
+  getMyStats() {
+    axios.get(api.myStats).then((res) => {
+      if (res.data.code == 200) {
+        let data = res.data.data;
+        this.setData({
+          "intentionList[0].number": data.highIntent,
+          "intentionList[1].number": data.mediumIntent,
+          "intentionList[2].number": data.lowIntent,
+          "tabList[0].number": data.highIntent,
+          "tabList[1].number": data.mediumIntent,
+          "tabList[2].number": data.lowIntent,
+          "tabList[2].number":
+            data.highIntent + data.mediumIntent + data.lowIntent,
+        });
+      }
+    });
+  },
+  getNotification() {
+    axios.get(api.notification, { type: "DELAYED" }).then((res) => {
+      if (res.data.code == 200) {
+        let data = res.data;
+        this.setData({
+          tipsList: data.data,
+        });
+        console.log(data.data);
+      }
+    });
   },
 });
