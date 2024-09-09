@@ -1,10 +1,16 @@
 // pages/newGuestCapital/signContract/signContract.js
+const axios = require('../../../utils/request.js').default;
+const api = require('../../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
+    myPageList:[],
+    pageSize:10,
+    pageNum:1,
+    types:'',
     tabIndex:0,
     tabList:[
       {
@@ -62,7 +68,12 @@ Page({
    * 页面上拉触底事件的处理函数
    */
   onReachBottom() {
-
+    if(this.data.types==1){
+      this.setData({
+        pageNum: this.data.pageNum + 1,
+      })
+      this.getList()
+      }
   },
 
   /**
@@ -74,12 +85,16 @@ Page({
   tab(e){
     let index=e.currentTarget.dataset.index
     this.setData({
-      tabIndex:index
+      tabIndex:index,
+      pageNum:1,
+      myPageList:[]
     })
+    this.getList()
   },
-  log(){//查看
+  log(e){//查看
+    let id=e.currentTarget.dataset.id
     wx.navigateTo({
-      url: '/pages/newGuestCapital/messageNotification/messageNotification',
+      url: '/pages/newGuestCapital/messageNotification/messageNotification?id='+id,
     })
   },
   phoneCall(){
@@ -91,4 +106,38 @@ Page({
        },
        })
    },
+   getList(){
+    wx.showLoading({
+      title: '加载中',
+      })
+    let left=this
+    let data={
+      pageSize:left.data.pageSize,
+      pageNum:left.data.pageNum,
+      actualPaymentType:left.data.tabIndex
+    }
+    axios.get(api.contractList,data).then(res => {
+      if(res.data.code==200){
+        let data=res.data.rows
+        let types =data.length == 10 ? 1 : 2;
+        let dtnow;
+        if (left.data.pageNum == 1) {
+        dtnow = []
+        } else {
+        dtnow = left.data.myPageList
+        }
+            left.setData({
+              myPageList:dtnow.concat(data),
+        types:types
+            })
+            wx.hideLoading()
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
 })

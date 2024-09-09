@@ -4,6 +4,7 @@
 	background: -webkit-linear-gradient(top, #C6D8FA 10%, #F3F3F4 100%);
 	background: -o-linear-gradient(top, #C6D8FA 10%, #F3F3F4 100%);
 	background: -ms-linear-gradient(top, #C6D8FA 10%, #F3F3F4 100%);
+	padding-bottom: 40rpx;
 }
 
 .mains {
@@ -473,6 +474,11 @@
 .downName{
 	text-align: center;
 	padding: 20rpx 0;
+}
+.activeChoice{
+	text-align: center;
+	padding: 20rpx 0;
+	color: #0BBD71;
 }
 .downfgx{
 	width: 100%;

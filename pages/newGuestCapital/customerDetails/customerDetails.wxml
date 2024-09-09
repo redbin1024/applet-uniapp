@@ -7,7 +7,7 @@
 			</view>
 		</view>
 		<view class="list_2">
-			录制搜索
+			{{customerDetail.name}}
 		</view>
 	</view>
 	<view class="fgx">
@@ -20,7 +20,7 @@
 			</view>
 		</view>
 		<view class="list_2">
-			录制搜索
+			{{customerDetail.tel}}
 		</view>
 	</view>
 	<view class="fgx">
@@ -33,7 +33,7 @@
 			</view>
 		</view>
 		<view class="list_2">
-			录制搜索
+			{{customerDetail.source}}
 		</view>
 	</view>
 	<view class="fgx">
@@ -46,7 +46,7 @@
 			</view>
 		</view>
 		<view class="list_2">
-			录制搜索
+			{{customerDetail.dueDate}}
 		</view>
 	</view>
 	<view class="fgx">
@@ -54,24 +54,43 @@
 	<view class="list_3">
 		跟进记录
 	</view>
-	<view wx:for="{{list}}" wx:key="index" >
+	<view wx:if="{{unfoldShow}}">
 	<view class="list_4">
 		<view class="list_5">
-			2024年12月20日 21:12
+			{{item.followUpLogs[0].followUpDate}}
 		</view>
 		<view class="list_6">
-			价格不透明
+			{{item.followUpLogs[0].customerTagName}}
 		</view>
 	</view>
 	<view class="list_7" >
-		这是一条这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录跟进记录
+		{{item.followUpLogs[0].notes}}
 	</view>
 </view>
-	<view class="unfold" wx:if="{{list.length>0}}">
+<view wx:for="{{item.followUpLogs}}" wx:key="index" wx:if="{{!unfoldShow}}">
+	<view class="list_4">
+		<view class="list_5">
+			{{item.followUpDate}}
+		</view>
+		<view class="list_6">
+			{{item.customerTagName}}
+		</view>
+	</view>
+	<view class="list_7" >
+		{{item.notes}}
+	</view>
+</view>
+	<view class="unfold" wx:if="{{item.followUpLogs.length>0&&unfoldShow}}" bindtap="unfold">
 		<view class="unfold1">
 			展开
 		</view>
 		<image src="http://cdn.xiaodingdang1.com/2024/09/04/57905075dca143319f6b2e6dbf3f7b70.png" mode="" style="width: 22rpx;height: 14rpx;"/>
+	</view>
+	<view class="unfold" wx:if="{{item.followUpLogs.length>0&&!unfoldShow}}" bindtap="unfold">
+		<view class="unfold1">
+			收起
+		</view>
+		<image src="http://cdn.xiaodingdang1.com/2024/09/09/383eb790266e4d13911b4d62a6b01920.png" mode="" style="width: 22rpx;height: 14rpx;"/>
 	</view>
 	<view class="list"> 
 		<view class="list_1">
@@ -80,7 +99,7 @@
 			</view>
 		</view>
 		<view class="list_2">
-			是
+			{{customerDetail.isValid?'是':'否'}}
 		</view>
 	</view>
 	<view class="fgx">
@@ -92,7 +111,7 @@
 			</view>
 		</view>
 		<view class="list_2">
-			是
+			{{customerDetail.isArrivedAtStore?'是':'否'}}
 		</view>
 	</view>
 	<view class="fgx">
@@ -104,7 +123,7 @@
 			</view>
 		</view>
 		<view class="list_2">
-			23
+			{{customerDetail.age}}
 		</view>
 	</view>
 	<view class="fgx">
@@ -116,7 +135,7 @@
 			</view>
 		</view>
 		<view class="list_2">
-			1999-05-04
+			{{customerDetail.momBirthday}}
 		</view>
 	</view>
 	<view class="fgx">
@@ -129,34 +148,35 @@
 			</view>
 		</view>
 		<view class="list_2">
-			湖南省长沙市雨花区
+			{{customerDetail.address}}
 		</view>
 	</view>
 	<view class="fgx">
-	</view>	<view class="list"> 
+	</view>	
+	<!-- <view class="list"> 
 		<view class="list_1">
 			<view class="list_2">
 				意向房型
 			</view>
 		</view>
 		<view class="list_2">
-			雅致单间
+			{{customerDetail.dueDate}}
 		</view>
 	</view>
 	<view class="fgx">
-	</view>
-	<view class="list"> 
+	</view> -->
+	<!-- <view class="list"> 
 		<view class="list_1">
 			<view class="list_2">
 				意向套餐
 			</view>
 		</view>
 		<view class="list_2">
-			尊享阳大房间
+			{{customerDetail.dueDate}}
 		</view>
 	</view>
 	<view class="fgx">
-	</view>
+	</view> -->
 	<view class="list"> 
 		<view class="list_1">
 			<view class="list_2">
@@ -164,7 +184,7 @@
 			</view>
 		</view>
 		<view class="list_2">
-			2024-05-23
+			{{customerDetail.createTime}}
 		</view>
 	</view>
 	<view class="fgx">
@@ -173,19 +193,19 @@
 	</view>
 	<view class="bottomBtn">
 		<view class="bottomBtn_1">
-			负责人：销售A
+			负责人：	{{customerDetail.followerName}}
 		</view>
-		<view class="bottomBtn_2">
+		<view class="bottomBtn_2" bindtap="phoneCall">
 			<image src="http://cdn.xiaodingdang1.com/2024/09/03/a65a44359ef74440a5399cd8563c4034.png" mode="" style="width: 24rpx;height: 24rpx;"/>
 			<view class="bottomBtn_3">
 				联系他
 			</view>
 		</view>
-		<view class="bottomBtn_4">
+		<!-- <view class="bottomBtn_4">
 			<image src="http://cdn.xiaodingdang1.com/2024/09/03/959662683c29484bab0d5bde98c08c40.png" mode="" style="width: 24rpx;height: 24rpx;"/>
 			<view class="bottomBtn_5">
 				点赞
 			</view>
-		</view>
+		</view> -->
 </view>
 </view>

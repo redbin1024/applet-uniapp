@@ -4,7 +4,7 @@
 		<view class="headTitle" bindtap="login">
 			<view class="headTitle1">
 				<view class="name">
-					{{userList.nickname}}/普通员工
+					{{userList.nickname}}/{{userName}}
 				</view>
 				<view class="time">
 					{{userList.clubName}}
@@ -16,7 +16,7 @@
 			<view class="status1">
 				<view>
 					<view class="figure">
-						{{workResult.newLead?workResult.newLead:0}}
+						{{myStats.highIntent?myStats.highIntent:0}}
 					</view>
 					<view class="statusName">
 						高意向
@@ -26,7 +26,7 @@
 			<view class="status1">
 				<view>
 					<view class="figure" >
-						{{workResult.total?workResult.total:0}}
+						{{myStats.mediumIntent?myStats.mediumIntent:0}}
 					</view>
 					<view class="statusName">
 						中意向
@@ -36,7 +36,7 @@
 			<view class="status1">
 				<view>
 					<view class="figure" >
-						{{workResult.pendingCommunication?workResult.pendingCommunication:0}}
+						{{myStats.lowIntent?myStats.lowIntent:0}}
 					</view>
 					<view class="statusName">
 						低意向

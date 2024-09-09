@@ -64,13 +64,13 @@
 	color:#3F6FFF ;
 	font-size: 28rpx;
 	font-weight: bold;
-	width: 30%;
+	width: 50%;
 }
 .bottomBtn_2{
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	width: 30%;
+	width: 40%;
 	height: 80rpx;
 	background: #3F6FFF;
 	color: #ffff;

@@ -10,15 +10,15 @@
 			选择时间
 		</view>
 		<view class="inquire_2">
-			<picker mode="date" value="{{date1}}"  bindchange="bindDateChange">
+			<picker mode="date" value="{{date1}}"  bindchange="bindDateChange" class="date1">
 				<view class="picker">
 				 {{date1}}
 				</view>
 			</picker>
-			<view>
+			<view class="date3">
 				--
 			</view>
-			<picker mode="date" value="{{date2}}"  bindchange="bindDateChanges">
+			<picker mode="date" value="{{date2}}"  bindchange="bindDateChanges" class="date2">
 				<view class="picker">
 				{{date2}}
 				</view>
@@ -27,18 +27,18 @@
 		<view class="fgx">
 		</view>
 		<view class="inquire2">
-			<view class="inquire2_1">
+			<view class="inquire2_1" bindtap="choice">
 				<view class="inquire_1">
 					选择房型
 				</view>
 				<view class="inquire2_3">
 					<view class="inquire2_4">
-						全部
+						{{typeName}}
 					</view>
 					<image src="http://cdn.xiaodingdang1.com/2024/09/03/3ea1cc29c09b42d8ad3c307b0804fc98.png" mode="" style="width: 24rpx;height: 14rpx;"/>
 				</view>
 			</view>
-			<view class="inquire2_2">
+			<!-- <view class="inquire2_2">
 				<view class="inquire_1">
 						全部
 				</view>
@@ -48,11 +48,11 @@
 					</view>
 					<image src="http://cdn.xiaodingdang1.com/2024/09/03/3ea1cc29c09b42d8ad3c307b0804fc98.png" mode="" style="width: 24rpx;height: 14rpx;"/>
 				</view>
-			</view>
+			</view> -->
 		</view>
 		<view class="fgx">
 		</view>
-		<view class="inquireBtn">
+		<view class="inquireBtn" bindtap="inquire">
 			查询
 		</view>
 	</view>
@@ -87,7 +87,7 @@
 		</view>
 	</view>
 	<view class="housList">
-	<view class="hous"  wx:for="{{[1,2,3,4,5,6]}}" wx:key="index">
+	<view class="hous"  wx:for="{{roomList}}" wx:key="index">
 		<!-- <view>
 			<view class="housType" >
 				房型
@@ -95,30 +95,21 @@
 		</view> -->
 		<view class="housType1">
 			<view class="housType1_1">
-				10{{index+1}}
-			</view>
-			<view class="housType1_2">
-				VIP房
+			 {{item.roomName}}
 			</view>
 		</view>
-		<view class="hous1" wx:for="{{[1,2,3,4,5,6]}}" wx:key="index"> 
-			<view class="hous1_1">
+		<view class="hous1" wx:for="{{item.message}}" wx:key="index"> 
+			<view class="{{item.status==0?'hous1_1':item.status==1?'hous2_2':item.status==2?'hous2_3':item.status==3?'hous2_4':''}}">
 				<view class="hous1_2">
-					1月5日
-				</view>
-				<view class="hous1_2">
-					小王
+				{{item.startTime}}
 				</view>
 			</view>
-			<view class="hous1_3">
-				
+			<view class="{{item.status==0?'hous1_3':item.status==1?'hous4_3':item.status==2?'hous4_4':item.status==3?'hous4_5':''}}">
+				{{item.name}}
 			</view>
-			<view class="hous1_4">
+			<view class="{{item.status==0?'hous1_4':item.status==1?'hous3_2':item.status==2?'hous3_3':item.status==3?'hous3_4':''}}">
 				<view class="hous1_5">
-					1月5日
-				</view>
-				<view class="hous1_6">
-					小王
+					{{item.endTime}}
 				</view>
 			</view>
 		</view>
@@ -133,19 +124,20 @@
 					时间
 				</view>
 				<view class="inquire2_3">
-					<view class="inquire2_4">
-						全部
-					</view>
-					<image src="http://cdn.xiaodingdang1.com/2024/09/03/3ea1cc29c09b42d8ad3c307b0804fc98.png" mode="" style="width: 24rpx;height: 14rpx;"/>
+					<picker mode="date" value="{{date3}}"  bindchange="bindDateChangess" class="date4">
+						<view class="picker">
+						 {{date3}}
+						</view>
+					</picker>
 				</view>
 			</view>
-			<view class="inquire2_2">
+			<view class="inquire2_1" bindtap="choice">
 				<view class="inquire_1">
-						房间
+					房型
 				</view>
 				<view class="inquire2_3">
 					<view class="inquire2_4">
-						全部
+						{{typeName}}
 					</view>
 					<image src="http://cdn.xiaodingdang1.com/2024/09/03/3ea1cc29c09b42d8ad3c307b0804fc98.png" mode="" style="width: 24rpx;height: 14rpx;"/>
 				</view>
@@ -153,7 +145,7 @@
 		</view>
 		<view class="fgx">
 		</view>
-		<view class="inquireBtn">
+		<view class="inquireBtn" bindtap="inquires">
 			查询
 		</view>
 	</view>
@@ -187,56 +179,56 @@
 			</view>
 		</view>
 	</view>
-	<view class="room" wx:for="{{[1,2,3,4]}}" wx:key="index">
+	<view class="room" wx:for="{{listData}}" wx:key="index">
 		<view class="roomTitle">
-			 <text class="roomNane">1楼</text>  <text class="roomName1">（空闲11，保留0，待入住0，入住0）</text>
+			 <text class="roomNane">{{item.floor}}楼</text>  <text class="roomName1">（空闲{{item.kx}}，保留{{item.bl}}，待入住{{item.drz}}，入住{{item.rz}}）</text>
 		</view>
 		<view class="roomList2">
-			<view   wx:for="{{listData}}" wx:key="index">
+			<view   wx:for="{{item.list}}" wx:key="index">
 				<view class="roomList3_1"  wx:if="{{item.type==1}}" bindtap="room">
 					<view class="roomList3_2">
-						1001
+						{{item.fh}}
 					</view>
 					<view class="roomList3_3">
-						空房
+						{{item.name}}
 					</view>
 				</view>
 				<view class="roomList4_1"  wx:if="{{item.type==2}}">
 					<view class="roomList4_2">
-						1001
+						{{item.fh}}
 					</view>
 					<view class="roomList4_3">
 						<view class="roomList4_4">
-							周刊
+							{{item.name}}
 						</view>
 						<view class="roomList4_5">
-							4/28
+							{{item.time}}
 						</view>
 					</view>
 				</view>
 				<view class="roomList5_1"  wx:if="{{item.type==3}}">
 					<view class="roomList5_2">
-						1001
+						{{item.fh}}
 					</view>
 					<view class="roomList5_3">
 						<view class="roomList5_4">
-							周刊
+							{{item.name}}
 						</view>
 						<view class="roomList5_5">
-							4/28
+							{{item.time}}
 						</view>
 					</view>
 				</view>
 				<view class="roomList6_1"  wx:if="{{item.type==4}}">
 					<view class="roomList6_2">
-						1001
+						{{item.fh}}
 					</view>
 					<view class="roomList6_3">
 						<view class="roomList4_4">
-							周刊
+							{{item.name}}
 						</view>
 						<view class="roomList6_5">
-							4/28
+							{{item.time}}
 						</view>
 					</view>
 				</view>
@@ -310,5 +302,29 @@
 		<view class="confirmBtn">
 			确定
 		</view>
+	</view>
+</view>
+
+
+
+<view class="pull-down" wx:if="{{cluEpullDownShow}}" bindtap="cluEpullDown">
+	<view class="pull-down1" >
+		<view class="downBtn">
+			<view class="downBtn1" catchtap="cluEpullDown">
+				取消
+			</view>
+			<view class="downBtn2" catchtap="cluEconfirm">
+				确定
+			</view>
+		</view>
+		<view class="downfgx">
+		</view>
+		 <view wx:for="{{cloeList}}" wx:key="index" catchtap="cluEchoice" data-index="{{index}}" data-choicename="{{item.name}}">
+			 <view class="{{choiceIndex==index?'activeChoice':'downName'}}">
+				 {{item.name}}
+			 </view>
+			 <view class="downfgx">
+			 </view>
+		 </view>
 	</view>
 </view>
