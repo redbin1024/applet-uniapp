@@ -187,7 +187,7 @@
 								src="http://cdn.xiaodingdang1.com/1/120240130/612aa9bb-8f06-4037-9a04-7c361032f77e.png"
 								mode="" style="width: 84rpx;height: 84rpx;" />
 						</view>
-						<view class="swiperItem">
+						<!-- <view class="swiperItem">
 							<view class="preciousMothers">
 								<view wx:for="{{featuredList}}" wx:key="index" 
 									data-userid="{{item.userId}}" data-postid="{{item.postId}}" bindtap="sumBindTap" data-type="15">
@@ -209,6 +209,39 @@
 										</view>
 									</view>
 									<view class="fgx" wx:if="{{index<4}}">
+									</view>
+								</view>
+							</view>
+						</view> -->
+						<view class="swiperItem">
+							<view class="hotTopic" wx:for="{{hotList}}" wx:key="index" wx:for-item="dayItem"
+							bindtap="sumBindTap" data-type="16" data-topicId="{{dayItem.topicId}}">
+								<image src="{{dayItem.topicPhotos[0]}}" mode=""
+									style="width:27%;height:100%;border-radius: 10rpx;" />
+								<view class="hotTopic1">
+									<view class="hotTopic2">
+										<image
+											src="http://cdn.xiaodingdang1.com/2024/07/04/3bbd088989c84de0b746edb67e5e6b8c.png"
+											mode="" style="width: 28rpx;height: 24rpx;" />
+										<view class="hotTopic2_1">
+											{{dayItem.topicName}}
+										</view>
+									</view>
+									<view class="hotTopic3">
+										<text class="hotTopic3_1">简介：</text> <text
+											class="hotTopic3_2">{{dayItem.topicDescription}}</text>
+									</view>
+									<view class="hotTopic4">
+										<view>
+											<image wx:for="{{dayItem.userList}}" wx:if="{{index<=4}}" wx:key="index"
+												src="{{item.avatar}}" class="topic1Text3topic1Text3"
+												style='margin-right: -0.8em !important;'></image>
+										</view>
+										<!-- <view class="avatar-list-stacked">
+								<text wx:for="{{dayItem.userList}}" wx:key="index" class="avatar" style="background: url({{item.avatar}}) center center;background-repeat:no-repeat;background-size: cover; background-position:0px 0px;  "></text>
+							</view> -->
+										<view class="topic1Text3_1">{{dayItem.postNum<99?dayItem.postNum:'99'}} <text
+												wx:if="{{dayItem.postNum>100}}">+</text> 人参与</view>
 									</view>
 								</view>
 							</view>

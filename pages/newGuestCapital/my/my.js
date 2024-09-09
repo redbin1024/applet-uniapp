@@ -10,13 +10,16 @@ Page({
     bgColor:'',
     userList:'',
     workResult:'',
-    myReminders:[]
+    myReminders:[],
+    myStats:'',
+    userName:''
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    this.getmyStats()
   },
 
   /**
@@ -113,6 +116,11 @@ Page({
       left.setData({
         userList:res.data.data
       })
+      let data=res.data.data.rolePermission
+      let userName=data.includes('SALES_MANAGER')?'管理者':data.includes('SALES')?'普通销售':data.includes('BOSS')?'老板':''
+      this.setData({
+        userName:userName
+      })
     }else{
       wx.showToast({
         title: res.data.msg,
@@ -148,4 +156,20 @@ myMessage(){
         })
       }
     },
+    getmyStats(){//我的客户统计
+      let left=this
+     axios.get(api.myStats).then(res => {
+       if(res.data.code==200){
+         left.setData({
+          myStats:res.data.data
+         })
+       }else{
+         wx.showToast({
+           title: res.data.msg,
+           icon: 'none',
+           duration: 2000//持续的时间
+         })
+       }
+   })
+   },
 })

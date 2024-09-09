@@ -1,18 +1,20 @@
 // pages/newGuestCapital/inform/inform.js
+const axios = require('../../../utils/request.js').default;
+const api = require('../../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
-
+    getMyReminders:[]
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+   this.getMyReminders()
   },
 
   /**
@@ -63,9 +65,27 @@ Page({
   onShareAppMessage() {
 
   },
-  look(){
+  look(e){
+    let id= e.currentTarget.dataset.id
     wx.navigateTo({//查看客户详情
-      url: '/pages/newGuestCapital/customerDetails/customerDetails',
+      url: '/pages/newGuestCapital/customerDetails/customerDetails?id='+id,
     })
-  }
+  },
+  getMyReminders(){
+    let left=this
+    axios.get(api.getMyReminders).then(res => {
+      if(res.data.code==200){
+              left.setData({
+                getMyReminders:res.data.data
+              })
+            wx.hideLoading()
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
 })

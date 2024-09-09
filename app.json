@@ -152,7 +152,8 @@
     "pages/salesSection/person/index",
     "pages/salesSection/mySigning/index",
     "pages/newGuestCapital/signContract/signContract",
-    "pages/newGuestCapital/messageNotification/messageNotification"
+    "pages/newGuestCapital/messageNotification/messageNotification",
+    "pages/newGuestCapital/blankPage/blankPage"
   ],
   "subPackages": [
     {

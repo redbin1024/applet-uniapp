@@ -1,18 +1,20 @@
 // pages/newGuestCapital/messageNotification/messageNotification.js
+const axios = require('../../../utils/request.js').default;
+const api = require('../../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
-
+    contractDetail:''
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+   this.getcontractDetail(options.id)
   },
 
   /**
@@ -64,12 +66,31 @@ Page({
 
   },
   phoneCall(){
-    let servicePhone= wx.getStorageSync('servicePhone')
      wx.makePhoneCall({
-       phoneNumber:servicePhone,
+       phoneNumber:this.data.contractDetail.tel,
        success: function () {
        console.log("成功拨打电话")
        },
        })
    },
+   getcontractDetail(id){
+    let left=this
+    let data={
+      customerContractId:id
+    }
+    axios.get(api.contractDetail,data).then(res => {
+      if(res.data.code==200){
+              left.setData({
+                contractDetail:res.data.data
+              })
+            wx.hideLoading()
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
 })

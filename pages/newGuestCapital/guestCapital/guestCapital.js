@@ -7,22 +7,45 @@ Page({
    * 页面的初始数据
    */
   data: {
+    principal:'',
+    choicename:'本月',
+    choiceIndex:-1,
+    queryPeriod:0,
+    cluEpullDownShow:false,
+    leadStats:'',
+    intentLeve:'高意向',
+    userId:'',
+    nickname:'负责人',
+    userPage:[],
+    timeCycle:'month',
+    itemData:'',
     pageSize:10,
     pageNum:1,
     types:'',
     myPageList:[],
     getMyReminders:[],
     pullDownShow:false,
+    pullDownShows:false,
     downList:[{
-      name:'本月'
+      name:'本月',
+      timeCycle:'month'
     },
     {
-      name:'本周'
+      name:'本周',
+      timeCycle:'week'
     },
     {
-      name:'当天'
+      name:'当天',
+      timeCycle:'day'
     },
   ],
+  cloeList:[{
+    name:'本月',
+  },
+  {
+    name:'历史',
+  },
+],
     popUpShow:false,
     bgColor:'',
     currentIndex:0,
@@ -45,6 +68,8 @@ Page({
   onLoad(options) {
     this.getList()
     this.getMyReminders()
+    this.getuserPage()
+    this.getleadStats()
   },
 
   /**
@@ -86,7 +111,12 @@ Page({
    * 页面上拉触底事件的处理函数
    */
   onReachBottom() {
-
+    if(this.data.types==1){
+      this.setData({
+        pageNum: this.data.pageNum + 1,
+      })
+      this.getList()
+      }
   },
 
   /**
@@ -109,9 +139,11 @@ Page({
      //用户点击tab时调用
      titleClick: function (e) {
       let index= e.currentTarget.dataset.index
+      let intentLeve= e.currentTarget.dataset.intentleve
         this.setData({
           //拿到当前索引并动态改变
           currentIndex:index,
+          intentLeve:intentLeve
         })
     },
     inform(){//消息通知
@@ -119,19 +151,39 @@ Page({
         url: '/pages/newGuestCapital/inform/inform',
       })
     },
-    popUpShow(){//查看客户备注
+    popUpShow(e){//查看客户备注
+      const item = e.currentTarget.dataset.item
       this.setData({
-        popUpShow:!this.data.popUpShow
+        popUpShow:!this.data.popUpShow,
+        itemData:item
       })
     },
     pullDown(){
-      console.log('1111111');
       this.setData({
-        pullDownShow:!this.data.pullDownShow
+        pullDownShow:!this.data.pullDownShow,
+        timeCycle:'month'
+      })
+    },
+    pullDowns(){
+      this.setData({
+        pullDownShows:!this.data.pullDownShows,
+        nickname:'负责人',
+        userId:''
       })
     },
     confirm(){//确定
-
+    this.getList()
+    this.setData({
+      pullDownShow:!this.data.pullDownShow,
+      choiceIndex:-1
+    })
+    },
+    confirms(){
+      this.getList()
+      this.setData({
+        pullDownShows:!this.data.pullDownShows,
+        choiceIndex:-1
+      })
     },
     getList(){
       wx.showLoading({
@@ -140,8 +192,13 @@ Page({
       let left=this
       let data={
         pageSize:left.data.pageSize,
-        pageNum:left.data.pageNum
+        pageNum:left.data.pageNum,
+        timeCycle:left.data.timeCycle,
+        intentLeve:left.data.intentLeve
       }
+      if(left.data.userId){
+       data.userId=left.data.userId
+       }
       axios.get(api.allPage,data).then(res => {
         if(res.data.code==200){
           let data=res.data.rows
@@ -186,4 +243,82 @@ Page({
             }
       })
     },
+    getuserPage(){//分页查询销售员列表
+      let left=this
+      axios.get(api.userPage).then(res => {
+        if(res.data.code==200){
+                left.setData({
+                  userPage:res.data.rows
+                })
+              wx.hideLoading()
+            }else{
+              wx.showToast({
+                title:  res.data.msg,
+                icon: 'none',
+                duration: 2000//持续的时间
+              })
+            }
+      })
+    },
+    getleadStats(){//客户线索统计
+      let left=this
+      let data={
+        queryPeriod:left.data.queryPeriod
+      }
+      axios.get(api.leadStats,data).then(res => {
+        if(res.data.code==200){
+                left.setData({
+                  leadStats:res.data.data
+                })
+              wx.hideLoading()
+            }else{
+              wx.showToast({
+                title:  res.data.msg,
+                icon: 'none',
+                duration: 2000//持续的时间
+              })
+            }
+      })
+    },
+    choice(e){//下拉框选择
+      const timeCycle = e.currentTarget.dataset.timecycle
+      const index = e.currentTarget.dataset.index
+      this.setData({
+        timeCycle:timeCycle,
+        choiceIndex:index
+      })
+    },
+    choices(e){//负责人下拉框选择
+      const userId = e.currentTarget.dataset.userid
+      const index = e.currentTarget.dataset.index
+      let nickname=e.currentTarget.dataset.name
+      this.setData({
+        userId:userId,
+        choiceIndex:index,
+        nickname:nickname
+      })
+    },
+    cluEpullDown(){
+      this.setData({
+        cluEpullDownShow:!this.data.cluEpullDownShow,
+        choicename:'本月'
+      })
+    },
+    cluEconfirm(){
+      this.getleadStats()
+      this.setData({
+        cluEpullDownShow:!this.data.cluEpullDownShow,
+        choiceIndex:-1
+      })
+    },
+    cluEchoice(e){
+      const queryPeriod = e.currentTarget.dataset.index
+      const choicename = e.currentTarget.dataset.choicename
+      this.setData({
+        queryPeriod:queryPeriod,
+        choiceIndex:queryPeriod,
+        choicename:choicename
+
+      })
+    }
 })

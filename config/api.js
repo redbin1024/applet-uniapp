@@ -156,4 +156,8 @@ module.exports = {
   tagsList: baseUrl + "mp/customer_track/tags", //查询客户标签列表
   myStats:baseUrl + "mp/customer_track/my_stats",//我的客户统计 
   notification:baseUrl + "mp/customer_track/notification_list", //查询销售系统通知提醒列表 
+  leadStats: baseUrl + 'mp/customer_track/lead_stats',// 客户线索统计
+  contractList: baseUrl + 'mp/customer_track/contract_list',// 查询客户签约列表 
+  contractDetail: baseUrl + 'mp/customer_track/contract_detail',// 查询客户签约详情
 };
+

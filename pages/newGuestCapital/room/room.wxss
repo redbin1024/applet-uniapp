@@ -56,6 +56,7 @@
 	width: 50%;
 }
 .inquire2_3{
+	width: 100%;
 	display: flex;
 	align-items: center;
 	margin-top: 20rpx;
@@ -140,12 +141,16 @@
 	background: #ffffff;
 	text-align: center;
 	border-bottom: 1rpx solid #EBEBEB;
-	padding: 12rpx 38rpx;
+	margin-bottom: 5rpx;
 }
 .housType1_1{
 	color: #333333;
 	font-size: 28rpx;
 	font-weight: bold;
+	width: 200rpx;
+	height: 90rpx;
+	line-height: 90rpx;
+	border-bottom: 1rpx solid #EBEBEB;
 }
 .housType1_2{
 	font-size: 24rpx;
@@ -153,7 +158,7 @@
 }
 .hous1{
 	display: flex;
-	margin: 0 50rpx 0 210rpx;
+	margin: 0 50rpx 10rpx 210rpx;
 }
 .hous1_1{
 	width: 122rpx;
@@ -164,12 +169,76 @@
 	color: #000000;
 	font-size: 24rpx;
 	text-align: center;
-	line-height:35rpx;
+	line-height:70rpx;
+}
+.hous2_2{
+	width: 122rpx;
+	height: 70rpx;
+	background: #94dfd1;
+	border-top-left-radius: 20rpx;
+	border-bottom-left-radius: 20rpx;
+	color: #000000;
+	font-size: 24rpx;
+	text-align: center;
+	line-height:70rpx;
+}
+.hous2_3{
+	width: 122rpx;
+	height: 70rpx;
+	background: #8e95ce;
+	border-top-left-radius: 20rpx;
+	border-bottom-left-radius: 20rpx;
+	color: #000000;
+	font-size: 24rpx;
+	text-align: center;
+	line-height:70rpx;
+}
+.hous2_4{
+	width: 122rpx;
+	height: 70rpx;
+	background: #8fccb2;
+	border-top-left-radius: 20rpx;
+	border-bottom-left-radius: 20rpx;
+	color: #000000;
+	font-size: 24rpx;
+	text-align: center;
+	line-height:70rpx;
 }
 .hous1_3{
 	width: 270rpx;
 	height: 70rpx;
 	background: #F84343;
+	color: #fff;
+	font-size: 24rpx;
+	text-align: center;
+	line-height:70rpx;
+}
+.hous4_3{
+	width: 270rpx;
+	height: 70rpx;
+	background: #00FFD1;
+	color: #fff;
+	font-size: 24rpx;
+	text-align: center;
+	line-height:70rpx;
+}
+.hous4_4{
+	width: 270rpx;
+	height: 70rpx;
+	background: #0019FF;
+	color: #fff;
+	font-size: 24rpx;
+	text-align: center;
+	line-height:70rpx;
+}
+.hous4_5{
+	width: 270rpx;
+	height: 70rpx;
+	background: #0BBD71;
+	color: #fff;
+	font-size: 24rpx;
+	text-align: center;
+	line-height:70rpx;
 }
 .hous1_4{
 	width: 122rpx;
@@ -180,9 +249,41 @@
 	color: #000000;
 	font-size: 24rpx;
 	text-align: center;
-	line-height: 43rpx;
+	line-height: 70rpx;
 }
-
+.hous3_2{
+	width: 122rpx;
+	height: 70rpx;
+	background: #94dfd1;
+	border-top-right-radius: 20rpx;
+	border-bottom-right-radius: 20rpx;
+	color: #000000;
+	font-size: 24rpx;
+	text-align: center;
+	line-height: 70rpx;
+}
+.hous3_3{
+	width: 122rpx;
+	height: 70rpx;
+	background: #8e95ce;
+	border-top-right-radius: 20rpx;
+	border-bottom-right-radius: 20rpx;
+	color: #000000;
+	font-size: 24rpx;
+	text-align: center;
+	line-height: 70rpx;
+}
+.hous3_4{
+	width: 122rpx;
+	height: 70rpx;
+	background: #8fccb2;
+	border-top-right-radius: 20rpx;
+	border-bottom-right-radius: 20rpx;
+	color: #000000;
+	font-size: 24rpx;
+	text-align: center;
+	line-height: 70rpx;
+}
 
 .room{
 	padding: 32rpx 32rpx;
@@ -379,4 +480,62 @@
 	color: #ffffff;
 	margin: 20rpx auto;
 	font-size: 28rpx;
+}
+
+.date1{
+	width: 40%;
+}
+.date2{
+	width: 40%;
+}
+.date3{
+	width: 20%;
+}
+.date4{
+	font-size: 28rpx;
+	color: #333333;
+}
+
+.pull-down{
+	position: fixed;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(0, 0, 0, .5);
+}
+.pull-down1{
+	position: absolute;
+	width: 100%;
+	height: 600rpx;
+	background: #fff;
+	bottom: 0;
+}
+.downName{
+	text-align: center;
+	padding: 20rpx 0;
+}
+.activeChoice{
+	text-align: center;
+	padding: 20rpx 0;
+	color: #0BBD71;
+}
+.downfgx{
+	width: 100%;
+	height: 1rpx;
+	background: #EBEBEB;
+}
+.downBtn{
+	display: flex;
+	justify-content: space-between;
+}
+.downBtn1{
+	padding: 15rpx 40rpx;
+	color: #a5a2a2;
+	font-size: 32rpx;
+}
+.downBtn2{
+	padding: 15rpx 40rpx;
+	color: #3F6FFF;
+	font-size: 32rpx;
 }

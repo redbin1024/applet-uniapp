@@ -26,9 +26,9 @@
 				<view class="title">
 					线索数据
 				</view>
-				<view class="inform2_1" bindtap="pullDown">
+				<view class="inform2_1" bindtap="cluEpullDown">
 					<view class="inform2_2">
-						本月
+						{{choicename}}
 					</view>
 					<image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
 				</view>
@@ -40,7 +40,7 @@
 					 </view>
 					 <view class="inform2_6">
 						 <view class="inform2_7">
-							 123
+							 {{leadStats.placements}}
 						 </view>
 						 <image src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png" mode="" style="width: 6rpx;height: 13rpx;"/>
 					 </view>
@@ -51,7 +51,7 @@
 					</view>
 					<view class="inform2_6">
 						<view class="inform2_7">
-							123
+							{{leadStats.leads}}
 						</view>
 						<image src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png" mode="" style="width: 6rpx;height: 13rpx;"/>
 					</view>
@@ -62,7 +62,7 @@
 					</view>
 					<view class="inform2_6">
 						<view class="inform2_7">
-							123
+							{{leadStats.validLeads}}
 						</view>
 						<image src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png" mode="" style="width: 6rpx;height: 13rpx;"/>
 					</view>
@@ -75,7 +75,7 @@
 					</view>
 					<view class="inform2_6">
 						<view class="inform2_7">
-							123
+							{{leadStats.arrivals}}
 						</view>
 						<image src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png" mode="" style="width: 6rpx;height: 13rpx;"/>
 					</view>
@@ -86,7 +86,7 @@
 				 </view>
 				 <view class="inform2_6">
 					 <view class="inform2_7">
-						 123
+						{{leadStats.deals}}
 					 </view>
 					 <image src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png" mode="" style="width: 6rpx;height: 13rpx;"/>
 				 </view>
@@ -97,7 +97,7 @@
 				 </view>
 				 <view class="inform2_6">
 					 <view class="inform2_7">
-						 123
+						{{leadStats.amount}}
 					 </view>
 					 <image src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png" mode="" style="width: 6rpx;height: 13rpx;"/>
 				 </view>
@@ -105,7 +105,7 @@
 			</view>
 		</view>
 		<view class="contentTab">
-			<view wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick">
+			<view wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick" data-intentleve="{{item.intentLeve}}">
 				<view class="{{currentIndex==index?'title-sel-selected':'title-sel-selecteds'}}" wx:if="{{index==0}}">
 					{{item.name}}
 					<view class="line-style" wx:if="{{currentIndex==0}}">
@@ -128,8 +128,8 @@
 				<view class="informIf_1">
 					筛选:
 				</view>
-				<view class="informIf_2">
-					负责人
+				<view class="informIf_2"  bindtap="pullDowns">
+					{{nickname}}
 				</view>
 				<image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
 			</view>
@@ -137,8 +137,8 @@
 				<view class="informIf_1">
 					筛选:
 				</view>
-				<view class="informIf_2">
-					本月
+				<view class="informIf_2" bindtap="pullDown">
+					{{timeCycle=='month'?'本月':timeCycle=='week'?'本周':'当天'}}
 				</view>
 				<image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
 			</view>
@@ -192,10 +192,10 @@
 							</view>
 						</view>
 						<view class="list3_4">
-							皖赣语
+							{{item.followerName}}
 						</view>
 					</view>
-					<view class="list3_1">
+					<!-- <view class="list3_1">
 						<view class="list3_2">
 							<image src="http://cdn.xiaodingdang1.com/2024/09/03/b5eebcde28f64602ad6f2c062c148543.png" mode="" style="width:30rpx;height:30rpx"/>
 							<view class="list3_3">
@@ -205,7 +205,7 @@
 						<view class="list3_4">
 							皖赣语
 						</view>
-					</view>
+					</view> -->
 				</view>
 				<view class="list4">
 					<view class="list3_1">
@@ -216,12 +216,12 @@
 							</view>
 						</view>
 						<view class="list3_5">
-							2022-01-26 15:58:12
+							{{item.createTime}}
 						</view>
 					</view>
 				</view>
 				<view class="list5">
-					<view class="list5_1" bindtap="popUpShow">
+					<view class="list5_1" bindtap="popUpShow" data-item="{{item}}">
 						查看客户备注
 					</view>
 				</view>
@@ -242,7 +242,7 @@
 				客户姓名:
 			 </view>
 			 <view class="popList2">
-				 小李
+				 {{itemData.name}}
 			 </view>
 		 </view>
 		 <view class="popList">
@@ -250,7 +250,7 @@
 				联系方式:
 			</view>
 			<view class="popList2">
-				13585465124
+				{{itemData.tel}}
 			</view>
 		</view>
 		<view class="popList">
@@ -258,7 +258,7 @@
 				线索来源:
 			</view>
 			<view class="popList2">
-				小红书
+				{{itemData.source}}
 			</view>
 		</view>
 		<view class="popList">
@@ -266,7 +266,7 @@
 				负责人:
 			</view>
 			<view class="popList2">
-				小李
+				{{itemData.followerName}}
 			</view>
 		</view>
 		<view class="popList">
@@ -274,7 +274,7 @@
 				预产期:
 			</view>
 			<view class="popList2">
-				2024年2月12日
+				{{itemData.dueDate}}
 			</view>
 		</view>
 		<view class="popList">
@@ -282,7 +282,7 @@
 				意向度:
 			</view>
 			<view class="popList2">
-				高意向
+				{{itemData.intentLeve}}
 			</view>
 		</view>
 		<view class="confirmBtn">
@@ -302,8 +302,52 @@
 		</view>
 		<view class="downfgx">
 		</view>
-		 <view wx:for="{{downList}}" wx:key="index">
-			 <view class="downName">
+		 <view wx:for="{{downList}}" wx:key="index" catchtap="choice" data-timecycle="{{item.timeCycle}}" data-index="{{index}}">
+			 <view class="{{choiceIndex==index?'activeChoice':'downName'}}">
+				 {{item.name}}
+			 </view>
+			 <view class="downfgx">
+			 </view>
+		 </view>
+	</view>
+</view>
+<view class="pull-down" wx:if="{{pullDownShows}}" bindtap="pullDowns">
+	<view class="pull-down1" >
+		<view class="downBtn">
+			<view class="downBtn1" catchtap="pullDowns">
+				取消
+			</view>
+			<view class="downBtn2" catchtap="confirms">
+				确定
+			</view>
+		</view>
+		<view class="downfgx">
+		</view>
+		 <view wx:for="{{userPage}}" wx:key="index" catchtap="choices" data-userid="{{item.userId}}" data-index="{{index}}" data-name="{{item.nickname}}">
+			 <view class="{{choiceIndex==index?'activeChoice':'downName'}}">
+				 {{item.nickname}}
+			 </view>
+			 <view class="downfgx">
+			 </view>
+		 </view>
+	</view>
+</view>
+
+
+<view class="pull-down" wx:if="{{cluEpullDownShow}}" bindtap="cluEpullDown">
+	<view class="pull-down1" >
+		<view class="downBtn">
+			<view class="downBtn1" catchtap="cluEpullDown">
+				取消
+			</view>
+			<view class="downBtn2" catchtap="cluEconfirm">
+				确定
+			</view>
+		</view>
+		<view class="downfgx">
+		</view>
+		 <view wx:for="{{cloeList}}" wx:key="index" catchtap="cluEchoice" data-index="{{index}}" data-choicename="{{item.name}}">
+			 <view class="{{choiceIndex==index?'activeChoice':'downName'}}">
 				 {{item.name}}
 			 </view>
 			 <view class="downfgx">
