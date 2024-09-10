@@ -337,10 +337,11 @@
 }
 .discuss5_2 {
 	margin-left: 4rpx;
+	color: #AAAAAA;
 }
 
 .discuss5Active_2 {
-	color: #FE5B86;
+	color: #AAAAAA;
 	font-size: 24rpx;
 	margin-left: 4rpx;
 }

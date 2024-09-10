@@ -11,6 +11,7 @@ Page({
 	 * 页面的初始数据
 	 */
 	data: {
+		customerPage:[],
     notLogShow:false,
 		latitude: '',
 		longitude: '',
@@ -117,6 +118,7 @@ Page({
 			this.mealList()//查询月子餐列表 主页月子餐
 			this.homeBrand()//查询会所品牌介绍
 			this.featuredList()//精选朋友圈动态列表
+			this.customerPage()
 
 			// this.navTenant();
 		}
@@ -925,5 +927,26 @@ Page({
 				});
 			}
 		});
-	}
+	},
+	customerPage() {// 宝妈种草
+		let left = this
+		let data = {
+			pageSize: 3,
+			pageNum:1,
+			type:'USER'
+		}
+		axios.get(api.customerPage, data).then(res => {
+			if (res.data.code == 200) {
+				left.setData({
+					customerPage: res.data.rows,
+				})
+			} else {
+				wx.showToast({
+					title: res.data.msg,
+					icon: 'none',
+					duration: 2000//持续的时间
+				})
+			}
+		})
+	},
 })

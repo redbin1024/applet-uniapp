@@ -327,4 +327,14 @@ Page({
   })
   
   },
+  unfold(){
+    this.setData({
+      unfoldShow:!this.data.unfoldShow
+    })
+  },
+  unfold1(){
+    this.setData({
+      unfoldShow:!this.data.unfoldShow
+    })
+  },
 })
