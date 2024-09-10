@@ -17,7 +17,7 @@ Page({
     dayIndex:0,
     userPageList:[],
     types:'',
-    pageSize:10,
+    pageSize:4,
     pageNum:1,
   },
 
@@ -198,7 +198,7 @@ Page({
          if(res.data.code==200){
       let data=res.data.rows
       if (data!=null) {
-		  let types =data!=null?data.length == 10 ? 1 : 2:'';
+		  let types =data!=null?data.length ==4 ? 1 : 2:'';
 		  let dtnow;
 		  if (left.data.pageNum == 1) {
 			dtnow = []

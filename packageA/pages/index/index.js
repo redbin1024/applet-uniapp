@@ -109,6 +109,7 @@ Page({
 		// app.globalData.tenantId = query.tenantId
 
 		app.callback = res => {
+			this.customerPage()
 			this.clubHome()//查询会所主页信息
 			this.hotList()// 热门话题列表
 			this.communityRecord()//查询宝妈社区动态列表
@@ -118,7 +119,6 @@ Page({
 			this.mealList()//查询月子餐列表 主页月子餐
 			this.homeBrand()//查询会所品牌介绍
 			this.featuredList()//精选朋友圈动态列表
-			this.customerPage()
 
 			// this.navTenant();
 		}

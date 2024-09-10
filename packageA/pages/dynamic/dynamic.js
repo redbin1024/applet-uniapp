@@ -17,7 +17,7 @@ Page({
     inputMessage:'',//评论的value
     showInput:false,
 	types:'',
-    pageSize:10,
+    pageSize:4,
     pageNum:1,
     bottomHeight:0 ,//定义comment容器与page容器下边界之间的距离
     content:'',
@@ -184,7 +184,7 @@ Page({
 		axios.get(api.postPage,data).then(res => {
 				if(res.data.code==200){
 		  let data=res.data.rows
-		  let types =data.length == 10 ? 1 : 2;
+		  let types =data.length == 4 ? 1 : 2;
 		  let dtnow;
 		  if (left.data.pageNum == 1) {
 			dtnow = []
