@@ -48,8 +48,8 @@
 	</view>
 
 <view class="list">
-	<view class="{{item.type=='STAFF'?'list1':item.type=='USER'?'lists1':''}}" wx:for="{{userPageList}}" wx:key="index">
-		<image src="{{item.type=='STAFF'?'http://cdn.xiaodingdang1.com/2024/09/10/46e23541c4874de192e4bf1f06e17dd4.png':item.type=='USER'?'http://cdn.xiaodingdang1.com/2024/09/10/514b6ca44d7a4f30a4a680c3043486fa.png':''}}" mode="" class="titleImg"/>
+	<view class="{{item.type=='USER'?'list1':item.type=='STAFF'?'lists1':''}}" wx:for="{{userPageList}}" wx:key="index">
+		<image src="{{item.type=='USER'?'http://cdn.xiaodingdang1.com/2024/09/10/46e23541c4874de192e4bf1f06e17dd4.png':item.type=='STAFF'?'http://cdn.xiaodingdang1.com/2024/09/10/514b6ca44d7a4f30a4a680c3043486fa.png':''}}" mode="" class="titleImg"/>
 		<view class="list2">
 			<image src="{{item.avatar}}" mode="" style="width: 80rpx;height: 80rpx;border-radius: 100rpx;"/>
 			<view class="list2_1">
@@ -57,7 +57,7 @@
 					<view class="list2_3">
 						{{item.nickname}}
 					</view>
-					<view class="{{item.type=='STAFF'?'list2_4':item.type=='USER'?'lists2_4':''}}">
+					<view class="{{item.type=='USER'?'list2_4':item.type=='STAFF'?'lists2_4':''}}">
 						{{item.staffPost}}
 					</view>
 				</view>
@@ -66,15 +66,15 @@
 				</view>
 			</view>
 		</view>
-		<view class="{{item.type=='STAFF'?'titleImg1':item.type=='USER'?'titleImgs1':''}}">
+		<view class="{{item.type=='USER'?'titleImg1':item.type=='STAFF'?'titleImgs1':''}}">
 			  入住第{{item.liveDays}}天
 		</view>
-		<view class="labelList" wx:if="{{item.type=='STAFF'}}">
+		<view class="labelList" wx:if="{{item.type=='USER'}}">
 			<view class="labelList1" wx:for='{{item.staffInfo.staffTags}}' wx:key="index">
 				{{item}}
 			</view>
 		</view>
-		<view class="labelLists" wx:if="{{item.type=='USER'}}">
+		<view class="labelLists" wx:if="{{item.type=='STAFF'}}">
 			<view class="labelLists_1">
 				<view class="labelLists_2">
 					服务年限：

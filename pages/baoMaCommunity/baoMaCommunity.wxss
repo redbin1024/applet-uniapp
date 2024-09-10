@@ -183,11 +183,12 @@
 }
 .labelList{
 	display: flex;
+	margin-top: 30rpx;
 }
 .labelLists{
 	display: flex;
 	align-items: center;
-	margin-top: 10rpx;
+	margin-top: 30rpx;
 }
 .labelLists_1{
 	display: flex;

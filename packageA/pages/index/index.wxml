@@ -224,7 +224,7 @@
 											src="http://cdn.xiaodingdang1.com/2024/09/10/452e1bedcfda405b9211fa234ebb7387.png"
 											mode="" style="width: 28rpx;height: 24rpx;" />
 										<view class="hotTopic2_1">
-											{{dayItem.nodeName}}
+											{{dayItem.content}}
 										</view>
 									</view>
 									<view class="hotTopic3">
