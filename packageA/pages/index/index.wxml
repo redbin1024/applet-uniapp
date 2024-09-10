@@ -174,7 +174,8 @@
 				<swiper class="swipper2" current="{{currentTab}}" indicator-dots="{{indicatorDots}}"
 					indicator-color="#cccccc" indicator-active-color="#FE5B86" bindchange="switchTab">
 					<swiper-item>
-						<view class="headContent" bindtap="sumBindTap" data-type="20">
+						<!-- <view class="headContent" bindtap="sumBindTap" data-type="20"> -->
+							<view class="headContent">
 							<view class="headContent1">
 								<view>
 									宝妈种草
