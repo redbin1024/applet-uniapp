@@ -319,7 +319,7 @@ color: #646A73;
   font-size: 24rpx;
   color: #1456f0;
   padding: 8rpx 18rpx;
-  margin-right: 20rpx;
+  /* margin-right: 20rpx; */
 }
 
 .not-reminded {
