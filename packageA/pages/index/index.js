@@ -11,6 +11,7 @@ Page({
 	 * 页面的初始数据
 	 */
 	data: {
+		customerPage:[],
     notLogShow:false,
 		latitude: '',
 		longitude: '',
@@ -117,6 +118,7 @@ Page({
 			this.mealList()//查询月子餐列表 主页月子餐
 			this.homeBrand()//查询会所品牌介绍
 			this.featuredList()//精选朋友圈动态列表
+			this.customerPage()
 
 			// this.navTenant();
 		}
@@ -467,12 +469,10 @@ Page({
 				url: '/pages/newMobileMatronList/newMobileMatronList',
 			})
 		} else if (type == 7) {//宝妈社区更多
-			// wx.navigateTo({
-			// 	url: '/packageA/pages/motherSpeak/motherSpeak',
-			// })
 			wx.navigateTo({
-				url: '/pages/seeding/seeding',
+				url: '/packageA/pages/motherSpeak/motherSpeak',
 			})
+	
 		} else if (type == 8) {//热门话题
 			wx.navigateTo({
 				url: '/pages/topic/topic',
@@ -524,6 +524,10 @@ Page({
 		}else if (type == 19) {//宝宝请帖
 			wx.navigateTo({
 				url: '/pages/invitation/invitation',
+			})
+		}else if(type==20){
+			wx.navigateTo({
+				url: '/pages/seeding/seeding',
 			})
 		}
 
@@ -925,5 +929,26 @@ Page({
 				});
 			}
 		});
-	}
+	},
+	customerPage() {// 宝妈种草
+		let left = this
+		let data = {
+			pageSize: 3,
+			pageNum:1,
+			type:'USER'
+		}
+		axios.get(api.customerPage, data).then(res => {
+			if (res.data.code == 200) {
+				left.setData({
+					customerPage: res.data.rows,
+				})
+			} else {
+				wx.showToast({
+					title: res.data.msg,
+					icon: 'none',
+					duration: 2000//持续的时间
+				})
+			}
+		})
+	},
 })

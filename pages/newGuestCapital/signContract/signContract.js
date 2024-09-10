@@ -26,7 +26,7 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+    this.getList()
   },
 
   /**
@@ -118,7 +118,7 @@ Page({
     }
     axios.get(api.contractList,data).then(res => {
       if(res.data.code==200){
-        let data=res.data.rows
+        let data=res.data.data
         let types =data.length == 10 ? 1 : 2;
         let dtnow;
         if (left.data.pageNum == 1) {

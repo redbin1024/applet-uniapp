@@ -1,4 +1,4 @@
-<navigation background="{{bgColor}}" title='客资跟踪' isSowArrow="{{true}}"></navigation>
+<navigation background="{{bgColor}}" title='宝妈社区' isSowArrow="{{false}}"></navigation>
 <view class="main">
 	<view class="mainss">
 		<view class="tabs">
@@ -17,24 +17,31 @@
 					<view class="{{tabindex==-1?'activeTab':'tabList1'}}" bindtap="all">
 						全部
 					</view>
-					<view wx:for="{{dayList[dayIndex].stepList}}" wx:key="index" wx:if="{{index<=8}}" class="{{tabindex==index?'activeTab':'tabList1'}}" bindtap="tab" data-index="{{index}}" data-tasknodeid="{{item.taskNodeId}}">
+					<view wx:for="{{dayList[dayIndex].stepList}}" wx:key="index" wx:if="{{index<=8&&unfoldShow}}" class="{{tabindex==index?'activeTab':'tabList1'}}" bindtap="tab" data-index="{{index}}" data-tasknodeid="{{item.taskNodeId}}">
 								<image src="http://cdn.xiaodingdang1.com/2024/08/26/14347f63255245709eac8a7e157edf6b.png" mode="" wx:if="{{item.isFeatured&&tabindex!=index}}" style="width: 28rpx;height: 28rpx;"/>
 								<image src="http://cdn.xiaodingdang1.com/2024/08/26/d3ef6493b4f2461bbe3a58233ce2126e.png" mode="" wx:if="{{item.isFeatured&&tabindex==index}}" style="width: 28rpx;height: 28rpx;"/>
 						<view class="refined">
 							{{item.nodeName}}
 						</view>
 					</view>
-					<view class="unfolds" wx:if="{{dayList[dayIndex].stepList.length>8&&unfoldShow}}">
+					<view wx:for="{{dayList[dayIndex].stepList}}" wx:key="index" wx:if="{{!unfoldShow}}" class="{{tabindex==index?'activeTab':'tabList1'}}" bindtap="tab" data-index="{{index}}" data-tasknodeid="{{item.taskNodeId}}">
+						<image src="http://cdn.xiaodingdang1.com/2024/08/26/14347f63255245709eac8a7e157edf6b.png" mode="" wx:if="{{item.isFeatured&&tabindex!=index}}" style="width: 28rpx;height: 28rpx;"/>
+						<image src="http://cdn.xiaodingdang1.com/2024/08/26/d3ef6493b4f2461bbe3a58233ce2126e.png" mode="" wx:if="{{item.isFeatured&&tabindex==index}}" style="width: 28rpx;height: 28rpx;"/>
+				<view class="refined">
+					{{item.nodeName}}
+				</view>
+			</view>
+					<view class="unfolds" wx:if="{{dayList[dayIndex].stepList.length>8&&unfoldShow}}" bindtap="unfold">
 						<view class="unfold">
 							展开
 					</view>
 					<image src="http://cdn.xiaodingdang1.com/2024/09/10/53b40a88319e4f948a74727411173a95.png" mode="" style="width: 20rpx;height: 15rpx;"/>
 					</view>
-					<view class="unfolds" wx:if="{{dayList[dayIndex].stepList.length>8&&!unfoldShow}}">
+					<view class="unfolds" wx:if="{{dayList[dayIndex].stepList.length>8&&!unfoldShow}}" bindtap="unfold1">
 						<view class="unfold">
 							收起
 					</view>
-					<image src="http://cdn.xiaodingdang1.com/2024/09/10/53b40a88319e4f948a74727411173a95.png" mode="" style="width: 20rpx;height: 15rpx;"/>
+					<image src="http://cdn.xiaodingdang1.com/2024/09/10/9b303c8709a64d93bc477fcab56c0b91.png" mode="" style="width: 20rpx;height: 15rpx;"/>
 					</view>
 				</view>
 		</view>

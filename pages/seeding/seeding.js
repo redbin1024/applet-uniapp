@@ -1,10 +1,16 @@
 // pages/seeding/seeding.js
+const axios = require('../../../utils/request.js').default;
+const api = require('../../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
+    myPageList:[],
+    types:'',
+    pageSize:10,
+    pageNum:1,
     listData:[1,2,3,4,5],
 		indicatorDots: true,
 		autoplay: true,
@@ -69,7 +75,12 @@ Page({
    * 页面上拉触底事件的处理函数
    */
   onReachBottom() {
-
+    if(this.data.types==1){
+      this.setData({
+        pageNum: this.data.pageNum + 1,
+      })
+      this.getList()
+      }
   },
 
   /**
@@ -77,5 +88,39 @@ Page({
    */
   onShareAppMessage() {
 
-  }
+  },
+  getList(){
+    wx.showLoading({
+      title: '加载中',
+      })
+    let left=this
+    let data={
+      pageSize:left.data.pageSize,
+      pageNum:left.data.pageNum,
+      userId:left.data.userId
+    }
+    axios.get(api.feedPostUserPage,data).then(res => {
+      if(res.data.code==200){
+        let data=res.data.data
+        let types =data.length == 10 ? 1 : 2;
+        let dtnow;
+        if (left.data.pageNum == 1) {
+        dtnow = []
+        } else {
+        dtnow = left.data.myPageList
+        }
+            left.setData({
+              myPageList:dtnow.concat(data),
+        types:types
+            })
+            wx.hideLoading()
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
 })

@@ -174,7 +174,7 @@
 				<swiper class="swipper2" current="{{currentTab}}" indicator-dots="{{indicatorDots}}"
 					indicator-color="#cccccc" indicator-active-color="#FE5B86" bindchange="switchTab">
 					<swiper-item>
-						<view class="headContent" bindtap="sumBindTap" data-type="7">
+						<view class="headContent" bindtap="sumBindTap" data-type="20">
 							<view class="headContent1">
 								<view>
 									宝妈种草
@@ -214,9 +214,9 @@
 							</view>
 						</view> -->
 						<view class="swiperItem">
-							<view class="hotTopic" wx:for="{{hotList}}" wx:key="index" wx:for-item="dayItem"
+							<view class="hotTopic" wx:for="{{customerPage}}" wx:key="index" wx:for-item="dayItem"
 							bindtap="sumBindTap" data-type="7" data-topicId="{{dayItem.topicId}}">
-								<image src="{{dayItem.topicPhotos[0]}}" mode=""
+								<image src="{{dayItem.contentPhotos[0]}}" mode=""
 									style="width:27%;height:100%;border-radius: 10rpx;" />
 								<view class="hotTopic1">
 									<view class="hotTopic2">
@@ -224,23 +224,23 @@
 											src="http://cdn.xiaodingdang1.com/2024/09/10/452e1bedcfda405b9211fa234ebb7387.png"
 											mode="" style="width: 28rpx;height: 24rpx;" />
 										<view class="hotTopic2_1">
-											{{dayItem.topicName}}
+											{{dayItem.nodeName}}
 										</view>
 									</view>
 									<view class="hotTopic3">
-										<text class="hotTopic3_1">简介：</text> <text
-											class="hotTopic3_2">{{dayItem.topicDescription}}</text>
+									 <text
+											class="hotTopic3_2">{{dayItem.content}}</text>
 									</view>
 									<view class="hotTopic4">
 										<view>
-											<image wx:for="{{dayItem.userList}}" wx:key="index"
-												src="{{item.avatar}}" class="topic1Text3topic1Text3"
+											<image
+												src="{{dayItem.avatar}}" class="topic1Text3topic1Text3"
 												></image>
 										</view>
 										<!-- <view class="avatar-list-stacked">
 								<text wx:for="{{dayItem.userList}}" wx:key="index" class="avatar" style="background: url({{item.avatar}}) center center;background-repeat:no-repeat;background-size: cover; background-position:0px 0px;  "></text>
 							</view> -->
-										<view class="topic1Text3_1"> Ella发布</view>
+										<view class="topic1Text3_1"> {{dayItem.nickname}}</view>
 									</view>
 								</view>
 							</view>
