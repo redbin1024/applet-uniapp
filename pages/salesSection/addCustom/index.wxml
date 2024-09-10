@@ -1,10 +1,10 @@
 <navigation background="{{'#fff'}}" title='新增客户' isSowArrow="{{true}}"></navigation>
-<view class="main">
+<view class="main" style="position: {{isMore?'fixed':''}};">
     <form bindsubmit="formSubmit" catchreset="formReset">
         <view class="form_group">
             <view class="form_label">客户姓名</view>
             <view class="form_input">
-                <input class="weui-input" name="name" value="{{name}}"  placeholder="请输入客户姓名" />
+                <input class="weui-input" name="name" value="{{name}}" placeholder="请输入客户姓名" />
             </view>
 
         </view>
@@ -14,14 +14,14 @@
                 <view class="form_label">联系方式</view>
             </view>
             <view class="input_list">
-            <view class="form_input" >
-                <input class="weui-input" name="tel" value="{{tel}}"  placeholder="请输入手机号" />
+                <view class="form_input">
+                    <input class="weui-input" name="tel" value="{{tel}}" placeholder="请输入手机号" />
+                </view>
+                <span>或</span>
+                <view class="form_input ">
+                    <input class="weui-input" name="wechat" value="{{wechat}}" placeholder="请输入微信号" />
+                </view>
             </view>
-            <span>或</span>
-            <view class="form_input " >             
-                <input class="weui-input" name="wechat" value="{{wechat}}"  placeholder="请输入微信号" />
-            </view>
-        </view>
 
 
 
@@ -32,7 +32,7 @@
                 <view class="form_label">线索来源</view>
             </view>
             <view class="form_input">
-                <input class="weui-input" name="source"  value="{{source}}" placeholder="请输入线索来源" />
+                <input class="weui-input" name="source" value="{{source}}" placeholder="请输入线索来源" />
             </view>
 
         </view>
@@ -73,18 +73,21 @@
         <view class="form_group">
             <view class="form_label">写跟进</view>
             <view class="form_input" style="padding: 26rpx 0;background: transparent;">
-                <textarea maxlength="150" style="height: 200rpx;" value="{{followUpLog}}" name="{{followUpLog}}" placeholder="请填写跟进..." />
+                <textarea maxlength="150" style="height: 200rpx;" value="{{followUpLog}}" name="{{followUpLog}}"
+                    placeholder="请填写跟进..." />
             </view>
 
         </view>
         <view class="form_group" style="background: transparent;">
             <view class="form_label">客户标签</view>
-            <view class="form_input" style="padding:0;flex-wrap: wrap;background:transparent" wx:if="{{labelList.length>1}}">
+            <view class="form_input" style="padding:0;flex-wrap: wrap;background:transparent"
+                wx:if="{{labelList.length>1}}">
                 <view class="label_content" style="height: {{isExpant?'170rpx':'auto'}}">
-                    <view class="label_tips {{activeLabel==item.id?'active_label':''}} " wx:for="{{ labelList }}" wx:key="id" data-item="{{item}}"  bindtap="onClickLabel">{{item.tagName}}
+                    <view class="label_tips {{activeLabel==item.id?'active_label':''}} " wx:for="{{ labelList }}"
+                        wx:key="id" data-item="{{item}}" bindtap="onClickLabel">{{item.tagName}}
                     </view>
                 </view>
-                <view class="expand" bindtap="onClickEx" data-id="{{isExpant}}" >
+                <view class="expand" bindtap="onClickEx" data-id="{{isExpant}}">
                     <p>{{isExpant?'展开':'收回'}}</p>
                     <image src="http://cdn.xiaodingdang1.com/2024/09/04/7f6802ec5f9f440a913049c0fe180941.png"></image>
                 </view>
@@ -110,7 +113,7 @@
         <view class="form_group">
             <view class="form_label">年龄</view>
             <view class="form_input">
-                <input class="weui-input"  value="{{age}}" name="{{age}}" placeholder="请输入年龄" />
+                <input class="weui-input" value="{{age}}" name="{{age}}" placeholder="请输入年龄" />
             </view>
 
         </view>
@@ -134,7 +137,7 @@
         <view class="form_group">
             <view class="form_label">地址</view>
             <view class="form_input">
-                <input class="weui-input" name="address" value="{{address}}"  placeholder="请输入地址" />
+                <input class="weui-input" name="address" value="{{address}}" placeholder="请输入地址" />
             </view>
 
         </view>
@@ -170,8 +173,13 @@
             </view>
 
         </view> -->
+        <view class="moreMessage" wx:if="{{isMore}}" bindtap="onClickMore">
+            <p>填写更多信息</p>
+            <image src="http://cdn.xiaodingdang1.com/2024/09/10/9cf1856d7e6d4a729e06cec9bebd7050.png"></image>
+        </view>
         <view class="btn-area">
             <button class="btn_class" formType="submit">确定</button>
-          </view>
+        </view>
+
     </form>
 </view>

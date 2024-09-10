@@ -10,6 +10,7 @@ Page({
     momdate: "",
     intentionList: ["高意向", "中意向", "低意向"],
     intentionIndex: 4,
+    isMore: true,
     labelList: [
       "价格不透明",
       "价格不透明",
@@ -94,6 +95,11 @@ Page({
   pickerShow() {
     this.setData({
       pickerHidden: false,
+    });
+  },
+  onClickMore() {
+    this.setData({
+      isMore: false,
     });
   },
 
