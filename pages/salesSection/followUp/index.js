@@ -209,7 +209,7 @@ Page({
   onClickLabel(e) {
     let item = e.currentTarget.dataset.item;
     this.setData({
-      listIndex: item.index,
+      listIndex: e.currentTarget.dataset.index,
       listId: item.id,
     });
   },

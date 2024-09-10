@@ -9,9 +9,12 @@ Page({
     list: [1, 2, 3, 4],
     customerId: 0,
     deatil: {},
-    capsuleTop: '', 
-    capsuleHeight: '', 
+    capsuleTop: "",
+    capsuleHeight: "",
     navbarHeight: "",
+    isExpant: true,
+    followList: [],
+    recoverList: [], //截取
   },
 
   /**
@@ -21,9 +24,22 @@ Page({
     this.setData({
       customerId: options.id,
     });
-    this.getDetail({ customerId:options.id });
+    this.getDetail({ customerId: options.id });
   },
-
+  onClickEx() {
+    this.setData({
+      isExpant: !this.data.isExpant,
+    });
+    if (this.data.isExpant) {
+      this.setData({
+        "deatil.followUpLogs": this.data.recoverList,
+      });
+    } else {
+      this.setData({
+        "deatil.followUpLogs": this.data.followList,
+      });
+    }
+  },
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
@@ -34,10 +50,14 @@ Page({
    */
   onShow() {
     this.setData({
-      capsuleTop: App.globalData.capsule.top, 
-      capsuleHeight: App.globalData.capsule.height, 
-      navbarHeight: (App.globalData.capsule.top - App.globalData.system.statusBarHeight) * 2 + App.globalData.capsule.height + App.globalData.system.statusBarHeight, 
-    })
+      capsuleTop: App.globalData.capsule.top,
+      capsuleHeight: App.globalData.capsule.height,
+      navbarHeight:
+        (App.globalData.capsule.top - App.globalData.system.statusBarHeight) *
+          2 +
+        App.globalData.capsule.height +
+        App.globalData.system.statusBarHeight,
+    });
   },
 
   /**
@@ -65,15 +85,15 @@ Page({
    */
   onShareAppMessage() {},
   onJump(e) {
-    let data = e.currentTarget.dataset
+    let data = e.currentTarget.dataset;
     let id = e.currentTarget.dataset.id;
     if (data.index == 1) {
       wx.navigateTo({
-        url: "/pages/salesSection/signing/index?customerId="+id,
+        url: "/pages/salesSection/signing/index?customerId=" + id,
       });
     } else {
       wx.navigateTo({
-        url: "/pages/salesSection/editCustom/index?id="+id,
+        url: "/pages/salesSection/editCustom/index?id=" + id,
       });
     }
   },
@@ -82,6 +102,9 @@ Page({
       if (res.data.code == 200) {
         this.setData({
           deatil: res.data.data,
+          followList: res.data.data.followUpLogs,
+          "deatil.followUpLogs": res.data.data.followUpLogs.slice(0, 1),
+          recoverList: res.data.data.followUpLogs.slice(0, 1),
         });
       }
     });

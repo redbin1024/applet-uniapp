@@ -37,6 +37,7 @@
           wx:for="{{ labelList }}"
           wx:key="index"
           data-item="{{ item }}"
+          data-index="{{index}}"
           class="{{ listId == item.id ? 'list list_active' : 'list' }}"
           bindtap="onClickLabel"
         >

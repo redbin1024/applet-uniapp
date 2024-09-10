@@ -67,9 +67,9 @@
 			 {{item.notes}}
 		</view>
 	</view>
-	<view class="unfold" wx:if="{{deatil.followUpLogs.length>0}}">
+	<view class="unfold"  bindtap="onClickEx">
 		<view class="unfold1">
-			展开
+			{{isExpant?'展开':'收回'}}
 		</view>
 		<image src="http://cdn.xiaodingdang1.com/2024/09/04/57905075dca143319f6b2e6dbf3f7b70.png" mode=""
 			style="width: 22rpx;height: 14rpx;" />
