@@ -22,19 +22,7 @@
         </view>
       </view>
     </view>
-    <view class="label_top">
-      <view class="header">
-        <view class="label"> 写跟进 </view>
-      </view>
-      <view style="padding: 26rpx 0">
-        <textarea
-          maxlength="150"
-          name="follow"
-          style="height: 200rpx"
-          placeholder="请填写跟进..."
-        />
-      </view>
-    </view>
+   
     <view class="label_top">
       <view class="header">
         <span class="icon">*</span>
@@ -62,7 +50,19 @@
         ></image>
       </view>
     </view>
-
+    <view class="label_top">
+      <view class="header">
+        <view class="label"> 写跟进 </view>
+      </view>
+      <view style="padding: 26rpx 0">
+        <textarea
+          maxlength="150"
+          name="follow"
+          style="height: 200rpx"
+          placeholder="请填写跟进..."
+        />
+      </view>
+    </view>
     <view class="label_top">
       <view class="header">
         <view class="label"> 跟进历史 </view>

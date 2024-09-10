@@ -1,530 +1,564 @@
-
-page{
-	background: -ms-linear-gradient(top, #C6D8FA 10%, #F3F3F4 100%);
+page {
+  /* background: -ms-linear-gradient(top, #c6d8fa 10%, #f3f3f4 100%); */
+  background-color: #F3F4F8;
 }
 .main {
-	z-index: 999;
-	/* background: -webkit-gradient(linear, left top, left bottom, color-stop(10%, #C6D8FA), color-stop(100%, #F3F3F4)); */
-	/* background: -webkit-linear-gradient(top, #C6D8FA 10%, #F3F3F4 100%); */
-	/* background: -o-linear-gradient(top, #C6D8FA 10%, #F3F3F4 100%);
+  z-index: 999;
+  /* background: -webkit-gradient(linear, left top, left bottom, color-stop(10%, #C6D8FA), color-stop(100%, #F3F3F4)); */
+  /* background: -webkit-linear-gradient(top, #C6D8FA 10%, #F3F3F4 100%); */
+  /* background: -o-linear-gradient(top, #C6D8FA 10%, #F3F3F4 100%);
 	background: -ms-linear-gradient(top, #C6D8FA 10%, #F3F3F4 100%); */
-	background: -ms-linear-gradient(top, #C6D8FA 10%, #F3F3F4 100%);
+  background: -ms-linear-gradient(top, #c6d8fa 10%, #f3f3f4 100%);
 }
 
 .mains {
-	background: url(http://cdn.xiaodingdang1.com/2024/09/02/35a90af25a8e4896bc756453e0d58314.png) no-repeat;
-	background-size: 100% auto;
-	/* padding: 180rpx 32rpx 0 32rpx; */
-	height: 544rpx;
+  background: url(http://cdn.xiaodingdang1.com/2024/09/02/35a90af25a8e4896bc756453e0d58314.png)
+    no-repeat;
+  background-size: 100% auto;
+  /* padding: 180rpx 32rpx 0 32rpx; */
+  height: 544rpx;
 }
 
 .main .header_img {
-	width: 686rpx;
-	height: 340rpx;
-	position: absolute;
-	z-index: 100;
-	left: 0;
-	right: 0;
-	margin: auto;
-	top: 182rpx;
-	z-index: 1;
+  width: 686rpx;
+  height: 340rpx;
+  position: absolute;
+  z-index: 100;
+  left: 0;
+  right: 0;
+  margin: auto;
+  top: 182rpx;
+  z-index: 1;
 }
 
 .content {
-
-	position: absolute;
-	top: 560rpx;
-	/* width: 100vw; */
-	left: 0;
-	padding-left: 32rpx;
-	padding-right: 32rpx;
-	width: 90%;
+  position: absolute;
+  top: 560rpx;
+  /* width: 100vw; */
+  left: 0;
+  padding-left: 32rpx;
+  padding-right: 32rpx;
+  width: 90%;
 }
 
 .clue_content_list {
-	margin-bottom: 250rpx;
+  margin-bottom: 250rpx;
 }
 
 .title {
-	font-family: PingFang SC, PingFang SC;
-	font-weight: 500;
-	font-size: 32rpx;
-	color: #333333;
-	line-height: 38rpx;
+  font-family: PingFang SC, PingFang SC;
+  font-weight: 500;
+  font-size: 32rpx;
+  color: #333333;
+  line-height: 38rpx;
+  background-color: #fff;
+  width: 100%;
+  display: block;
+  padding: 24rpx;
+  box-sizing: border-box;
+  border-top-left-radius: 20rpx;
+  border-top-right-radius: 20rpx;
 }
 
 .intention {
-	display: flex;
-	margin-top: 20rpx;
-	flex-wrap: wrap;
+  display: flex;
+  padding-top: 20rpx;
+  flex-wrap: wrap;
+  background-color: #fff;
+  padding: 24rpx;
+  box-sizing: border-box;
+  border-bottom-left-radius: 20rpx;
+  border-bottom-right-radius: 20rpx;
 }
 
 .intention image {
-	width: 8rpx;
-	height: 10rpx;
-	object-fit: cover;
-	vertical-align: middle;
+  width: 8rpx;
+  height: 10rpx;
+  object-fit: cover;
+  vertical-align: middle;
 }
 
 .list {
-	width: 30%;
+  width: 30%;
 }
 
 .problemtitle {
-	width: 100%;
-	font-family: PingFang SC, PingFang SC;
-	font-weight: 500;
-	font-size: 32rpx;
-	color: #333333;
-	line-height: 38rpx;
-	margin-bottom: 16rpx;
-	margin-top: 40rpx;
+  width: 100%;
+  font-family: PingFang SC, PingFang SC;
+  font-weight: 500;
+  font-size: 32rpx;
+  color: #333333;
+  line-height: 38rpx;
+  margin-bottom: 16rpx;
+  margin-top: 40rpx;
 }
 
 .list_title {
-	font-family: PingFang SC, PingFang SC;
-	font-weight: 400;
-	font-size: 28rpx;
-	color: #333333;
-	line-height: 33rpx;
-	text-align: left;
+  font-family: PingFang SC, PingFang SC;
+  font-weight: 400;
+  font-size: 28rpx;
+  color: #333333;
+  line-height: 33rpx;
+  text-align: left;
 }
 
 .list_item .list .number {
-	font-family: D-DIN-DIN, D-DIN-DIN;
-	font-weight: bold;
-	font-size: 32rpx;
-	color: #F84343;
-	line-height: 38rpx;
-	margin-top: 8rpx;
-	margin-right: 8rpx;
+  font-family: D-DIN-DIN, D-DIN-DIN;
+  font-weight: bold;
+  font-size: 32rpx;
+  color: #f84343;
+  line-height: 38rpx;
+  margin-top: 8rpx;
+  margin-right: 8rpx;
 }
 
 .list_item {
-	width: 100%;
-	display: flex;
-	flex-wrap: wrap;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
 }
 
 .problemList {
-	width: 28%;
+  width: 28%;
 }
 
 .list_item .problemList:nth-child(2),
 .list_item .problemList:nth-child(3) {
-	width: 18%;
+  width: 18%;
 }
 
 .problem_ti {
-	font-family: PingFang SC, PingFang SC;
-	font-weight: 400;
-	font-size: 24rpx;
-	color: #777777;
-	line-height: 28rpx;
+  font-family: PingFang SC, PingFang SC;
+  font-weight: 400;
+  font-size: 24rpx;
+  color: #777777;
+  line-height: 28rpx;
 }
 
 .problem_number {
-	font-family: PingFang SC, PingFang SC;
-	font-weight: 600;
-	font-size: 28rpx;
-	color: #FF6C11;
-	line-height: 33rpx;
-	margin-right: 8rpx;
+  font-family: PingFang SC, PingFang SC;
+  font-weight: 600;
+  font-size: 28rpx;
+  color: #ff6c11;
+  line-height: 33rpx;
+  margin-right: 8rpx;
 }
 
 .number_con {
-	margin-top: 8rpx;
+  margin-top: 8rpx;
 }
 
 .extension,
 .clue {
-	width: 386rpx;
-	height: 46rpx;
-	background: linear-gradient(270deg, rgba(255, 235, 235, 0) 0%, #FFEBEB 100%);
-	border-radius: 100rpx 100rpx 100rpx 100rpx;
-	font-family: PingFang SC, PingFang SC;
-	font-weight: 400;
-	font-size: 24rpx;
-	color: #F84343;
-	line-height: 28rpx;
-	padding: 6rpx 14rpx;
+  width: 386rpx;
+  height: 46rpx;
+  background: linear-gradient(270deg, rgba(255, 235, 235, 0) 0%, #ffebeb 100%);
+  border-radius: 100rpx 100rpx 100rpx 100rpx;
+  font-family: PingFang SC, PingFang SC;
+  font-weight: 400;
+  font-size: 24rpx;
+  color: #f84343;
+  line-height: 28rpx;
+  padding: 6rpx 14rpx;
 }
 
 .clue {
-	background: linear-gradient(270deg, rgba(224, 255, 242, 0) 0%, #E0FFF2 100%);
-	border-radius: 100rpx 100rpx 100rpx 100rpx;
-	color: #0BBD71;
+  background: linear-gradient(270deg, rgba(224, 255, 242, 0) 0%, #e0fff2 100%);
+  border-radius: 100rpx 100rpx 100rpx 100rpx;
+  color: #0bbd71;
 }
 
 .tips {
-	margin-top: 72rpx;
-	margin-bottom: 72rpx;
+  margin-top: 20rpx;
+  margin-bottom: 72rpx;
+  background-color: #fff;
+  padding: 24rpx;
+  box-sizing: border-box;
+  border-radius: 20rpx;
 }
 
 .tips .list {
-	display: flex;
-	width: 100%;
-	align-items: center;
-	position: relative;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  position: relative;
 }
 
 .tips .list:nth-child(2) {
-	margin-top: 28rpx;
+  margin-top: 28rpx;
 }
 
 .tips .list p {
-	font-family: PingFang SC, PingFang SC;
-	font-weight: 400;
-	font-size: 24rpx;
-	color: #333333;
-	line-height: 28rpx;
+  font-family: PingFang SC, PingFang SC;
+  font-weight: 400;
+  font-size: 24rpx;
+  color: #333333;
+  line-height: 28rpx;
 }
 
 .tips .list span {
-	width: 100rpx;
-	height: 40rpx;
-	display: flex;
-	align-items: center;
+  width: 100rpx;
+  height: 40rpx;
+  display: flex;
+  align-items: center;
 }
 
 .name {
-	color: #3f6fff;
+  color: #3f6fff;
 }
 
 .day {
-	color: #f84343;
+  color: #f84343;
 }
 
 .number {
-	color: #0BBD71;
+  color: #0bbd71;
 }
 
 .tips .list image {
-	width: 10rpx;
-	height: 18rpx;
-	/* border-radius: 0rpx 0rpx 0rpx 0rpx; */
-	/* border: 3rpx solid #777777; */
-	position: absolute;
-	right: 0;
+  width: 10rpx;
+  height: 18rpx;
+  /* border-radius: 0rpx 0rpx 0rpx 0rpx; */
+  /* border: 3rpx solid #777777; */
+  position: absolute;
+  right: 0;
 }
 
 .clue_content .clue_header {
-	width: 100%;
-	justify-content: space-between;
-	display: flex;
-	/* justify-content: space-between; */
-
+  width: 100%;
+  justify-content: space-between;
+  display: flex;
+  /* justify-content: space-between; */
 }
 
 .clue_title {
-	font-family: PingFang SC, PingFang SC;
-	font-weight: 500;
-	font-size: 34rpx;
-	color: #333333;
-	line-height: 40rpx;
+  font-family: PingFang SC, PingFang SC;
+  font-weight: 500;
+  font-size: 34rpx;
+  color: #333333;
+  line-height: 40rpx;
 }
 
 .clue_icon span {
-	font-family: PingFang SC, PingFang SC;
-	font-weight: 400;
-	font-size: 28rpx;
-	color: #AAAAAA;
-	line-height: 33rpx;
-	margin-right: 12rpx;
+  font-family: PingFang SC, PingFang SC;
+  font-weight: 400;
+  font-size: 28rpx;
+  color: #aaaaaa;
+  line-height: 33rpx;
+  margin-right: 12rpx;
 }
 
 .clue_icon image {
-	width: 8rpx;
-	height: 18rpx;
-
+  width: 8rpx;
+  height: 18rpx;
 }
 
 .screen {
-	display: flex;
-	margin-top: 50rpx;
+  display: flex;
+  margin-top: 50rpx;
 }
 
 .screen .left,
 .screen .right {
-	display: flex;
-	align-items: center;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  border-radius: 20rpx;
+  background-color: #fff;
+  padding: 20rpx;
 }
-
+.text_info{
+  font-family: PingFang SC, PingFang SC;
+font-weight: 400;
+font-size: 28rpx;
+color: #646A73;
+}
+.clue_list{
+  box-sizing: border-box;
+  border-radius: 20rpx;
+  background-color: #fff;
+  padding: 20rpx;
+  margin-top: 20rpx;
+}
 .screen .left span {
-	font-family: PingFang SC, PingFang SC;
-	font-weight: 400;
-	font-size: 28rpx;
-	color: #333333;
-	line-height: 33rpx;
-	margin-right: 8rpx;
+  font-family: PingFang SC, PingFang SC;
+  font-weight: 400;
+  font-size: 28rpx;
+  color: #333333;
+  line-height: 33rpx;
+  margin-right: 8rpx;
 }
 
 .screen .left image {
-	width: 24rpx;
-	height: 24rpx;
+  width: 24rpx;
+  height: 24rpx;
 }
 
 .screen .right {
-	font-family: PingFang SC, PingFang SC;
-	font-weight: 400;
-	font-size: 28rpx;
-	color: #777777;
-	line-height: 33rpx;
-	margin-left: 60rpx;
+  font-family: PingFang SC, PingFang SC;
+  font-weight: 400;
+  font-size: 28rpx;
+  color: #777777;
+  line-height: 33rpx;
+  margin-left: 20rpx;
 }
 
 .screen .right span {
-	color: #000;
-	margin-left: 10rpx;
+  color: #000;
+  margin-left: 10rpx;
 }
 
 .follow-up,
 .not-followed-up,
 .not-reminded,
 .reminded {
-	background: #E8EEFF;
-	border-radius: 6rpx 6rpx 6rpx 6rpx;
-	font-family: PingFang SC, PingFang SC;
-	font-weight: 400;
-	font-size: 24rpx;
-	color: #1456F0;
-	padding: 8rpx 18rpx;
-	margin-right: 20rpx;
+  background: #e8eeff;
+  border-radius: 6rpx 6rpx 6rpx 6rpx;
+  font-family: PingFang SC, PingFang SC;
+  font-weight: 400;
+  font-size: 24rpx;
+  color: #1456f0;
+  padding: 8rpx 18rpx;
+  margin-right: 20rpx;
 }
 
 .not-reminded {
-	background: #EBEBEB;
-	border-radius: 6rpx 6rpx 6rpx 6rpx;
-	color: #AAAAAA;
+  background: #ebebeb;
+  border-radius: 6rpx 6rpx 6rpx 6rpx;
+  color: #aaaaaa;
 }
 
 .reminded {
-	background: rgba(63, 111, 255, 0.1);
-	border-radius: 6rpx 6rpx 6rpx 6rpx;
-	color: #3F6FFF;
+  background: rgba(63, 111, 255, 0.1);
+  border-radius: 6rpx 6rpx 6rpx 6rpx;
+  color: #3f6fff;
 }
 
 .clue_content_list .clue_header {
-	display: flex;
-	justify-content: flex-start;
-	align-items: center;
-	margin-top: 54rpx;
-	margin-bottom: 28rpx;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  /* margin-top: 54rpx; */
+  margin-bottom: 28rpx;
 }
 
 .not-followed-up {
-	background: rgba(248, 67, 67, 0.1);
-	border-radius: 6rpx 6rpx 6rpx 6rpx;
-	color: #F84343;
+  background: rgba(248, 67, 67, 0.1);
+  border-radius: 6rpx 6rpx 6rpx 6rpx;
+  color: #f84343;
 }
 
 .name_con {
-	font-family: PingFang SC, PingFang SC;
-	font-weight: 400;
-	font-size: 30rpx;
-	color: #000000;
-	line-height: 35rpx;
-	display: flex;
+  font-family: PingFang SC, PingFang SC;
+  font-weight: 400;
+  font-size: 30rpx;
+  color: #000000;
+  line-height: 35rpx;
+  display: flex;
 }
 
 .clue_itme_content {
-	display: flex;
-	flex-wrap: wrap;
+  display: flex;
+  flex-wrap: wrap;
 }
 
 .name_con .clue_name {
-	margin-right: 12rpx;
-	display: flex;
+  margin-right: 12rpx;
+  display: flex;
 }
 
 .clue_item {
-	display: flex;
-	align-items: center;
-	width: 50%;
+  display: flex;
+  align-items: center;
+  width: 50%;
 }
 
 .clue_item .clue_icon {
-	width: 30rpx;
-	height: 30rpx;
-	margin-right: 0;
+  width: 30rpx;
+  height: 30rpx;
+  margin-right: 0;
 }
 
 .clue_item .info {
-	margin: 24rpx 16rpx;
-	font-family: PingFang SC, PingFang SC;
-	font-weight: 400;
-	font-size: 28rpx;
-	color: #646A73;
-	line-height: 33rpx;
+  margin: 24rpx 16rpx;
+  font-family: PingFang SC, PingFang SC;
+  font-weight: 400;
+  font-size: 28rpx;
+  color: #646a73;
+  line-height: 33rpx;
 }
 
 .info_text {
-	margin: 0 !important;
+  margin: 0 !important;
 }
 
 .clue_item .clue_icon {
-	font-family: PingFang SC, PingFang SC;
-	font-weight: 400;
-	font-size: 28rpx;
-	color: #646A73;
-	line-height: 33rpx;
+  font-family: PingFang SC, PingFang SC;
+  font-weight: 400;
+  font-size: 28rpx;
+  color: #646a73;
+  line-height: 33rpx;
 }
 
 .clue_content .clue_item:last-child {
-	width: 100%;
-	position: relative;
+  width: 100%;
+  position: relative;
 }
 
 .onbtn {
-	background: #3F6FFF;
-	border-radius: 6rpx 6rpx 6rpx 6rpx;
-	font-family: PingFang SC, PingFang SC;
-	font-weight: 400;
-	font-size: 28rpx;
-	color: #FFFFFF;
-	padding: 6rpx 20rpx;
-	position: absolute;
-	right: 0;
+  background: #3f6fff;
+  border-radius: 6rpx 6rpx 6rpx 6rpx;
+  font-family: PingFang SC, PingFang SC;
+  font-weight: 400;
+  font-size: 28rpx;
+  color: #ffffff;
+  padding: 6rpx 20rpx;
+  position: absolute;
+  right: 0;
 }
 
 .clue_footer .clue_btn,
 .btn_list {
-	display: flex;
-
+  display: flex;
 }
 
 .btn_list {
-	width: 35%;
-	margin: 24rpx 0;
-	justify-content: center;
-	align-items: center;
+  width: 35%;
+  margin: 24rpx 0;
+  justify-content: center;
+  align-items: center;
 }
 
 .clue_icon {
-	width: 24rpx;
-	height: 24rpx;
-	margin-right: 12rpx;
+  width: 24rpx;
+  height: 24rpx;
+  margin-right: 12rpx;
 }
 
 .btn_text {
-	font-family: PingFang SC, PingFang SC;
-	font-weight: 400;
-	font-size: 28rpx;
-	color: #333333;
-	line-height: 33rpx;
+  font-family: PingFang SC, PingFang SC;
+  font-weight: 400;
+  font-size: 28rpx;
+  color: #333333;
+  line-height: 33rpx;
 }
 
 .blue {
-	color: #3f6fff;
+  color: #3f6fff;
 }
 
 .red {
-	color: #f84343;
+  color: #f84343;
 }
 
 .segmentation {
-	/* border: 1rpx solid #D0D3D5; */
-	margin: 24rpx 0;
-	background: #D0D3D5;
-	height: 1rpx;
+  /* border: 1rpx solid #D0D3D5; */
+  margin: 24rpx 0;
+  background: #d0d3d5;
+  height: 1rpx;
 }
 
 .right image {
-	width: 18rpx;
-	height: 20rpx;
-	margin-left: 52rpx;
+  width: 18rpx;
+  height: 20rpx;
+  margin-left: 52rpx;
 }
 
-
 .clue_content .clue_header .tab:nth-child(1) {
-	margin-left: 0;
-
+  margin-left: 0;
 }
 
 .tab {
-	display: flex;
-	width: 20%;
-	/* margin-left: 54rpx; */
-	font-family: PingFang SC, PingFang SC;
-	font-weight: 400;
-	font-size: 28rpx;
-	color: #FF6C11;
-	line-height: 33rpx;
-	/* width: 20%; */
-	position: relative;
+  display: flex;
+  width: 20%;
+  /* margin-left: 54rpx; */
+  font-family: PingFang SC, PingFang SC;
+  font-weight: 400;
+  font-size: 28rpx;
+  color: #ff6c11;
+  line-height: 33rpx;
+  /* width: 20%; */
+  position: relative;
 }
 
 .tab-active {
-	font-size: 36rpx;
-	width: 26%;
-	font-weight: bold;
+  font-size: 36rpx;
+  width: 26%;
+  font-weight: bold;
 }
 
 .suspension {
-	width: 138rpx;
-	height: 138rpx;
-	background: #3F6FFF;
-	border-radius: 0rpx 0rpx 0rpx 0rpx;
-	font-family: PingFang SC, PingFang SC;
-	font-weight: 400;
-	font-size: 28rpx;
-	color: #FFFFFF;
-	line-height: 33rpx;
-	position: fixed;
-	right: 36rpx;
-	bottom: 25%;
-	border-radius: 50%;
-	/* padding: 30rpx; */
-	display: flex;
-	align-items: center;
-	justify-content: center;
+  width: 138rpx;
+  height: 138rpx;
+  background: #3f6fff;
+  border-radius: 0rpx 0rpx 0rpx 0rpx;
+  font-family: PingFang SC, PingFang SC;
+  font-weight: 400;
+  font-size: 28rpx;
+  color: #ffffff;
+  line-height: 33rpx;
+  position: fixed;
+  right: 36rpx;
+  bottom: 25%;
+  border-radius: 50%;
+  /* padding: 30rpx; */
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .suspension p {
-	width: 50%;
-	text-align: center;
+  width: 50%;
+  text-align: center;
 }
 
 .tab_sl {
-	height: 4rpx;
-	width: 100rpx;
-	position: absolute;
-	left: 11px;
-	bottom: -10px;
+  height: 4rpx;
+  width: 100rpx;
+  position: absolute;
+  left: 11px;
+  bottom: -10px;
 }
 
 .footer_btn {
-	position: fixed;
-	bottom: 0rpx;
-	width: 100%;
-	display: flex;
-	align-items: center;
-	background: #ffff;
-	padding: 30rpx 0 54rpx 0;
-	justify-content: space-between;
-	z-index: 9;
+  position: fixed;
+  bottom: 0rpx;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  background: #ffff;
+  padding: 30rpx 0 54rpx 0;
+  justify-content: space-between;
+  z-index: 9;
 }
 
 .footer_icon {
-	width: 50rpx;
-	height: 50rpx;
+  width: 50rpx;
+  height: 50rpx;
 }
 
 .footer_text {
-	font-family: PingFang SC, PingFang SC;
-	font-weight: 400;
-	font-size: 24rpx;
-	color: #777777;
+  font-family: PingFang SC, PingFang SC;
+  font-weight: 400;
+  font-size: 24rpx;
+  color: #777777;
 }
 
 .footer_list {
-	width: 50%;
-	text-align: center;
+  width: 50%;
+  text-align: center;
 }
-.container{
-	width: 100%;
+.container_canvas {
+  width: 100%;
+  /* height: 300rpx; */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  /* padding: 200rpx 0; */
+  box-sizing: border-box;
 }
-ec-canvas{
+ec-canvas {
   width: 100%;
   height: 300px;
 }

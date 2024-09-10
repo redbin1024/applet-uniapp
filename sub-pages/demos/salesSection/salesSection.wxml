@@ -7,6 +7,7 @@
             <view class="content">
                 <p class="title">我的客户</p>
                 <view class="intention">
+
                     <view class="list_item">
                         <view class="list" wx:for="{{ intentionList }}" wx:key="id" bindtap="onJump"
                             data-id="{{item.id}}">
@@ -21,28 +22,20 @@
                             </view>
                         </view>
                     </view>
+
                     <view class="list_item">
                         <p class="problemtitle">线索阶段</p>
-                        <view class="container">
-                            <ec-canvas id="mychart-dom-bar" canvas-id="mychart-bar" ec="{{ ec }}"></ec-canvas>
-                        </view>
-                        <!-- <view class="problemList" wx:for="{{ problemList }}" wx:key="{{id}}" bindtap="onJump"
-                        data-id="{{item.id}}">
-                        <view class="problem_ti">
-                            {{ item.title }}
-                        </view>
-                        <view class="number_con">
-                            <p class="problem_number">{{ item.number }}</p>
-                            <image src="http://cdn.xiaodingdang1.com/2024/09/03/c291f470ab0a4fbd8bf880eac02f30a2.png"
-                                mode="" />
-                        </view>
-                    </view> -->
+                        <!-- <view class="container_canvas"> -->
+                            <ec-canvas force-use-old-canvas="true"  id="mychart-dom-bar" canvas-id="mychart-bar" ec="{{ ec }}"></ec-canvas>
+                        <!-- </view> -->
+                        
                     </view>
                 </view>
                 <view class="tips">
-                    <view class="list" wx:for="{{ tipsList }}" wx:key="id" bindtap="onJump" data-id="{{item.id}}"  wx:if="{{ index <= 1 }}" >
+                    <view class="list" wx:for="{{ tipsList }}" wx:key="id" bindtap="onJump" data-id="{{item.id}}"
+                        wx:if="{{ index <= 1 }}">
                         <span class="extension">提醒延期</span>
-                       
+
                         <p>{{item.note}}</p>
                         <image src="http://cdn.xiaodingdang1.com/2024/09/03/0ff8e2fb2c5449c3a6672915242485ac.png" />
                     </view>
@@ -63,7 +56,8 @@
                         <view class="left" bindtap="onMoon">
                             <span>本月</span>
                             <view class="scr_icon">
-                                <image src="{{orderByType==1?'http://cdn.xiaodingdang1.com/2024/09/06/574f5036d2214c6d86f010cf8a53db22.png':'http://cdn.xiaodingdang1.com/2024/09/06/cb4fe7a55068442bbb4d4a6b081300e2.png'}}" />
+                                <image
+                                    src="{{orderByType==1?'http://cdn.xiaodingdang1.com/2024/09/06/574f5036d2214c6d86f010cf8a53db22.png':'http://cdn.xiaodingdang1.com/2024/09/06/cb4fe7a55068442bbb4d4a6b081300e2.png'}}" />
                             </view>
                         </view>
                         <view class="right">
@@ -79,11 +73,10 @@
                         </view>
                     </view>
                     <view class="clue_content_list">
-                        <view class="clue_list" wx:for="{{ clueList }}" wx:key="id" bindtap="onJumpClue"
-                            data-id="{{item.customerId}}">
+                        <view class="clue_list" wx:for="{{ clueList }}" wx:key="id">
                             <view class="clue_header">
                                 <span
-                                    class="{{leadStatus=='已跟进'?'follow-up':'not-followed-up'}}">{{leadStatus}}</span>
+                                    class="{{item.leadStatus=='FOLLOWED_UP'?'follow-up':'not-followed-up'}}">{{item.leadStatus=='FOLLOWED_UP'?'已跟进':'未跟进'}}</span>
                                 <view class="name_con">
                                     <view class="clue_name">
                                         {{item.name}}
@@ -101,7 +94,7 @@
                                         意向度：
                                     </view>
 
-                                    <view class="text_info">
+                                    <view class="text_info"   style="color:{{item.intentLeve=='中意向'?'#FF6C11':item.intentLeve=='低意向'?'#0BBD71':'#3f6fff'}}">
                                         {{item.intentLeve}}
                                     </view>
                                 </view>
@@ -114,21 +107,21 @@
                                     <span
                                         class="{{item.reminderStatus?'reminded':'not-reminded'}}">{{item.reminderStatus?'已开启':'未开启'}}</span>
                                 </view>
-                                <view class="clue_item">
+                                <!-- <view class="clue_item">
                                     <image class="clue_icon"
                                         src="http://cdn.xiaodingdang1.com/2024/09/03/67b1b3457513448e8e162b4e68001b00.png" />
                                     <view class="info">
                                         分配者：
                                     </view>
                                     <view class="info_text info">{{item.assignmentName}}</view>
-                                </view>
+                                </view> -->
                                 <view class="clue_item">
                                     <image class="clue_icon"
                                         src="http://cdn.xiaodingdang1.com/2024/09/03/b97eb37975aa40ffa68844d6680000ca.png" />
                                     <view class="info">
                                         是否到店：
                                     </view>
-                                    <view class="info_text info">{{item.isArrivedAtStore?'是':'否'}}</view>
+                                    <view class="info_text info" style="color:{{item.isArrivedAtStore?'#646A73':'#3f6fff'}}">{{item.isArrivedAtStore?'是':'否'}}</view>
                                 </view>
                                 <view class="clue_item">
                                     <image class="clue_icon"
@@ -143,17 +136,19 @@
                             <view class="segmentation" />
                             <view class="clue_footer">
                                 <view class="clue_btn">
-                                    <view class="btn_list">
+                                    <view class="btn_list" bindtap="phoneCall" data-tel="{{item.tel}}">
                                         <image class="clue_icon"
                                             src="http://cdn.xiaodingdang1.com/2024/09/03/eb550760ef044972ac1ad62d5cb209d7.png" />
                                         <view class="btn_text blue">打电话</view>
                                     </view>
-                                    <view class="btn_list" bindtap="onJumpChexk" data-index="1" data-id="{{item.reminderId}}" data-customerId="{{item.customerId}}">
+                                    <view class="btn_list" bindtap="onJumpChexk" data-index="1"
+                                        data-id="{{item.reminderId}}" data-customerId="{{item.customerId}}">
                                         <image class="clue_icon"
                                             src="http://cdn.xiaodingdang1.com/2024/09/03/75be7bd5aaaf4687b42b8f542231e9bb.png" />
                                         <view class="btn_text red">{{item.reminderId?'修改提醒':'创建提醒'}} </view>
                                     </view>
-                                    <view class="btn_list" bindtap="onJumpChexk" data-index="2"  data-id="{{item.customerId}}">
+                                    <view class="btn_list" bindtap="onJumpChexk" data-index="2"
+                                        data-id="{{item.customerId}}">
                                         <image class="clue_icon"
                                             src="http://cdn.xiaodingdang1.com/2024/09/03/5a320bad32d4401fad58d8d4acc1c0d9.png" />
                                         <view class="btn_text">查看</view>

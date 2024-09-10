@@ -12,7 +12,9 @@
 	padding: 180rpx 32rpx 0 32rpx;
 }
 
-.content {}
+.content {
+ background-color: #F8F9F9;	
+}
 
 .inform {
 	background: #ffffff;

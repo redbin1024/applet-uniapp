@@ -31,7 +31,8 @@ Page({
     followUpLog: '',
     address: '',
     name:'',
-    age:''
+    age:'',
+    wechat:''
   },
 
   /**
@@ -106,6 +107,7 @@ Page({
       source: data.source,
       dueDate: data.dueDate,
       age:data.age,
+      wechat:data.wechat,
       customerOperateBO: {
         followUpLog: data.followUpLog,
         customerTagId: this.data.activeLabel,
@@ -151,7 +153,8 @@ Page({
       followUpLog: '',
       address: '',
       name:'',
-      age:''
+      age:'',
+      wechat:''
     });
   },
   bindPickerDateChange: function (e) {

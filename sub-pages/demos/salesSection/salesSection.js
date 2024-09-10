@@ -2,7 +2,7 @@ const axios = require("../../../utils/request.js").default;
 const api = require("../../../config/api.js");
 import * as echarts from '../components/ec-canvas/echarts';
 
-function initChart(canvas, width, height) {
+function combo(canvas, width, height) {
   const chart = echarts.init(canvas, null, {
     width: width,
     height: height
@@ -10,48 +10,27 @@ function initChart(canvas, width, height) {
   canvas.setChart(chart);
 
   var option = {
-    title: {
-      text: '',
-      left: 'center'
+    xAxis: {
+      type: 'category',
+      data: ['套餐A', '套餐B', '套餐C', '套餐D', '套餐E']
     },
-    tooltip: {
-      trigger: 'item'
-    },
-    legend: {
-      orient: '',
-      x: 'right', // 可设定图例在左、右、居中
-      y: 'center', // 可设定图例在上、下、居中
-      left: 'right'
+    yAxis: {
+      type: 'value'
     },
     series: [
       {
-        name: 'Access From',
-        type: 'pie',
-        radius: '50%',
-        center: ['30%', '50%'], // 调整图位置，[0]左右，[1]上下
-        data: [
-          { value: 60, name: '套餐收入' },
-          { value: 15, name: '定金收入' },
-          { value: 15, name: '增值服务' },
-          { value: 15, name: '其他收入' },
-        ],
-        emphasis: {
-          itemStyle: {
-            shadowBlur: 10,
-            shadowOffsetX: 0,
-            shadowColor: 'rgba(0, 0, 0, 0.5)'
-          }
-        },
-        labelLine: {
-          normal: {
-              show: false,
-          }
-      },
-      label: {
-        normal: {
-            show: false,
-        }
-    },
+        data: [15, 12, 15, 12, 14],
+        type: 'bar',
+        itemStyle: {
+          color: new echarts.graphic.LinearGradient(
+            0, 0, 0, 1, // 渐变方向：从上到下
+            [
+                {offset: 0, color: '#0050FF'},
+                {offset: 0.5, color: '#66DEFE'},
+                {offset: 1, color: '#66DEFE'}
+            ]
+        )
+      }
       }
     ]
 };
@@ -64,7 +43,7 @@ Page({
    */
   data: {
     ec: {
-      onInit: initChart
+      onInit: combo
     },
     bgColor: "",
     intentionList: [
@@ -328,6 +307,15 @@ Page({
       });
     }
   },
+  phoneCall(e){
+    let tel=e.currentTarget.dataset.tel
+    wx.makePhoneCall({
+      phoneNumber:tel,
+      success: function () {
+      console.log("成功拨打电话")
+      },
+      })
+  },
   getPageList() {
     wx.showLoading({
       title: "加载中",
@@ -410,4 +398,5 @@ Page({
       }
     });
   },
+  
 });

@@ -1,8 +1,8 @@
 /* pages/salesSection/addCustom/index.wxss */
 .main {
-	margin-top: 108rpx;
+	margin-top: 150rpx;
 	padding: 32rpx;
-	
+	background: linear-gradient( 179deg, #FBFBFC 0%, #F1F3F4 100%);
 	padding-bottom: 200rpx;
 }
 
@@ -46,6 +46,9 @@ picker {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
+	background: #fff;
+	margin: 20rpx 0;
+	border-radius: 10rpx;
 }
 
 textarea {
@@ -118,16 +121,29 @@ textarea {
 .btn-area {
 	position: fixed;
 	bottom: 0rpx;
-	width: 92%;
+	width: 100%;
 	display: flex;
 	align-items: center;
 	background: #ffff;
-	padding: 30rpx 0 54rpx 0;
+	padding: 30rpx 32rpx 54rpx 32rpx;
 	justify-content: space-between;
 	z-index: 9;
-	/* height: 68rpx; */
+	left: 0;
+	box-sizing: border-box;
 }
 .active_label{
 	color: #fff;
 	background: #3F6FFF;
+}
+.input_list{
+	/* background: transparent; */
+	display: flex;
+	align-items: center;
+}
+.input_list span{
+	font-family: PingFang SC, PingFang SC;
+	font-weight: 500;
+	font-size: 28rpx;
+	color: #333333;
+	margin:0rpx 20rpx 0rpx 20rpx ;
 }
