@@ -37,7 +37,7 @@
 			#
 		</view>
 		<view class="title_2">
-			手工活动太好玩啦！
+			{{feedPostInfo.content}}
 		</view>
 	</view>
 	<view class="title_3">
