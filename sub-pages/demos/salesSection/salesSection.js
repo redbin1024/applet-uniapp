@@ -12,7 +12,7 @@ function combo(canvas, width, height) {
   var option = {
     xAxis: {
       type: 'category',
-      data: ['套餐A', '套餐B', '套餐C', '套餐D', '套餐E']
+      data: ['毛客', '有效', '到店', '成交']
     },
     yAxis: {
       type: 'value'
