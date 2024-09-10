@@ -10,7 +10,7 @@ Page({
     intentionActive: 0,
     listId: 0,
     labelList: [],
-    
+
     listIndex: 0,
     isExpant: true,
     //步骤条数据
@@ -34,9 +34,9 @@ Page({
     pageNum: 1,
     types: "",
     customerId: 0,
-    capsuleTop: '', //胶囊距离屏幕顶部的距离
-    capsuleHeight: '', //胶囊高度
-    navbarHeight: '' //导航栏高度
+    capsuleTop: "", //胶囊距离屏幕顶部的距离
+    capsuleHeight: "", //胶囊高度
+    navbarHeight: "", //导航栏高度
   },
 
   /**
@@ -68,10 +68,14 @@ Page({
    */
   onShow() {
     this.setData({
-      capsuleTop: App.globalData.capsule.top, 
-      capsuleHeight: App.globalData.capsule.height, 
-      navbarHeight: (App.globalData.capsule.top - App.globalData.system.statusBarHeight) * 2 + App.globalData.capsule.height + App.globalData.system.statusBarHeight, 
-    })
+      capsuleTop: App.globalData.capsule.top,
+      capsuleHeight: App.globalData.capsule.height,
+      navbarHeight:
+        (App.globalData.capsule.top - App.globalData.system.statusBarHeight) *
+          2 +
+        App.globalData.capsule.height +
+        App.globalData.system.statusBarHeight,
+    });
   },
 
   /**
@@ -161,7 +165,7 @@ Page({
     }
     if (type == 2) {
       let listData = this.data.labelList[this.data.listIndex].expertList;
-      console.log(listData,'list2');
+      console.log(listData, "list2");
       if (listData.length >= 1) {
         wx.navigateTo({
           url:
@@ -178,7 +182,7 @@ Page({
     }
     if (type == 3) {
       let listData = this.data.labelList[this.data.listIndex].professionalList;
-      console.log(listData,'list3');
+      console.log(listData, "list3");
       if (listData.length >= 1) {
         wx.navigateTo({
           url:
@@ -199,6 +203,13 @@ Page({
       .get(api.tagsList)
       .then((res) => {
         if (res.data.code == 200) {
+          res.data.data.map((item, index) => {
+            if (item.id == this.data.listId) {
+              this.setData({
+                listIndex: index,
+              });
+            }
+          });
           this.setData({
             labelList: res.data.data,
           });
@@ -212,7 +223,6 @@ Page({
       listIndex: e.currentTarget.dataset.index,
       listId: item.id,
     });
-    console.log(this.data.labelList[this.data.listIndex]);
   },
   followedLogs(id) {
     //分页查询跟进记录列表
