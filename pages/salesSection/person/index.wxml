@@ -1,7 +1,7 @@
 <navigation background="{{'#fff'}}"
     backgroundImg="{{'http://cdn.xiaodingdang1.com/2024/09/05/5ee538e3d1ab4b09b0ff185d9a4ebe34.png'}}" title='我的'
     isSowArrow="{{false}}" color="#fff" isFixed="{{false}}" heightCustom="{{200}}"></navigation>
-<view class="main">
+<view class="main" style="margin-top: {{navbarHeight}}px;">
     <view class="content">
         <view class="header">
             <view class="header_left">

@@ -1,5 +1,6 @@
 const axios = require("../../../utils/request.js").default;
 const api = require("../../../config/api.js");
+const App = getApp();
 Page({
   /**
    * 页面的初始数据
@@ -20,6 +21,9 @@ Page({
     visibility: false,
     tapId: "",
     amount: "",
+    capsuleTop: '', 
+    capsuleHeight: '', 
+    navbarHeight: "",
     detail: {
       mealId: "",
       roomIndex: "",
@@ -58,7 +62,13 @@ Page({
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow() {},
+  onShow() {
+    this.setData({
+      capsuleTop: App.globalData.capsule.top, 
+      capsuleHeight: App.globalData.capsule.height, 
+      navbarHeight: (App.globalData.capsule.top - App.globalData.system.statusBarHeight) * 2 + App.globalData.capsule.height + App.globalData.system.statusBarHeight, 
+    })
+  },
 
   /**
    * 生命周期函数--监听页面隐藏

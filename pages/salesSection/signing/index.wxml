@@ -1,5 +1,5 @@
 <navigation background="{{ '#fff' }}" title="签约管理" isSowArrow="{{ true }}"></navigation>
-<view class="main">
+<view class="main" style="margin-top: {{navbarHeight}}px;">
   <form bindsubmit="formSubmit">
     <!-- <icon class="icon-box-img" type="success" size="93"></icon> -->
     <view class="form_group">

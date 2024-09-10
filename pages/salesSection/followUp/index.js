@@ -1,5 +1,6 @@
 const axios = require("../../../utils/request.js").default;
 const api = require("../../../config/api.js");
+const App = getApp();
 Page({
   /**
    * 页面的初始数据
@@ -32,6 +33,9 @@ Page({
     pageNum: 1,
     types: "",
     customerId: 0,
+    capsuleTop: '', //胶囊距离屏幕顶部的距离
+    capsuleHeight: '', //胶囊高度
+    navbarHeight: '' //导航栏高度
   },
 
   /**
@@ -61,7 +65,13 @@ Page({
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow() {},
+  onShow() {
+    this.setData({
+      capsuleTop: App.globalData.capsule.top, 
+      capsuleHeight: App.globalData.capsule.height, 
+      navbarHeight: (App.globalData.capsule.top - App.globalData.system.statusBarHeight) * 2 + App.globalData.capsule.height + App.globalData.system.statusBarHeight, 
+    })
+  },
 
   /**
    * 生命周期函数--监听页面隐藏
@@ -150,6 +160,7 @@ Page({
     }
     if (type == 2) {
       let listData = this.data.labelList[this.data.listIndex].expertList;
+      console.log(listData,'list2');
       if (listData.length >= 1) {
         wx.navigateTo({
           url:
@@ -166,6 +177,7 @@ Page({
     }
     if (type == 3) {
       let listData = this.data.labelList[this.data.listIndex].professionalList;
+      console.log(listData,'list3');
       if (listData.length >= 1) {
         wx.navigateTo({
           url:

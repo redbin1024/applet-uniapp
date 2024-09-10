@@ -506,6 +506,7 @@ color: #646A73;
   display: flex;
   align-items: center;
   justify-content: center;
+  z-index: 9999;
 }
 
 .suspension p {

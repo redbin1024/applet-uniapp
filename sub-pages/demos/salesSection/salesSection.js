@@ -1,7 +1,6 @@
 const axios = require("../../../utils/request.js").default;
 const api = require("../../../config/api.js");
 import * as echarts from "../components/ec-canvas/echarts";
-
 function combo(canvas, width, height) {
   const chart = echarts.init(canvas, null, {
     width: width,
@@ -154,6 +153,7 @@ Page({
     pageSize: 10,
     pageNum: 1,
     orderByType: 1, // 1=时间降序；2=时间升序；
+   
   },
 
   // "usingComponents": {
@@ -178,6 +178,7 @@ Page({
     this.getPageList();
     this.getMyStats();
     this.getNotification();
+    
   },
 
   /**
@@ -202,7 +203,6 @@ Page({
    * 页面上拉触底事件的处理函数
    */
   onReachBottom() {
-    console.log(3333);
     if (this.data.types == 1) {
       this.setData({
         pageNum: data.pageNum + 1,

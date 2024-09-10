@@ -1,6 +1,7 @@
 const axios = require("../../../utils/request.js").default;
 const api = require("../../../config/api.js");
 var dateTimePicker = require("./dataTimePiceker.js");
+const App = getApp();
 Page({
   /**
    * 页面的初始数据
@@ -13,6 +14,9 @@ Page({
     dateSelectT: "",
     dateTime: "",
     customerId: "",
+    capsuleTop: '', 
+    capsuleHeight: '', 
+    navbarHeight: "",
   },
 
   /**
@@ -54,6 +58,11 @@ Page({
     if (this.data.reminderId) {
       this.getReminder();
     }
+    this.setData({
+      capsuleTop: App.globalData.capsule.top, 
+      capsuleHeight: App.globalData.capsule.height, 
+      navbarHeight: (App.globalData.capsule.top - App.globalData.system.statusBarHeight) * 2 + App.globalData.capsule.height + App.globalData.system.statusBarHeight, 
+    })
   },
 
   /**

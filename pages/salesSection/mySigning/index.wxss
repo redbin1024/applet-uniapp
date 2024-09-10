@@ -1,12 +1,10 @@
 page {
 	background: #F8F9F9;
 }
-
 .main {
 	/* padding: 0rpx 32rpx; */
-	margin-top: 120rpx;
+	margin-top: 60px;
 	padding-bottom: 200rpx;
-
 }
 
 .tab_list {

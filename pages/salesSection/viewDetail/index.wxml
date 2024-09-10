@@ -1,5 +1,5 @@
 <navigation background="{{'#fff'}}" title='客户详情' isSowArrow="{{true}}"></navigation>
-<view class="main">
+<view class="main" style="margin-top: {{navbarHeight}}px;">
 	<view class="list">
 		<view class="list_1">
 			<text class="required">*</text>

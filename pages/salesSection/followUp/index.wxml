@@ -3,7 +3,7 @@
   title="跟进记录"
   isSowArrow="{{ true }}"
 ></navigation>
-<view class="main">
+<view class="main" style="margin-top:{{navbarHeight}}px">
   <form bindsubmit="formSubmit">
     <view class="label_top">
       <view class="header">

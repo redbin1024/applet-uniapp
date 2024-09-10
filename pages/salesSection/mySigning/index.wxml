@@ -1,5 +1,5 @@
 <navigation background="{{'#fff'}}" title='签约管理' isSowArrow="{{true}}"></navigation>
-<view class="main">
+<view class="main" style="margin-top: {{navbarHeight}}px;">
 	<view class="tab_list">
 		<view class="tab {{activeTab==index?'activeTab':''}}" wx:for="{{['已交定金', '已交合同金']}}" wx:key="index"
 			data-id="{{index}}" bindtap="onTabChange">

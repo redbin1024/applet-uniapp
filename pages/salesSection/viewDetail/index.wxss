@@ -1,6 +1,6 @@
 .main {
 	padding: 0rpx 32rpx;
-	margin-top: 150rpx;
+	margin-top: 200rpx;
 }
 
 .required {

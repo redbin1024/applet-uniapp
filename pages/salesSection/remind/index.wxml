@@ -1,5 +1,5 @@
 <navigation background="{{ '#fff' }}" title="事项提醒" isSowArrow="{{ true }}"></navigation>
-<view class="main">
+<view class="main" style="margin-top: {{navbarHeight}}px;">
     <form bindsubmit="formSubmit">
         <view class="form_group">
             <view class="form_con">

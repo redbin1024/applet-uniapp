@@ -1,5 +1,5 @@
 <navigation background="{{'#fff'}}" title='新增客户' isSowArrow="{{true}}"></navigation>
-<view class="main" style="position: {{isMore?'fixed':''}};">
+<view class="main" style="position: {{isMore?'fixed':''}};margin-top:{{navbarHeight}}px">
     <form bindsubmit="formSubmit" catchreset="formReset">
         <view class="form_group">
             <view class="form_label">客户姓名</view>
