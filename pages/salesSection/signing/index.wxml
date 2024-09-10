@@ -1,8 +1,4 @@
-<navigation
-  background="{{ '#fff' }}"
-  title="签约管理"
-  isSowArrow="{{ true }}"
-></navigation>
+<navigation background="{{ '#fff' }}" title="签约管理" isSowArrow="{{ true }}"></navigation>
 <view class="main">
   <form bindsubmit="formSubmit">
     <!-- <icon class="icon-box-img" type="success" size="93"></icon> -->
@@ -12,18 +8,11 @@
         <view class="form_label">选择套餐</view>
       </view>
       <view class="form_input">
-        <picker
-          bindchange="bindPickerChange"
-          range="{{ pageList }}"
-          range-key="{{ 'packageName' }}"
-          mode="selector"
-        >
+        <picker bindchange="bindPickerChange" range="{{ pageList }}" range-key="{{ 'packageName' }}" mode="selector">
           <view class="picker">
             {{ pageList[detail.mealId].packageName || "选择套餐" }}
-            <image
-              class="right-icon"
-              src="http://cdn.xiaodingdang1.com/2024/09/04/3969c8df6655434ca8abbd5d5ebcdac1.png"
-            />
+            <image class="right-icon"
+              src="http://cdn.xiaodingdang1.com/2024/09/04/3969c8df6655434ca8abbd5d5ebcdac1.png" />
           </view>
         </picker>
       </view>
@@ -42,24 +31,12 @@
       </view>
       <view class="form_input" style="width: 70%; justify-content: flex-end">
         <view class="group" wx:if="{{ priceShow }}">
-          <view
-            class="group_list"
-            wx:for="{{ priceList }}"
-            wx:key="index"
-            bindtap="onClick"
-            data-id="{{ index }}"
-          >
-            <i class="{{ actualPaymentType == item.id ? 'active' : '' }}"></i
-            ><span>{{ item.title }}</span>
+          <view class="group_list" wx:for="{{ priceList }}" wx:key="index" bindtap="onClick" data-id="{{ index }}">
+            <i class="{{ actualPaymentType == item.id ? 'active' : '' }}"></i><span>{{ item.title }}</span>
           </view>
         </view>
 
-        <input
-          name="paymentAmount"
-          value="{{ detail.paymentAmount }}"
-          style="width: 120rpx"
-          placeholder="请输入"
-        />
+        <input name="paymentAmount" value="{{ detail.paymentAmount }}" style="width: 120rpx" placeholder="请输入" />
       </view>
     </view>
     <view class="spice"> </view>
@@ -69,18 +46,11 @@
         <view class="form_label">服务开始时间</view>
       </view>
       <view class="form_input">
-        <picker
-          mode="date"
-          bindchange="bindStartChange"
-          value="{{ detail.serviceStartDate }}"
-          name="serviceStartDate"
-        >
+        <picker mode="date" bindchange="bindStartChange" value="{{ detail.serviceStartDate }}" name="serviceStartDate">
           <view class="picker">
             {{ detail.serviceStartDate || "选择时间" }}
-            <image
-              class="right-icon"
-              src="http://cdn.xiaodingdang1.com/2024/09/04/3969c8df6655434ca8abbd5d5ebcdac1.png"
-            />
+            <image class="right-icon"
+              src="http://cdn.xiaodingdang1.com/2024/09/04/3969c8df6655434ca8abbd5d5ebcdac1.png" />
           </view>
         </picker>
       </view>
@@ -93,25 +63,14 @@
       <view class="form_input" style="width: 60%">
         <view class="input_label">
           共
-          <input
-            name="contractDays"
-            value="{{ detail.contractDays }}"
-            placeholder="请输入"
-          />
+          <input name="contractDays" value="{{ detail.contractDays }}" placeholder="请输入" />
           天
         </view>
-        <picker
-          mode="date"
-          bindchange="bindEndChange"
-          value="{{ detail.serviceEndDate }}"
-          name="serviceEndDate"
-        >
+        <picker mode="date" bindchange="bindEndChange" value="{{ detail.serviceEndDate }}" name="serviceEndDate">
           <view class="picker" style="text-align: right">
             {{ detail.serviceEndDate || "选择时间" }}
-            <image
-              class="right-icon"
-              src="http://cdn.xiaodingdang1.com/2024/09/04/3969c8df6655434ca8abbd5d5ebcdac1.png"
-            />
+            <image class="right-icon"
+              src="http://cdn.xiaodingdang1.com/2024/09/04/3969c8df6655434ca8abbd5d5ebcdac1.png" />
           </view>
         </picker>
       </view>
@@ -122,19 +81,12 @@
         <view class="form_label">签约房型</view>
       </view>
       <view class="form_input">
-        <picker
-          bindchange="bindRoomChange"
-          value="{{ detail.roomIndex }}"
-          range-key="{{ 'suiteName' }}"
-          mode="selector"
-          range="{{ roomList }}"
-        >
+        <picker bindchange="bindRoomChange" value="{{ detail.roomIndex }}" range-key="{{ 'suiteName' }}" mode="selector"
+          range="{{ roomList }}">
           <view class="picker">
             {{ roomList[detail.roomIndex].suiteName || "请选择" }}
-            <image
-              class="right-icon"
-              src="http://cdn.xiaodingdang1.com/2024/09/04/3969c8df6655434ca8abbd5d5ebcdac1.png"
-            />
+            <image class="right-icon"
+              src="http://cdn.xiaodingdang1.com/2024/09/04/3969c8df6655434ca8abbd5d5ebcdac1.png" />
           </view>
         </picker>
       </view>
@@ -145,13 +97,8 @@
         <view class="form_label">签约备注</view>
       </view>
       <view class="form_input">
-        <textarea
-          maxlength="150"
-          name="contractNotes"
-          value="{{ detail.contractNotes }}"
-          style="height: 200rpx"
-          placeholder="请填写..."
-        />
+        <textarea maxlength="150" name="contractNotes" value="{{ detail.contractNotes }}" style="height: 200rpx"
+          placeholder="请填写..." />
       </view>
     </view>
     <view class="spice"> </view>
@@ -160,18 +107,11 @@
         <view class="form_label">签约时间</view>
       </view>
       <view class="form_input">
-        <picker
-          mode="date"
-          bindchange="bindDateChange"
-          name="contractSignDate"
-          value="{{ detail.contractSignDate }}"
-        >
+        <picker mode="date" bindchange="bindDateChange" name="contractSignDate" value="{{ detail.contractSignDate }}">
           <view class="picker">
             {{ detail.contractSignDate || "选择" }}
-            <image
-              class="right-icon"
-              src="http://cdn.xiaodingdang1.com/2024/09/04/3969c8df6655434ca8abbd5d5ebcdac1.png"
-            />
+            <image class="right-icon"
+              src="http://cdn.xiaodingdang1.com/2024/09/04/3969c8df6655434ca8abbd5d5ebcdac1.png" />
           </view>
         </picker>
       </view>
@@ -188,32 +128,21 @@
       <view class="pop_title">
         {{ tapId == 0 ? "收取合同金" : "确认到店" }}
       </view>
-      <view
-        class="pop_content"
-        style="margin: {{ tapId == 0 ? '12px 0 0  0rpx ' : '36rpx 0 0 48rpx' }};"
-      >
+      <view class="pop_content" style="margin: {{ tapId == 0 ? '12px 0 0  0rpx ' : '36rpx 0 0 48rpx' }};">
         {{ tapId == 0 ? "请输入合同金金额" : "确认客户已到店吗？" }}
       </view>
-      <view class="input_close"  wx:if="{{ tapId == 0  }}">
-        <input
-          wx:if="{{ tapId == 0 }}"
-          value="{{ amount }}"
-          placeholder="请输入合同金金额"
-          class="input_pop"
-          bindinput="bindinput"
-        />
+      <view class="input_close" wx:if="{{ tapId == 0  }}">
+        <input wx:if="{{ tapId == 0 }}" value="{{ amount }}" placeholder="请输入合同金金额" class="input_pop"
+          bindinput="bindinput" />
         <view class="imgTap" bindtap="onCloseInput">
-          <image
-          
-          src="http://cdn.xiaodingdang1.com/2024/09/10/3469cfd0a0e3491c88d7d41f10e6ee59.png"
-        ></image>
+          <image src="http://cdn.xiaodingdang1.com/2024/09/10/3469cfd0a0e3491c88d7d41f10e6ee59.png"></image>
         </view>
-       
+
       </view>
 
       <view class="pop_footer">
-        <view class="fooyer_submit pop_btn" bindtap="onPopSubmit"  >确认 </view>
-        <view class="fooyer_cancel pop_btn" bindtap="onPopCancel"  > 取消 </view>
+        <view class="fooyer_submit pop_btn" bindtap="onPopSubmit">确认 </view>
+        <view class="fooyer_cancel pop_btn" bindtap="onPopCancel"> 取消 </view>
       </view>
     </view>
   </view>

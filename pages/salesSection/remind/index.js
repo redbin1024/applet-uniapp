@@ -11,8 +11,8 @@ Page({
     list: [],
     dateTimeArray: [],
     dateSelectT: "",
-    dateTime:'',
-    customerId:''
+    dateTime: "",
+    customerId: "",
   },
 
   /**
@@ -22,7 +22,7 @@ Page({
     console.log(options);
     this.setData({
       reminderId: options.reminderId,
-      customerId:options.customerId
+      customerId: options.customerId,
     });
 
     // startYear,endYear为空或2000,2024数字即可
@@ -82,7 +82,7 @@ Page({
   onShareAppMessage() {},
   bindDateChange(e) {
     let arr = e.detail.value.split("-");
-    let arr1 = arr[1]+'-'+arr[2]
+    let arr1 = arr[1] + "-" + arr[2];
     this.setData({
       "deatil.date": arr1,
     });
@@ -125,8 +125,8 @@ Page({
     const param = {
       reminderId: this.data.reminderId,
       ...this.data.deatil,
-      customerId:this.data.customerId,
-      description:e.detail.value.description
+      customerId: this.data.customerId,
+      description: e.detail.value.description,
     };
     axios.post(api.createReminder, param).then((res) => {
       if (res.data.code == 200) {
@@ -134,6 +134,10 @@ Page({
           title: "操作成功",
           icon: "success",
           duration: 2000,
+        });
+
+        wx.navigateBack({
+          delta: 1,
         });
       } else {
         wx.showToast({

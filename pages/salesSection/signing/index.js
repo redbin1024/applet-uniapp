@@ -101,13 +101,16 @@ Page({
           ? Number(this.data.roomList[this.data.detail.roomIndex].suiteId)
           : "",
       };
-      console.log(param, "====");
       axios.post(api.contract, param).then((res) => {
         if (res.data.code == 200) {
           wx.showToast({
             title: "签约成功",
             icon: "success",
             duration: 2000,
+          });
+
+          wx.navigateBack({
+            delta: 1,
           });
         } else {
           wx.showToast({
@@ -133,10 +136,9 @@ Page({
       visibility: false,
     });
   },
-  onCloseInput(){
-    console.log(333);
+  onCloseInput() {
     this.setData({
-      amount: '',
+      amount: "",
     });
   },
   onPopSubmit() {
@@ -151,6 +153,10 @@ Page({
               icon: "success",
               duration: 2000,
             });
+
+            wx.navigateBack({
+              delta: 1,
+            });
           } else {
             wx.showToast({
               title: `${res.data.msg}`,
@@ -163,15 +169,18 @@ Page({
       // 收取合同金
       let param = {
         customerContractId: this.data.id,
-        amount: Number(this.data.amount),
+        amount: this.data.amount,
       };
-      console.log(param, this.data.amount, "===");
       axios.post(api.collectContractPayment, param).then((res) => {
         if (res.data.code == 200) {
           wx.showToast({
             title: "操作成功",
             icon: "success",
             duration: 2000,
+          });
+
+          wx.navigateBack({
+            delta: 1,
           });
         } else {
           wx.showToast({

@@ -1,4 +1,4 @@
-const { json } = require("stream/consumers");
+// const { json } = require("stream/consumers");
 
 // pages/newTailAfter/systemScheme/systemScheme.js
 Page({

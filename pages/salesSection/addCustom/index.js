@@ -26,13 +26,13 @@ Page({
     customIndex: 2,
     activeLabel: 0,
     isExpant: true,
-    tel: '',
-    source: '',
-    followUpLog: '',
-    address: '',
-    name:'',
-    age:'',
-    wechat:''
+    tel: "",
+    source: "",
+    followUpLog: "",
+    address: "",
+    name: "",
+    age: "",
+    wechat: "",
   },
 
   /**
@@ -45,37 +45,37 @@ Page({
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
-  onReady() { },
+  onReady() {},
 
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow() { },
+  onShow() {},
 
   /**
    * 生命周期函数--监听页面隐藏
    */
-  onHide() { },
+  onHide() {},
 
   /**
    * 生命周期函数--监听页面卸载
    */
-  onUnload() { },
+  onUnload() {},
 
   /**
    * 页面相关事件处理函数--监听用户下拉动作
    */
-  onPullDownRefresh() { },
+  onPullDownRefresh() {},
 
   /**
    * 页面上拉触底事件的处理函数
    */
-  onReachBottom() { },
+  onReachBottom() {},
 
   /**
    * 用户点击右上角分享
    */
-  onShareAppMessage() { },
+  onShareAppMessage() {},
   pickerConfirm(e) {
     this.setData({
       pickerHidden: true,
@@ -106,8 +106,8 @@ Page({
       tel: data.tel,
       source: data.source,
       dueDate: data.dueDate,
-      age:data.age,
-      wechat:data.wechat,
+      age: data.age,
+      wechat: data.wechat,
       customerOperateBO: {
         followUpLog: data.followUpLog,
         customerTagId: this.data.activeLabel,
@@ -127,7 +127,11 @@ Page({
             icon: "success",
             duration: 2000,
           });
-          this.formReset()
+          // this.formReset()
+
+          wx.navigateBack({
+            delta: 1,
+          });
         } else {
           wx.showToast({
             title: `${res.data.msg}`,
@@ -148,13 +152,13 @@ Page({
       intentionIndex: 4,
       customIndex: 2,
       activeLabel: 0,
-      tel: '',
-      source: '',
-      followUpLog: '',
-      address: '',
-      name:'',
-      age:'',
-      wechat:''
+      tel: "",
+      source: "",
+      followUpLog: "",
+      address: "",
+      name: "",
+      age: "",
+      wechat: "",
     });
   },
   bindPickerDateChange: function (e) {
@@ -204,6 +208,6 @@ Page({
           });
         }
       })
-      .catch((error) => { });
+      .catch((error) => {});
   },
 });

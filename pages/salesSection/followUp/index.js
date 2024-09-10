@@ -1,14 +1,13 @@
 const axios = require("../../../utils/request.js").default;
 const api = require("../../../config/api.js");
 Page({
-
   /**
    * 页面的初始数据
    */
   data: {
-    intentionList: ['高意向', "中意向", "低意向"],
+    intentionList: ["高意向", "中意向", "低意向"],
     intentionActive: 0,
-    listId:0,
+    listId: 0,
     labelList: [],
     listIndex: 0,
     isExpant: true,
@@ -16,23 +15,23 @@ Page({
     stepList: [
       {
         title: "主题",
-        text: '这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录'
+        text: "这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录",
       },
       {
         title: "主题",
-        text: '这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录'
+        text: "这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录",
       },
       {
         title: "主题",
-        text: '这是一条跟进记条跟进记录这是一条跟'
-      }
+        text: "这是一条跟进记条跟进记录这是一条跟",
+      },
     ],
     signinShow: false,
     followData: {},
     pageSize: 10,
     pageNum: 1,
-    types: '',
-    customerId: 0
+    types: "",
+    customerId: 0,
   },
 
   /**
@@ -41,102 +40,92 @@ Page({
   onLoad(options) {
     this.setData({
       listId: options.customerTagId,
-      customerId: options.customerId
-    })
+      customerId: options.customerId,
+    });
     this.data.intentionList.map((item, index) => {
       if (item == options.intentLeve) {
         this.setData({
-          intentionActive: index
-        })
+          intentionActive: index,
+        });
       }
-    })
+    });
     this.getTags();
-    this.followedLogs(options.customerId)
+    this.followedLogs(options.customerId);
   },
 
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
-  onReady() {
-
-  },
+  onReady() {},
 
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow() {
-
-  },
+  onShow() {},
 
   /**
    * 生命周期函数--监听页面隐藏
    */
-  onHide() {
-
-  },
+  onHide() {},
 
   /**
    * 生命周期函数--监听页面卸载
    */
-  onUnload() {
-
-  },
+  onUnload() {},
 
   /**
    * 页面相关事件处理函数--监听用户下拉动作
    */
-  onPullDownRefresh() {
-
-  },
+  onPullDownRefresh() {},
 
   /**
    * 页面上拉触底事件的处理函数
    */
-  onReachBottom() {
-
-  },
+  onReachBottom() {},
 
   /**
    * 用户点击右上角分享
    */
-  onShareAppMessage() {
-
-  },
+  onShareAppMessage() {},
   onClickEx(e) {
     let id = e.currentTarget.dataset.id;
     this.setData({
-      isExpant: !id
-    })
+      isExpant: !id,
+    });
   },
-  onClickLevel(e){
+  onClickLevel(e) {
     let id = e.currentTarget.dataset.id;
     this.setData({
-      intentionActive: id
-    })
+      intentionActive: id,
+    });
   },
-  closeTap(){
+  closeTap() {
     this.setData({
-      signinShow: false
-    })
+      signinShow: false,
+    });
   },
   formSubmit(e) {
-    console.log('form发生了submit事件，携带数据为：', e.detail.value)
+    console.log("form发生了submit事件，携带数据为：", e.detail.value);
     this.setData({
-      signinShow: !this.data.signinShow
-    })
+      signinShow: !this.data.signinShow,
+    });
     let param = {
       followUpLog: e.detail.value.follow,
       intentLeve: this.data.intentionList[this.data.intentionActive],
       customerId: this.data.customerId,
-      customerTagId: this.data.listId
-    }
-    axios.post(api.customerOperate,param).then((res) => {
+      customerTagId: this.data.listId,
+    };
+    axios.post(api.customerOperate, param).then((res) => {
       if (res.data.code == 200) {
         wx.showToast({
           title: "操作成功",
           icon: "success",
           duration: 2000,
         });
+
+        // wx.navigateBack({
+        //   delta: 1,
+        // });
       } else {
         wx.showToast({
           title: `${res.data.msg}`,
@@ -144,30 +133,36 @@ Page({
           duration: 2000,
         });
       }
-    })
+    });
   },
-  systemScheme(e) {//系统方案
-    let type = e.currentTarget.dataset.type
+  systemScheme(e) {
+    //系统方案
+    let type = e.currentTarget.dataset.type;
 
     if (type == 1) {
-      let listData = this.data.labelList[this.data.listIndex].solution
+      let listData = this.data.labelList[this.data.listIndex].solution;
       wx.navigateTo({
-        url: '/pages/newTailAfter/systemScheme/systemScheme?listData=' + JSON.stringify(listData),
-      })
+        url:
+          "/pages/newTailAfter/systemScheme/systemScheme?listData=" +
+          JSON.stringify(listData),
+      });
     }
     if (type == 2) {
-      let listData = this.data.labelList[this.data.listIndex].expertList
+      let listData = this.data.labelList[this.data.listIndex].expertList;
       wx.navigateTo({
-        url: '/pages/newTailAfter/expertConsultation/expertConsultation?listData=' + JSON.stringify(listData),
-      })
+        url:
+          "/pages/newTailAfter/expertConsultation/expertConsultation?listData=" +
+          JSON.stringify(listData),
+      });
     }
     if (type == 3) {
-      let listData = this.data.labelList[this.data.listIndex].professionalList
+      let listData = this.data.labelList[this.data.listIndex].professionalList;
       wx.navigateTo({
-        url: '/pages/newTailAfter/professionalSpeech/professionalSpeech?listData=' + JSON.stringify(listData),
-      })
+        url:
+          "/pages/newTailAfter/professionalSpeech/professionalSpeech?listData=" +
+          JSON.stringify(listData),
+      });
     }
-
   },
   getTags() {
     axios
@@ -177,54 +172,54 @@ Page({
           this.setData({
             labelList: res.data.data,
           });
-          console.log(this.data.labelList[this.data.listIndex],'111111');
+          console.log(this.data.labelList[this.data.listIndex], "111111");
         }
       })
-      .catch((error) => { });
+      .catch((error) => {});
   },
   onClickLabel(e) {
     let item = e.currentTarget.dataset.item;
     this.setData({
       listIndex: item.index,
-      listId :item.id
+      listId: item.id,
     });
   },
   followedLogs(id) {
     //分页查询跟进记录列表
     wx.showLoading({
-      title: '加载中',
-    })
-    let _this = this
+      title: "加载中",
+    });
+    let _this = this;
     let data = {
       pageSize: _this.data.pageSize,
       pageNum: _this.data.pageNum,
-      customerId: id
-    }
-    axios.get(api.followedLogs, data).then(res => {
+      customerId: id,
+    };
+    axios.get(api.followedLogs, data).then((res) => {
       if (res.data.code == 200) {
-        let data = res.data.rows
+        let data = res.data.rows;
         let types = data.length == 10 ? 1 : 2;
         let dtnow;
         if (_this.data.pageNum == 1) {
-          dtnow = []
+          dtnow = [];
         } else {
-          dtnow = _this.data.stepList
+          dtnow = _this.data.stepList;
         }
-        data.forEach(item => {
-          item.check = false
+        data.forEach((item) => {
+          item.check = false;
         });
         _this.setData({
           stepList: dtnow.concat(data),
-          types: types
-        })
-        wx.hideLoading()
+          types: types,
+        });
+        wx.hideLoading();
       } else {
         wx.showToast({
           title: res.data.msg,
-          icon: 'none',
-          duration: 2000//持续的时间
-        })
+          icon: "none",
+          duration: 2000, //持续的时间
+        });
       }
-    })
+    });
   },
-})
+});
