@@ -23,6 +23,9 @@
                     </view>
                     <view class="list_item">
                         <p class="problemtitle">线索阶段</p>
+                        <view class="container">
+                            <ec-canvas id="mychart-dom-bar" canvas-id="mychart-bar" ec="{{ ec }}"></ec-canvas>
+                        </view>
                         <!-- <view class="problemList" wx:for="{{ problemList }}" wx:key="{{id}}" bindtap="onJump"
                         data-id="{{item.id}}">
                         <view class="problem_ti">

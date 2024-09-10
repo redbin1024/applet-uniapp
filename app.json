@@ -137,7 +137,6 @@
     "components/newBottomTabs/newBottomTab",
     "pages/newGuestCapital/my/my",
     "pages/newGuestCapital/guestCapital/guestCapital",
-    "pages/salesSection/index/index",
     "pages/newGuestCapital/room/room",
     "pages/newGuestCapital/inform/inform",
     "pages/newGuestCapital/dataMessage/dataMessage",
@@ -159,7 +158,8 @@
     {
       "root": "sub-pages/demos",
       "pages": [
-        "dataMessage/dataMessage"
+        "dataMessage/dataMessage",
+        "salesSection/salesSection"
       ]
     }
   ],

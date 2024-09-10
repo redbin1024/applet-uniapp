@@ -79,7 +79,7 @@ Page({
     let id = e.currentTarget.dataset.id;
     if (id == 0) {
       wx.navigateTo({
-        url: "/pages/salesSection/index/index",
+        url: "/sub-pages/demos/salesSection/salesSection",
       });
     }
   },
