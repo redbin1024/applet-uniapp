@@ -58,7 +58,6 @@ function initChart(canvas, width, height) {
   chart.setOption(option);
   return chart;
 }
-
 Page({
   /**
    * 页面的初始数据

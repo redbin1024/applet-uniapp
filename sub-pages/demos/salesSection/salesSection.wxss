@@ -522,7 +522,7 @@ page{
 	text-align: center;
 }
 .container{
-	padding: 0 0;
+	width: 100%;
 }
 ec-canvas{
   width: 100%;
