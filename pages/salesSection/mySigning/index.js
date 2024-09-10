@@ -79,7 +79,7 @@ Page({
   },
   onSubmit(e) {
     let id = e.currentTarget.dataset.id;
-    console.log(id);
+    console.log(id,'----');
     this.setData({
       visibility: true,
       customerId: id,
@@ -92,7 +92,7 @@ Page({
   },
   onPopSubmit() {
     axios
-      .get(api.confirmArrivedAtStore, { ...this.data.customerId })
+      .get(api.confirmArrivedAtStore, {customerId: this.data.customerId })
       .then((res) => {
         if (res.data.code == 200) {
           wx.showToast({
