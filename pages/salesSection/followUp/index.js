@@ -141,6 +141,7 @@ Page({
 
     if (type == 1) {
       let listData = this.data.labelList[this.data.listIndex].solution;
+
       wx.navigateTo({
         url:
           "/pages/newTailAfter/systemScheme/systemScheme?listData=" +
@@ -149,19 +150,35 @@ Page({
     }
     if (type == 2) {
       let listData = this.data.labelList[this.data.listIndex].expertList;
-      wx.navigateTo({
-        url:
-          "/pages/newTailAfter/expertConsultation/expertConsultation?listData=" +
-          JSON.stringify(listData),
-      });
+      if (listData.length >= 1) {
+        wx.navigateTo({
+          url:
+            "/pages/newTailAfter/expertConsultation/expertConsultation?listData=" +
+            JSON.stringify(listData),
+        });
+      } else {
+        wx.showToast({
+          title: `暂无数据`,
+          icon: "none",
+          duration: 2000,
+        });
+      }
     }
     if (type == 3) {
       let listData = this.data.labelList[this.data.listIndex].professionalList;
-      wx.navigateTo({
-        url:
-          "/pages/newTailAfter/professionalSpeech/professionalSpeech?listData=" +
-          JSON.stringify(listData),
-      });
+      if (listData.length >= 1) {
+        wx.navigateTo({
+          url:
+            "/pages/newTailAfter/professionalSpeech/professionalSpeech?listData=" +
+            JSON.stringify(listData),
+        });
+      } else {
+        wx.showToast({
+          title: `暂无数据`,
+          icon: "none",
+          duration: 2000,
+        });
+      }
     }
   },
   getTags() {

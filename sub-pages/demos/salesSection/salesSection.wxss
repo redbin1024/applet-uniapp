@@ -170,7 +170,7 @@ page {
 
 .tips {
   margin-top: 20rpx;
-  margin-bottom: 72rpx;
+  margin-bottom: 35rpx;
   background-color: #fff;
   padding: 24rpx;
   box-sizing: border-box;

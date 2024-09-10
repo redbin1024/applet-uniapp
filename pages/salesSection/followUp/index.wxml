@@ -22,7 +22,7 @@
         </view>
       </view>
     </view>
-   
+
     <view class="label_top">
       <view class="header">
         <span class="icon">*</span>
@@ -101,7 +101,7 @@
           src="http://cdn.xiaodingdang1.com/2024/08/15/561242a7510f40bd8e0a5dc03ec0e791.png"
           mode=""
           class="popImg1"
-		  catchtap="closeTap"
+          catchtap="closeTap"
         />
       </view>
       <view class="popTitle"> 请选择您喜欢的解决方案 </view>
