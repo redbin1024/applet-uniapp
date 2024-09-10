@@ -363,6 +363,7 @@ color: #646A73;
 }
 
 .name_con .clue_name {
+  margin-left: 12rpx;
   margin-right: 12rpx;
   display: flex;
 }
