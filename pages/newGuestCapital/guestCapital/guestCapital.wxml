@@ -177,13 +177,13 @@
 				
 				<view class="tag">
 					<view class="tag_1" >
-						{{item.intentLeveRecords[0].intentLeve=='高意向'?'高':'低'}}
+						{{item.intentLeveRecords[0].intentLeve=='高意向'?'高':item.intentLeveRecords[0].intentLeve=='低意向'?'低':'中'}}
 					</view>
 					<view class="tag_2" wx:if="{{item.intentLeveRecords.length>1}}">
 						→
 					</view>
 					<view class="tag_3" wx:if="{{item.intentLeveRecords.length>1}}">
-						{{item.intentLeveRecords[1].intentLeve=='低意向'?'低':'高'}}
+						{{item.intentLeveRecords[1].intentLeve=='高意向'?'高':item.intentLeveRecords[1].intentLeve=='低意向'?'低':'中'}}
 					</view>
 				</view>
 				<view class="list3">

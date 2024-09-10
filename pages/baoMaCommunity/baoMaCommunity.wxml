@@ -66,9 +66,12 @@
 				</view>
 			</view>
 		</view>
-		<view class="{{item.type=='USER'?'titleImg1':item.type=='STAFF'?'titleImgs1':''}}">
+		<view class="titleImg1" wx:if="{{item.type=='USER'}}">
 			  入住第{{item.liveDays}}天
 		</view>
+		<view class="titleImgs1" wx:if="{{item.type=='STAFF'}}">
+			服务第{{item.serviceDays}}天
+	</view>
 		<view class="labelList" wx:if="{{item.type=='USER'}}">
 			<view class="labelList1" wx:for='{{item.staffInfo.staffTags}}' wx:key="index">
 				{{item}}
