@@ -10,6 +10,7 @@ Page({
     intentionActive: 0,
     listId: 0,
     labelList: [],
+    
     listIndex: 0,
     isExpant: true,
     //步骤条数据
@@ -201,7 +202,6 @@ Page({
           this.setData({
             labelList: res.data.data,
           });
-          console.log(this.data.labelList[this.data.listIndex], "111111");
         }
       })
       .catch((error) => {});
@@ -212,6 +212,7 @@ Page({
       listIndex: e.currentTarget.dataset.index,
       listId: item.id,
     });
+    console.log(this.data.labelList[this.data.listIndex]);
   },
   followedLogs(id) {
     //分页查询跟进记录列表
