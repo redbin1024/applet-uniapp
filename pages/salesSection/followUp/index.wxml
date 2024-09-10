@@ -30,7 +30,7 @@
       </view>
       <view
         class="list_content"
-        style="height: {{ isExpant ? '170rpx' : 'auto' }};margin-bottom:0"
+        style="margin-bottom:0"
         wx:if="{{ labelList.length > 1 }}"
       >
         <view

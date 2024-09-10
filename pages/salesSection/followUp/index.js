@@ -11,6 +11,7 @@ Page({
     listId: 0,
     labelList: [],
     recoverList:[],//收回
+    followList: [],
     listIndex: 0,
     isExpant: true,
     //步骤条数据
@@ -106,7 +107,17 @@ Page({
     let id = e.currentTarget.dataset.id;
     this.setData({
       isExpant: !id,
+      
     });
+    if(id){
+      this.setData({
+        labelList:this.data.recoverList
+      })
+    }else{
+      this.setData({
+        labelList:this.data.followList
+      })
+    }
   },
   onClickLevel(e) {
     let id = e.currentTarget.dataset.id;
@@ -211,7 +222,9 @@ Page({
             }
           });
           this.setData({
-            labelList: res.data.data,
+            labelList: res.data.data.slice(0,5),
+            followList: res.data.data.slice(0,5),
+            recoverList:res.data.data
           });
         }
       })
