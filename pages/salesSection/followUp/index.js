@@ -10,7 +10,7 @@ Page({
     intentionActive: 0,
     listId: 0,
     labelList: [],
-
+    recoverList:[],//收回
     listIndex: 0,
     isExpant: true,
     //步骤条数据

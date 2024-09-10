@@ -4,7 +4,7 @@
 		<view class="consult1" wx:for="{{listData}}" wx:key="index">
 			<image src="{{item.expertImg}}" mode="" style="width: 270rpx;height: 262rpx;"/>
 		  <view class="consult1_1">
-				{{iterm.expertName}}
+				{{item.expertName}}
 			</view>
 			<!-- <view class="consult1_2">
 				微信号：22584521
