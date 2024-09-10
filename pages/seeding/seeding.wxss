@@ -158,6 +158,10 @@
 	font-weight: bold;
 	width: 90%;
 	margin: 0 auto;
+	overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
 }
 .dynamicImg3{
 	display: flex;

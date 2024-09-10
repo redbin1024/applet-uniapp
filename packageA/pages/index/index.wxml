@@ -215,7 +215,7 @@
 						</view> -->
 						<view class="swiperItem">
 							<view class="hotTopic" wx:for="{{customerPage}}" wx:key="index" wx:for-item="dayItem"
-							bindtap="sumBindTap" data-type="7" data-topicId="{{dayItem.topicId}}">
+							bindtap="sumBindTap" data-type="20" data-userid="{{dayItem.userId}}" data-postid="{{dayItem.postId}}">
 								<image src="{{dayItem.contentPhotos[0]}}" mode=""
 									style="width:27%;height:100%;border-radius: 10rpx;" />
 								<view class="hotTopic1">

@@ -105,7 +105,7 @@
 			</view>
 		</view>
 		<view class="contentTab">
-			<view wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick" data-intentleve="{{item.intentLeve}}">
+			<view wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick" data-intentleve="{{item.name}}">
 				<view class="{{currentIndex==index?'title-sel-selected':'title-sel-selecteds'}}" wx:if="{{index==0}}">
 					{{item.name}}
 					<view class="line-style" wx:if="{{currentIndex==0}}">
@@ -154,33 +154,36 @@
 						{{item.intentLeve}}
 					</view>
 				</view>
-				<view class="list2"> 
-					<view class="list2_1">
-						<view class="list2_5">
-							操作日志:
+				<view class="list2">
+					<view class="list8_1"  wx:for="{{item.intentLeveRecords}}" wx:key="index"> 
+						<view class="list2_1">
+							<view class="list2_5">
+								操作日志:
+							</view>
+							<view class="list2_4">
+								{{item.note}}
+							</view>
 						</view>
-						<view class="list2_4">
-							添加标签
-						</view>
-					</view>
-					<view class="list2_2">
-						<view class="list2_6">
-							操作时间:
-						</view>
-						<view class="list2_3">
-							2024:03:042024:111111111111111111111111111
+						<view class="list2_2">
+							<view class="list2_6">
+								操作时间:
+							</view>
+							<view class="list2_3">
+								{{item.createTime}}
+							</view>
 						</view>
 					</view>
 				</view>
+				
 				<view class="tag">
-					<view class="tag_1">
-						低
+					<view class="tag_1" >
+						{{item.intentLeveRecords[0].intentLeve=='高意向'?'高':'低'}}
 					</view>
-					<view class="tag_2">
+					<view class="tag_2" wx:if="{{item.intentLeveRecords.length>1}}">
 						→
 					</view>
-					<view class="tag_3">
-						高
+					<view class="tag_3" wx:if="{{item.intentLeveRecords.length>1}}">
+						{{item.intentLeveRecords[1].intentLeve=='低意向'?'低':'高'}}
 					</view>
 				</view>
 				<view class="list3">

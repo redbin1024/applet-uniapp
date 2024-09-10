@@ -526,8 +526,10 @@ Page({
 				url: '/pages/invitation/invitation',
 			})
 		}else if(type==20){
+			let userId = e.currentTarget.dataset.userid
+			let postId = e.currentTarget.dataset.postid
 			wx.navigateTo({
-				url: '/pages/seeding/seeding',
+				url: '/pages/seeding/seeding?userId='+userId+'&postId='+postId,
 			})
 		}
 
