@@ -18,15 +18,17 @@
 						全部
 					</view>
 					<view wx:for="{{dayList[dayIndex].stepList}}" wx:key="index" wx:if="{{index<=8&&unfoldShow}}" class="{{tabindex==index?'activeTab':'tabList1'}}" bindtap="tab" data-index="{{index}}" data-tasknodeid="{{item.taskNodeId}}">
-								<image src="http://cdn.xiaodingdang1.com/2024/08/26/14347f63255245709eac8a7e157edf6b.png" mode="" wx:if="{{item.isFeatured&&tabindex!=index}}" style="width: 28rpx;height: 28rpx;"/>
-								<image src="http://cdn.xiaodingdang1.com/2024/08/26/d3ef6493b4f2461bbe3a58233ce2126e.png" mode="" wx:if="{{item.isFeatured&&tabindex==index}}" style="width: 28rpx;height: 28rpx;"/>
+								<!-- <image src="http://cdn.xiaodingdang1.com/2024/08/26/14347f63255245709eac8a7e157edf6b.png" mode="" wx:if="{{item.isFeatured&&tabindex!=index}}" style="width: 28rpx;height: 28rpx;"/>
+								<image src="http://cdn.xiaodingdang1.com/2024/08/26/d3ef6493b4f2461bbe3a58233ce2126e.png" mode="" wx:if="{{item.isFeatured&&tabindex==index}}" style="width: 28rpx;height: 28rpx;"/> -->
+								<image src="http://cdn.xiaodingdang1.com/2024/08/26/d3ef6493b4f2461bbe3a58233ce2126e.png" mode="" wx:if="{{item.isFeatured}}" style="width: 28rpx;height: 28rpx;"/>
 						<view class="refined">
 							{{item.nodeName}}
 						</view>
 					</view>
 					<view wx:for="{{dayList[dayIndex].stepList}}" wx:key="index" wx:if="{{!unfoldShow}}" class="{{tabindex==index?'activeTab':'tabList1'}}" bindtap="tab" data-index="{{index}}" data-tasknodeid="{{item.taskNodeId}}">
-						<image src="http://cdn.xiaodingdang1.com/2024/08/26/14347f63255245709eac8a7e157edf6b.png" mode="" wx:if="{{item.isFeatured&&tabindex!=index}}" style="width: 28rpx;height: 28rpx;"/>
-						<image src="http://cdn.xiaodingdang1.com/2024/08/26/d3ef6493b4f2461bbe3a58233ce2126e.png" mode="" wx:if="{{item.isFeatured&&tabindex==index}}" style="width: 28rpx;height: 28rpx;"/>
+						<!-- <image src="http://cdn.xiaodingdang1.com/2024/08/26/14347f63255245709eac8a7e157edf6b.png" mode="" wx:if="{{item.isFeatured&&tabindex!=index}}" style="width: 28rpx;height: 28rpx;"/> -->
+						<!-- <image src="http://cdn.xiaodingdang1.com/2024/08/26/d3ef6493b4f2461bbe3a58233ce2126e.png" mode="" wx:if="{{item.isFeatured&&tabindex==index}}" style="width: 28rpx;height: 28rpx;"/> -->
+						<image src="http://cdn.xiaodingdang1.com/2024/08/26/d3ef6493b4f2461bbe3a58233ce2126e.png" mode="" wx:if="{{item.isFeatured}}" style="width: 28rpx;height: 28rpx;"/>
 				<view class="refined">
 					{{item.nodeName}}
 				</view>
