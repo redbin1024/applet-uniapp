@@ -79,7 +79,6 @@ Page({
   },
   onSubmit(e) {
     let id = e.currentTarget.dataset.id;
-    console.log(id,'----');
     this.setData({
       visibility: true,
       customerId: id,
@@ -90,6 +89,7 @@ Page({
       visibility: false,
     });
   },
+ 
   onPopSubmit() {
     axios
       .get(api.confirmArrivedAtStore, {customerId: this.data.customerId })
@@ -121,10 +121,19 @@ Page({
   },
   onitemDetail(e) {
     let data = e.currentTarget.dataset
-    console.log(data,e);
+   
+    if(data.index ==0){
+      wx.makePhoneCall({
+        phoneNumber: data.tel,
+        success: function () {
+          console.log("成功拨打电话");
+        },
+      });
+    }else{
     wx.navigateTo({
       url: `/pages/salesSection/signing/index?id=${data.id}&person=false&tapId=${this.data.activeTab}&customerId=${data.customerid}`,
     });
+  }
   },
   getList() {
     wx.showLoading({

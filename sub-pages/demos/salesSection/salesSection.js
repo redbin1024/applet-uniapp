@@ -1,39 +1,42 @@
 const axios = require("../../../utils/request.js").default;
 const api = require("../../../config/api.js");
-import * as echarts from '../components/ec-canvas/echarts';
+import * as echarts from "../components/ec-canvas/echarts";
 
 function combo(canvas, width, height) {
   const chart = echarts.init(canvas, null, {
     width: width,
-    height: height
+    height: height,
   });
   canvas.setChart(chart);
 
   var option = {
     xAxis: {
-      type: 'category',
-      data: ['毛客', '有效', '到店', '成交']
+      type: "category",
+      data: ["毛客", "有效", "到店", "成交"],
     },
     yAxis: {
-      type: 'value'
+      type: "value",
     },
     series: [
       {
         data: [15, 12, 15, 12, 14],
-        type: 'bar',
+        type: "bar",
         itemStyle: {
           color: new echarts.graphic.LinearGradient(
-            0, 0, 0, 1, // 渐变方向：从上到下
+            0,
+            0,
+            0,
+            1, // 渐变方向：从上到下
             [
-                {offset: 0, color: '#0050FF'},
-                {offset: 0.5, color: '#66DEFE'},
-                {offset: 1, color: '#66DEFE'}
+              { offset: 0, color: "#0050FF" },
+              { offset: 0.5, color: "#66DEFE" },
+              { offset: 1, color: "#66DEFE" },
             ]
-        )
-      }
-      }
-    ]
-};
+          ),
+        },
+      },
+    ],
+  };
   chart.setOption(option);
   return chart;
 }
@@ -43,7 +46,7 @@ Page({
    */
   data: {
     ec: {
-      onInit: combo
+      onInit: combo,
     },
     bgColor: "",
     intentionList: [
@@ -307,14 +310,14 @@ Page({
       });
     }
   },
-  phoneCall(e){
-    let tel=e.currentTarget.dataset.tel
+  phoneCall(e) {
+    let tel = e.currentTarget.dataset.tel;
     wx.makePhoneCall({
-      phoneNumber:tel,
+      phoneNumber: tel,
       success: function () {
-      console.log("成功拨打电话")
+        console.log("成功拨打电话");
       },
-      })
+    });
   },
   getPageList() {
     wx.showLoading({
@@ -398,5 +401,4 @@ Page({
       }
     });
   },
-  
 });

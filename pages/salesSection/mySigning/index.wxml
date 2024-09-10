@@ -41,7 +41,7 @@
 			<view class="splice">
 			</view>
 			<view class="footer_list">
-				<view class="footer_tab" wx:for="{{footerList}}" wx:key="index"  wx:for-item="stu" catchtap="onitemDetail" data-customerId="{{item.customerId}}" data-id="{{item.id}}">
+				<view class="footer_tab" wx:for="{{footerList}}" wx:key="index"  data-tel="{{item.tel}}"  data-index="{{index}}"   wx:for-item="stu" catchtap="onitemDetail" data-customerId="{{item.customerId}}" data-id="{{item.id}}">
 					<image src="{{stu.src}}" class="footer_icon" mode="" />
 
 					<view class="footer_text {{stu.id==1?'blue':stu.id==2?'red':''}} ">
