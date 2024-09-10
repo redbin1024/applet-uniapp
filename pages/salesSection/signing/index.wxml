@@ -53,7 +53,7 @@
             ><span>{{ item.title }}</span>
           </view>
         </view>
-       
+
         <input
           name="paymentAmount"
           value="{{ detail.paymentAmount }}"
@@ -76,7 +76,7 @@
           name="serviceStartDate"
         >
           <view class="picker">
-            {{  detail.serviceStartDate|| "选择时间" }}
+            {{ detail.serviceStartDate || "选择时间" }}
             <image
               class="right-icon"
               src="http://cdn.xiaodingdang1.com/2024/09/04/3969c8df6655434ca8abbd5d5ebcdac1.png"
@@ -107,7 +107,7 @@
           name="serviceEndDate"
         >
           <view class="picker" style="text-align: right">
-            {{ detail.serviceEndDate|| "选择时间" }}
+            {{ detail.serviceEndDate || "选择时间" }}
             <image
               class="right-icon"
               src="http://cdn.xiaodingdang1.com/2024/09/04/3969c8df6655434ca8abbd5d5ebcdac1.png"
@@ -190,20 +190,30 @@
       </view>
       <view
         class="pop_content"
-        style="margin-bottom: {{ tapId == 0 ? '0px' : '48rpx' }};"
+        style="margin: {{ tapId == 0 ? '12px 0 0  0rpx ' : '36rpx 0 0 48rpx' }};"
       >
         {{ tapId == 0 ? "请输入合同金金额" : "确认客户已到店吗？" }}
       </view>
-      <input
-        wx:if="{{ tapId == 0 }}"
-        value="{{ amount }}"
-        placeholder="请输入合同金金额"
-        class="input_pop"
-        bindinput='bindinput'
-      />
+      <view class="input_close"  wx:if="{{ tapId == 0  }}">
+        <input
+          wx:if="{{ tapId == 0 }}"
+          value="{{ amount }}"
+          placeholder="请输入合同金金额"
+          class="input_pop"
+          bindinput="bindinput"
+        />
+        <view class="imgTap" bindtap="onCloseInput">
+          <image
+          
+          src="http://cdn.xiaodingdang1.com/2024/09/10/3469cfd0a0e3491c88d7d41f10e6ee59.png"
+        ></image>
+        </view>
+       
+      </view>
+
       <view class="pop_footer">
-        <view class="fooyer_submit pop_btn" bindtap="onPopSubmit">确认 </view>
-        <view class="fooyer_cancel pop_btn" bindtap="onPopCancel"> 取消 </view>
+        <view class="fooyer_submit pop_btn" bindtap="onPopSubmit"  >确认 </view>
+        <view class="fooyer_cancel pop_btn" bindtap="onPopCancel"  > 取消 </view>
       </view>
     </view>
   </view>

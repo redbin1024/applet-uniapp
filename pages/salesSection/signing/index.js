@@ -133,6 +133,12 @@ Page({
       visibility: false,
     });
   },
+  onCloseInput(){
+    console.log(333);
+    this.setData({
+      amount: '',
+    });
+  },
   onPopSubmit() {
     // 确认到店
     if (this.data.tapId == 1) {
@@ -179,7 +185,6 @@ Page({
     this.onPopCancel();
   },
   getDeail(data) {
-    let _this = this;
     axios.get(api.contractDetail, data).then((res) => {
       if (res.data.code == 200) {
         this.setData({
@@ -190,8 +195,6 @@ Page({
             }
           }),
         });
-
-        console.log(this.data.detail, this.mealId);
       }
     });
   },

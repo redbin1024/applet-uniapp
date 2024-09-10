@@ -4,17 +4,21 @@
 	margin-top: 118rpx;
 	padding-bottom: 200rpx;
 }
-.input_label{
+
+.input_label {
 	display: flex;
 }
-.input_label input{
+
+.input_label input {
 	text-align: center;
 	width: 100rpx;
 }
-.spice{
+
+.spice {
 	height: 1rpx;
-	background:#EBEBEB ;
+	background: #EBEBEB;
 }
+
 .form_group {
 	font-family: PingFang SC, PingFang SC;
 	font-weight: 400;
@@ -58,7 +62,7 @@ picker {
 	font-weight: 400;
 	font-size: 28rpx;
 	color: #333333;
-	
+
 }
 
 .form_input {
@@ -111,6 +115,7 @@ radio {
 .active {
 	background: #3F6FFF !important;
 }
+
 .btn_class {
 	background: #3F6FFF;
 	border-radius: 96rpx 96rpx 96rpx 96rpx;
@@ -135,6 +140,7 @@ radio {
 	z-index: 9;
 	/* height: 68rpx; */
 }
+
 .pop_model {
 	position: fixed;
 	top: 0;
@@ -188,10 +194,11 @@ radio {
 
 .pop_footer {
 	justify-content: space-between;
+	height: 80rpx;
 }
 
 .pop_btn {
-	width: 45%;
+	width: 16%;
 	border-radius: 98rpx 98rpx 98rpx 98rpx;
 	border: 2rpx solid #AAAAAA;
 	font-family: PingFang SC, PingFang SC;
@@ -201,12 +208,37 @@ radio {
 	display: flex;
 	align-items: center;
 	justify-content: center;
+	padding:20rpx 86rpx;
 }
+
 .fooyer_submit {
 	background: #3F6FFF;
 	color: #FFFFFF;
 }
-.input_pop{
+
+.input_pop {
 	width: 100%;
-    text-align: center;
+	text-align: left;
+	background-color: #F7F7F7;
+	/* padding: 16rpx; */
+}
+.input_close{
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	width: 100%;
+	background-color: #F7F7F7;
+	border-radius: 20rpx;
+	margin-bottom: 34rpx;
+	padding: 16rpx 24rpx;
+	padding-right: 0;
+	margin-top: 18rpx;
+}
+.imgTap{
+	padding-right: 24rpx;
+}
+.input_close image{
+	width: 28rpx;
+	height: 28rpx;
+	object-fit: cover;
 }
