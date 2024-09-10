@@ -113,7 +113,7 @@
         <view class="form_group">
             <view class="form_label">年龄</view>
             <view class="form_input">
-                <input class="weui-input" value="{{age}}" name="{{age}}" placeholder="请输入年龄" />
+                <input class="weui-input" value="{{age}}" name="age" placeholder="请输入年龄" />
             </view>
 
         </view>
