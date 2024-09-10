@@ -145,6 +145,7 @@ Page({
           currentIndex:index,
           intentLeve:intentLeve
         })
+        this.getList()
     },
     inform(){//消息通知
       wx.navigateTo({

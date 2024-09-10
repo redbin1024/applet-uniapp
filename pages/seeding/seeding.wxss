@@ -70,6 +70,10 @@
 	color: #333333;
 	margin-left: 10rpx;
 	font-weight: bold;
+	overflow: hidden; /* 确保超出容器的文本会被裁剪 */
+	white-space: nowrap; /* 确保文本在一行内显示，避免换行 */
+	text-overflow: ellipsis; /* 使用省略号表示被裁剪的文本 */
+	max-width: 10em; /* 设置最大宽度，确保不会超过十个字符的宽度 */
 }
 .title_3{
 	color: #333333;
@@ -158,6 +162,10 @@
 	font-weight: bold;
 	width: 90%;
 	margin: 0 auto;
+	overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
 }
 .dynamicImg3{
 	display: flex;

@@ -288,14 +288,17 @@
 	padding: 16rpx 20rpx;
 	border-radius: 10rpx;
 	margin: 24rpx 0;
-	display: flex;
-	font-size: 24rpx;
+	font-size: 24rpx; 
 	color: #333333;
+}
+.list8_1{
+	display: flex;
+	width: 100%;
 }
 
 .list2_1 {
 	display: flex;
-	width: 40%;
+	width: 50%;
 }
 
 .list2_2 {
