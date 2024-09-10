@@ -1,4 +1,4 @@
-<navigation background="{{bgColor}}" title='客资跟踪' isSowArrow="{{true}}"></navigation>
+<navigation background="{{bgColor}}" title='客资跟踪' isSowArrow="{{false}}"></navigation>
 <view class="main">
     <view class="mains">
         <view class="header">
