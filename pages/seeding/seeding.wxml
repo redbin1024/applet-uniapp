@@ -1,0 +1,112 @@
+<navigation background="{{bgColor}}" title='客资跟踪' isSowArrow="{{true}}"></navigation>
+<view class="main">
+	<view class="mainss">
+		<swiper indicator-dots="{{indicatorDots}}" interval="{{interval}}" duration="{{duration}}"
+		autoplay="{{autoplay}}" indicator-color="#D9D9D9" indicator-active-color="#333333" class="swipper1">
+		<block wx:for="{{backgroundArr}}" wx:key="*this">
+			<swiper-item>
+				<!-- <video wx:if="{{item.type == 'video'}}" class="u-wrp-bnr" src="{{item.url}}"
+					bindtap="preview" data-index="{{index}}"></video> -->
+				<image class="u-wrp-bnr" src="{{item.url}}" bindtap="sumBindTap" data-type="18"
+					data-index="{{index}}" data-clubactivities="{{clubHomeList.clubActivities[index]}}"></image>
+			</swiper-item>
+		</block>
+	</swiper>
+	<view class="content">
+	<view class="listHesds1">
+		<view class="listHesds">
+			<image src="http://cdn.xiaodingdang1.com/2024/09/09/08d6eabc5fa341719cf94e5a1efe2aa2.png" mode="" style="width: 80rpx;height: 80rpx;border-radius: 100rpx;"/>
+			<view class="listHesds_1">
+				<view class="listHesds_2">
+					<view class="listHesds_3">
+						Ellla
+					</view>
+					<image src="http://cdn.xiaodingdang1.com/2024/09/09/164e1a0c11f44833add17d077b6545cd.png" mode="" style="width: 128rpx;height: 60rpx;"/>
+				</view>
+				<view class="listHesds_4">
+					2024-5-28
+				</view>
+			</view>
+		</view>
+		<view class="lengthStay">
+			111
+		</view>
+	</view>
+	<view class="title">
+		<view class="title_1">
+			#
+		</view>
+		<view class="title_2">
+			手工活动太好玩啦！
+		</view>
+	</view>
+	<view class="title_3">
+		入住月子中心第二周的团课活动，管家早早就布置好场地，放好了音乐。手残党可完全不用担心，因为老师会教步骤，并且帮助我们进行海边的小贝壳，加上灯带，加上胶棒，还可以点缀小珍珠，美美的相框小夜灯就做好了。 虽然过程中有点小费劲，不过自己亲手制作的非常有意义，感觉比自己买的成品更好看呐。今天的快乐是创作相框给的！
+	</view>
+	<view class="issue">
+		<view class="issue_1">
+			发布于2024.7.18
+		</view>
+		<view class="issue1">
+			<view class="issue1_1">
+				<image src="http://cdn.xiaodingdang1.com/2024/09/09/615ec75eed0d49459af908a754c73d68.png" mode="" style="width: 26rpx;height: 26rpx;"/>
+				<view class="issue1_2">
+					222
+				</view>
+			</view>
+			<view class="dot">
+			</view>
+			<view class="issue1_1">
+				<image src="http://cdn.xiaodingdang1.com/2024/09/09/e8f5a7979596487c97c3899415e17e91.png" mode="" style="width: 26rpx;height: 26rpx;"/>
+				<view class="issue1_2">
+					222
+				</view>
+			</view>
+			<view class="dot">
+			</view>
+			<view class="issue1_1">
+				<image src="http://cdn.xiaodingdang1.com/2024/09/09/8b2a747c530b4db6ad68d759afbcf6b5.png" mode="" style="width: 26rpx;height: 26rpx;"/>
+				<view class="issue1_2">
+					222
+				</view>
+			</view>
+		</view>
+	</view>
+</view>
+<view class="dynamicState">
+	<view class="titles1">
+		<view class="fgx">
+		</view>
+		<view class="titles">
+			宝妈动态
+		</view>
+	</view>
+		<view  class="dynamic">
+			<view class="dynamic4" wx:for="{{listData}}" wx:key="index">
+				<view class="dynamicImg1">
+				<image src="http://cdn.xiaodingdang1.com/2024/09/09/bd018b6868044d9fa8996b0bd7415512.png" mode="aspectFill" class="dynamicImg"/>
+				</view>
+				<view class="dynamicImg2">
+					<view class="dynamicImg2_1">
+						会所里的食物又好吃又营养
+					</view>
+					<view class="dynamicImg3">
+						<view class="dynamicImg3_1">
+							<image src="http://cdn.xiaodingdang1.com/2024/09/09/08d6eabc5fa341719cf94e5a1efe2aa2.png" mode="" style="width: 40rpx;height: 40rpx;border-radius: 100rpx;"/>
+							<view class="dynamicImg3_2">
+								盐焗小太阳
+							</view>
+						</view>
+						<view class="issue1_1">
+							<image src="http://cdn.xiaodingdang1.com/2024/09/09/8b2a747c530b4db6ad68d759afbcf6b5.png" mode="" style="width: 26rpx;height: 26rpx;"/>
+							<view class="issue1_2">
+								222
+							</view>
+						</view>
+					</view>
+				</view>
+			</view>
+		</view>
+</view>
+	</view>
+</view>
