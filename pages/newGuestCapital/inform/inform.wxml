@@ -2,7 +2,7 @@
 	<view  wx:for="{{getMyReminders}}" wx:key="index" class="mains">
 	<view class="dates">
 		<view class="date">
-			{{item.description}}
+			{{item.reminderDate}}
 		 </view>
 	</view>
 	<view class="content">

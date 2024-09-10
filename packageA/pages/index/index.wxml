@@ -177,7 +177,7 @@
 						<view class="headContent" bindtap="sumBindTap" data-type="7">
 							<view class="headContent1">
 								<view>
-									宝妈说
+									宝妈种草
 								</view>
 								<image
 									src="http://cdn.xiaodingdang1.com/1/120240130/84b6bf26-e4d6-4e3d-b83c-57155c90ce3a.png"
@@ -215,13 +215,13 @@
 						</view> -->
 						<view class="swiperItem">
 							<view class="hotTopic" wx:for="{{hotList}}" wx:key="index" wx:for-item="dayItem"
-							bindtap="sumBindTap" data-type="16" data-topicId="{{dayItem.topicId}}">
+							bindtap="sumBindTap" data-type="7" data-topicId="{{dayItem.topicId}}">
 								<image src="{{dayItem.topicPhotos[0]}}" mode=""
 									style="width:27%;height:100%;border-radius: 10rpx;" />
 								<view class="hotTopic1">
 									<view class="hotTopic2">
 										<image
-											src="http://cdn.xiaodingdang1.com/2024/07/04/3bbd088989c84de0b746edb67e5e6b8c.png"
+											src="http://cdn.xiaodingdang1.com/2024/09/10/452e1bedcfda405b9211fa234ebb7387.png"
 											mode="" style="width: 28rpx;height: 24rpx;" />
 										<view class="hotTopic2_1">
 											{{dayItem.topicName}}
@@ -233,15 +233,14 @@
 									</view>
 									<view class="hotTopic4">
 										<view>
-											<image wx:for="{{dayItem.userList}}" wx:if="{{index<=4}}" wx:key="index"
+											<image wx:for="{{dayItem.userList}}" wx:key="index"
 												src="{{item.avatar}}" class="topic1Text3topic1Text3"
-												style='margin-right: -0.8em !important;'></image>
+												></image>
 										</view>
 										<!-- <view class="avatar-list-stacked">
 								<text wx:for="{{dayItem.userList}}" wx:key="index" class="avatar" style="background: url({{item.avatar}}) center center;background-repeat:no-repeat;background-size: cover; background-position:0px 0px;  "></text>
 							</view> -->
-										<view class="topic1Text3_1">{{dayItem.postNum<99?dayItem.postNum:'99'}} <text
-												wx:if="{{dayItem.postNum>100}}">+</text> 人参与</view>
+										<view class="topic1Text3_1"> Ella发布</view>
 									</view>
 								</view>
 							</view>

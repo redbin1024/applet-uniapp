@@ -467,8 +467,11 @@ Page({
 				url: '/pages/newMobileMatronList/newMobileMatronList',
 			})
 		} else if (type == 7) {//宝妈社区更多
+			// wx.navigateTo({
+			// 	url: '/packageA/pages/motherSpeak/motherSpeak',
+			// })
 			wx.navigateTo({
-				url: '/packageA/pages/motherSpeak/motherSpeak',
+				url: '/pages/seeding/seeding',
 			})
 		} else if (type == 8) {//热门话题
 			wx.navigateTo({
