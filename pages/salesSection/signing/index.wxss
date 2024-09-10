@@ -65,6 +65,11 @@ picker {
 
 }
 
+.text_input {
+	border-radius: 20rpx;
+	border: 2rpx solid #EBEBEB;
+}
+
 .form_input {
 	padding: 26rpx 24rpx;
 	display: flex;
@@ -208,7 +213,7 @@ radio {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	padding:20rpx 86rpx;
+	padding: 20rpx 86rpx;
 }
 
 .fooyer_submit {
@@ -222,7 +227,8 @@ radio {
 	background-color: #F7F7F7;
 	/* padding: 16rpx; */
 }
-.input_close{
+
+.input_close {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
@@ -234,10 +240,12 @@ radio {
 	padding-right: 0;
 	margin-top: 18rpx;
 }
-.imgTap{
+
+.imgTap {
 	padding-right: 24rpx;
 }
-.input_close image{
+
+.input_close image {
 	width: 28rpx;
 	height: 28rpx;
 	object-fit: cover;

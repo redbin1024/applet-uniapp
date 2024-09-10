@@ -77,8 +77,9 @@ Page({
   },
   onJumpHome(e) {
     let id = e.currentTarget.dataset.id;
-    if (id == 0) {
-      wx.navigateTo({
+    if (id == 0) { 
+     
+      wx.redirectTo({
         url: "/sub-pages/demos/salesSection/salesSection",
       });
     }

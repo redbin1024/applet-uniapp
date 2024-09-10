@@ -52,17 +52,17 @@ Page({
     intentionList: [
       {
         title: "高意向",
-        number: 111,
+        number: 0,
         id: 1,
       },
       {
         title: "中意向",
-        number: 111,
+        number: 0,
         id: 2,
       },
       {
         title: "低意向",
-        number: 1,
+        number: 0,
         id: 3,
       },
     ],
@@ -250,7 +250,7 @@ Page({
   onJumpPerson(e) {
     let id = e.currentTarget.dataset.id;
     if (id == 1) {
-      wx.navigateTo({
+      wx.redirectTo({
         url: "/pages/salesSection/person/index",
       });
     }

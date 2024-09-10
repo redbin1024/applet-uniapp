@@ -16,7 +16,9 @@
           </view>
         </picker>
       </view>
+      
     </view>
+    <view class="spice"> </view>
     <view class="form_group">
       <view class="form_con">
         <view class="form_label">套餐价格</view>
@@ -25,6 +27,7 @@
         <input name="price" placeholder="请输入" name="" />
       </view>
     </view>
+    <view class="spice"> </view>
     <view class="form_group">
       <view class="form_con">
         <view class="form_label">实收</view>
@@ -55,6 +58,7 @@
         </picker>
       </view>
     </view>
+    <view class="spice"> </view>
     <view class="form_group">
       <view class="form_con">
         <span class="icon">*</span>
@@ -75,6 +79,7 @@
         </picker>
       </view>
     </view>
+    <view class="spice"> </view>
     <view class="form_group">
       <view class="form_con">
         <span class="icon">*</span>
@@ -96,12 +101,12 @@
       <view class="form_con" style="padding: 26rpx 0">
         <view class="form_label">签约备注</view>
       </view>
-      <view class="form_input">
+      <view class="form_input text_input">
         <textarea maxlength="150" name="contractNotes" value="{{ detail.contractNotes }}" style="height: 200rpx"
           placeholder="请填写..." />
       </view>
     </view>
-    <view class="spice"> </view>
+    <view class="spice" style="margin-top: 24rpx;"> </view>
     <view class="form_group">
       <view class="form_con">
         <view class="form_label">签约时间</view>
@@ -116,7 +121,7 @@
         </picker>
       </view>
     </view>
-    <view class="spice"> </view>
+    <!-- <view class="spice"> </view> -->
     <view class="btn-area">
       <button class="btn_class" formType="submit">
         {{ !tapId ? "确认签约" : tapId == 0 ? "收取合同金" : "确认到店" }}
