@@ -393,7 +393,7 @@ Page({
           "tabList[0].number": data.highIntent,
           "tabList[1].number": data.mediumIntent,
           "tabList[2].number": data.lowIntent,
-          "tabList[2].number":
+          "tabList[3].number":
             data.highIntent + data.mediumIntent + data.lowIntent,
         });
       }
