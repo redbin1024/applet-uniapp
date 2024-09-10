@@ -59,7 +59,7 @@
 				<view class="list3_1" bindtap="phoneCall">
 					<image src="http://cdn.xiaodingdang1.com/2024/09/05/2d9b7ed86f7c4972ad38e60ca9f29de9.png" mode="" style="width: 24rpx;height: 24rpx;"/>
 					<view class="list3_3">
-						类型销售
+						联系销售
 					</view>
 				</view>
 				<view class="list3_2" bindtap="log" data-id="{{item.id}}">
@@ -71,7 +71,8 @@
 			</view>
 		 </view>
 		 </view>
-		 <view class="list" wx:if="{{tabIndex==1}}">
+		 <view  wx:if="{{tabIndex==1}}">
+		 <view class="list" wx:for="{{myPageList}}" wx:key="index">
 			<view class="listTitle">
 				<text>{{item.customerName}}</text>
 				<text class="listTitle1">{{item.tel}}</text>
@@ -124,7 +125,7 @@
 			 <view class="list3_1" bindtap="phoneCall">
 				 <image src="http://cdn.xiaodingdang1.com/2024/09/05/2d9b7ed86f7c4972ad38e60ca9f29de9.png" mode="" style="width: 24rpx;height: 24rpx;"/>
 				 <view class="list3_3">
-					 类型销售
+					 联系销售
 				 </view>
 			 </view>
 			 <view class="list3_2" bindtap="log" data-id="{{item.id}}">
@@ -135,5 +136,6 @@
 			 </view>
 		 </view>
 		</view>
+	</view>
 	 </view>
 </view>

@@ -26,6 +26,7 @@
 	background: #fff;
 	padding: 26rpx 24rpx;
 	border-radius: 20rpx;
+	margin-bottom: 20rpx;
 }
 .listTitle{
 	font-size: 30rpx;

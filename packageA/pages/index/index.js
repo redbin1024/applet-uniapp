@@ -469,12 +469,10 @@ Page({
 				url: '/pages/newMobileMatronList/newMobileMatronList',
 			})
 		} else if (type == 7) {//宝妈社区更多
-			// wx.navigateTo({
-			// 	url: '/packageA/pages/motherSpeak/motherSpeak',
-			// })
 			wx.navigateTo({
-				url: '/pages/seeding/seeding',
+				url: '/packageA/pages/motherSpeak/motherSpeak',
 			})
+	
 		} else if (type == 8) {//热门话题
 			wx.navigateTo({
 				url: '/pages/topic/topic',
@@ -526,6 +524,10 @@ Page({
 		}else if (type == 19) {//宝宝请帖
 			wx.navigateTo({
 				url: '/pages/invitation/invitation',
+			})
+		}else if(type==20){
+			wx.navigateTo({
+				url: '/pages/seeding/seeding',
 			})
 		}
 
