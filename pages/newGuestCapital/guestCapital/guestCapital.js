@@ -58,7 +58,10 @@ Page({
       },
       {
         name:'低意向'
-      }
+      },
+      {
+        name:'全部'
+      },
     ],
   },
 
@@ -195,10 +198,13 @@ Page({
         pageSize:left.data.pageSize,
         pageNum:left.data.pageNum,
         timeCycle:left.data.timeCycle,
-        intentLeve:left.data.intentLeve
       }
       if(left.data.userId){
        data.userId=left.data.userId
+       }
+       if(left.data.intentLeve!='全部'){
+        data.intentLeve=left.data.intentLeve
+
        }
       axios.get(api.allPage,data).then(res => {
         if(res.data.code==200){

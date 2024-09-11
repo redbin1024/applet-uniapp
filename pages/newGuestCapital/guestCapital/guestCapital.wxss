@@ -1,9 +1,10 @@
 .main {
 	z-index: 999;
-	background: -webkit-gradient(linear, left top, left bottom, color-stop(10%, #C6D8FA), color-stop(100%, #F3F3F4));
+	/* background: -webkit-gradient(linear, left top, left bottom, color-stop(10%, #C6D8FA), color-stop(100%, #F3F3F4));
 	background: -webkit-linear-gradient(top, #C6D8FA 10%, #F3F3F4 100%);
 	background: -o-linear-gradient(top, #C6D8FA 10%, #F3F3F4 100%);
-	background: -ms-linear-gradient(top, #C6D8FA 10%, #F3F3F4 100%);
+	background: -ms-linear-gradient(top, #C6D8FA 10%, #F3F3F4 100%); */
+	background: #f8f9f9;
 	padding-bottom: 40rpx;
 }
 
@@ -192,7 +193,24 @@
 	font-weight: bold;
 	margin-right: 36rpx;
 }
-
+.title-sel-selecteds3{
+	color: #aaaaaa;
+	font-size: 28rpx;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	font-weight: bold;
+	margin-right: 36rpx;
+}
+.title-sel-selected3{
+	color: #333333;
+	font-size: 36rpx;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	font-weight: bold;
+	margin-right: 36rpx;
+}
 .line-style {
 	background: #3F6FFF;
 	height: 6rpx;
@@ -213,6 +231,14 @@
 
 .line-style2 {
 	background: #0BBD71;
+	height: 6rpx;
+	width: 60rpx;
+	position: relative;
+	margin-top: 10rpx;
+	border-radius: 20rpx;
+}
+.line-style3{
+	background: #333333;
 	height: 6rpx;
 	width: 60rpx;
 	position: relative;

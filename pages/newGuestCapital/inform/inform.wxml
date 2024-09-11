@@ -17,7 +17,7 @@
 				{{item.description}}
 			</view>
 		</view>
-		<view class="content_5" bindtap="look" data-id="{{item.id}}">
+		<view class="content_5" bindtap="look" data-id="{{item.customerId}}">
 			查看
 		</view>
 	</view>

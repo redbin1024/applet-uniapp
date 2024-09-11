@@ -59,7 +59,10 @@
 					<view class="list2_3">
 						{{item.nickname}}
 					</view>
-					<view class="{{item.type=='USER'?'list2_4':item.type=='STAFF'?'lists2_4':''}}">
+					<view class="list2_4" wx:if="{{item.type=='USER'}}">
+					 宝妈
+					</view>
+					<view class="lists2_4" wx:if="{{item.type=='STAFF'}}">
 						{{item.staffPost}}
 					</view>
 				</view>

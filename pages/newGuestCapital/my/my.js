@@ -108,11 +108,11 @@ Page({
   let left=this
   axios.get(api.userInfo).then(res => {
     if(res.data.code==200){
-      wx.showToast({
-        title: res.data.msg,
-        icon: 'none',
-        duration: 2000//持续的时间
-      })
+      // wx.showToast({
+      //   title: res.data.msg,
+      //   icon: 'none',
+      //   duration: 2000//持续的时间
+      // })
       left.setData({
         userList:res.data.data
       })

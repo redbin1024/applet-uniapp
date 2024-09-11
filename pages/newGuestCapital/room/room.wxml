@@ -4,7 +4,7 @@
 			{{item.name}}
 		</view>
 	</view>
-	<view wx:if="{{tabIndex==0}}">
+	<view wx:if="{{tabIndex==1}}">
 	<view class="inquire">
 		<view class="inquire_1">
 			选择时间
@@ -116,7 +116,7 @@
 	</view>
 </view>
 </view>
-<view wx:if="{{tabIndex==1}}">
+<view wx:if="{{tabIndex==0}}">
 	<view class="inquire">
 		<view class="inquire2">
 			<view class="inquire2_1">
@@ -185,7 +185,7 @@
 		</view>
 		<view class="roomList2">
 			<view   wx:for="{{item.list}}" wx:key="index">
-				<view class="roomList3_1"  wx:if="{{item.type==1}}" bindtap="room">
+				<view class="roomList3_1"  wx:if="{{item.type==1}}" >
 					<view class="roomList3_2">
 						{{item.fh}}
 					</view>
@@ -193,7 +193,7 @@
 						{{item.name}}
 					</view>
 				</view>
-				<view class="roomList4_1"  wx:if="{{item.type==2}}">
+				<view class="roomList4_1"  wx:if="{{item.type==2}}" bindtap="room">
 					<view class="roomList4_2">
 						{{item.fh}}
 					</view>
@@ -206,7 +206,7 @@
 						</view>
 					</view>
 				</view>
-				<view class="roomList5_1"  wx:if="{{item.type==3}}">
+				<view class="roomList5_1"  wx:if="{{item.type==3}}" bindtap="room">
 					<view class="roomList5_2">
 						{{item.fh}}
 					</view>
@@ -219,7 +219,7 @@
 						</view>
 					</view>
 				</view>
-				<view class="roomList6_1"  wx:if="{{item.type==4}}">
+				<view class="roomList6_1"  wx:if="{{item.type==4}}" bindtap="room">
 					<view class="roomList6_2">
 						{{item.fh}}
 					</view>
