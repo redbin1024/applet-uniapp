@@ -103,10 +103,11 @@
 .inform2_3 {
 	display: flex;
 	margin-top: 28rpx;
+	width: 100%;
 }
 
 .inform2_4 {
-	margin-right: 120rpx;
+	width: 33%;
 }
 
 .inform2_5 {
@@ -124,6 +125,7 @@
 	color: #FF6C11;
 	font-size: 32rpx;
 	margin-right: 10rpx;
+	font-weight: bold;
 }
 
 
@@ -283,6 +285,7 @@
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
+	margin-bottom: 10rpx;
 }
 
 .list1_2 {

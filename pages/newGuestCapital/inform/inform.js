@@ -73,7 +73,7 @@ Page({
   },
   getMyReminders(){
     let left=this
-    axios.get(api.getMyReminders).then(res => {
+    axios.get(api.notification).then(res => {
       if(res.data.code==200){
               left.setData({
                 getMyReminders:res.data.data
