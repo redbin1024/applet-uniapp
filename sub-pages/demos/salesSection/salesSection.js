@@ -137,22 +137,22 @@ Page({
       {
         id: 0,
         name: "高意向",
-        number: 1,
+        number: 0,
       },
       {
         id: 1,
         name: "中意向",
-        number: 1,
+        number: 0,
       },
       {
         id: 2,
         name: "低意向",
-        number: 2,
+        number: 0,
       },
       {
         id: 3,
         name: "全部",
-        number: 2,
+        number: 0,
       },
     ],
     intentLeve: 0,
@@ -181,7 +181,7 @@ Page({
    */
   onShow() {
     this.getPageList();
-    this.getMyStats();
+    this.getMyStats(true);
     this.getNotification();
   },
 
@@ -230,11 +230,13 @@ Page({
       });
     }
   },
-  bindMoonChange(e){
+  bindMoonChange(e) {
     console.log("picker发送选择改变，携带值为", e.detail.value);
     this.setData({
-      moonIndex : e.detail.value
+      moonIndex: e.detail.value,
     });
+
+    this.getMyStats(false);
     this.getPageList();
   },
   onLab(e) {
@@ -245,18 +247,7 @@ Page({
     });
     this.getPageList();
   },
-  onMoon() {
-    let type;
-    if (this.data.orderByType == 1) {
-      type = 2;
-    } else {
-      type = 1;
-    }
-    this.setData({
-      orderByType: type,
-    });
-    this.getPageList();
-  },
+
   onJumpPerson(e) {
     let id = e.currentTarget.dataset.id;
     if (id == 1) {
@@ -305,6 +296,8 @@ Page({
     this.setData({
       remindIndex: e.detail.value,
     });
+
+    this.getMyStats(false);
     this.getPageList();
   },
   onJumpChexk(e) {
@@ -356,7 +349,7 @@ Page({
       pageNum: _this.data.pageNum,
       reminderStatus: type,
       // orderByType: _this.data.orderByType,
-      timeCycle:this.data.mooonList[this.data.moonIndex].value,
+      timeCycle: this.data.mooonList[this.data.moonIndex].value,
       intentLeve: leve,
     };
     axios.get(api.myPage, data).then((res) => {
@@ -384,14 +377,40 @@ Page({
       }
     });
   },
-  getMyStats() {
-    axios.get(api.myStats).then((res) => {
+  getMyStats(isLab) {
+    let dataLab;
+    if (!isLab) {
+      let type = "";
+      switch (this.data.remindIndex) {
+        case "0":
+          type = "";
+          break;
+        case "1":
+          type = true;
+          break;
+        case "2":
+          type = false;
+          break;
+      }
+      dataLab = {
+        reminderStatus: type,
+        timeCycle: this.data.mooonList[this.data.moonIndex].value,
+      };
+    } else {
+      dataLab = {};
+    }
+
+    axios.get(api.myStats, dataLab).then((res) => {
       if (res.data.code == 200) {
         let data = res.data.data;
+        if (isLab) {
+          this.setData({
+            "intentionList[0].number": data.highIntent,
+            "intentionList[1].number": data.mediumIntent,
+            "intentionList[2].number": data.lowIntent,
+          });
+        }
         this.setData({
-          "intentionList[0].number": data.highIntent,
-          "intentionList[1].number": data.mediumIntent,
-          "intentionList[2].number": data.lowIntent,
           "tabList[0].number": data.highIntent,
           "tabList[1].number": data.mediumIntent,
           "tabList[2].number": data.lowIntent,
