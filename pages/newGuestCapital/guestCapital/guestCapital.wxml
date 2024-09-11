@@ -121,6 +121,11 @@
 					<view class="line-style2" wx:if="{{currentIndex==2}}">
 					</view>
 				</view>
+				<view class="{{currentIndex==index?'title-sel-selected3':'title-sel-selecteds3'}}" wx:if="{{index==3}}">
+					{{item.name}}
+					<view class="line-style3" wx:if="{{currentIndex==3}}">
+					</view>
+				</view>
 			</view>
 		</view>
 		<view class="informIf1">
@@ -155,7 +160,7 @@
 					</view>
 				</view>
 				<view class="list2">
-					<view class="list8_1"  wx:for="{{item.intentLeveRecords}}" wx:key="index"> 
+					<view class="list8_1"  wx:for="{{item.intentLeveRecords}}" wx:key="index" wx:if="{{index==0}}"> 
 						<view class="list2_1">
 							<view class="list2_5">
 								操作日志:
