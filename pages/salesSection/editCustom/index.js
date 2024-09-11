@@ -69,7 +69,8 @@ Page({
     const param ={
       ...e.detail.value,
       isArrivedAtStore:e.detail.value.isArrivedAtStore=="是"?true:false,
-      isValid:e.detail.value.isValid=="是"?true:false
+      isValid:e.detail.value.isValid=="是"?true:false,
+      customerId:this.data.customerId
     }
     console.log(param);
     // return

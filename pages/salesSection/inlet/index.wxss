@@ -3,7 +3,13 @@
 	background-size: 100% auto;
 }
 .content{
-	padding:180rpx 32rpx 0 32rpx;
+	padding:80rpx 32rpx 0 32rpx;
+    /* top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    position: absolute;
+    margin: auto; */
 }
 .title{
 	color: #3259ce;
@@ -22,6 +28,7 @@
 .icon{
 	text-align: center;
 	margin: 30rpx 0;
+	/* margin-bottom: 126rpx; */
 }
 .next{
 	display: flex;

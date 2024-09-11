@@ -33,7 +33,7 @@
                 <view class="form_label">预产期</view>
             </view>
             <view class="form_input">
-                <input class="weui-input" name="dueDate" value="{{detail.dueDate}}" placeholder="请输入预产期" />
+                <input class="weui-input" name="dueDate" value="{{deatil.dueDate}}" placeholder="请输入预产期" />
             </view>
         </view>
         <view class="form_group">
@@ -69,15 +69,16 @@
                 <view class="form_label">是否为有效客户</view>
             </view>
             <view class="form_input">
-                <input class="weui-input" name="isValid" value="{{detail.isValid?'是':'否'}}" placeholder="请输入" />
+                <input class="weui-input" name="isValid" value="{{deatil.isValid?'是':'否'}}" placeholder="请输入" />
             </view>
         </view>
         <view class="form_group">
             <view class="form_con">
                 <view class="form_label">是否到店</view>
             </view>
+          
             <view class="form_input">
-                <input class="weui-input" name="isArrivedAtStore" value="{{detail.isArrivedAtStore?'是':'否'}}" placeholder="请输入" />
+                <input class="weui-input" name="isArrivedAtStore" value="{{deatil.isArrivedAtStore?'是':'否'}}" placeholder="请输入" />
             </view>
         </view>
         <view class="form_group">
