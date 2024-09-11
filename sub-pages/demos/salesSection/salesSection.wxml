@@ -25,7 +25,7 @@
                     <view class="list_item">
                         <p class="problemtitle">线索阶段</p>
                         <!-- <view class="container_canvas"> -->
-                        <ec-canvas force-use-old-canvas="true" id="mychart-dom-bar" canvas-id="mychart-bar"
+                        <ec-canvas force-use-old-canvas="false" id="mychart-dom-bar" canvas-id="mychart-bar"
                             ec="{{ ec }}"></ec-canvas>
                         <!-- </view> -->
 
