@@ -9,8 +9,7 @@
                 <view class="intention">
 
                     <view class="list_item">
-                        <view class="list" wx:for="{{ intentionList }}" wx:key="id" 
-                            data-id="{{item.id}}">
+                        <view class="list" wx:for="{{ intentionList }}" wx:key="id" data-id="{{item.id}}">
                             <p class="list_title">{{ item.title }}</p>
                             <view class="number_con">
                                 <p class="number" data-index="{{id}}"
@@ -26,9 +25,10 @@
                     <view class="list_item">
                         <p class="problemtitle">线索阶段</p>
                         <!-- <view class="container_canvas"> -->
-                            <ec-canvas force-use-old-canvas="true"  id="mychart-dom-bar" canvas-id="mychart-bar" ec="{{ ec }}"></ec-canvas>
+                        <ec-canvas force-use-old-canvas="true" id="mychart-dom-bar" canvas-id="mychart-bar"
+                            ec="{{ ec }}"></ec-canvas>
                         <!-- </view> -->
-                        
+
                     </view>
                 </view>
                 <view class="tips">
@@ -53,13 +53,14 @@
                         </view>
                     </view>
                     <view class="screen">
-                        <view class="left" >
+                        <view class="left">
                             <!-- <span>本月</span>
                             <view class="scr_icon">
                                 <image
                                     src="{{orderByType==1?'http://cdn.xiaodingdang1.com/2024/09/06/574f5036d2214c6d86f010cf8a53db22.png':'http://cdn.xiaodingdang1.com/2024/09/06/cb4fe7a55068442bbb4d4a6b081300e2.png'}}" />
                             </view> -->
-                            <picker bindchange="bindMoonChange" mode="selector" range-key="{{'title'}}" value="{{moonIndex}}" range="{{mooonList}}" >
+                            <picker bindchange="bindMoonChange" mode="selector" range-key="{{'title'}}"
+                                value="{{moonIndex}}" range="{{mooonList}}">
                                 <view class="picker">
                                     筛选: <span>{{mooonList[moonIndex].title}}</span>
                                     <image
@@ -82,7 +83,7 @@
                     </view>
                     <view class="clue_content_list">
                         <view class="clue_list" wx:for="{{ clueList }}" wx:key="id" bindtap="onJumpClue"
-                        data-id="{{item.customerId}}">
+                            data-id="{{item.customerId}}">
                             <view class="clue_header">
                                 <span
                                     class="{{item.leadStatus=='FOLLOWED_UP'?'follow-up':'not-followed-up'}}">{{item.leadStatus=='FOLLOWED_UP'?'已跟进':'未跟进'}}</span>
@@ -103,7 +104,8 @@
                                         意向度：
                                     </view>
 
-                                    <view class="text_info"   style="color:{{item.intentLeve=='中意向'?'#FF6C11':item.intentLeve=='低意向'?'#0BBD71':'#3f6fff'}}">
+                                    <view class="text_info"
+                                        style="color:{{item.intentLeve=='中意向'?'#FF6C11':item.intentLeve=='低意向'?'#0BBD71':'#3f6fff'}}">
                                         {{item.intentLeve}}
                                     </view>
                                 </view>
@@ -130,7 +132,9 @@
                                     <view class="info">
                                         是否到店：
                                     </view>
-                                    <view class="info_text info" style="color:{{item.isArrivedAtStore?'#646A73':'#3f6fff'}}">{{item.isArrivedAtStore?'是':'否'}}</view>
+                                    <view class="info_text info"
+                                        style="color:{{item.isArrivedAtStore?'#646A73':'#3f6fff'}}">
+                                        {{item.isArrivedAtStore?'是':'否'}}</view>
                                 </view>
                                 <view class="clue_item">
                                     <image class="clue_icon"
@@ -171,11 +175,9 @@
             </view>
         </view>
     </view>
-    <cover-view class="suspension"  bindtap="onAddCustom">
-        <!-- <view class="suspension" bindtap="onAddCustom"> -->
-          <cover-view  class="text_p">新增客户</cover-view>
-        <!-- </view> -->
-      </cover-view>
+
+
+
     <!-- <view class="footer_btn">
         <view class="footer_list" wx:for="{{['首页', '我的']}}" wx:key="index" data-id="{{index}}" bindtap="onJumpPerson">
             <image class="footer_icon" data-id="{{index}}"
@@ -185,4 +187,9 @@
             </view>
         </view>
     </view> -->
+    <c-fab bottom="150" right="0">
+        <view class="suspension" bindtap="onAddCustom">
+            <view class="text_p">新增客户</view>
+        </view>
+    </c-fab>
 </view>

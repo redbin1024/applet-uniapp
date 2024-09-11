@@ -83,6 +83,7 @@
     "pages/newPackageDetails/newPackageDetails",
     "pages/newMobileMatronList/newMobileMatronList",
     "components/newBottom/newBottom",
+    "components/movableArea/movableArea",
     "pages/management/dataAnalysis/dataAnalysis",
     "pages/management/dataAnalysisDetails/dataAnalysisDetails",
     "components/popUpWindows/popUpWindows",
