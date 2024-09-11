@@ -10,11 +10,11 @@
 			<view class="content_2">
 				<image src="http://cdn.xiaodingdang1.com/2024/09/03/246c8abf42324f1db52f5b4e3dc68714.png" mode="" style="width: 52rpx;height: 52rpx;" />
 				<view class="content_3">
-					{{item.title}}
+					{{item.type=='NEW_ACTION'?'新操作':'已延期'}}
 				</view>
 			</view>
 			<view class="content_4">
-				{{item.description}}
+				{{item.note}}
 			</view>
 		</view>
 		<view class="content_5" bindtap="look" data-id="{{item.customerId}}">
