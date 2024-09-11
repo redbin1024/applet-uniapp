@@ -1,7 +1,11 @@
 .main{
-	background: #Fff;
+	/* background: #Fff; */
 	padding: 26rpx 32rpx;
-    margin-top: 128rpx;
+		margin-top: 128rpx;
+		padding-top: 0rpx;
+}
+page{
+	background: #F8F9F9;
 }
 .mains{
 	margin-bottom: 20rpx;
@@ -9,6 +13,7 @@
 .dates{
 	display: flex;
 	justify-content: center;
+	margin-top: 24rpx;
 }
 .date{
 	color: #6C91FF;
@@ -25,6 +30,7 @@
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
+	border-radius: 20rpx;
 }
 .content_1{
 }

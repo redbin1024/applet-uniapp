@@ -53,12 +53,20 @@
                         </view>
                     </view>
                     <view class="screen">
-                        <view class="left" bindtap="onMoon">
-                            <span>本月</span>
+                        <view class="left" >
+                            <!-- <span>本月</span>
                             <view class="scr_icon">
                                 <image
                                     src="{{orderByType==1?'http://cdn.xiaodingdang1.com/2024/09/06/574f5036d2214c6d86f010cf8a53db22.png':'http://cdn.xiaodingdang1.com/2024/09/06/cb4fe7a55068442bbb4d4a6b081300e2.png'}}" />
-                            </view>
+                            </view> -->
+                            <picker bindchange="bindMoonChange" mode="selector" range-key="{{'title'}}" value="{{moonIndex}}" range="{{mooonList}}" >
+                                <view class="picker">
+                                    筛选: <span>{{mooonList[moonIndex].title}}</span>
+                                    <image
+                                        src="http://cdn.xiaodingdang1.com/2024/09/04/02355be628434f89a391294d986a8e98.png">
+                                    </image>
+                                </view>
+                            </picker>
                         </view>
                         <view class="right">
 
@@ -166,7 +174,7 @@
     <view class="suspension" bindtap="onAddCustom">
         <p>新增客户</p>
     </view>
-    <view class="footer_btn">
+    <!-- <view class="footer_btn">
         <view class="footer_list" wx:for="{{['首页', '我的']}}" wx:key="index" data-id="{{index}}" bindtap="onJumpPerson">
             <image class="footer_icon" data-id="{{index}}"
                 src="{{index==0?'http://cdn.xiaodingdang1.com/2024/09/05/be861056dd3c45d4b934d0eaa5859d04.png':'http://cdn.xiaodingdang1.com/2024/09/05/8dce8469fff14718bbdd8dd393ae7263.png'}}" />
@@ -174,5 +182,5 @@
                 {{item}}
             </view>
         </view>
-    </view>
+    </view> -->
 </view>

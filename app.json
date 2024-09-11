@@ -147,6 +147,7 @@
     "pages/salesSection/viewDetail/index",
     "pages/salesSection/editCustom/index",
     "pages/salesSection/signing/index",
+    "pages/salesSection/inlet/index",
     "pages/salesSection/remind/index",
     "pages/salesSection/person/index",
     "pages/salesSection/mySigning/index",

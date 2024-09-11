@@ -294,7 +294,7 @@ color: #646A73;
   height: 24rpx;
 }
 
-.screen .right {
+.screen .right ,.screen .left{
   font-family: PingFang SC, PingFang SC;
   font-weight: 400;
   font-size: 28rpx;

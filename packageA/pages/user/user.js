@@ -226,7 +226,7 @@ Page({
   },
   salesSection(){
     wx.navigateTo({
-      url: '/sub-pages/demos/salesSection/salesSection',
+      url: '/pages/salesSection/inlet/index',
     })
   }
 });

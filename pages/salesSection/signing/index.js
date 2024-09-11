@@ -21,8 +21,8 @@ Page({
     visibility: false,
     tapId: "",
     amount: "",
-    capsuleTop: '', 
-    capsuleHeight: '', 
+    capsuleTop: "",
+    capsuleHeight: "",
     navbarHeight: "",
     detail: {
       mealId: "",
@@ -64,10 +64,14 @@ Page({
    */
   onShow() {
     this.setData({
-      capsuleTop: App.globalData.capsule.top, 
-      capsuleHeight: App.globalData.capsule.height, 
-      navbarHeight: (App.globalData.capsule.top - App.globalData.system.statusBarHeight) * 2 + App.globalData.capsule.height + App.globalData.system.statusBarHeight, 
-    })
+      capsuleTop: App.globalData.capsule.top,
+      capsuleHeight: App.globalData.capsule.height,
+      navbarHeight:
+        (App.globalData.capsule.top - App.globalData.system.statusBarHeight) *
+          2 +
+        App.globalData.capsule.height +
+        App.globalData.system.statusBarHeight,
+    });
   },
 
   /**
@@ -118,10 +122,11 @@ Page({
             icon: "success",
             duration: 2000,
           });
-
-          wx.navigateBack({
-            delta: 1,
-          });
+            setTimeout(() => {
+              wx.navigateBack({
+                delta: 1,
+              });
+            }, 500);
         } else {
           wx.showToast({
             title: `${res.data.msg}`,

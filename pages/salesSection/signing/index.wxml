@@ -8,7 +8,7 @@
         <view class="form_label">选择套餐</view>
       </view>
       <view class="form_input">
-        <picker bindchange="bindPickerChange" range="{{ pageList }}" range-key="{{ 'packageName' }}" mode="selector">
+        <picker bindchange="bindPickerChange" disabled="{{!priceShow}}" range="{{ pageList }}" range-key="{{ 'packageName' }}" mode="selector">
           <view class="picker">
             {{ pageList[detail.mealId].packageName || "选择套餐" }}
             <image class="right-icon"
@@ -24,7 +24,7 @@
         <view class="form_label">套餐价格</view>
       </view>
       <view class="form_input">
-        <input name="price" placeholder="请输入" name="" />
+        <input name="price" placeholder="请输入"  disabled="{{!priceShow}}" name="" />
       </view>
     </view>
     <view class="spice"> </view>
@@ -39,7 +39,7 @@
           </view>
         </view>
 
-        <input name="paymentAmount" value="{{ detail.paymentAmount }}" style="width: 120rpx" placeholder="请输入" />
+        <input name="paymentAmount"  disabled="{{!priceShow}}" value="{{ detail.paymentAmount }}" style="width: 120rpx" placeholder="请输入" />
       </view>
     </view>
     <view class="spice"> </view>
@@ -49,7 +49,7 @@
         <view class="form_label">服务开始时间</view>
       </view>
       <view class="form_input">
-        <picker mode="date" bindchange="bindStartChange" value="{{ detail.serviceStartDate }}" name="serviceStartDate">
+        <picker mode="date" bindchange="bindStartChange"  disabled="{{!priceShow}}" value="{{ detail.serviceStartDate }}" name="serviceStartDate">
           <view class="picker">
             {{ detail.serviceStartDate || "选择时间" }}
             <image class="right-icon"
@@ -67,10 +67,10 @@
       <view class="form_input" style="width: 60%">
         <view class="input_label">
           共
-          <input name="contractDays" value="{{ detail.contractDays }}" placeholder="请输入" />
+          <input name="contractDays"  disabled="{{!priceShow}}" value="{{ detail.contractDays }}" placeholder="请输入" />
           天
         </view>
-        <picker mode="date" bindchange="bindEndChange" value="{{ detail.serviceEndDate }}" name="serviceEndDate">
+        <picker mode="date" bindchange="bindEndChange"  disabled="{{!priceShow}}" value="{{ detail.serviceEndDate }}" name="serviceEndDate">
           <view class="picker" style="text-align: right">
             {{ detail.serviceEndDate || "选择时间" }}
             <image class="right-icon"
@@ -86,7 +86,7 @@
         <view class="form_label">签约房型</view>
       </view>
       <view class="form_input">
-        <picker bindchange="bindRoomChange" value="{{ detail.roomIndex }}" range-key="{{ 'suiteName' }}" mode="selector"
+        <picker bindchange="bindRoomChange"  disabled="{{!priceShow}}" value="{{ detail.roomIndex }}" range-key="{{ 'suiteName' }}" mode="selector"
           range="{{ roomList }}">
           <view class="picker">
             {{ roomList[detail.roomIndex].suiteName || "请选择" }}
@@ -102,7 +102,7 @@
         <view class="form_label">签约备注</view>
       </view>
       <view class="form_input text_input">
-        <textarea maxlength="150" name="contractNotes" value="{{ detail.contractNotes }}" style="height: 200rpx"
+        <textarea maxlength="150" name="contractNotes"  disabled="{{!priceShow}}" value="{{ detail.contractNotes }}" style="height: 200rpx"
           placeholder="请填写..." />
       </view>
     </view>
@@ -112,7 +112,7 @@
         <view class="form_label">签约时间</view>
       </view>
       <view class="form_input">
-        <picker mode="date" bindchange="bindDateChange" name="contractSignDate" value="{{ detail.contractSignDate }}">
+        <picker mode="date" bindchange="bindDateChange"  disabled="{{!priceShow}}" name="contractSignDate" value="{{ detail.contractSignDate }}">
           <view class="picker">
             {{ detail.contractSignDate || "选择" }}
             <image class="right-icon"

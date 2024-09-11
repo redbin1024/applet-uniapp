@@ -89,7 +89,7 @@ Page({
     if (id == 0) { 
      
       wx.redirectTo({
-        url: "/sub-pages/demos/salesSection/salesSection",
+        url: "/pages/salesSection/inlet/index",
       });
     }
   },

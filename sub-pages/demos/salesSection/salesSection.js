@@ -48,6 +48,12 @@ Page({
       onInit: combo,
     },
     bgColor: "",
+    mooonList: [
+      { title: "本月", value: "month" },
+      { title: "本周", value: "week" },
+      { title: "当天", value: "day" },
+    ],
+    moonIndex: 0,
     intentionList: [
       {
         title: "高意向",
@@ -153,7 +159,6 @@ Page({
     pageSize: 10,
     pageNum: 1,
     orderByType: 1, // 1=时间降序；2=时间升序；
-   
   },
 
   // "usingComponents": {
@@ -178,7 +183,6 @@ Page({
     this.getPageList();
     this.getMyStats();
     this.getNotification();
-    
   },
 
   /**
@@ -226,6 +230,13 @@ Page({
       });
     }
   },
+  bindMoonChange(e){
+    console.log("picker发送选择改变，携带值为", e.detail.value);
+    this.setData({
+      moonIndex : e.detail.value
+    });
+    this.getPageList();
+  },
   onLab(e) {
     let id = e.currentTarget.dataset.id;
     console.log(id);
@@ -244,7 +255,6 @@ Page({
     this.setData({
       orderByType: type,
     });
-    console.log(type);
     this.getPageList();
   },
   onJumpPerson(e) {
@@ -345,7 +355,8 @@ Page({
       pageSize: _this.data.pageSize,
       pageNum: _this.data.pageNum,
       reminderStatus: type,
-      orderByType: _this.data.orderByType,
+      // orderByType: _this.data.orderByType,
+      timeCycle:this.data.mooonList[this.data.moonIndex].value,
       intentLeve: leve,
     };
     axios.get(api.myPage, data).then((res) => {

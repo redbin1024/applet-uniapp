@@ -2,12 +2,16 @@
 // 获取应用实例
 Component({
   properties: {
-    selected:{
+    selected: {
       type: Number,
       value: 0
     },
+    isSalestion: {
+      type: Boolean,
+      value: false
+    }
   },
-  data:{
+  data: {
     color: "#AAAAAA",
     selectedColor: "#3F6FFF",
     backgroundColor: "#ffffff",
@@ -27,10 +31,17 @@ Component({
     ],
   },
   methods: {
-    nav(e){
+    nav(e) {
       const data = e.currentTarget.dataset
       const url = data.path
-      if (url){
+      if (data.index == 1 && this.data.isSalestion) {
+
+        wx.redirectTo({
+          url: "/pages/salesSection/person/index"
+        })
+        return
+      }
+      if (url) {
         wx.redirectTo({
           url: url,
         })

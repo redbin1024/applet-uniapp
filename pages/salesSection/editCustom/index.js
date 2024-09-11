@@ -10,7 +10,8 @@ Page({
     detail: {},
     capsuleTop: '', //胶囊距离屏幕顶部的距离
     capsuleHeight: '', //胶囊高度
-    navbarHeight: '' //导航栏高度
+    navbarHeight: '' ,//导航栏高度
+    isExpant:true
   },
 
   /**
@@ -72,10 +73,12 @@ Page({
           icon: "success",
           duration: 2000,
         });
-
-        wx.navigateBack({
-          delta: 1,
-        });
+        setTimeout(() => {
+          wx.navigateBack({
+            delta: 1,
+          });
+        }, 500);
+       
       } else {
         wx.showToast({
           title: `${res.data.msg}`,

@@ -144,10 +144,11 @@ Page({
           icon: "success",
           duration: 2000,
         });
-
-        wx.navigateBack({
-          delta: 1,
-        });
+        setTimeout(() => {
+          wx.navigateBack({
+            delta: 1,
+          });
+        }, 500);
       } else {
         wx.showToast({
           title: `${res.data.msg}`,

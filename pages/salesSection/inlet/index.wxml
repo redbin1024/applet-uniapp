@@ -1,0 +1,47 @@
+<navigation
+  background="{{ bgColor }}"
+  title="客资跟踪"
+  isSowArrow="{{ false }}"
+></navigation>
+<view class="main">
+  <view class="content">
+    <view class="title"> XiaoDingDang </view>
+    <view class="title1"> 欢迎来到 </view>
+    <view class="title1"> 宝妈小叮当 </view>
+    <view class="icon">
+      <image
+        src="http://cdn.xiaodingdang1.com/2024/09/02/02603fb20af44fc89834baffc5dc7f15.jpg"
+        mode=""
+        style="width: 100rpx; height: 100rpx"
+      />
+    </view>
+    <view class="next" bindtap="guestCapital">
+      <view class="next1">
+        <view class="next1_1"> 客资跟踪 </view>
+        <view class="next1_2"> 智能化帮您更快成交 </view>
+      </view>
+      <view>
+        <image
+          src="http://cdn.xiaodingdang1.com/2024/09/02/3c8daf2df85b467e9ea2753766dfdce2.png"
+          mode=""
+          style="width: 164rpx; height: 164rpx"
+        />
+      </view>
+    </view>
+    <view class="next" bindtap="room">
+      <view class="next1">
+        <view class="next1_1"> 房态管理 </view>
+        <view class="next1_2"> 智能化帮您更好排房 </view>
+      </view>
+      <view>
+        <image
+          src="http://cdn.xiaodingdang1.com/2024/09/02/ced19c5fb3584923aedddde1747a039c.png"
+          mode=""
+          style="width: 164rpx; height: 164rpx"
+        />
+      </view>
+    </view>
+    <view class="blank"> </view>
+  </view>
+</view>
+<newBottomTab selected="0" isSalestion></newBottomTab>

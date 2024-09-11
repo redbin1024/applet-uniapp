@@ -68,6 +68,7 @@ picker {
 .text_input {
 	border-radius: 20rpx;
 	border: 2rpx solid #EBEBEB;
+	width: 100%;
 }
 
 .form_input {
