@@ -9,7 +9,7 @@
 			 <view class="fgx"></view>
 		 </view>
 		 <view class="cause2">
-			{{listData.name}}
+			{{listData.tagName}}
 		 </view>
 		 <view class="cause3">
 			{{listData.desc}}
