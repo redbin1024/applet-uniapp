@@ -9,7 +9,7 @@
                 <view class="intention">
 
                     <view class="list_item">
-                        <view class="list" wx:for="{{ intentionList }}" wx:key="id" bindtap="onJump"
+                        <view class="list" wx:for="{{ intentionList }}" wx:key="id" 
                             data-id="{{item.id}}">
                             <p class="list_title">{{ item.title }}</p>
                             <view class="number_con">
@@ -171,9 +171,11 @@
             </view>
         </view>
     </view>
-    <view class="suspension" bindtap="onAddCustom">
-        <p>新增客户</p>
-    </view>
+    <cover-view class="suspension"  bindtap="onAddCustom">
+        <!-- <view class="suspension" bindtap="onAddCustom"> -->
+          <cover-view  class="text_p">新增客户</cover-view>
+        <!-- </view> -->
+      </cover-view>
     <!-- <view class="footer_btn">
         <view class="footer_list" wx:for="{{['首页', '我的']}}" wx:key="index" data-id="{{index}}" bindtap="onJumpPerson">
             <image class="footer_icon" data-id="{{index}}"

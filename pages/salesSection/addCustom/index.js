@@ -132,7 +132,7 @@ Page({
       intentSuiteId: 0,
       intentPackageId: 0,
       address: data.address,
-      isValid: e.detail.value.customIndex == 0 ? true : false,
+      isValid: this.data.customIndex == 0 ? true : false,
     };
     axios
       .post(api.createCustomerSale, param)

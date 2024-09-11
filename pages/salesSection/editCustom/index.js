@@ -66,7 +66,14 @@ Page({
   onShareAppMessage() {},
   formSubmit(e) {
     console.log("form发生了submit事件，携带数据为：", e.detail.value);
-    axios.post(api.updateDetail, this.data.deatil).then((res) => {
+    const param ={
+      ...e.detail.value,
+      isArrivedAtStore:e.detail.value.isArrivedAtStore=="是"?true:false,
+      isValid:e.detail.value.isValid=="是"?true:false
+    }
+    console.log(param);
+    // return
+    axios.post(api.updateDetail, param).then((res) => {
       if (res.data.code == 200) {
         wx.showToast({
           title: "编辑成功",

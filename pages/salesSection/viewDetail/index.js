@@ -24,7 +24,7 @@ Page({
     this.setData({
       customerId: options.id,
     });
-    this.getDetail({ customerId: options.id });
+    
   },
   onClickEx() {
     this.setData({
@@ -58,6 +58,7 @@ Page({
         App.globalData.capsule.height +
         App.globalData.system.statusBarHeight,
     });
+    this.getDetail({ customerId: this.data.customerId });
   },
 
   /**
@@ -106,6 +107,7 @@ Page({
           "deatil.followUpLogs": res.data.data.followUpLogs.slice(0, 1),
           recoverList: res.data.data.followUpLogs.slice(0, 1),
         });
+        console.log(res.data.data);
       }
     });
   },

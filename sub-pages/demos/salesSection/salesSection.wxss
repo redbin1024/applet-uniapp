@@ -307,7 +307,9 @@ color: #646A73;
   color: #000;
   margin-left: 10rpx;
 }
-
+.screen .left{
+  margin-left: 0rpx;
+}
 .follow-up,
 .not-followed-up,
 .not-reminded,
@@ -509,9 +511,10 @@ color: #646A73;
   z-index: 9999;
 }
 
-.suspension p {
+.suspension .text_p {
   width: 50%;
   text-align: center;
+  white-space:pre-wrap
 }
 
 .tab_sl {
