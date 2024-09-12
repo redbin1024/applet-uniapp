@@ -117,23 +117,23 @@ Page({
 
   formSubmit(e) {
     console.log("form发生了submit事件，携带数据为：", e.detail.value);
-    let data = e.detail.value;
+    let dataForm = e.detail.value;
     let param = {
-      name: data.name,
-      momBirthday: data.momBirthday,
-      tel: data.tel,
-      source: data.source,
-      dueDate: data.dueDate,
-      age: data.age,
-      wechat: data.wechat,
+      name: dataForm.name,
+      momBirthday: dataForm.momBirthday,
+      tel: dataForm.tel,
+      source: dataForm.source,
+      dueDate: dataForm.dueDate,
+      age: dataForm.age,
+      wechat: dataForm.wechat,
       customerOperateBO: {
-        followUpLog: data.followUpLog,
+        followUpLog: dataForm.followUpLog,
         customerTagId: this.data.activeLabel,
         intentLeve: this.data.intentionList[this.data.intentionIndex],
       },
-      intentSuiteId: 0,
-      intentPackageId: 0,
-      address: data.address,
+      // intentSuiteId: 0,
+      // intentPackageId: 0,
+      address: dataForm.address,
       isValid: this.data.customIndex == 0 ? true : false,
     };
     axios

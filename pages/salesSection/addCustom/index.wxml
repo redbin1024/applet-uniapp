@@ -73,7 +73,7 @@
         <view class="form_group">
             <view class="form_label">写跟进</view>
             <view class="form_input" style="padding: 26rpx 0;background: transparent;">
-                <textarea maxlength="150" style="height: 200rpx;" value="{{followUpLog}}" name="{{followUpLog}}"
+                <textarea maxlength="150" style="height: 200rpx;" value="{{followUpLog}}" name="followUpLog"
                     placeholder="请填写跟进..." />
             </view>
 
