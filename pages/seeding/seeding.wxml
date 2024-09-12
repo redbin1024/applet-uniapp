@@ -8,7 +8,7 @@
 				<video wx:if="{{item.type == 'video'}}" class="u-wrp-bnr" src="{{item.url}}"
 					bindtap="preview" data-index="{{index}}"></video>
 				<image class="u-wrp-bnr" src="{{item.url}}" bindtap="preview" data-type="18"
-					data-index="{{index}}" data-clubactivities="{{clubHomeList.clubActivities[index]}}"></image>
+					data-index="{{index}}" data-clubactivities="{{clubHomeList.clubActivities[index]}}"  mode="aspectFill"></image>
 			</swiper-item>
 		</block>
 	</swiper>
