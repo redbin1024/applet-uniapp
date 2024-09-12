@@ -91,8 +91,16 @@
 					{{item.staffInfo.yearsEmployment?item.staffInfo.yearsEmployment:'0年'}}
 				</view>
 			</view>
-			<view class="labelLists_4">
+			<!-- <view class="labelLists_4">
 				{{item.staffPost}}
+			</view> -->
+			<view class="ageLimit3">
+				<view class="ageLimit5">
+					人员标签
+				</view>
+				<view wx:for='{{item.staffInfo.staffTags}}' wx:key="index" class="ageLimit4" wx:if="{{index<=2}}">
+					{{item}}
+				</view>
 			</view>
 		</view>
 		<view class="labelContent">
