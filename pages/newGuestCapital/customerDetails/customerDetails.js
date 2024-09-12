@@ -93,7 +93,7 @@ Page({
   },
   phoneCall(){
      wx.makePhoneCall({
-       phoneNumber:customerDetail.tel,
+       phoneNumber:this.data.customerDetail.tel,
        success: function () {
        console.log("成功拨打电话")
        },
