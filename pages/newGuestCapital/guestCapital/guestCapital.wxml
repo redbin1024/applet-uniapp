@@ -7,13 +7,13 @@
 			 <view class="title">
 				消息通知
 			 </view>
-			 <view class="inform1" bindtap="inform" wx:for="{{getMyReminders}}" wx:key="index">
+			 <view class="inform1" bindtap="inform" wx:for="{{getMyReminders}}" wx:key="index" wx:if="{{index<=1}}">
 				 <view class="inform1_1">
-					 <view class="{{item.status=='NEW_ACTION'?'inform1_2':'inform1_5'}}">
-						 {{item.status=='NEW_ACTION'?'新操作':item.status=='DELAYED'?'已延期':''}}
+					 <view class="{{item.type=='NEW_ACTION'?'inform1_2':'inform1_5'}}">
+						 {{item.type=='NEW_ACTION'?'新操作':item.status=='DELAYED'?'已延期':''}}
 					 </view>
 					 <view class="inform1_3">
-						{{item.title}}
+						{{item.note}}
 					 </view>
 				 </view>
 				 <view class="inform1_4">
