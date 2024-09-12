@@ -132,8 +132,8 @@
 					</button>
 					<button class="custom-button">
 						<view class="discuss5_1" id="discuss5_1" bindtap="likesCount" data-postid="{{item.postId}}">
-							<image src="http://cdn.xiaodingdang1.com/2024/09/10/a53f080cdde34195b0c74178dbba2ec1.png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{item.isLike}}" />
-							<image src="http://cdn.xiaodingdang1.com/2024/09/10/510837fda4fc49a8a6105d29e307c3cb.png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{!item.isLike}}" />
+							<image src="http://cdn.xiaodingdang1.com/2024/09/10/a53f080cdde34195b0c74178dbba2ec1.png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{!item.isLike}}" />
+							<image src="http://cdn.xiaodingdang1.com/2024/09/10/510837fda4fc49a8a6105d29e307c3cb.png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{item.isLike}}" />
 							<view class="{{item.isLike?'discuss5Active_2':'discuss5_2'}}">{{item.likesCount}}</view>
 						</view>
 					</button>
