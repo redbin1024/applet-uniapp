@@ -24,7 +24,7 @@
         <view class="form_label">套餐价格</view>
       </view>
       <view class="form_input">
-        <input name="price" placeholder="请输入"  disabled="{{!priceShow}}" name="" />
+        <input name="price" placeholder="请输入"  disabled value="{{pageList[detail.mealId].packagePrice}}"/>
       </view>
     </view>
     <view class="spice"> </view>
@@ -79,17 +79,34 @@
         </picker>
       </view>
     </view>
-    <view class="spice"> </view>
+    <!-- <view class="spice"> </view>
     <view class="form_group">
       <view class="form_con">
         <span class="icon">*</span>
         <view class="form_label">签约房型</view>
       </view>
       <view class="form_input">
-        <picker bindchange="bindRoomChange"  disabled="{{!priceShow}}" value="{{ detail.roomIndex }}" range-key="{{ 'suiteName' }}" mode="selector"
+        <picker bindchange="bindRoomChange" mode="selector"  disabled="{{!priceShow}}" value="{{ detail.roomIndex }}" range-key="{{ 'suiteName' }}" mode="selector"
           range="{{ roomList }}">
           <view class="picker">
             {{ roomList[detail.roomIndex].suiteName || "请选择" }}
+            <image class="right-icon"
+              src="http://cdn.xiaodingdang1.com/2024/09/04/3969c8df6655434ca8abbd5d5ebcdac1.png" />
+          </view>
+        </picker>
+      </view>
+    </view> -->
+    <view class="spice"> </view>
+    <view class="form_group">
+      <view class="form_con">
+        <span class="icon">*</span>
+        <view class="form_label">签约房号</view>
+      </view>
+      <view class="form_input">
+        <picker bindchange="bindSuiteChange" mode="selector"  disabled="{{!priceShow}}" value="{{ detail.suiteIndex }}" range-key="{{ 'roomNumber' }}" mode="selector"
+          range="{{ suitesList }}">
+          <view class="picker">
+            {{ suitesList[detail.suiteIndex].roomNumber || "请选择" }}
             <image class="right-icon"
               src="http://cdn.xiaodingdang1.com/2024/09/04/3969c8df6655434ca8abbd5d5ebcdac1.png" />
           </view>

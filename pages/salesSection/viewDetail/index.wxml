@@ -13,7 +13,7 @@
 	</view>
 	<view class="fgx">
 	</view>
-	<view class="list">
+	<view class="list" wx:if="{{deatil.tel}}">
 		<view class="list_1">
 			<text class="required">*</text>
 			<view class="list_2">
@@ -22,6 +22,19 @@
 		</view>
 		<view class="list_2">
 			{{deatil.tel || ''}}
+		</view>
+	</view>
+	<view class="fgx" wx:if="{{deatil.wechat}}">
+	</view>
+	<view class="list" wx:if="{{deatil.wechat}}" >
+		<view class="list_1">
+			<text class="required">*</text>
+			<view class="list_2">
+				微信号
+			</view>
+		</view>
+		<view class="list_2">
+			{{deatil.wechat || ''}}
 		</view>
 	</view>
 	<view class="fgx">

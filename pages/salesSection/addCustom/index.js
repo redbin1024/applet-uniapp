@@ -108,9 +108,11 @@ Page({
     });
   },
   onClickMore() {
+    console.log(3333);
     this.setData({
       isMore: false,
     });
+    console.log(1111);
   },
 
   formSubmit(e) {

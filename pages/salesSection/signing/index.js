@@ -13,6 +13,7 @@ Page({
       { title: "交合同金", id: 1 },
     ],
     roomList: [],
+    suitesList: [],
     //个人中心的签约管理不显示
     priceShow: true,
 
@@ -27,6 +28,7 @@ Page({
     detail: {
       mealId: "",
       roomIndex: "",
+      suiteIndex: "",
       // contractNotes: "",
       // contractSignDate: "",
       // serviceStartDate: "",
@@ -97,6 +99,11 @@ Page({
   /**
    * 用户点击右上角分享
    */
+  bindSuiteChange(e) {
+    this.setData({
+      "detail.suiteIndex": e.detail.value,
+    });
+  },
   onShareAppMessage() {},
   formSubmit(e) {
     console.log("form发生了submit事件，携带数据为：", e.detail.value);
@@ -109,10 +116,10 @@ Page({
         contractDays: Number(e.detail.value.contractDays),
         customerId: this.data.customerId,
         mealId: this.data.detail.mealId
-          ? Number(this.data.pageList[this.data.detail.mealId].suiteId)
+          ? Number(this.data.pageList[this.data.detail.mealId].packageId)
           : "",
-        contractSuiteId: this.data.detail.roomIndex
-          ? Number(this.data.roomList[this.data.detail.roomIndex].suiteId)
+        roomId: this.data.detail.suiteIndex
+          ? Number(this.data.suitesList[this.data.detail.suiteIndex].roomId)
           : "",
       };
       axios.post(api.contract, param).then((res) => {
@@ -122,11 +129,11 @@ Page({
             icon: "success",
             duration: 2000,
           });
-            setTimeout(() => {
-              wx.navigateBack({
-                delta: 1,
-              });
-            }, 500);
+          setTimeout(() => {
+            wx.navigateBack({
+              delta: 1,
+            });
+          }, 500);
         } else {
           wx.showToast({
             title: `${res.data.msg}`,
@@ -213,11 +220,11 @@ Page({
       if (res.data.code == 200) {
         this.setData({
           detail: res.data.data,
-          "detail.roomIndex": this.data.roomList.map((item, index) => {
-            if (item.suiteId == res.data.data.contractSuiteId) {
-              return index;
-            }
-          }),
+          // "detail.roomIndex": this.data.roomList.map((item, index) => {
+          //   if (item.suiteId == res.data.data.contractSuiteId) {
+          //     return index;
+          //   }
+          // }),
         });
       }
     });
@@ -249,29 +256,46 @@ Page({
       }
     });
 
-    axios.get(api.roomList).then((res) => {
-      if (res.data.code == 200) {
-        let data = res.data.data;
-        let param = {
-          ...this.data.detail,
-          roomIndex: data.findIndex(
-            (item) => item.suiteId == this.data.detail.contractSuiteId
-          ),
-        };
-        this.setData({
-          roomList: data,
-          detail: param,
-        });
-        console.log(data);
-      }
-    });
+    // axios.get(api.roomList).then((res) => {
+    //   if (res.data.code == 200) {
+    //     let data = res.data.data;
+    //     let param = {
+    //       ...this.data.detail,
+    //       roomIndex: data.findIndex(
+    //         (item) => item.suiteId == this.data.detail.contractSuiteId
+    //       ),
+    //     };
+    //     this.setData({
+    //       roomList: data,
+    //       detail: param,
+    //     });
+    //     console.log(data);
+    //   }
+    // });
   },
   bindPickerChange(e) {
     console.log("picker发送选择改变，携带值为", e.detail.value);
     this.setData({
       "detail.mealId": e.detail.value,
+      "detail.suiteIndex": '',
     });
+    this.getSuitesList();
   },
+  getSuitesList() {
+    axios
+      .get(api.suitesList, {
+        suitesId: this.data.pageList[this.data.detail.mealId].suiteId,
+      })
+      .then((res) => {
+        if (res.data.code == 200) {
+          let data = res.data.data;
+          this.setData({
+            suitesList: data,
+          });
+        }
+      });
+  },
+
   bindDateChange(e) {
     this.setData({
       "detail.contractSignDate": e.detail.value,

@@ -172,7 +172,7 @@ module.exports = {
   contractDetail: baseUrl + "mp/customer_track/contract_detail", //查询客户签约详情
   createReminder: baseUrl + "mp/customer_track/create_reminder",  //创建或修改提醒事项
   getReminder: baseUrl + "mp/customer_track/get_reminder_by_id", //获取提醒事项详情 
-  updateDetail: baseUrl + "mp/customer_track/update_detail",  //修改客户详情
-
+  updateDetail: baseUrl + "mp/customer_track/update_detail",  //修改客户详情 
+  suitesList: baseUrl + "mp/room/suites_list", //通过房型id查询套餐列表
 };
 
