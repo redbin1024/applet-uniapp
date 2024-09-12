@@ -66,8 +66,8 @@
 			<view class="dot">
 			</view>
 			<view class="issue1_1" bindtap="likesCount" data-postid="{{feedPostInfo.postId}}" data-type="1">
-				<image src="http://cdn.xiaodingdang1.com/2024/09/09/8b2a747c530b4db6ad68d759afbcf6b5.png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{!item.isLike}}"/>
-				<image src="http://cdn.xiaodingdang1.com/2024/09/10/b1990d47c51448719136f4ce31788ef4.png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{item.isLike}}"/>
+				<image src="http://cdn.xiaodingdang1.com/2024/09/09/8b2a747c530b4db6ad68d759afbcf6b5.png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{!feedPostInfo.isLike}}"/>
+				<image src="http://cdn.xiaodingdang1.com/2024/09/10/b1990d47c51448719136f4ce31788ef4.png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{feedPostInfo.isLike}}"/>
 				<view class="issue1_2">
 					{{feedPostInfo.likesCount?feedPostInfo.likesCount:0}}
 				</view>
