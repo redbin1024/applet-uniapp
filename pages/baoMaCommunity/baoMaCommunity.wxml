@@ -94,7 +94,7 @@
 			<!-- <view class="labelLists_4">
 				{{item.staffPost}}
 			</view> -->
-			<view class="ageLimit3">
+			<view class="ageLimit3" wx:if="{{item.staffInfo.staffTags.length>0}}">
 				<view class="ageLimit5">
 					人员标签
 				</view>
