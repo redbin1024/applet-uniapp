@@ -20,7 +20,7 @@
 			</view>
 			<view class="list_1">
 				<view class="list_1_text">
-					签约套餐：{{item.mealPlan}}
+					签约套餐：{{item.packageName}}
 				</view>
 			</view>
 			<view class="list_1">
