@@ -531,6 +531,10 @@ Page({
 			wx.navigateTo({
 				url: '/pages/seeding/seeding?userId='+userId+'&postId='+postId,
 			})
+		}else if(type==21){
+			wx.navigateTo({
+				url: '/pages/seedingList/seedingList',
+			})
 		}
 
 

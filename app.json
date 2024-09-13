@@ -156,7 +156,9 @@
     "pages/newGuestCapital/messageNotification/messageNotification",
     "pages/newGuestCapital/blankPage/blankPage",
     "pages/seeding/seeding",
-    "pages/baoMaCommunity/baoMaCommunity"
+    "pages/baoMaCommunity/baoMaCommunity",
+    "pages/seedingDetails/seedingDetails",
+    "pages/seedingList/seedingList"
   ],
   "subPackages": [
     {

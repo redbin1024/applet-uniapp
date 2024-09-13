@@ -40,7 +40,8 @@ controls: false,
   onLoad(options) {
      this.suiteInfo(options.suiteId)
      this.setData({
-      suiteId:options.suiteId
+      suiteId:options.suiteId,
+      from:wx.getStorageSync('tenantId')+','+wx.getStorageSync('userInfo').nickname
      })
      this.reviewList()
      this.recoveryRecommendation()
@@ -54,6 +55,7 @@ controls: false,
       pageTitle:'房间详情'
      }
      point.basePoint(data)
+
   },
 
   /**

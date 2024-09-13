@@ -1,0 +1,79 @@
+<navigation background="{{bgColor}}" title='Ella的服务周期' isSowArrow="{{true}}"></navigation>
+<view class="main">
+	<view class="mainss">
+		<swiper indicator-dots="{{indicatorDots}}" interval="{{interval}}" duration="{{duration}}"
+		autoplay="{{autoplay}}" indicator-color="#D9D9D9" indicator-active-color="#333333" class="swipper1">
+		<block wx:for="{{backgroundArr}}" wx:key="*this">
+			<swiper-item>
+				<video wx:if="{{item.type == 'video'}}" class="u-wrp-bnr" src="{{item.url}}"
+					bindtap="preview" data-index="{{index}}"></video>
+				<image class="u-wrp-bnr" src="{{item.url}}" bindtap="preview" data-type="18"
+					data-index="{{index}}" data-clubactivities="{{clubHomeList.clubActivities[index]}}"  mode="aspectFill"></image>
+			</swiper-item>
+		</block>
+	</swiper>
+	<view class="content">
+	<view class="listHesds1">
+		<view class="listHesds">
+			<image src="{{feedPostInfo.avatar}}" mode="" style="width: 80rpx;height: 80rpx;border-radius: 100rpx;"/>
+			<view class="listHesds_1">
+				<view class="listHesds_2">
+					<view class="listHesds_3">
+						{{feedPostInfo.nickname}}
+					</view>
+					<image src="http://cdn.xiaodingdang1.com/2024/09/09/164e1a0c11f44833add17d077b6545cd.png" mode="" style="width: 128rpx;height: 60rpx;"/>
+				</view>
+				<view class="listHesds_4">
+				{{feedPostInfo.createTimes}}
+				</view>
+			</view>
+		</view>
+		<view class="lengthStay">
+			入住第{{feedPostInfo.liveDays}}天
+		</view>
+	</view>
+	<view class="title">
+		<view class="title_1">
+			#
+		</view>
+		<view class="title_2">
+			{{feedPostInfo.content}}
+		</view>
+	</view>
+	<view class="title_3">
+		{{feedPostInfo.content}}
+	</view>
+	<view class="issue">
+		<view class="issue_1">
+			发布于{{feedPostInfo.createTimes}}
+		</view>
+		<view class="issue1">
+			<view class="issue1_1">
+				<image src="http://cdn.xiaodingdang1.com/2024/09/09/615ec75eed0d49459af908a754c73d68.png" mode="" style="width: 26rpx;height: 26rpx;"/>
+				<view class="issue1_2">
+					{{feedPostInfo.shareCount?feedPostInfo.shareCount:0}}
+				</view>
+			</view>
+			<view class="dot">
+			</view>
+			<view class="issue1_1" bindtap="favoriteCount" data-postid="{{feedPostInfo.postId}}">
+				<image src="http://cdn.xiaodingdang1.com/2024/09/09/e8f5a7979596487c97c3899415e17e91.png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{!feedPostInfo.isFavorite}}"/>
+				<image src="http://cdn.xiaodingdang1.com/2024/09/10/4d85d9b91de64c4db0b05aba8f109586.png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{feedPostInfo.isFavorite}}"/>
+				<view class="issue1_2">
+					{{feedPostInfo.favoriteCount?feedPostInfo.favoriteCount:0}}
+				</view>
+			</view>
+			<view class="dot">
+			</view>
+			<view class="issue1_1" bindtap="likesCount" data-postid="{{feedPostInfo.postId}}" data-type="1">
+				<image src="http://cdn.xiaodingdang1.com/2024/09/09/8b2a747c530b4db6ad68d759afbcf6b5.png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{!feedPostInfo.isLike}}"/>
+				<image src="http://cdn.xiaodingdang1.com/2024/09/10/b1990d47c51448719136f4ce31788ef4.png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{feedPostInfo.isLike}}"/>
+				<view class="issue1_2">
+					{{feedPostInfo.likesCount?feedPostInfo.likesCount:0}}
+				</view>
+			</view>
+		</view>
+	</view>
+</view>
+	</view>
+</view>

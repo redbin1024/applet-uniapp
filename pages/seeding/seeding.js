@@ -18,7 +18,8 @@ Page({
 		autoplay: true,
 		interval: 4000,
     duration: 1000,
-    userId:''
+    userId:'',
+    bgColor:''
   },
 
   /**
@@ -78,6 +79,17 @@ Page({
       this.getList()
       }
   },
+  onPageScroll:function(e) {
+    if(e.scrollTop>0){
+      this.setData({
+        bgColor:'#ffffff'
+      })
+    }else if(e.scrollTop<2){
+      this.setData({
+        bgColor:''
+      })
+    }
+  },
 
   /**
    * 用户点击右上角分享
@@ -120,9 +132,9 @@ Page({
     })
   },
   getfeedPostInfo(postId){
-    wx.showLoading({
-      title: '加载中',
-      })
+    // wx.showLoading({
+    //   title: '加载中',
+    //   })
     let left=this
     let data={
       postId:postId,
@@ -156,7 +168,7 @@ Page({
               backgroundArr:list,
               feedPostInfo:data
             })
-            wx.hideLoading()
+            // wx.hideLoading()
           }else{
             wx.showToast({
               title:  res.data.msg,
@@ -181,7 +193,6 @@ Page({
   likesCount(e){//点赞
     let postId=e.currentTarget.dataset.postid
     let type=e.currentTarget.dataset.type
-    console.log(postId);
     let left=this
     let data={
       postId:postId,
@@ -211,7 +222,7 @@ Page({
     }
     axios.get(api.feedPostFavorite,data).then(res => {
         if(res.data.code==200){
-          left.getList()
+          left.getfeedPostInfo(postId)
         }else{
           wx.showToast({
             title:  res.data.msg,
@@ -221,4 +232,10 @@ Page({
         }
     })
   },
+  next(e){
+    let postId=e.currentTarget.dataset.postid
+    wx.navigateTo({
+      url: '/pages/seedingDetails/seedingDetails?postId='+postId,
+    })
+  }
 })

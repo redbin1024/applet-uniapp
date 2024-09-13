@@ -84,7 +84,7 @@
 		</view>
 	</view>
 		<view  class="dynamic">
-			<view class="dynamic4" wx:for="{{myPageList}}" wx:key="index">
+			<view class="dynamic4" wx:for="{{myPageList}}" wx:key="index" bindtap="next" data-postid="{{item.postId}}">
 				<view class="dynamicImg1">
 				<image src="{{item.contentPhotos[0]}}" mode="aspectFill" class="dynamicImg"/>
 				</view>

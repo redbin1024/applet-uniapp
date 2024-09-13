@@ -386,7 +386,7 @@
 	</view>
 </view>
 <view class="blank"></view>
-<newBottom></newBottom>
+<newBottom from='{{from}}'></newBottom>
 <popUpWindows wx:if="{{signingShow}}" bind:childEvent="onChildEvent"></popUpWindows>
 <!-- <view class="btn">
 		<view class="btn1">
