@@ -11,7 +11,9 @@ Page({
     capsuleTop: '', //胶囊距离屏幕顶部的距离
     capsuleHeight: '', //胶囊高度
     navbarHeight: '' ,//导航栏高度
-    isExpant:true
+    isExpant:true,
+    recoverList:[],
+    followList:[]
   },
 
   /**
@@ -64,6 +66,22 @@ Page({
    * 用户点击右上角分享
    */
   onShareAppMessage() {},
+  onClickEx() {
+    
+    this.setData({
+      isExpant: !this.data.isExpant,
+    });
+    console.log(this.data.isExpant,'====');
+    if (this.data.isExpant) {
+      this.setData({
+        "deatil.followUpLogs": this.data.recoverList,
+      });
+    } else {
+      this.setData({
+        "deatil.followUpLogs": this.data.followList,
+      });
+    }
+  },
   formSubmit(e) {
     console.log("form发生了submit事件，携带数据为：", e.detail.value);
     const param ={
@@ -101,6 +119,9 @@ Page({
       if (res.data.code == 200) {
         this.setData({
           deatil: res.data.data,
+          followList: res.data.data.followUpLogs,
+          "deatil.followUpLogs": res.data.data.followUpLogs.slice(0, 1),
+          recoverList: res.data.data.followUpLogs.slice(0, 1),
         });
       }
     });

@@ -11,6 +11,8 @@ Page({
     momdate: "",
     intentionList: ["高意向", "中意向", "低意向"],
     intentionIndex: 4,
+    recoverList:[],
+    followList:[],
     isMore: true,
     labelList: [
       "价格不透明",
@@ -208,6 +210,15 @@ Page({
     this.setData({
       isExpant: !id,
     });
+    if(id){
+      this.setData({
+        labelList:this.data.recoverList
+      })
+    }else{
+      this.setData({
+        labelList:this.data.followList
+      })
+    }
   },
   onClickLabel(e) {
     let item = e.currentTarget.dataset.item;
@@ -222,8 +233,11 @@ Page({
       .then((res) => {
         if (res.data.code == 200) {
           this.setData({
-            labelList: res.data.data,
+            labelList: res.data.data.slice(0,5),
+            followList: res.data.data.slice(0,5),
+            recoverList:res.data.data
           });
+          
         }
       })
       .catch((error) => {});

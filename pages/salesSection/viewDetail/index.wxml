@@ -80,7 +80,7 @@
 			 {{item.notes}}
 		</view>
 	</view>
-	<view class="unfold"  bindtap="onClickEx">
+	<view class="unfold"  bindtap="onClickEx" wx:if="{{followList.length>1}}">
 		<view class="unfold1">
 			{{isExpant?'展开':'收回'}}
 		</view>
