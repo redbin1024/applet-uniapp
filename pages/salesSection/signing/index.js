@@ -52,8 +52,10 @@ Page({
 
     if (options.id) {
       await this.getDeail({ customerContractId: options.id });
+      console.log(111);
     }
     this.getPageList();
+    console.log(222);
   },
 
   /**
@@ -220,11 +222,6 @@ Page({
       if (res.data.code == 200) {
         this.setData({
           detail: res.data.data,
-          // "detail.roomIndex": this.data.roomList.map((item, index) => {
-          //   if (item.suiteId == res.data.data.contractSuiteId) {
-          //     return index;
-          //   }
-          // }),
         });
       }
     });
@@ -246,13 +243,17 @@ Page({
         let param = {
           ...this.data.detail,
           mealId: data.findIndex(
-            (item) => item.suiteId == this.data.detail.mealId
+            (item) => item.packageId == this.data.detail.mealId
           ),
         };
         this.setData({
           pageList: data,
           detail: param,
         });
+        console.log(this.data.detail, 2);
+        if (param.mealId !== -1) {
+          this.getSuitesList();
+        }
       }
     });
 
@@ -291,6 +292,9 @@ Page({
           let data = res.data.data;
           this.setData({
             suitesList: data,
+            "detail.suiteIndex": data.findIndex(
+              (item) => item.roomId == this.data.detail.roomId
+            ),
           });
         }
       });
