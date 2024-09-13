@@ -116,10 +116,10 @@ Page({
         contractDays: Number(e.detail.value.contractDays),
         customerId: this.data.customerId,
         mealId: this.data.detail.mealId
-          ? Number(this.data.pageList[this.data.detail.mealId].packageId)
+          ? this.data.pageList[this.data.detail.mealId].packageId
           : "",
         roomId: this.data.detail.suiteIndex
-          ? Number(this.data.suitesList[this.data.detail.suiteIndex].roomId)
+          ? this.data.suitesList[this.data.detail.suiteIndex].roomId
           : "",
       };
       axios.post(api.contract, param).then((res) => {
@@ -277,7 +277,7 @@ Page({
     console.log("picker发送选择改变，携带值为", e.detail.value);
     this.setData({
       "detail.mealId": e.detail.value,
-      "detail.suiteIndex": '',
+      "detail.suiteIndex": "",
     });
     this.getSuitesList();
   },
