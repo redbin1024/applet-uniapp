@@ -113,7 +113,7 @@ Page({
       let param = {
         ...e.detail.value,
         actualPaymentType: this.data.actualPaymentType,
-        contractDays: Number(e.detail.value.contractDays),
+        contractDays: e.detail.value.contractDays,
         customerId: this.data.customerId,
         mealId: this.data.detail.mealId
           ? this.data.pageList[this.data.detail.mealId].packageId
