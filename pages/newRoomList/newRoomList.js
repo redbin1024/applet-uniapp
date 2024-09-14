@@ -20,6 +20,7 @@ Page({
         name:'套房'
       }
     ],
+    SessionFrom:''
   },
 
   /**
@@ -27,7 +28,8 @@ Page({
    */
   onLoad(options) {
    this.setData({
-    currentIndex:options?options.currentIndex:1 
+    currentIndex:options?options.currentIndex:1,
+    SessionFrom:wx.getStorageSync('tenantId')+','+wx.getStorageSync('userInfo').nickname+','+'月子套房'
    })
  
   },

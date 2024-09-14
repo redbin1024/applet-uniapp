@@ -11,7 +11,7 @@ Page({
     aaaa:'',
     suiteList:[],
     pageList:[],
-
+    SessionFrom:''
   },
 
   /**
@@ -19,7 +19,8 @@ Page({
    */
   onLoad(options) {
  this.setData({
-   aaaa:options.jobInfoId
+   aaaa:options.jobInfoId,
+    SessionFrom:wx.getStorageSync('tenantId')+','+wx.getStorageSync('userInfo').nickname+','+'产后康复'
  })
   },
 

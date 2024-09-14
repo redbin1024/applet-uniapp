@@ -42,7 +42,7 @@
 						</view>
 					</view> -->
 					<view class="addressInformation3_7">
-						<button open-type="contact" bindcontact="handleContact" style="width: 200rpx; margin:0 0;text-align: center;color: #333333;font-size: 24rpx; background:#FFF0F2;">
+						<button open-type="contact" bindcontact="handleContact" session-from='{{SessionFrom}}' style="width: 200rpx; margin:0 0;text-align: center;color: #333333;font-size: 24rpx; background:#FFF0F2;">
 							<image src="http://cdn.xiaodingdang1.com/2024/07/03/94661a2195604588aebeb61372884f6a.png" mode="" style="width: 60rpx;height: 60rpx;"/>
 							<view class="addressInformation3_3">
 								预约房间

@@ -31,6 +31,7 @@ beforeColor: "lightgray", //指示点颜色
 afterColor: "red", //当前选中的指示点颜色
 // 轮播数据 + 效果 E
 controls: false,
+SessionFrom:''
   },
 
   /**
@@ -39,7 +40,8 @@ controls: false,
   onLoad(options) {
    this.suiteInfo(options.nurseId)
    this.setData({
-    nurseId:options.nurseId
+    nurseId:options.nurseId,
+    SessionFrom:wx.getStorageSync('tenantId')+','+wx.getStorageSync('userInfo').nickname+','+'移动月嫂'
    })
    this.questionList()
    this.recoveryRecommendation()

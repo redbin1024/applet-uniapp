@@ -128,7 +128,7 @@
 			
 				 <view class="newRoomList1_4">
 							 <image src="http://cdn.xiaodingdang1.com/2024/07/03/9b9320a2b76644d49c7d2826f0287c1a.png" mode="" style="width: 128rpx;height: 32rpx;"/>
-							<button show-message-card='true' open-type="contact" send-message-title='{{item.packageName}}'  session-from='{{item.packageName}}' bindcontact="handleContact" style="background: #28170C;color: #FFE88B;font-size: 24rpx;border-radius: 6rpx;padding: 12rpx 16rpx;width: 140rpx;margin-top: -11rpx;">
+							<button show-message-card='true' open-type="contact" send-message-title='{{item.packageName}}'  session-from='{{SessionFrom}}' bindcontact="handleContact" style="background: #28170C;color: #FFE88B;font-size: 24rpx;border-radius: 6rpx;padding: 12rpx 16rpx;width: 140rpx;margin-top: -11rpx;">
 								获取底价
 						</button>
 				 </view>
@@ -205,7 +205,7 @@
 				 <view class="newRoomList1_4">
 					 <view>
 							 <image src="http://cdn.xiaodingdang1.com/2024/07/03/9b9320a2b76644d49c7d2826f0287c1a.png" mode="" style="width: 128rpx;height: 32rpx;"/>
-							<button show-message-card='true' open-type="contact" send-message-title='{{item.roomName}}'  session-from='{{item.roomName}}' bindcontact="handleContact" style="background: #28170C;color: #FFE88B;font-size: 24rpx;border-radius: 6rpx;padding: 12rpx 16rpx;width: 140rpx;margin-top: -11rpx;">
+							<button show-message-card='true' open-type="contact" send-message-title='{{item.roomName}}'  session-from='{{SessionFrom}}' bindcontact="handleContact" style="background: #28170C;color: #FFE88B;font-size: 24rpx;border-radius: 6rpx;padding: 12rpx 16rpx;width: 140rpx;margin-top: -11rpx;">
 								获取底价
 						</button>
 					 </view>

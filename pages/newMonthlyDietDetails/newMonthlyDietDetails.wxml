@@ -34,7 +34,7 @@
 			<!-- <view class="price2">
 				咨询报价
 			</view> -->
-			<button open-type="contact" bindcontact="handleContact" style="width: 200rpx; padding: 12rpx 28rpx;border-radius: 100rpx;background: #FF4F61;color: #ffffff;font-size: 28rpx;font-weight: bold;">
+			<button open-type="contact" bindcontact="handleContact"  session-from='{{SessionFrom}}' style="width: 200rpx; padding: 12rpx 28rpx;border-radius: 100rpx;background: #FF4F61;color: #ffffff;font-size: 28rpx;font-weight: bold;">
 				咨询
 			</button>
 		</view>
@@ -192,7 +192,7 @@
 			暂无数据
 		</view>
 		<view class="next" wx:for="{{questionList}}" wx:key="index" wx:if="{{questionList.length>0}}">
-			<button show-message-card='true' open-type="contact" send-message-title='{{item.questionText}}' open-type="contact" session-from='{{item.questionText}}' bindcontact="handleContact" style="width: 100%; background: #F4F6FF;padding: 0 0;text-align: right;">
+			<button show-message-card='true' open-type="contact" send-message-title='{{item.questionText}}' open-type="contact" session-from='{{SessionFrom}}' bindcontact="handleContact" style="width: 100%; background: #F4F6FF;padding: 0 0;text-align: right;">
 			<view class="next3">
 			<view class="next1">
 				<view style="width: 40rpx;height: 40rpx;">
@@ -281,6 +281,6 @@
 			 </view>
 		</view>
 	</view> -->
-<newBottom></newBottom>
+<newBottom  from='{{SessionFrom}}'></newBottom>
 <popUpWindows wx:if="{{signingShow}}" 
 bind:childEvent="onChildEvent"></popUpWindows>

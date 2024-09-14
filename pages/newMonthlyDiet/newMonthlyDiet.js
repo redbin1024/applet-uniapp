@@ -32,14 +32,17 @@ Page({
      {
       name:'点心'
     },
-   ]
+   ],
+   SessionFrom:''
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-   
+   this.setData({
+    SessionFrom:wx.getStorageSync('tenantId')+','+wx.getStorageSync('userInfo').nickname+','+'月子膳食'
+   })
   },
 
   /**

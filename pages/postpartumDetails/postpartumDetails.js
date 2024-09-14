@@ -33,6 +33,7 @@ beforeColor: "lightgray", //指示点颜色
 afterColor: "red", //当前选中的指示点颜色
 // 轮播数据 + 效果 E
 controls: false,
+SessionFrom:''
   },
 
   /**
@@ -41,7 +42,8 @@ controls: false,
   onLoad(options) {
     this.suiteInfo(options.projectId)
     this.setData({
-      projectId:options.projectId
+      projectId:options.projectId,
+      SessionFrom:wx.getStorageSync('tenantId')+','+wx.getStorageSync('userInfo').nickname+','+'产后康复'
     })
     this.reviewList()
     this.questionList()

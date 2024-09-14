@@ -32,6 +32,7 @@ beforeColor: "lightgray", //指示点颜色
 afterColor: "red", //当前选中的指示点颜色
 // 轮播数据 + 效果 E
 controls: false,
+SessionFrom:''
   },
 
   /**
@@ -41,7 +42,7 @@ controls: false,
      this.suiteInfo(options.suiteId)
      this.setData({
       suiteId:options.suiteId,
-      from:wx.getStorageSync('tenantId')+','+wx.getStorageSync('userInfo').nickname
+      SessionFrom:wx.getStorageSync('tenantId')+','+wx.getStorageSync('userInfo').nickname+','+'月子套房'
      })
      this.reviewList()
      this.recoveryRecommendation()

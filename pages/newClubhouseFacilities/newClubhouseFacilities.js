@@ -39,7 +39,8 @@ Page({
     {
       name:'阳光休闲室3'
     },
-    ]
+    ],
+    SessionFrom:''
   },
 
   /**
@@ -49,6 +50,9 @@ Page({
    this.facilitiesList()
    this.recoveryRecommendation()
    this.clubInfo()
+   this.setData({
+    SessionFrom:wx.getStorageSync('tenantId')+','+wx.getStorageSync('userInfo').nickname+','+'会所设施'
+   })
   },
 
   /**

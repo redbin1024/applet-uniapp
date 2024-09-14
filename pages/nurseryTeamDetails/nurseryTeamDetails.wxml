@@ -99,5 +99,5 @@
 	</view>
 		</view>
 	<view class="blank"></view>
-	<bottom></bottom>
+	<bottom from='{{SessionFrom}}'></bottom>
 </view>

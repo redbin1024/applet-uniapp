@@ -14,7 +14,8 @@ Page({
     userId:'',
     staffInfoList:'',
     clubName:'',
-    userPageList:[]
+    userPageList:[],
+    SessionFrom:''
   },
 
   /**
@@ -23,7 +24,8 @@ Page({
   onLoad(options) {
     this.staffInfo(options.staffId)//查询护理团队详情
     this.setData({
-      clubName:wx.getStorageSync('clubName')
+      clubName:wx.getStorageSync('clubName'),
+      SessionFrom:wx.getStorageSync('tenantId')+','+wx.getStorageSync('userInfo').nickname+','+'月子膳食'
     })
     var newDateTime = Date.parse(new Date())
     let data={
