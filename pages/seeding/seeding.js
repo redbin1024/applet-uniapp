@@ -166,7 +166,8 @@ Page({
         console.log(res.data.data);
             left.setData({
               backgroundArr:list,
-              feedPostInfo:data
+              feedPostInfo:data,
+              titleName:data.nickname+'动态'
             })
             // wx.hideLoading()
           }else{

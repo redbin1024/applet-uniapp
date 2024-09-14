@@ -1,4 +1,4 @@
-<navigation background="{{bgColor}}" title='Ella的服务周期' isSowArrow="{{true}}"></navigation>
+<navigation background="{{bgColor}}" title='{{titleName}}' isSowArrow="{{true}}"></navigation>
 <view class="main">
 	<view class="mainss">
 		<swiper indicator-dots="{{indicatorDots}}" interval="{{interval}}" duration="{{duration}}"
