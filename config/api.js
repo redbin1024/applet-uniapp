@@ -85,7 +85,7 @@ module.exports = {
     baseUrl + "mp/customer_service_step/get_customer_service_step", //获取用户服务过程天数以及对应的节点
   customerServiceStep: baseUrl + "mp/feed_post/customer_service_step", //通过服务过程查询朋友圈动态列表
   checkinInfo: baseUrl + "mp/check_in/info", //查询礼品信息
-  customerPage: baseUrl + "mp/feed_post/customer_page", //分页查询所有宝妈和护理人员动态列表 已经排除会所动态
+  customerPage: baseUrl + "mp/feed_post/grow_grass_page", //分页查询所有宝妈和护理人员动态列表 已经排除会所动态
   featuredList: baseUrl + "mp/feed_post/featured_list", //查询精选动态列表
   geocodes: baseUrl + "mp/club/geocodes", //获取地理/逆地理编码
   featuredNodList: baseUrl + "mp/feed_post/featured_node_list", //查询精选节点列表

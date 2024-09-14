@@ -8,7 +8,7 @@
 	padding: 180rpx 0rpx 0rpx;
 }
 .swipper1 {
-  height:560rpx;
+  height:1000rpx;
 }
 .u-wrp-bnr {
   width: 100%;
@@ -88,7 +88,7 @@
 	margin-top: 40rpx;
 }
 .issue_1{
-	color:#AAAAAA ;
+	color:#777777 ;
 	font-size: 28rpx;
 }
 .issue1{

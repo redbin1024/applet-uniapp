@@ -1,4 +1,4 @@
-<navigation background="{{bgColor}}" title='Ella的服务周期' isSowArrow="{{true}}"></navigation>
+<navigation background="{{bgColor}}" title='{{titleName}}' isSowArrow="{{true}}"></navigation>
 <view class="main">
 	<view class="mainss">
 		<swiper indicator-dots="{{indicatorDots}}" interval="{{interval}}" duration="{{duration}}"
@@ -49,7 +49,7 @@
 		</view>
 		<view class="issue1">
 			<view class="issue1_1">
-				<image src="http://cdn.xiaodingdang1.com/2024/09/09/615ec75eed0d49459af908a754c73d68.png" mode="" style="width: 26rpx;height: 26rpx;"/>
+				<image src="http://cdn.xiaodingdang1.com/2024/09/14/d1bb70815604411582f697f08a5ab7a6.png" mode="" style="width: 40rpx;height: 40rpx;"/>
 				<view class="issue1_2">
 					{{feedPostInfo.shareCount?feedPostInfo.shareCount:0}}
 				</view>
@@ -57,8 +57,8 @@
 			<view class="dot">
 			</view>
 			<view class="issue1_1" bindtap="favoriteCount" data-postid="{{feedPostInfo.postId}}">
-				<image src="http://cdn.xiaodingdang1.com/2024/09/09/e8f5a7979596487c97c3899415e17e91.png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{!feedPostInfo.isFavorite}}"/>
-				<image src="http://cdn.xiaodingdang1.com/2024/09/10/4d85d9b91de64c4db0b05aba8f109586.png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{feedPostInfo.isFavorite}}"/>
+				<image src="http://cdn.xiaodingdang1.com/2024/09/09/e8f5a7979596487c97c3899415e17e91.png" mode="" style="width: 40rpx;height: 40rpx;" wx:if="{{!feedPostInfo.isFavorite}}"/>
+				<image src="http://cdn.xiaodingdang1.com/2024/09/10/4d85d9b91de64c4db0b05aba8f109586.png" mode="" style="width: 40rpx;height: 40rpx;" wx:if="{{feedPostInfo.isFavorite}}"/>
 				<view class="issue1_2">
 					{{feedPostInfo.favoriteCount?feedPostInfo.favoriteCount:0}}
 				</view>
@@ -66,14 +66,50 @@
 			<view class="dot">
 			</view>
 			<view class="issue1_1" bindtap="likesCount" data-postid="{{feedPostInfo.postId}}" data-type="1">
-				<image src="http://cdn.xiaodingdang1.com/2024/09/09/8b2a747c530b4db6ad68d759afbcf6b5.png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{!feedPostInfo.isLike}}"/>
-				<image src="http://cdn.xiaodingdang1.com/2024/09/10/b1990d47c51448719136f4ce31788ef4.png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{feedPostInfo.isLike}}"/>
+				<image src="http://cdn.xiaodingdang1.com/2024/09/09/8b2a747c530b4db6ad68d759afbcf6b5.png" mode="" style="width: 40rpx;height: 40rpx;" wx:if="{{!feedPostInfo.isLike}}"/>
+				<image src="http://cdn.xiaodingdang1.com/2024/09/10/b1990d47c51448719136f4ce31788ef4.png" mode="" style="width: 40rpx;height: 40rpx;" wx:if="{{feedPostInfo.isLike}}"/>
 				<view class="issue1_2">
 					{{feedPostInfo.likesCount?feedPostInfo.likesCount:0}}
 				</view>
 			</view>
 		</view>
 	</view>
+</view>
+<view class="dynamicState">
+	<view class="titles1">
+		<view class="fgx">
+		</view>
+		<view class="titles">
+			宝妈种草
+		</view>
+	</view>
+		<view  class="dynamic">
+			<view class="dynamic4" wx:for="{{myPageList}}" wx:key="index" bindtap="next" data-postid="{{item.postId}}" data-userid="{{item.userId}}">
+				<view class="dynamicImg1">
+				<image src="{{item.contentPhotos[0]}}" mode="aspectFill" class="dynamicImg"/>
+				</view>
+				<view class="dynamicImg2">
+					<view class="dynamicImg2_1">
+						{{item.content}}
+					</view>
+					<view class="dynamicImg3">
+						<view class="dynamicImg3_1">
+							<image src="{{item.avatar}}" mode="" style="width: 40rpx;height: 40rpx;border-radius: 100rpx;"/>
+							<view class="dynamicImg3_2">
+								{{item.nickname}}
+							</view>
+						</view>
+						<view class="issue1_1" bindtap="likesCount" data-postid="{{item.postId}}" data-type="2">
+							<image src="http://cdn.xiaodingdang1.com/2024/09/09/8b2a747c530b4db6ad68d759afbcf6b5.png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{!item.isLike}}"/>
+							<image src="http://cdn.xiaodingdang1.com/2024/09/10/b1990d47c51448719136f4ce31788ef4.png" mode="" style="width: 26rpx;height: 26rpx;" wx:if="{{item.isLike}}"/>
+							<view class="issue1_2">
+								{{item.likesCount}}
+							</view>
+						</view>
+					</view>
+				</view>
+			</view>
+		</view>
 </view>
 	</view>
 </view>

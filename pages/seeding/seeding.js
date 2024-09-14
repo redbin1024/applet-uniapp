@@ -235,8 +235,9 @@ Page({
   },
   next(e){
     let postId=e.currentTarget.dataset.postid
+    let userId=e.currentTarget.dataset.userid
     wx.navigateTo({
-      url: '/pages/seedingDetails/seedingDetails?postId='+postId,
+      url: '/pages/seedingDetails/seedingDetails?postId='+postId+'&userId='+userId,
     })
   }
 })
