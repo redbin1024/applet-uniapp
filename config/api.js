@@ -174,5 +174,10 @@ module.exports = {
   getReminder: baseUrl + "mp/customer_track/get_reminder_by_id", //获取提醒事项详情 
   updateDetail: baseUrl + "mp/customer_track/update_detail",  //修改客户详情 
   suitesList: baseUrl + "mp/room/suites_list", //通过房型id查询套餐列表
+
+
+  houseTypeList: baseUrl + "mp/suite/list", //查询月子套房列表
+  checkinStatus: baseUrl + "mp/room/status", //查询房间入住状态
+  occupationRange: baseUrl + "mp/room/occupation_range", //查询房间排房数据
 };
 
