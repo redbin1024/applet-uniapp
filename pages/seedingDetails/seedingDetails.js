@@ -105,9 +105,10 @@ Page({
     let data={
       pageSize:left.data.pageSize,
       pageNum:left.data.pageNum,
-      userId:left.data.userId
+      // userId:left.data.userId
+      type:'USER'
     }
-    axios.get(api.feedPostUserPage,data).then(res => {
+    axios.get(api.customerPage,data).then(res => {
       if(res.data.code==200){
         let data=res.data.rows
         let types =data.length == 10 ? 1 : 2;

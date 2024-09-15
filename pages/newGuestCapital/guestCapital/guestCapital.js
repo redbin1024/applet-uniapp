@@ -31,12 +31,8 @@ Page({
       timeCycle:'month'
     },
     {
-      name:'本周',
-      timeCycle:'week'
-    },
-    {
-      name:'当天',
-      timeCycle:'day'
+      name:'历史',
+      timeCycle:''
     },
   ],
   cloeList:[{
@@ -44,6 +40,43 @@ Page({
   },
   {
     name:'历史',
+  },
+  {
+    name:'1月',
+  },
+  {
+    name:'2月',
+  },
+  {
+    name:'3月',
+  },
+  {
+    name:'4月',
+  },
+  {
+    name:'5月',
+  },
+  {
+    name:'6月',
+  },
+  {
+    name:'7月',
+  },
+  {
+    name:'8月',
+  },
+  {
+    name:'9月',
+  },
+
+  {
+    name:'10月',
+  },
+  {
+    name:'11月',
+  },
+  {
+    name:'12月',
   },
 ],
     popUpShow:false,
@@ -197,7 +230,9 @@ Page({
       let data={
         pageSize:left.data.pageSize,
         pageNum:left.data.pageNum,
-        timeCycle:left.data.timeCycle,
+      }
+      if(left.data.timeCycle){
+data.timeCycle=left.data.timeCycle
       }
       if(left.data.userId){
        data.userId=left.data.userId

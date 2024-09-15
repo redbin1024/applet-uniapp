@@ -143,7 +143,7 @@
 					筛选:
 				</view>
 				<view class="informIf_2" bindtap="pullDown">
-					{{timeCycle=='month'?'本月':timeCycle=='week'?'本周':'当天'}}
+					{{timeCycle=='month'?'本月':'历史'}}
 				</view>
 				<image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
 			</view>
