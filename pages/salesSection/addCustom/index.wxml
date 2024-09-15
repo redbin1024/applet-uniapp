@@ -82,7 +82,7 @@
             <view class="form_label">客户标签</view>
             <view class="form_input" style="padding:0;flex-wrap: wrap;background:transparent"
                 wx:if="{{labelList.length>1}}">
-                <view class="label_content" style="height: {{isExpant?'170rpx':'auto'}}">
+                <view class="label_content" >
                     <view class="label_tips {{activeLabel==item.id?'active_label':''}} " wx:for="{{ labelList }}"
                         wx:key="id" data-item="{{item}}" bindtap="onClickLabel">{{item.tagName}}
                     </view>

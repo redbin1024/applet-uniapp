@@ -111,6 +111,7 @@
     "pages/tailAfter/allocation/allocation",
     "pages/babyInvitation/babyInvitation",
     "pages/invitationMake/Alice/Alice",
+    "pages/invitationMake/share/index",
     "pages/tailAfter/followUp/followUp",
     "pages/tailAfter/operationLog/operationLog",
     "components/popUp/popUp",
