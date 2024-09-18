@@ -559,12 +559,14 @@ page {
 .table {
   display: flex;
   background: white;
-  border: 1rpx solid rgba(218, 217, 217, 1);
-  border-bottom: 0;
+	border-bottom: 0;
+	margin-top: 20rpx;
+	align-items: center;
 }
  
 .table_left_column {
-  width: 150rpx;
+	width: 150rpx;
+	height: 90rpx;
   height: auto;
   display: flex;
   flex-direction: column;
@@ -583,7 +585,7 @@ page {
 }
  
 .table_right_scroll_box {
-  overflow-x: scroll;
+	overflow-x: scroll;
 }
  
 .table_tr_item {
@@ -604,7 +606,6 @@ page {
   align-items: center;
   flex-direction: column;
   justify-content: center;
-  width: 200rpx;
   min-height: 90rpx;
   border: 1rpx solid rgba(218, 217, 217, 1);
   border-top: 0;
@@ -636,20 +637,18 @@ page {
 	height: 90rpx;
 	background: #EBEBEB;
 	align-items: center;
-	min-width: 5000rpx;
+	min-width: 10000rpx;
 }
 .headDate{
 	color: #000000;
 	font-size: 28rpx;
 	font-weight: bold;
 	display: flex;
-  align-items: center;
   flex-direction: column;
   justify-content: center;
-  min-height: 90rpx;
+  height: 90rpx;
   border-top: 0;
 	border-left: 0;
-	width: 400rpx;
 }
 .fh{
 	color: #333333;
@@ -660,19 +659,11 @@ page {
 	color: #777777;
 	font-size: 24rpx;
 }
-
-
-
-.roomContent{
-	display: flex;
-	width: 1500rpx;
-}
 .tr_tds {
   display: flex;
   align-items: center;
   flex-direction: column;
-  justify-content: center;
-  width: 200rpx;
+	justify-content: center;
   min-height: 90rpx;
   border-top: 0;
 	border-left: 0;
@@ -684,8 +675,7 @@ page {
 	display: flex;
   align-items: center;
   flex-direction: column;
-  justify-content: center;
-  width: 200rpx;
+	justify-content: center;
   min-height: 90rpx;
   border-top: 0;
 	border-left: 0;
@@ -698,6 +688,16 @@ page {
 	font-size: 24rpx;
 	font-weight: bold;
 }
+
+.roomContentss{
+	position: relative;
+	height: 90rpx;
+	margin: 10rpx 0;
+}
 .bjs1{
 	background: #F84343;
+	height: 90rpx;
+	position: absolute;
+	top: 0;
+	line-height: 90rpx;
 }

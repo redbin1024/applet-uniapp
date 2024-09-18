@@ -58,13 +58,6 @@
 	</view>
 	<view class="status1">
 		<view class="status">
-			<view class="status1_1">
-			</view>
-			<view class="status2">
-				空房
-			</view>
-		</view>
-		<view class="status">
 			<view class="status1_2">
 			</view>
 			<view class="status2">
@@ -129,33 +122,13 @@
   <!-- 右侧表格滚动 -->
   <view class="table_right_scroll_box">
 		<view class="headDate1">
-			<view class="headDate" wx:for="{{dateList}}" wx:key="index">
+			<view class="headDate" wx:for="{{datess}}" wx:key="index" style="width: {{item.width}};">
 				{{item.name}}
 			</view>
 		</view>
-    <view wx:for="{{occupationRangeList}}" wx:for-index="index" wx:key="index">
-        <!-- <block wx:for="{{item.data}}" wx:for-item="ditem" wx:for-index="dindex" wx:key="dindex">
-          <view wx:if="{{index == 0}}" class='tr_th tr_td'> 
-            <view class="">{{ditem.date}}</view>
-            <view class="">{{ditem.day}}</view>
-          </view>
-          <view wx:else class='tr_td'>
-            <block wx:for="{{ditem.userList}}" wx:for-item="uitem" wx:for-index="uindex" wx:key="uindex">
-              <view class="tr_td_row">{{uitem.name}}</view>
-            </block>
-          </view>
-				</block> -->
-				<view class="roomContent" style="margin: 10rpx 0 10rpx {{2000}}rpx;">
-					<view  class='tr_tds'> 
-						<view class="fh1">1月5日 {{timeWidth1}}</view>
-						<view class="fh1">小王</view>
-					</view>
-					<view class="bjs1" style="width: {{timeWidth1*2}}rpx;">
-					</view>
-					<view  class='tr_tds1'> 
-						<view class="fh1">1月5日</view>
-						<view class="fh1">小王</view>
-					</view>
+    <view wx:for="{{occupationRangeList}}" wx:for-index="index" wx:key="index" class="roomContentss">
+						<view wx:for="{{item.occupations}}" wx:for-item="res" wx:for-index="i" class="bjs1" style="width: {{res.distance}}rpx;transform: translate({{res.marginLeft}}rpx, 0);">
+							{{res.startTimes}}~{{res.endTimes}}
 				</view>
       </view>
     </view>
@@ -270,7 +243,7 @@
 					</view>
 					<view class="roomList6_3">
 						<view class="roomList4_4">
-							{{item.customerName}}1111
+							{{item.customerName}}
 						</view>
 						<view class="roomList6_5">
 							{{item.reservationStarts}}{{item.reservationEnds}}
