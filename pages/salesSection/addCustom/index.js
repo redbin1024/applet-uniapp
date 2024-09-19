@@ -11,8 +11,8 @@ Page({
     momdate: "",
     intentionList: ["高意向", "中意向", "低意向"],
     intentionIndex: 4,
-    recoverList:[],
-    followList:[],
+    recoverList: [],
+    followList: [],
     isMore: true,
     labelList: [
       "价格不透明",
@@ -26,7 +26,7 @@ Page({
       "价格不透明",
       "价格不透明",
     ],
-    custom: ["是", "否"],
+    custom: ["是", "否", '待定'],
     customIndex: 2,
     activeLabel: 0,
     isExpant: true,
@@ -52,43 +52,43 @@ Page({
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
-  onReady() {},
+  onReady() { },
 
   /**
    * 生命周期函数--监听页面显示
    */
   onShow() {
     this.setData({
-      capsuleTop: App.globalData.capsule.top, 
-      capsuleHeight: App.globalData.capsule.height, 
-      navbarHeight: (App.globalData.capsule.top - App.globalData.system.statusBarHeight) * 2 + App.globalData.capsule.height + App.globalData.system.statusBarHeight, 
+      capsuleTop: App.globalData.capsule.top,
+      capsuleHeight: App.globalData.capsule.height,
+      navbarHeight: (App.globalData.capsule.top - App.globalData.system.statusBarHeight) * 2 + App.globalData.capsule.height + App.globalData.system.statusBarHeight,
     })
   },
 
   /**
    * 生命周期函数--监听页面隐藏
    */
-  onHide() {},
+  onHide() { },
 
   /**
    * 生命周期函数--监听页面卸载
    */
-  onUnload() {},
+  onUnload() { },
 
   /**
    * 页面相关事件处理函数--监听用户下拉动作
    */
-  onPullDownRefresh() {},
+  onPullDownRefresh() { },
 
   /**
    * 页面上拉触底事件的处理函数
    */
-  onReachBottom() {},
+  onReachBottom() { },
 
   /**
    * 用户点击右上角分享
    */
-  onShareAppMessage() {},
+  onShareAppMessage() { },
   pickerConfirm(e) {
     this.setData({
       pickerHidden: true,
@@ -134,7 +134,7 @@ Page({
       // intentSuiteId: 0,
       // intentPackageId: 0,
       address: dataForm.address,
-      isValid: this.data.customIndex == 0 ? true : false,
+      isValid: this.data.customIndex == 0 ? true : this.data.customIndex == 1 ? false : '',
     };
     axios
       .post(api.createCustomerSale, param)
@@ -151,7 +151,7 @@ Page({
               delta: 1,
             });
           }, 500);
-         
+
         } else {
           wx.showToast({
             title: `${res.data.msg}`,
@@ -210,13 +210,13 @@ Page({
     this.setData({
       isExpant: !id,
     });
-    if(id){
+    if (id) {
       this.setData({
-        labelList:this.data.recoverList
+        labelList: this.data.recoverList
       })
-    }else{
+    } else {
       this.setData({
-        labelList:this.data.followList
+        labelList: this.data.followList
       })
     }
   },
@@ -233,13 +233,13 @@ Page({
       .then((res) => {
         if (res.data.code == 200) {
           this.setData({
-            labelList: res.data.data.slice(0,5),
-            followList: res.data.data.slice(0,5),
-            recoverList:res.data.data
+            labelList: res.data.data.slice(0, 5),
+            followList: res.data.data.slice(0, 5),
+            recoverList: res.data.data
           });
-          
+
         }
       })
-      .catch((error) => {});
+      .catch((error) => { });
   },
 });

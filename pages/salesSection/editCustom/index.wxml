@@ -10,7 +10,7 @@
                 <input class="weui-input" name="name" value="{{deatil.name}}" placeholder="请输入姓名" />
             </view>
         </view>
-        <view class="form_group"  wx:if="{{deatil.tel}}">
+        <view class="form_group" wx:if="{{deatil.tel}}">
             <view class="form_con">
                 <span class="icon">*</span>
                 <view class="form_label">联系方式</view>
@@ -19,7 +19,7 @@
                 <input class="weui-input" name="tel" value="{{deatil.tel}}" placeholder="请输入手机号或微信号" />
             </view>
         </view>
-        <view class="form_group"  wx:if="{{deatil.wechat}}">
+        <view class="form_group" wx:if="{{deatil.wechat}}">
             <view class="form_con">
                 <span class="icon">*</span>
                 <view class="form_label">微信号</view>
@@ -34,7 +34,7 @@
                 <view class="form_label">线索来源</view>
             </view>
             <view class="form_input">
-                <input class="weui-input" name="source" value="{{deatil.source}}"  placeholder="请输入线索来源" />
+                <input class="weui-input" name="source" value="{{deatil.source}}" placeholder="请输入线索来源" />
             </view>
         </view>
         <view class="form_group">
@@ -46,12 +46,21 @@
             </view>
         </view>
         <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">是否为有效客户</view>
+            </view>
+            <view class="form_input">
+                <input class="weui-input" name="isValid" value="{{deatil.isValid?'是':deatil.isValid==null?'待定':'否'}}"
+                    placeholder="请输入" />
+            </view>
+        </view>
+        <view class="form_group">
             <view class="record_content">
                 <view class="form_con">
                     <view class="form_label" style="color: #AAAAAA;">跟进记录</view>
                 </view>
                 <view class="record_list">
-                    <view  wx:for="{{deatil.followUpLogs}}" wx:key="index">
+                    <view wx:for="{{deatil.followUpLogs}}" wx:key="index">
                         <view class="header">
                             <view class="date">
                                 {{item.followUpDate}}
@@ -67,27 +76,21 @@
         </view>
         <view class="unfold" bindtap="onClickEx" wx:if="{{followList.length>1}}">
             <view class="unfold1">
-                 {{isExpant?'展开':'收回'}}
+                {{isExpant?'展开':'收回'}}
             </view>
             <image src="http://cdn.xiaodingdang1.com/2024/09/04/57905075dca143319f6b2e6dbf3f7b70.png" mode=""
                 style="width: 22rpx;height: 14rpx;" />
         </view>
 
-        <view class="form_group">
-            <view class="form_con">
-                <view class="form_label">是否为有效客户</view>
-            </view>
-            <view class="form_input">
-                <input class="weui-input" name="isValid" value="{{deatil.isValid?'是':'否'}}" placeholder="请输入" />
-            </view>
-        </view>
+
         <view class="form_group">
             <view class="form_con">
                 <view class="form_label">是否到店</view>
             </view>
-          
+
             <view class="form_input">
-                <input class="weui-input" name="isArrivedAtStore" value="{{deatil.isArrivedAtStore?'是':'否'}}" placeholder="请输入" />
+                <input class="weui-input" name="isArrivedAtStore" value="{{deatil.isArrivedAtStore?'是':'否'}}"
+                    placeholder="请输入" />
             </view>
         </view>
         <view class="form_group">
