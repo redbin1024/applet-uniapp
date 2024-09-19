@@ -1,0 +1,26 @@
+<navigation background="{{bgColor}}" color="{{wzColor}}" title='注册登陆' isSowArrow="{{false}}"></navigation>
+<view class="main">
+	<view class="mainss">
+		<image src="http://cdn.xiaodingdang1.com/2024/09/19/0323badff2c3464a8e091163002d4676.png" mode="" style="width: 96rpx;height: 96rpx;"/>
+		<view class="title">
+			您好,
+		</view>
+		<view class="title1">
+			欢迎来到宝妈小叮当客资跟踪系统
+		</view>
+		<view class="inputContent1">
+			<view class="inputContent">
+				<input type="text"  placeholder="输入账号"  bindinput='bindInput' data-name="userName"  placeholder-class="b-palceholder"/>
+			</view>
+			<view class="inputContent" id="inputContent">
+				<input type="text" bindinput='bindInput' placeholder="输入密码"  data-name="passWord" placeholder-class="b-palceholder"/>
+			</view>
+		</view>
+		<view class="logBtn" bindtap="log">
+			登录
+		</view>
+		<view class="zcBtn" bindtap="register">
+			注册
+		</view>
+	</view>
+</view>

@@ -1,5 +1,6 @@
 {
   "pages": [
+    "pages/internalRhyme/internalRhyme",
     "packageA/pages/index/index",
     "pages/index/index",
     "pages/logs/logs",
@@ -159,7 +160,8 @@
     "pages/seeding/seeding",
     "pages/baoMaCommunity/baoMaCommunity",
     "pages/seedingDetails/seedingDetails",
-    "pages/seedingList/seedingList"
+    "pages/seedingList/seedingList",
+    "pages/register/register"
   ],
   "subPackages": [
     {

@@ -1,0 +1,52 @@
+<navigation background="{{bgColor}}" color="{{wzColor}}" title='注册' isSowArrow="{{true}}"></navigation>
+<view class="main">
+	<view class="mainss">
+		<view class="title">
+			注册账户
+		</view>
+		<view class="inputContent1">
+			<view class="inputContent">
+				<view class="titleName">
+					*商家名称
+				</view>
+				<view class="inputContent2">
+				<input type="text"  placeholder="输入账号"  bindinput='bindInput' data-name="from.merchantName"  placeholder-class="b-palceholder"/>
+				</view>
+			</view>
+			<view class="inputContent">
+				<view class="titleName">
+					*联系人姓名
+				</view>
+				<view class="inputContent2">
+				<input type="text"  placeholder="请输入联系人姓名"  bindinput='bindInput' data-name="from.contactName"  placeholder-class="b-palceholder"/>
+				</view>
+			</view>
+			<view class="inputContent">
+				<view class="titleName">
+					*联系电话
+				</view>
+				<view class="inputContent2">
+				<input type="number" value="{{from.contactPhone}}"   placeholder="请输入联系电话"  bindblur="checkPhoneNumber" data-name="from.contactPhone"  placeholder-class="b-palceholder"/>
+				</view>
+				<view class="hint">
+					会有工作人员与您联系开通权限
+				</view>
+			</view>
+			<view class="inputContent">
+				<view class="titleName">
+					*城市
+				</view>
+				<view class="inputContent2">
+					<picker mode="region" bindchange="bindRegionChange" value="{{region}}" custom-item="{{customItem}}">
+						<view class="picker">
+							{{from.address}}
+						</view>
+					</picker>
+				</view>
+			</view>
+		</view>
+		<view class="logBtn" bindtap="add">
+			提交
+		</view>
+	</view>
+</view>

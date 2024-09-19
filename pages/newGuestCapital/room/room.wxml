@@ -122,13 +122,27 @@
   <!-- 右侧表格滚动 -->
   <view class="table_right_scroll_box">
 		<view class="headDate1">
-			<view class="headDate" wx:for="{{datess}}" wx:key="index" style="width: {{item.width}};">
+			<view class="headDate" wx:for="{{datess}}" wx:key="index" style="width: {{item.width}};	padding-left:40rpx;">
 				{{item.name}}
 			</view>
 		</view>
+	
     <view wx:for="{{occupationRangeList}}" wx:for-index="index" wx:key="index" class="roomContentss">
-						<view wx:for="{{item.occupations}}" wx:for-item="res" wx:for-index="i" class="bjs1" style="width: {{res.distance}}rpx;transform: translate({{res.marginLeft}}rpx, 0);">
-							{{res.startTimes}}~{{res.endTimes}}
+						<view wx:for="{{item.occupations}}" wx:for-item="res" wx:for-index="i" class="{{res.status==1?'bjs1':res.status==2?'bjs2':res.status==3?'bjs3':''}}" style="width: {{res.distance}}rpx;transform: translate({{res.marginLeft}}rpx, 0);" wx:if="{{res.status!=0}}">
+							<!-- <view class="titleComent">
+								<view class="{{res.titleComent1==1?'titleComent1':res.status==2?'titleComent1_1':res.status==3?'titleComent1_2':''}}">
+									<text>{{res.startTimes}}</text>
+									<text class="titleName">{{res.customerName}}</text>
+								</view>
+								<view class="{{res.titleComent1==1?'titleComent2':res.status==2?'titleComent2_1':res.status==3?'titleComent2_2':''}}">
+									<text>{{res.endTimes}}</text>
+									<text class="titleName">{{res.customerName}}</text>
+								</view>
+							</view>  -->
+							<view class="{{res.titleComent1==1?'titleComent2':res.status==2?'titleComent2_1':res.status==3?'titleComent2_2':''}}">
+								<text>{{res.startTimes}}~{{res.endTimes}}</text>
+								<text class="titleName">{{res.customerName}}</text>
+							</view>
 				</view>
       </view>
     </view>

@@ -7,7 +7,6 @@ Page({
    */
   data: {
     dateWidth:'',
-    timeWidth1:13,
     datess:[],
     dateList:[
       {
@@ -197,7 +196,16 @@ Page({
     this.gethouseTypeList()
     this.checkinStatus()
     this.occupationRange()
-
+    const currentDate = new Date(); // 当前日期和时间
+const previousMonthDate = this.getPreviousMonth(currentDate); // 前一个月的日
+let lastMonth=previousMonthDate.toISOString().substr(0, 10)
+let lastMonths=currentDate.toISOString().substr(0, 10)
+let datess=this.getOccupationStyless(lastMonth,lastMonths)
+   this.setData({
+    date1:lastMonth,
+    date2:lastMonths,
+      datess:datess
+   })
   },
 
   /**
@@ -248,6 +256,10 @@ Page({
       this.checkinStatus()
     }else if(this.data.tabIndex==1){
       this.occupationRange()
+      this.getOccupationStyless(this.data.date1,this.data.date2)
+      this.setData({
+        datess:datess
+       })
     }
     
   },
@@ -303,21 +315,17 @@ Page({
    this.setData({
     datess:datess
    })
-   console.log(datess);
   this.occupationRange()
 // 输出结果
-  const startDate = new Date(this.data.date1);
-  console.log(startDate);
-  const endDate = new Date(this.data.date2);
-  let date=this.getOccupationStyles()
-  let startDates=this.data.date1.slice(5,7)
+  // const startDate = new Date(this.data.date1);
+  // const endDate = new Date(this.data.date2);
 // 获取当前月份，需要加1因为getMonth返回的是0-11的值
-var currentMonth = startDate.getMonth();
+// var currentMonth = startDate.getMonth();
 // 加一之后创建新的日期对象
   this.setData({
-    dataLength:this.monthsBetween(startDate,endDate),
-    dateKs:currentMonth+1,
-    dateWidth:date/7
+    // dataLength:this.monthsBetween(startDate,endDate),
+    // dateKs:currentMonth+1,
+    // dateWidth:date/7
   })
   },
   inquires() {
@@ -393,32 +401,17 @@ var currentMonth = startDate.getMonth();
      let listData=res.data.data
      for (let i = 0; i < listData.length; i++) {
        for (let j = 0; j < listData[i].occupations.length; j++) {
-        // let years=listData[i].occupations[j].startTime?listData[i].occupations[j].startTime.slice(0,4):0
-        // let months=listData[i].occupations[j].startTime?listData[i].occupations[j].startTime.slice(5,7):0
-        // let days= listData[i].occupations[j].startTime?listData[i].occupations[j].startTime.slice(8,10):0
-        // const start = new Date(listData[i].occupations[j].startTime);
-        // const end = new Date(listData[i].occupations[j].endTime);
         listData[i].occupations[j].startTimes=listData[i].occupations[j].startTime.slice(5,10)
         listData[i].occupations[j].endTimes=listData[i].occupations[j].endTime.slice(5,10)
-        // listData[i].occupations[j].distance=this.daysBetween(start,end)
-        // listData[i].occupations[j].distances=this.daysSinceYear(years, months, days)
-        // listData[i].occupations[j].distances=this.daysSinceYear(years, months, days)
         let sss=this.getOccupationStyle(listData[i].occupations[j])
-        console.log(sss);
         listData[i].occupations[j].distance=sss.width
         listData[i].occupations[j].marginLeft=sss.marginLeft
+        console.log(sss);
        }
      }
-    //  listData.forEach(item => {
-    //    item.occupations.checkOutDates=item.occupations.checkOutDate?item.occupations.checkOutDate.slice(5):''
-    //    item.occupations.reservationStarts=item.occupations.reservationStart?item.occupations.reservationStart.slice(5):''
-    //    item.occupations.reservationEnds=item.occupations.reservationEnd?item.occupations.reservationEnd.slice(5):''
-    //  });
-    //  console.log(listData);
      left.setData({
       occupationRangeList:res.data.data
      })
-     console.log(left.data.occupationRangeList);
    }else{
      wx.showToast({
        title: res.data.msg,
@@ -428,20 +421,6 @@ var currentMonth = startDate.getMonth();
    }
 })
  },
-
-// daysSinceYear(year, month, day) {
-//   // 创建一个日期对象，表示指定的年月日
-//   var startDate = new Date(year, 0, 1); // 0 表示一月份
-//   var endDate = new Date(year, month - 1, day); // month 是实际的月份值
-//   // 计算两个日期之间的差值，并取绝对值以确保正数
-//   var diff = Math.abs(endDate - startDate);
-//   // 将毫秒转换为天数
-//   return diff / (1000 * 60 * 60 * 24)*13;
-// },
-// daysBetween(startDate, endDate) {
-//   const oneDay = 24 * 60 * 60 * 1000; // 每天的毫秒数
-//   return Math.round(Math.abs((endDate - startDate) / oneDay));
-// },
 getOccupationStyle(occupation) {
   const startDate = new Date(occupation.startTime);
   const startDates = new Date(this.data.date1);
@@ -462,13 +441,13 @@ getOccupationStyle(occupation) {
     months += end.getMonth();
     return months <= 0 ? 0 : months+1;
   },
-  getOccupationStyles(occupation) {
-    const startDates = new Date(this.data.date1);
-    const endDate = new Date(this.data.date2);
-    const dayLength = (endDate - startDates) / (1000 * 60 * 60 * 24); // 计算天数
-    const width = dayLength * 13; // 每天13px宽
-    return width;
-    },
+  // getOccupationStyles(occupation) {
+  //   const startDates = new Date(this.data.date1);
+  //   const endDate = new Date(this.data.date2);
+  //   const dayLength = (endDate - startDates) / (1000 * 60 * 60 * 24); // 计算天数
+  //   const width = dayLength * 13; // 每天13px宽
+  //   return width;
+  //   },
     getOccupationStyless(start, end) {
 
       const startDate = new Date(start);
@@ -511,4 +490,9 @@ getOccupationStyle(occupation) {
       }
       return months;
     },
+    getPreviousMonth(date) {
+      date = new Date(date); // 确保传入的是Date对象
+      date.setMonth(date.getMonth() - 1); // 减去1个月
+      return date;
+  }
 });

@@ -179,5 +179,6 @@ module.exports = {
   houseTypeList: baseUrl + "mp/suite/list", //查询月子套房列表
   checkinStatus: baseUrl + "mp/room/status", //查询房间入住状态
   occupationRange: baseUrl + "mp/room/occupation_range", //查询房间排房数据
+  apply: baseUrl + "mp/merchant/apply", //申请入驻
 };
 
