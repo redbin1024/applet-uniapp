@@ -316,7 +316,7 @@
 				{{roomXX.roomNumber}}
 			</view>
 		</view>
-		<view class="popList" wx:if="{{roomXX.status==1||roomXX.status==2}}">
+		<view class="popList" wx:if="{{roomXX.status==1}}">
 			<view class="popList1">
 				入住时间:
 			</view>
@@ -324,7 +324,7 @@
 				{{roomXX.checkInDate}}
 			</view>
 		</view>
-		<view class="popList" wx:if="{{roomXX.status==1||roomXX.status==2}}">
+		<view class="popList" wx:if="{{roomXX.status==1}}">
 			<view class="popList1">
 				结束时间:
 			</view>
@@ -332,7 +332,7 @@
 				{{roomXX.checkOutDate}}
 			</view>
 		</view>
-		<view class="popList" wx:if="{{roomXX.status==3}}">
+		<view class="popList" wx:if="{{roomXX.status==3||roomXX.status==2}}">
 			<view class="popList1">
 				预定开始时间:
 			</view>
@@ -340,7 +340,7 @@
 				{{roomXX.reservationStart}}
 			</view>
 		</view>
-		<view class="popList" wx:if="{{roomXX.status==3}}">
+		<view class="popList" wx:if="{{roomXX.status==3||roomXX.status==2}}">
 			<view class="popList1">
 				预定结束时间:
 			</view>
