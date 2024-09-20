@@ -49,118 +49,13 @@ Page({
     checkinStatusList:[],
     suiteId:'',
     houseTypeList:[],
-    roomList: [
-      {
-        roomName: "温馨阳光房",
-        message: [
-          {
-            startTime: "1月15日",
-            endTime: "2月20日",
-            name: "易小姐",
-            status: 0,
-          },
-        ],
-      },
-      {
-        roomName: "观景阳光房",
-        message: [
-          {
-            startTime: "3月15日",
-            endTime: "4月20日",
-            name: "孙小姐",
-            status: 1,
-          },
-        ],
-      },
-      {
-        roomName: "豪华套房",
-        message: [
-          {
-            startTime: "5月15日",
-            endTime: "6月20日",
-            name: "刘小姐",
-            status: 2,
-          },
-        ],
-      },
-      {
-        roomName: "豪华套房",
-        message: [
-          {
-            startTime: "5月15日",
-            endTime: "6月20日",
-            name: "刘小姐",
-            status: 3,
-          },
-        ],
-      },
-    ],
+    roomList: [],
     typeName: "全部",
     choiceIndex: -1,
-    cloeList: [
-      {
-        name: "温馨阳光房",
-      },
-      {
-        name: "观景阳光房",
-      },
-      {
-        name: "豪华套房",
-      },
-    ],
+    cloeList: [],
     cluEpullDownShow: false,
     popUpShow: false,
-    listData: [
-      {
-        floor: 1,
-        kx: 2,
-        bl: 1,
-        drz: 3,
-        rz: 4,
-        list: [
-          {
-            fh: 1001,
-            name: "空房",
-            type: 1,
-          },
-          {
-            fh: 1002,
-            name: "空房",
-            type: 1,
-          },
-          {
-            fh: 1003,
-            name: "保留",
-            type: 2,
-            time: "2.19~2.22",
-          },
-          {
-            fh: 1004,
-            name: "易小姐",
-            type: 3,
-            time: "2.19~2.22",
-          },
-          {
-            fh: 1005,
-            name: "刘小姐",
-            type: 3,
-            time: "3.19~4.22",
-          },
-          {
-            fh: 1006,
-            name: "李小姐",
-            type: 3,
-            time: "2.24~2.27",
-          },
-          {
-            fh: 1007,
-            name: "王小姐",
-            type: 4,
-            time: "2.24~2.27",
-          },
-        ],
-      },
-    ],
+    listData: [],
     tabList: [
       {
         name: "入住查询",
@@ -169,7 +64,7 @@ Page({
         name: "房态管理",
       },
     ],
-    tabIndex: 1,
+    tabIndex: 0,
     // date1: "请选择开始时间",
     // date2: "请选择结束时间",
     date1: "2024-02-01",

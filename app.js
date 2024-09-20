@@ -15,6 +15,29 @@ App({
 		capsule: ''
 	},
 	onShow: function () {
+		let token=wx.getStorageSync('token')
+		if(token){
+			axios.get(api.loginDetail).then(res => {
+				if (res.data.code == 200) {
+					let data=res.data.data
+          if(data.roleCode=='BOSS'||data.roleCode=='SALES_MANAGER'){//主管
+              wx.redirectTo({
+                url: '/pages/newGuestCapital/index/index',
+              })
+          }else if(data.roleCode=='SALES'){//销售
+            wx.redirectTo({
+              url: '/pages/salesSection/inlet/index',
+            })
+          }
+				} else {
+					wx.showToast({
+						title: res.data.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					})
+				}
+			})
+		}
 		// this.getUserInfo()
 		let options = wx.getEnterOptionsSync()
 		if (options && options.query && options.query.scene) {
@@ -135,7 +158,7 @@ App({
 								if (response.data.code == 202) {
 									that.clubName()
 									that.clubInfo()
-									wx.setStorageSync('token', response.data.data.access_token)
+									// wx.setStorageSync('token', response.data.data.access_token)
 									wx.setStorageSync('user', response.data.data)
 									// wx.navigateTo({
 									// 	url: '/packageA/pages/login/login?identification=1',
@@ -144,7 +167,7 @@ App({
 								if (response.data.code == 200) {
 									that.clubName()
 									that.clubInfo()
-									wx.setStorageSync('token', response.data.data.access_token)
+									// wx.setStorageSync('token', response.data.data.access_token)
 									wx.setStorageSync('user', response.data.data)
 									// 		let rolePermission=response.data.data.userInfo.rolePermission
 									// 			if(rolePermission.indexOf('STAFF')!=-1){

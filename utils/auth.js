@@ -187,7 +187,7 @@ async function authorize() {
         axios.post(api.login_wx, data).then(res => {
           const data = res.data.data
           if (res.data.code == 200 || res.data.code == 202) {
-            wx.setStorageSync('token', data.access_token)
+            // wx.setStorageSync('token', data.access_token)
             wx.setStorageSync('uid', data.userInfo.userId)
             wx.setStorageSync('tenants', data.tenants)
             resolve(data)

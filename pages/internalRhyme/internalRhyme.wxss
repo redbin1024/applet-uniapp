@@ -22,6 +22,7 @@ height: 100vh;
 .inputContent{
 	padding: 18rpx 0;
 	border-bottom: 3rpx solid #ffffff;
+	color: #ffffff;
 }
 .b-palceholder{
 	color: #ffffff;

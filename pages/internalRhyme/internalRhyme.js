@@ -111,22 +111,43 @@ Page({
   apply(){//登录
     let left=this
     let data={
-      userName:left.data.userName,
-      passWord:left.data.passWord,
+      phone:left.data.userName,
+      password:left.data.passWord,
+      clientId:'428a8310cd442757ae699df5d894f051',
+      grantType:'sales'
     }
-    axios.post(api.apply,data).then(res => {
+    axios.post(api.salesLogin,data).then(res => {
         if(res.data.code==200){
+          wx.setStorageSync('token', res.data.data.access_token)
           wx.showToast({
             title:'登录成功',
             icon: 'none',
             duration: 2000//持续的时间
           })
-          setTimeout(()=>{
-            wx.navigateBack({
-              delta: 1  // 返回的页面数，如果 delta 大于现有页面数，则返回到首页。
-            });
-          },2000)
-      
+       left.loginDetail()
+        }else{
+          wx.showToast({
+            title:  res.data.msg,
+            icon: 'none',
+            duration: 2000//持续的时间
+          })
+        }
+    })
+  },
+  loginDetail(){//登录
+    let left=this
+    axios.get(api.loginDetail).then(res => {
+        if(res.data.code==200){
+          let data=res.data.data
+          if(data.roleCode=='BOSS'||data.roleCode=='SALES_MANAGER'){//主管
+              wx.redirectTo({
+                url: '/pages/newGuestCapital/index/index',
+              })
+          }else if(data.roleCode=='SALES'){//销售
+            wx.redirectTo({
+              url: '/pages/salesSection/inlet/index',
+            })
+          }
         }else{
           wx.showToast({
             title:  res.data.msg,

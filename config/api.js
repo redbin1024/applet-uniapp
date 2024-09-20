@@ -180,5 +180,7 @@ module.exports = {
   checkinStatus: baseUrl + "mp/room/status", //查询房间入住状态
   occupationRange: baseUrl + "mp/room/occupation_range", //查询房间排房数据
   apply: baseUrl + "mp/merchant/apply", //申请入驻
+  salesLogin: baseUrl + "auth/sales_login", //销售端用户登录
+  loginDetail: baseUrl + "mp/employee/login_detail", //查询当前登录员工详情
 };
 
