@@ -359,7 +359,7 @@
 		<view class="downfgx">
 		</view>
 		<view class="listContent">
-		 <view wx:for="{{cloeList}}" wx:key="index" catchtap="cluEchoice" data-index="{{index}}" data-choicename="{{item.name}}">
+		 <view wx:for="{{cloeList}}" wx:key="index" catchtap="cluEchoice" data-index="{{index}}" data-choicename="{{item.name}}" data-month="{{item.month}}">
 			 <view class="{{choiceIndex==index?'activeChoice':'downName'}}">
 				 {{item.name}}
 			 </view>

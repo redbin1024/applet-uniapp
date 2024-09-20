@@ -38,34 +38,34 @@ App({
 				}
 			})
 		}
-		// this.getUserInfo()
-		let options = wx.getEnterOptionsSync()
-		if (options && options.query && options.query.scene) {
-			const scene = decodeURIComponent(options.query.scene) // 处理扫小程序码进入的逻辑
-			let params = this.parseQuery(scene);
-			wx.setStorageSync('tenantId', params.tenantId);
-		} else if (options && options.query && options.query.tenantId) { //分享
-			wx.setStorageSync('tenantId', options.query.tenantId);
-		}
-		AUTH.checkHasLogined().then(isLogined => {
-			if (!isLogined) {
-				AUTH.authorize().then((res) => {
-					const hasBindPhone = res.userInfo.hasBindPhone;
-					const userInfo = res.userInfo;
-					wx.setStorageSync('userInfo', userInfo);
-					wx.setStorageSync('hasBindPhone', hasBindPhone);
-					this.clubName();
-					this.callback(res)
-					// AUTH.checkBindPhone().then(() => { });
-				});
+		// // this.getUserInfo()
+		// let options = wx.getEnterOptionsSync()
+		// if (options && options.query && options.query.scene) {
+		// 	const scene = decodeURIComponent(options.query.scene) // 处理扫小程序码进入的逻辑
+		// 	let params = this.parseQuery(scene);
+		// 	wx.setStorageSync('tenantId', params.tenantId);
+		// } else if (options && options.query && options.query.tenantId) { //分享
+		// 	wx.setStorageSync('tenantId', options.query.tenantId);
+		// }
+		// AUTH.checkHasLogined().then(isLogined => {
+		// 	if (!isLogined) {
+		// 		AUTH.authorize().then((res) => {
+		// 			const hasBindPhone = res.userInfo.hasBindPhone;
+		// 			const userInfo = res.userInfo;
+		// 			wx.setStorageSync('userInfo', userInfo);
+		// 			wx.setStorageSync('hasBindPhone', hasBindPhone);
+		// 			this.clubName();
+		// 			this.callback(res)
+		// 			// AUTH.checkBindPhone().then(() => { });
+		// 		});
 
 
-			} else {
-				this.callback();
-				this.clubName();
-				// AUTH.checkBindPhone().then(() => { });
-			}
-		});
+		// 	} else {
+		// 		this.callback();
+		// 		this.clubName();
+		// 		// AUTH.checkBindPhone().then(() => { });
+		// 	}
+		// });
 	},
 	onLaunch() {
 		//获取参数

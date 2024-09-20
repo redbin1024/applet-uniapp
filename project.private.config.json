@@ -1491,6 +1491,13 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newGuestCapital/room/room",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

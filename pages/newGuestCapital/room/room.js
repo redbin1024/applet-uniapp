@@ -178,6 +178,7 @@ let datess=this.getOccupationStyless(lastMonth,lastMonths)
   room(e) {
     //信息
     let roomXX = e.currentTarget.dataset.item
+    console.log(roomXX);
     this.setData({
       popUpShow: !this.data.popUpShow,
       roomXX:roomXX
@@ -202,6 +203,7 @@ let datess=this.getOccupationStyless(lastMonth,lastMonths)
     this.setData({
       cluEpullDownShow: !this.data.cluEpullDownShow,
       typeName: "全部",
+      suiteId:''
     });
   },
   cluEconfirm() {

@@ -476,7 +476,7 @@
 	margin-bottom: 20rpx;
 }
 .popList1{
-	width: 30%;
+	width: 40%;
 	text-align: right;
 }
 .popList2{

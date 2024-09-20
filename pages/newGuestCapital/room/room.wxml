@@ -240,7 +240,7 @@
 						</view>
 					</view>
 				</view>
-				<view class="roomList5_1"  wx:if="{{item.status==3}}" bindtap="room">
+				<view class="roomList5_1"  wx:if="{{item.status==3}}" bindtap="room" data-item="{{item}}">
 					<view class="roomList5_2">
 						{{item.roomNumber}}
 					</view>
@@ -253,7 +253,7 @@
 						</view>
 					</view>
 				</view>
-				<view class="roomList6_1"  wx:if="{{item.status==2}}" bindtap="room">
+				<view class="roomList6_1"  wx:if="{{item.status==2}}" bindtap="room" data-item="{{item}}">
 					<view class="roomList6_2">
 						{{item.roomNumber}}
 					</view>
@@ -262,7 +262,7 @@
 							{{item.customerName}}
 						</view>
 						<view class="roomList6_5">
-							{{item.reservationStarts}}{{item.reservationEnds}}
+							{{item.reservationStarts}}~{{item.reservationEnds}}
 						</view>
 					</view>
 				</view>
@@ -281,55 +281,71 @@
 				客户姓名:
 			 </view>
 			 <view class="popList2">
-				 小李
+				 {{roomXX.customerName}}
 			 </view>
 		 </view>
-		 <view class="popList">
+		 <!-- <view class="popList">
 			<view class="popList1">
 				联系方式:
 			</view>
 			<view class="popList2">
 				13585465124
 			</view>
-		</view>
-		<view class="popList">
+		</view> -->
+		<!-- <view class="popList">
 			<view class="popList1">
 				金额:
 			</view>
 			<view class="popList2">
 				小红书
 			</view>
-		</view>
-		<view class="popList">
+		</view> -->
+		<!-- <view class="popList">
 			<view class="popList1">
 				入住房型:
 			</view>
 			<view class="popList2">
 				小李
 			</view>
-		</view>
+		</view> -->
 		<view class="popList">
 			<view class="popList1">
 				入住房号:
 			</view>
 			<view class="popList2">
-				2024年2月12日
+				{{roomXX.roomNumber}}
 			</view>
 		</view>
-		<view class="popList">
+		<view class="popList" wx:if="{{roomXX.status==1||roomXX.status==2}}">
 			<view class="popList1">
 				入住时间:
 			</view>
 			<view class="popList2">
-				高意向
+				{{roomXX.checkInDate}}
 			</view>
 		</view>
-		<view class="popList">
+		<view class="popList" wx:if="{{roomXX.status==1||roomXX.status==2}}">
 			<view class="popList1">
 				结束时间:
 			</view>
 			<view class="popList2">
-				高意向
+				{{roomXX.checkOutDate}}
+			</view>
+		</view>
+		<view class="popList" wx:if="{{roomXX.status==3}}">
+			<view class="popList1">
+				预定开始时间:
+			</view>
+			<view class="popList2">
+				{{roomXX.reservationStart}}
+			</view>
+		</view>
+		<view class="popList" wx:if="{{roomXX.status==3}}">
+			<view class="popList1">
+				预定结束时间:
+			</view>
+			<view class="popList2">
+				{{roomXX.reservationEnd}}
 			</view>
 		</view>
 		<view class="confirmBtn">
