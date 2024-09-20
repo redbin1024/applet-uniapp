@@ -317,6 +317,10 @@
 	margin-right: 8rpx;
 }
 .roomList3_2{
+	width: 100%;
+	overflow: hidden;
+}
+.roomList3_6{
 	height: 48rpx;
 	background: #0BBD71;
 	color: #ffffff;
@@ -324,7 +328,6 @@
 	font-weight: bold;
 	text-align: center;
 }
-
 .roomList3_3{
 	height: 112rpx;
 	line-height: 112rpx;
@@ -587,6 +590,7 @@ page {
  
 .table_right_scroll_box {
 	overflow-x: scroll;
+	overflow-y: hidden;
 }
  
 .table_tr_item {
@@ -771,4 +775,8 @@ page {
 }
 .titleName{
 	margin-left: 10rpx;
+}
+.listContent{
+	height: 500rpx;
+	overflow-y: auto;
 }

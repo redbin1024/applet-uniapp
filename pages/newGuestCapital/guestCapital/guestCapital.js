@@ -287,10 +287,10 @@ data.timeCycle=left.data.timeCycle
     },
     getuserPage(){//分页查询销售员列表
       let left=this
-      axios.get(api.userPage).then(res => {
+      axios.get(api.salesOptions).then(res => {
         if(res.data.code==200){
                 left.setData({
-                  userPage:res.data.rows
+                  userPage:res.data.data
                 })
               wx.hideLoading()
             }else{

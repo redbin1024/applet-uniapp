@@ -531,3 +531,7 @@
 	color: #3F6FFF;
 	font-size: 32rpx;
 }
+.listContent{
+	height: 500rpx;
+	overflow-y: auto;
+}

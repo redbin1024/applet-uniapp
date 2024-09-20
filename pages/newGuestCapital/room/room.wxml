@@ -139,7 +139,7 @@
 									<text class="titleName">{{res.customerName}}</text>
 								</view>
 							</view>  -->
-							<view class="{{res.titleComent1==1?'titleComent2':res.status==2?'titleComent2_1':res.status==3?'titleComent2_2':''}}">
+							<view class="{{res.status==1?'titleComent2':res.status==2?'titleComent2_1':res.status==3?'titleComent2_2':''}}">
 								<text>{{res.startTimes}}~{{res.endTimes}}</text>
 								<text class="titleName">{{res.customerName}}</text>
 							</view>
@@ -219,7 +219,9 @@
 		</view> -->
 				<view class="roomList3_1"  wx:if="{{item.status==0}}" >
 					<view class="roomList3_2">
-						{{item.roomNumber}}
+						<view class="roomList3_6">
+							{{item.roomNumber}}
+						</view>
 					</view>
 					<view class="roomList3_3">
 						空房
@@ -350,6 +352,7 @@
 		</view>
 		<view class="downfgx">
 		</view>
+		<view class="listContent">
 		 <view wx:for="{{houseTypeList}}" wx:key="index" catchtap="cluEchoice" data-index="{{index}}" data-choicename="{{item.roomName}}" data-suiteid="{{item.suiteId}}">
 			 <view class="{{choiceIndex==index?'activeChoice':'downName'}}">
 				 {{item.roomName}}
@@ -357,5 +360,6 @@
 			 <view class="downfgx">
 			 </view>
 		 </view>
+		</view>
 	</view>
 </view>

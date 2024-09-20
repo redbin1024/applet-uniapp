@@ -310,12 +310,14 @@
 		</view>
 		<view class="downfgx">
 		</view>
+		<view class="listContent">
 		 <view wx:for="{{downList}}" wx:key="index" catchtap="choice" data-timecycle="{{item.timeCycle}}" data-index="{{index}}">
 			 <view class="{{choiceIndex==index?'activeChoice':'downName'}}">
 				 {{item.name}}
 			 </view>
 			 <view class="downfgx">
 			 </view>
+		 </view>
 		 </view>
 	</view>
 </view>
@@ -331,6 +333,7 @@
 		</view>
 		<view class="downfgx">
 		</view>
+		<view class="listContent">
 		 <view wx:for="{{userPage}}" wx:key="index" catchtap="choices" data-userid="{{item.userId}}" data-index="{{index}}" data-name="{{item.nickname}}">
 			 <view class="{{choiceIndex==index?'activeChoice':'downName'}}">
 				 {{item.nickname}}
@@ -338,6 +341,7 @@
 			 <view class="downfgx">
 			 </view>
 		 </view>
+		</view>
 	</view>
 </view>
 
@@ -354,6 +358,7 @@
 		</view>
 		<view class="downfgx">
 		</view>
+		<view class="listContent">
 		 <view wx:for="{{cloeList}}" wx:key="index" catchtap="cluEchoice" data-index="{{index}}" data-choicename="{{item.name}}">
 			 <view class="{{choiceIndex==index?'activeChoice':'downName'}}">
 				 {{item.name}}
@@ -361,5 +366,6 @@
 			 <view class="downfgx">
 			 </view>
 		 </view>
+		</view>
 	</view>
 </view>
