@@ -65,13 +65,13 @@ async function checkHasLogined() {
   }
   const loggined = await checkSession()
   if (!loggined) {
-    wx.removeStorageSync('token')
+    // wx.removeStorageSync('token')
     return false
   }
   const tenantId = wx.getStorageSync("tenantId");
   const checkTokenRes = await axios.get(`${baseUrl}auth/checkToken?tenantId=${tenantId}`);
   if (checkTokenRes.data.code == 200 && !checkTokenRes.data.data) {
-    wx.removeStorageSync('token')
+    // wx.removeStorageSync('token')
     return false
   }
   return true
@@ -210,7 +210,7 @@ async function authorize() {
 async function loginOut() {
   axios.post(`${baseUrl}auth/logout`).then(response => {
     if (response.code === 200) {
-      wx.removeStorageSync('token');
+      // wx.removeStorageSync('token');
       wx.removeStorageSync('uid');
       wx.removeStorageSync('tenants');
     }
