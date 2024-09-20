@@ -227,7 +227,7 @@
 						空房
 					</view>
 				</view>
-				<view class="roomList4_1"  wx:if="{{item.status==1}}" bindtap="room">
+				<view class="roomList4_1"  wx:if="{{item.status==1}}" bindtap="room" data-item="{{item}}">
 					<view class="roomList4_2">
 						{{item.roomNumber}}
 					</view>

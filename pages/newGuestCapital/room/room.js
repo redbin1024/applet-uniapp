@@ -6,6 +6,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    roomXX:'',
     dateWidth:'',
     datess:[],
     dateList:[
@@ -151,7 +152,7 @@ let datess=this.getOccupationStyless(lastMonth,lastMonths)
       this.checkinStatus()
     }else if(this.data.tabIndex==1){
       this.occupationRange()
-      this.getOccupationStyless(this.data.date1,this.data.date2)
+      let datess= this.getOccupationStyless(this.data.date1,this.data.date2)
       this.setData({
         datess:datess
        })
@@ -173,10 +174,13 @@ let datess=this.getOccupationStyless(lastMonth,lastMonths)
       date3: e.detail.value,
     });
   },
-  room() {
+
+  room(e) {
     //信息
+    let roomXX = e.currentTarget.dataset.item
     this.setData({
       popUpShow: !this.data.popUpShow,
+      roomXX:roomXX
     });
   },
   choice() {
@@ -210,7 +214,16 @@ let datess=this.getOccupationStyless(lastMonth,lastMonths)
    this.setData({
     datess:datess
    })
-  this.occupationRange()
+  let registrationTime=this.estimateRegistrationTime(this.data.date1,this.data.date2)
+  if(registrationTime){
+    wx.showToast({
+      title: '时间查询只能在一年范围之内',
+      icon: 'none',
+      duration: 2000//持续的时间
+    })
+  }else{
+    this.occupationRange()
+  }
 // 输出结果
   // const startDate = new Date(this.data.date1);
   // const endDate = new Date(this.data.date2);
@@ -321,7 +334,6 @@ getOccupationStyle(occupation) {
   const startDates = new Date(this.data.date1);
   const endDate = new Date(occupation.endTime);
   const dayLength = (endDate - startDate) / (1000 * 60 * 60 * 24); // 计算天数
-  console.log(dayLength);
   const width = dayLength * 13; // 每天13px宽
   const leftOffset = (startDate - startDates) / (1000 * 60 * 60 * 24) * 13 ; // 计算左边距
   return {
@@ -389,5 +401,15 @@ getOccupationStyle(occupation) {
       date = new Date(date); // 确保传入的是Date对象
       date.setMonth(date.getMonth() - 1); // 减去1个月
       return date;
+  },
+ estimateRegistrationTime(beginDate,endDate) {
+    var begin = new Date(beginDate).getTime();
+    var end = new Date(endDate).getTime();
+    var day = (end - begin)/(24*60*60*1000);
+    if (day > 365) {
+      return true;
+    }else{
+      return false;
+    }
   }
 });
