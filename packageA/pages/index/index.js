@@ -871,42 +871,42 @@ Page({
 	},
 	controltap() {
 		let left = this
-		wx.getLocation({
-			//定位类型 wgs84, gcj02
-			type: 'gcj02',
-			success: function (res) {
-				wx.openLocation({
-					//当前经纬度
-					latitude: Number(left.data.latitude),
-					longitude: Number(left.data.longitude),
-					//缩放级别默认28
-					scale: 28,
-					//位置名
-					name: left.data.clubHomeList.locationCity,
-					//详细地址
-					address: left.data.clubHomeList.locationAddress,
-					//成功打印信息
-					success: function (res) {
-						console.log(res)
-					},
-					//失败打印信息
-					fail: function (err) {
-						console.log(err)
-					},
-					//完成打印信息
-					complete: function (info) {
-						console.log(info)
-					},
-				})
+		// wx.getLocation({
+		// 	//定位类型 wgs84, gcj02
+		// 	type: 'gcj02',
+		// 	success: function (res) {
+		// 		wx.openLocation({
+		// 			//当前经纬度
+		// 			latitude: Number(left.data.latitude),
+		// 			longitude: Number(left.data.longitude),
+		// 			//缩放级别默认28
+		// 			scale: 28,
+		// 			//位置名
+		// 			name: left.data.clubHomeList.locationCity,
+		// 			//详细地址
+		// 			address: left.data.clubHomeList.locationAddress,
+		// 			//成功打印信息
+		// 			success: function (res) {
+		// 				console.log(res)
+		// 			},
+		// 			//失败打印信息
+		// 			fail: function (err) {
+		// 				console.log(err)
+		// 			},
+		// 			//完成打印信息
+		// 			complete: function (info) {
+		// 				console.log(info)
+		// 			},
+		// 		})
 
-			},
-			fail: function (err) {
-				console.log(err)
-			},
-			complete: function (info) {
-				console.log(info)
-			},
-		})
+		// 	},
+		// 	fail: function (err) {
+		// 		console.log(err)
+		// 	},
+		// 	complete: function (info) {
+		// 		console.log(info)
+		// 	},
+		// })
 	},
 	navTenant() {
 		const that = this;
