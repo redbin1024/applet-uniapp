@@ -34,7 +34,7 @@
 					签约套餐：
 				 </view>
 				 <view>
-					{{item.mealPlan}}
+					{{item.packageName}}
 				 </view>
 			 </view>
 			 <view class="list2">
@@ -100,7 +100,7 @@
 				 签约套餐：
 				</view>
 				<view>
-				 {{item.mealPlan}}
+				 {{item.packageName}}
 				</view>
 			</view>
 			<view class="list2">
