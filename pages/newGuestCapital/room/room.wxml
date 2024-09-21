@@ -156,7 +156,7 @@
 					时间
 				</view>
 				<view class="inquire2_3">
-					<picker mode="date" fields="month" value="{{date3}}"  bindchange="bindDateChangess" class="date4">
+					<picker mode="date" fields="month" value="{{currentDate}}"  bindchange="bindDateChangess" class="date4">
 						<view class="picker">
 						 {{date3}}
 						</view>
