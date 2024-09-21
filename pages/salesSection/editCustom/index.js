@@ -8,12 +8,17 @@ Page({
   data: {
     customerId: "",
     detail: {},
-    capsuleTop: '', //胶囊距离屏幕顶部的距离
-    capsuleHeight: '', //胶囊高度
-    navbarHeight: '' ,//导航栏高度
-    isExpant:true,
-    recoverList:[],
-    followList:[]
+    customIndex: "",
+    isArrivedIndex: "",
+    capsuleTop: "", //胶囊距离屏幕顶部的距离
+    capsuleHeight: "", //胶囊高度
+    navbarHeight: "", //导航栏高度
+    isExpant: true,
+    recoverList: [],
+    followList: [],
+    custom: ["是", "否", "待定"],
+    isArrivedList: ["是", "否"],
+    date: "",
   },
 
   /**
@@ -36,10 +41,14 @@ Page({
   onShow() {
     this.getDetail({ customerId: this.data.customerId });
     this.setData({
-      capsuleTop: App.globalData.capsule.top, 
-      capsuleHeight: App.globalData.capsule.height, 
-      navbarHeight: (App.globalData.capsule.top - App.globalData.system.statusBarHeight) * 2 + App.globalData.capsule.height + App.globalData.system.statusBarHeight, 
-    })
+      capsuleTop: App.globalData.capsule.top,
+      capsuleHeight: App.globalData.capsule.height,
+      navbarHeight:
+        (App.globalData.capsule.top - App.globalData.system.statusBarHeight) *
+          2 +
+        App.globalData.capsule.height +
+        App.globalData.system.statusBarHeight,
+    });
   },
 
   /**
@@ -67,11 +76,9 @@ Page({
    */
   onShareAppMessage() {},
   onClickEx() {
-    
     this.setData({
       isExpant: !this.data.isExpant,
     });
-    console.log(this.data.isExpant,'====');
     if (this.data.isExpant) {
       this.setData({
         "deatil.followUpLogs": this.data.recoverList,
@@ -82,14 +89,42 @@ Page({
       });
     }
   },
+  bindPickerCustomChange: function (e) {
+    console.log("picker发送选择改变，携带值为", e.detail.value);
+    this.setData({
+      customIndex: e.detail.value,
+    });
+  },
+  bindPickerArriveChange: function (e) {
+    this.setData({
+      isArrivedIndex: e.detail.value,
+    });
+  },
+  bindPickerDateChange: function (e) {
+    console.log(e);
+    this.setData({
+      "deatil.dueDate": e.detail.value,
+    });
+  },
+  bindPickerMonChange:function(e){
+    this.setData({
+      "deatil.momBirthday": e.detail.value,
+    });
+  },
   formSubmit(e) {
     console.log("form发生了submit事件，携带数据为：", e.detail.value);
-    const param ={
+    const param = {
       ...e.detail.value,
-      isArrivedAtStore:e.detail.value.isArrivedAtStore=="是"?true:false,
-      isValid:e.detail.value.isValid=="是"?true:false,
-      customerId:this.data.customerId
-    }
+      isArrivedAtStore: e.detail.value.isArrivedAtStore == "是" ? true : false,
+      isValid:
+        this.data.customIndex == 0
+          ? true
+          : this.data.customIndex == 1
+          ? false
+          : "",
+      isArrivedAtStore: this.data.isArrivedIndex == 0 ? true : false,
+      customerId: this.data.customerId,
+    };
     console.log(param);
     // return
     axios.post(api.updateDetail, param).then((res) => {
@@ -104,7 +139,6 @@ Page({
             delta: 1,
           });
         }, 500);
-       
       } else {
         wx.showToast({
           title: `${res.data.msg}`,
@@ -120,6 +154,13 @@ Page({
         this.setData({
           deatil: res.data.data,
           followList: res.data.data.followUpLogs,
+          customIndex:
+            res.data.data.isValid == null
+              ? 2
+              : res.data.data.isValid == false
+              ? 1
+              : 0,
+          isArrivedIndex: res.data.data.isArrivedAtStore == false ? 1 : 0,
           "deatil.followUpLogs": res.data.data.followUpLogs.slice(0, 1),
           recoverList: res.data.data.followUpLogs.slice(0, 1),
         });

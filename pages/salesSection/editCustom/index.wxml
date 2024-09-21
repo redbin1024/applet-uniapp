@@ -42,7 +42,15 @@
                 <view class="form_label">预产期</view>
             </view>
             <view class="form_input">
-                <input class="weui-input" name="dueDate" value="{{deatil.dueDate}}" placeholder="请输入预产期" />
+                <picker mode="date" name="dueDate" bindchange="bindPickerDateChange" value="{{deatil.dueDate}}">
+                    <view class="picker">
+                        {{deatil.dueDate || '请选择预产期：'}}
+                        <image class="right-icon"
+                            src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
+                    </view>
+
+                </picker>
+
             </view>
         </view>
         <view class="form_group">
@@ -50,8 +58,13 @@
                 <view class="form_label">是否为有效客户</view>
             </view>
             <view class="form_input">
-                <input class="weui-input" name="isValid" value="{{deatil.isValid?'是':deatil.isValid==null?'待定':'否'}}"
-                    placeholder="请输入" />
+                <picker bindchange="bindPickerCustomChange" name="isValid" value="{{customIndex}}" range="{{custom}}">
+                    <view class="picker">
+                        {{custom[customIndex] || '请选择：'}}
+                        <image class="right-icon"
+                            src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
+                    </view>
+                </picker>
             </view>
         </view>
         <view class="form_group">
@@ -87,10 +100,14 @@
             <view class="form_con">
                 <view class="form_label">是否到店</view>
             </view>
-
             <view class="form_input">
-                <input class="weui-input" name="isArrivedAtStore" value="{{deatil.isArrivedAtStore?'是':'否'}}"
-                    placeholder="请输入" />
+                <picker bindchange="bindPickerArriveChange" name="isArrivedAtStore" value="{{isArrivedIndex}}" range="{{isArrivedList}}">
+                    <view class="picker">
+                        {{isArrivedList[isArrivedIndex] || '请选择：'}}
+                        <image class="right-icon"
+                            src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
+                    </view>
+                </picker>
             </view>
         </view>
         <view class="form_group">
@@ -105,8 +122,19 @@
             <view class="form_con">
                 <view class="form_label">宝妈生日</view>
             </view>
-            <view class="form_input">
+            <!-- <view class="form_input">
                 <input class="weui-input" name="momBirthday" value="{{deatil.momBirthday}}" placeholder="请输入宝妈生日" />
+            </view> -->
+            <view class="form_input">
+                <picker mode="date" name="momBirthday" bindchange="bindPickerMonChange" value="{{deatil.momBirthday}}">
+                    <view class="picker">
+                        {{deatil.momBirthday || '请选择宝妈生日：'}}
+                        <image class="right-icon"
+                            src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
+                    </view>
+
+                </picker>
+
             </view>
         </view>
         <view class="form_group">

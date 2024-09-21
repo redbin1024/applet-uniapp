@@ -24,7 +24,7 @@
         <view class="form_label">套餐价格</view>
       </view>
       <view class="form_input">
-        <input name="price" placeholder="请输入"  disabled value="{{pageList[detail.mealId].packagePrice}}"/>
+        <input name="price" placeholder="请输入"   disabled value="{{pageList[detail.mealId].packagePrice}}"/>
       </view>
     </view>
     <view class="spice"> </view>
@@ -39,7 +39,7 @@
           </view>
         </view>
 
-        <input name="paymentAmount"  disabled="{{!priceShow}}" value="{{ detail.paymentAmount }}" style="width: 120rpx" placeholder="请输入" />
+        <input name="paymentAmount"  bindinput="inputPrice" disabled="{{!priceShow}}" value="{{ detail.paymentAmount || paymentAmount }}" style="width: 120rpx" placeholder="请输入" />
       </view>
     </view>
     <view class="spice"> </view>

@@ -101,3 +101,7 @@ input {
 	font-size: 30rpx;
 	color: #3f6fff;
 }
+.right-icon {
+	width: 10.78rpx;
+	height: 21.69rpx;
+}

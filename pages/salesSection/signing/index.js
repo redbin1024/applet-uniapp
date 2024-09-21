@@ -14,6 +14,7 @@ Page({
     ],
     roomList: [],
     suitesList: [],
+    paymentAmount:'',
     //个人中心的签约管理不显示
     priceShow: true,
 
@@ -52,10 +53,9 @@ Page({
 
     if (options.id) {
       await this.getDeail({ customerContractId: options.id });
-      console.log(111);
+      
     }
     this.getPageList();
-    console.log(222);
   },
 
   /**
@@ -290,16 +290,40 @@ Page({
       .then((res) => {
         if (res.data.code == 200) {
           let data = res.data.data;
-          this.setData({
-            suitesList: data,
-            "detail.suiteIndex": data.findIndex(
-              (item) => item.roomId == this.data.detail.roomId
-            ),
-          });
+          if (data.length==0) {
+            this.setData({
+              suitesList: [{ roomNumber: "暂无数据", roomId: "-1" }],
+            });
+          } else {
+            this.setData({
+              suitesList: data,
+              "detail.suiteIndex": data.findIndex(
+                (item) => item.roomId == this.data.detail.roomId
+              ),
+            });
+          }
         }
       });
   },
-
+  inputPrice(e){
+    console.log( e.detail.value, this.data.pageList[this.data.detail.mealId].packagePrice,'---');
+    let number1 = parseFloat(e.detail.value)
+    let number2 = parseFloat(this.data.pageList[this.data.detail.mealId].packagePrice)
+    if(number1<number2){
+      this.setData({
+        paymentAmount:e.detail.value
+      })
+    }else{
+      wx.showToast({
+        title: `实收金额不能比套餐价格高`,
+        icon: "none",
+        duration: 2000,
+      });
+      this.setData({
+        paymentAmount:''
+      })
+    }
+  },
   bindDateChange(e) {
     this.setData({
       "detail.contractSignDate": e.detail.value,
