@@ -22,9 +22,6 @@
                     <input class="weui-input" name="wechat" value="{{wechat}}" placeholder="请输入微信号" />
                 </view>
             </view>
-
-
-
         </view>
         <view class="form_group">
             <view class="form_con">
@@ -47,11 +44,8 @@
                         <image class="right-icon"
                             src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
                     </view>
-
                 </picker>
-
             </view>
-
         </view>
         <view class="form_group">
             <view class="form_con">
@@ -71,7 +65,7 @@
 
         </view>
         <view class="form_group">
-           
+
             <view class="form_con">
                 <span class="icon">*</span>
                 <view class="form_label">是否为有效客户</view>
@@ -100,7 +94,7 @@
             <view class="form_label">客户标签</view>
             <view class="form_input" style="padding:0;flex-wrap: wrap;background:transparent"
                 wx:if="{{labelList.length>1}}">
-                <view class="label_content" >
+                <view class="label_content">
                     <view class="label_tips {{activeLabel==item.id?'active_label':''}} " wx:for="{{ labelList }}"
                         wx:key="id" data-item="{{item}}" bindtap="onClickLabel">{{item.tagName}}
                     </view>
@@ -112,8 +106,8 @@
             </view>
 
         </view>
-       
-     
+
+
         <view class="form_group">
             <view class="form_label">年龄</view>
             <view class="form_input">
@@ -145,7 +139,7 @@
             </view>
 
         </view>
-       
+
         <!-- <view class="form_group">
             <view class="form_con">
                 <view class="form_label">意向房型</view>

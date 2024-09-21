@@ -122,9 +122,6 @@
             <view class="form_con">
                 <view class="form_label">宝妈生日</view>
             </view>
-            <!-- <view class="form_input">
-                <input class="weui-input" name="momBirthday" value="{{deatil.momBirthday}}" placeholder="请输入宝妈生日" />
-            </view> -->
             <view class="form_input">
                 <picker mode="date" name="momBirthday" bindchange="bindPickerMonChange" value="{{deatil.momBirthday}}">
                     <view class="picker">
