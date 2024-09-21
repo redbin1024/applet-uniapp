@@ -27,7 +27,7 @@ Page({
       "价格不透明",
     ],
     custom: ["是", "否", '待定'],
-    customIndex: 2,
+    customIndex: '',
     activeLabel: 0,
     isExpant: true,
     tel: "",
