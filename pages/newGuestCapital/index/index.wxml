@@ -67,7 +67,7 @@
 					</view>
 				</view>
 			</view>
-			<view class="module">
+			<view class="module" bindtap="dataMessage">
 				<view class="next1_1">
 					数据分析
 				</view>

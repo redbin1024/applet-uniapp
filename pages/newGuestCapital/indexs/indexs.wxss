@@ -1,6 +1,10 @@
 .main{
 	background: url(http://cdn.xiaodingdang1.com/2024/09/02/5b5630d411c943458715c8477759c045.png) no-repeat;
 	background-size: 100% auto;
+	background-size: cover;
+	background-position: center; /* 可选，确保背景图片居中 */
+	background-repeat: no-repeat; /* 可选，确保背景图片不重复 */
+	padding: 20px 0; /* 内边距，确保内容不会覆盖在背景图片上 */
 }
 .content{
 	padding:180rpx 32rpx 0 32rpx;
@@ -45,4 +49,21 @@
 }
 .blank{
 	height: 200rpx;
+}
+.dot {
+	background: #002188;
+	width: 20rpx;
+	height: 20rpx;
+	border-radius: 100rpx;
+	margin: 30rpx auto;
+}
+
+.title2 {
+	font-size: 84rpx;
+	text-align: center;
+	margin-bottom: 50rpx;
+	font-weight: bold;
+	background: linear-gradient(to right, #002188, #1951FF);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
 }

@@ -91,10 +91,5 @@ Page({
       url: '/sub-pages/demos/dataMessage/dataMessage',
     })
   },
-   capital(){//签约管理
-        wx.navigateTo({
-          url: '/pages/newGuestCapital/signContract/signContract',
-        })
-      },
   
 })

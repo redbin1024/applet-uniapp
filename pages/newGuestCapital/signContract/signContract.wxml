@@ -1,11 +1,21 @@
 <view class="main">
-	 <view class="headTab">
+	 <!-- <view class="headTab">
 		 <view wx:for="{{tabList}}" wx:key="index" class="{{index==tabIndex?'activeTab':'tab'}}" bindtap="tab" data-index="{{index}}">
 			 {{item.name}}
 		 </view>
-	 </view>
+	 </view> -->
+	 <!-- 页面的 wxml 文件 -->
+<scroll-view class="tab-bar-container" scroll-x="true" style="width: 100%">
+  <view class="tab-bar">
+    <block wx:for="{{tabList}}" wx:key="{{index}}">
+      <view class="{{item.index==tabIndex?'activeTab':'tab'}}" style="margin-right: 50rpx;" bindtap="tab" data-index="{{item.index}}">
+        {{item.name}}
+      </view>
+    </block>
+  </view>
+</scroll-view>
 	 <view class="content">
-		<view wx:if="{{tabIndex==0}}">
+		<view wx:if="{{tabIndex==0}}" class="lists">
 		 <view class="list" wx:for="{{myPageList}}" wx:key="index">
 			 <view class="listTitle">
 				 <text>{{item.customerName}}</text>
@@ -71,7 +81,7 @@
 			</view>
 		 </view>
 		 </view>
-		 <view  wx:if="{{tabIndex==1}}">
+		 <view  wx:if="{{tabIndex==1||tabIndex==2}}" class="lists">
 		 <view class="list" wx:for="{{myPageList}}" wx:key="index">
 			<view class="listTitle">
 				<text>{{item.customerName}}</text>

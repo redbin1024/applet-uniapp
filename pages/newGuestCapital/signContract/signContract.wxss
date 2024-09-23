@@ -3,21 +3,22 @@
 }
 .headTab{
 	display: flex;
-	padding: 24rpx 0;
+	padding: 24rpx 24rpx; 
 	background: #fff;
+	justify-content: space-between;
 }
 .activeTab{
-	width: 50%;
 	text-align: center;
 	color: #3F6FFF;
 	font-size: 36rpx;
 	font-weight: bold;
+	margin-right: 60rpx;
 }
 .tab{
-	width: 50%;
 	text-align: center;
 	color: #AAAAAA;
 	font-size: 36rpx;
+	margin-right: 60rpx;
 }
 .content{
 	padding:20rpx 32rpx;
@@ -27,6 +28,9 @@
 	padding: 26rpx 24rpx;
 	border-radius: 20rpx;
 	margin-bottom: 20rpx;
+}
+.lists{
+	margin-top: 100rpx;
 }
 .listTitle{
 	font-size: 30rpx;
@@ -105,4 +109,25 @@
 }
 .list3_3{
 	margin-left: 10rpx;
+}
+
+/* 页面的 wxss 文件 */
+.tab-bar-container {
+  white-space: nowrap;
+  width: 100%;
+	overflow-x: auto;
+	position: fixed;
+	padding: 24rpx 24rpx; 
+	background: #fff;
+}
+ 
+.tab-bar {
+  display: inline-flex;
+	white-space: nowrap;
+
+}
+ 
+.tab-item {
+  display: inline-block;
+  padding: 10px;
 }

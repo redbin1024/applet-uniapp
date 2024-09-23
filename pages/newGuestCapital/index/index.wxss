@@ -1,8 +1,9 @@
 .main {
 	background: url(http://cdn.xiaodingdang1.com/2024/09/02/5b5630d411c943458715c8477759c045.png) no-repeat;
-	background-size: 100% auto;
-	height: 100vh;
-	overflow-y: auto;
+		background-size: cover;
+		background-position: center; /* 可选，确保背景图片居中 */
+		background-repeat: no-repeat; /* 可选，确保背景图片不重复 */
+		padding: 20px 0; /* 内边距，确保内容不会覆盖在背景图片上 */
 }
 
 .content {
