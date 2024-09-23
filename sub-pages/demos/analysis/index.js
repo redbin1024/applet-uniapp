@@ -42,17 +42,17 @@ function initChart(canvas, width, height) {
         },
         labelLine: {
           normal: {
-              show: false,
-          }
-      },
-      label: {
-        normal: {
             show: false,
-        }
-    },
+          }
+        },
+        label: {
+          normal: {
+            show: false,
+          }
+        },
       }
     ]
-};
+  };
   chart.setOption(option);
   return chart;
 }
@@ -79,15 +79,15 @@ function histogram(canvas, width, height) {
           color: new echarts.graphic.LinearGradient(
             0, 0, 0, 1, // 渐变方向：从上到下
             [
-                {offset: 0, color: '#0050FF'},
-                {offset: 0.5, color: '#66DEFE'},
-                {offset: 1, color: '#66DEFE'}
+              { offset: 0, color: '#0050FF' },
+              { offset: 0.5, color: '#66DEFE' },
+              { offset: 1, color: '#66DEFE' }
             ]
-        )
-      }
+          )
+        }
       }
     ]
-};
+  };
   chart.setOption(option);
   return chart;
 }
@@ -114,15 +114,15 @@ function combo(canvas, width, height) {
           color: new echarts.graphic.LinearGradient(
             0, 0, 0, 1, // 渐变方向：从上到下
             [
-                {offset: 0, color: '#0050FF'},
-                {offset: 0.5, color: '#66DEFE'},
-                {offset: 1, color: '#66DEFE'}
+              { offset: 0, color: '#0050FF' },
+              { offset: 0.5, color: '#66DEFE' },
+              { offset: 1, color: '#66DEFE' }
             ]
-        )
-      }
+          )
+        }
       }
     ]
-};
+  };
   chart.setOption(option);
   return chart;
 }
@@ -149,15 +149,15 @@ function staff(canvas, width, height) {
           color: new echarts.graphic.LinearGradient(
             0, 0, 0, 1, // 渐变方向：从上到下
             [
-                {offset: 0, color: '#0050FF'},
-                {offset: 0.5, color: '#66DEFE'},
-                {offset: 1, color: '#66DEFE'}
+              { offset: 0, color: '#0050FF' },
+              { offset: 0.5, color: '#66DEFE' },
+              { offset: 1, color: '#66DEFE' }
             ]
-        )
-      }
+          )
+        }
       }
     ]
-};
+  };
   chart.setOption(option);
   return chart;
 }
@@ -167,29 +167,29 @@ Page({
    * 页面的初始数据
    */
   data: {
-    tabList:[1,2,3,4,5,6,7,8],
-    unfoldShow:true,
-    wzColor:'#ffffff',
+    tabList: [1, 2, 3, 4, 5, 6, 7, 8],
+    unfoldShow: true,
+    wzColor: '#ffffff',
     ec: {
       onInit: initChart
     },
     zz: {
       onInit: histogram
     },
-    tc:{
-      onInit:combo
+    tc: {
+      onInit: combo
     },
-    yg:{
-      onInit:staff
+    yg: {
+      onInit: staff
     },
-    tabIndex:0,
-    bgColor:'',
-    listTab:[
+    tabIndex: 0,
+    bgColor: '',
+    listTab: [
       {
-        name:'渠道分析'
+        name: '渠道分析'
       },
       {
-        name:'员工管理'
+        name: '员工管理'
       }
     ]
   },
@@ -249,38 +249,38 @@ Page({
   onShareAppMessage() {
 
   },
-  onPageScroll:function(e) {
-    if(e.scrollTop>0){
+  onPageScroll: function (e) {
+    if (e.scrollTop > 0) {
       this.setData({
-        bgColor:'#ffffff',
-        wzColor:'black'
+        bgColor: '#ffffff',
+        wzColor: 'black'
       })
-    }else if(e.scrollTop<2){
+    } else if (e.scrollTop < 2) {
       this.setData({
-        bgColor:'',
-        wzColor:'#ffffff'
+        bgColor: '',
+        wzColor: '#ffffff'
       })
     }
   },
-  tab(e){
-    let index=e.currentTarget.dataset.index
+  tab(e) {
+    let index = e.currentTarget.dataset.index
     this.setData({
-      tabIndex:index
+      tabIndex: index
     })
   },
-  next(){
-     wx.navigateTo({
-       url: '/pages/newGuestCapital/blankPage/blankPage',
-     })
-  },
-  unfold(){//展开
-    this.setData({
-      unfoldShow:!this.data.unfoldShow
+  next() {
+    wx.navigateTo({
+      url: '/pages/newGuestCapital/blankPage/blankPage',
     })
   },
-  unfolds(){//收起
+  unfold() {//展开
     this.setData({
-      unfoldShow:!this.data.unfoldShow
+      unfoldShow: !this.data.unfoldShow
+    })
+  },
+  unfolds() {//收起
+    this.setData({
+      unfoldShow: !this.data.unfoldShow
     })
   }
 })
