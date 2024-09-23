@@ -173,7 +173,8 @@
       "pages": [
         "dataMessage/dataMessage",
         "salesSection/salesSection",
-        "analysis/index"
+        "analysis/index",
+        "channelAnalysis/channelAnalysis"
       ]
     }
   ],
