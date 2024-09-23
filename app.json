@@ -1,5 +1,6 @@
 {
   "pages": [
+    "pages/newGuestCapital/indexs/indexs",
     "pages/internalRhyme/internalRhyme",
     "packageA/pages/index/index",
     "pages/index/index",

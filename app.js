@@ -37,6 +37,10 @@ App({
 					})
 				}
 			})
+		}else{
+			wx.redirectTo({
+				url: '/pages/internalRhyme/internalRhyme',
+			})
 		}
 		// // this.getUserInfo()
 		// let options = wx.getEnterOptionsSync()

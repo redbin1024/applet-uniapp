@@ -141,7 +141,7 @@ Page({
           let data=res.data.data
           if(data.roleCode=='BOSS'||data.roleCode=='SALES_MANAGER'){//主管
               wx.redirectTo({
-                url: '/pages/newGuestCapital/index/index',
+                url: '/pages/newGuestCapital/indexs/indexs',
               })
           }else if(data.roleCode=='SALES'){//销售
             wx.redirectTo({
