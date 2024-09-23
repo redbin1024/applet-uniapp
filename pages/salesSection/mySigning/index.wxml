@@ -9,7 +9,7 @@
 	<view class="content_list">
 		<view class="list" wx:for="{{list}}" wx:key="index" bindtap="onFooterBtn" data-id="{{index}}">
 			<view class="name_header">
-				 {{item.customerName}} {{item.tel}}
+				{{item.customerName}} {{item.tel}}
 			</view>
 			<view class="list_1">
 				<image class="list_tips"
@@ -41,7 +41,9 @@
 			<view class="splice">
 			</view>
 			<view class="footer_list">
-				<view class="footer_tab" wx:for="{{footerList}}" wx:key="index"  data-tel="{{item.tel}}"  data-index="{{index}}"   wx:for-item="stu" catchtap="onitemDetail" data-customerId="{{item.customerId}}" data-id="{{item.id}}">
+				<view class="footer_tab" wx:for="{{footerList}}" wx:key="index" data-tel="{{item.tel}}"
+					data-index="{{index}}" wx:for-item="stu" catchtap="onitemDetail"
+					data-customerId="{{item.customerId}}" data-id="{{item.id}}">
 					<image src="{{stu.src}}" class="footer_icon" mode="" />
 
 					<view class="footer_text {{stu.id==1?'blue':stu.id==2?'red':''}} ">
@@ -51,24 +53,24 @@
 			</view>
 		</view>
 	</view>
-<view class="pop_model" wx:if="{{visibility}}">
-	<view class="pop_main">
-	<view class="pop_title">
-		确认到店
-	</view>
-	<view class="pop_content">
-		确认客户已到店吗？
-	</view>
-	<view class="pop_footer">
-		<view class="fooyer_submit pop_btn" bindtap="onPopSubmit">
-			确认
+	<view class="pop_model" wx:if="{{visibility}}">
+		<view class="pop_main">
+			<view class="pop_title">
+				确认到店
+			</view>
+			<view class="pop_content">
+				确认客户已到店吗？
+			</view>
+			<view class="pop_footer">
+				<view class="fooyer_submit pop_btn" bindtap="onPopSubmit">
+					确认
+				</view>
+				<view class="fooyer_cancel pop_btn" bindtap="onPopCancel">
+					取消
+				</view>
+			</view>
 		</view>
-		<view class="fooyer_cancel pop_btn" bindtap="onPopCancel">
-			取消
-		</view>
 	</view>
-	</view>
-</view>
 
-	
+
 </view>

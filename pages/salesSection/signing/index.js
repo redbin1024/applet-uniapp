@@ -48,13 +48,14 @@ Page({
       priceShow: !options.person,
       customerId: options.customerId,
       id: options.id,
-      tapId: options.tapId ? options.tapId : "",
+      tapId: options.tapId ? Number(options.tapId) : "",
     });
 
     if (options.id) {
       await this.getDeail({ customerContractId: options.id });
       
     }
+    console.log(options,this.data.tapId);
     this.getPageList();
   },
 
@@ -250,7 +251,6 @@ Page({
           pageList: data,
           detail: param,
         });
-        console.log(this.data.detail, 2);
         if (param.mealId !== -1) {
           this.getSuitesList();
         }

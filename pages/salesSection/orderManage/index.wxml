@@ -1,0 +1,107 @@
+<navigation background="{{'#fff'}}" title='订单管理' isSowArrow="{{true}}"></navigation>
+<view class="main" style="margin-top: {{navbarHeight}}px;">
+    <view class="add_order">
+        <h1>新增订单</h1>
+        <view class="add_btn" bindtap="onCheck">
+            <image src="http://cdn.xiaodingdang1.com/2024/09/23/38aeff26335845abab8f12cb4ed34441.png" class="add_icon"
+                mode="" />
+            <p>查看</p>
+        </view>
+    </view>
+    <view class="tab_list">
+        <view class="tab {{activeTab==index?'activeTab':''}}" wx:for="{{['全部','已交定金','已交合同金','已入住']}}" wx:key="index"
+            data-id="{{index}}" bindtap="onTabChange">
+            {{item}}
+            <i class="tab_icon" wx:if="{{activeTab==index}}"></i>
+        </view>
+
+    </view>
+    <view class="content_list">
+        <view class="list" wx:for="{{list}}" wx:key="index" bindtap="onFooterBtn" data-id="{{index}}">
+            <view class="name_header">
+
+                <view class="name_content">
+                    <!-- {{item.customerName}} {{item.tel}} -->111
+                </view>
+
+                <view class="list_tips_name">
+                    已交定金
+                </view>
+            </view>
+            <view class="list_1">
+                <image class="list_tips" wx:if="{{activeTab==1 || activeTab==2}}"
+                    src="{{activeTab==1?'http://cdn.xiaodingdang1.com/2024/09/05/cfb0cc1c53ed41a9abfd48db1f0c5a48.png':activeTab==2?'http://cdn.xiaodingdang1.com/2024/09/05/440d46eade8545d987ec68fae28bf43e.png':''}}" />
+                <view class="list_1_text">
+                    实收：
+                    <!-- {{item.paymentAmount}}元 -->
+                </view>
+            </view>
+            <view class="list_1">
+                <view class="list_1_text">
+                    签约套餐：
+                    <!-- {{item.packageName}} -->
+                </view>
+            </view>
+            <view class="list_1">
+                <view class="list_1_text">
+                    签约时间：
+                    <!-- {{item.contractSignDate}} -->
+                </view>
+            </view>
+            <view class="list_1">
+                <view class="list_1_text">
+                    服务开始时间：
+                    <!-- {{item.serviceStartDate}} -->
+                </view>
+            </view>
+            <view class="splice">
+            </view>
+            <view class="footer_list">
+
+                <view class="footer_tab" wx:for="{{footerList}}" wx:key="aindex"
+                    wx:if="{{stu.id==activeTab || activeTab==0}}" wx:for-index="aindex" data-index="{{activeTab}}"
+                    wx:for-item="stu" catchtap="onSubmit" data-customerId="{{item.customerId}}" data-id="{{item.id}}">
+                    <image src="{{stu.src}}" class="footer_icon" mode="" />
+
+                    <view class="footer_text blue ">
+                        {{stu.title}}
+                    </view>
+                </view>
+                <view class="footer_tab" data-customerId="{{item.customerId}}" data-id="{{item.id}} " data-index="2"
+                    catchtap="onitemDetail">
+                    <image src="http://cdn.xiaodingdang1.com/2024/09/23/27f637252800472c9195a60e709a3564.png"
+                        class="footer_icon" />
+
+                    <view class="footer_text ">
+                        查看
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="pop_model" wx:if="{{ visibility }}">
+        <view class="pop_main">
+            <view class="pop_title">
+                {{ tapId == 1 ? "收取合同金" : "确认到店" }}
+            </view>
+            <view class="pop_content" style="margin: {{ tapId == 1 ? '12px 0 0  0rpx ' : '36rpx 0 0 48rpx' }};">
+                {{ tapId == 1 ? "请输入合同金金额" : "确认客户已到店吗？" }}
+            </view>
+            <view class="input_close" wx:if="{{ tapId == 1  }}">
+                <input wx:if="{{ tapId == 1 }}" value="{{ amount }}" placeholder="请输入合同金金额" class="input_pop"
+                    bindinput="bindinput" />
+                <view class="imgTap" bindtap="onCloseInput">
+                    <image src="http://cdn.xiaodingdang1.com/2024/09/10/3469cfd0a0e3491c88d7d41f10e6ee59.png"></image>
+                </view>
+
+            </view>
+
+            <view class="pop_footer">
+                <view class="fooyer_submit pop_btn" bindtap="onPopSubmit">确认 </view>
+                <view class="fooyer_cancel pop_btn" bindtap="onPopCancel"> 取消 </view>
+            </view>
+        </view>
+    </view>
+
+
+</view>

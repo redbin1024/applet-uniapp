@@ -148,6 +148,9 @@
     "pages/salesSection/addCustom/index",
     "pages/salesSection/followUp/index",
     "pages/salesSection/viewDetail/index",
+    "pages/salesSection/enter/index",
+    "pages/salesSection/orderManage/index",
+    "pages/salesSection/orderAdd/index",
     "pages/salesSection/editCustom/index",
     "pages/salesSection/signing/index",
     "pages/salesSection/inlet/index",
@@ -168,7 +171,8 @@
       "root": "sub-pages/demos",
       "pages": [
         "dataMessage/dataMessage",
-        "salesSection/salesSection"
+        "salesSection/salesSection",
+        "analysis/index"
       ]
     }
   ],

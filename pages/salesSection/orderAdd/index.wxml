@@ -1,0 +1,144 @@
+<navigation background="{{'#fff'}}" title='录入订单' isSowArrow="{{true}}"></navigation>
+<view class="main" style="margin-top: {{navbarHeight}}px;">
+    <form bindsubmit="formSubmit" catchreset="formReset">
+        <view class="form_group">
+            <view class="form_label">客户姓名</view>
+            <view class="form_input">
+                <input name="name" value="{{name}}" placeholder="请输入客户姓名" />
+            </view>
+
+        </view>
+        <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">联系方式</view>
+            </view>
+            <view class="input_list">
+                <view class="form_input">
+                    <input class="weui-input" name="tel" value="{{tel}}" placeholder="请输入手机号" />
+                </view>
+                <span>或</span>
+                <view class="form_input ">
+                    <input class="weui-input" name="wechat" value="{{wechat}}" placeholder="请输入微信号" />
+                </view>
+            </view>
+        </view>
+        <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">选择套餐</view>
+            </view>
+            <view class="form_input">
+                <picker bindchange="bindPickerChange" range="{{ pageList }}"
+                    range-key="{{ 'packageName' }}" mode="selector">
+                    <view class="picker">
+                        {{ pageList[detail.mealId].packageName || "选择套餐" }}
+                        <image class="right-icon"
+                            src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
+                    </view>
+                </picker>
+            </view>
+
+        </view>
+        <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">套餐价格</view>
+            </view>
+            <view class="form_input">
+                <input name="price" placeholder="选择套餐后，价格带过来" disabled
+                    value="{{pageList[detail.mealId].packagePrice}}" />
+            </view>
+        </view>
+        <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">收款方式</view>
+            </view>
+            <view class="form_input" style="background: transparent;">
+                <radio-group name="radio">
+                    <label>
+                        <radio value="radio1" />交定金
+                    </label>
+                    <label>
+                        <radio value="radio2" />叫合同金
+                    </label>
+                </radio-group>
+            </view>
+        </view>
+        <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">实收</view>
+            </view>
+            <view class="form_input">
+
+
+                <input name="paymentAmount" bindinput="inputPrice" value="{{  paymentAmount }}" style="width: 120rpx"
+                    placeholder="请输入" />
+            </view>
+        </view>
+        <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">服务开始时间</view>
+            </view>
+            <view class="form_input">
+                <picker mode="date" bindchange="bindStartChange"
+                    value="{{ detail.serviceStartDate }}" name="serviceStartDate">
+                    <view class="picker">
+                        {{ detail.serviceStartDate || "选择时间" }}
+                        <image class="right-icon"
+                            src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
+                    </view>
+                </picker>
+            </view>
+        </view>
+        <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">服务结束时间</view>
+            </view>
+            <view class="form_input">
+
+                <picker mode="date" bindchange="bindEndChange"
+                    value="{{ detail.serviceEndDate }}" name="serviceEndDate">
+                    <view class="picker" style="text-align: right">
+                        {{ detail.serviceEndDate || "选择时间" }}
+                        <image class="right-icon"
+                            src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
+                    </view>
+                </picker>
+            </view>
+        </view>
+        <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">签约时间</view>
+            </view>
+            <view class="form_input">
+
+                <picker mode="date" bindchange="bindEndChange" value="{{ data }}"
+                    name="serviceEndDate">
+                    <view class="picker" style="text-align: right">
+                        {{ detail.serviceEndDate || "选择时间" }}
+                        <image class="right-icon"
+                            src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
+                    </view>
+                </picker>
+            </view>
+        </view>
+        <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">宝妈生日</view>
+            </view>
+            <view class="form_input">
+                <picker mode="date" name="momBirthday" bindchange="bindPickerMomChange" value="{{momdate}}">
+                    <view class="picker">
+                        {{momdate || '请选择：'}}
+                        <image class="right-icon"
+                            src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
+                    </view>
+
+                </picker>
+
+            </view>
+        </view>
+        <view class="btn-area">
+            <button class="btn_class" formType="submit">确定</button>
+        </view>
+    </form>
+
+</view>

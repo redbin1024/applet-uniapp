@@ -251,3 +251,8 @@ radio {
 	height: 28rpx;
 	object-fit: cover;
 }
+.fgx {
+	width: 100%;
+	height: 1rpx;
+	background: #ebebeb;
+}

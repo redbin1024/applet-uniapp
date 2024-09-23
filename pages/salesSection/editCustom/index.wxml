@@ -1,9 +1,9 @@
-<navigation background="{{'#fff'}}" title='客户详情' isSowArrow="{{true}}"></navigation>
+<navigation background="{{'#fff'}}" title='签约详情' isSowArrow="{{true}}"></navigation>
 <view class="main" style="margin-top:{{navbarHeight}}px">
     <form bindsubmit="formSubmit">
         <view class="form_group">
             <view class="form_con">
-                <span class="icon">*</span>
+                
                 <view class="form_label">姓名</view>
             </view>
             <view class="form_input">
@@ -12,7 +12,7 @@
         </view>
         <view class="form_group" wx:if="{{deatil.tel}}">
             <view class="form_con">
-                <span class="icon">*</span>
+                
                 <view class="form_label">联系方式</view>
             </view>
             <view class="form_input">
@@ -21,7 +21,7 @@
         </view>
         <view class="form_group" wx:if="{{deatil.wechat}}">
             <view class="form_con">
-                <span class="icon">*</span>
+                
                 <view class="form_label">微信号</view>
             </view>
             <view class="form_input">
@@ -30,7 +30,7 @@
         </view>
         <view class="form_group">
             <view class="form_con">
-                <span class="icon">*</span>
+                
                 <view class="form_label">线索来源</view>
             </view>
             <view class="form_input">

@@ -107,7 +107,6 @@ Page({
           "deatil.followUpLogs": res.data.data.followUpLogs.slice(0, 1),
           recoverList: res.data.data.followUpLogs.slice(0, 1),
         });
-        console.log(res.data.data);
       }
     });
   },
