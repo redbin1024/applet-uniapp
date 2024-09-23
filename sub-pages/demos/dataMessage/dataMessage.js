@@ -167,6 +167,9 @@ Page({
    * 页面的初始数据
    */
   data: {
+    tabList:[1,2,3,4,5,6,7,8],
+    unfoldShow:true,
+    wzColor:'#ffffff',
     ec: {
       onInit: initChart
     },
@@ -249,11 +252,13 @@ Page({
   onPageScroll:function(e) {
     if(e.scrollTop>0){
       this.setData({
-        bgColor:'#ffffff'
+        bgColor:'#ffffff',
+        wzColor:'black'
       })
     }else if(e.scrollTop<2){
       this.setData({
-        bgColor:''
+        bgColor:'',
+        wzColor:'#ffffff'
       })
     }
   },
@@ -267,6 +272,15 @@ Page({
      wx.navigateTo({
        url: '/pages/newGuestCapital/blankPage/blankPage',
      })
+  },
+  unfold(){//展开
+    this.setData({
+      unfoldShow:!this.data.unfoldShow
+    })
+  },
+  unfolds(){//收起
+    this.setData({
+      unfoldShow:!this.data.unfoldShow
+    })
   }
-
 })

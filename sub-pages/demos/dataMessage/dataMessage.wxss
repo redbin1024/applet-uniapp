@@ -56,18 +56,36 @@
 	color: #333333;
 	font-size: 28rpx;
 }
+.inform2_3 {
+	display: flex;
+	margin-top: 28rpx;
+	width: 100%;
+}
 .inform2_4{
 	color: #333333;
 	font-size: 28rpx;
+	width: 33%;
 }
 .inform2_5{
-	color: #FF6C11;
 	font-size: 28rpx;
 	margin-top: 10rpx;
 	margin-bottom: 32rpx ;
 }
+.inform2_6 {
+	display: flex;
+	align-items: center;
+	margin-top: 10rpx;
+}
 
-
+.inform2_7 {
+	color: #FF6C11;
+	font-size: 32rpx;
+	margin-right: 10rpx;
+	font-weight: bold;
+}
+#title{
+	margin-top: 30rpx;
+}
 /* pages/echarts/echarts.wxss */
 .container{
 	padding: 0 0;
@@ -115,7 +133,30 @@ ec-canvas{
 .informs2_3{
 	width: 50%;
 }
-
+.tag{
+	display: flex;
+	flex-wrap: wrap;
+}
+.tagFL{
+	background: #E3EAFF;
+	color: #3F6FFF;
+	font-size: 28rpx;
+	border-radius:100rpx;
+	padding: 0rpx 20rpx;
+	margin-right: 20rpx;
+	margin-top: 20rpx;
+	height: 56rpx;
+	line-height: 56rpx;
+}
+.unfold{
+	display: flex;
+	align-items: center;
+	color: #3F6FFF;
+	font-size: 28rpx;
+	height: 56rpx;
+	line-height: 56rpx;
+	padding-top: 24rpx;
+}
 
 
 

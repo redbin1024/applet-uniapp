@@ -76,20 +76,15 @@ Page({
     //   })
     // }
   },
-  guestCapital(){//客资跟踪
-    wx.navigateTo({
-      url: '/pages/newGuestCapital/guestCapital/guestCapital',
-    })
-  },
-  room(){//房态管理
-    wx.navigateTo({
-      url: '/pages/newGuestCapital/room/room',
-    })
-  },
-  dataMessage(){//会所数据
+  dataMessage(){//员工分析
     wx.navigateTo({
       url: '/sub-pages/demos/dataMessage/dataMessage',
     })
   },
+  channelAnalysis(){//渠道分析
+    wx.navigateTo({
+      url: '/sub-pages/demos/channelAnalysis/channelAnalysis',
+    })
+  }
   
 })

@@ -1,4 +1,4 @@
-<navigation background="{{bgColor}}" title='数据概况' isSowArrow="{{true}}"></navigation>
+<navigation background="{{bgColor}}" color="{{wzColor}}"  title='员工分析' isSowArrow="{{true}}"></navigation>
 <view class="main" bindtap="next">
 	<view class="mains">
 	<view class="content">
@@ -6,7 +6,7 @@
 		 <view class="inform">
 			 <view class="inform2">
 				<view class="title">
-					营收分析
+					线索数据
 				</view>
 				<view class="inform2_1">
 					<view class="inform2_2">
@@ -16,26 +16,118 @@
 				</view>
 			 </view>
 			 <view class="inform2_3">
-				 <view class="inform2_4">
-					 营收
-				 </view>
+				<view class="inform2_4">
+					<view class="inform2_5">
+						投放
+					</view>
+					<view class="inform2_6">
+						<view class="inform2_7">
+							33333
+						</view>
+						<image src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png" mode="" style="width: 6rpx;height: 13rpx;"/>
+					</view>
+				</view>
+				<view class="inform2_4">
 				 <view class="inform2_5">
-					45814.40
+					 毛客
+				 </view>
+				 <view class="inform2_6">
+					 <view class="inform2_7">
+						 2222222
+					 </view>
+					 <image src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png" mode="" style="width: 6rpx;height: 13rpx;"/>
 				 </view>
 			 </view>
-			 <view class="title">
-				营收结构
+			 <view class="inform2_4">
+				 <view class="inform2_5">
+					 有效
+				 </view>
+				 <view class="inform2_6">
+					 <view class="inform2_7">
+						 111
+					 </view>
+					 <image src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png" mode="" style="width: 6rpx;height: 13rpx;"/>
+				 </view>
+			 </view>
+			</view>
+			<view class="inform2_3">
+				<view class="inform2_4">
+					<view class="inform2_5">
+						到店
+					</view>
+					<view class="inform2_6">
+						<view class="inform2_7">
+							33333
+						</view>
+						<image src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png" mode="" style="width: 6rpx;height: 13rpx;"/>
+					</view>
+				</view>
+				<view class="inform2_4">
+				 <view class="inform2_5">
+					 成交
+				 </view>
+				 <view class="inform2_6">
+					 <view class="inform2_7">
+						 2222222
+					 </view>
+					 <image src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png" mode="" style="width: 6rpx;height: 13rpx;"/>
+				 </view>
+			 </view>
+			 <view class="inform2_4">
+				 <view class="inform2_5">
+					 金额
+				 </view>
+				 <view class="inform2_6">
+					 <view class="inform2_7">
+						 111
+					 </view>
+					 <image src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png" mode="" style="width: 6rpx;height: 13rpx;"/>
+				 </view>
+			 </view>
+			</view>
+			 <view class="title" id="title">
+				渠道收入
 			</view>
 			<view class="container">
 				<ec-canvas id="mychart-dom-bar" canvas-id="mychart-bar" ec="{{ ec }}"></ec-canvas>
 			</view>
+			<view class="title" id="title">
+				标签分类
+			</view>
+				<view class="tag">
+					<view class="tagFL" wx:for="{{tabList}}" wx:key="index" wx:if="{{index<5&&unfoldShow}}">
+						预算低214
+					</view>
+					<view class="tagFL" wx:for="{{tabList}}" wx:key="index" wx:if="{{!unfoldShow}}">
+						预算低214
+					</view>
+					<view class="unfold"  wx:if="{{tabList.length>5&&unfoldShow}}" bindtap="unfold"> 
+						<view>
+							展开
+						</view>
+						<image src="http://cdn.xiaodingdang1.com/2024/09/23/d704b837db514bfeb30bf25a477a3d6e.png" mode="" style="width: 18rpx;height: 10rpx;margin-left: 10rpx;"/>
+					</view>
+					<view class="unfold"  wx:if="{{!unfoldShow}}" bindtap="unfolds">
+						<view>
+							收起
+						</view>
+						<image src="http://cdn.xiaodingdang1.com/2024/09/23/d704b837db514bfeb30bf25a477a3d6e.png" mode="" style="width: 18rpx;height: 10rpx;margin-left: 10rpx;"/>
+					</view>
+				</view>
+				<view class="title" id="title">
+					套餐统计
+				</view>
+				<view class="container">
+					<ec-canvas id="mychart-dom-bar" canvas-id="mychart-bar" ec="{{ zz }}"></ec-canvas>
+				</view>
 		</view>
-			<view class="tab">
+			<!-- <view class="tab">
 				<view wx:for="{{listTab}}" wx:key="index" class="{{index==tabIndex?'activeTab':'tabs'}}" bindtap="tab" data-index="{{index}}">
 					{{item.name}}
 				</view>
-			</view>
-			<view  wx:if="{{tabIndex==0}}">
+	
+			</view> -->
+			<!-- <view  wx:if="{{tabIndex==0}}">
 		<view class="informs">
 			<view class="informs_3">
 			<view class="informs_4">
@@ -96,48 +188,12 @@
 		 <ec-canvas id="mychart-dom-bar" canvas-id="mychart-bar" ec="{{ tc }}"></ec-canvas>
 	 </view>
  </view>
-</view>
-<view  wx:if="{{tabIndex==1}}">
-	<view class="informs">
-		<view class="informs_3">
-		<view class="informs_4">
-			<view class="informs2_3">
-				<view class="inform2_4">
-					签约总数
-				</view>
-				<view class="inform2_5">
-				 45814.40
-				</view>
-			</view>
-			<view class="informs2_3">
-				<view class="inform2_4">
-					转化率
-				</view>
-				<view class="inform2_5">
-				 45814.40
-				</view>
-			</view>
-		</view>
-		<view class="inform2">
-			<view class="inform2_1">
-				<view class="inform2_2">
-					本月
-				</view>
-				<image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
-			</view>
-		 </view>
-		 </view>
-		<view class="title">
-			各员工签约数
-	 </view>
-	 <view class="container">
-		 <ec-canvas id="mychart-dom-bar" canvas-id="mychart-bar" ec="{{ yg }}"></ec-canvas>
-	 </view>
- </view>
+</view> -->
+<view>
  <view class="inform">
 	<view class="inform2">
 	 <view class="title">
-		套餐统计
+		意向占比
 	 </view>
 	 <view class="inform2_1">
 		 <view class="inform2_2">
@@ -146,9 +202,9 @@
 		 <image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
 	 </view>
 	</view>
- <view class="container">
-	 <ec-canvas id="mychart-dom-bar" canvas-id="mychart-bar" ec="{{ tc }}"></ec-canvas>
- </view>
+	<view class="container">
+		<ec-canvas id="mychart-dom-bar" canvas-id="mychart-bar" ec="{{ ec }}"></ec-canvas>
+	</view>
 </view>
 </view>
 	</view>

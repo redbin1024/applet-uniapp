@@ -1,4 +1,4 @@
-<navigation background="{{bgColor}}" title='客资跟踪' isSowArrow="{{false}}"></navigation>
+<navigation background="{{bgColor}}" title='客资跟踪' isSowArrow="{{true}}"></navigation>
 <view class="main">
 	<view class="content">
 		<view class="title">
@@ -18,7 +18,7 @@
 			<view class="title2">
 				老板端
 			</view>
-		<view class="next" bindtap="guestCapital">
+		<view class="next" bindtap="channelAnalysis">
 			<view class="next1">
 				<view class="next1_1">
 					渠道分析
@@ -31,7 +31,7 @@
 				<image src="http://cdn.xiaodingdang1.com/2024/09/02/3c8daf2df85b467e9ea2753766dfdce2.png" mode="" style="width:164rpx;height: 164rpx;"/>
 			</view>
 		</view>
-		<view class="next" bindtap="room">
+		<view class="next" bindtap="dataMessage">
 			<view class="next1">
 				<view class="next1_1">
 					员工分析
