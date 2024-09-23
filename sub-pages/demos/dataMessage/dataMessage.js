@@ -167,7 +167,42 @@ Page({
    * 页面的初始数据
    */
   data: {
-    tabList:[1,2,3,4,5,6,7,8],
+    tabIndex:-1,
+    tabList:[
+      {
+        name:'全部',
+        index:-1
+      },
+      {
+        name:'已交定金',
+        index:0
+      },
+      {
+        name:'已交合同金',
+        index:1
+      },
+      {
+        name:'已入住',
+        index:2
+      },
+      {
+        name:'已入住',
+        index:2
+      },
+      {
+        name:'已入住',
+        index:2
+      },
+      {
+        name:'已入住',
+        index:2
+      },
+      {
+        name:'已入住',
+        index:2
+      },
+    ],
+    tagList:[1,2,3,4,5,6,7,8],
     unfoldShow:true,
     wzColor:'#ffffff',
     ec: {
