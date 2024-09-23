@@ -159,6 +159,38 @@ ec-canvas{
 }
 
 
+.tab-bar-container {
+  white-space: nowrap;
+  width: 100%;
+	overflow-x: auto;
+	padding: 24rpx 24rpx; 
+}
+ 
+.tab-bar {
+  display: inline-flex;
+	white-space: nowrap;
+
+}
+ 
+.tab-item {
+  display: inline-block;
+  padding: 10px;
+}
+.activeTabs{
+	color: #333333;
+	font-size: 36rpx;
+	font-weight: bold;
+	height: 50rpx;
+	line-height: 50rpx;
+}
+.tabss{
+	color: #AAAAAA;
+	font-size: 28rpx;
+	height: 50rpx;
+	line-height: 50rpx;
+}
+
+
 
 
 
