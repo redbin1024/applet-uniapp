@@ -88,8 +88,13 @@ Page({
   },
   dataMessage(){//会所数据
     wx.navigateTo({
-      url: '/sub-pages/demos/dataMessage/dataMessage',
+      url: '/pages/newGuestCapital/indexs/indexs',
     })
   },
+   capital(){//签约管理
+        wx.navigateTo({
+          url: '/pages/newGuestCapital/signContract/signContract',
+        })
+      },
   
 })

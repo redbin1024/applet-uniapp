@@ -1,0 +1,69 @@
+.main{
+	background: url(http://cdn.xiaodingdang1.com/2024/09/02/5b5630d411c943458715c8477759c045.png) no-repeat;
+	background-size: 100% auto;
+	background-size: cover;
+	background-position: center; /* 可选，确保背景图片居中 */
+	background-repeat: no-repeat; /* 可选，确保背景图片不重复 */
+	padding: 20px 0; /* 内边距，确保内容不会覆盖在背景图片上 */
+}
+.content{
+	padding:180rpx 32rpx 0 32rpx;
+}
+.title{
+	color: #3259ce;
+
+	font-size: 68rpx;
+	font-weight: bold;
+	text-align: center;
+}
+.title1{
+	font-size: 56rpx;
+	color: #3259ce;
+	font-weight: bold;
+	text-align: center;
+	margin-top: 24rpx;
+}
+.icon{
+	text-align: center;
+	margin: 30rpx 0;
+}
+.next{
+	display: flex;
+	background-image: linear-gradient(to right, #0174FF, #4DB8FF);
+	border-radius: 20rpx;
+	height: 244rpx;
+	align-items: center;
+	justify-content: space-around;
+	margin-bottom: 20rpx;
+	opacity: 0.7;
+}
+.next1_1{
+	font-size: 44rpx;
+	color: #FFFFFF;
+	font-weight: bold;
+}
+.next1_2{
+	font-size: 36rpx;
+	color: #FFFFFF;
+	margin-top: 28rpx;
+}
+.blank{
+	height: 200rpx;
+}
+.dot {
+	background: #002188;
+	width: 20rpx;
+	height: 20rpx;
+	border-radius: 100rpx;
+	margin: 30rpx auto;
+}
+
+.title2 {
+	font-size: 84rpx;
+	text-align: center;
+	margin-bottom: 50rpx;
+	font-weight: bold;
+	background: linear-gradient(to right, #002188, #1951FF);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+}

@@ -11,9 +11,79 @@
 			宝妈小叮当
 		</view>
 		<view class="icon">
-		<image src="http://cdn.xiaodingdang1.com/2024/09/02/02603fb20af44fc89834baffc5dc7f15.jpg" mode="" style="width: 100rpx;height: 100rpx;"/>
+		<image src="http://cdn.xiaodingdang1.com/2024/09/23/e1ad5bb682cd4b2bbfc9c9a6ddb6af3c.png" mode="" style="width: 100rpx;height: 100rpx;"/>
 		</view>
-		<view class="next" bindtap="guestCapital">
+		<view class="dot">
+		</view>
+		<view class="title2">
+			老板端
+		</view>
+		<view class="next3">
+			<view class="module" bindtap="guestCapital">
+				<view class="next1_1">
+					客资管理
+				</view>
+				<view class="next1_2">
+					智能化帮您更快成交
+				</view>
+				<view class="next4">
+					<view>
+					<image src="http://cdn.xiaodingdang1.com/2024/09/23/090e0ddcdc704614a5ba48aff2244e1b.png" mode="" style="width:90rpx;height: 44rpx;"/>
+					</view>
+					<view>
+					<image src="http://cdn.xiaodingdang1.com/2024/09/02/3c8daf2df85b467e9ea2753766dfdce2.png" mode="" style="width:120rpx;height: 120rpx;"/>
+					</view>
+				</view>
+			</view>
+			<view class="module" bindtap="room">
+				<view class="next1_1">
+					房态管理
+				</view>
+				<view class="next1_2">
+					智能化帮您更快排房
+				</view>
+				<view class="next4">
+					<view>
+					<image src="http://cdn.xiaodingdang1.com/2024/09/23/6cba7c5ea7b0456382d083631733d082.png" mode="" style="width:90rpx;height: 44rpx;"/>
+					</view>
+					<view>
+					<image src="http://cdn.xiaodingdang1.com/2024/09/23/1ac4c1d7199e4524befe7097bb89e795.png" mode="" style="width:120rpx;height: 120rpx;"/>
+					</view>
+				</view>
+			</view>
+			<view class="module" bindtap="capital">
+				<view class="next1_1">
+					签约管理
+				</view>
+				<view class="next1_2">
+					智能化帮您更快管理
+				</view>
+				<view class="next4">
+					<view>
+					<image src="http://cdn.xiaodingdang1.com/2024/09/23/e613fa134616435091177f3715f0a40e.png" mode="" style="width:90rpx;height: 44rpx;"/>
+					</view>
+					<view>
+					<image src="http://cdn.xiaodingdang1.com/2024/09/23/8787edf7ddee498dad991c688a23eafe.png" mode="" style="width:120rpx;height: 120rpx;"/>
+					</view>
+				</view>
+			</view>
+			<view class="module" bindtap="dataMessage">
+				<view class="next1_1">
+					数据分析
+				</view>
+				<view class="next1_2">
+					智能化帮您更快分析
+				</view>
+				<view class="next4">
+					<view>
+					<image src="http://cdn.xiaodingdang1.com/2024/09/23/5d256b64e54240369178cee17bb026b2.png" mode="" style="width:90rpx;height: 44rpx;"/>
+					</view>
+					<view>
+					<image src="http://cdn.xiaodingdang1.com/2024/09/23/bba20961bcdc423dae91f1b33071a777.png" mode="" style="width:120rpx;height: 120rpx;"/>
+					</view>
+				</view>
+			</view>
+		<!-- <view class="next" bindtap="guestCapital">
 			<view class="next1">
 				<view class="next1_1">
 					客资跟踪
@@ -22,8 +92,13 @@
 					智能化帮您更快成交
 				</view>
 			</view>
-			<view>
-				<image src="http://cdn.xiaodingdang1.com/2024/09/02/3c8daf2df85b467e9ea2753766dfdce2.png" mode="" style="width:164rpx;height: 164rpx;"/>
+			<view class="next4">
+				<view>
+				<image src="http://cdn.xiaodingdang1.com/2024/09/23/090e0ddcdc704614a5ba48aff2244e1b.png" mode="" style="width:90rpx;height: 44rpx;"/>
+				</view>
+				<view>
+				<image src="http://cdn.xiaodingdang1.com/2024/09/02/3c8daf2df85b467e9ea2753766dfdce2.png" mode="" style="width:120rpx;height: 120rpx;"/>
+				</view>
 			</view>
 		</view>
 		<view class="next" bindtap="room">
@@ -51,10 +126,9 @@
 			<view>
 				<image src="http://cdn.xiaodingdang1.com/2024/09/02/8d6000df72e64ca09ea45b6bfb6dc8b3.png" mode="" style="width:164rpx;height: 164rpx;"/>
 			</view>
-		</view>
+		</view> -->
+	</view>
 		<view class="blank">
-			
 		</view>
 		</view>
 </view>
-<newBottomTab selected="0"></newBottomTab>

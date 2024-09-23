@@ -100,7 +100,9 @@ let datess=this.getOccupationStyless(lastMonth,lastMonths)
    this.setData({
     date1:lastMonth,
     date2:lastMonths,
-      datess:datess
+      datess:datess,
+      currentDate: currentDate.getFullYear() + '-' + currentDate.getMonth()+'-',
+      data3:currentDate.getFullYear() + '年' + currentDate.getMonth()+'月'
    })
   },
 

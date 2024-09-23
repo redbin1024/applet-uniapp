@@ -1,5 +1,7 @@
 {
   "pages": [
+    "pages/newGuestCapital/index/index",
+    "pages/newGuestCapital/indexs/indexs",
     "pages/internalRhyme/internalRhyme",
     "packageA/pages/index/index",
     "pages/index/index",
@@ -136,7 +138,6 @@
     "pages/bossTerminal/my/my",
     "pages/bossTerminal/listDetails/listDetails",
     "pages/newTailAfter/followUp/followUp",
-    "pages/newGuestCapital/index/index",
     "components/newBottomTabs/newBottomTab",
     "pages/newGuestCapital/my/my",
     "pages/newGuestCapital/guestCapital/guestCapital",
