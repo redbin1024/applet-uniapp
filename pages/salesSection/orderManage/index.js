@@ -3,65 +3,61 @@ const axios = require("../../../utils/request.js").default;
 const api = require("../../../config/api.js");
 const App = getApp();
 Page({
-
   /**
    * 页面的初始数据
    */
   data: {
     visibility: false,
-    activeTab:0,
-    capsuleTop: '', 
-    capsuleHeight: '', 
-    amount:'',
+    activeTab: 0,
+    capsuleTop: "",
+    capsuleHeight: "",
+    amount: "",
     navbarHeight: "",
-    list:['1','2','3'],
-    tapId:'',
-    footerList:[{
-      title:'交合同金',
-      src:'http://cdn.xiaodingdang1.com/2024/09/23/56f288737d054373a5d41a765f2eaa57.png',
-      id:1
-    },
-    {
-      title:'确认入住',
-      src:'http://cdn.xiaodingdang1.com/2024/09/23/664fe02de3bd4a6c8e1ff49eeba899f2.png',
-      id:2
-    },
-    // {
-    //   title:'查看',
-    //   src:'http://cdn.xiaodingdang1.com/2024/09/23/27f637252800472c9195a60e709a3564.png',
-    //   id:3
-    // }
-  ]
+    list: ["1", "2", "3"],
+    tapId: "",
+    footerList: [
+      {
+        title: "交合同金",
+        src: "http://cdn.xiaodingdang1.com/2024/09/23/56f288737d054373a5d41a765f2eaa57.png",
+        id: 0,
+      },
+      {
+        title: "确认入住",
+        src: "http://cdn.xiaodingdang1.com/2024/09/23/664fe02de3bd4a6c8e1ff49eeba899f2.png",
+        id: 4,
+      },
+      // {
+      //   title:'查看',
+      //   src:'http://cdn.xiaodingdang1.com/2024/09/23/27f637252800472c9195a60e709a3564.png',
+      //   id:3
+      // }
+    ],
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
-  onLoad(options) {
-
-  },
+  onLoad(options) {},
 
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
-  onReady() {
-
-  },
+  onReady() {},
 
   /**
    * 生命周期函数--监听页面显示
    */
   onShow() {
-    // this.getList()
+    this.getList();
     this.setData({
-      capsuleTop: App.globalData.capsule.top, 
-      capsuleHeight: App.globalData.capsule.height, 
-      navbarHeight: (App.globalData.capsule.top - App.globalData.system.statusBarHeight) * 2 + App.globalData.capsule.height + App.globalData.system.statusBarHeight, 
-    })
-  },
-  onTabChange(e){
-    let id = e.currentTarget.dataset.id;
-    console.log(id);
+      capsuleTop: App.globalData.capsule.top,
+      capsuleHeight: App.globalData.capsule.height,
+      navbarHeight:
+        (App.globalData.capsule.top - App.globalData.system.statusBarHeight) *
+          2 +
+        App.globalData.capsule.height +
+        App.globalData.system.statusBarHeight,
+    });
   },
   bindinput(e) {
     this.setData({
@@ -69,18 +65,18 @@ Page({
     });
   },
   onitemDetail(e) {
-    let data = e.currentTarget.dataset
+    let data = e.currentTarget.dataset.item;
+    let tapid = data.isArrivedAtStore?3:data.actualPaymentType 
     wx.navigateTo({
-      url: `/pages/salesSection/signing/index?id=${data.id}&person=false&tapId=${data.index}&customerId=${data.customerid}`,
+      url: `/pages/salesSection/signing/index?id=${data.id}&person=false&tapId=${tapid}&customerId=${data.customerId}`,
     });
-  
   },
   onSubmit(e) {
     let data = e.currentTarget.dataset;
     this.setData({
       visibility: true,
       customerId: data.id,
-      tapId:data.index
+      tapId: data.index,
     });
   },
   onPopCancel() {
@@ -89,15 +85,15 @@ Page({
     });
   },
   onFooterBtn(e) {
-    let id = e.currentTarget.dataset.id;
-    switch (id) {
-      case 2:
-        wx.navigateTo({
-          url: "/pages/salesSection/viewDetail/index",
-        });
-    }
+    // let id = e.currentTarget.dataset.id;
+    // switch (id) {
+    //   case 2:
+        // wx.navigateTo({
+        //   url: "/pages/salesSection/viewDetail/index",
+        // });
+    // }
   },
-  onCheck(){
+  onCheck() {
     wx.navigateTo({
       url: "/pages/salesSection/orderAdd/index",
     });
@@ -106,8 +102,12 @@ Page({
     wx.showLoading({
       title: "加载中",
     });
+    const param = {
+      actualPaymentType:
+        this.data.activeTab == 0 ? "" : this.data.activeTab == 1 ? 0 : 1,
+    };
     axios
-      .get(api.contractList, { actualPaymentType: this.data.activeTab })
+      .get(api.contractList, param)
       .then((res) => {
         if (res.data.code == 200) {
           wx.hideLoading();
@@ -118,29 +118,28 @@ Page({
       });
   },
   onPopSubmit() {
-    if(this.data.tapId==2){
-    axios
-      .get(api.confirmArrivedAtStore, {customerId: this.data.customerId })
-      .then((res) => {
-        if (res.data.code == 200) {
-          wx.showToast({
-            title: "操作成功",
-            icon: "success",
-            duration: 2000,
-          });
-        } else {
-          wx.showToast({
-            title: `${res.data.msg}`,
-            icon: "none",
-            duration: 2000,
-          });
-        }
-      });
-    
-    }else{
+    if (this.data.tapId == 1) {
+      axios
+        .get(api.confirmArrivedAtStore, { customerId: this.data.customerId })
+        .then((res) => {
+          if (res.data.code == 200) {
+            wx.showToast({
+              title: "操作成功",
+              icon: "success",
+              duration: 2000,
+            });
+          } else {
+            wx.showToast({
+              title: `${res.data.msg}`,
+              icon: "none",
+              duration: 2000,
+            });
+          }
+        });
+    } else {
       // 收取合同金
       let param = {
-        customerContractId: this.data.id,
+        customerContractId: this.data.customerId,
         amount: this.data.amount,
       };
       axios.post(api.collectContractPayment, param).then((res) => {
@@ -151,9 +150,7 @@ Page({
             duration: 2000,
           });
 
-          wx.navigateBack({
-            delta: 1,
-          });
+          
         } else {
           wx.showToast({
             title: `${res.data.msg}`,
@@ -170,41 +167,31 @@ Page({
     this.setData({
       activeTab: id,
     });
-    // this.getList()
+    this.getList();
   },
 
   /**
    * 生命周期函数--监听页面隐藏
    */
-  onHide() {
-
-  },
+  onHide() {},
 
   /**
    * 生命周期函数--监听页面卸载
    */
-  onUnload() {
-
-  },
+  onUnload() {},
 
   /**
    * 页面相关事件处理函数--监听用户下拉动作
    */
-  onPullDownRefresh() {
-
-  },
+  onPullDownRefresh() {},
 
   /**
    * 页面上拉触底事件的处理函数
    */
-  onReachBottom() {
-
-  },
+  onReachBottom() {},
 
   /**
    * 用户点击右上角分享
    */
-  onShareAppMessage() {
-
-  }
-})
+  onShareAppMessage() {},
+});

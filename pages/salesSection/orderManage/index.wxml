@@ -5,11 +5,11 @@
         <view class="add_btn" bindtap="onCheck">
             <image src="http://cdn.xiaodingdang1.com/2024/09/23/38aeff26335845abab8f12cb4ed34441.png" class="add_icon"
                 mode="" />
-            <p>查看</p>
+            <p>录入订单</p>
         </view>
     </view>
     <view class="tab_list">
-        <view class="tab {{activeTab==index?'activeTab':''}}" wx:for="{{['全部','已交定金','已交合同金','已入住']}}" wx:key="index"
+        <view class="tab {{activeTab==index?'activeTab':''}}" wx:for="{{['全部','已交定金','已交合同金']}}" wx:key="index"
             data-id="{{index}}" bindtap="onTabChange">
             {{item}}
             <i class="tab_icon" wx:if="{{activeTab==index}}"></i>
@@ -21,11 +21,13 @@
             <view class="name_header">
 
                 <view class="name_content">
-                    <!-- {{item.customerName}} {{item.tel}} -->111
+                    {{item.customerName}} {{item.tel}}
                 </view>
-
-                <view class="list_tips_name">
-                    已交定金
+                <view class="list_tips_name" wx:if="{{item.isArrivedAtStore}}">
+                    已入住
+                </view>
+                <view class="list_tips_name" wx:else>
+                    {{item.actualPaymentType==0?'已交定金':item.actualPaymentType==1?'已交合同金':''}}
                 </view>
             </view>
             <view class="list_1">
@@ -33,41 +35,50 @@
                     src="{{activeTab==1?'http://cdn.xiaodingdang1.com/2024/09/05/cfb0cc1c53ed41a9abfd48db1f0c5a48.png':activeTab==2?'http://cdn.xiaodingdang1.com/2024/09/05/440d46eade8545d987ec68fae28bf43e.png':''}}" />
                 <view class="list_1_text">
                     实收：
-                    <!-- {{item.paymentAmount}}元 -->
+                    {{item.paymentAmount}}元
                 </view>
             </view>
             <view class="list_1">
                 <view class="list_1_text">
                     签约套餐：
-                    <!-- {{item.packageName}} -->
+                    {{item.packageName}}
                 </view>
             </view>
             <view class="list_1">
                 <view class="list_1_text">
                     签约时间：
-                    <!-- {{item.contractSignDate}} -->
+                    {{item.contractSignDate}}
                 </view>
             </view>
             <view class="list_1">
                 <view class="list_1_text">
                     服务开始时间：
-                    <!-- {{item.serviceStartDate}} -->
+                    {{item.serviceStartDate}}
                 </view>
             </view>
             <view class="splice">
             </view>
             <view class="footer_list">
+                <view class="footer_tab" wx:if="{{!item.isArrivedAtStore && item.actualPaymentType ==1}}" data-customerId="{{item.customerId}}"
+                    data-id="{{item.id}} " data-index="1" catchtap="onSubmit" data-customerId="{{item.customerId}}"
+                  >
+                    <image src="http://cdn.xiaodingdang1.com/2024/09/23/664fe02de3bd4a6c8e1ff49eeba899f2.png"
+                        class="footer_icon" />
 
-                <view class="footer_tab" wx:for="{{footerList}}" wx:key="aindex"
-                    wx:if="{{stu.id==activeTab || activeTab==0}}" wx:for-index="aindex" data-index="{{activeTab}}"
-                    wx:for-item="stu" catchtap="onSubmit" data-customerId="{{item.customerId}}" data-id="{{item.id}}">
-                    <image src="{{stu.src}}" class="footer_icon" mode="" />
-
-                    <view class="footer_text blue ">
-                        {{stu.title}}
+                    <view class="footer_text blue">
+                        确认入住
                     </view>
                 </view>
-                <view class="footer_tab" data-customerId="{{item.customerId}}" data-id="{{item.id}} " data-index="2"
+                <view class="footer_tab" wx:if="{{item.actualPaymentType ==0 && !item.isArrivedAtStore}}" data-customerId="{{item.customerId}}"
+                    data-index="0"  catchtap="onSubmit" data-customerId="{{item.customerId}}" data-id="{{item.id}}">
+                    <image src="http://cdn.xiaodingdang1.com/2024/09/23/56f288737d054373a5d41a765f2eaa57.png"
+                        class="footer_icon" />
+
+                    <view class="footer_text blue">
+                        交合同金
+                    </view>
+                </view>
+                <view class="footer_tab" data-customerId="{{item.customerId}}" data-id="{{item.id}} " data-item="{{item}}"
                     catchtap="onitemDetail">
                     <image src="http://cdn.xiaodingdang1.com/2024/09/23/27f637252800472c9195a60e709a3564.png"
                         class="footer_icon" />
@@ -82,13 +93,13 @@
     <view class="pop_model" wx:if="{{ visibility }}">
         <view class="pop_main">
             <view class="pop_title">
-                {{ tapId == 1 ? "收取合同金" : "确认到店" }}
+                {{ tapId == 0 ? "收取合同金" : "确认到店" }}
             </view>
-            <view class="pop_content" style="margin: {{ tapId == 1 ? '12px 0 0  0rpx ' : '36rpx 0 0 48rpx' }};">
-                {{ tapId == 1 ? "请输入合同金金额" : "确认客户已到店吗？" }}
+            <view class="pop_content" style="margin: {{ tapId == 0 ? '12px 0 0  0rpx ' : '36rpx 0 0 48rpx' }};">
+                {{ tapId == 0 ? "请输入合同金金额" : "确认客户已到店吗？" }}
             </view>
-            <view class="input_close" wx:if="{{ tapId == 1  }}">
-                <input wx:if="{{ tapId == 1 }}" value="{{ amount }}" placeholder="请输入合同金金额" class="input_pop"
+            <view class="input_close" wx:if="{{ tapId == 0  }}">
+                <input wx:if="{{ tapId == 0 }}" value="{{ amount }}" placeholder="请输入合同金金额" class="input_pop"
                     bindinput="bindinput" />
                 <view class="imgTap" bindtap="onCloseInput">
                     <image src="http://cdn.xiaodingdang1.com/2024/09/10/3469cfd0a0e3491c88d7d41f10e6ee59.png"></image>
