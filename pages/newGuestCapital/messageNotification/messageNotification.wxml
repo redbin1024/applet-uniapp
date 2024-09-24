@@ -44,7 +44,7 @@
 			收款方式
 		</view>
 		<view class="listTitle2">
-			{{contractDetail.mealPrice}}
+			{{contractDetail.actualPaymentType==0?'交定金':'交合同金'}}
 		</view>
 	</view>
 	<view class="fgx">
@@ -64,7 +64,7 @@
 			入住房号
 		</view>
 		<view class="listTitle2">
-			{{contractDetail.mealPrice}}
+			{{contractDetail.roomNumber}}
 		</view>
 	</view>
 	<view class="fgx">
@@ -94,7 +94,7 @@
 			签约时间
 		</view>
 		<view class="listTitle2">
-			{{contractDetail.contractRoomType}}
+			{{contractDetail.contractSignDate}}
 		</view>
 	</view>
 	<view class="fgx">
@@ -104,7 +104,7 @@
 			宝妈生日
 		</view>
 		<view class="listTitle2">
-			{{contractDetail.contractRoomType}}
+			{{contractDetail.momBirthday}}
 		</view>
 	</view>
 	<view class="fgx">

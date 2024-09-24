@@ -25,10 +25,6 @@ Page({
         name:'已交合同金',
         index:1
       },
-      {
-        name:'已入住',
-        index:2
-      },
     ]
   },
 
