@@ -91,7 +91,7 @@
 .status1_1{
 	width: 44rpx;
 	height: 42rpx;
-	background: #0BBD71;
+	background: #4C8CF0;
 	border-radius: 4rpx;
 }
 .status2{
@@ -103,13 +103,13 @@
 .status1_2{
 	width: 44rpx;
 	height: 42rpx;
-	background: #0019FF;
+	background: #5ACD74;
 	border-radius: 4rpx;
 }
 .status1_3{
 	width: 44rpx;
 	height: 42rpx;
-	background: #00FFD1;
+	background: #FFAD2F;
 	border-radius: 4rpx;
 }
 .status1_4{
@@ -311,7 +311,7 @@
 	width: 160rpx;
 	height: 160rpx;
 	text-align: center;
-	border: 2rpx solid #0BBD71;
+	border: 2rpx solid #4C8CF0;
 	border-radius: 4rpx;
 	margin-top: 20rpx;
 	margin-right: 8rpx;
@@ -322,7 +322,7 @@
 }
 .roomList3_6{
 	height: 48rpx;
-	background: #0BBD71;
+	background: #4C8CF0;
 	color: #ffffff;
 	font-size: 32rpx;
 	font-weight: bold;
@@ -331,8 +331,8 @@
 .roomList3_3{
 	height: 112rpx;
 	line-height: 112rpx;
-	background: #b1f0d4;
-	color: #0BBD71;
+	background: #E8EFF9;
+	color: #4C8CF0;
 }
 
 
@@ -356,7 +356,7 @@
 
 .roomList4_3{
 	height: 112rpx;
-	background: #e7afaf;
+	background: #F9E8E8;
 	color: #F84343;
 }
 .roomList4_4{
@@ -377,14 +377,14 @@
 	width: 160rpx;
 	height: 160rpx;
 	text-align: center;
-	border: 2rpx solid #0019FF;
+	border: 2rpx solid #5ACD74;
 	border-radius: 4rpx;
 	margin-top: 20rpx;
 	margin-right: 8rpx;
 }
 .roomList5_2{
 	height: 48rpx;
-	background: #0019FF;
+	background: #5ACD74;
 	color: #ffffff;
 	font-size: 32rpx;
 	font-weight: bold;
@@ -394,8 +394,8 @@
 
 .roomList5_3{
 	height: 112rpx;
-	background: #a9aed8;
-	color: #0019FF;
+	background: #E9F5ED;
+	color: #5ACD74;
 }
 .roomList5_4{
 	padding-top: 10rpx;
@@ -410,14 +410,14 @@
 	width: 160rpx;
 	height: 160rpx;
 	text-align: center;
-	border: 2rpx solid #00FFD1;
+	border: 2rpx solid #FFAD2F;
 	border-radius: 4rpx;
 	margin-top: 20rpx;
 	margin-right: 8rpx;
 }
 .roomList6_2{
 	height: 48rpx;
-	background: #00FFD1;
+	background: #FFAD2F;
 	color: #000000;
 	font-size: 32rpx;
 	font-weight: bold;
@@ -426,8 +426,8 @@
 
 .roomList6_3{
 	height: 112rpx;
-	background: #addbd3;
-	color: #000000;
+	background: #F9F2E6;
+	color: #FFAD2F;
 }
 .roomList6_4{
 	padding-top: 10rpx;
@@ -713,7 +713,7 @@ page {
 	border-radius: 20rpx;
 }
 .bjs2{
-	background: #00FFD1;
+	background: #FFAD2F;
 	height: 80rpx;
 	position: absolute;
 	top: 7rpx;
@@ -721,7 +721,7 @@ page {
 	border-radius: 20rpx;
 }
 .bjs3{
-	background: #0019FF;
+	background: #5ACD74;
 	height: 80rpx;
 	position: absolute;
 	top: 7rpx;
