@@ -18,8 +18,13 @@
 		<view  class="lists">
 		 <view class="list" wx:for="{{myPageList}}" wx:key="index">
 			 <view class="listTitle">
-				 <text>{{item.customerName}}</text>
-				 <text class="listTitle1">{{item.tel}}</text>
+				 <view>
+					<text>{{item.customerName}}</text>
+					<text class="listTitle1">{{item.tel}}</text>
+				 </view>
+				 <view class="status">
+					{{item.actualPaymentType==0?'已交定金':item.actualPaymentType==1?'已交合同金':''}} 
+				 </view>
 			 </view>
 			 <view class="lists1">
 				 <view class="list1">
