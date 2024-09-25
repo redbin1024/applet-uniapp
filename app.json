@@ -153,6 +153,7 @@
     "pages/salesSection/orderManage/index",
     "pages/salesSection/orderAdd/index",
     "pages/salesSection/editCustom/index",
+  "pages/salesSection/singingInput/index",
     "pages/salesSection/signing/index",
     "pages/salesSection/inlet/index",
     "pages/salesSection/remind/index",

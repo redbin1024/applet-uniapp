@@ -223,7 +223,7 @@ Page({
   onReachBottom() {
     if (this.data.types == 1) {
       this.setData({
-        pageNum: data.pageNum + 1,
+        pageNum: this.data.pageNum + 1,
       });
       this.getPageList();
     }

@@ -11,12 +11,12 @@
     <i class="title_icon"></i>
     <h1>员工端</h1>
     <view class="list_content">
-      <view class="list" wx:for="{{tapList}}" wx:key="index" >
+      <view class="list" wx:for="{{tapList}}" wx:key="index" bindtap="onClick" data-index="{{index}}" >
 
         <view class="list_title">{{item.title}}</view>
         <view class="list_tips">{{item.tip}}</view>
         <view class="list_footer">
-          <image src='{{item.icon}}' mode="" class="list_icon" bindtap="onClick" data-index="{{index}}" />
+          <image src='{{item.icon}}' mode="" class="list_icon" />
           <image src='{{item.img}}' mode="" class="list_img" />
         </view>
       </view>
