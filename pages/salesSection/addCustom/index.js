@@ -1,5 +1,6 @@
 // pages/salesSection/addCustom/index.js
 const axios = require("../../../utils/request.js").default;
+const { debounce } = require("../../../utils/request.js").default;
 const api = require("../../../config/api.js");
 const App = getApp();
 Page({
@@ -26,8 +27,8 @@ Page({
       "价格不透明",
       "价格不透明",
     ],
-    custom: ["是", "否", '待定'],
-    customIndex: '',
+    custom: ["是", "否", "待定"],
+    customIndex: "",
     activeLabel: 0,
     isExpant: true,
     tel: "",
@@ -37,9 +38,9 @@ Page({
     name: "",
     age: "",
     wechat: "",
-    capsuleTop: '', //胶囊距离屏幕顶部的距离
-    capsuleHeight: '', //胶囊高度
-    navbarHeight: '' //导航栏高度
+    capsuleTop: "", //胶囊距离屏幕顶部的距离
+    capsuleHeight: "", //胶囊高度
+    navbarHeight: "", //导航栏高度
   },
 
   /**
@@ -61,8 +62,12 @@ Page({
     this.setData({
       capsuleTop: App.globalData.capsule.top,
       capsuleHeight: App.globalData.capsule.height,
-      navbarHeight: (App.globalData.capsule.top - App.globalData.system.statusBarHeight) * 2 + App.globalData.capsule.height + App.globalData.system.statusBarHeight,
-    })
+      navbarHeight:
+        (App.globalData.capsule.top - App.globalData.system.statusBarHeight) *
+        2 +
+        App.globalData.capsule.height +
+        App.globalData.system.statusBarHeight,
+    });
   },
 
   /**
@@ -114,8 +119,9 @@ Page({
       isMore: false,
     });
   },
-
-  formSubmit(e) {
+ 
+  
+  formSubmit: debounce(function(e) {
     console.log("form发生了submit事件，携带数据为：", e.detail.value);
     let dataForm = e.detail.value;
     let param = {
@@ -134,8 +140,14 @@ Page({
       // intentSuiteId: 0,
       // intentPackageId: 0,
       address: dataForm.address,
-      isValid: this.data.customIndex == 0 ? true : this.data.customIndex == 1 ? false : '',
+      isValid:
+        this.data.customIndex == 0
+          ? true
+          : this.data.customIndex == 1
+            ? false
+            : "",
     };
+    
     axios
       .post(api.createCustomerSale, param)
       .then((res) => {
@@ -151,7 +163,6 @@ Page({
               delta: 1,
             });
           }, 500);
-
         } else {
           wx.showToast({
             title: `${res.data.msg}`,
@@ -163,7 +174,7 @@ Page({
       .catch((error) => {
         console.log(error);
       });
-  },
+  },500),
 
   formReset() {
     this.setData({
@@ -212,12 +223,12 @@ Page({
     });
     if (id) {
       this.setData({
-        labelList: this.data.recoverList
-      })
+        labelList: this.data.recoverList,
+      });
     } else {
       this.setData({
-        labelList: this.data.followList
-      })
+        labelList: this.data.followList,
+      });
     }
   },
   onClickLabel(e) {
@@ -235,9 +246,8 @@ Page({
           this.setData({
             labelList: res.data.data.slice(0, 5),
             followList: res.data.data.slice(0, 5),
-            recoverList: res.data.data
+            recoverList: res.data.data,
           });
-
         }
       })
       .catch((error) => { });

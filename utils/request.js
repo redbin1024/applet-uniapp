@@ -83,11 +83,22 @@ function request(url, data = {}, head, method = "GET") {
     })
   });
 }
-
+function debounce(fn, delay) {
+  let timer;
+  return function (...args) {
+    if (timer) {
+      clearTimeout(timer);
+    }
+    timer = setTimeout(() => {
+      fn.apply(this, args);
+    }, delay);
+  };
+}
 export default {
   request,
   get,
   post,
   put,
-  del
+  del,
+  debounce
 }
