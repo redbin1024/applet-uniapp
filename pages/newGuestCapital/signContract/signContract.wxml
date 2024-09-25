@@ -66,7 +66,7 @@
 			<view class="fgx">
 			</view>
 			<view class="list3">
-				<view class="list3_1" bindtap="phoneCall">
+				<view class="list3_1" bindtap="phoneCall" data-tel="{{item.tel}}">
 					<image src="http://cdn.xiaodingdang1.com/2024/09/05/2d9b7ed86f7c4972ad38e60ca9f29de9.png" mode="" style="width: 24rpx;height: 24rpx;"/>
 					<view class="list3_3">
 						联系销售

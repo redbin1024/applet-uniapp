@@ -103,10 +103,10 @@ Page({
       url: '/pages/newGuestCapital/messageNotification/messageNotification?id='+id,
     })
   },
-  phoneCall(){
-    let servicePhone= wx.getStorageSync('servicePhone')
+  phoneCall(e){
+    let tel=e.currentTarget.dataset.tel
      wx.makePhoneCall({
-       phoneNumber:servicePhone,
+       phoneNumber:tel,
        success: function () {
        console.log("成功拨打电话")
        },
