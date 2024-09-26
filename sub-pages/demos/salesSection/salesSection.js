@@ -106,18 +106,6 @@ Page({
       },
     ],
     tipsList: [
-      {
-        type: 0,
-        // text:'客户王海宇已7天未跟进',
-        name: "王海宇",
-        day: 7,
-        id: 8,
-      },
-      {
-        type: 1,
-        number: 1,
-        id: 9,
-      },
     ],
     // sortIcon:
     //   "http://cdn.xiaodingdang1.com/2024/09/03/d6015f8d760644129eb2ef90270e0177.png", //升序
