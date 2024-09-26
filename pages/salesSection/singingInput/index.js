@@ -341,6 +341,23 @@ Page({
       "detail.roomIndex": e.detail.value,
     });
   },
+  bindDays(e){
+    if (!this.data.detail.serviceStartDate) {
+      wx.showToast({
+        title: `请输入服务开始时间`,
+        icon: "none",
+        duration: 2000,
+      });
+      this.setData({
+        "detail.contractDays": '',
+      });
+      return
+    }
+    let end =  this.addDaysToDate(this.data.detail.serviceStartDate, e.detail.value)
+    this.setData({
+      "detail.serviceEndDate": end,
+    });
+  },
   bindEndChange(e) {
     this.setData({
       "detail.serviceEndDate": e.detail.value,
@@ -377,6 +394,28 @@ Page({
     var days = (endDate - startDate) / (1 * 24 * 60 * 60 * 1000);
     return days;
   },
+  addDaysToDate(date, days) {
+    var result = new Date(date); // 复制原始日期
+    result.setDate(result.getDate() +Number(days)); // 添加天数
+    return  this.formatCSTDate(result); // 返回结果日期
+},
+
+ formatCSTDate(date) {
+  function padZero(num) {
+      return num < 10 ? '0' + num : num;
+  }
+
+  var year = date.getFullYear();
+  var month = date.getMonth() + 1;
+  var day = date.getDate();
+
+  return (
+      year + '-' + 
+      padZero(month) + '-' + 
+      padZero(day)
+  );
+},
+ 
   onPopCancel() {
     this.setData({
       visibility: false,

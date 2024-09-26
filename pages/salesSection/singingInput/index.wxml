@@ -71,7 +71,7 @@
             <view class="form_input" style="width: 60%">
                 <view class="input_label">
                     共
-                    <input name="contractDays" value="{{ detail.contractDays }}" placeholder="请输入" />
+                    <input name="contractDays" bindinput="bindDays" value="{{ detail.contractDays }}" placeholder="请输入" />
                     天
                 </view>
                 <picker mode="date" bindchange="bindEndChange" value="{{ detail.serviceEndDate }}"
