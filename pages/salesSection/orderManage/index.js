@@ -75,7 +75,7 @@ Page({
     let data = e.currentTarget.dataset;
     this.setData({
       visibility: true,
-      customerId: data.id,
+      customerId: data.customerid,
       tapId: data.index,
     });
   },
