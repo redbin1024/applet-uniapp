@@ -225,7 +225,7 @@
                                     <view class="info">
                                         预产时间：
                                     </view>
-                                    <view class="info_text info">{{item.dueDate}}</view>
+                                    <view class="info_text info">{{item.dueDate ? item.dueDate:'-'}}</view>
                                     <view class="onbtn" catchtap="onClick" data-item="{{item}}">写跟进</view>
                                 </view>
                             </view>
