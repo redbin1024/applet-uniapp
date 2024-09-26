@@ -124,24 +124,6 @@ Page({
     //   sortIcon:true,
     types: "",
     clueList: [
-      {
-        type: 0, //0已跟进，1未
-        name: "陆川云",
-        phone: 12323123123,
-        state: 0, //0已提醒，1 未
-        store: 0, //0到店，1未，
-        time: "2022-22",
-        id: 1,
-      },
-      {
-        type: 1, //0已跟进，1未
-        name: "陆川云",
-        phone: 12323123123,
-        state: 1, //0已提醒，1 未
-        store: 1, //0到店，1未，
-        time: "2022-22",
-        id: 2,
-      },
     ],
     remindList: ["全部", "已开启", "未开启"],
     remindIndex: 0,
