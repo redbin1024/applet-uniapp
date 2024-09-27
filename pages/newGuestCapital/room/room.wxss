@@ -334,6 +334,9 @@
 	line-height: 112rpx;
 	background: #E8EFF9;
 	color: #4C8CF0;
+	white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 
