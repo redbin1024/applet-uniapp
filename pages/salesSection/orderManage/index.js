@@ -14,6 +14,7 @@ Page({
     amount: "",
     navbarHeight: "",
     list: ["1", "2", "3"],
+    id:'',
     tapId: "",
     footerList: [
       {
@@ -77,6 +78,8 @@ Page({
       visibility: true,
       customerId: data.customerid,
       tapId: data.index,
+      id:data.id,
+      amount:''
     });
   },
   onPopCancel() {
@@ -139,7 +142,7 @@ Page({
     } else {
       // 收取合同金
       let param = {
-        customerContractId: this.data.customerId,
+        customerContractId: this.data.id,
         amount: this.data.amount,
       };
       axios.post(api.collectContractPayment, param).then((res) => {
@@ -161,6 +164,7 @@ Page({
       });
     }
     this.onPopCancel();
+    this.getList();
   },
   onTabChange(e) {
     let id = e.currentTarget.dataset.id;

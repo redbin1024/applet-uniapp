@@ -182,6 +182,7 @@ module.exports = {
   apply: baseUrl + "mp/merchant/apply", //申请入驻
   salesLogin: baseUrl + "auth/sales_login", //销售端用户登录
   loginDetail: baseUrl + "mp/employee/login_detail", //查询当前登录员工详情
-  salesOptions: baseUrl + "mp/employee/sales_options", //查询普通销售员工列表
+  salesOptions: baseUrl + "mp/employee/sales_options", //查询普通销售员工列表 
+  orderEntry: baseUrl + "mp/customer_track/orderEntry", //销售端订单录入
 };
 

@@ -72,5 +72,21 @@ Page({
 
   },
   formSubmit(e) {
-    console.log("form发生了submit事件，携带数据为：", e.detail.value);}
+    console.log("form发生了submit事件，携带数据为：", e.detail.value);
+
+    axios.post(api.orderEntry,param).then((res) => {
+      if (res.data.code == 200) {
+        wx.showToast({
+          title: "新增成功",
+          icon: "success",
+          duration: 2000,
+        });
+        setTimeout(() => {
+          wx.navigateBack({
+            delta: 1,
+          });
+        }, 500);
+      }
+  })
+}
 })
