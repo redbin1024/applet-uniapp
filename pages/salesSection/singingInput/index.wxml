@@ -114,6 +114,7 @@
         <view class="spice" style="margin-top: 24rpx;"> </view>
         <view class="form_group">
             <view class="form_con">
+                <span class="icon">*</span>
                 <view class="form_label">签约时间</view>
             </view>
             <view class="form_input">

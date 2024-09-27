@@ -108,9 +108,43 @@ Page({
   },
   onShareAppMessage() {},
   formSubmit(e) {
-    console.log("form发生了submit事件，携带数据为：", e.detail.value);
+    console.log("form发生了submit事件，携带数据为：", this.data.detail.suiteIndex,e.detail.value);
 
     if (this.data.tapId == "") {
+      if (!this.data.detail.mealId || this.data.detail.mealId==-1) {
+        wx.showToast({
+          title: `请选择套餐`,
+          icon: "none",
+          duration: 2000,
+        });
+        return
+      }
+      if (!this.data.detail.suiteIndex || this.data.detail.suiteIndex==-1) {
+        wx.showToast({
+          title: `请选择签约房号，若无数据请退出补充`,
+          icon: "none",
+          duration: 2000,
+        });
+        return
+      }
+      if (!e.detail.value.serviceStartDate) {
+        wx.showToast({
+          title: `请选择服务开始时间`,
+          icon: "none",
+          duration: 2000,
+        });
+        return
+      }
+      
+      if (!e.detail.value.serviceEndDate) {
+        wx.showToast({
+          title: `请选择服务结束时间`,
+          icon: "none",
+          duration: 2000,
+        });
+        return
+      }
+
       // 签约
       let param = {
         ...e.detail.value,
@@ -124,6 +158,9 @@ Page({
           ? this.data.suitesList[this.data.detail.suiteIndex].roomId
           : "",
       };
+     
+      
+    
       axios.post(api.contract, param).then((res) => {
         if (res.data.code == 200) {
           wx.showToast({
@@ -311,11 +348,6 @@ Page({
       });
   },
   inputPrice(e) {
-    console.log(
-      e.detail.value,
-      this.data.pageList[this.data.detail.mealId].packagePrice,
-      "---"
-    );
     let number1 = parseFloat(e.detail.value);
     let number2 = parseFloat(
       this.data.pageList[this.data.detail.mealId].packagePrice
