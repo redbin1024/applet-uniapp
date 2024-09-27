@@ -304,9 +304,9 @@ Page({
     })
   },
   next(){
-     wx.navigateTo({
-       url: '/pages/newGuestCapital/blankPage/blankPage',
-     })
+    //  wx.navigateTo({
+    //    url: '/pages/newGuestCapital/blankPage/blankPage',
+    //  })
   },
   unfold(){//展开
     this.setData({
