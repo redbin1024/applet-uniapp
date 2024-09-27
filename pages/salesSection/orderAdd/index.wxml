@@ -2,7 +2,10 @@
 <view class="main" style="margin-top: {{navbarHeight}}px;">
     <form bindsubmit="formSubmit">
         <view class="form_group">
-            <view class="form_label">客户姓名</view>
+            <view class="form_con">
+                <span class="icon">*</span>
+                <view class="form_label">客户姓名</view>
+            </view>
             <view class="form_input">
                 <input name="name" value="{{name}}" placeholder="请输入客户姓名" />
             </view>
@@ -10,6 +13,7 @@
         </view>
         <view class="form_group">
             <view class="form_con">
+                <span class="icon">*</span>
                 <view class="form_label">联系方式</view>
             </view>
             <view class="input_list">
@@ -24,6 +28,7 @@
         </view>
         <view class="form_group">
             <view class="form_con">
+                <span class="icon">*</span>
                 <view class="form_label">选择套餐</view>
             </view>
             <view class="form_input">
@@ -40,6 +45,7 @@
         </view>
         <view class="form_group">
             <view class="form_con">
+                <span class="icon">*</span>
                 <view class="form_label">套餐价格</view>
             </view>
             <view class="form_input">
@@ -48,6 +54,7 @@
         </view>
         <view class="form_group">
             <view class="form_con">
+                <span class="icon">*</span>
                 <view class="form_label">收款方式</view>
             </view>
             <view class="form_input" style="background: transparent;">
@@ -63,6 +70,7 @@
         </view>
         <view class="form_group">
             <view class="form_con">
+                <span class="icon">*</span>
                 <view class="form_label">实收</view>
             </view>
             <view class="form_input">
@@ -74,6 +82,7 @@
         </view>
         <view class="form_group">
             <view class="form_con">
+                <span class="icon">*</span>
                 <view class="form_label">入住房号</view>
             </view>
             <view class="form_input">
@@ -89,6 +98,7 @@
         </view>
         <view class="form_group">
             <view class="form_con">
+                <span class="icon">*</span>
                 <view class="form_label">服务开始时间</view>
             </view>
             <view class="form_input">
@@ -103,6 +113,7 @@
         </view>
         <view class="form_group">
             <view class="form_con">
+                <span class="icon">*</span>
                 <view class="form_label">服务结束时间</view>
             </view>
             <view class="form_input">
@@ -118,6 +129,7 @@
         </view>
         <view class="form_group">
             <view class="form_con">
+                <span class="icon">*</span>
                 <view class="form_label">签约时间</view>
             </view>
             <view class="form_input">
@@ -133,6 +145,7 @@
         </view>
         <view class="form_group">
             <view class="form_con">
+                <span class="icon">*</span>
                 <view class="form_label">宝妈生日</view>
             </view>
             <view class="form_input">

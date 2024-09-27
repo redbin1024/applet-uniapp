@@ -25,7 +25,7 @@
                 <view class="form_label">微信号</view>
             </view>
             <view class="form_input">
-                <input class="weui-input" name="tel" value="{{deatil.wechat}}" placeholder="请输入手机号或微信号" />
+                <input class="weui-input" name="wechat" value="{{deatil.wechat}}" placeholder="请输入手机号或微信号" />
             </view>
         </view>
         <view class="form_group">

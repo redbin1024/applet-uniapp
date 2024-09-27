@@ -11,7 +11,7 @@ Page({
     date: "",
     momdate: "",
     intentionList: ["高意向", "中意向", "低意向"],
-    intentionIndex: 4,
+    intentionIndex: '',
     recoverList: [],
     followList: [],
     isMore: true,
@@ -124,6 +124,47 @@ Page({
   formSubmit: debounce(function(e) {
     console.log("form发生了submit事件，携带数据为：", e.detail.value);
     let dataForm = e.detail.value;
+    let message
+    if(!dataForm.name){
+      message="请输入客户姓名"
+      wx.showToast({
+        title: `请输入客户姓名`,
+        icon: "none",
+        duration: 2000,
+      });
+    }
+    if(!dataForm.tel|| !dataForm.wechat){
+      message="请输入客户姓名或微信号"
+      wx.showToast({
+        title: `请输入客户姓名或微信号`,
+        icon: "none",
+        duration: 2000,
+      });
+    }
+    if(!dataForm.source){
+      message="请输入线索来源"
+      wx.showToast({
+        title: `请输入线索来源`,
+        icon: "none",
+        duration: 2000,
+      });
+    }
+    if(!dataForm.customIndex){
+      message="请选择是否为有效客户"
+      wx.showToast({
+        title: `请选择是否为有效客户`,
+        icon: "none",
+        duration: 2000,
+      });
+    }
+    if(!dataForm.intentionIndex){
+      message="请选择意向度"
+      wx.showToast({
+        title: `请选择意向度`,
+        icon: "none",
+        duration: 2000,
+      });
+    }
     let param = {
       name: dataForm.name,
       momBirthday: dataForm.momBirthday,
@@ -180,8 +221,8 @@ Page({
     this.setData({
       date: "",
       momdate: "",
-      intentionIndex: 4,
-      customIndex: 2,
+      intentionIndex: '',
+      customIndex: '',
       activeLabel: 0,
       tel: "",
       source: "",
