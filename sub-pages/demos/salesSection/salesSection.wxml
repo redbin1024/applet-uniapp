@@ -125,10 +125,10 @@
                 </view>
                 <view class="clue_content">
                     <view class="clue_header">
-                        <view class="tabList"
+                        <view 
                             style="color:{{item.id==0?'#3f6fff':item.id==2?'#0BBD71':item.id==3?'#AAAAAA':'#FF6C11'}}"
                             wx:for="{{ tabList }}" wx:key="id" bindtap="onLab" data-id="{{item.id}}"
-                            class="{{item.id==intentLeve?'tab-active tab':'tab'}}">
+                            class="{{item.id==intentLeve?'tab-active tab tabList':'tab tabList'}}">
                             <view>{{item.name}}({{item.number}})</view>
                             <view wx:if="{{item.id==intentLeve}}" class="tab_sl"
                                 style="background:{{item.id==0?'#3f6fff':item.id==2?'#0BBD71':item.id==3?'#AAAAAA':'#FF6C11'}}">
