@@ -14,7 +14,7 @@ Page({
     ],
     roomList: [],
     suitesList: [],
-    paymentAmount:'',
+    paymentAmount: '',
     //个人中心的签约管理不显示
     priceShow: true,
 
@@ -52,8 +52,8 @@ Page({
     });
 
     // if (options.id) {
-      // await this.getDeail({ customerContractId: options.id });
-      
+    // await this.getDeail({ customerContractId: options.id });
+
     // }
     this.getPageList();
   },
@@ -61,7 +61,7 @@ Page({
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
-  onReady() {},
+  onReady() { },
 
   /**
    * 生命周期函数--监听页面显示
@@ -72,7 +72,7 @@ Page({
       capsuleHeight: App.globalData.capsule.height,
       navbarHeight:
         (App.globalData.capsule.top - App.globalData.system.statusBarHeight) *
-          2 +
+        2 +
         App.globalData.capsule.height +
         App.globalData.system.statusBarHeight,
     });
@@ -81,22 +81,22 @@ Page({
   /**
    * 生命周期函数--监听页面隐藏
    */
-  onHide() {},
+  onHide() { },
 
   /**
    * 生命周期函数--监听页面卸载
    */
-  onUnload() {},
+  onUnload() { },
 
   /**
    * 页面相关事件处理函数--监听用户下拉动作
    */
-  onPullDownRefresh() {},
+  onPullDownRefresh() { },
 
   /**
    * 页面上拉触底事件的处理函数
    */
-  onReachBottom() {},
+  onReachBottom() { },
 
   /**
    * 用户点击右上角分享
@@ -106,7 +106,7 @@ Page({
       "detail.suiteIndex": e.detail.value,
     });
   },
-  onShareAppMessage() {},
+  onShareAppMessage() { },
   formSubmit(e) {
     console.log("form发生了submit事件，携带数据为：", e.detail.value);
 
@@ -232,7 +232,7 @@ Page({
       actualPaymentType: id,
     });
   },
-  bindMonChange(e){
+  bindMonChange(e) {
     this.setData({
       "detail.momBirthday": e.detail.value,
     });
@@ -295,7 +295,7 @@ Page({
       .then((res) => {
         if (res.data.code == 200) {
           let data = res.data.data;
-          if (data.length==0) {
+          if (data.length == 0) {
             this.setData({
               suitesList: [{ roomNumber: "暂无数据", roomId: "-1" }],
             });
@@ -310,22 +310,22 @@ Page({
         }
       });
   },
-  inputPrice(e){
-    console.log( e.detail.value, this.data.pageList[this.data.detail.mealId].packagePrice,'---');
+  inputPrice(e) {
+    console.log(e.detail.value, this.data.pageList[this.data.detail.mealId].packagePrice, '---');
     let number1 = parseFloat(e.detail.value)
     let number2 = parseFloat(this.data.pageList[this.data.detail.mealId].packagePrice)
-    if(number1<number2){
+    if (number1 < number2) {
       this.setData({
-        paymentAmount:e.detail.value
+        paymentAmount: e.detail.value
       })
-    }else{
+    } else {
       wx.showToast({
         title: `实收金额不能比套餐价格高`,
         icon: "none",
         duration: 2000,
       });
       this.setData({
-        paymentAmount:''
+        paymentAmount: ''
       })
     }
   },
@@ -341,10 +341,11 @@ Page({
       "detail.roomIndex": e.detail.value,
     });
   },
-  bindDays(e){
-    if (!this.data.detail.serviceStartDate) {
+  bindDays(e) {
+    let data
+    if (!this.data.detail.serviceStartDate && !this.data.detail.serviceEndDate) {
       wx.showToast({
-        title: `请输入服务开始时间`,
+        title: `请输入服务开始或结束时间`,
         icon: "none",
         duration: 2000,
       });
@@ -353,10 +354,29 @@ Page({
       });
       return
     }
-    let end =  this.addDaysToDate(this.data.detail.serviceStartDate, e.detail.value)
-    this.setData({
-      "detail.serviceEndDate": end,
-    });
+    // if (!this.data.detail.serviceStartDate) {
+    //   wx.showToast({
+    //     title: `请输入服务开始时间`,
+    //     icon: "none",
+    //     duration: 2000,
+    //   });
+    //   this.setData({
+    //     "detail.contractDays": '',
+    //   });
+    //   return
+    // }
+    if (this.data.detail.serviceStartDate) {
+      data = this.addDaysToDate(this.data.detail.serviceStartDate, e.detail.value, true)
+      this.setData({
+        "detail.serviceEndDate": data,
+      });
+    } else if (this.data.detail.serviceEndDate) {
+      data = this.addDaysToDate(this.data.detail.serviceEndDate, e.detail.value, false)
+      this.setData({
+        "detail.serviceStartDate": data,
+      });
+    }
+   
   },
   bindEndChange(e) {
     this.setData({
@@ -394,28 +414,33 @@ Page({
     var days = (endDate - startDate) / (1 * 24 * 60 * 60 * 1000);
     return days;
   },
-  addDaysToDate(date, days) {
+  addDaysToDate(date, days, isStart = true) {
     var result = new Date(date); // 复制原始日期
-    result.setDate(result.getDate() +Number(days)); // 添加天数
-    return  this.formatCSTDate(result); // 返回结果日期
-},
+    if (isStart) {
+      result.setDate(result.getDate() + Number(days)); // 添加天数
+    } else {
+      result.setDate(result.getDate() - Number(days)); // 减天数
+    }
 
- formatCSTDate(date) {
-  function padZero(num) {
+    return this.formatCSTDate(result); // 返回结果日期
+  },
+
+  formatCSTDate(date) {
+    function padZero(num) {
       return num < 10 ? '0' + num : num;
-  }
+    }
 
-  var year = date.getFullYear();
-  var month = date.getMonth() + 1;
-  var day = date.getDate();
+    var year = date.getFullYear();
+    var month = date.getMonth() + 1;
+    var day = date.getDate();
 
-  return (
-      year + '-' + 
-      padZero(month) + '-' + 
+    return (
+      year + '-' +
+      padZero(month) + '-' +
       padZero(day)
-  );
-},
- 
+    );
+  },
+
   onPopCancel() {
     this.setData({
       visibility: false,
