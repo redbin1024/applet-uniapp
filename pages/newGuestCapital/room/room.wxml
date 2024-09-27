@@ -117,8 +117,8 @@
 					房型</view>
 				<view class='left_col_item' wx:for="{{occupationRangeList}}" wx:key="index">
 					<view class='tr_th tr_td'>
-						<view class="fh">{{item.roomNumber}}</view>
-						<view class="fm roomTitle">{{item.roomName}}</view>
+						<view class="fh">{{item.roomNumber}}11111111111112</view>
+						<view class="fm roomTitle">{{item.roomName}}3333333333333333</view>
 					</view>
 				</view>
 			</view>
