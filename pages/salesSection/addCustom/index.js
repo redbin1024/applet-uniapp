@@ -11,7 +11,7 @@ Page({
     date: "",
     momdate: "",
     intentionList: ["高意向", "中意向", "低意向"],
-    intentionIndex: '',
+    intentionIndex: "",
     recoverList: [],
     followList: [],
     isMore: true,
@@ -53,7 +53,7 @@ Page({
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
-  onReady() { },
+  onReady() {},
 
   /**
    * 生命周期函数--监听页面显示
@@ -64,7 +64,7 @@ Page({
       capsuleHeight: App.globalData.capsule.height,
       navbarHeight:
         (App.globalData.capsule.top - App.globalData.system.statusBarHeight) *
-        2 +
+          2 +
         App.globalData.capsule.height +
         App.globalData.system.statusBarHeight,
     });
@@ -73,27 +73,27 @@ Page({
   /**
    * 生命周期函数--监听页面隐藏
    */
-  onHide() { },
+  onHide() {},
 
   /**
    * 生命周期函数--监听页面卸载
    */
-  onUnload() { },
+  onUnload() {},
 
   /**
    * 页面相关事件处理函数--监听用户下拉动作
    */
-  onPullDownRefresh() { },
+  onPullDownRefresh() {},
 
   /**
    * 页面上拉触底事件的处理函数
    */
-  onReachBottom() { },
+  onReachBottom() {},
 
   /**
    * 用户点击右上角分享
    */
-  onShareAppMessage() { },
+  onShareAppMessage() {},
   pickerConfirm(e) {
     this.setData({
       pickerHidden: true,
@@ -119,46 +119,39 @@ Page({
       isMore: false,
     });
   },
- 
-  
-  formSubmit: debounce(function(e) {
+
+  formSubmit: debounce(function (e) {
     console.log("form发生了submit事件，携带数据为：", e.detail.value);
     let dataForm = e.detail.value;
-    let message
-    if(!dataForm.name){
-      message="请输入客户姓名"
+    if (!dataForm.name) {
       wx.showToast({
         title: `请输入客户姓名`,
         icon: "none",
         duration: 2000,
       });
     }
-    if(!dataForm.tel|| !dataForm.wechat){
-      message="请输入客户姓名或微信号"
+    if (!dataForm.tel && !dataForm.wechat) {
       wx.showToast({
         title: `请输入客户姓名或微信号`,
         icon: "none",
         duration: 2000,
       });
     }
-    if(!dataForm.source){
-      message="请输入线索来源"
+    if (!dataForm.source) {
       wx.showToast({
         title: `请输入线索来源`,
         icon: "none",
         duration: 2000,
       });
     }
-    if(!dataForm.customIndex){
-      message="请选择是否为有效客户"
+    if (!this.data.customIndex) {
       wx.showToast({
         title: `请选择是否为有效客户`,
         icon: "none",
         duration: 2000,
       });
     }
-    if(!dataForm.intentionIndex){
-      message="请选择意向度"
+    if (!this.data.intentionIndex) {
       wx.showToast({
         title: `请选择意向度`,
         icon: "none",
@@ -185,10 +178,11 @@ Page({
         this.data.customIndex == 0
           ? true
           : this.data.customIndex == 1
-            ? false
-            : "",
+          ? false
+          : "",
     };
-    
+    // console.log(param, "ppppp");
+    // return;
     axios
       .post(api.createCustomerSale, param)
       .then((res) => {
@@ -215,14 +209,14 @@ Page({
       .catch((error) => {
         console.log(error);
       });
-  },500),
+  }, 500),
 
   formReset() {
     this.setData({
       date: "",
       momdate: "",
-      intentionIndex: '',
-      customIndex: '',
+      intentionIndex: "",
+      customIndex: "",
       activeLabel: 0,
       tel: "",
       source: "",
@@ -291,6 +285,6 @@ Page({
           });
         }
       })
-      .catch((error) => { });
+      .catch((error) => {});
   },
 });
