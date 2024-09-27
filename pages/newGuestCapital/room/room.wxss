@@ -621,8 +621,7 @@ page {
   border: 1rpx solid #EBEBEB;
   border-top: 0;
 	border-left: 0;
-	width: 100%;
-
+	width: 200rpx;
 }
  
 .tr_td_row {
@@ -666,11 +665,15 @@ page {
 font-weight: 500;
 font-size: 28rpx;
 color: #333333;
+width: 200rpx;
+white-space: nowrap;      /* 确保文本在一行内显示 */
+overflow: hidden;         /* 超出容器的文本隐藏 */
+text-overflow: ellipsis;
 }
 .fm{
 	color: #777777;
 	font-size: 22rpx;
-	width: 90%;
+	width: 200rpx;
 	white-space: nowrap;      /* 确保文本在一行内显示 */
   overflow: hidden;         /* 超出容器的文本隐藏 */
 	text-overflow: ellipsis;
