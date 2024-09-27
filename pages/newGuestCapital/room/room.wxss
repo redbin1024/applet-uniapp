@@ -427,6 +427,7 @@
 	font-size: 32rpx;
 	font-weight: bold;
 	text-align: center;
+	overflow: hidden;
 }
 
 .roomList6_3{
