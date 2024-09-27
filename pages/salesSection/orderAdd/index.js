@@ -131,7 +131,7 @@ Page({
     axios.post(api.orderEntry, param).then((res) => {
       if (res.data.code == 200) {
         wx.showToast({
-          title: "新增成功",
+          title: "录入成功",
           icon: "success",
           duration: 2000,
         });
