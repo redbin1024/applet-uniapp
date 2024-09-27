@@ -14,7 +14,7 @@ Page({
     ],
     roomList: [],
     suitesList: [],
-    paymentAmount: '',
+    paymentAmount: "",
     //个人中心的签约管理不显示
     priceShow: true,
 
@@ -61,7 +61,7 @@ Page({
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
-  onReady() { },
+  onReady() {},
 
   /**
    * 生命周期函数--监听页面显示
@@ -72,7 +72,7 @@ Page({
       capsuleHeight: App.globalData.capsule.height,
       navbarHeight:
         (App.globalData.capsule.top - App.globalData.system.statusBarHeight) *
-        2 +
+          2 +
         App.globalData.capsule.height +
         App.globalData.system.statusBarHeight,
     });
@@ -81,22 +81,22 @@ Page({
   /**
    * 生命周期函数--监听页面隐藏
    */
-  onHide() { },
+  onHide() {},
 
   /**
    * 生命周期函数--监听页面卸载
    */
-  onUnload() { },
+  onUnload() {},
 
   /**
    * 页面相关事件处理函数--监听用户下拉动作
    */
-  onPullDownRefresh() { },
+  onPullDownRefresh() {},
 
   /**
    * 页面上拉触底事件的处理函数
    */
-  onReachBottom() { },
+  onReachBottom() {},
 
   /**
    * 用户点击右上角分享
@@ -106,7 +106,7 @@ Page({
       "detail.suiteIndex": e.detail.value,
     });
   },
-  onShareAppMessage() { },
+  onShareAppMessage() {},
   formSubmit(e) {
     console.log("form发生了submit事件，携带数据为：", e.detail.value);
 
@@ -311,13 +311,19 @@ Page({
       });
   },
   inputPrice(e) {
-    console.log(e.detail.value, this.data.pageList[this.data.detail.mealId].packagePrice, '---');
-    let number1 = parseFloat(e.detail.value)
-    let number2 = parseFloat(this.data.pageList[this.data.detail.mealId].packagePrice)
+    console.log(
+      e.detail.value,
+      this.data.pageList[this.data.detail.mealId].packagePrice,
+      "---"
+    );
+    let number1 = parseFloat(e.detail.value);
+    let number2 = parseFloat(
+      this.data.pageList[this.data.detail.mealId].packagePrice
+    );
     if (number1 < number2) {
       this.setData({
-        paymentAmount: e.detail.value
-      })
+        paymentAmount: e.detail.value,
+      });
     } else {
       wx.showToast({
         title: `实收金额不能比套餐价格高`,
@@ -325,8 +331,8 @@ Page({
         duration: 2000,
       });
       this.setData({
-        paymentAmount: ''
-      })
+        paymentAmount: "",
+      });
     }
   },
   bindDateChange(e) {
@@ -342,17 +348,20 @@ Page({
     });
   },
   bindDays(e) {
-    let data
-    if (!this.data.detail.serviceStartDate && !this.data.detail.serviceEndDate) {
+    let data;
+    if (
+      !this.data.detail.serviceStartDate &&
+      !this.data.detail.serviceEndDate
+    ) {
       wx.showToast({
         title: `请输入服务开始或结束时间`,
         icon: "none",
         duration: 2000,
       });
       this.setData({
-        "detail.contractDays": '',
+        "detail.contractDays": "",
       });
-      return
+      return;
     }
     // if (!this.data.detail.serviceStartDate) {
     //   wx.showToast({
@@ -366,17 +375,24 @@ Page({
     //   return
     // }
     if (this.data.detail.serviceStartDate) {
-      data = this.addDaysToDate(this.data.detail.serviceStartDate, e.detail.value, true)
+      data = this.addDaysToDate(
+        this.data.detail.serviceStartDate,
+        e.detail.value,
+        true
+      );
       this.setData({
         "detail.serviceEndDate": data,
       });
     } else if (this.data.detail.serviceEndDate) {
-      data = this.addDaysToDate(this.data.detail.serviceEndDate, e.detail.value, false)
+      data = this.addDaysToDate(
+        this.data.detail.serviceEndDate,
+        e.detail.value,
+        false
+      );
       this.setData({
         "detail.serviceStartDate": data,
       });
     }
-   
   },
   bindEndChange(e) {
     this.setData({
@@ -395,6 +411,14 @@ Page({
     this.setData({
       "detail.serviceStartDate": e.detail.value,
     });
+    if (this.data.detail.serviceStartDate !== "") {
+      this.setData({
+        "detail.contractDays": this.getDaysBetween(
+          e.detail.value,
+          this.data.detail.serviceEndDate
+        ),
+      });
+    }
   },
   /**
    * 计算两个日期之间的天数
@@ -406,6 +430,11 @@ Page({
     var startDate = Date.parse(date1);
     var endDate = Date.parse(date2);
     if (startDate > endDate) {
+      wx.showToast({
+        title: `请重新选择，开始日期应小于结束日期`,
+        icon: "none",
+        duration: 2000,
+      });
       return 0;
     }
     if (startDate == endDate) {
@@ -427,18 +456,14 @@ Page({
 
   formatCSTDate(date) {
     function padZero(num) {
-      return num < 10 ? '0' + num : num;
+      return num < 10 ? "0" + num : num;
     }
 
     var year = date.getFullYear();
     var month = date.getMonth() + 1;
     var day = date.getDate();
 
-    return (
-      year + '-' +
-      padZero(month) + '-' +
-      padZero(day)
-    );
+    return year + "-" + padZero(month) + "-" + padZero(day);
   },
 
   onPopCancel() {
