@@ -129,6 +129,7 @@ Page({
         icon: "none",
         duration: 2000,
       });
+      return
     }
     if (!dataForm.tel && !dataForm.wechat) {
       wx.showToast({
@@ -136,6 +137,7 @@ Page({
         icon: "none",
         duration: 2000,
       });
+      return
     }
     if (!dataForm.source) {
       wx.showToast({
@@ -143,6 +145,7 @@ Page({
         icon: "none",
         duration: 2000,
       });
+      return
     }
     if (!this.data.customIndex) {
       wx.showToast({
@@ -150,6 +153,7 @@ Page({
         icon: "none",
         duration: 2000,
       });
+      return
     }
     if (!this.data.intentionIndex) {
       wx.showToast({
@@ -157,6 +161,7 @@ Page({
         icon: "none",
         duration: 2000,
       });
+      return
     }
     let param = {
       name: dataForm.name,
