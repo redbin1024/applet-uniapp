@@ -53,7 +53,7 @@ Page({
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
-  onReady() {},
+  onReady() { },
 
   /**
    * 生命周期函数--监听页面显示
@@ -64,7 +64,7 @@ Page({
       capsuleHeight: App.globalData.capsule.height,
       navbarHeight:
         (App.globalData.capsule.top - App.globalData.system.statusBarHeight) *
-          2 +
+        2 +
         App.globalData.capsule.height +
         App.globalData.system.statusBarHeight,
     });
@@ -73,27 +73,27 @@ Page({
   /**
    * 生命周期函数--监听页面隐藏
    */
-  onHide() {},
+  onHide() { },
 
   /**
    * 生命周期函数--监听页面卸载
    */
-  onUnload() {},
+  onUnload() { },
 
   /**
    * 页面相关事件处理函数--监听用户下拉动作
    */
-  onPullDownRefresh() {},
+  onPullDownRefresh() { },
 
   /**
    * 页面上拉触底事件的处理函数
    */
-  onReachBottom() {},
+  onReachBottom() { },
 
   /**
    * 用户点击右上角分享
    */
-  onShareAppMessage() {},
+  onShareAppMessage() { },
   pickerConfirm(e) {
     this.setData({
       pickerHidden: true,
@@ -183,8 +183,8 @@ Page({
         this.data.customIndex == 0
           ? true
           : this.data.customIndex == 1
-          ? false
-          : "",
+            ? false
+            : "",
     };
     // console.log(param, "ppppp");
     // return;
@@ -198,11 +198,11 @@ Page({
             duration: 2000,
           });
           // this.formReset()
-          setTimeout(() => {
-            wx.navigateBack({
-              delta: 1,
-            });
-          }, 500);
+          // setTimeout(() => {
+          wx.navigateBack({
+            delta: 1,
+          });
+          // }, 500);
         } else {
           wx.showToast({
             title: `${res.data.msg}`,
@@ -290,6 +290,6 @@ Page({
           });
         }
       })
-      .catch((error) => {});
+      .catch((error) => { });
   },
 });
