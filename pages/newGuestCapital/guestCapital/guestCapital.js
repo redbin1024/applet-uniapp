@@ -111,6 +111,7 @@ Page({
         name:'全部'
       },
     ],
+    windowHeight:''
   },
 
   /**
@@ -121,6 +122,9 @@ Page({
     this.getMyReminders()
     this.getuserPage()
     this.getleadStats()
+    this.setData({
+      windowHeight: wx.getSystemInfoSync().windowHeight
+    })
   },
 
   /**
@@ -213,28 +217,28 @@ Page({
     pullDown(){
       this.setData({
         pullDownShow:!this.data.pullDownShow,
-        timeCycle:'month'
+        timeCycle:'month',
       })
     },
     pullDowns(){
       this.setData({
         pullDownShows:!this.data.pullDownShows,
         nickname:'负责人',
-        userId:''
+        userId:'',
       })
     },
     confirm(){//确定
     this.getList()
     this.setData({
       pullDownShow:!this.data.pullDownShow,
-      choiceIndex:-1
+      choiceIndex:-1,
     })
     },
     confirms(){
       this.getList()
       this.setData({
         pullDownShows:!this.data.pullDownShows,
-        choiceIndex:-1
+        choiceIndex:-1,
       })
     },
     getList(){
@@ -367,14 +371,14 @@ data.timeCycle=left.data.timeCycle
     cluEpullDown(){
       this.setData({
         cluEpullDownShow:!this.data.cluEpullDownShow,
-        choicename:'本月'
+        choicename:'本月',
       })
     },
     cluEconfirm(){
       this.getleadStats()
       this.setData({
         cluEpullDownShow:!this.data.cluEpullDownShow,
-        choiceIndex:-1
+        choiceIndex:-1,
       })
     },
     cluEchoice(e){
@@ -388,5 +392,8 @@ data.timeCycle=left.data.timeCycle
         month:month
 
       })
+    },
+    bindPickerChange(e){
+      console.log(e);
     }
 })

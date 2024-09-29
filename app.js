@@ -17,26 +17,36 @@ App({
 	onShow: function () {
 		let token=wx.getStorageSync('token')
 		if(token){
-			axios.get(api.loginDetail).then(res => {
-				if (res.data.code == 200) {
-					let data=res.data.data
-          if(data.roleCode=='BOSS'||data.roleCode=='SALES_MANAGER'){//主管
-              wx.redirectTo({
-                url: '/pages/newGuestCapital/index/index',
-              })
-          }else if(data.roleCode=='SALES'){//销售
-            wx.redirectTo({
-              url: '/pages/salesSection/inlet/index',
-            })
-          }
-				} else {
-					wx.showToast({
-						title: res.data.msg,
-						icon: 'none',
-						duration: 2000//持续的时间
-					})
-				}
-			})
+			// axios.get(api.loginDetail).then(res => {
+			// 	if (res.data.code == 200) {
+			// 		let data=res.data.data
+      //     if(data.roleCode=='BOSS'||data.roleCode=='SALES_MANAGER'){//主管
+      //         wx.redirectTo({
+      //           url: '/pages/newGuestCapital/index/index',
+			// 				})
+			// 				wx.showToast({
+			// 					title: '测试退回1',
+			// 					icon: 'none',
+			// 					duration: 2000//持续的时间
+			// 				})
+      //     }else if(data.roleCode=='SALES'){//销售
+      //       wx.redirectTo({
+      //         url: '/pages/salesSection/inlet/index',
+			// 			})
+			// 			wx.showToast({
+			// 				title: '测试退回2',
+			// 				icon: 'none',
+			// 				duration: 2000//持续的时间
+			// 			})
+      //     }
+			// 	} else {
+			// 		wx.showToast({
+			// 			title: res.data.msg,
+			// 			icon: 'none',
+			// 			duration: 2000//持续的时间
+			// 		})
+			// 	}
+			// })
 		}else{
 			wx.redirectTo({
 				url: '/pages/internalRhyme/internalRhyme',

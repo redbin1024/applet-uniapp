@@ -1,16 +1,16 @@
 <navigation background="{{bgColor}}" title='客资跟踪' isSowArrow="{{true}}"></navigation>
-<view class="main">
+<scroll-view class="main" scroll-y style="height:{{windowHeight}}px">
 	<view class="mains">
-	<view class="content">
+	<view class="content" >
 		 <image src="http://cdn.xiaodingdang1.com/2024/09/02/ca3cf0d10e2b4754a8df696c533bd3e1.png" mode="" style="width: 100%;height: 340rpx;"/>
 		 <view class="inform">
 			 <view class="title">
 				消息通知
 			 </view>
-			 <view class="inform1" bindtap="inform" wx:for="{{getMyReminders}}" wx:key="index" wx:if="{{index<=1}}">
+			 <view class="inform1" bindtap="inform" wx:for="{{getMyReminders}}" wx:key="index" wx:if="{{index<1}}">
 				 <view class="inform1_1">
 					 <view class="{{item.type=='NEW_ACTION'?'inform1_2':'inform1_5'}}">
-						 {{item.type=='NEW_ACTION'?'新操作':item.status=='DELAYED'?'已延期':''}}
+						 {{item.type=='NEW_ACTION'?'新操作':item.type=='DELAYED'?'已延期':''}}
 					 </view>
 					 <view class="inform1_3">
 						{{item.note}}
@@ -129,20 +129,20 @@
 			</view>
 		</view>
 		<view class="informIf1">
-			<view class="informIf">
+			<view class="informIf" bindtap="pullDowns">
 				<view class="informIf_1">
 					筛选:
 				</view>
-				<view class="informIf_2"  bindtap="pullDowns">
+				<view class="informIf_2"  >
 					{{nickname}}
 				</view>
 				<image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
 			</view>
-			<view class="informIf">
+			<view class="informIf" bindtap="pullDown">
 				<view class="informIf_1">
 					筛选:
 				</view>
-				<view class="informIf_2" bindtap="pullDown">
+				<view class="informIf_2" >
 					{{timeCycle=='month'?'本月':'历史'}}
 				</view>
 				<image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
@@ -237,7 +237,7 @@
 		</view>
 	</view>
 </view>
-</view>
+</scroll-view>
 
 
 <view class="popUp" wx:if="{{popUpShow}}" bindtap="popUpShow">
@@ -302,7 +302,7 @@
 	<view class="pull-down1" >
 		<view class="downBtn">
 			<view class="downBtn1" catchtap="pullDown">
-				取消
+				取消1
 			</view>
 			<view class="downBtn2" catchtap="confirm">
 				确定
@@ -312,12 +312,16 @@
 		</view>
 		<view class="listContent">
 		 <view wx:for="{{downList}}" wx:key="index" catchtap="choice" data-timecycle="{{item.timeCycle}}" data-index="{{index}}">
+			<view class="downfgx">
+			</view>
 			 <view class="{{choiceIndex==index?'activeChoice':'downName'}}">
 				 {{item.name}}
 			 </view>
-			 <view class="downfgx">
-			 </view>
 		 </view>
+		 <view class="downfgx">
+		</view>
+		<view class="kb">
+		</view>
 		 </view>
 	</view>
 </view>
@@ -341,6 +345,10 @@
 			 <view class="downfgx">
 			 </view>
 		 </view>
+		 <view class="downfgx">
+		</view>
+		 <view class="kb">
+		</view>
 		</view>
 	</view>
 </view>
@@ -359,6 +367,8 @@
 		<view class="downfgx">
 		</view>
 		<view class="listContent">
+			<view class="downfgx">
+			</view>
 		 <view wx:for="{{cloeList}}" wx:key="index" catchtap="cluEchoice" data-index="{{index}}" data-choicename="{{item.name}}" data-month="{{item.month}}">
 			 <view class="{{choiceIndex==index?'activeChoice':'downName'}}">
 				 {{item.name}}
@@ -366,6 +376,10 @@
 			 <view class="downfgx">
 			 </view>
 		 </view>
+		 <view class="downfgx">
+		</view>
+		 <view class="kb">
+		</view>
 		</view>
 	</view>
 </view>

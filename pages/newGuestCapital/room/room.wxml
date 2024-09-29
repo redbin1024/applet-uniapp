@@ -1,4 +1,4 @@
-<view class="main">
+<scroll-view class="main" scroll-y style="height:{{windowHeight}}px">
 	<view class="headTab">
 		<view wx:for="{{tabList}}" wx:key="index" bindtap="tab" data-index="{{index}}"
 			class="{{tabIndex==index?'tabActive':'tab'}}">
@@ -287,8 +287,8 @@
 				</view>
 			</view>
 		</view>
-	</view>
 </view>
+</scroll-view>
 
 <view class="popUp" wx:if="{{popUpShow}}" bindtap="room">
 	<view class="popUpContent">
@@ -388,6 +388,8 @@
 		<view class="downfgx">
 		</view>
 		<view class="listContent">
+			<view class="downfgx">
+			</view>
 			<view wx:for="{{houseTypeList}}" wx:key="index" catchtap="cluEchoice" data-index="{{index}}"
 				data-choicename="{{item.roomName}}" data-suiteid="{{item.suiteId}}">
 				<view class="{{choiceIndex==index?'activeChoice':'downName'}}">
@@ -395,6 +397,8 @@
 				</view>
 				<view class="downfgx">
 				</view>
+			</view>
+			<view class="kb">
 			</view>
 		</view>
 	</view>

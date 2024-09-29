@@ -6,6 +6,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    rool:false,
     roomXX:'',
     dateWidth:'',
     datess:[],
@@ -76,7 +77,8 @@ Page({
     timeHeigh2:0,
     timeHeigh3:0,
     dataLength:'',
-    dateKs:''
+    dateKs:'',
+    windowHeight:''
     
   },
 
@@ -84,6 +86,9 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    this.setData({
+      windowHeight: wx.getSystemInfoSync().windowHeight
+    })
     if (options.tab) {
       this.setData({
         tabIndex: 0,
@@ -189,6 +194,7 @@ let datess=this.getOccupationStyless(lastMonth,lastMonths)
   choice() {
     this.setData({
       cluEpullDownShow: !this.data.cluEpullDownShow,
+      rool:!this.data.rool
     });
   },
   cluEchoice(e) {
@@ -205,12 +211,14 @@ let datess=this.getOccupationStyless(lastMonth,lastMonths)
     this.setData({
       cluEpullDownShow: !this.data.cluEpullDownShow,
       typeName: "全部",
-      suiteId:''
+      suiteId:'',
+      rool:!this.data.rool
     });
   },
   cluEconfirm() {
     this.setData({
       cluEpullDownShow: !this.data.cluEpullDownShow,
+      rool:!this.data.rool
     });
   },
   inquire() {

@@ -194,7 +194,7 @@
 		 <image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
 	 </view>
 	</view>
-	<view class="container">
+	<view class="container" bindtap="IntentionRatio">
 		<ec-canvas id="mychart-dom-bar" canvas-id="mychart-bar" ec="{{ ec }}"></ec-canvas>
 	</view>
 </view>

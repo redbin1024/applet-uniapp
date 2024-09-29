@@ -317,5 +317,10 @@ Page({
     this.setData({
       unfoldShow:!this.data.unfoldShow
     })
+  },
+  IntentionRatio(){//意向占比
+    wx.navigateTo({
+      url: '/sub-pages/demos/IntentionRatio/IntentionRatio',
+    })
   }
 })

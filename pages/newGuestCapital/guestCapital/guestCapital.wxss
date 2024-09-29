@@ -5,7 +5,7 @@
 	background: -o-linear-gradient(top, #C6D8FA 10%, #F3F3F4 100%);
 	background: -ms-linear-gradient(top, #C6D8FA 10%, #F3F3F4 100%); */
 	background: #f8f9f9;
-	padding-bottom: 40rpx;
+
 }
 
 .mains {
@@ -40,6 +40,7 @@
 .inform1_1 {
 	display: flex;
 	align-items: center;
+	width: 70%;
 }
 
 .inform1_2 {
@@ -78,6 +79,7 @@
 .inform1_4 {
 	color: #AAAAAA;
 	font-size: 28rpx;
+	width: 30%;
 }
 
 .inform2 {
@@ -132,6 +134,7 @@
 .contentTab {
 	display: flex;
 	align-items: center;
+	justify-content: space-between;
 	padding: 24rpx 20rpx;
 	margin-top: 20rpx;
 }
@@ -492,9 +495,10 @@
 	position: fixed;
 	left: 0;
 	top: 0;
-	width: 100%;
-	height: 100%;
+	right: 0;
+	bottom: 0;
 	background: rgba(0, 0, 0, .5);
+	z-index: 999;
 }
 .pull-down1{
 	position: absolute;
@@ -502,6 +506,8 @@
 	height: 600rpx;
 	background: #fff;
 	bottom: 0;
+	overflow-y: auto;
+
 }
 .downName{
 	text-align: center;
@@ -518,8 +524,12 @@
 	background: #EBEBEB;
 }
 .downBtn{
+	position: fixed;
 	display: flex;
 	justify-content: space-between;
+	width: 100%;
+	height: 80rpx;
+	background-color: #fff;
 }
 .downBtn1{
 	padding: 15rpx 40rpx;
@@ -533,5 +543,9 @@
 }
 .listContent{
 	height: 500rpx;
-	overflow-y: auto;
+	margin-top: 80rpx;
+}
+.kb{
+	width: 100%;
+	height: 100rpx;
 }

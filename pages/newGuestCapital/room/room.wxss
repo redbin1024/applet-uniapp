@@ -1,12 +1,13 @@
 .main{
 	background: #F8F9F9;
-	padding-bottom: 40rpx;
+	z-index: 9;
 }
 .headTab{
 	padding:18rpx 0;
 	background: #ffffff;
 	display: flex;
 	justify-content: space-around;
+	width: 100%;
 }
 .tabActive{
 	color: #3F6FFF;
@@ -519,9 +520,10 @@
 	position: fixed;
 	left: 0;
 	top: 0;
-	width: 100%;
-	height: 100%;
+	right: 0;
+	bottom: 0;
 	background: rgba(0, 0, 0, .5);
+	z-index: 999;
 }
 .pull-down1{
 	position: absolute;
@@ -547,6 +549,9 @@
 .downBtn{
 	display: flex;
 	justify-content: space-between;
+	position: fixed;
+	height: 80rpx;
+	width: 100%;
 }
 .downBtn1{
 	padding: 15rpx 40rpx;
@@ -659,6 +664,9 @@ page {
 	color: #000000;
 	font-size: 28rpx;
 	font-weight: bold;
+	border-right: black solid 1rpx;
+	height: 64rpx;
+	line-height: 64rpx;
 }
 .fh{
 	font-family: PingFang SC, PingFang SC;
@@ -822,6 +830,7 @@ text-overflow: ellipsis;
 .listContent{
 	height: 500rpx;
 	overflow-y: auto;
+	margin-top: 80rpx;
 }
 .roomTitle{
 	font-family: PingFang SC, PingFang SC;
@@ -831,4 +840,8 @@ color: #777777;
 }
 .td_class{
 	padding: 12rpx 16rpx;
+}
+.kb{
+	width: 100%;
+	height: 80rpx;
 }

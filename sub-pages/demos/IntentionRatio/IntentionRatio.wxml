@@ -1,0 +1,18 @@
+<view>
+	<view class="inform">
+		<view class="inform2">
+		 <view class="title">
+			意向占比
+		 </view>
+		 <view class="inform2_1">
+			 <view class="inform2_2">
+				 本月
+			 </view>
+			 <image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
+		 </view>
+		</view>
+		<view class="container" bindtap="IntentionRatio">
+			<ec-canvas id="mychart-dom-bar" canvas-id="mychart-bar" ec="{{ ec }}"></ec-canvas>
+		</view>
+	</view>
+</view>
