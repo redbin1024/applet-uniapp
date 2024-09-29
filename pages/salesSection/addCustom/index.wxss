@@ -181,3 +181,6 @@ textarea {
 	width: 18rpx;
 	margin-top: -54rpx;
 }
+input{
+	width: 100%;
+}
