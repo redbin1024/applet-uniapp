@@ -581,7 +581,8 @@ ec-canvas {
 	width: 100%;
 	height: 600rpx;
 	background: #fff;
-	bottom: 0;
+  bottom: 0;
+  overflow-y: auto;
 }
 .downName{
 	text-align: center;
@@ -599,7 +600,11 @@ ec-canvas {
 }
 .downBtn{
 	display: flex;
-	justify-content: space-between;
+  justify-content: space-between;
+  position: fixed;
+    width: 100%;
+    height: 80rpx;
+    background-color: #fff;
 }
 .downBtn1{
 	padding: 15rpx 40rpx;

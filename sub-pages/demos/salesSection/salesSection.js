@@ -47,6 +47,8 @@ Page({
     // ec: {
     //   onInit: combo,
     // },
+
+    month: "",
     choicename: "本月",
     cluEpullDownShow: false,
     bgColor: "",
@@ -59,10 +61,61 @@ Page({
     ],
     cloeList: [
       {
+        month: -1,
         name: "本月",
       },
       {
+        month: -2,
         name: "历史",
+      },
+      {
+        month: 0,
+        name: "1月",
+      },
+      {
+        month: 1,
+        name: "2月",
+      },
+      {
+        month: 2,
+        name: "3月",
+      },
+      {
+        month: 3,
+        name: "4月",
+      },
+      {
+        month: 4,
+        name: "5月",
+      },
+      {
+        month: 5,
+        name: "6月",
+      },
+      {
+        month: 6,
+        name: "7月",
+      },
+      {
+        month: 7,
+        name: "8月",
+      },
+      {
+        month: 8,
+        name: "9月",
+      },
+
+      {
+        month: 9,
+        name: "10月",
+      },
+      {
+        month: 10,
+        name: "11月",
+      },
+      {
+        month: 11,
+        name: "12月",
       },
     ],
     moonIndex: 0,
@@ -105,14 +158,12 @@ Page({
         id: 7,
       },
     ],
-    tipsList: [
-    ],
+    tipsList: [],
     // sortIcon:
     //   "http://cdn.xiaodingdang1.com/2024/09/03/d6015f8d760644129eb2ef90270e0177.png", //升序
     //   sortIcon:true,
     types: "",
-    clueList: [
-    ],
+    clueList: [],
     remindList: ["全部", "已开启", "未开启"],
     remindIndex: 0,
     tabList: [
@@ -224,9 +275,18 @@ Page({
   getleadStats() {
     //客户线索统计
     let left = this;
-    let data = {
-      queryPeriod: left.data.queryPeriod,
-    };
+    console.log(this.data.month);
+    let data = {};
+    if (left.data.month == -1) {
+      data.queryPeriod = 0;
+    }
+    if (left.data.month == -2) {
+      data.queryPeriod = 1;
+    }
+    if (left.data.month != -2 && left.data.month != -1) {
+      data.queryPeriod = 1;
+      data.month = left.data.month;
+    }
     axios.get(api.leadStats, data).then((res) => {
       if (res.data.code == 200) {
         left.setData({
@@ -271,10 +331,12 @@ Page({
   cluEchoice(e) {
     const queryPeriod = e.currentTarget.dataset.index;
     const choicename = e.currentTarget.dataset.choicename;
+    const month = e.currentTarget.dataset.month;
     this.setData({
       queryPeriod: queryPeriod,
       choiceIndex: queryPeriod,
       choicename: choicename,
+      month: month,
     });
   },
   onJump(e) {

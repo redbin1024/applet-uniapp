@@ -28,20 +28,22 @@
                         <!-- <ec-canvas force-use-old-canvas="false" id="mychart-dom-bar" canvas-id="mychart-bar"
                             ec="{{ ec }}"></ec-canvas> -->
                         <!-- </view> -->
-                       
-                            <view class="inform2">
-                               <view class="problemtitle">
-                                   线索数据
-                               </view>
-                               <view class="inform2_1" bindtap="cluEpullDown">
-                                   <view class="inform2_2">
-                                       {{choicename}}
-                                   </view>
-                                   <image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
-                               </view>
+
+                        <view class="inform2">
+                            <view class="problemtitle">
+                                线索数据
                             </view>
-                            <view class="inform2_3">
-                                <!-- <view class="inform2_4">
+                            <view class="inform2_1" bindtap="cluEpullDown">
+                                <view class="inform2_2">
+                                    {{choicename}}
+                                </view>
+                                <image
+                                    src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png"
+                                    mode="" style="width: 20rpx;height: 13rpx;" />
+                            </view>
+                        </view>
+                        <view class="inform2_3">
+                            <!-- <view class="inform2_4">
                                     <view class="inform2_5">
                                         投放
                                     </view>
@@ -52,29 +54,33 @@
                                         <image src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png" mode="" style="width: 6rpx;height: 13rpx;"/>
                                     </view>
                                 </view> -->
-                                <view class="inform2_4">
-                                   <view class="inform2_5">
-                                       毛客
-                                   </view>
-                                   <view class="inform2_6">
-                                       <view class="inform2_7">
-                                           {{leadStats.leads}}
-                                       </view>
-                                       <image src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png" mode="" style="width: 6rpx;height: 13rpx;"/>
-                                   </view>
-                               </view>
-                               <view class="inform2_4">
-                                   <view class="inform2_5">
-                                       有效
-                                   </view>
-                                   <view class="inform2_6">
-                                       <view class="inform2_7">
-                                           {{leadStats.validLeads}}
-                                       </view>
-                                       <image src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png" mode="" style="width: 6rpx;height: 13rpx;"/>
-                                   </view>
-                               </view>
-                               <view class="inform2_4">
+                            <view class="inform2_4">
+                                <view class="inform2_5">
+                                    毛客
+                                </view>
+                                <view class="inform2_6">
+                                    <view class="inform2_7">
+                                        {{leadStats.leads}}
+                                    </view>
+                                    <image
+                                        src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png"
+                                        mode="" style="width: 6rpx;height: 13rpx;" />
+                                </view>
+                            </view>
+                            <view class="inform2_4">
+                                <view class="inform2_5">
+                                    有效
+                                </view>
+                                <view class="inform2_6">
+                                    <view class="inform2_7">
+                                        {{leadStats.validLeads}}
+                                    </view>
+                                    <image
+                                        src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png"
+                                        mode="" style="width: 6rpx;height: 13rpx;" />
+                                </view>
+                            </view>
+                            <view class="inform2_4">
                                 <view class="inform2_5">
                                     到店
                                 </view>
@@ -82,35 +88,41 @@
                                     <view class="inform2_7">
                                         {{leadStats.arrivals}}
                                     </view>
-                                    <image src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png" mode="" style="width: 6rpx;height: 13rpx;"/>
+                                    <image
+                                        src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png"
+                                        mode="" style="width: 6rpx;height: 13rpx;" />
                                 </view>
                             </view>
-                            </view>
-                            <view class="inform2_3">
-                            
-                               <view class="inform2_4">
+                        </view>
+                        <view class="inform2_3">
+
+                            <view class="inform2_4">
                                 <view class="inform2_5">
-                                   成交
+                                    成交
                                 </view>
                                 <view class="inform2_6">
                                     <view class="inform2_7">
-                                       {{leadStats.deals}}
+                                        {{leadStats.deals}}
                                     </view>
-                                    <image src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png" mode="" style="width: 6rpx;height: 13rpx;"/>
+                                    <image
+                                        src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png"
+                                        mode="" style="width: 6rpx;height: 13rpx;" />
                                 </view>
                             </view>
                             <view class="inform2_4">
                                 <view class="inform2_5">
-                                   金额
+                                    金额
                                 </view>
                                 <view class="inform2_6">
                                     <view class="inform2_7">
-                                       {{leadStats.amount}}
+                                        {{leadStats.amount}}
                                     </view>
-                                    <image src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png" mode="" style="width: 6rpx;height: 13rpx;"/>
+                                    <image
+                                        src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png"
+                                        mode="" style="width: 6rpx;height: 13rpx;" />
                                 </view>
                             </view>
-                           </view>
+                        </view>
 
                     </view>
                 </view>
@@ -125,8 +137,7 @@
                 </view>
                 <view class="clue_content">
                     <view class="clue_header">
-                        <view 
-                            style="color:{{item.id==0?'#3f6fff':item.id==2?'#0BBD71':item.id==3?'#AAAAAA':'#FF6C11'}}"
+                        <view style="color:{{item.id==0?'#3f6fff':item.id==2?'#0BBD71':item.id==3?'#AAAAAA':'#FF6C11'}}"
                             wx:for="{{ tabList }}" wx:key="id" bindtap="onLab" data-id="{{item.id}}"
                             class="{{item.id==intentLeve?'tab-active tab tabList':'tab tabList'}}">
                             <view>{{item.name}}({{item.number}})</view>
@@ -276,7 +287,7 @@
         </view>
     </c-fab>
     <view class="pull-down" wx:if="{{cluEpullDownShow}}" bindtap="cluEpullDown">
-        <view class="pull-down1" >
+        <view class="pull-down1">
             <view class="downBtn">
                 <view class="downBtn1" catchtap="cluEpullDown">
                     取消
@@ -285,15 +296,17 @@
                     确定
                 </view>
             </view>
-            <view class="downfgx">
+            <view class="downfgx" style="margin-bottom: 80rpx;">
             </view>
-             <view wx:for="{{cloeList}}" wx:key="index" catchtap="cluEchoice" data-index="{{index}}" data-choicename="{{item.name}}">
-                 <view class="{{choiceIndex==index?'activeChoice':'downName'}}">
-                     {{item.name}}
-                 </view>
-                 <view class="downfgx">
-                 </view>
-             </view>
+            <view wx:for="{{cloeList}}" wx:key="index" catchtap="cluEchoice" data-index="{{index}}"
+                data-choicename="{{item.name}}" data-month="{{item.month}}">
+                <view class="{{choiceIndex==index?'activeChoice':'downName'}}">
+                    {{item.name}}
+                </view>
+                <view class="downfgx" >
+                </view>
+            </view>
+            <view style="margin-bottom: 80rpx;"></view>
         </view>
     </view>
 </view>

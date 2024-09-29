@@ -1,5 +1,5 @@
 <navigation background="{{'#fff'}}" title='新增客户' isSowArrow="{{true}}"></navigation>
-<view class="main" style="position: {{isMore?'fixed':''}};margin-top:{{navbarHeight}}px">
+<view class="main" style="margin-top:{{navbarHeight}}px">
     <form bindsubmit="formSubmit" catchreset="formReset">
         <view class="form_group">
           
@@ -177,10 +177,10 @@
             </view>
 
         </view> -->
-        <view class="moreMessage" wx:if="{{isMore}}" bindtap="onClickMore">
+        <!-- <view class="moreMessage" wx:if="{{isMore}}" bindtap="onClickMore">
             <p>填写更多信息</p>
             <image src="http://cdn.xiaodingdang1.com/2024/09/10/9cf1856d7e6d4a729e06cec9bebd7050.png"></image>
-        </view>
+        </view> -->
         <view class="btn-area">
             <button class="btn_class" formType="submit">确定</button>
         </view>

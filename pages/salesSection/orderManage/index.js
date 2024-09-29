@@ -60,6 +60,11 @@ Page({
         App.globalData.system.statusBarHeight,
     });
   },
+  onCloseInput() {
+    this.setData({
+      amount: "",
+    });
+  },
   bindinput(e) {
     this.setData({
       amount: e.detail.value,
