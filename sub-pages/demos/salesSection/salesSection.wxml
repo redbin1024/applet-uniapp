@@ -296,7 +296,7 @@
                     确定
                 </view>
             </view>
-            <view class="downfgx" style="margin-bottom: 80rpx;">
+            <view class="downfgx" style="margin-top: 80rpx;">
             </view>
             <view wx:for="{{cloeList}}" wx:key="index" catchtap="cluEchoice" data-index="{{index}}"
                 data-choicename="{{item.name}}" data-month="{{item.month}}">
