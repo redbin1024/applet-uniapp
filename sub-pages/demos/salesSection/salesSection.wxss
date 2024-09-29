@@ -611,12 +611,14 @@ ec-canvas {
 .downBtn1{
 	padding: 15rpx 40rpx;
 	color: #a5a2a2;
-	font-size: 32rpx;
+  font-size: 32rpx;
+  line-height: 66rpx;
 }
 .downBtn2{
 	padding: 15rpx 40rpx;
 	color: #3F6FFF;
-	font-size: 32rpx;
+  font-size: 32rpx;
+  line-height: 66rpx
 }
 .inform {
 	background: #ffffff;
