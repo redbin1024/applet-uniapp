@@ -26,7 +26,7 @@
 				<view class="title">
 					线索数据
 				</view>
-				<view class="inform2_1" bindtap="cluEpullDown">
+				<view class="inform2_1" bindtap="cluEpullDown1">
 					<view class="inform2_2">
 						{{choicename}}
 					</view>
@@ -129,7 +129,7 @@
 			</view>
 		</view>
 		<view class="informIf1">
-			<view class="informIf" bindtap="pullDowns">
+			<view class="informIf" bindtap="pullDowns1">
 				<view class="informIf_1">
 					筛选:
 				</view>
@@ -138,7 +138,7 @@
 				</view>
 				<image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
 			</view>
-			<view class="informIf" bindtap="pullDown">
+			<view class="informIf" bindtap="pullDown1">
 				<view class="informIf_1">
 					筛选:
 				</view>

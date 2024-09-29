@@ -122,9 +122,6 @@ Page({
     this.getMyReminders()
     this.getuserPage()
     this.getleadStats()
-    this.setData({
-      windowHeight: wx.getSystemInfoSync().windowHeight
-    })
   },
 
   /**
@@ -218,6 +215,14 @@ Page({
       this.setData({
         pullDownShow:!this.data.pullDownShow,
         timeCycle:'month',
+        windowHeight:''
+      })
+    },
+    pullDown1(){
+      this.setData({
+        pullDownShow:!this.data.pullDownShow,
+        timeCycle:'month',
+        windowHeight: wx.getSystemInfoSync().windowHeight
       })
     },
     pullDowns(){
@@ -225,6 +230,15 @@ Page({
         pullDownShows:!this.data.pullDownShows,
         nickname:'负责人',
         userId:'',
+        windowHeight: ''
+      })
+    },
+    pullDowns1(){
+      this.setData({
+        pullDownShows:!this.data.pullDownShows,
+        nickname:'负责人',
+        userId:'',
+        windowHeight: wx.getSystemInfoSync().windowHeight
       })
     },
     confirm(){//确定
@@ -232,6 +246,7 @@ Page({
     this.setData({
       pullDownShow:!this.data.pullDownShow,
       choiceIndex:-1,
+      windowHeight:''
     })
     },
     confirms(){
@@ -239,6 +254,7 @@ Page({
       this.setData({
         pullDownShows:!this.data.pullDownShows,
         choiceIndex:-1,
+        windowHeight:''
       })
     },
     getList(){
@@ -372,6 +388,14 @@ data.timeCycle=left.data.timeCycle
       this.setData({
         cluEpullDownShow:!this.data.cluEpullDownShow,
         choicename:'本月',
+        windowHeight:''
+      })
+    },
+    cluEpullDown1(){
+      this.setData({
+        cluEpullDownShow:!this.data.cluEpullDownShow,
+        choicename:'本月',
+        windowHeight: wx.getSystemInfoSync().windowHeight
       })
     },
     cluEconfirm(){
@@ -379,6 +403,7 @@ data.timeCycle=left.data.timeCycle
       this.setData({
         cluEpullDownShow:!this.data.cluEpullDownShow,
         choiceIndex:-1,
+        windowHeight:''
       })
     },
     cluEchoice(e){
