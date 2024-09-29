@@ -314,6 +314,20 @@
 	color: #1456F0;
 	font-size: 24rpx;
 }
+.list1_8{
+	padding: 8rpx 18rpx;
+	background: #dac0b1;
+	border-radius: 6rpx;
+	color: #FF6C11;
+	font-size: 24rpx;
+}
+.list1_9{
+	padding: 8rpx 18rpx;
+	background: #a3c7b7;
+	border-radius: 6rpx;
+	color: #0BBD71;
+	font-size: 24rpx;	
+}
 
 .list2 {
 	background: #F8F9FA;
