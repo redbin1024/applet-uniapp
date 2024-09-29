@@ -583,6 +583,7 @@ ec-canvas {
 	background: #fff;
   bottom: 0;
   overflow-y: auto;
+  /* padding-top: -5rpx; */
 }
 .downName{
 	text-align: center;
@@ -602,6 +603,7 @@ ec-canvas {
 	display: flex;
   justify-content: space-between;
   position: fixed;
+  margin-top: -10rpx;
     width: 100%;
     height: 80rpx;
     background-color: #fff;
