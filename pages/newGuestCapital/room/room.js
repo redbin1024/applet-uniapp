@@ -6,6 +6,8 @@ Page({
    * 页面的初始数据
    */
   data: {
+    year:'',
+    month:0,
     rool:false,
     roomXX:'',
     dateWidth:'',
@@ -86,6 +88,7 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+   this.getDate()
     this.setData({
       windowHeight: wx.getSystemInfoSync().windowHeight
     })
@@ -280,6 +283,10 @@ let datess=this.getOccupationStyless(lastMonth,lastMonths)
     data.year=date[0]
     data.month=date[1]-1
   }
+  if(left.data.date3=='请选择时间'){
+    data.month=left.data.month-1
+    data.year=left.data.year
+  }
   if(left.data.suiteId){
     data.suitesId=left.data.suiteId
   }
@@ -326,7 +333,6 @@ let datess=this.getOccupationStyless(lastMonth,lastMonths)
         let sss=this.getOccupationStyle(listData[i].occupations[j])
         listData[i].occupations[j].distance=sss.width
         listData[i].occupations[j].marginLeft=sss.marginLeft
-        console.log(sss);
        }
      }
      left.setData({
@@ -423,5 +429,51 @@ getOccupationStyle(occupation) {
     }else{
       return false;
     }
+  },
+  getDate(){
+    // 获取当前时间
+const now = new Date();
+// 格式化时间为YYYY-MM-DD HH:mm:ss
+const year = now.getFullYear();
+const month = (now.getMonth() + 1).toString().padStart(2, '0');
+const months = (now.getMonth() + 1).toString().padStart(1, '0');
+const formattedTime = `${year}-${month}`;
+this.setData({
+  // date3:formattedTime,
+  month:months,
+  year:year
+})
+  },
+  rightArrows(){
+    let month=Number(this.data.month) 
+    let date=this.data.date3
+    let year=date.substring(0,4)
+    let months=Number(date.substring(5,8)) 
+    if (this.data.month<12) {
+      let dates= `${year}-${months +1}`;
+    this.setData({
+      month:month +1,
+      date3:'请选择时间'
+      // date3:dates,
+      // currentDate:dates
+    })
+    this.checkinStatus()
+  }
+  },
+  leftArrows(){
+    let month=this.data.month - 1;
+    let date=this.data.date3
+    let year=date.substring(0,4)
+    let months=Number(date.substring(5,8)) 
+    if (this.data.month>1) {
+      let dates= `${year}-${months -1}`;
+      this.setData({
+        month:month,
+        date3:'请选择时间'
+        // date3:dates,
+        // currentDate:dates
+      })
+    }
+    this.checkinStatus()
   }
 });

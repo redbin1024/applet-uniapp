@@ -316,14 +316,14 @@
 }
 .list1_8{
 	padding: 8rpx 18rpx;
-	background: #dac0b1;
+	background: #FFF0E7;
 	border-radius: 6rpx;
 	color: #FF6C11;
 	font-size: 24rpx;
 }
 .list1_9{
 	padding: 8rpx 18rpx;
-	background: #a3c7b7;
+	background: #E7F8F1;
 	border-radius: 6rpx;
 	color: #0BBD71;
 	font-size: 24rpx;	
