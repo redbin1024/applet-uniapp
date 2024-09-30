@@ -50,3 +50,6 @@ margin-bottom: 20rpx;
 	font-weight: bold;
 	text-align: center;
 }
+.no-height{
+	width: 100%; /* 或者你需要的宽度 */
+}

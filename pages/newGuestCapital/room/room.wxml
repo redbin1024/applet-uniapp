@@ -20,7 +20,7 @@
 				<view class="date3">
 					--
 				</view>
-				<picker mode="date" value="{{date2}}" bindchange="bindDateChanges" class="date2">
+				<picker mode="date"  fields="month" value="{{date2}}" bindchange="bindDateChanges" class="date2">
 					<view class="picker">
 						{{date2}}
 					</view>

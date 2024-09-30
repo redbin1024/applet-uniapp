@@ -307,7 +307,7 @@ let datess=this.getOccupationStyless(lastMonth,lastMonths)
        icon: 'none',
        duration: 2000//持续的时间
      })
-   }
+   } 
 })
  },
  occupationRange(){
