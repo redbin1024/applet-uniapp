@@ -1,8 +1,8 @@
 {
   "pages": [
+    "pages/internalRhyme/internalRhyme",
     "pages/newGuestCapital/index/index",
     "pages/newGuestCapital/indexs/indexs",
-    "pages/internalRhyme/internalRhyme",
     "packageA/pages/index/index",
     "pages/index/index",
     "pages/logs/logs",

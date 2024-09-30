@@ -1,3 +1,4 @@
+<view style="{{rool?'position: fixed;width: 100%;':''}}">
 <scroll-view class="main" scroll-y style="height:{{windowHeight}}px">
 	<view class="headTab">
 		<view wx:for="{{tabList}}" wx:key="index" bindtap="tab" data-index="{{index}}"
@@ -289,7 +290,7 @@
 		</view>
 </view>
 </scroll-view>
-
+</view>
 <view class="popUp" wx:if="{{popUpShow}}" bindtap="room">
 	<view class="popUpContent">
 		<view class="popTitle">

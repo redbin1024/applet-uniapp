@@ -1,4 +1,5 @@
 <navigation background="{{bgColor}}" title='客资跟踪' isSowArrow="{{true}}"></navigation>
+<view style="{{rool?'position: fixed;width: 100%;':''}}">
 <scroll-view class="main" scroll-y style="height:{{windowHeight}}px">
 	<view class="mains">
 	<view class="content" >
@@ -238,7 +239,7 @@
 	</view>
 </view>
 </scroll-view>
-
+</view>
 
 <view class="popUp" wx:if="{{popUpShow}}" bindtap="popUpShow">
 	<view class="popUpContent">
@@ -302,7 +303,7 @@
 	<view class="pull-down1" >
 		<view class="downBtn">
 			<view class="downBtn1" catchtap="pullDown">
-				取消1
+				取消
 			</view>
 			<view class="downBtn2" catchtap="confirm">
 				确定

@@ -7,6 +7,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    rool:false,
     principal:'',
     choicename:'本月',
     month:'',
@@ -215,14 +216,16 @@ Page({
       this.setData({
         pullDownShow:!this.data.pullDownShow,
         timeCycle:'month',
-        windowHeight:''
+        windowHeight:'',
+        rool:!this.data.rool
       })
     },
     pullDown1(){
       this.setData({
         pullDownShow:!this.data.pullDownShow,
         timeCycle:'month',
-        windowHeight: wx.getSystemInfoSync().windowHeight
+        windowHeight: wx.getSystemInfoSync().windowHeight,
+        rool:!this.data.rool
       })
     },
     pullDowns(){
@@ -230,7 +233,8 @@ Page({
         pullDownShows:!this.data.pullDownShows,
         nickname:'负责人',
         userId:'',
-        windowHeight: ''
+        windowHeight: '',
+        rool:!this.data.rool
       })
     },
     pullDowns1(){
@@ -238,7 +242,8 @@ Page({
         pullDownShows:!this.data.pullDownShows,
         nickname:'负责人',
         userId:'',
-        windowHeight: wx.getSystemInfoSync().windowHeight
+        windowHeight: wx.getSystemInfoSync().windowHeight,
+        rool:!this.data.rool
       })
     },
     confirm(){//确定
@@ -246,7 +251,8 @@ Page({
     this.setData({
       pullDownShow:!this.data.pullDownShow,
       choiceIndex:-1,
-      windowHeight:''
+      windowHeight:'',
+      rool:!this.data.rool
     })
     },
     confirms(){
@@ -254,7 +260,8 @@ Page({
       this.setData({
         pullDownShows:!this.data.pullDownShows,
         choiceIndex:-1,
-        windowHeight:''
+        windowHeight:'',
+        rool:!this.data.rool
       })
     },
     getList(){
@@ -388,14 +395,16 @@ data.timeCycle=left.data.timeCycle
       this.setData({
         cluEpullDownShow:!this.data.cluEpullDownShow,
         choicename:'本月',
-        windowHeight:''
+        windowHeight:'',
+        rool:!this.data.rool
       })
     },
     cluEpullDown1(){
       this.setData({
         cluEpullDownShow:!this.data.cluEpullDownShow,
         choicename:'本月',
-        windowHeight: wx.getSystemInfoSync().windowHeight
+        windowHeight: wx.getSystemInfoSync().windowHeight,
+        rool:!this.data.rool
       })
     },
     cluEconfirm(){
@@ -403,7 +412,8 @@ data.timeCycle=left.data.timeCycle
       this.setData({
         cluEpullDownShow:!this.data.cluEpullDownShow,
         choiceIndex:-1,
-        windowHeight:''
+        windowHeight:'',
+        rool:!this.data.rool
       })
     },
     cluEchoice(e){
