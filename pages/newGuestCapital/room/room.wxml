@@ -12,7 +12,7 @@
 				选择时间
 			</view>
 			<view class="inquire_2">
-				<picker mode="date" value="{{date1}}" bindchange="bindDateChange" class="date1">
+				<picker mode="date" fields="month" value="{{date1}}" bindchange="bindDateChange" class="date1">
 					<view class="picker">
 						{{date1}}
 					</view>
@@ -180,7 +180,7 @@
 								{{date3}}
 							</view>
 						</picker>
-						
+
 					</view>
 				</view>
 				<view class="inquire2_1" bindtap="choice">
@@ -204,13 +204,13 @@
 		</view>
 		<view class="monthSel">
 			<view class="leftArrows" bindtap="leftArrows">
-			<image src="http://cdn.xiaodingdang1.com/2024/09/30/aaaaf36d2ae84a01a04e1f0d6aeabb2c.png" mode="" style="width: 20rpx;height: 35rpx;"/>
+			<image src="http://cdn.xiaodingdang1.com/2024/09/30/0d442e131809425fa44743145532c68e.png" mode="" style="width: 30rpx;height: 35rpx;"/>
 			</view>
 			<view>
 				{{month}}月
 			</view>
 			<view class="rightArrows" bindtap="rightArrows">
-			<image src="http://cdn.xiaodingdang1.com/2024/09/30/20aada7455154819a14215d1216fbc75.png" mode="" style="width: 20rpx;height: 35rpx;"/>
+			<image src="http://cdn.xiaodingdang1.com/2024/09/30/df29851efe4141ad976aff99fafc591d.png" mode="" style="width: 30rpx;height: 35rpx;"/>
 			</view>
 		</view>
 		<view class="status1">

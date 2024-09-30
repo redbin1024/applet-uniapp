@@ -102,8 +102,8 @@ Page({
     this.occupationRange()
     const currentDate = new Date(); // 当前日期和时间
 const previousMonthDate = this.getPreviousMonth(currentDate); // 前一个月的日
-let lastMonth=previousMonthDate.toISOString().substr(0, 10)
-let lastMonths=currentDate.toISOString().substr(0, 10)
+let lastMonth=previousMonthDate.toISOString().substr(0, 7)
+let lastMonths=currentDate.toISOString().substr(0, 7)
 let datess=this.getOccupationStyless(lastMonth,lastMonths)
    this.setData({
     date1:lastMonth,
@@ -315,10 +315,10 @@ let datess=this.getOccupationStyless(lastMonth,lastMonths)
   let data={
   }
   if (left.data.date1!='请选择开始时间') {
-     data.startDate=left.data.date1
+     data.start=left.data.date1
   }
   if (left.data.date2!='请选择结束时间') {
-    data.endDate=left.data.date2
+    data.end=left.data.date2
  }
   if(left.data.suiteId){
     data.suitesId=left.data.suiteId
