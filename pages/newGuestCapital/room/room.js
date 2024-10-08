@@ -71,8 +71,8 @@ Page({
     tabIndex: 0,
     // date1: "请选择开始时间",
     // date2: "请选择结束时间",
-    date1: "2024-02-01",
-    date2: "2024-09-12",
+    date1: "",
+    date2: "",
     date3: "请选择时间",
     isTab: false,
     timeHeight1:0,
@@ -102,12 +102,12 @@ Page({
     this.occupationRange()
     const currentDate = new Date(); // 当前日期和时间
 const previousMonthDate = this.getPreviousMonth(currentDate); // 前一个月的日
-let lastMonth=previousMonthDate.toISOString().substr(0, 7)
-let lastMonths=currentDate.toISOString().substr(0, 7)
+let lastMonth=previousMonthDate.toISOString().substr(0, 4)
+let lastMonths=currentDate.toISOString().substr(0, 4)
 let datess=this.getOccupationStyless(lastMonth,lastMonths)
    this.setData({
-    date1:lastMonth,
-    date2:lastMonths,
+    date1:lastMonth+'-01',
+    date2:lastMonths+'-12',
       datess:datess,
       currentDate: currentDate.getFullYear() + '-' + currentDate.getMonth()+'-',
       data3:currentDate.getFullYear() + '年' + currentDate.getMonth()+'月'
@@ -262,8 +262,13 @@ let datess=this.getOccupationStyless(lastMonth,lastMonths)
     }
    axios.get(api.houseTypeList,data).then(res => {
      if(res.data.code==200){
+       let roomList=res.data.data
+       roomList.unshift({
+        roomName:'全部',
+        suiteId:''
+       });
        left.setData({
-        houseTypeList:res.data.data
+        houseTypeList:roomList
        })
      }else{
        wx.showToast({

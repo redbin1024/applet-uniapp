@@ -12,7 +12,7 @@ App({
 		userInfo: null,
 		userId: '',
 		system: '',
-		capsule: ''
+		capsule: '',
 	},
 	onShow: function () {
 		// let token=wx.getStorageSync('token')
@@ -144,6 +144,16 @@ App({
 
 		// 获取胶囊信息
 		this.globalData.capsule = wx.getMenuButtonBoundingClientRect()
+		 		let token=wx.getStorageSync('token')
+		// if(token){
+		// 	wx.redirectTo({
+		// 		url: '/pages/newGuestCapital/index/index',
+		// 	})
+    // }else{
+		// 	wx.redirectTo({
+		// 		url: '/pages/internalRhyme/internalRhyme',
+		// 	})
+		// }
 	},
 	getUserInfo: function (loginType, cb) {
 		var that = this

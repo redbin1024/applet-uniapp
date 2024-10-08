@@ -519,9 +519,9 @@ color: #646A73;
 
 .tab_sl {
   height: 4rpx;
-  width: 100rpx;
+  width: 60rpx;
   position: absolute;
-  left: 11px;
+  left: 20rpx;
   bottom: -10px;
 }
 

@@ -1,7 +1,7 @@
 <navigation
   background="{{ bgColor }}"
   title="客资跟踪"
-  isSowArrow="{{ false }}"
+  isSowArrow="{{ true }}"
 ></navigation>
 <view class="main" style="margin-top:{{ navbarHeight }}px">
   <view class="content">

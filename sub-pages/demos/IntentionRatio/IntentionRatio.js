@@ -1,4 +1,6 @@
 // sub-pages/demos/IntentionRatio/IntentionRatio.js
+const axios = require('../../../utils/request.js').default;
+const api = require('../../../config/api.js');
 import * as echarts from '../components/ec-canvas/echarts';
 
 function initChart(canvas, width, height) {
@@ -66,13 +68,32 @@ Page({
     ec: {
       onInit: initChart
     },
+    intentionalityList:[
+      {
+        name:'高意向',
+        sum:8
+      },
+      {
+        name:'中意向',
+        sum:6
+      },
+      {
+        name:'低意向',
+        sum:4
+      }
+    ],
+    tabIndex:0,
+    pageSize:10,
+    pageNum:1,
+    types:'',
+    myPageList:[],
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+    this.getList()
   },
 
   /**
@@ -114,7 +135,12 @@ Page({
    * 页面上拉触底事件的处理函数
    */
   onReachBottom() {
-
+    if(this.data.types==1){
+      this.setData({
+        pageNum: this.data.pageNum + 1,
+      })
+      this.getList()
+      }
   },
 
   /**
@@ -122,5 +148,57 @@ Page({
    */
   onShareAppMessage() {
 
-  }
+  },
+  tab(e){
+    let index=e.currentTarget.dataset.index
+    this.setData({
+      tabIndex:index
+    })
+  },
+  getList(){
+    wx.showLoading({
+      title: '加载中',
+      })
+    let left=this
+    let data={
+      pageSize:left.data.pageSize,
+      pageNum:left.data.pageNum,
+    }
+//     if(left.data.timeCycle){
+// data.timeCycle=left.data.timeCycle
+//     }
+    // if(left.data.userId){
+    //  data.userId=left.data.userId
+    //  }
+    //  if(left.data.intentLeve!='全部'){
+    //   data.intentLeve=left.data.intentLeve
+
+    //  }
+    axios.get(api.allPage,data).then(res => {
+      if(res.data.code==200){
+        let data=res.data.rows
+        let types =data.length == 10 ? 1 : 2;
+        let dtnow;
+        if (left.data.pageNum == 1) {
+        dtnow = []
+        } else {
+        dtnow = left.data.myPageList
+        }
+         data.forEach(item => {
+           item.check=false
+         });
+            left.setData({
+              myPageList:dtnow.concat(data),
+        types:types
+            })
+            wx.hideLoading()
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
 })

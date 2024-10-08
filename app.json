@@ -1,7 +1,7 @@
 {
   "pages": [
-    "pages/internalRhyme/internalRhyme",
     "pages/newGuestCapital/index/index",
+    "pages/internalRhyme/internalRhyme",
     "pages/newGuestCapital/indexs/indexs",
     "packageA/pages/index/index",
     "pages/index/index",

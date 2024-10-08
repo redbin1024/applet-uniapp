@@ -171,35 +171,19 @@ Page({
     tabList:[
       {
         name:'全部',
-        index:-1
+        tabIndex:-1
       },
       {
         name:'已交定金',
-        index:0
+        tabIndex:0
       },
       {
         name:'已交合同金',
-        index:1
+        tabIndex:1
       },
       {
         name:'已入住',
-        index:2
-      },
-      {
-        name:'已入住',
-        index:2
-      },
-      {
-        name:'已入住',
-        index:2
-      },
-      {
-        name:'已入住',
-        index:2
-      },
-      {
-        name:'已入住',
-        index:2
+        tabIndex:2
       },
     ],
     tagList:[1,2,3,4,5,6,7,8],
@@ -217,7 +201,6 @@ Page({
     yg:{
       onInit:staff
     },
-    tabIndex:0,
     bgColor:'',
     listTab:[
       {

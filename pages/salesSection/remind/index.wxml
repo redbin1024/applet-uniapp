@@ -20,10 +20,10 @@
                 <view class="form_label">时间选择</view>
             </view>
             <view class="form_input">
-                <picker mode="multiSelector" value="{{ dateTime }}" name="time" bindchange="onConfirmDate"
+                <picker mode="time" value="{{ time }}" name="time" start="00:00" end="23:59" bindchange="onConfirmDate"
                     range="{{ dateTimeArray }}">
                     <view class="picker">
-                        {{ deatil.time || "选择时间" }}
+                        {{time || "选择时间" }}
                         <image class="right-icon"
                             src="http://cdn.xiaodingdang1.com/2024/09/05/4e71de9a60cb4872b420cac243700ff3.png" />
                     </view>

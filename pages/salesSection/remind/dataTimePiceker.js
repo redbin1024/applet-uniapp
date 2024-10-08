@@ -95,8 +95,8 @@ function withData(param) {
     //   dateTimeArray[3][dateTime[3]] + ':' + dateTimeArray[4][dateTime[4]] + ':' + dateTimeArray[5][dateTime[5]]
     // return format
     // 时分秒
-    var format = dateTimeArray[0][dateTime[0]] + ':' + dateTimeArray[1][dateTime[1]]
-      + ':' + dateTimeArray[2][dateTime[2]]
+    console.log(dateTime);
+    var format = dateTime
     return format
   }
   module.exports = {

@@ -7,12 +7,13 @@ Page({
    * 页面的初始数据
    */
   data: {
+    time:'',
     deatil: {},
     reminderId: "",
     list: [],
     dateTimeArray: [],
     dateSelectT: "",
-    dateTime: "",
+    dateTime:'',
     customerId: "",
     capsuleTop: '', 
     capsuleHeight: '', 
@@ -39,7 +40,7 @@ Page({
     });
     let dateSelectT = dateTimePicker.formatPickerDateTime(
       this.data.dateTimeArray,
-      this.data.dateTime
+      this.data.time
     );
     this.setData({
       dateSelectT,
@@ -100,16 +101,16 @@ Page({
   onConfirmDate(event) {
     this.setData({
       dateTime: event.detail.value,
+      time:event.detail.value
     });
     let dateSelectT = dateTimePicker.formatPickerDateTime(
       this.data.dateTimeArray,
-      this.data.dateTime
+      this.data.time
     );
     this.setData({
       "deatil.time": dateSelectT,
     });
 
-    console.log(this.data.deatil);
   },
   bindTimeChange(e) {
     console.log(e);
@@ -124,12 +125,12 @@ Page({
         if (res.data.code == 200) {
           this.setData({
             deatil: res.data.data,
+            time:res.data.data.time
           });
         }
       });
   },
   formSubmit(e) {
-    console.log("form发生了submit事件，携带数据为：", e.detail.value);
 
     const param = {
       reminderId: this.data.reminderId,

@@ -1,13 +1,13 @@
-<navigation background="{{bgColor}}" title='客资跟踪' isSowArrow="{{false}}"></navigation>
+<navigation background="{{bgColor}}" title='客资跟踪' isSowArrow="{{true}}"></navigation>
 <view class="main">
     <view class="mains">
         <view class="header" style="{{cluEpullDownShow?'position:fixed;width: 100%;':''}} ">
             <image src="http://cdn.xiaodingdang1.com/2024/09/03/5879212826004a0b98932239fc3c7168.png" mode=""
                 class="header_img" />
             <view class="content" >
-                <p class="title">我的客户</p>
+                <!-- <p class="title">我的客户</p> -->
                 <view class="intention">
-
+<!-- 
                     <view class="list_item">
                         <view class="list" wx:for="{{ intentionList }}" wx:key="id" data-id="{{item.id}}">
                             <p class="list_title">{{ item.title }}</p>
@@ -20,7 +20,7 @@
                                     mode="" />
                             </view>
                         </view>
-                    </view>
+                    </view> -->
 
                     <view class="list_item">
                         <!-- <p class="problemtitle">线索阶段</p> -->
@@ -128,7 +128,7 @@
                 </view>
                 <view class="tips">
                     <view class="list" wx:for="{{ tipsList }}" wx:key="id" bindtap="onJump" data-id="{{item.id}}"
-                        wx:if="{{ index <= 1 }}">
+                        wx:if="{{ index < 1 }}">
                         <span class="extension">提醒延期</span>
 
                         <p>{{item.note}}</p>
@@ -140,7 +140,8 @@
                         <view style="color:{{item.id==0?'#3f6fff':item.id==2?'#0BBD71':item.id==3?'#AAAAAA':'#FF6C11'}}"
                             wx:for="{{ tabList }}" wx:key="id" bindtap="onLab" data-id="{{item.id}}"
                             class="{{item.id==intentLeve?'tab-active tab tabList':'tab tabList'}}">
-                            <view>{{item.name}}({{item.number}})</view>
+                            <!-- <view>{{item.name}}({{item.number}})</view> -->
+                            <view>{{item.name}}</view>
                             <view wx:if="{{item.id==intentLeve}}" class="tab_sl"
                                 style="background:{{item.id==0?'#3f6fff':item.id==2?'#0BBD71':item.id==3?'#AAAAAA':'#FF6C11'}}">
                             </view>

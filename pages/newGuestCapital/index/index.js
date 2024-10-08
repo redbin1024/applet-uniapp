@@ -8,13 +8,17 @@ Page({
    */
   data: {
     bgColor:'',
+    roleCode:''
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+    let token=wx.getStorageSync('token')
+    if(token){
+      this.loginDetail()
+    }
   },
 
   /**
@@ -96,5 +100,42 @@ Page({
           url: '/pages/newGuestCapital/signContract/signContract',
         })
       },
+    onClick(e) {//销售端
+      let index = e.currentTarget.dataset.index;
+      console.log(index);
+      let url = "";
+      switch (index) {
+        case '0':
+          url = "/sub-pages/demos/salesSection/salesSection";
+          break;
+        case '1':
+          url = "/pages/newGuestCapital/room/room?tab=sale";
+          break;
+        case '2':
+          url = "/pages/salesSection/enter/index";
+          break;
+        case '3':
+          url = "/sub-pages/demos/analysis/index";
+      }
+      wx.navigateTo({
+        url: url,
+      });
+    },
+    loginDetail(){//登录
+      let left=this
+      axios.get(api.loginDetail).then(res => {
+          if(res.data.code==200){
+            left.setData({
+              roleCode:res.data.data.roleCode
+             })
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+      })
+    },
   
 })

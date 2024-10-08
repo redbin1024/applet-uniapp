@@ -9,16 +9,17 @@ Page({
   data: {
       userName:'',
       passWord:'',
+      wzColor:'#ffffff'
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    		let token=wx.getStorageSync('token')
-		if(token){
-      this.loginDetail()
-    }
+    // 		let token=wx.getStorageSync('token')
+		// if(token){
+    //   this.loginDetail()
+    // }
      
   },
 
@@ -128,7 +129,9 @@ Page({
             icon: 'none',
             duration: 2000//持续的时间
           })
-       left.loginDetail()
+          wx.redirectTo({
+            url: '/pages/newGuestCapital/index/index',
+          })
         }else{
           wx.showToast({
             title:  res.data.msg,
@@ -138,27 +141,5 @@ Page({
         }
     })
   },
-  loginDetail(){//登录
-    let left=this
-    axios.get(api.loginDetail).then(res => {
-        if(res.data.code==200){
-          let data=res.data.data
-          if(data.roleCode=='BOSS'||data.roleCode=='SALES_MANAGER'){//主管
-              wx.redirectTo({
-                url: '/pages/newGuestCapital/index/index',
-              })
-          }else if(data.roleCode=='SALES'){//销售
-            wx.redirectTo({
-              url: '/pages/salesSection/inlet/index',
-            })
-          }
-        }else{
-          wx.showToast({
-            title:  res.data.msg,
-            icon: 'none',
-            duration: 2000//持续的时间
-          })
-        }
-    })
-  },
+
 })

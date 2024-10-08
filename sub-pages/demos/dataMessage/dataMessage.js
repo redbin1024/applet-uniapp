@@ -217,7 +217,6 @@ Page({
     yg:{
       onInit:staff
     },
-    tabIndex:0,
     bgColor:'',
     listTab:[
       {
