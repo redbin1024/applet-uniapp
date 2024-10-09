@@ -166,7 +166,10 @@
     "pages/baoMaCommunity/baoMaCommunity",
     "pages/seedingDetails/seedingDetails",
     "pages/seedingList/seedingList",
-    "pages/register/register"
+    "pages/register/register",
+    "pages/newGuestCapital/mkList/mkList",
+    "pages/newGuestCapital/effective/effective",
+    "pages/newGuestCapital/transaction/transaction"
   ],
   "subPackages": [
     {
@@ -176,7 +179,11 @@
         "salesSection/salesSection",
         "analysis/index",
         "channelAnalysis/channelAnalysis",
-        "IntentionRatio/IntentionRatio"
+        "IntentionRatio/IntentionRatio",
+        "channelincome/channelincome",
+        "tabDetails/tabDetails",
+        "cueData/cueData",
+        "amount/amount"
       ]
     }
   ],

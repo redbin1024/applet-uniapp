@@ -184,5 +184,7 @@ module.exports = {
   loginDetail: baseUrl + "mp/employee/login_detail", //查询当前登录员工详情
   salesOptions: baseUrl + "mp/employee/sales_options", //查询普通销售员工列表 
   orderEntry: baseUrl + "mp/customer_track/orderEntry", //销售端订单录入
+  contractPage: baseUrl + "mp/customer_track/contract_page", //分页查询客户签约列表
+  customerTrackPage: baseUrl + "mp/customer_track/page", //分页查询客户列表
 };
 

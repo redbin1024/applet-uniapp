@@ -7,6 +7,15 @@ Page({
    * 页面的初始数据
    */
   data: {
+    userId:'',
+    packageId:'',
+    selectedIndex: -1, // 默认选中第一个对象
+    chargeList:[],
+    setMealIndex: -1, // 默认选中第一个对象
+    setMealList:[
+    ],
+    signDate:'签约时间',
+    arrayList:[1,2,34,5],
     myPageList:[],
     pageSize:10,
     pageNum:1,
@@ -33,6 +42,8 @@ Page({
    */
   onLoad(options) {
     this.getList()
+    this.getpackageList()
+    this.getsalesOptions()
   },
 
   /**
@@ -124,9 +135,18 @@ Page({
     if(left.data.tabIndex!=-1){
       data.actualPaymentType=left.data.tabIndex
     }
-    axios.get(api.contractList,data).then(res => {
+    if(left.data.packageId){
+      data.packageId=left.data.packageId
+    }
+    if(left.data.userId){
+      data.userId=left.data.userId
+    }
+    if(left.data.signDate!='签约时间'){
+      data.contractSignDate=left.data.signDate
+    }
+    axios.get(api.contractPage,data).then(res => {
       if(res.data.code==200){
-        let data=res.data.data
+        let data=res.data.rows
         let types =data.length == 10 ? 1 : 2;
         let dtnow;
         if (left.data.pageNum == 1) {
@@ -139,6 +159,62 @@ Page({
         types:types
             })
             wx.hideLoading()
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
+  bindDateChange: function(e) {//签约时间
+    this.setData({
+      signDate: e.detail.value
+    })
+    this.getList()
+  },
+  bindPickerChange(e) {//负责人
+    let value=e.detail.value
+    this.setData({
+      selectedIndex:value ,
+      userId:this.data.chargeList[value].userId
+  })
+  this.getList()
+  },
+  bindPickerChanges(e) {//套餐
+    let value=e.detail.value
+    this.setData({
+      setMealIndex:value,
+      packageId:this.data.setMealList[value].packageId
+  })
+  this.getList()
+  },
+  getpackageList(){//套餐列表
+    let left=this
+    axios.get(api.packageList).then(res => {
+      if(res.data.code==200){
+        let data=res.data.data
+            left.setData({
+              setMealList:data
+            })
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
+  getsalesOptions(){//查询普通销售员工列表
+    let left=this
+    axios.get(api.salesOptions).then(res => {
+      if(res.data.code==200){
+        let data=res.data.data
+            left.setData({
+              chargeList:data
+            })
           }else{
             wx.showToast({
               title:  res.data.msg,

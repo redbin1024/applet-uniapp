@@ -1,0 +1,90 @@
+<view class="main">
+	<!-- <view class="headTab">
+		<view wx:for="{{tabList}}" wx:key="index" class="{{index==tabIndex?'activeTab':'tab'}}" bindtap="tab" data-index="{{index}}">
+			{{item.name}}
+		</view>
+	</view> -->
+	<!-- 页面的 wxml 文件 -->
+<scroll-view class="tab-bar-container" scroll-x="true" style="width: 100%">
+ <view class="tab-bar">
+	 <block wx:for="{{tabList}}" wx:key="index">
+		 <view class="{{item.index==tabIndex?'activeTab':'tab'}}" style="margin-right: 50rpx;" bindtap="tab" data-index="{{item.index}}">
+			 {{item.name}}
+		 </view>
+	 </block>
+ </view>
+</scroll-view>
+	<view class="content">
+	 <view  class="lists">
+		<view class="list" wx:for="{{myPageList}}" wx:key="index">
+			<view class="listTitle">
+				<view>
+				 <text>{{item.customerName}}</text>
+				 <text class="listTitle1">{{item.tel}}</text>
+				</view>
+				<view class="status">
+				 {{item.actualPaymentType==0?'已交定金':item.actualPaymentType==1?'已交合同金':''}} 
+				</view>
+			</view>
+			<view class="lists1">
+				<view class="list1">
+					<view class="list1_1">
+						<view class="	{{item.actualPaymentType==0?'list1_2':item.actualPaymentType==1?'list1_2_1':''}} ">
+						 {{item.actualPaymentType==0?'定':item.actualPaymentType==1?'合':''}} 
+						</view>
+						<view class="list1_3">
+						 实收：
+						</view>
+					</view>
+					<view>
+					 {{item.paymentAmount}}元
+					</view>
+				</view>
+				<view class="list1">
+				 签约人：{{item.salesName}}
+				</view>
+			</view>
+			<view class="list2">
+				<view>
+				 签约套餐：
+				</view>
+				<view>
+				 {{item.packageName}}
+				</view>
+			</view>
+			<view class="list2">
+			 <view>
+				 签约时间：
+			 </view>
+			 <view>
+				 {{item.contractSignDate}}
+			 </view>
+		 </view>
+		 <view class="list2">
+			 <view>
+				 服务开始时间：
+			 </view>
+			 <view>
+				 {{item.serviceStartDate}}
+			 </view>
+		 </view>
+		 <view class="fgx">
+		 </view>
+		 <view class="list3">
+			 <view class="list3_1" bindtap="phoneCall" data-tel="{{item.salesTel}}">
+				 <image src="http://cdn.xiaodingdang1.com/2024/09/05/2d9b7ed86f7c4972ad38e60ca9f29de9.png" mode="" style="width: 24rpx;height: 24rpx;"/>
+				 <view class="list3_3">
+					 联系销售
+				 </view>
+			 </view>
+			 <view class="list3_2" bindtap="log" data-id="{{item.id}}">
+				 <image src="http://cdn.xiaodingdang1.com/2024/09/05/0671aee3d873476baece6c1dbcb7096e.png" mode="" style="width: 24rpx;height: 28rpx;"/>
+				 <view class="list3_3">
+					 查看
+				 </view>
+			 </view>
+		 </view>
+		</view>
+		</view>
+	</view>
+</view>

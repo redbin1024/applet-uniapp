@@ -429,5 +429,20 @@ data.timeCycle=left.data.timeCycle
     },
     bindPickerChange(e){
       console.log(e);
+    },
+    mkList(){//毛客列表
+       wx.navigateTo({
+         url: '/pages/newGuestCapital/mkList/mkList',
+       })
+    },
+    effective(){//有效
+  wx.navigateTo({
+    url: '/pages/newGuestCapital/effective/effective',
+  })
+    },
+    transaction(){//成交
+wx.navigateTo({
+  url: '/pages/newGuestCapital/transaction/transaction',
+})
     }
 })

@@ -54,7 +54,7 @@
                                         <image src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png" mode="" style="width: 6rpx;height: 13rpx;"/>
                                     </view>
                                 </view> -->
-                            <view class="inform2_4">
+                            <view class="inform2_4" bindtap="mkList">
                                 <view class="inform2_5">
                                     毛客
                                 </view>
@@ -67,7 +67,7 @@
                                         mode="" style="width: 6rpx;height: 13rpx;" />
                                 </view>
                             </view>
-                            <view class="inform2_4">
+                            <view class="inform2_4" bindtap="effective">
                                 <view class="inform2_5">
                                     有效
                                 </view>
@@ -88,15 +88,15 @@
                                     <view class="inform2_7">
                                         {{leadStats.arrivals}}
                                     </view>
-                                    <image
+                                    <!-- <image
                                         src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png"
-                                        mode="" style="width: 6rpx;height: 13rpx;" />
+                                        mode="" style="width: 6rpx;height: 13rpx;" /> -->
                                 </view>
                             </view>
                         </view>
                         <view class="inform2_3">
 
-                            <view class="inform2_4">
+                            <view class="inform2_4" bindtap="transaction">
                                 <view class="inform2_5">
                                     成交
                                 </view>
@@ -117,9 +117,9 @@
                                     <view class="inform2_7">
                                         {{leadStats.amount}}
                                     </view>
-                                    <image
+                                    <!-- <image
                                         src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png"
-                                        mode="" style="width: 6rpx;height: 13rpx;" />
+                                        mode="" style="width: 6rpx;height: 13rpx;" /> -->
                                 </view>
                             </view>
                         </view>

@@ -30,7 +30,7 @@
 	margin-bottom: 20rpx;
 }
 .lists{
-	margin-top: 100rpx;
+	margin-top: 10rpx;
 }
 .listTitle{
 	display: flex;
@@ -140,4 +140,21 @@
 .tab-item {
   display: inline-block;
   padding: 10px;
+}
+
+.personCharges{
+	padding-top: 100rpx;
+	display: flex;
+}
+.personCharge{
+	padding: 20rpx 24rpx;
+	background: #FFFFFF;
+	margin-right: 20rpx;
+}
+.picker{
+	color: #333333;
+}
+.pickers{
+	display: flex;
+	align-items: center;
 }
