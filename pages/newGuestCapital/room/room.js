@@ -73,7 +73,7 @@ Page({
     // date2: "请选择结束时间",
     date1: "",
     date2: "",
-    date3: "请选择时间",
+    date3: "",
     isTab: false,
     timeHeight1:0,
     timeHeigh2:0,
@@ -283,12 +283,12 @@ let datess=this.getOccupationStyless(lastMonth,lastMonths)
   let left=this
   let data={
   }
-  if (left.data.date3!='请选择时间') {
+  if (left.data.date3) {
     let date=left.data.date3.split('-')
     data.year=date[0]
     data.month=date[1]-1
   }
-  if(left.data.date3=='请选择时间'){
+  if(left.data.date3==''){
     data.month=left.data.month-1
     data.year=left.data.year
   }

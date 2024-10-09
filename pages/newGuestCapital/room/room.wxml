@@ -179,10 +179,9 @@
 						<picker mode="date" fields="month" value="{{date3}}" bindchange="bindDateChangess"
 							class="date4">
 							<view class="picker">
-								{{date3}}
+								{{date3?date3:'请选择时间'}}
 							</view>
 						</picker>
-
 					</view>
 				</view>
 				<view class="inquire2_1" bindtap="choice">
