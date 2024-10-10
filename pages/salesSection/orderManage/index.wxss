@@ -262,8 +262,8 @@ h1 {
 }
 
 .add_icon {
-    width: 36rpx;
-    height: 36rpx;
+    width: 45rpx;
+    height: 45rpx;
     object-fit: cover
 }
 
@@ -272,15 +272,15 @@ h1 {
     align-items: center;
     background: #EFF7FF;
     border-radius: 20rpx 20rpx 20rpx 20rpx;
-    padding: 40rpx 0;
+    padding: 74rpx 0;
     justify-content: center;
     margin-top: 20rpx;
 }
 
 .add_btn>p {
     font-family: PingFang SC, PingFang SC;
-    font-weight: 500;
-    font-size: 28rpx;
+    font-weight: bold;
+    font-size: 36rpx;
     color: #3F6FFF;
     margin-left: 8rpx;
 }

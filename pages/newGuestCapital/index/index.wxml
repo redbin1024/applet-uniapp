@@ -16,7 +16,7 @@
 		<view class="dot">
 		</view>
 		<view class="title2"  wx:if="{{roleCode=='BOSS'||roleCode=='SALES_MANAGER'}}">
-			老板端
+			管理端
 		</view>
 		<view class="title2" wx:if="{{roleCode=='SALES'}}">
 			员工端

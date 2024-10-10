@@ -11,16 +11,18 @@ Page({
     capsuleTop: "",
     capsuleHeight: "",
     navbarHeight: "",
-    list:[{
+    list:[
+      {
+        title:'客资录入',
+        tips:'智能化帮您更好录入',
+        img: "http://cdn.xiaodingdang1.com/2024/09/23/551389f1f33a49e1a4a1b3b56ca257a5.png"
+      },
+      {
       title:'订单管理',
       tips:'智能化帮您更快管理',
       img:'http://cdn.xiaodingdang1.com/2024/09/23/4ff43ebf700644e2b166ed5584f8227f.png'
     },
-    {
-      title:'客资录入',
-      tips:'智能化帮您更好录入',
-      img: "http://cdn.xiaodingdang1.com/2024/09/23/551389f1f33a49e1a4a1b3b56ca257a5.png"
-    }]
+   ]
   },
 
   /**

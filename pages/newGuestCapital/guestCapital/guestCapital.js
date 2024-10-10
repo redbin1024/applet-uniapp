@@ -264,9 +264,6 @@ Page({
       })
     },
     getList(){
-      wx.showLoading({
-        title: '加载中',
-        })
       let left=this
       let data={
         pageSize:left.data.pageSize,
@@ -299,7 +296,6 @@ data.timeCycle=left.data.timeCycle
                 myPageList:dtnow.concat(data),
           types:types
               })
-              wx.hideLoading()
             }else{
               wx.showToast({
                 title:  res.data.msg,

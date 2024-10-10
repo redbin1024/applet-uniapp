@@ -204,7 +204,7 @@
                                         {{item.intentLeve}}
                                     </view>
                                 </view>
-                                <view class="clue_item">
+                                <!-- <view class="clue_item">
                                     <image class="clue_icon"
                                         src="http://cdn.xiaodingdang1.com/2024/09/03/58e97051ddee49f1ae046ba2f23d884a.png" />
                                     <view class="info">
@@ -212,6 +212,15 @@
                                     </view>
                                     <span
                                         class="{{item.reminderStatus?'reminded':'not-reminded'}}">{{item.reminderStatus?'已开启':'未开启'}}</span>
+                                </view> -->
+                                <view class="clue_item">
+                                    <image class="clue_icon"
+                                        src="http://cdn.xiaodingdang1.com/2024/10/10/ef4ad2e3c0724e33909331a01f5e902f.png" />
+                                    <view class="info">
+                                       有效客户：
+                                    </view>
+                                    <span
+                                        style="color: #3F6FFF;">{{item.isValid?'是':'否'}}</span>
                                 </view>
                                 <!-- <view class="clue_item">
                                     <image class="clue_icon"

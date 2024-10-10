@@ -405,9 +405,6 @@ Page({
     });
   },
   getPageList() {
-    wx.showLoading({
-      title: "加载中",
-    });
     let _this = this;
     let leve =
       _this.data.tabList[this.data.intentLeve].name !== "全部"
@@ -449,7 +446,6 @@ Page({
           clueList: dtnow.concat(data),
           types: types,
         });
-        wx.hideLoading();
       } else {
         wx.showToast({
           title: res.data.msg,
