@@ -386,6 +386,14 @@ Page({
     let data = e.currentTarget.dataset;
     let index = data.index;
     if (index == 1) {
+      wx.requestSubscribeMessage({
+				tmplIds: ['WRSJ6awVT1nZQINDmDgy2IyECMOFHpdqEi9NJNU0PnI'],
+				success(res) {
+				},
+				fail(res) {
+					console.log(res)
+				}
+			});
       wx.navigateTo({
         url: `/pages/salesSection/remind/index?reminderId=${data.id}&customerId=${data.customerid}`,
       });

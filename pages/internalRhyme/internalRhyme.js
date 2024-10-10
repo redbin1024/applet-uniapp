@@ -9,7 +9,8 @@ Page({
   data: {
       userName:'',
       passWord:'',
-      wzColor:'#ffffff'
+      wzColor:'#ffffff',
+      code:''
   },
 
   /**
@@ -20,6 +21,7 @@ Page({
 		// if(token){
     //   this.loginDetail()
     // }
+    this.getLogin()
      
   },
 
@@ -27,7 +29,6 @@ Page({
    * 生命周期函数--监听页面初次渲染完成
    */
   onReady() {
-
   },
 
   /**
@@ -119,7 +120,9 @@ Page({
       phone:left.data.userName,
       password:left.data.passWord,
       clientId:'428a8310cd442757ae699df5d894f051',
-      grantType:'sales'
+      grantType:'sales',
+      code: left.data.code,
+		  appid: wx.getAccountInfoSync().miniProgram.appId,
     }
     axios.post(api.salesLogin,data).then(res => {
         if(res.data.code==200){
@@ -141,5 +144,15 @@ Page({
         }
     })
   },
+  getLogin(){
+    const _this = this
+    wx.login({
+      success: function (res) {
+        _this.setData({
+          code:res.code
+        })
+      }
+    })
+  }
 
 })

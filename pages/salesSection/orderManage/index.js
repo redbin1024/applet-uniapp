@@ -107,9 +107,9 @@ Page({
     });
   },
   getList() {
-    wx.showLoading({
-      title: "加载中",
-    });
+    // wx.showLoading({
+    //   title: "加载中",
+    // });
     const param = {
       actualPaymentType:
         this.data.activeTab == 0 ? "" : this.data.activeTab == 1 ? 0 : 1,
@@ -118,7 +118,7 @@ Page({
       .get(api.contractList, param)
       .then((res) => {
         if (res.data.code == 200) {
-          wx.hideLoading();
+          // wx.hideLoading();
           this.setData({
             list: res.data.data,
           });
@@ -132,15 +132,15 @@ Page({
         .then((res) => {
           if (res.data.code == 200) {
             wx.showToast({
-              title: "操作成功",
-              icon: "success",
-              duration: 2000,
+              title:"操作成功",
+              icon:"success",
+              duration:2000,
             });
           } else {
             wx.showToast({
-              title: `${res.data.msg}`,
+              title: res.data.msg,
               icon: "none",
-              duration: 2000,
+              duration:2000,
             });
           }
         });
