@@ -14,7 +14,7 @@
 			<view class="inquire_2">
 				<picker mode="date" fields="month" value="{{date1}}" bindchange="bindDateChange" class="date1">
 					<view class="picker">
-						{{date1}}
+						{{date1?date1:'请选择时间'}}
 					</view>
 				</picker>
 				<view class="date3">
@@ -22,7 +22,7 @@
 				</view>
 				<picker mode="date"  fields="month" value="{{date2}}" bindchange="bindDateChanges" class="date2">
 					<view class="picker">
-						{{date2}}
+						{{date2?date2:'请选择时间'}}
 					</view>
 				</picker>
 			</view>
