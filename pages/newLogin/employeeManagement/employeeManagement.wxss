@@ -1,0 +1,85 @@
+.main{
+	background: #F8F9F9;
+	margin-bottom: 40rpx;
+}
+.contentTab {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 22rpx 68rpx;
+	background: #ffffff;
+}
+
+.title-sel-selected {
+	color: #3F6FFF;
+	font-size: 32rpx;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	font-weight: bold;
+}
+
+.title-sel-selecteds {
+	color: #333333;
+	font-size: rpx;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.line-style {
+	background: #3F6FFF;
+	height: 6rpx;
+	width: 60rpx;
+	position: relative;
+	margin-top: 10rpx;
+	border-radius: 20rpx;
+}
+
+.contentList{
+	padding: 20rpx 32rpx;
+}
+.title{
+	font-weight: bold;
+	color: #333333;
+	font-size: 34rpx;
+}
+.list{
+	padding: 24rpx 40rpx;
+	border-radius: 20rpx;
+	background: #ffffff;
+	margin-top: 24rpx;
+}
+.list1{
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+.list1_1{
+	color: #000000;
+	font-size: 32rpx;
+	font-weight: bold;
+}
+.list1_2{
+	color: #000000;
+	font-size: 28rpx;
+	margin-left: 20rpx;
+}
+.list1_3{
+	color: #AAAAAA;
+	font-size: 28rpx;
+}
+.list1_4{
+	color: #000000;
+	font-size: 28rpx;
+}
+.list2{
+	margin: 20rpx 0;
+}
+.listBtn{
+	padding: 10rpx 26rpx;
+	border-radius: 6rpx;
+	font-size: 28rpx;
+	color: #ffffff;
+	background: #3F6FFF;
+}

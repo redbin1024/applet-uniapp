@@ -1,0 +1,35 @@
+<view class="main">
+	<view class="contentTab">
+		<view wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick" data-intentleve="{{item.name}}">
+			<view class="{{currentIndex==index?'title-sel-selected':'title-sel-selecteds'}}">
+				{{item.name}}
+				<view class="line-style" wx:if="{{currentIndex==index}}">
+				</view>
+			</view>
+		</view>
+	</view>
+	<view class="contentList">
+		<view class="title">
+			审核列表
+		</view>
+		<view class="list" wx:for="{{[1,2,3,4]}}" wx:key="index">
+			<view class="list1">
+				<view>
+					<view>
+						<text class="list1_1">张三</text><text class="list1_2">13888899999</text>
+					</view>
+					<view class="list2">
+						<text class="list1_3">职位名称：</text><text class="list1_4">销售人员</text>
+					</view>
+					<view>
+						<text class="list1_3">角色：</text><text class="list1_4">销售</text>
+					</view>
+				</view>
+				<view class="listBtn">
+					审核
+				</view>
+			</view>
+		</view>
+	</view>
+
+</view>

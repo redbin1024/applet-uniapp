@@ -1,0 +1,32 @@
+<navigation background="{{bgColor}}" color="{{wzColor}}" title='注册' isSowArrow="{{true}}"></navigation>
+<view class="main">
+	<view class="mainss">
+		<view class="title">
+			员工注册
+		</view>
+		<view class="inputContent1">
+			<view class="inputContent">
+				<view class="titleName">
+					*企业编号
+				</view>
+				<view class="inputContent2">
+				<input type="text"  placeholder="输入账号"  bindinput='bindInput' data-name="from.merchantName"  placeholder-class="b-palceholder"/>
+				</view>
+			</view>
+			<view class="inputContent">
+				<view class="titleName">
+					*企业名称
+				</view>
+				<view class="inputContent2">
+				<input type="text"  placeholder="请输入联系人姓名"  bindinput='bindInput' data-name="from.contactName"  placeholder-class="b-palceholder"/>
+				</view>
+			</view>
+		</view>
+		<view class="logBtn" bindtap="next">
+			下一步
+		</view>
+		<view class="cancel" bindtap="cancel">
+			取消
+		</view>
+	</view>
+</view>

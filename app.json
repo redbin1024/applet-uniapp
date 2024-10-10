@@ -169,7 +169,12 @@
     "pages/register/register",
     "pages/newGuestCapital/mkList/mkList",
     "pages/newGuestCapital/effective/effective",
-    "pages/newGuestCapital/transaction/transaction"
+    "pages/newGuestCapital/transaction/transaction",
+    "pages/newLogin/login/login",
+    "pages/newLogin/register/register",
+    "pages/newLogin/employeeRegister/employeeRegister",
+    "pages/newLogin/employeeRegisters/employeeRegisters",
+    "pages/newLogin/employeeManagement/employeeManagement"
   ],
   "subPackages": [
     {

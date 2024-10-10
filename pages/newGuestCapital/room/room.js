@@ -69,8 +69,6 @@ Page({
       },
     ],
     tabIndex: 0,
-    // date1: "请选择开始时间",
-    // date2: "请选择结束时间",
     date1: "",
     date2: "",
     date3: "",
@@ -102,12 +100,17 @@ Page({
     this.occupationRange()
     const currentDate = new Date(); // 当前日期和时间
 const previousMonthDate = this.getPreviousMonth(currentDate); // 前一个月的日
-let lastMonth=previousMonthDate.toISOString().substr(0, 4)
-let lastMonths=currentDate.toISOString().substr(0, 4)
+// let lastMonth=previousMonthDate.toISOString().substr(0, 7)
+// let lastMonths=currentDate.toISOString().substr(0, 4)
+var y = currentDate.getFullYear()
+var m = currentDate.getMonth() + 1
+let lastMonth=y+'-'+m
+let lastMonths=this.gethqDate()
 let datess=this.getOccupationStyless(lastMonth,lastMonths)
    this.setData({
-    date1:lastMonth+'-01',
-    date2:lastMonths+'-12',
+    date1:lastMonth,
+    // date2:lastMonths+'-12',
+    date2:lastMonths,
       datess:datess,
       currentDate: currentDate.getFullYear() + '-' + currentDate.getMonth()+'-',
       data3:currentDate.getFullYear() + '年' + currentDate.getMonth()+'月'
@@ -480,5 +483,32 @@ this.setData({
       })
     }
     this.checkinStatus()
-  }
+  },
+  gethqDate(){
+// 创建一个新的Date对象，表示当前日期
+let currentDate = new Date();
+// 获取当前月份，注意JavaScript中月份是从0开始的
+let currentMonth = currentDate.getMonth();
+// 将当前月份转换为从0开始的整数值
+currentMonth++;
+// 从当前月份往后推6个月
+currentMonth += 6;
+// 处理月份超出一年的情况
+if (currentMonth > 12) {
+  // 年份增加一年
+  currentDate.setFullYear(currentDate.getFullYear() + 1);
+  // 月份减去一年的月份数
+  currentMonth -= 12;
+}
+// 设置新的月份值，注意将月份转换为setMonth方法接受的0-11的值
+currentDate.setMonth(currentMonth - 1);
+// 输出推后6个月的日期
+  var date = new Date(currentDate)
+  var y = date.getFullYear()
+  var m = date.getMonth() + 1
+  m = m < 10 ? '0' + m : m
+  var d = date.getDate()
+  d = d < 10 ? '0' + d : d
+  return y + '-' + m 
+}
 });
