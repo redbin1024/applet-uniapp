@@ -1,0 +1,124 @@
+<navigation background="{{bgColor}}" title='员工审核' isSowArrow="{{true}}"></navigation>
+<view class="main">
+	<view class="mains">
+		<image src="http://cdn.xiaodingdang1.com/2024/10/11/05e8bef571fa459aa42a56298d804137.png" mode="" class="avatar"/>
+		<view class="content">
+			<view class="content1">
+				<view class="content1_1">
+					企业编号
+				</view>
+				<view class="content1_2">
+					00000000
+				</view>
+			</view>
+			<view class="fgx"></view>
+			<view class="content1">
+				<view class="content1_1">
+					企业名称
+				</view>
+				<view class="content1_2">
+					澜悦湾月子会所
+				</view>
+			</view>
+			<view class="fgx"></view>
+			<view class="content1">
+				<view class="content1_1">
+					姓名
+				</view>
+				<view class="content1_2">
+					澜悦湾月子会所
+				</view>
+			</view>
+			<view class="fgx"></view>
+			<view class="content1">
+				<view class="content1_1">
+					联系方式
+				</view>
+				<view class="content1_2">
+					澜悦湾月子会所
+				</view>
+			</view>
+			<view class="fgx"></view>
+			<view class="content2">
+				<view class="content1_1">
+					职业名称
+				</view>
+				<view class="content2_1">
+					<picker bindchange="bindPickerChange" mode="selector" mode:value="{{selectedIndex}}" range="{{chargeList}}" range-key="name">
+						<view class="pickers">
+							<view class="picker">
+								{{selectedIndex==-1?'请选择职位':chargeList[selectedIndex].name}}
+							</view>
+							<image src="http://cdn.xiaodingdang1.com/2024/10/09/ce85f4a71f134db089186576c7946706.png" mode="" style="width: 18rpx;height: 12rpx;margin-left: 10rpx;"/>
+						</view>
+					</picker>
+				</view>
+			</view>
+			<view class="content2">
+				<view class="content1_1">
+					角色
+				</view>
+				<view class="content2_1">
+					<picker bindchange="bindPickerChanges" mode="selector" mode:value="{{charIndex}}" range="{{charList}}" range-key="name">
+						<view class="pickers">
+							<view class="picker">
+								{{charIndex==-1?'请选择角色':charList[charIndex].name}}
+							</view>
+							<image src="http://cdn.xiaodingdang1.com/2024/10/09/ce85f4a71f134db089186576c7946706.png" mode="" style="width: 18rpx;height: 12rpx;margin-left: 10rpx;"/>
+						</view>
+					</picker>
+				</view>
+			</view>
+			<view class="fgx"></view>
+			<view class="content1">
+				<view class="content1_1">
+					账号密码
+				</view>
+				<view class="content1_2">
+					澜悦湾月子会所
+				</view>
+			</view>
+			<view class="fgx"></view>
+			<view class="logBtn" bindtap="pass">
+				审核通过
+			</view>
+			<view class="cancel"  bindtap="openPopup" data-index="1">
+				增加职位
+			</view>
+		</view>
+	</view>
+</view>
+<!-- 中间弹窗 -->
+<view class="popup-box" wx:if="{{showIndex=='1'}}" bindtap="closePopup"></view> 
+<view class="info-center" style="top:{{height*0.3}}px;height:{{height*0.4}}px;"
+wx:if="{{showIndex=='1'}}">
+  <view class="row-info1">
+    <view class="row-info">
+      <view class="row-info2">
+        <text class="line left-line"></text>
+        <text>新增职位</text>
+        <text class="line right-line"></text>
+      </view>
+			<view class="lineInput">
+				<view class="lineInput1">
+					 <text style="color: #FF0000;">*</text>职业编号
+				</view>
+				<view class="lineInput2">
+					<input type="text" value="{{froms.name}}" placeholder="请输入职业编号"  bindinput='bindInput' data-name="froms.name"/>
+				</view>
+			</view>
+			<view class="lineInput">
+				<view class="lineInput1">
+					 <text style="color: #FF0000;">*</text>职业名称
+				</view>
+				<view class="lineInput2">
+					<input type="text" value="{{froms.name1}}" placeholder="请输入职业名称"  bindinput='bindInput' data-name="froms.name1"/>
+				</view>
+			</view>
+    </view>
+    <view class="row-btn">
+      <view class="left-btn" bindtap="closePopup">取消</view>
+      <view class="right-btn" bindtap="verifyPopup">确认</view>
+    </view>
+  </view>
+</view>

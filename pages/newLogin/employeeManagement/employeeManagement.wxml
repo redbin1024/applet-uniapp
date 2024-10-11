@@ -12,7 +12,7 @@
 		<view class="title">
 			审核列表
 		</view>
-		<view class="list" wx:for="{{[1,2,3,4]}}" wx:key="index">
+		<view class="list" wx:for="{{[1,2,3,4,5,6,7,8,9,0]}}" wx:key="index">
 			<view class="list1">
 				<view>
 					<view>
@@ -25,11 +25,72 @@
 						<text class="list1_3">角色：</text><text class="list1_4">销售</text>
 					</view>
 				</view>
-				<view class="listBtn">
+				<view class="listBtn" wx:if="{{currentIndex==2}}" bindtap="examine">
 					审核
+				</view>
+				<view class="listBtn" wx:if="{{currentIndex==1}}" bindtap="openPopup" data-index="1" data-type="1">
+					修改
+				</view>
+				<view wx:if="{{currentIndex==0}}">
+					<view class="ygBtn">
+						<view class="listBtn" bindtap="addEmployee" data-type="1">
+							修改
+						</view>
+						<view class="log" bindtap="employeDetails">
+							查看
+						</view>
+					</view>
+					<view class="ygBtns">
+						<view class="remove">
+							移除
+						</view>
+					</view>
 				</view>
 			</view>
 		</view>
 	</view>
-
+	<view class="black">
+	</view>
+<view class="bootBtn">
+	<view wx:if="{{currentIndex==0}}" class="bootBtn1" bindtap="addEmployee" data-type="2">
+		新增员工
+	</view>
+	<view wx:if="{{currentIndex==1}}" class="bootBtn1"  bindtap="openPopup" data-index="1" data-type="2">
+		新增职位
+	</view>
+</view>
+</view>
+<!-- 中间弹窗 -->
+<view class="popup-box" wx:if="{{showIndex=='1'}}" bindtap="closePopup"></view> 
+<view class="info-center" style="top:{{height*0.3}}px;height:{{height*0.4}}px;"
+wx:if="{{showIndex=='1'}}">
+  <view class="row-info1">
+    <view class="row-info">
+      <view class="row-info2">
+        <text class="line left-line"></text>
+        <text>{{type==2?'新增':'修改'}}职位</text>
+        <text class="line right-line"></text>
+      </view>
+      <view class="lineInput">
+				<view class="lineInput1">
+					 <text style="color: #FF0000;">*</text>职业编号
+				</view>
+				<view class="lineInput2">
+					<input type="text" value="{{from.name}}" placeholder="请输入职业编号"  bindinput='bindInput' data-name="from.name"/>
+				</view>
+			</view>
+			<view class="lineInput">
+				<view class="lineInput1">
+					 <text style="color: #FF0000;">*</text>职业名称
+				</view>
+				<view class="lineInput2">
+					<input type="text" value="{{from.name1}}" placeholder="请输入职业名称"  bindinput='bindInput' data-name="from.name1"/>
+				</view>
+			</view>
+    </view>
+    <view class="row-btn">
+      <view class="left-btn" bindtap="closePopup">取消</view>
+      <view class="right-btn" bindtap="verifyPopup">确认</view>
+    </view>
+  </view>
 </view>

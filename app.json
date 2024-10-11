@@ -174,7 +174,12 @@
     "pages/newLogin/register/register",
     "pages/newLogin/employeeRegister/employeeRegister",
     "pages/newLogin/employeeRegisters/employeeRegisters",
-    "pages/newLogin/employeeManagement/employeeManagement"
+    "pages/newLogin/employeeManagement/employeeManagement",
+    "pages/newLogin/addEmployee/addEmployee",
+    "pages/newLogin/employeDetails/employeDetails",
+    "pages/newLogin/employeExamine/employeExamine",
+    "pages/newGuestCapital/clientDetails/clientDetails",
+    "pages/newRoom/roomList/roomList"
   ],
   "subPackages": [
     {

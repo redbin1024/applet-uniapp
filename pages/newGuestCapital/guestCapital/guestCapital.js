@@ -206,10 +206,14 @@ Page({
     },
     popUpShow(e){//查看客户备注
       const item = e.currentTarget.dataset.item
-      this.setData({
-        popUpShow:!this.data.popUpShow,
-        itemData:item
+      const customerId = e.currentTarget.dataset.customerid
+      wx.navigateTo({
+        url: '/pages/newGuestCapital/clientDetails/clientDetails?customerId='+customerId,
       })
+      // this.setData({
+      //   popUpShow:!this.data.popUpShow,
+      //   itemData:item
+      // })
     },
     pullDown(){
       this.setData({

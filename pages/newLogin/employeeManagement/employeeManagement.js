@@ -7,6 +7,13 @@ Page({
    * 页面的初始数据
    */
   data: {
+    from:{
+      name:'',
+      name1:'',
+    },
+    type:'',
+    showIndex:null,//打开弹窗的对应下标
+    height:'',//屏幕高度
     pageSize:10,
     pageNum:1,
     types:'',
@@ -126,4 +133,94 @@ Page({
               }
         })
       },
+       // 打开弹窗
+  openPopup(e){
+    var index = e.currentTarget.dataset.index;
+    var type = e.currentTarget.dataset.type;
+    this.setData({
+      showIndex:index,
+      type:type
+    })
+  },
+  //关闭弹窗
+  closePopup(){
+    this.setData({
+      showIndex:null
+    })
+  },
+  verifyPopup(){
+     let from=this.data.from
+     if(from.name==''){
+      wx.showToast({
+        title:  "请填写职业编号",
+        icon: 'none',
+        duration: 2000//持续的时间
+      })
+      return
+     }
+     if(from.name1==''){
+      wx.showToast({
+        title:  "请填写职业名称",
+        icon: 'none',
+        duration: 2000//持续的时间
+      })
+      return
+     }
+     this.getadd()
+  },
+  getadd(){//新增职位
+    let left=this
+    // axios.get(api.salesOptions).then(res => {
+    //   if(res.data.code==200){
+    //     let data=res.data.data
+    //         left.setData({
+    //           chargeList:data,
+    //           charList:data
+    //         })
+    //       }else{
+    //         wx.showToast({
+    //           title:  res.data.msg,
+    //           icon: 'none',
+    //           duration: 2000//持续的时间
+    //         })
+    //       }
+    // })
+  },
+  /**
+   * 生命周期函数--监听页面初次渲染完成
+   */
+  onReady() {
+    var that = this;
+    // 动态获取屏幕高度
+    wx.getSystemInfo({
+      success: (result) => {
+        that.setData({
+          height: result.windowHeight
+        });
+      },
+    })
+  },
+  addEmployee(e){//新增员工
+    var type = e.currentTarget.dataset.type;
+wx.navigateTo({
+  url: '/pages/newLogin/addEmployee/addEmployee?type='+type,
+})
+  },
+  employeDetails(){//员工详情
+    wx.navigateTo({
+      url: '/pages/newLogin/employeDetails/employeDetails',
+    })
+  },
+  examine(){//审核
+    wx.navigateTo({
+      url: '/pages/newLogin/employeExamine/employeExamine',
+    })
+  },
+  bindInput(e){//输入框
+    let name=e.currentTarget.dataset.name
+    let value=e.detail.value
+    this.setData({
+      [`${name}`]:value
+    })
+  },
 })

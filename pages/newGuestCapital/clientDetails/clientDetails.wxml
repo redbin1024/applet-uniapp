@@ -1,0 +1,110 @@
+<view class="main">
+	<view class="list">
+		<view class="list1">
+			姓名
+		</view>
+		<view class="list2">
+			{{customerDetail.name?customerDetail.name:'--'}}
+		</view>
+	</view>
+	<view class="fgx"></view>
+	<view class="list">
+		<view class="list1">
+			联系方式
+		</view>
+		<view class="list2">
+			{{customerDetail.tel?customerDetail.tel:'--'}}
+		</view>
+	</view>
+	<view class="fgx"></view>
+	<view class="list">
+		<view class="list1">
+			线索来源
+		</view>
+		<view class="list2">
+			{{customerDetail.source?customerDetail.source:'--'}}
+		</view>
+	</view>
+	<view class="fgx"></view>
+	<view class="list">
+		<view class="list1">
+			预产期
+		</view>
+		<view class="list2">
+			{{customerDetail.dueDate?customerDetail.dueDate:'--'}}
+		</view>
+	</view>
+	<view class="fgx"></view>
+	<view class="list">
+		<view class="list1">
+			是否为有效客户
+		</view>
+		<view class="list2">
+			{{customerDetail.isValid?'是':'否'}}
+		</view>
+	</view>
+	<view class="fgx"></view>
+	<view class="list">
+		<view class="list1">
+			是否到店
+		</view>
+		<view class="list2">
+			{{customerDetail.isArrivedAtStore?'是':'否'}}
+		</view>
+	</view>
+	<view class="fgx"></view>
+	<view class="list">
+		<view class="list1">
+			年龄
+		</view>
+		<view class="list2">
+			{{customerDetail.age?customerDetail.age:'--'}}
+		</view>
+	</view>
+	<view class="fgx"></view>
+	<view class="list">
+		<view class="list1">
+			宝妈生日
+		</view>
+		<view class="list2">
+			{{customerDetail.momBirthday?customerDetail.momBirthday:'--'}}
+		</view>
+	</view>
+	<view class="fgx"></view>
+	<view class="list">
+		<view class="list1">
+			地址
+		</view>
+		<view class="list2">
+			{{customerDetail.address?customerDetail.address:'--'}}
+		</view>
+	</view>
+	<view class="fgx"></view>
+	<view class="list">
+		<view class="list1">
+			创建时间
+		</view>
+		<view class="list2">
+			{{customerDetail.createTime?customerDetail.createTime:'--'}}
+		</view>
+	</view>
+	<view class="fgx"></view>
+	<view class="list">
+		<view class="list1">
+			跟进记录
+		</view>
+	</view>
+	<view wx:for="{{customerDetail.followUpLogs}}" wx:key="index">
+		<view class="list3">
+			<view class="list3_1">
+				{{item.followUpDate}}
+			</view>
+			<view class="list3_2">
+				{{item.customerTagName}}
+			</view>
+		</view>
+		<view class="list4">
+			{{item.notes}}
+		</view>
+	</view>
+</view>
