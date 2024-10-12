@@ -12,7 +12,7 @@ Page({
       merchantName:'',
       contactName:'',
       contactPhone:'',
-      address:'请选择城市',
+      address:'请选择企业地址',
     },
 
   },
@@ -125,7 +125,7 @@ Page({
     let from=this.data.from
     if(from.merchantName==''){
       wx.showToast({
-        title:'请填写商家名称',
+        title:'请填写企业名称',
         icon: 'none',
         duration: 2000//持续的时间
       })
@@ -147,9 +147,9 @@ Page({
       })
       return
     }
-    if(from.address=='请选择城市'){
+    if(from.address=='请选择企业地址'){
       wx.showToast({
-        title:'请选择城市',
+        title:'请选择企业地址',
         icon: 'none',
         duration: 2000//持续的时间
       })

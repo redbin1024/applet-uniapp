@@ -10,7 +10,7 @@
 					*企业编号
 				</view>
 				<view class="inputContent2">
-				<input type="text"  placeholder="输入账号"  bindinput='bindInput' data-name="from.merchantName"  placeholder-class="b-palceholder"/>
+				<input type="text"  placeholder="输入编号"  bindinput='bindInput' data-name="from.merchantName"  placeholder-class="b-palceholder"/>
 				</view>
 			</view>
 			<view class="inputContent">
@@ -18,7 +18,7 @@
 					*企业名称
 				</view>
 				<view class="inputContent2">
-				<input type="text"  placeholder="请输入联系人姓名"  bindinput='bindInput' data-name="from.contactName"  placeholder-class="b-palceholder"/>
+				<input type="text"  placeholder="企业名称"    placeholder-class="b-palceholder"/>
 				</view>
 			</view>
 		</view>

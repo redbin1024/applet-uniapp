@@ -23,11 +23,11 @@
                 <view class="name_content">
                     {{item.customerName}} {{item.tel}}
                 </view>
-                <view class="list_tips_name" wx:if="{{item.isArrivedAtStore}}">
+                <!-- <view class="list_tips_name" wx:if="{{item.isArrivedAtStore}}">
                     已入住
-                </view>
-                <view class="list_tips_name" wx:else>
-                    {{item.actualPaymentType==0?'已交定金':item.actualPaymentType==1?'已交合同金':''}}
+                </view> -->
+                <view class="list_tips_name">
+                    {{item.actualPaymentType==0?'已交定金':item.actualPaymentType==1&&item.isArrivedAtStore?'已入住':item.actualPaymentType==1?'已交合同金':''}}
                 </view>
             </view>
             <view class="list_1">

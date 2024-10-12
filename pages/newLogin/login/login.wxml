@@ -15,12 +15,12 @@
 			<view class="inputContent" id="inputContent">
 				<input type="text" bindinput='bindInput' placeholder="请输入登录密码"  data-name="passWord" placeholder-class="b-palceholder"/>
 			</view>
-			<view class="radionSel">
+			<!-- <view class="radionSel">
 					<radio  checked="{{checkedShow}}" bindtap="radio"/>
 				<view>
 					记住账号密码
 				</view>
-			</view>
+			</view> -->
 		</view>
 		<view class="logBtn" bindtap="log">
 			登录

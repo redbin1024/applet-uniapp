@@ -164,9 +164,9 @@ Page({
   bindPickerChange: function(e) {
     let value=e.detail.value
     if(value==0){
-      // wx.navigateTo({
-      //   url: '/pages/newLogin/register/register',
-      // })
+      wx.navigateTo({
+        url: '/pages/newLogin/employeeRegister/employeeRegister',
+      })
     }else if (value==1) {
       wx.navigateTo({
         url: '/pages/newLogin/register/register',

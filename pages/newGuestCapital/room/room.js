@@ -291,7 +291,7 @@ let datess=this.getOccupationStyless(lastMonth,lastMonths)
     data.year=date[0]
     data.month=date[1]-1
   }
-  if(left.data.date3=='请选择时间'){
+  if(left.data.date3=='请选择时间'||left.data.date3==''){
     data.month=left.data.month-1
     data.year=left.data.year
   }

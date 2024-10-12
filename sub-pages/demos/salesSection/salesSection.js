@@ -48,7 +48,8 @@ Page({
     //   onInit: combo,
     // },
 
-    month: "",
+    month:-1,
+    year:'',
     choicename: "本月",
     cluEpullDownShow: false,
     bgColor: "",
@@ -59,64 +60,7 @@ Page({
       { title: "本周", value: "week" },
       { title: "当天", value: "day" },
     ],
-    cloeList: [
-      {
-        month: -1,
-        name: "本月",
-      },
-      {
-        month: -2,
-        name: "历史",
-      },
-      {
-        month: 11,
-        name: "12月",
-      },
-      {
-        month: 10,
-        name: "11月",
-      },
-      {
-        month: 9,
-        name: "10月",
-      },
-      {
-        month: 8,
-        name: "9月",
-      },
-      {
-        month: 7,
-        name: "8月",
-      },
-      {
-        month: 6,
-        name: "7月",
-      },
-      {
-        month: 5,
-        name: "6月",
-      },
-      {
-        month: 4,
-        name: "5月",
-      },
-      {
-        month: 3,
-        name: "4月",
-      },
-      {
-        month: 2,
-        name: "3月",
-      },
-      {
-        month: 1,
-        name: "2月",
-      },
-      {
-        month: 0,
-        name: "1月",
-      },
-    ],
+    cloeList: [],
     moonIndex: 0,
     intentionList: [
       {
@@ -202,6 +146,31 @@ Page({
    */
   onLoad(options) {
     // this.getPageList();
+     // 初始化日期选项，推移六个月的日期
+     const dateOptions = [
+      {
+        month:-1,
+        name:'本月',
+      },
+    ];
+    for (let i = 5; i >= 0; i--) {
+      const date = new Date();
+      date.setMonth((date.getMonth()+1)-6, 1);
+      const year = date.getFullYear();
+      const month = (date.getMonth() +i).toString().padStart(2, '0');
+      let time=`${year}-${month}`
+      let times={
+        name:time,
+        year:year,
+        month:month
+      }
+      dateOptions.push(times);
+    }
+    dateOptions.push( {
+      month:-2,
+      name:'历史',
+    },);
+    this.setData({ cloeList:dateOptions });
   },
 
   /**
@@ -285,6 +254,7 @@ Page({
     if (left.data.month != -2 && left.data.month != -1) {
       data.queryPeriod = 1;
       data.month = left.data.month;
+      data.year=left.data.year
     }
     axios.get(api.leadStats, data).then((res) => {
       if (res.data.code == 200) {
@@ -331,11 +301,13 @@ Page({
     const queryPeriod = e.currentTarget.dataset.index;
     const choicename = e.currentTarget.dataset.choicename;
     const month = e.currentTarget.dataset.month;
+    const year = e.currentTarget.dataset.year
     this.setData({
       queryPeriod: queryPeriod,
       choiceIndex: queryPeriod,
       choicename: choicename,
       month: month,
+      year:year
     });
   },
   onJump(e) {

@@ -186,5 +186,6 @@ module.exports = {
   orderEntry: baseUrl + "mp/customer_track/orderEntry", //销售端订单录入
   contractPage: baseUrl + "mp/customer_track/contract_page", //分页查询客户签约列表
   customerTrackPage: baseUrl + "mp/customer_track/page", //分页查询客户列表
+  merchantDetail: baseUrl + "mp/merchant/detail", //通过tenantId获取商户详细信息
 };
 
