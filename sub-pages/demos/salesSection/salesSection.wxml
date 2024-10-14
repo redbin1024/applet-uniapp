@@ -23,11 +23,23 @@
                     </view> -->
 
                     <view class="list_item">
-                        <!-- <p class="problemtitle">线索阶段</p> -->
-                        <!-- <view class="container_canvas"> -->
-                        <!-- <ec-canvas force-use-old-canvas="false" id="mychart-dom-bar" canvas-id="mychart-bar"
-                            ec="{{ ec }}"></ec-canvas> -->
-                        <!-- </view> -->
+                        <view class="inform2">
+                            <view class="problemtitle">
+                                线索数据
+                            </view>
+                            <view class="inform2_1" bindtap="cluEpullDown">
+                                <view class="inform2_2">
+                                    {{choicename}}
+                                </view>
+                                <image
+                                    src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png"
+                                    mode="" style="width: 20rpx;height: 13rpx;" />
+                            </view>
+                        </view>
+                        <view class="container_canvas">
+                        <ec-canvas force-use-old-canvas="false" id="mychart-dom-bar" canvas-id="mychart-bar"
+                            ec="{{ ec }}"></ec-canvas>
+                        </view>
 
                         <view class="inform2">
                             <view class="problemtitle">
