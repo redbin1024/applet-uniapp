@@ -82,7 +82,7 @@ Page({
   },
   guestCapital(){//客资跟踪
     wx.navigateTo({
-      url: '/pages/newGuestCapital/guestCapital/guestCapital',
+      url: '/sub-pages/demos/guestCapital/guestCapital',
     })
   },
   room(){//房态管理

@@ -193,7 +193,8 @@
         "channelincome/channelincome",
         "tabDetails/tabDetails",
         "cueData/cueData",
-        "amount/amount"
+        "amount/amount",
+        "guestCapital/guestCapital"
       ]
     }
   ],

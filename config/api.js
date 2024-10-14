@@ -187,5 +187,10 @@ module.exports = {
   contractPage: baseUrl + "mp/customer_track/contract_page", //分页查询客户签约列表
   customerTrackPage: baseUrl + "mp/customer_track/page", //分页查询客户列表
   merchantDetail: baseUrl + "mp/merchant/detail", //通过tenantId获取商户详细信息
+  employeRegister: baseUrl + "mp/merchant/employee/register", //员工注册
+  roleList: baseUrl + "mp/merchant/role_list", //查询员工角色列表
+  postList: baseUrl + "mp/merchant/post_list", //通过tenantId获取商户职位列表
+  getCustomerSourceStats: baseUrl + "mp/customer_track/getCustomerSourceStats", //查询每个渠道的客户信息统计
+  getCustomerSalesStats: baseUrl + "mp/customer_track/getCustomerSalesStats", //查询每个销售员的客户统计
 };
 

@@ -27,7 +27,12 @@ function combo(canvas, width, height) {
         }
       },
       legend: {
-        data: ['Evaporation', 'Precipitation', 'Temperature']
+        data: ['派发人员', '到店人数', '成交人数','成交金额'],
+        orient: 'horizontal', // 布局方向，水平
+        x: 'left', // 水平安放位置，默认左对齐
+        y: 'bottom', // 垂直安放位置，默认顶部
+        // 可以通过 top 改为 bottom 使图例在统计图下方
+        left: 20 // 调整图例距离统计图的距离
       },
       xAxis: [
         {
@@ -62,51 +67,192 @@ function combo(canvas, width, height) {
       ],
       series: [
         {
-          name: 'Evaporation',
+          name: '派发人员',
           type: 'bar',
           tooltip: {
             valueFormatter: function (value) {
-              return value + ' ml';
+              return value 
             }
           },
           data: [
             2.0, 4.9, 7.0, 23.2, 25.6, 76.7, 135.6, 162.2, 32.6, 20.0, 6.4, 3.3
-          ]
+          ],
+          itemStyle:{
+            color:'#3F6FFF'
+          }
         },
         {
-          name: 'Precipitation',
+          name: '到店人数',
           type: 'bar',
           tooltip: {
             valueFormatter: function (value) {
-              return value + ' ml';
+              return value 
             }
           },
           data: [
             2.6, 5.9, 9.0, 26.4, 28.7, 70.7, 175.6, 182.2, 48.7, 18.8, 6.0, 2.3
-          ]
+          ],
+          itemStyle:{
+            color:'#FF6C11'
+          }
         },
         {
-          name: 'Precipitation',
+          name: '成交人数',
           type: 'bar',
           tooltip: {
             valueFormatter: function (value) {
-              return value + ' ml';
+              return value 
             }
           },
           data: [
             2.6, 5.9, 9.0, 26.4, 28.7, 70.7, 175.6, 182.2, 48.7, 18.8, 6.0, 2.3
-          ]
+          ],
+          itemStyle:{
+            color:'#0BBD71'
+          }
         },
         {
-          name: 'Temperature',
+          name: '成交金额',
           type: 'line',
           yAxisIndex: 1,
           tooltip: {
             valueFormatter: function (value) {
-              return value + ' °C';
+              return value 
             }
           },
-          data: [2.0, 2.2, 3.3, 4.5, 6.3, 10.2, 20.3, 23.4, 23.0, 16.5, 12.0, 6.2]
+          data: [2.0, 2.2, 3.3, 4.5, 6.3, 10.2, 20.3, 23.4, 23.0, 16.5, 12.0, 6.2],
+          itemStyle:{
+            color:'#3F6FFF'
+          }
+        }
+      ]
+  };
+  chart.setOption(option);
+  return chart;
+}
+function combo1(canvas, width, height) {
+  const chart = echarts.init(canvas, null, {
+    width: width,
+    height: height,
+  });
+  canvas.setChart(chart);
+
+  var option = {
+      tooltip: {
+        trigger: 'axis',
+        axisPointer: {
+          type: 'cross',
+          crossStyle: {
+            color: '#999'
+          }
+        }
+      },
+      toolbox: {
+        feature: {
+          dataView: { show: false, readOnly: false },
+          magicType: { show: false, type: ['line', 'bar'] },
+          restore: { show: false },
+          saveAsImage: { show: false }
+        }
+      },
+      legend: {
+        data: ['派发人员', '到店人数', '成交人数','成交金额'],
+        orient: 'horizontal', // 布局方向，水平
+        x: 'left', // 水平安放位置，默认左对齐
+        y: 'bottom', // 垂直安放位置，默认顶部
+        // 可以通过 top 改为 bottom 使图例在统计图下方
+        left: 20 // 调整图例距离统计图的距离
+      },
+      xAxis: [
+        {
+          type: 'category',
+          data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+          axisPointer: {
+            type: 'shadow'
+          }
+        }
+      ],
+      yAxis: [
+        {
+          type: 'value',
+          name: '单位:人',
+          min: 0,
+          max: 250,
+          interval: 50,
+          axisLabel: {
+            formatter: '{value}'
+          }
+        },
+        {
+          type: 'value',
+          name: '单位:元',
+          min: 0,
+          max: 25,
+          interval: 5,
+          axisLabel: {
+            formatter: '{value}'
+          }
+        }
+      ],
+      series: [
+        {
+          name: '派发人员',
+          type: 'bar',
+          tooltip: {
+            valueFormatter: function (value) {
+              return value 
+            }
+          },
+          data: [
+            2.0, 4.9, 7.0, 23.2, 25.6, 76.7, 135.6, 162.2, 32.6, 20.0, 6.4, 3.3
+          ],
+          itemStyle:{
+            color:'#3F6FFF'
+          }
+        },
+        {
+          name: '到店人数',
+          type: 'bar',
+          tooltip: {
+            valueFormatter: function (value) {
+              return value 
+            }
+          },
+          data: [
+            2.6, 5.9, 9.0, 26.4, 28.7, 70.7, 175.6, 182.2, 48.7, 18.8, 6.0, 2.3
+          ],
+          itemStyle:{
+            color:'#FF6C11'
+          }
+        },
+        {
+          name: '成交人数',
+          type: 'bar',
+          tooltip: {
+            valueFormatter: function (value) {
+              return value 
+            }
+          },
+          data: [
+            2.6, 5.9, 9.0, 26.4, 28.7, 70.7, 175.6, 182.2, 48.7, 18.8, 6.0, 2.3
+          ],
+          itemStyle:{
+            color:'#0BBD71'
+          }
+        },
+        {
+          name: '成交金额',
+          type: 'line',
+          yAxisIndex: 1,
+          tooltip: {
+            valueFormatter: function (value) {
+              return value 
+            }
+          },
+          data: [2.0, 2.2, 3.3, 4.5, 6.3, 10.2, 20.3, 23.4, 23.0, 16.5, 12.0, 6.2],
+          itemStyle:{
+            color:'#3F6FFF'
+          }
         }
       ]
   };
@@ -118,10 +264,15 @@ Page({
    * 页面的初始数据
    */
   data: {
+    indexSel:0,
+    indexSel1:0,
+    array:['全部','近一周','近一月','仅一季'],
     ec: {
       onInit: combo,
     },
-
+    ec1: {
+      onInit: combo1,
+    },
     month:-1,
     year:'',
     choicename: "本月",
@@ -583,5 +734,17 @@ Page({
     wx.navigateTo({
       url: '/pages/newGuestCapital/transaction/transaction',
     })
-        }
+        },
+    bindPickerChange1: function(e) {
+      console.log('picker发送选择改变，携带值为', e.detail.value)
+      this.setData({
+        indexSel: e.detail.value
+      })
+    },
+    bindPickerChange2: function(e) {
+      console.log('picker发送选择改变，携带值为', e.detail.value)
+      this.setData({
+        indexSel1: e.detail.value
+      })
+    },
 });

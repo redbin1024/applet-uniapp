@@ -13,6 +13,7 @@ Page({
       contactName:'',
       contactPhone:'',
       address:'请选择企业地址',
+      password:''
     },
 
   },
@@ -142,6 +143,14 @@ Page({
     if(from.contactPhone==''){
       wx.showToast({
         title:'请填写联系电话',
+        icon: 'none',
+        duration: 2000//持续的时间
+      })
+      return
+    }
+    if(from.password==''){
+      wx.showToast({
+        title:'请填写密码',
         icon: 'none',
         duration: 2000//持续的时间
       })

@@ -14,10 +14,13 @@ Page({
     charList:[],
     wzColor:"#ffffff",
     from:{
-      merchantName:'',
-      contactName:'',
-      contactPhone:'',
-      address:'请选择城市',
+      name:'',
+      phone:'',
+      confirmPassword:'',
+      tenantId:'',
+      phone:'',
+      roleId:'',
+      postId:''
     },
 
   },
@@ -26,7 +29,11 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-this.getsalesOptions()
+this.getroleList(options.tenantId)
+this.getpostList(options.tenantId)
+this.setData({
+  'from.tenantId':options.tenantId
+})
   },
 
   /**
@@ -99,7 +106,7 @@ this.getsalesOptions()
   },
   apply(){//申请入驻
     let left=this
-    axios.post(api.apply,left.data.from).then(res => {
+    axios.post(api.employeRegister,left.data.from).then(res => {
         if(res.data.code==200){
           wx.showToast({
             title:'提交成功',
@@ -108,7 +115,7 @@ this.getsalesOptions()
           })
           setTimeout(()=>{
             wx.navigateBack({
-              delta: 1  // 返回的页面数，如果 delta 大于现有页面数，则返回到首页。
+              delta: 2  // 返回的页面数，如果 delta 大于现有页面数，则返回到首页。
             });
           },2000)
       
@@ -121,42 +128,51 @@ this.getsalesOptions()
         }
     })
   },
-  bindRegionChange: function (e) {
-    let value=e.detail.value
-    let address=value[0]+value[1]+value[2]
-    this.setData({
-      'from.address': address
-    })
-  },
   add(){
     let from=this.data.from
-    if(from.merchantName==''){
+    if(from.postId==''){
       wx.showToast({
-        title:'请填写商家名称',
+        title:'请选择职位',
         icon: 'none',
         duration: 2000//持续的时间
       })
       return
     }
-    if(from.contactName==''){
+    if(from.roleId==''){
       wx.showToast({
-        title:'请填写联系人姓名',
+        title:'请选择角色',
         icon: 'none',
         duration: 2000//持续的时间
       })
       return
     }
-    if(from.contactPhone==''){
+    if(from.name==''){
       wx.showToast({
-        title:'请填写联系电话',
+        title:'请填写姓名',
         icon: 'none',
         duration: 2000//持续的时间
       })
       return
     }
-    if(from.address=='请选择城市'){
+    if(from.phone==''){
       wx.showToast({
-        title:'请选择城市',
+        title:'请填写联系方式',
+        icon: 'none',
+        duration: 2000//持续的时间
+      })
+      return
+    }
+    if(from.password==''){
+      wx.showToast({
+        title:'请填写密码',
+        icon: 'none',
+        duration: 2000//持续的时间
+      })
+      return
+    }
+    if(from.confirmPassword==''){
+      wx.showToast({
+        title:'请填写确认密码',
         icon: 'none',
         duration: 2000//持续的时间
       })
@@ -173,39 +189,78 @@ this.getsalesOptions()
         icon: 'none',
       });
       this.setData({
-        'from.contactPhone':''
+        'from.phone':''
       })
       return;
     }
     this.setData({
-      'from.contactPhone':phoneNumber
+      'from.phone':phoneNumber
     })
     // 手机号格式正确的处理逻辑
   },
   cancel(){//取消
-
+    let data={
+      name:'',
+      phone:'',
+      confirmPassword:'',
+      tenantId:'',
+      phone:'',
+      roleId:'',
+      postId:''
+    }
+    this.setData({
+      'from':data
+    })
+    setTimeout(()=>{
+      wx.navigateBack({
+        delta: 1  // 返回的页面数，如果 delta 大于现有页面数，则返回到首页。
+      });
+    },2000)
   },
   bindPickerChange(e) {//职位
     let value=e.detail.value
     this.setData({
       selectedIndex:value ,
-      userId:this.data.chargeList[value].userId
+      'from.postId':this.data.chargeList[value].value
   })
   },
   bindPickerChanges(e) {//角色
     let value=e.detail.value
     this.setData({
       charIndex:value ,
+      'from.roleId':this.data.chargeList[value].id
   })
   },
-  getsalesOptions(){//查询普通销售员工列表
+  getroleList(tenantId){//查询员工角色列表
+    let data={
+      tenantId:tenantId
+    }
     let left=this
-    axios.get(api.salesOptions).then(res => {
+    axios.get(api.roleList,data).then(res => {
+      if(res.data.code==200){
+        let data=res.data.data
+            left.setData({
+              charList:data
+            })
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
+  getpostList(tenantId){//通过tenantId获取商户职位列表
+    let left=this
+    let data={
+      tenantId:tenantId
+    }
+    axios.get(api.postList,data).then(res => {
       if(res.data.code==200){
         let data=res.data.data
             left.setData({
               chargeList:data,
-              charList:data
             })
           }else{
             wx.showToast({

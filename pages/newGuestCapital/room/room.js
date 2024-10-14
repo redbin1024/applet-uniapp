@@ -6,6 +6,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    dateType:'',
     year:'',
     month:0,
     rool:false,
@@ -176,16 +177,19 @@ let datess=this.getOccupationStyless(lastMonth,lastMonths)
     this.setData({
       date1: e.detail.value,
     });
+    this.occupationRange()
   },
   bindDateChanges: function (e) {
     this.setData({
       date2: e.detail.value,
     });
+    this.occupationRange()
   },
   bindDateChangess: function (e) {
     this.setData({
       date3: e.detail.value,
     });
+    this.checkinStatus()
   },
 
   room(e) {
@@ -197,10 +201,12 @@ let datess=this.getOccupationStyless(lastMonth,lastMonths)
       roomXX:roomXX
     });
   },
-  choice() {
+  choice(e) {
+    let dateType = e.currentTarget.dataset.datetype
     this.setData({
       cluEpullDownShow: !this.data.cluEpullDownShow,
-      rool:!this.data.rool
+      rool:!this.data.rool,
+      dateType:dateType
     });
   },
   cluEchoice(e) {
@@ -226,6 +232,12 @@ let datess=this.getOccupationStyless(lastMonth,lastMonths)
       cluEpullDownShow: !this.data.cluEpullDownShow,
       rool:!this.data.rool
     });
+    if(this.data.dateType==1){
+      this.checkinStatus()
+    }
+    if(this.data.dateType==2){
+      this.occupationRange()
+    }
   },
   inquire() {
    let datess= this.getOccupationStyless(this.data.date1,this.data.date2)

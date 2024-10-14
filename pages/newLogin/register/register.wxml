@@ -37,7 +37,7 @@
 					*密码
 				</view>
 				<view class="inputContent2">
-				<input type="number" value="{{from.contactPhone}}"   placeholder="请输入密码"  bindblur="checkPhoneNumber" data-name="from.contactPhone"  placeholder-class="b-palceholder"/>
+				<input type="number" value="{{from.password}}"   placeholder="请输入密码"  bindblur="checkPhoneNumber" data-name="from.password"  placeholder-class="b-palceholder"/>
 				</view>
 			</view>
 			<view class="inputContent">

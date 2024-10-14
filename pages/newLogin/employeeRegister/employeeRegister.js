@@ -1,4 +1,6 @@
 // pages/newLogin/employeeRegister/employeeRegister.js
+const axios = require('../../../utils/request.js').default;
+const api = require('../../../config/api.js');
 Page({
 
   /**
@@ -6,6 +8,8 @@ Page({
    */
   data: {
     wzColor:"#ffffff",
+    tenantId:'',
+    merchantDetail:''
   },
 
   /**
@@ -75,8 +79,43 @@ Page({
     }
   },
   next(){
-    wx.navigateTo({
-      url: '/pages/newLogin/employeeRegisters/employeeRegisters',
+    if(this.data.merchantDetail.companyName&&this.data.tenantId){
+      wx.navigateTo({
+        url: '/pages/newLogin/employeeRegisters/employeeRegisters?tenantId='+this.data.tenantId,
+      })
+    }else{
+      wx.showToast({
+        title: '请输入企业编号查出对应的企业名称',
+        icon: 'none',
+        duration: 2000//持续的时间
+      })
+    }
+
+  },
+  bindInput(e){
+     this.getmerchantDetail(e.detail.value)
+    this.setData({
+      tenantId:e.detail.value
     })
-  }
+  },
+  getmerchantDetail(tenantId){//通过tenantId获取商户详细信息
+    let left=this
+    let data={
+      tenantId:tenantId
+    }
+    axios.get(api.merchantDetail,data).then(res => {
+      if(res.data.code==200){
+        let data=res.data.data
+            left.setData({
+              merchantDetail:data
+            })
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
 })
