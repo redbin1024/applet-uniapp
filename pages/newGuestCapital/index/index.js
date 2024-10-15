@@ -95,6 +95,11 @@ Page({
       url: '/pages/newGuestCapital/indexs/indexs',
     })
   },
+  employeeManagement(){//员工管理
+   wx.navigateTo({
+     url: '/pages/newLogin/employeeManagement/employeeManagement',
+   })
+  },
    capital(){//签约管理
         wx.navigateTo({
           url: '/pages/newGuestCapital/signContract/signContract',

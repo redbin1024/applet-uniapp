@@ -285,7 +285,10 @@
 					</view>
 				</view>
 				<view class="list5">
-					<view class="list5_1" bindtap="popUpShow" data-item="{{item}}" data-customerid="{{item.customerId}}">
+					<!-- <view class="list5_1" bindtap="popUpShow" data-item="{{item}}" data-customerid="{{item.customerId}}">
+						查看客户备注
+					</view> -->
+					<view class="list5_1">
 						查看客户备注
 					</view>
 				</view>

@@ -7,9 +7,28 @@ Page({
    * 页面的初始数据
    */
   data: {
+    name:'',
+    typeName:'',
+    charIndex:'',
+    charList:[
+      {
+        name:'护理人员',
+        type:'NURSE'
+      },
+      {
+        name:'销售人员',
+        type:'SALE'
+      },
+      {
+        name:'其他',
+        type:'OTHER'
+      },
+    ],
     from:{
+      id:'',
       name:'',
-      name1:'',
+      type:'',
+      sort:0
     },
     type:'',
     showIndex:null,//打开弹窗的对应下标
@@ -18,6 +37,7 @@ Page({
     pageNum:1,
     types:'',
     myPageList:[],
+    employeePostPageList:[],
     currentIndex:0,
     tabList:[
       {
@@ -36,7 +56,7 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+   
   },
 
   /**
@@ -50,7 +70,7 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-
+    this.getList()
   },
 
   /**
@@ -82,7 +102,13 @@ Page({
       this.setData({
         pageNum: this.data.pageNum + 1,
       })
-      this.getList()
+      if(this.data.currentIndex==0){//员工列表
+        this.getList()
+      }else if(this.data.currentIndex==1){//职位管理
+        this.getemployeePostPage()
+      }else if(this.data.currentIndex==2){//审核管理
+        this.getList()
+      }
       }
   },
 
@@ -98,8 +124,15 @@ Page({
           this.setData({
             //拿到当前索引并动态改变
             currentIndex:index,
+            pageNum:1
           })
-          this.getList()
+          if(index==0){//员工列表
+            this.getList()
+          }else if(index==1){//职位管理
+            this.getemployeePostPage()
+          }else if(index==2){//审核管理
+            this.getList()
+          }
       },
       getList(){
         let left=this
@@ -107,7 +140,13 @@ Page({
           pageSize:left.data.pageSize,
           pageNum:left.data.pageNum,
         }
-        axios.get(api.allPage,data).then(res => {
+        if(left.data.name&&left.data.currentIndex==0){
+          data.keyword = left.data.name
+        }
+        if(left.data.currentIndex==2){
+          data.auditStatus = 0
+        }
+        axios.get(api.employeePage,data).then(res => {
           if(res.data.code==200){
             let data=res.data.rows
             let types =data.length == 10 ? 1 : 2;
@@ -133,13 +172,63 @@ Page({
               }
         })
       },
+      getemployeePostPage(){//职位管理
+        let left=this
+        let data={
+          pageSize:left.data.pageSize,
+          pageNum:left.data.pageNum,
+        }
+        axios.get(api.employeePostPage,data).then(res => {
+          if(res.data.code==200){
+            let data=res.data.rows
+            let types =data.length == 10 ? 1 : 2;
+            let dtnow;
+            if (left.data.pageNum == 1) {
+            dtnow = []
+            } else {
+            dtnow = left.data.employeePostPageList
+            }
+             data.forEach(item => {
+               item.check=false
+             });
+                left.setData({
+                  employeePostPageList:dtnow.concat(data),
+            types:types
+                })
+              }else{
+                wx.showToast({
+                  title:  res.data.msg,
+                  icon: 'none',
+                  duration: 2000//持续的时间
+                })
+              }
+        })
+      },
        // 打开弹窗
   openPopup(e){
     var index = e.currentTarget.dataset.index;
     var type = e.currentTarget.dataset.type;
-    this.setData({
-      showIndex:index,
-      type:type
+    var itemList = e.currentTarget.dataset.item
+    if(type==2){
+      this.setData({
+        showIndex:index,
+      })
+    }else{
+      this.setData({
+        showIndex:index,
+        type:type,
+        itemList:itemList,
+        'from.id':itemList.id,
+        'from.name':itemList.name,
+        'from.type':itemList.type,
+        'from.sort':itemList.sort,
+        typeName:itemList.type=='OTHER'?'其他':itemList.type=='NURSE'?'护理人员':itemList.type=='SALE'?'销售人员':''
+      })
+    }
+    wx.setPageStyle({
+      style: {
+        overflow: 'hidden'
+      }
     })
   },
   //关闭弹窗
@@ -147,18 +236,23 @@ Page({
     this.setData({
       showIndex:null
     })
+    wx.setPageStyle({
+      style: {
+        overflow: 'auto'
+      }
+    })
   },
   verifyPopup(){
      let from=this.data.from
+    //  if(from.type==''){
+    //   wx.showToast({
+    //     title:  "请填写职业编号",
+    //     icon: 'none',
+    //     duration: 2000//持续的时间
+    //   })
+    //   return
+    //  }
      if(from.name==''){
-      wx.showToast({
-        title:  "请填写职业编号",
-        icon: 'none',
-        duration: 2000//持续的时间
-      })
-      return
-     }
-     if(from.name1==''){
       wx.showToast({
         title:  "请填写职业名称",
         icon: 'none',
@@ -166,25 +260,63 @@ Page({
       })
       return
      }
-     this.getadd()
+     if(from.type==''){
+      wx.showToast({
+        title:  "请选择岗位类型",
+        icon: 'none',
+        duration: 2000//持续的时间
+      })
+      return
+     }
+     if(this.data.type==1){//修改职位管理
+    this.getupdate()
+     }else if(this.data.type==2){//新增职位管理
+      this.getadd()
+     }
+  },
+  getupdate(){//修改职位
+    let left=this
+    axios.post(api.employeePostUpdate,left.data.from).then(res => {
+      if(res.data.code==200){
+        left.setData({
+          showIndex:null
+        })
+        left.getemployeePostPage()
+        wx.showToast({
+          title:  '修改成功',
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
   },
   getadd(){//新增职位
     let left=this
-    // axios.get(api.salesOptions).then(res => {
-    //   if(res.data.code==200){
-    //     let data=res.data.data
-    //         left.setData({
-    //           chargeList:data,
-    //           charList:data
-    //         })
-    //       }else{
-    //         wx.showToast({
-    //           title:  res.data.msg,
-    //           icon: 'none',
-    //           duration: 2000//持续的时间
-    //         })
-    //       }
-    // })
+    axios.post(api.employeePostSave,left.data.from).then(res => {
+      if(res.data.code==200){
+        left.setData({
+          showIndex:null
+        })
+        left.getemployeePostPage()
+        wx.showToast({
+          title:  '新增成功',
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
   },
   /**
    * 生命周期函数--监听页面初次渲染完成
@@ -202,18 +334,21 @@ Page({
   },
   addEmployee(e){//新增员工
     var type = e.currentTarget.dataset.type;
+    var employeeId = e.currentTarget.dataset.id
 wx.navigateTo({
-  url: '/pages/newLogin/addEmployee/addEmployee?type='+type,
+  url: '/pages/newLogin/addEmployee/addEmployee?type='+type+'&employeeId='+employeeId,
 })
   },
-  employeDetails(){//员工详情
+  employeDetails(e){//员工详情
+    var employeeId = e.currentTarget.dataset.id
     wx.navigateTo({
-      url: '/pages/newLogin/employeDetails/employeDetails',
+      url: '/pages/newLogin/employeDetails/employeDetails?employeeId='+employeeId,
     })
   },
-  examine(){//审核
+  examine(e){//审核
+    var employeeId = e.currentTarget.dataset.id
     wx.navigateTo({
-      url: '/pages/newLogin/employeExamine/employeExamine',
+      url: '/pages/newLogin/employeExamine/employeExamine?employeeId='+employeeId,
     })
   },
   bindInput(e){//输入框
@@ -223,4 +358,47 @@ wx.navigateTo({
       [`${name}`]:value
     })
   },
+  employeeDisable(e){//禁用员工
+    let left=this
+    var employeeId = e.currentTarget.dataset.id
+    let data={
+      employeeId:employeeId
+    }
+    axios.post(api.employeeDisable,data).then(res => {
+      if(res.data.code==200){
+        wx.showToast({
+          title:  '移除成功',
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+        left.getList()
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
+  bindPickerChanges(e) {//岗位类型
+    let value=e.detail.value
+    this.setData({
+      charIndex:value ,
+      'from.type':this.data.charList[value].type,
+      typeName:this.data.charList[value].name,
+  })
+  },
+  bindInput1(e){
+    let name=e.detail.value
+    this.setData({
+      name:name
+    })
+  },
+  headInputBtn(){
+    this.setData({
+       pageNum: 1,
+    })
+    this.getList()
+  }
 })

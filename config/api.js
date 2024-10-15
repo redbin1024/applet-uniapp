@@ -192,5 +192,18 @@ module.exports = {
   postList: baseUrl + "mp/merchant/post_list", //通过tenantId获取商户职位列表
   getCustomerSourceStats: baseUrl + "mp/customer_track/getCustomerSourceStats", //查询每个渠道的客户信息统计
   getCustomerSalesStats: baseUrl + "mp/customer_track/getCustomerSalesStats", //查询每个销售员的客户统计
+
+  employeePost: baseUrl + "mp/employee_post/options", //查询员工职位下拉列表选项
+  currentDetail: baseUrl + "mp/merchant/current_detail", //获取当前商户详情
+  employeePage: baseUrl + "mp/employee/page", //分页查询员工列表
+  employeeDetail: baseUrl + "mp/employee/detail", //查询员工详情
+  employeeCreate: baseUrl + "mp/employee/create", //新增员工
+  employeeUpdate: baseUrl + "mp/employee/update", //修改员工 
+  employeeDisable: baseUrl + "mp/employee/disable", //禁用员工 
+
+  employeePostPage: baseUrl + "mp/employee_post/page", //查询员工职位列表 
+  employeePostUpdate: baseUrl + "mp/employee_post/update", //修改员工职位 
+  employeePostSave: baseUrl + "mp/employee_post/save", //新增员工职位 
+  employeeAudit: baseUrl + "mp/employee/audit", //员工注册审核 
 };
 

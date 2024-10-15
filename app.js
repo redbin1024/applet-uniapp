@@ -150,8 +150,11 @@ App({
 		// 		url: '/pages/newGuestCapital/index/index',
 		// 	})
     // }else{
+		// 	// wx.redirectTo({
+		// 	// 	url: '/pages/internalRhyme/internalRhyme',
+		// 	// })
 		// 	wx.redirectTo({
-		// 		url: '/pages/internalRhyme/internalRhyme',
+		// 		url: '/pages/newLogin/login/login',
 		// 	})
 		// }
 	},

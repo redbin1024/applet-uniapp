@@ -8,12 +8,16 @@ Page({
    */
   data: {
     bgColor:'',
+    employeeDetail:'',
+    currentDetail:''
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    this.employeeDetail(options.employeeId)
+    this.getcurrentDetail()
   },
 
   /**
@@ -74,5 +78,42 @@ Page({
         bgColor:''
       })
     }
+  },
+  employeeDetail(employeeId){//查询员工详情
+    let left=this
+    let data={
+      employeeId:employeeId
+    }
+    axios.get(api.employeeDetail,data).then(res => {
+      if(res.data.code==200){
+        let data=res.data.data
+            left.setData({
+              employeeDetail:data,
+            })
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
+  getcurrentDetail(){//获取当前商户详情
+    let left=this
+    axios.get(api.currentDetail).then(res => {
+      if(res.data.code==200){
+        let data=res.data.data
+            left.setData({
+              currentDetail:data,
+            })
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
   },
 })

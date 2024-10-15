@@ -16,7 +16,24 @@
 </scroll-view>
 
 	 <view class="content">
-		<view class="personCharges">
+		 <view class="personCharges">
+			<view class="headInput" >
+				<view class="headInput1">
+				<image src="http://cdn.xiaodingdang1.com/2024/10/15/f4577159d7ac4ae8b58bc1cb267bf955.png" mode="" style="width: 30rpx;height: 32rpx;"/>
+				</view>
+				<input type="text" placeholder="请输入客户姓名或手机号" class="headInput2" bindinput='bindInput1' />
+				<view class="headInputBtn" bindtap="headInputBtn">
+					搜索
+				</view>
+			</view>
+			<view class="headInput3" bindtap="openPopup" data-index="4">
+				<view>
+					筛选
+				</view>
+				<image src="http://cdn.xiaodingdang1.com/2024/10/15/4f7bd97ce1634e5f92a9a7f429045bce.png" mode="" style="width: 22rpx;height: 14rpx;margin-left: 10rpx;"/>
+			</view>
+		 </view>
+		<!-- <view class="personCharges">
 			<view class="personCharge">
 				<picker bindchange="bindPickerChange" mode="selector" mode:value="{{selectedIndex}}" range="{{chargeList}}" range-key="name">
 					<view class="pickers">
@@ -47,7 +64,7 @@
 					</view>
 				</picker>
 			</view>
-		</view>
+		</view> -->
 		<view  class="lists">
 		 <view class="list" wx:for="{{myPageList}}" wx:key="index">
 			 <view class="listTitle">
@@ -120,4 +137,30 @@
 		 </view>
 		 </view>
 	 </view>
+	 <!-- 右边弹窗 -->
+	 <view >
+<view class="popup-box" wx:if="{{showIndex=='4'}}" bindtap="closePopup" ></view> 
+<view class="info-right" wx:if="{{showIndex=='4'}}" >
+  <view class="row-info">
+    <view>
+      <text class="line left-line"></text>
+      <text>《登高》</text>
+      <text class="line right-line"></text>
+    </view>
+    <view class="row-author">杜甫 〔唐代〕</view>
+    <view>风急天高猿啸哀，</view>
+    <view>渚清沙白鸟飞回。</view>
+    <view>无边落木萧萧下，</view>
+    <view>不尽长江滚滚来。</view>
+    <view>万里悲秋常作客，</view>
+    <view>百年多病独登台。</view>
+    <view>艰难苦恨繁霜鬓，</view>
+    <view>潦倒新停浊酒杯。</view>
+  </view>
+  <view class="row-btn fixed">
+    <view class="left-btn" bindtap="closePopup">取消</view>
+    <view class="right-btn">确认</view>
+  </view>
+</view>
+</view>
 </view>

@@ -2,12 +2,19 @@
 	background: #F8F9F9;
 	margin-bottom: 40rpx;
 }
+.headTab{
+	position: fixed;
+	width: 100%;
+}
 .contentTab {
 	display: flex;
 	align-items: center;
-	justify-content: space-between;
 	padding: 22rpx 68rpx;
 	background: #ffffff;
+	z-index: 999;
+}
+.contentTab1{
+	width: 100%;
 }
 
 .title-sel-selected {
@@ -17,6 +24,7 @@
 	flex-direction: column;
 	align-items: center;
 	font-weight: bold;
+	height: 60rpx;
 }
 
 .title-sel-selecteds {
@@ -25,6 +33,7 @@
 	display: flex;
 	flex-direction: column;
 	align-items: center;
+	height: 60rpx;
 }
 
 .line-style {
@@ -35,9 +44,12 @@
 	margin-top: 10rpx;
 	border-radius: 20rpx;
 }
-
+.kb{
+	height: 120rpx;
+}
 .contentList{
 	padding: 20rpx 32rpx;
+	z-index:9;
 }
 .title{
 	font-weight: bold;
@@ -54,6 +66,13 @@
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
+	width: 100%;
+}
+.list3{
+	width: 60%;
+}
+.list3_1{
+	width: 80%;
 }
 .list1_1{
 	color: #000000;
@@ -128,10 +147,36 @@
 .black{
 	height: 200rpx;
 }
+#pickers{
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 20rpx;
+}
 
 
-
-
+/*顶部搜索框*/
+.headInput1{
+	width: 7%;
+}
+.headInput2{
+	width: 75%;
+}
+.headInput{
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	border: 1rpx solid #3D6BFE;
+	border-radius: 42rpx;
+	padding: 14rpx 32rpx;
+}
+.headInputBtn{
+	padding: 6rpx 20rpx;
+	color: #ffffff;
+	background: #3F6FFF;
+	font-size: 24rpx;
+	border-radius: 60rpx;
+}
 
 /* 蒙层 */
 .popup-box{

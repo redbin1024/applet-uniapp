@@ -7,6 +7,9 @@ Page({
    * 页面的初始数据
    */
   data: {
+    isScroll:true,
+    showIndex:4,//打开弹窗的对应下标
+    height:'',//屏幕高度
     userId:'',
     packageId:'',
     selectedIndex: -1, // 默认选中第一个对象
@@ -224,4 +227,42 @@ Page({
           }
     })
   },
+  openPopup(e){// 打开弹窗
+    var index = e.currentTarget.dataset.index;
+    this.setData({
+      showIndex:index,
+      isScroll:!this.data.isScroll
+    })
+    wx.setPageStyle({
+      style: {
+        overflow: 'hidden'
+      }
+    })
+  },
+  //关闭弹窗
+  closePopup(){
+    this.setData({
+      showIndex:null
+    })
+    wx.setPageStyle({
+      style: {
+        overflow: 'auto'
+      }
+    })
+  },
+  /**
+   * 生命周期函数--监听页面初次渲染完成
+   */
+  onReady() {
+    var that = this;
+    // 动态获取屏幕高度
+    wx.getSystemInfo({
+      success: (result) => {
+        that.setData({
+          height: result.windowHeight
+        });
+      },
+    })
+  },
+ 
 })

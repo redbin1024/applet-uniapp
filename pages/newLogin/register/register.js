@@ -124,6 +124,7 @@ Page({
   },
   add(){
     let from=this.data.from
+    console.log(from);
     if(from.merchantName==''){
       wx.showToast({
         title:'请填写企业名称',
@@ -185,6 +186,8 @@ Page({
     // 手机号格式正确的处理逻辑
   },
   cancel(){//取消
-
+    wx.navigateBack({
+      delta: 1  // 返回的页面数，如果 delta 大于现有页面数，则返回到首页。
+    });
   }
 })

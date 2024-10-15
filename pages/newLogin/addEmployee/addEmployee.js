@@ -7,6 +7,8 @@ Page({
    * 页面的初始数据
    */
   data: {
+    currentDetail:'',
+    employeeDetail:'',
     titleName:'',
     bgColor:'',
     userId:'',
@@ -17,10 +19,11 @@ Page({
     from:{
       name:'',
       phone:'',
-      name1:'',
-      name2:'',
-      passWrod:''
-    }
+      postId:'',
+      roleId:'',
+    },
+    postName:'',
+    roleName:'',
   },
 
   /**
@@ -31,7 +34,13 @@ Page({
       type:options.type,
       titleName:options.type==1?'修改员工':'新增员工'
     })
+    if(options.type==1){
+   this.employeeDetail(options.employeeId)
+    }
    this.getsalesOptions()
+   this.getpostList()
+   this.getroleList()
+   this.getcurrentDetail()
   },
 
   /**
@@ -97,15 +106,16 @@ Page({
     let value=e.detail.value
     this.setData({
       selectedIndex:value ,
-      userId:this.data.chargeList[value].userId,
-      'from.name1':this.data.chargeList[value].userId
+      'from.postId':this.data.chargeList[value].value,
+      postName:this.data.chargeList[value].label,
   })
   },
   bindPickerChanges(e) {//角色
     let value=e.detail.value
     this.setData({
       charIndex:value ,
-      'from.name2':value ,
+      'from.roleId':this.data.charList[value].id,
+      roleName:this.data.charList[value].name,
   })
   },
   getsalesOptions(){//查询普通销售员工列表
@@ -113,10 +123,10 @@ Page({
     axios.get(api.salesOptions).then(res => {
       if(res.data.code==200){
         let data=res.data.data
-            left.setData({
-              chargeList:data,
-              charList:data
-            })
+            // left.setData({
+            //   chargeList:data,
+            //   charList:data
+            // })
           }else{
             wx.showToast({
               title:  res.data.msg,
@@ -151,7 +161,7 @@ Page({
     })
     return
    }
-   if(from.name1==''){
+   if(from.postId==''){
     wx.showToast({
       title: '请选择职业名称',
       icon: 'none',
@@ -159,7 +169,7 @@ Page({
     })
     return
    }
-   if(from.name2==''){
+   if(from.roleId==''){
     wx.showToast({
       title: '请选择角色',
       icon: 'none',
@@ -167,33 +177,65 @@ Page({
     })
     return
    }
-   if(from.passWrod==''){
-    wx.showToast({
-      title: '请填写密码',
-      icon: 'none',
-      duration: 2000//持续的时间
-    })
-    return
-   }
-   this.getadd()
+  //  if(from.passWrod==''){
+  //   wx.showToast({
+  //     title: '请填写密码',
+  //     icon: 'none',
+  //     duration: 2000//持续的时间
+  //   })
+  //   return
+  //  }
+  if(this.data.type==1){
+   this.getUpdate()
+  }else if(this.data.type==2){
+    this.getadd()
+  }
   },
   getadd(){//新增员工
     let left=this
-    // axios.get(api.salesOptions).then(res => {
-    //   if(res.data.code==200){
-    //     let data=res.data.data
-    //         left.setData({
-    //           chargeList:data,
-    //           charList:data
-    //         })
-    //       }else{
-    //         wx.showToast({
-    //           title:  res.data.msg,
-    //           icon: 'none',
-    //           duration: 2000//持续的时间
-    //         })
-    //       }
-    // })
+    axios.post(api.employeeCreate,this.data.from).then(res => {
+      if(res.data.code==200){
+        wx.showToast({
+          title:  '新增成功',
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+        setTimeout(()=>{
+          wx.navigateBack({
+            delta: 1  // 返回的页面数，如果 delta 大于现有页面数，则返回到首页。
+          });
+        },2000)
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
+  getUpdate(){//修改员工
+    let left=this
+    axios.post(api.employeeUpdate,this.data.from).then(res => {
+      if(res.data.code==200){
+        wx.showToast({
+          title:  '修改成功',
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+        setTimeout(()=>{
+          wx.navigateBack({
+            delta: 1  // 返回的页面数，如果 delta 大于现有页面数，则返回到首页。
+          });
+        },2000)
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
   },
   checkPhoneNumber(e) {
     const phoneNumber = e.detail.value;
@@ -213,4 +255,88 @@ Page({
     })
     // 手机号格式正确的处理逻辑
   },
+  employeeDetail(employeeId){//查询员工详情
+    let left=this
+    let data={
+      employeeId:employeeId
+    }
+    axios.get(api.employeeDetail,data).then(res => {
+      if(res.data.code==200){
+        let data=res.data.data
+            left.setData({
+              employeeDetail:data,
+              'from.name':data.name,
+              'from.phone':data.phone,
+              'from.postId':data.postId,
+              'from.roleId':data.roleId,
+              // 'from.password':data.password,
+              'from.employeeId':data.employeeId,
+              postName:data.postName,
+              roleName:data.roleName,
+            })
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
+  getpostList(){//通过tenantId获取商户职位列表
+    let left=this
+    axios.get(api.employeePost).then(res => {
+      if(res.data.code==200){
+        let data=res.data.data
+            left.setData({
+              chargeList:data,
+            })
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
+  getroleList(){//查询员工角色列表
+    let left=this
+    axios.get(api.roleList).then(res => {
+      if(res.data.code==200){
+        let data=res.data.data
+            left.setData({
+              charList:data,
+            })
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
+  getcurrentDetail(){//获取当前商户详情
+    let left=this
+    axios.get(api.currentDetail).then(res => {
+      if(res.data.code==200){
+        let data=res.data.data
+            left.setData({
+              currentDetail:data,
+            })
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
+  cancel(){
+    wx.navigateBack({
+      delta: 1  // 返回的页面数，如果 delta 大于现有页面数，则返回到首页。
+    });
+  }
 })

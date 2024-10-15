@@ -1,53 +1,96 @@
 <view class="main">
-	<view class="contentTab">
-		<view wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick" data-intentleve="{{item.name}}">
-			<view class="{{currentIndex==index?'title-sel-selected':'title-sel-selecteds'}}">
-				{{item.name}}
-				<view class="line-style" wx:if="{{currentIndex==index}}">
+	<view class="headTab">
+		<view class="contentTab">
+			<view wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick" data-intentleve="{{item.name}}" class="contentTab1">
+				<view class="{{currentIndex==index?'title-sel-selected':'title-sel-selecteds'}}">
+					{{item.name}}
+					<view class="line-style" wx:if="{{currentIndex==index}}">
+					</view>
 				</view>
 			</view>
 		</view>
 	</view>
-	<view class="contentList">
-		<view class="title">
+	<view class="kb">
+	</view>
+	<view class="contentList" >
+		<view class="title" wx:if="{{currentIndex==2}}">
 			审核列表
 		</view>
-		<view class="list" wx:for="{{[1,2,3,4,5,6,7,8,9,0]}}" wx:key="index">
+		<view class="headInput" wx:if="{{currentIndex==0}}">
+			<view class="headInput1">
+			<image src="http://cdn.xiaodingdang1.com/2024/10/15/f4577159d7ac4ae8b58bc1cb267bf955.png" mode="" style="width: 30rpx;height: 32rpx;"/>
+			</view>
+			<input type="text" placeholder="请输入员工姓名" class="headInput2" bindinput='bindInput1' />
+			<view class="headInputBtn" bindtap="headInputBtn">
+				搜索
+			</view>
+		</view>
+		<!--员工列表-->
+		<view class="list" wx:for="{{myPageList}}" wx:key="index" wx:if="{{currentIndex==0}}">
 			<view class="list1">
-				<view>
+				<view class="list3">
 					<view>
-						<text class="list1_1">张三</text><text class="list1_2">13888899999</text>
+						<text class="list1_1">{{item.name}}</text><text class="list1_2">{{item.phone}}</text>
 					</view>
 					<view class="list2">
-						<text class="list1_3">职位名称：</text><text class="list1_4">销售人员</text>
+						<text class="list1_3">职位名称：</text><text class="list1_4">{{item.postName}}</text>
 					</view>
 					<view>
-						<text class="list1_3">角色：</text><text class="list1_4">销售</text>
+						<text class="list1_3">角色：</text><text class="list1_4">{{item.roleName}}</text>
 					</view>
 				</view>
-				<view class="listBtn" wx:if="{{currentIndex==2}}" bindtap="examine">
-					审核
-				</view>
-				<view class="listBtn" wx:if="{{currentIndex==1}}" bindtap="openPopup" data-index="1" data-type="1">
-					修改
-				</view>
-				<view wx:if="{{currentIndex==0}}">
+				<view >
 					<view class="ygBtn">
-						<view class="listBtn" bindtap="addEmployee" data-type="1">
+						<view class="listBtn" bindtap="addEmployee" data-type="1" data-id="{{item.employeeId}}">
 							修改
 						</view>
-						<view class="log" bindtap="employeDetails">
+						<view class="log" bindtap="employeDetails" data-id="{{item.employeeId}}">
 							查看
 						</view>
 					</view>
 					<view class="ygBtns">
-						<view class="remove">
+						<view class="remove" bindtap="employeeDisable" data-id="{{item.employeeId}}">
 							移除
 						</view>
 					</view>
 				</view>
 			</view>
 		</view>
+			<!--职位管理-->
+		<view class="list" wx:for="{{employeePostPageList}}" wx:key="index" wx:if="{{currentIndex==1}}">
+			<view class="list1">
+				<view class="list3_1">
+					<view class="list2">
+						<text class="list1_3">职位编号：</text><text class="list1_4">{{item.id}}</text>
+					</view>
+					<view>
+						<text class="list1_3">职位名称: </text><text class="list1_4">{{item.name}}</text>
+					</view>
+				</view>
+				<view class="listBtn" bindtap="openPopup" data-index="1" data-type="1" data-item="{{item}}">
+					修改
+				</view>
+			</view>
+		</view>
+					<!--审核管理-->
+					<view class="list" wx:for="{{myPageList}}" wx:key="index" wx:if="{{currentIndex==2}}">
+						<view class="list1">
+							<view class="list3">
+								<view>
+									<text class="list1_1">{{item.name}}</text><text class="list1_2">{{item.phone}}</text>
+								</view>
+								<view class="list2">
+									<text class="list1_3">职位名称：</text><text class="list1_4">{{item.postName}}</text>
+								</view>
+								<view>
+									<text class="list1_3">角色：</text><text class="list1_4">{{item.roleName}}</text>
+								</view>
+							</view>
+							<view class="listBtn" bindtap="examine" data-id="{{item.employeeId}}">
+								审核
+							</view>
+						</view>
+					</view>
 	</view>
 	<view class="black">
 	</view>
@@ -71,20 +114,35 @@ wx:if="{{showIndex=='1'}}">
         <text>{{type==2?'新增':'修改'}}职位</text>
         <text class="line right-line"></text>
       </view>
-      <view class="lineInput">
+      <!-- <view class="lineInput">
 				<view class="lineInput1">
 					 <text style="color: #FF0000;">*</text>职业编号
 				</view>
 				<view class="lineInput2">
-					<input type="text" value="{{from.name}}" placeholder="请输入职业编号"  bindinput='bindInput' data-name="from.name"/>
+					<input type="text" value="{{from.type}}" placeholder="请输入职业编号"  bindinput='bindInput' data-name="from.type"/>
 				</view>
-			</view>
+			</view> -->
 			<view class="lineInput">
 				<view class="lineInput1">
 					 <text style="color: #FF0000;">*</text>职业名称
 				</view>
 				<view class="lineInput2">
-					<input type="text" value="{{from.name1}}" placeholder="请输入职业名称"  bindinput='bindInput' data-name="from.name1"/>
+					<input type="text" value="{{from.name}}" placeholder="请输入职业名称"  bindinput='bindInput' data-name="from.name"/>
+				</view>
+			</view>
+			<view class="lineInput">
+				<view class="lineInput1">
+					 <text style="color: #FF0000;">*</text>岗位类型
+				</view>
+				<view class="lineInput2">
+					<picker bindchange="bindPickerChanges" mode="selector" mode:value="{{charIndex}}" range="{{charList}}" range-key="name">
+						<view id="pickers">
+							<view class="picker">
+								{{typeName==''?'请选择岗位类型':typeName}}
+							</view>
+							<image src="http://cdn.xiaodingdang1.com/2024/10/09/ce85f4a71f134db089186576c7946706.png" mode="" style="width: 18rpx;height: 12rpx;margin-left: 10rpx;"/>
+						</view>
+					</picker>
 				</view>
 			</view>
     </view>

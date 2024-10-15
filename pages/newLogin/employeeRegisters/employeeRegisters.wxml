@@ -40,7 +40,7 @@
 					*姓名
 				</view>
 				<view class="inputContent2">
-				<input type="number" value="{{from.name}}"   placeholder="请输入姓名"  bindinput="bindInput" data-name="from.name"  placeholder-class="b-palceholder"/>
+				<input type="text" value="{{from.name}}"   placeholder="请输入姓名"  bindinput="bindInput" data-name="from.name"  placeholder-class="b-palceholder"/>
 				</view>
 			</view>
 			<view class="inputContent">

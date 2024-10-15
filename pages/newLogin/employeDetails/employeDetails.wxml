@@ -1,14 +1,14 @@
 <navigation background="{{bgColor}}" title='员工详情' isSowArrow="{{true}}"></navigation>
 <view class="main">
 	<view class="mains">
-		<image src="http://cdn.xiaodingdang1.com/2024/10/11/05e8bef571fa459aa42a56298d804137.png" mode="" class="avatar"/>
+		<image src="{{employeeDetail.photos}}" mode="" class="avatar"/>
 		<view class="content">
 			<view class="content1">
 				<view class="content1_1">
 					企业编号
 				</view>
 				<view class="content1_2">
-					00000000
+					{{currentDetail.tenantId}}
 				</view>
 			</view>
 			<view class="fgx"></view>
@@ -17,7 +17,7 @@
 					企业名称
 				</view>
 				<view class="content1_2">
-					澜悦湾月子会所
+					{{currentDetail.companyName}}
 				</view>
 			</view>
 			<view class="fgx"></view>
@@ -26,7 +26,7 @@
 					姓名
 				</view>
 				<view class="content1_2">
-					澜悦湾月子会所
+					{{employeeDetail.name}}
 				</view>
 			</view>
 			<view class="fgx"></view>
@@ -35,7 +35,7 @@
 					联系方式
 				</view>
 				<view class="content1_2">
-					澜悦湾月子会所
+					{{employeeDetail.phone}}
 				</view>
 			</view>
 			<view class="fgx"></view>
@@ -44,7 +44,7 @@
 					职业名称
 				</view>
 				<view class="content1_2">
-					澜悦湾月子会所
+					{{employeeDetail.postName}}
 				</view>
 			</view>
 			<view class="fgx"></view>
@@ -53,11 +53,11 @@
 					角色
 				</view>
 				<view class="content1_2">
-					澜悦湾月子会所
+					{{employeeDetail.roleName}}
 				</view>
 			</view>
 			<view class="fgx"></view>
-			<view class="content1">
+			<!-- <view class="content1">
 				<view class="content1_1">
 					账号密码
 				</view>
@@ -65,7 +65,7 @@
 					澜悦湾月子会所
 				</view>
 			</view>
-			<view class="fgx"></view>
+			<view class="fgx"></view> -->
 		</view>
 	</view>
 </view>

@@ -49,10 +49,11 @@
 	border-radius: 6rpx;
 	margin-top: 20rpx;
 }
-.pickers{
+#pickers{
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
+	padding: 0 20rpx;
 }
 .picker{
 	color: #8F959E;

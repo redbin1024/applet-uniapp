@@ -17,6 +17,7 @@ Page({
       name:'',
       phone:'',
       confirmPassword:'',
+      password:'',
       tenantId:'',
       phone:'',
       roleId:'',
@@ -178,6 +179,14 @@ this.setData({
       })
       return
     }
+    if(from.confirmPassword!=from.password){
+      wx.showToast({
+        title:'两个密码不一致',
+        icon: 'none',
+        duration: 2000//持续的时间
+      })
+      return
+    }
     this.apply()
   },
   checkPhoneNumber(e) {
@@ -211,11 +220,9 @@ this.setData({
     this.setData({
       'from':data
     })
-    setTimeout(()=>{
       wx.navigateBack({
         delta: 1  // 返回的页面数，如果 delta 大于现有页面数，则返回到首页。
       });
-    },2000)
   },
   bindPickerChange(e) {//职位
     let value=e.detail.value
