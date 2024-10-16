@@ -5,6 +5,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    showIndex:1,
     pageSize:10,
     pageNum:1,
     types:'',

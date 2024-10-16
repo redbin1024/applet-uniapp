@@ -76,4 +76,22 @@
 		新增房间
 	</view>
 </view>
+<!-- 中间弹窗 -->
+<view class="popup-box" wx:if="{{showIndex=='1'}}" bindtap="closePopup"></view> 
+<view class="info-center" style="top:{{height*0.3}}px;height:{{height*0.4}}px;"
+wx:if="{{showIndex=='1'}}">
+  <view class="row-info1">
+    <view class="row-info">
+      <view>
+				新增楼层
+			</view>
+    </view>
+    <view class="row-btn">
+      <view class="left-btn" bindtap="closePopup">取消</view>
+      <view class="right-btn" bindtap="verifyPopup">保存</view>
+    </view>
+  </view>
 </view>
+</view>
+
+
