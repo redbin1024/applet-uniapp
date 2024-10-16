@@ -77,13 +77,19 @@ Page({
     // }
   },
   dataMessage(){//员工分析
+    // wx.navigateTo({
+    //   url: '/sub-pages/demos/dataMessage/dataMessage',
+    // })
     wx.navigateTo({
-      url: '/sub-pages/demos/dataMessage/dataMessage',
+      url: '/pages/newGuestCapital/employee/employee',
     })
   },
   channelAnalysis(){//渠道分析
+    // wx.navigateTo({
+    //   url: '/sub-pages/demos/channelAnalysis/channelAnalysis',
+    // })
     wx.navigateTo({
-      url: '/sub-pages/demos/channelAnalysis/channelAnalysis',
+      url: '/pages/newGuestCapital/channel/channel',
     })
   }
   

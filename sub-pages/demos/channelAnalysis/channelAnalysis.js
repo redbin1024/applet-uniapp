@@ -1,5 +1,7 @@
+const axios = require('../../../utils/request.js').default;
+const api = require('../../../config/api.js');
 import * as echarts from '../components/ec-canvas/echarts';
-
+let chart = null; //echarts实例
 function initChart(canvas, width, height) {
   const chart = echarts.init(canvas, null, {
     width: width,
@@ -167,6 +169,19 @@ Page({
    * 页面的初始数据
    */
   data: {
+    choicename2:'本月',
+    month:-1,
+    month1:-1,
+    titleList:[],
+    dispatched:[],
+    arrived:[],
+    completed:[],
+    transactionAmount:[],
+    titleLists:[],
+    transactionAmounts:[],
+    dispatcheds:[],
+    arriveds:[],
+    completeds:[],
     tabIndex:-1,
     tabList:[
       {
@@ -201,6 +216,12 @@ Page({
     yg:{
       onInit:staff
     },
+    ec2: {
+      lazyLoad: true //开启懒加载
+    },
+    ec1: {
+      lazyLoad: true //开启懒加载
+    },
     bgColor:'',
     listTab:[
       {
@@ -216,7 +237,10 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+    this.echartsComponnet = this.selectComponent('#mychart-dom-bars1');
+    this.echartsComponnets = this.selectComponent('#mychart-dom-bars');
+    this.getCustomerSourceStats()
+    this.getCustomerSalesStats()
   },
 
   /**
@@ -305,5 +329,366 @@ Page({
     wx.navigateTo({
       url: '/sub-pages/demos/IntentionRatio/IntentionRatio',
     })
+  },
+  getCustomerSourceStats(){//查询每个渠道的客户信息统计
+    let left=this
+    let data={
+      queryPeriod:0
+    }
+    // if(left.data.month2==-1){
+    //   data.queryPeriod=0
+    // }
+    // if(left.data.month2==-2){
+    //   data.queryPeriod=1
+    // }
+    // console.log(left.data.month2);
+    // if(left.data.month2!=-2&&left.data.month2!=-1){
+    //   data.queryPeriod=1
+    //   data.month=left.data.month2
+    //   data.year=left.data.year2
+    // }
+    axios.get(api.getCustomerSourceStats,data).then(res => {
+      if(res.data.code==200){
+        let data=res.data.data
+        let titleList=[]
+        let dispatched=[]
+        let arrived=[]
+        let completed=[]
+        let transactionAmount=[]
+          data.forEach(item=>{
+            titleList.push(item.source)
+            dispatched.push(item.dispatched)
+            arrived.push(item.arrived)
+            completed.push(item.completed)
+            transactionAmount.push(item.transactionAmount)
+          })
+          left.setData({
+            titleLists:titleList,
+            transactionAmounts:transactionAmount,
+            dispatcheds:dispatched,
+            arriveds:arrived,
+            completeds:completed
+          })
+         left.initCharts()
+            wx.hideLoading()
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
+  getCustomerSalesStats(){//查询每个销售员的客户统计
+    let left=this
+    let data={
+      queryPeriod:0
+    }
+    // if(left.data.month1==-1){
+    //   data.queryPeriod=0
+    // }
+    // if(left.data.month1==-2){
+    //   data.queryPeriod=1
+    // }
+    // if(left.data.month1!=-2&&left.data.month1!=-1){
+    //   data.queryPeriod=1
+    //   data.month=left.data.month1
+    //   data.year=left.data.year1
+    // }
+    axios.get(api.getCustomerSalesStats,data).then(res => {
+      if(res.data.code==200){
+        let data=res.data.data
+        let titleList=[]
+        let dispatched=[]
+        let arrived=[]
+        let completed=[]
+        let transactionAmount=[]
+          data.forEach(item=>{
+            titleList.push(item.salesperson)
+            dispatched.push(item.dispatched)
+            arrived.push(item.arrived)
+            completed.push(item.completed)
+            transactionAmount.push(item.transactionAmount)
+          })
+          left.setData({
+            titleList:titleList,
+            transactionAmount:transactionAmount,
+            dispatched:dispatched,
+            arrived:arrived,
+            completed:completed
+          })
+         left.initChart()
+            wx.hideLoading()
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
+       //初始化echarts图表
+initCharts() {
+  //如果是二次赋值，就需要先清空，避免bug
+  if(this.chart){
+    chart.clear(); 
+  }
+  this.echartsComponnets.init((canvas, width, height,dpr) => {
+    // 初始化图表
+    chart = echarts.init(canvas, null, {
+      width: width,
+      height: height,
+      devicePixelRatio: dpr //清晰度 使canvas的图表更加清晰
+    });
+    chart.setOption(this.getOptions())
+    return chart;
+  });
+},
+   //初始化echarts图表
+initChart() {
+  //如果是二次赋值，就需要先清空，避免bug
+  if(this.chart){
+    chart.clear(); 
+  }
+  this.echartsComponnet.init((canvas, width, height,dpr) => {
+    // 初始化图表
+    chart = echarts.init(canvas, null, {
+      width: width,
+      height: height,
+      devicePixelRatio: dpr //清晰度 使canvas的图表更加清晰
+    });
+    chart.setOption(this.getOption())
+    return chart;
+  });
+},
+  getOption() {
+    let option = {
+      tooltip: {
+        trigger: 'axis',
+        axisPointer: {
+          type: 'cross',
+          crossStyle: {
+            color: '#999'
+          }
+        }
+      },
+      toolbox: {
+        feature: {
+          dataView: { show: false, readOnly: false },
+          magicType: { show: false, type: ['line', 'bar'] },
+          restore: { show: false },
+          saveAsImage: { show: false }
+        }
+      },
+      legend: {
+        data: ['派发人员', '到店人数', '成交人数','成交金额'],
+        orient: 'horizontal', // 布局方向，水平
+        x: 'left', // 水平安放位置，默认左对齐
+        y: 'bottom', // 垂直安放位置，默认顶部
+        // 可以通过 top 改为 bottom 使图例在统计图下方
+        left: 20 // 调整图例距离统计图的距离
+      },
+      xAxis: [
+        {
+          type: 'category',
+          data: this.data.titleList,
+          axisPointer: {
+            type: 'shadow'
+          },
+          axisLabel: {
+            interval:0,//这个参数：0代表下面的所有文本都显示，1就是隔一个显示。。。
+            rotate:-15//数字可以根据自己需要的来写，负数是指往右倾斜，正数就是往左倾斜
+        },
+        }
+      ],
+      yAxis: [
+        {
+          type: 'value',
+          name: '单位:人',
+          axisLabel: {
+            formatter: '{value}'
+          }
+        },
+        {
+          type: 'value',
+          name: '单位:元',
+          axisLabel: {
+            formatter: '{value}'
+          }
+        }
+      ],
+      series: [
+        {
+          name: '派发人员',
+          type: 'bar',
+          tooltip: {
+            valueFormatter: function (value) {
+              return value 
+            }
+          },
+          data:this.data.dispatched,
+          itemStyle:{
+            color:'#3F6FFF'
+          }
+        },
+        {
+          name: '到店人数',
+          type: 'bar',
+          tooltip: {
+            valueFormatter: function (value) {
+              return value 
+            }
+          },
+          data:this.data.arrived,
+          itemStyle:{
+            color:'#FF6C11'
+          }
+        },
+        {
+          name: '成交人数',
+          type: 'bar',
+          tooltip: {
+            valueFormatter: function (value) {
+              return value 
+            }
+          },
+          data: this.data.completed,
+          itemStyle:{
+            color:'#0BBD71'
+          }
+        },
+        {
+          name: '成交金额',
+          type: 'line',
+          yAxisIndex: 1,
+          tooltip: {
+            valueFormatter: function (value) {
+              return value 
+            }
+          },
+          data:this.data.transactionAmount,
+          itemStyle:{
+            color:'#3F6FFF'
+          }
+        }
+      ]
+    }
+    return option;
+  },
+  getOptions() {
+    let option = {
+      tooltip: {
+        trigger: 'axis',
+        axisPointer: {
+          type: 'cross',
+          crossStyle: {
+            color: '#999'
+          }
+        }
+      },
+      toolbox: {
+        feature: {
+          dataView: { show: false, readOnly: false },
+          magicType: { show: false, type: ['line', 'bar'] },
+          restore: { show: false },
+          saveAsImage: { show: false }
+        }
+      },
+      legend: {
+        data: ['派发人员', '到店人数', '成交人数','成交金额'],
+        orient: 'horizontal', // 布局方向，水平
+        x: 'left', // 水平安放位置，默认左对齐
+        y: 'bottom', // 垂直安放位置，默认顶部
+        // 可以通过 top 改为 bottom 使图例在统计图下方
+        left: 20 // 调整图例距离统计图的距离
+      },
+      xAxis: [
+        {
+          type: 'category',
+          data: this.data.titleLists,
+          axisPointer: {
+            type: 'shadow'
+          },
+          axisLabel: {
+            interval:0,//这个参数：0代表下面的所有文本都显示，1就是隔一个显示。。。
+            rotate:-15//数字可以根据自己需要的来写，负数是指往右倾斜，正数就是往左倾斜
+        },
+        }
+      ],
+      yAxis: [
+        {
+          type: 'value',
+          name: '单位:人',
+          axisLabel: {
+            formatter: '{value}'
+          }
+        },
+        {
+          type: 'value',
+          name: '单位:元',
+          axisLabel: {
+            formatter: '{value}'
+          }
+        }
+      ],
+      series: [
+        {
+          name: '派发人员',
+          type: 'bar',
+          tooltip: {
+            valueFormatter: function (value) {
+              return value 
+            }
+          },
+          data:this.data.dispatcheds,
+          itemStyle:{
+            color:'#3F6FFF'
+          }
+        },
+        {
+          name: '到店人数',
+          type: 'bar',
+          tooltip: {
+            valueFormatter: function (value) {
+              return value 
+            }
+          },
+          data:this.data.arriveds,
+          itemStyle:{
+            color:'#FF6C11'
+          }
+        },
+        {
+          name: '成交人数',
+          type: 'bar',
+          tooltip: {
+            valueFormatter: function (value) {
+              return value 
+            }
+          },
+          data: this.data.completeds,
+          itemStyle:{
+            color:'#0BBD71'
+          }
+        },
+        {
+          name: '成交金额',
+          type: 'line',
+          yAxisIndex: 1,
+          tooltip: {
+            valueFormatter: function (value) {
+              return value 
+            }
+          },
+          data:this.data.transactionAmounts,
+          itemStyle:{
+            color:'#3F6FFF'
+          }
+        }
+      ]
+    }
+    return option;
   }
 })

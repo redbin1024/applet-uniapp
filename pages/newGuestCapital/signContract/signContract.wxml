@@ -139,27 +139,77 @@
 	 </view>
 	 <!-- 右边弹窗 -->
 	 <view >
-<view class="popup-box" wx:if="{{showIndex=='4'}}" bindtap="closePopup" ></view> 
+<view class="popup-box" wx:if="{{showIndex=='4'}}" bindtap="closePopup1" ></view> 
 <view class="info-right" wx:if="{{showIndex=='4'}}" >
   <view class="row-info">
     <view>
       <text class="line left-line"></text>
-      <text>《登高》</text>
+      <text>全部筛选</text>
       <text class="line right-line"></text>
-    </view>
-    <view class="row-author">杜甫 〔唐代〕</view>
-    <view>风急天高猿啸哀，</view>
-    <view>渚清沙白鸟飞回。</view>
-    <view>无边落木萧萧下，</view>
-    <view>不尽长江滚滚来。</view>
-    <view>万里悲秋常作客，</view>
-    <view>百年多病独登台。</view>
-    <view>艰难苦恨繁霜鬓，</view>
-    <view>潦倒新停浊酒杯。</view>
-  </view>
+		</view>
+	</view>
+	<view class="row-info1">
+		<view>
+			负责人
+		</view>
+		<view class="tabList">
+			<view wx:for="{{chargeList}}" wx:key="index" class="{{chargeIndex==index?'activeTabTitle':'tabTitle'}}" bindtap="chargeTab" data-index="{{index}}" data-userid="{{item.userId}}"> 
+				{{item.name}}
+			</view>
+		</view>
+	</view>
+	<view class="row-info1">
+		<view>
+			套餐
+		</view>
+		<view class="tabList">
+			<view wx:for="{{setMealList}}" wx:key="index" class="{{setMealIndex==index?'activeTabTitle':'tabTitle'}}" bindtap="setMealTab" data-index="{{index}}" data-packageid="{{item.packageId}}">
+				{{item.packageName}}
+			</view>
+		</view>
+	</view>
+	<view class="row-info1">
+		<view>
+			签约时间
+		</view>
+		<view class="tabList">
+			<view wx:for="{{dateList}}" wx:key="index" class="{{dateIndex==index?'activeTabTitle':'tabTitle'}}" bindtap="dateTab" data-index="{{index}}" data-datetype="{{item.dateType}}">
+				{{item.name}}
+			</view>
+		</view>
+		<view class="dateSelect">
+			<view class="dateSelect1">
+				<picker mode="date" value="{{date1}}"  bindchange="bindDateChange1">
+					<view class="picker">
+						 {{date1?date1:'选择开始日期'}}
+					</view>
+				</picker>
+			</view>
+			<view>
+				--
+			</view>
+			<view class="dateSelect1">
+				<picker mode="date" value="{{date2}}"  bindchange="bindDateChange2">
+					<view class="picker">
+						 {{date2?date2:'选择结束日期'}}
+					</view>
+				</picker>
+			</view>
+		</view>
+	</view>
+	<view class="row-info1">
+		<view>
+			入住状态
+		</view>
+		<view class="tabList">
+			<view wx:for="{{statusList}}" wx:key="index" class="{{statusIndex==index?'activeTabTitle':'tabTitle'}}" bindtap="statusTab" data-index="{{index}}" data-type="{{item.type}}">
+				{{item.name}}
+			</view>
+		</view>
+	</view>
   <view class="row-btn fixed">
-    <view class="left-btn" bindtap="closePopup">取消</view>
-    <view class="right-btn">确认</view>
+    <view class="left-btn" bindtap="closePopup">清空选择</view>
+    <view class="right-btn" bindtap="verify">确定</view>
   </view>
 </view>
 </view>

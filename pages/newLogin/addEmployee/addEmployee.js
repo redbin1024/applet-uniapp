@@ -21,6 +21,7 @@ Page({
       phone:'',
       postId:'',
       roleId:'',
+      // password:''
     },
     postName:'',
     roleName:'',
@@ -177,7 +178,7 @@ Page({
     })
     return
    }
-  //  if(from.passWrod==''){
+  //  if(from.password==''){
   //   wx.showToast({
   //     title: '请填写密码',
   //     icon: 'none',
@@ -269,7 +270,7 @@ Page({
               'from.phone':data.phone,
               'from.postId':data.postId,
               'from.roleId':data.roleId,
-              // 'from.password':data.password,
+              // 'from.password':'',
               'from.employeeId':data.employeeId,
               postName:data.postName,
               roleName:data.roleName,

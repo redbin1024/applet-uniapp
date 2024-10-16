@@ -10,7 +10,6 @@ Page({
    */
   data: {
     titleList:[],
-    transactionAmount:[],
     dispatched:[],
     arrived:[],
     completed:[],
@@ -20,7 +19,6 @@ Page({
     dispatcheds:[],
     arriveds:[],
     completeds:[],
-    transactionAmounts:[],
     indexSel:0,
     indexSel1:0,
     indexSel2:0,

@@ -179,7 +179,9 @@
     "pages/newLogin/employeDetails/employeDetails",
     "pages/newLogin/employeExamine/employeExamine",
     "pages/newGuestCapital/clientDetails/clientDetails",
-    "pages/newRoom/roomList/roomList"
+    "pages/newRoom/roomList/roomList",
+    "pages/newGuestCapital/channel/channel",
+    "pages/newGuestCapital/employee/employee"
   ],
   "subPackages": [
     {

@@ -1,0 +1,4 @@
+<navigation background="{{bgColor}}" title='员工分析' isSowArrow="{{true}}"></navigation>
+<view class="main">
+			<image src="http://cdn.xiaodingdang1.com/2024/10/16/eb1e52a5094e4481862204682974a99c.png" mode="widthFix" class="bgImg"/>
+</view>

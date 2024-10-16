@@ -72,7 +72,7 @@
 					请输入密码
 				</view>
 				<view class="content2_1">
-					<input type="text" value="{{from.password}}" placeholder="请输入请输入密码" bindinput='bindInput' data-name="from.passWrod"/>
+					<input type="text" value="{{from.password}}" placeholder="请输入请输入密码" bindinput='bindInput' data-name="from.password"/>
 				</view>
 			</view> -->
 			<view class="logBtn" bindtap="add">

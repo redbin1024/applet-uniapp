@@ -7,8 +7,44 @@ Page({
    * 页面的初始数据
    */
   data: {
-    isScroll:true,
-    showIndex:4,//打开弹窗的对应下标
+    checkinStatus:'',
+    dateType:'',
+    keyword:'',
+    statusIndex:-1,
+    dateIndex:-1,
+    chargeIndex:-1,
+    setMealIndex:-1,
+    date1:'',
+    date2:'',
+    statusList:[
+      {
+        name:'已入住',
+        type:1
+      },
+      {
+        name:'未入住',
+        type:0
+      },
+    ],
+    dateList:[
+      {
+      name:'一个月内',
+      dateType:1
+      },
+      {
+        name:'三个月内',
+        dateType:2
+        },
+        {
+          name:'半年内',
+          dateType:3
+          },
+          {
+            name:'一年内',
+            dateType:4
+            }
+     ],
+    showIndex:null,//打开弹窗的对应下标
     height:'',//屏幕高度
     userId:'',
     packageId:'',
@@ -135,6 +171,9 @@ Page({
       pageSize:left.data.pageSize,
       pageNum:left.data.pageNum,
     }
+    if(left.data.keyword){
+      data.keyword=left.data.keyword
+    }
     if(left.data.tabIndex!=-1){
       data.actualPaymentType=left.data.tabIndex
     }
@@ -144,8 +183,22 @@ Page({
     if(left.data.userId){
       data.userId=left.data.userId
     }
-    if(left.data.signDate!='签约时间'){
-      data.contractSignDate=left.data.signDate
+    console.log(left.data.checkinStatus);
+    if(left.data.checkinStatus){
+      data.checkinStatus=left.data.checkinStatus
+    }
+    if(left.data.dateType){
+      if (left.data.date1||left.data.date2) {
+        data.dateType=5
+      }else{
+        data.dateType=left.data.dateType
+      }
+    }
+    if(left.data.date1){
+      data.startDate=left.data.date1
+    }
+    if(left.data.date2){
+      data.endDate=left.data.date2
     }
     axios.get(api.contractPage,data).then(res => {
       if(res.data.code==200){
@@ -242,13 +295,28 @@ Page({
   //关闭弹窗
   closePopup(){
     this.setData({
-      showIndex:null
+      statusIndex:-1,
+      dateIndex:-1,
+      chargeIndex:-1,
+      setMealIndex:-1,
+      date1:'',
+      date2:'',
+      checkinStatus:'',
+      dateType:'',
+      userId:'',
+      packageId:'',
     })
+    this.getList()
     wx.setPageStyle({
       style: {
         overflow: 'auto'
       }
     })
+  },
+  closePopup1(){
+  this.setData({
+    showIndex:null
+  })
   },
   /**
    * 生命周期函数--监听页面初次渲染完成
@@ -264,5 +332,60 @@ Page({
       },
     })
   },
- 
+  chargeTab(e){//负责人
+    var index = e.currentTarget.dataset.index;
+    var userId = e.currentTarget.dataset.userid
+    this.setData({
+      chargeIndex:index,
+      userId:userId
+    })
+  },
+  setMealTab(e){//套餐
+    var index = e.currentTarget.dataset.index;
+    var packageId = e.currentTarget.dataset.packageid
+    this.setData({
+      setMealIndex:index,
+      packageId:packageId
+    })
+  },
+  dateTab(e){//签约时间
+    var index = e.currentTarget.dataset.index;
+    var dateType = e.currentTarget.dataset.datetype
+    this.setData({
+      dateIndex:index,
+      dateType:dateType
+    })
+  },
+  statusTab(e){//入住状态
+    var index = e.currentTarget.dataset.index;
+    var checkinStatus = e.currentTarget.dataset.type;
+    this.setData({
+      statusIndex:index,
+      checkinStatus:checkinStatus
+    })
+  },
+  bindDateChange1(e){//选择开始日期
+    this.setData({
+      date1: e.detail.value
+    })
+  },
+  bindDateChange2(e){//选择结束日期
+    this.setData({
+      date2: e.detail.value
+    })
+  },
+  bindInput1(e){
+    this.setData({
+      keyword:e.detail.value
+    })
+  },
+  headInputBtn(){//搜索
+    this.getList()
+  },
+  verify(){//确认
+    this.getList()
+    this.setData({
+      showIndex:null
+    })
+  }
 })

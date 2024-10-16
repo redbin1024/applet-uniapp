@@ -72,6 +72,8 @@
 	<view  class="bootBtn1" >
 		新增楼层
 	</view>
-
+	<view  class="bootBtn2" >
+		新增房间
+	</view>
 </view>
 </view>

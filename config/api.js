@@ -200,6 +200,7 @@ module.exports = {
   employeeCreate: baseUrl + "mp/employee/create", //新增员工
   employeeUpdate: baseUrl + "mp/employee/update", //修改员工 
   employeeDisable: baseUrl + "mp/employee/disable", //禁用员工 
+  resetPassword: baseUrl + "mp/employee/reset_password", //重置密码 
 
   employeePostPage: baseUrl + "mp/employee_post/page", //查询员工职位列表 
   employeePostUpdate: baseUrl + "mp/employee_post/update", //修改员工职位 

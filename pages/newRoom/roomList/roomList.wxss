@@ -109,9 +109,10 @@
 	background: #ffffff;
 	position: fixed;
 	bottom: 0;
+	display: flex;
 }
 .bootBtn1{
-	width: 90%;
+	width: 40%;
 	height: 90rpx;
 	background: #3F6FFF;
 	border-radius: 108rpx;
@@ -119,7 +120,19 @@
 	font-size: 30rpx;
 	text-align: center;
 	line-height: 90rpx;
+	margin-left: 7%;
+}
+.bootBtn2{
+	width: 40%;
+	height: 90rpx;
+	border-radius: 108rpx;
+	color: #3F6FFF;
+	font-size: 30rpx;
+	text-align: center;
+	line-height: 90rpx;
 	margin-left: 5%;
+	border: 1rpx solid #3F6FFF;
+	border-radius: 108rpx;
 }
 .black{
 	height: 200rpx;

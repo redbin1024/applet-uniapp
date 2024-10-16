@@ -89,10 +89,10 @@
 			</view>
 			<view class="module" bindtap="capital">
 				<view class="next1_1">
-					签约管理
+					订单查看
 				</view>
 				<view class="next1_2">
-					智能化帮您更快管理
+					快速查询订单
 				</view>
 				<view class="next4">
 					<view>

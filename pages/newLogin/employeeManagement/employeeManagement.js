@@ -7,6 +7,10 @@ Page({
    * 页面的初始数据
    */
   data: {
+    employeeId:'',
+    oldPassword:'',
+    newPassword:'',
+    showIndexs:null,
     name:'',
     typeName:'',
     charIndex:'',
@@ -400,5 +404,83 @@ wx.navigateTo({
        pageNum: 1,
     })
     this.getList()
+  },
+  openUpdate(e){
+    var employeeId = e.currentTarget.dataset.id
+    this.setData({
+      showIndexs:2,
+      employeeId:employeeId
+    })
+    wx.setPageStyle({
+      style: {
+        overflow: 'hidden'
+      }
+    })
+  },
+  resetPassword(){//更改密码
+    let left=this
+    if(left.data.oldPassword==''){
+      wx.showToast({
+        title:  '请填写新密码',
+        icon: 'none',
+        duration: 2000//持续的时间
+      })
+      return
+    }
+    if(left.data.newPassword==''){
+      wx.showToast({
+        title:  '请填写确认密码',
+        icon: 'none',
+        duration: 2000//持续的时间
+      })
+      return
+    }
+    if(left.data.newPassword!=left.data.oldPassword){
+      wx.showToast({
+        title:  '填写的两次密码不一致',
+        icon: 'none',
+        duration: 2000//持续的时间
+      })
+      return
+    }
+    let data={
+      newPassword:left.data.newPassword,
+      employeeId:left.data.employeeId
+    }
+    axios.post(api.resetPassword,data).then(res => {
+      if(res.data.code==200){
+        wx.showToast({
+          title:  '修改成功',
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+        left.setData({
+          showIndexs:null
+        })
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
+  bindInput2(e){//输入框
+    let name=e.currentTarget.dataset.name
+    let value=e.detail.value
+    this.setData({
+      [`${name}`]:value
+    })
+  },
+  closePopup1(){
+    this.setData({
+      showIndexs:null
+    })
+    wx.setPageStyle({
+      style: {
+        overflow: 'auto'
+      }
+    })
   }
 })

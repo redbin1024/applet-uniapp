@@ -205,7 +205,7 @@
 .info-right{
   position: fixed;
   z-index: 999;
-  width: 80%;
+  width: 90%;
   height: 100%;
   right: 0;
   top: 0;
@@ -255,21 +255,60 @@ button{
 .row-btn view{
   flex: 1;
   text-align: center;
-  margin: 20rpx 10%;
+  margin: 50rpx 10%;
   padding: 12rpx 0;
   font-size: 32rpx;
   border-radius: 10rpx;
 }
 .left-btn{
   background-color: #f1f1f1;
-  color: #33ccff;
+  color: #3F6FFF;
 }
 .right-btn{
-  background-color: #33ccff;
+  background-color: #3F6FFF;
   color: white;
 }
 .fixed{
   position: fixed;
   bottom: 0;
-  width: 80%;
+  width: 90%;
+}
+.row-info1{
+	padding: 0 24rpx;
+}
+.tabList{
+	display: flex;
+	margin-top: 20rpx;
+	flex-wrap: wrap;
+}
+.tabTitle{
+	padding: 16rpx 41rpx;
+	background: #F6F6F6;
+	color: #333333;
+	font-size: 28rpx;
+	margin-bottom: 20rpx;
+	margin-right: 20rpx;
+	border-radius: 10rpx;
+}
+.activeTabTitle{
+	padding: 15rpx 40rpx;
+	background: #F0F4FF;
+	color: #3F6FFF;
+	font-size: 28rpx;
+	margin-bottom: 20rpx;
+	margin-right: 20rpx;
+	border:1rpx solid #3F6FFF;
+	border-radius: 10rpx;
+}
+.dateSelect{
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+.dateSelect1{
+	width: 40%;
+	background: #F6F6F6;
+	height: 68rpx;
+	line-height: 68rpx;
+	text-align: center;
 }

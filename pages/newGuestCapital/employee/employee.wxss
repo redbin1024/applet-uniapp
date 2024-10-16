@@ -1,0 +1,6 @@
+.mians {
+	padding: 180rpx 32rpx 0 32rpx;
+}
+.bgImg{
+	width: 100%;
+}

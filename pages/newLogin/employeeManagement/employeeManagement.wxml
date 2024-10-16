@@ -49,6 +49,9 @@
 						</view>
 					</view>
 					<view class="ygBtns">
+						<view id="listBtn" class="listBtn" bindtap="openUpdate" data-id="{{item.employeeId}}">
+							更改密码
+						</view>
 						<view class="remove" bindtap="employeeDisable" data-id="{{item.employeeId}}">
 							移除
 						</view>
@@ -149,6 +152,40 @@ wx:if="{{showIndex=='1'}}">
     <view class="row-btn">
       <view class="left-btn" bindtap="closePopup">取消</view>
       <view class="right-btn" bindtap="verifyPopup">确认</view>
+    </view>
+  </view>
+</view>
+<!-- 中间弹窗 -->
+<view class="popup-box" wx:if="{{showIndexs=='2'}}" bindtap="closePopup1"></view> 
+<view class="info-center" style="top:{{height*0.3}}px;height:{{height*0.4}}px;"
+wx:if="{{showIndexs=='2'}}">
+  <view class="row-info1">
+    <view class="row-info">
+      <view class="row-info2">
+        <text class="line left-line"></text>
+        <text>修改密码</text>
+        <text class="line right-line"></text>
+      </view>
+			<view class="lineInput">
+				<view class="lineInput1">
+					 <text style="color: #FF0000;">*</text>新密码
+				</view>
+				<view class="lineInput2">
+					<input type="text" value="{{oldPassword}}" placeholder="请输入新密码"  bindinput='bindInput2' data-name="oldPassword"/>
+				</view>
+			</view>
+			<view class="lineInput">
+				<view class="lineInput1">
+					 <text style="color: #FF0000;">*</text>确认密码
+				</view>
+				<view class="lineInput2">
+					<input type="text" value="{{newPassword}}" placeholder="请输入确认密码"  bindinput='bindInput2' data-name="newPassword"/>
+				</view>
+			</view>
+    </view>
+    <view class="row-btn">
+      <view class="left-btn" bindtap="closePopup1">取消</view>
+      <view class="right-btn" bindtap="resetPassword">确认</view>
     </view>
   </view>
 </view>
