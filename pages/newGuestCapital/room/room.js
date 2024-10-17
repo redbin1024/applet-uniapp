@@ -466,35 +466,49 @@ this.setData({
   },
   rightArrows(){
     let month=Number(this.data.month) 
+    let years=Number(this.data.year) 
     let date=this.data.date3
     let year=date.substring(0,4)
     let months=Number(date.substring(5,8)) 
-    if (this.data.month<12) {
       let dates= `${year}-${months +1}`;
-    this.setData({
-      month:month +1,
-      date3:'请选择时间'
-      // date3:dates,
-      // currentDate:dates
-    })
-    this.checkinStatus()
-  }
+      if(month==12){
+        this.setData({
+          year:years+1,
+          month:1
+        })
+        this.checkinStatus()
+      }else{
+        this.setData({
+          month:month +1,
+          date3:'请选择时间'
+        })
+        this.checkinStatus()
+      }
+
   },
   leftArrows(){
     let month=this.data.month - 1;
     let date=this.data.date3
+    let years=Number(this.data.year) 
     let year=date.substring(0,4)
     let months=Number(date.substring(5,8)) 
-    if (this.data.month>1) {
       let dates= `${year}-${months -1}`;
-      this.setData({
-        month:month,
-        date3:'请选择时间'
-        // date3:dates,
-        // currentDate:dates
-      })
-    }
-    this.checkinStatus()
+      if(month==0){
+        this.setData({
+          year:years-1,
+          month:12
+        })
+        this.checkinStatus()
+      }else{
+        this.setData({
+          month:month,
+          date3:'请选择时间'
+          // date3:dates,
+          // currentDate:dates
+        })
+      this.checkinStatus()
+      }
+    
   },
   gethqDate(){
 // 创建一个新的Date对象，表示当前日期

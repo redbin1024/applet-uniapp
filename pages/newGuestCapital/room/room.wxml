@@ -277,15 +277,15 @@
 	</view>
 		<view class="monthSel">
 			<view class="leftArrows" bindtap="leftArrows">
-			<image src="http://cdn.xiaodingdang1.com/2024/10/14/4b9b8c1ccc944ac4b4e6c7170b779787.png" mode="" style="width: 48rpx;height: 48rpx;" wx:if="{{month>1}}"/>
-			<image src="http://cdn.xiaodingdang1.com/2024/10/14/98e0d4fcb53d4f408393a2f043b50bd8.png" mode="" style="width: 48rpx;height: 48rpx;" wx:if="{{month==1}}"/>
+			<image src="http://cdn.xiaodingdang1.com/2024/10/14/4b9b8c1ccc944ac4b4e6c7170b779787.png" mode="" style="width: 48rpx;height: 48rpx;"/>
+			<!-- <image src="http://cdn.xiaodingdang1.com/2024/10/14/98e0d4fcb53d4f408393a2f043b50bd8.png" mode="" style="width: 48rpx;height: 48rpx;" wx:if="{{month==1}}"/> -->
 			</view>
 			<view>
-				{{month}}月
+				{{year}}-{{month}}
 			</view>
 			<view class="rightArrows" bindtap="rightArrows">
-			<image src="http://cdn.xiaodingdang1.com/2024/10/14/0d14e7c8d0a0497cb2c7f7f082ac25ca.png" mode="" style="width: 48rpx;height: 48rpx;"wx:if="{{month<12}}"/>
-			<image src="http://cdn.xiaodingdang1.com/2024/10/14/e7783c40014d4142b4b3fa10a45b027b.png" mode="" style="width:48rpx;height: 48rpx;" wx:if="{{month==12}}"/>
+			<image src="http://cdn.xiaodingdang1.com/2024/10/14/0d14e7c8d0a0497cb2c7f7f082ac25ca.png" mode="" style="width: 48rpx;height: 48rpx;"/>
+			<!-- <image src="http://cdn.xiaodingdang1.com/2024/10/14/e7783c40014d4142b4b3fa10a45b027b.png" mode="" style="width:48rpx;height: 48rpx;" wx:if="{{month==12}}"/> -->
 			</view>
 		</view>
 		<view class="status1">
