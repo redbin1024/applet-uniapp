@@ -162,26 +162,9 @@
 	top: 30%;
 }
 /* 自定义内容（根据自己需求更改,可删除） */
-button{
-  margin: 15rpx 0;
-}
 .row-info1{
 	width: 100%;
-}
-.row-info{
-  display: flex;
-  flex-direction: column;
-  /* align-items: center; */
-  margin: 24rpx;
-  font-size: 32rpx;
-}
-.row-info view{
-  padding: 10rpx 0;
-}
-.row-info view:first-child{
-  display: flex;
-  flex-direction: row;
-  align-items: center;
+	padding: 34rpx 34rpx;
 }
 .row-btn{
   display: flex;
@@ -205,4 +188,35 @@ button{
 .right-btn{
   background-color: #3F6FFF;
   color: white;
+}
+.floorTitle{
+
+}
+.floors{
+	display: flex;
+	flex-wrap: wrap;
+	margin-top: 20rpx;
+}
+.floor{
+	padding: 10rpx 20rpx;
+	background: #EBEBEB;
+	border-radius: 6rpx;
+	display: flex;
+	align-items: center;
+	margin-right: 20rpx;
+	margin-bottom: 10rpx;
+}
+.floor1{
+	padding: 10rpx 20rpx;
+	background: #E7EFFF;
+	border-radius: 6rpx;
+	display: flex;
+	align-items: center;
+	margin-right: 20rpx;
+	margin-bottom: 10rpx;
+	border: 1rpx solid #3f85ff;
+	color: #3f85ff;
+}
+.floor1_1{
+	margin-left: 20rpx;
 }

@@ -5,6 +5,18 @@ Page({
    * 页面的初始数据
    */
   data: {
+    tabIndex:-1,
+    floorList:[
+      {
+        name:'1楼'
+      },
+      {
+        name:'2楼'
+      },
+      {
+        name:'2楼'
+      },
+    ],
     showIndex:1,
     pageSize:10,
     pageNum:1,
@@ -120,4 +132,10 @@ Page({
                 }
           })
         },
+        tab(e){
+          let index=e.currentTarget.dataset.index
+          this.setData({
+            tabIndex:index
+          })
+        }
 })

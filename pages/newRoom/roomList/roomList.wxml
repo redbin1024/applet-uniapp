@@ -81,11 +81,24 @@
 <view class="info-center" style="top:{{height*0.3}}px;height:{{height*0.4}}px;"
 wx:if="{{showIndex=='1'}}">
   <view class="row-info1">
-    <view class="row-info">
-      <view>
-				新增楼层
+		<view class="floorTitle">
+			新增楼层
+		</view>
+    <view class="floors">
+			 <view class="{{tabIndex==index?'floor1':'floor'}}" wx:for="{{floorList}}" wx:key="index" bindtap="tab" data-index="{{index}}">
+				 <view>
+					 {{item.name}}
+				 </view>
+				 <!-- <image src="http://cdn.xiaodingdang1.com/2024/10/17/a137fe5e917643039eda4adea0c804e0.png" mode="" style="width: 40rpx;height: 40rpx;	margin-left: 38rpx;"/> -->
+				 <image src="{{tabIndex==index?'http://cdn.xiaodingdang1.com/2024/10/17/a137fe5e917643039eda4adea0c804e0.png':'http://cdn.xiaodingdang1.com/2024/10/17/decffaaa4e8d4fc1a999afee1d4da676.png'}}" mode="" style="width: 40rpx;height: 40rpx;	margin-left: 38rpx;"/>
+			 </view>
+			 <view class="floor1">
+				<image src="http://cdn.xiaodingdang1.com/2024/10/17/a137fe5e917643039eda4adea0c804e0.png" mode="" style="width: 40rpx;height: 40rpx;"/>
+				<view class="floor1_1">
+					添加楼层
+				</view>
 			</view>
-    </view>
+		</view>
     <view class="row-btn">
       <view class="left-btn" bindtap="closePopup">取消</view>
       <view class="right-btn" bindtap="verifyPopup">保存</view>
