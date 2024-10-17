@@ -206,5 +206,8 @@ module.exports = {
   employeePostUpdate: baseUrl + "mp/employee_post/update", //修改员工职位 
   employeePostSave: baseUrl + "mp/employee_post/save", //新增员工职位 
   employeeAudit: baseUrl + "mp/employee/audit", //员工注册审核 
+  //房间管理
+  roomMplist: baseUrl + "mp/room/mpList", //查询房间列表 
+  addLevel: baseUrl + "mp/room/add_level", //新增楼层 
 };
 

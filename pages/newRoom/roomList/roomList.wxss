@@ -52,6 +52,9 @@
 	font-size: 34rpx;
 	font-weight: bold;
 }
+.floorList{
+	margin-bottom: 20rpx;
+}
 .floorList1{
 	background: #ffffff;
 	border-radius: 20rpx;

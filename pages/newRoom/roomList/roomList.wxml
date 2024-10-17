@@ -13,24 +13,25 @@
 	<view class="kb">
 	</view>
 	<view class="content">
-		<view class="floorList" wx:if="{{currentIndex==0}}">
+		<view wx:if="{{currentIndex==0}}">
+		<view class="floorList"  wx:for="{{myPageList}}" wx:key="index">
 			<view class="floor5">
-				1楼
+				{{item.floorNumber}}
 			</view>
 			<view class="floorList1">
-				<view>
+				<view wx:for="{{item.rooms}}" wx:for-item="res" wx:key-index="i" wx:key="i">
 					<view class="floorList1_1">
-						1楼-101
+						{{item.floorNumber}}-{{res.roomNumber}}
 					</view>
 					<view class="floorList2">
-						<text class="floorList2_1">房型：</text><text class="floorList2_2">中式古代古典房</text>
+						<text class="floorList2_1">房型：</text><text class="floorList2_2">{{res.suiteName}}</text>
 					</view>
 					<view class="floorList3">
 						<view>
-							<text class="floorList2_1">入住人员：</text><text class="floorList2_2">无</text>
+							<text class="floorList2_1">入住人员：</text><text class="floorList2_2">{{res.customerName?res.customerName:'无'}}</text>
 						</view>
 						<view>
-							<text class="floorList2_1">入住状态：</text><text class="{{status==1?'floorList2_3':'floorList2_4'}}">未入住</text>
+							<text class="floorList2_1">入住状态：</text><text class="{{status==1?'floorList2_3':'floorList2_4'}}">{{occupancyStatus==0?'未入住':occupancyStatus==1?'待入住':occupancyStatus==2?'已入住':'--'}}</text>
 						</view>
 					</view>
 					<view class="floorBtns" bindtap="updateRoom">
@@ -41,34 +42,11 @@
 							退房
 						</view>
 					</view>
-				</view>
 				<view class="fgx"></view>
-				<view>
-					<view class="floorList1_1">
-						1楼-101
-					</view>
-					<view class="floorList2">
-						<text class="floorList2_1">房型：</text><text class="floorList2_2">中式古代古典房</text>
-					</view>
-					<view class="floorList3">
-						<view>
-							<text class="floorList2_1">入住人员：</text><text class="floorList2_2">无</text>
-						</view>
-						<view>
-							<text class="floorList2_1">入住状态：</text><text class="{{status==1?'floorList2_3':'floorList2_4'}}">未入住</text>
-						</view>
-					</view>
-					<view class="floorBtns">
-						<view class="floorBtn" bindtap="updateRoom">
-							修改
-						</view>
-						<view class="floorBtn" id="floorBtn">
-							退房
-						</view>
-					</view>
 				</view>
 			</view>
 		</view>
+	</view>
 		<!--房型管理-->
 		<view wx:if="{{currentIndex==1}}">
 			<view class="houseType" wx:for="{{[1,2,3,4,5]}}" wx:key="index">
@@ -169,7 +147,7 @@ wx:if="{{showIndex=='1'}}">
 		</view>
     <view class="floors">
 			 <view class="{{tabIndex==index?'floor1':'floor'}}" wx:for="{{floorList}}" wx:key="index" bindtap="tab" data-index="{{index}}">
-				 <input type="text" value="{{item.name}}" style="width: 128rpx;"/>
+				 <input type="text" value="{{item.floorNumber}}" style="width: 128rpx;" bindinput="bindInput" data-index="{{index}}"/>
 				 <!-- <image src="http://cdn.xiaodingdang1.com/2024/10/17/a137fe5e917643039eda4adea0c804e0.png" mode="" style="width: 40rpx;height: 40rpx;	margin-left: 38rpx;"/> -->
 				 <image src="{{tabIndex==index?'http://cdn.xiaodingdang1.com/2024/10/17/a137fe5e917643039eda4adea0c804e0.png':'http://cdn.xiaodingdang1.com/2024/10/17/decffaaa4e8d4fc1a999afee1d4da676.png'}}" mode="" style="width: 40rpx;height: 40rpx;	margin-left: 38rpx;"/>
 			 </view>
@@ -182,7 +160,7 @@ wx:if="{{showIndex=='1'}}">
 		</view>
     <view class="row-btn">
       <view class="left-btn" bindtap="closePopup">取消</view>
-      <view class="right-btn" bindtap="verifyPopup">保存</view>
+      <view class="right-btn" bindtap="save">保存</view>
     </view>
   </view>
 </view>

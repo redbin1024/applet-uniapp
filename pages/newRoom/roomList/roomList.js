@@ -36,7 +36,7 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-this.getList()
+this.getRoomMplist()
   },
 
   /**
@@ -82,7 +82,7 @@ this.getList()
       this.setData({
         pageNum: this.data.pageNum + 1,
       })
-        this.getList()
+        this.getRoomMplist()
       }
   },
 
@@ -101,15 +101,15 @@ this.getList()
             })
             // this.getList()
         },
-        getList(){
+        getRoomMplist(){
           let left=this
           let data={
             pageSize:left.data.pageSize,
             pageNum:left.data.pageNum,
           }
-          axios.get(api.employeePage,data).then(res => {
+          axios.get(api.roomMplist,data).then(res => {
             if(res.data.code==200){
-              let data=res.data.rows
+              let data=res.data.data
               let types =data.length == 10 ? 1 : 2;
               let dtnow;
               if (left.data.pageNum == 1) {
@@ -117,12 +117,9 @@ this.getList()
               } else {
               dtnow = left.data.myPageList
               }
-               data.forEach(item => {
-                 item.check=false
-               });
                   left.setData({
                     myPageList:dtnow.concat(data),
-              types:types
+                     types:types
                   })
                 }else{
                   wx.showToast({
@@ -211,12 +208,48 @@ wx.navigateTo({
                     
                   },
                   addFloors(){//添加楼层
-                    let floorList=[]
-                    let list=floorList.push({
-                      name:''
+                    console.log(this.data.floorList);
+                    let list=this.data.floorList
+                    list.push({
+                      floorNumber:''
                     })
                     this.setData({
                       floorList:list
                     })
+                  },
+                  save(){
+                    let floorList=this.data.floorList
+                    for (let i = 0; i < floorList.length; i++) {
+                      if (floorList[i].floorNumber=='') {
+                        wx.showToast({
+                          title:  '请填写需要添加的楼层',
+                          icon: 'none',
+                          duration: 2000//持续的时间
+                        })
+                        return
+                      }
+                    }
+                    this.addLevel()
+                  },
+                  bindInput(e){
+                    let index=e.currentTarget.dataset.index
+                    let value=e.detail.value
+                    this.setData({
+                      [`floorList[${index}].floorNumber`]:value,
+                    })
+                  },
+                  addLevel(){//新增楼层
+                    let left=this
+          axios.post(api.addLevel,left.data.floorList).then(res => {
+            if(res.data.code==200){
+          
+                }else{
+                  wx.showToast({
+                    title:  res.data.msg,
+                    icon: 'none',
+                    duration: 2000//持续的时间
+                  })
+                }
+          })
                   }
 })
