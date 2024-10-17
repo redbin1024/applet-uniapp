@@ -181,7 +181,13 @@
     "pages/newGuestCapital/clientDetails/clientDetails",
     "pages/newRoom/roomList/roomList",
     "pages/newGuestCapital/channel/channel",
-    "pages/newGuestCapital/employee/employee"
+    "pages/newGuestCapital/employee/employee",
+    "pages/newRoom/addRoom/addRoom",
+    "pages/newRoom/updateRoom/updateRoom",
+    "pages/newRoom/addHouseType/addHouseType",
+    "pages/newRoom/updateHouseType/updateHouseType",
+    "pages/newRoom/addsetMeal/addsetMeal",
+    "pages/newRoom/updatesetMeal/updatesetMeal"
   ],
   "subPackages": [
     {

@@ -1,23 +1,19 @@
 // pages/newRoom/roomList/roomList.js
+const axios = require('../../../utils/request.js').default;
+const api = require('../../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
+    pageSize:10,
+    pageNum:1,
+    types:'',
+    myPageList:[],
     tabIndex:-1,
-    floorList:[
-      {
-        name:'1楼'
-      },
-      {
-        name:'2楼'
-      },
-      {
-        name:'2楼'
-      },
-    ],
-    showIndex:1,
+    floorList:[],
+    showIndex:null,
     pageSize:10,
     pageNum:1,
     types:'',
@@ -40,7 +36,7 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+this.getList()
   },
 
   /**
@@ -82,7 +78,12 @@ Page({
    * 页面上拉触底事件的处理函数
    */
   onReachBottom() {
-
+    if(this.data.types==1){
+      this.setData({
+        pageNum: this.data.pageNum + 1,
+      })
+        this.getList()
+      }
   },
 
   /**
@@ -98,7 +99,7 @@ Page({
               //拿到当前索引并动态改变
               currentIndex:index,
             })
-            this.getList()
+            // this.getList()
         },
         getList(){
           let left=this
@@ -106,7 +107,7 @@ Page({
             pageSize:left.data.pageSize,
             pageNum:left.data.pageNum,
           }
-          axios.get(api.allPage,data).then(res => {
+          axios.get(api.employeePage,data).then(res => {
             if(res.data.code==200){
               let data=res.data.rows
               let types =data.length == 10 ? 1 : 2;
@@ -137,5 +138,85 @@ Page({
           this.setData({
             tabIndex:index
           })
-        }
+        },
+        addRoom(){//新增房间
+          wx.navigateTo({
+            url: '/pages/newRoom/addRoom/addRoom',
+          })
+        },
+        updateRoom(){//修改房间
+          wx.navigateTo({
+            url: '/pages/newRoom/updateRoom/updateRoom',
+          })
+        },
+        addFloor(){
+          //打开新增楼层弹窗
+          this.setData({
+            showIndex:1,
+          })
+          wx.setPageStyle({
+            style: {
+              overflow: 'hidden'
+            }
+          })
+        },
+        closePopup(){ //关闭新增楼层弹窗
+          this.setData({
+            showIndex:null,
+          })
+          wx.setPageStyle({
+            style: {
+              overflow: 'auto'
+            }
+          })
+        },
+        addsetMeal(){//新增套餐
+          wx.navigateTo({
+            url: '/pages/newRoom/addsetMeal/addsetMeal',
+          })
+        },
+        updatesetMeal(){//修改套餐
+          wx.navigateTo({
+            url: '/pages/newRoom/updatesetMeal/updatesetMeal',
+          })
+        },
+        addHouseType(){//新增房型
+wx.navigateTo({
+  url: '/pages/newRoom/addHouseType/addHouseType',
+})
+        },
+        updateHouseType(){//修改房型
+          wx.navigateTo({
+            url: '/pages/newRoom/updateHouseType/updateHouseType',
+          })
+                  },
+                  deleteHouseType(){//删除房型
+                    wx.showModal({
+                      title: '提示',
+                      content: '这是一个模态弹窗，需要用户确认操作。',
+                      success: function (res) {
+                        if (res.confirm) {
+                          console.log('用户点击确定');
+                          // 用户点击确定后的逻辑处理
+                        } else if (res.cancel) {
+                          console.log('用户点击取消');
+                          // 用户点击取消后的逻辑处理
+                        }
+                      },
+                      fail: function (err) {
+                        console.error('弹窗失败', err);
+                        // 弹窗失败的错误处理
+                      }
+                    });
+                    
+                  },
+                  addFloors(){//添加楼层
+                    let floorList=[]
+                    let list=floorList.push({
+                      name:''
+                    })
+                    this.setData({
+                      floorList:list
+                    })
+                  }
 })

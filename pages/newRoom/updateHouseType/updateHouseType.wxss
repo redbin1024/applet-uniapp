@@ -1,0 +1,99 @@
+.main{
+}
+.content{
+}
+.content1{
+	padding: 24rpx 32rpx;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+.content1_1{
+	color: #333333;
+	font-size: 30rpx;
+	font-weight: bold;
+}
+.content1_2{
+	color: #333333;
+	font-size: 30rpx;
+}
+.fgx{
+	width: 100%;
+	height: 1rpx;
+	background: #EBEBEB;
+}
+.content2{
+	padding: 24rpx 32rpx;
+}
+.content2_1{
+	padding:26rpx 24rpx;
+	background: #F9F9F9;
+	border-radius: 6rpx;
+	margin-top: 20rpx;
+}
+.pickers{
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+.picker{
+	color: #8F959E;
+}
+.logBtn{
+	width: 90%;
+	height: 104rpx;
+	background: #3F6FFF;
+	color:#ffffff;
+	font-size: 32rpx;
+	text-align: center;
+	line-height: 104rpx;
+	border-radius: 200rpx;
+	margin-top: 46rpx;
+	margin-left: 5%;
+}
+.cancel{
+	width: 90%;
+	height: 104rpx;
+	background: #EBEBEB;
+	color:#777777;
+	font-size: 32rpx;
+	text-align: center;
+	line-height: 104rpx;
+	border-radius: 200rpx;
+	margin-top: 20rpx;
+	margin-left: 5%;
+}
+.uploadingImg{
+	border: 1rpx #AAAAAA dashed;
+	width: 100%;
+	text-align: center;
+	padding: 94rpx 0;
+}
+.uploadingTitle{
+	color: #777777;
+	font-size: 28rpx;
+}
+.hint{
+	color: #777777;
+	font-size: 24rpx;
+	margin-top: 20rpx;
+}
+
+.content2_4{
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-top: 20rpx;
+}
+.content2_5{
+	display: flex;
+	background: #F9F9F9;
+	padding: 26rpx 24rpx;
+}
+.content2_6{
+	width: 230rpx;
+}
+.content2_7{
+	font-size: 28rpx;
+	color: #333333;
+}

@@ -1,4 +1,5 @@
 <view class="main">
+	<view class="headTab">
 	<view class="contentTab">
 		<view wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick" data-intentleve="{{item.name}}">
 			<view class="{{currentIndex==index?'title-sel-selected':'title-sel-selecteds'}}">
@@ -8,9 +9,12 @@
 			</view>
 		</view>
 	</view>
+	</view>
+	<view class="kb">
+	</view>
 	<view class="content">
-		<view class="floorList">
-			<view class="floor">
+		<view class="floorList" wx:if="{{currentIndex==0}}">
+			<view class="floor5">
 				1楼
 			</view>
 			<view class="floorList1">
@@ -29,9 +33,9 @@
 							<text class="floorList2_1">入住状态：</text><text class="{{status==1?'floorList2_3':'floorList2_4'}}">未入住</text>
 						</view>
 					</view>
-					<view class="floorBtns">
+					<view class="floorBtns" bindtap="updateRoom">
 						<view class="floorBtn">
-							编辑
+							修改
 						</view>
 						<view class="floorBtn" id="floorBtn">
 							退房
@@ -55,8 +59,8 @@
 						</view>
 					</view>
 					<view class="floorBtns">
-						<view class="floorBtn">
-							编辑
+						<view class="floorBtn" bindtap="updateRoom">
+							修改
 						</view>
 						<view class="floorBtn" id="floorBtn">
 							退房
@@ -65,15 +69,94 @@
 				</view>
 			</view>
 		</view>
+		<!--房型管理-->
+		<view wx:if="{{currentIndex==1}}">
+			<view class="houseType" wx:for="{{[1,2,3,4,5]}}" wx:key="index">
+				<view class="houseType1">
+					<view class="houseTypeImg">
+						<image src="http://cdn.xiaodingdang1.com/2024/10/17/3dc98848b3b548f9ae8bfa87b9498007.png" mode="" style="width: 220rpx;height: 220rpx;border-radius: 10rpx;"/>
+					</view>
+					<view class="houseContent">
+						<view>
+							<text class="houseTitle">房型：</text> <text class="houseName">标准大创房</text> 
+						</view>
+						<view class="houseContent1">
+							<text class="houseTitle">面积：</text> <text class="houseName">23-30m²</text> 
+						</view>
+						<view class="houseContent1">
+							<text class="houseTitle">床型：</text> <text class="houseName">1.8米床</text> 
+						</view>
+						<view>
+							<text class="houseTitle">朝向：</text> <text class="houseName">南</text> 
+						</view>
+					</view>
+				</view>
+				<view class="fgx"></view>
+				<view class="houseBtn">
+					<view class="houseBtn1" bindtap="deleteHouseType">
+						删除
+					</view>
+					<view class="houseBtn2" bindtap="updateHouseType">
+						修改
+					</view>
+				</view>
+			</view>
+		</view>
+			<!--套餐管理-->
+			<view wx:if="{{currentIndex==2}}">
+				<view class="list" wx:for="{{myPageList}}" wx:key="index" >
+					<view class="list1">
+						<view class="list3">
+							<!-- <view>
+								<text class="list1_1">{{item.name}}</text><text class="list1_2">{{item.phone}}</text>
+							</view> -->
+							<view class="list2">
+								<text class="list1_3">套餐名称：</text><text class="list1_4">{{item.postName}}</text>
+							</view>
+							<view>
+								<text class="list1_3">套餐价格：</text><text class="list1_4">{{item.roleName}}元</text>
+							</view>
+						</view>
+						<view >
+							<view class="ygBtn">
+								<view class="listBtn" bindtap="updatesetMeal" data-type="1" data-id="{{item.employeeId}}">
+									修改
+								</view>
+								<view class="log" bindtap="employeDetails" data-id="{{item.employeeId}}">
+									上线
+								</view>
+							</view>
+							<view class="ygBtns">
+								<!-- <view id="listBtn" class="listBtn" bindtap="openUpdate" data-id="{{item.employeeId}}">
+									更改密码
+								</view> -->
+								<view class="remove" bindtap="employeeDisable" data-id="{{item.employeeId}}">
+									删除
+								</view>
+							</view>
+						</view>
+					</view>
+				</view>
+			</view>
 	</view>
 	<view class="black">
 	</view>
-<view class="bootBtn">
-	<view  class="bootBtn1" >
+<view class="bootBtn" wx:if="{{currentIndex==0}}">
+	<view  class="bootBtn1" bindtap="addFloor" >
 		新增楼层
 	</view>
-	<view  class="bootBtn2" >
+	<view  class="bootBtn2" bindtap="addRoom" >
 		新增房间
+	</view>
+</view>
+<view class="bootBtn" wx:if="{{currentIndex==1}}">
+	<view  class="bootBtn3" bindtap="addHouseType">
+		新增房型
+	</view>
+</view>
+<view class="bootBtn" wx:if="{{currentIndex==2}}">
+	<view  class="bootBtn3" bindtap="addsetMeal">
+		新增套餐
 	</view>
 </view>
 <!-- 中间弹窗 -->
@@ -86,15 +169,13 @@ wx:if="{{showIndex=='1'}}">
 		</view>
     <view class="floors">
 			 <view class="{{tabIndex==index?'floor1':'floor'}}" wx:for="{{floorList}}" wx:key="index" bindtap="tab" data-index="{{index}}">
-				 <view>
-					 {{item.name}}
-				 </view>
+				 <input type="text" value="{{item.name}}" style="width: 128rpx;"/>
 				 <!-- <image src="http://cdn.xiaodingdang1.com/2024/10/17/a137fe5e917643039eda4adea0c804e0.png" mode="" style="width: 40rpx;height: 40rpx;	margin-left: 38rpx;"/> -->
 				 <image src="{{tabIndex==index?'http://cdn.xiaodingdang1.com/2024/10/17/a137fe5e917643039eda4adea0c804e0.png':'http://cdn.xiaodingdang1.com/2024/10/17/decffaaa4e8d4fc1a999afee1d4da676.png'}}" mode="" style="width: 40rpx;height: 40rpx;	margin-left: 38rpx;"/>
 			 </view>
 			 <view class="floor1">
 				<image src="http://cdn.xiaodingdang1.com/2024/10/17/a137fe5e917643039eda4adea0c804e0.png" mode="" style="width: 40rpx;height: 40rpx;"/>
-				<view class="floor1_1">
+				<view class="floor1_1" bindtap="addFloors">
 					添加楼层
 				</view>
 			</view>
