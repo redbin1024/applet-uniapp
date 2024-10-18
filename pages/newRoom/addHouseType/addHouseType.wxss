@@ -69,6 +69,14 @@
 	text-align: center;
 	padding: 94rpx 0;
 }
+.uploadingImg1{
+	position: relative;
+}
+.imgCancel{
+	position: absolute;
+	top: 0rpx;
+	right: 0rpx;
+	}
 .uploadingTitle{
 	color: #777777;
 	font-size: 28rpx;

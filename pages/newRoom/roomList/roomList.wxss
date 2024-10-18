@@ -47,10 +47,33 @@
 .content{
 	padding: 24rpx 32rpx;
 }
+.floor5_1{
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
 .floor5{
 	color: #333333;
 	font-size: 34rpx;
 	font-weight: bold;
+}
+.floor5_2{
+	display: flex;
+}
+.floor5_3{
+	padding: 10rpx 26rpx;
+	color: #ffffff;
+	background: #3F6FFF;
+	border-radius: 6rpx;
+	font-size: 28rpx;
+	margin-right: 20rpx;
+}
+.floor5_4{
+	padding: 10rpx 26rpx;
+	color: #F84343;
+	border-radius: 6rpx;
+	font-size: 28rpx;
+	border: 1rpx solid #F84343;
 }
 .floorList{
 	margin-bottom: 20rpx;
@@ -338,6 +361,15 @@
 }
 .floorTitle{
 
+}
+.floors_1{
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	margin-top: 20rpx;
+}
+.floors_2{
+	margin-right: 20rpx;
 }
 .floors{
 	display: flex;

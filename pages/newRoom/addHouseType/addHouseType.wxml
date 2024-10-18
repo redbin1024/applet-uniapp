@@ -1,11 +1,15 @@
 <view class="main">
 	<view class="content">
 		<view class="content2">
-			<view class="uploadingImg">
+			<view class="uploadingImg" bindtap="chooseImg"  wx:if="{{contentPhotos.length==0}}">
 				 <image src="http://cdn.xiaodingdang1.com/2024/10/17/5d82a5eccca14ca2898924dc92628557.png" mode="" style="width: 104rpx;height: 104rpx;"/>
 				 <view class="uploadingTitle">
 					上传图片
 				 </view>
+			</view>
+			<view wx:if="{{contentPhotos.length!=0}}" class="uploadingImg1">
+				<image src="{{contentPhotos[0]}}" mode="" style="	width: 680rpx;height: 343rpx;border: 1rpx solid #c2bfbf;"/>
+				<icon class='imgCancel' type="clear" size='25'  catchtap="deleteImg"></icon>
 			</view>
 			<view class="hint">
 				只能上传jpg/png文件，且不超过500kb
@@ -16,7 +20,7 @@
 				房型名称
 			</view>
 			<view class="content2_1">
-				<input type="text" value="{{from.phone}}" placeholder="请输入房型名称" bindinput='bindInput' data-name="from.phone" />
+				<input type="text" value="{{from.roomName}}" placeholder="请输入房型名称" bindinput='bindInput' data-name="from.roomName" />
 			</view>
 		</view>
 		<view class="content2">
@@ -25,7 +29,7 @@
 			</view>
 			<view class="content2_4">
 				<view class="content2_5">
-				<input type="number" value="{{from.phone}}" placeholder="请输入房型名称" bindinput='bindInput' data-name="from.phone" class="content2_6"/>
+				<input type="number" value="{{from.minArea}}" placeholder="请输入房间面积" bindinput='bindInput' data-name="from.minArea" class="content2_6"/>
 					<view>
 						m²
 					</view>
@@ -34,7 +38,7 @@
 					至
 				</view>
 				<view class="content2_5">
-					<input type="number" value="{{from.phone}}" placeholder="请输入房型名称" bindinput='bindInput' data-name="from.phone" class="content2_6"/>
+					<input type="number" value="{{from.maxArea}}" placeholder="请输入房间面积" bindinput='bindInput' data-name="from.maxArea" class="content2_6"/>
 						<view>
 							m²
 						</view>
@@ -49,7 +53,7 @@
 				<picker bindchange="bindPickerChange" mode="selector" mode:value="{{selectedIndex}}" range="{{chargeList}}" range-key="label">
 					<view class="pickers">
 						<view class="picker">
-							{{postName==''?'请选择床型':postName}}
+							{{from.bedType==''?'请选择床型':from.bedType}}
 						</view>
 						<image src="http://cdn.xiaodingdang1.com/2024/10/09/ce85f4a71f134db089186576c7946706.png" mode="" style="width: 18rpx;height: 12rpx;margin-left: 10rpx;"/>
 					</view>
@@ -61,10 +65,10 @@
 				房间朝向
 			</view>
 			<view class="content2_1">
-				<picker bindchange="bindPickerChanges" mode="selector" mode:value="{{charIndex}}" range="{{charList}}" range-key="name">
+				<picker bindchange="bindPickerChanges" mode="selector" mode:value="{{charIndex}}" range="{{charList}}" range-key="label">
 					<view class="pickers">
 						<view class="picker">
-							{{roleName==''?'请选择房间朝向':roleName}}
+							{{from.orientation==''?'请选择房间朝向':from.orientation}}
 						</view>
 						<image src="http://cdn.xiaodingdang1.com/2024/10/09/ce85f4a71f134db089186576c7946706.png" mode="" style="width: 18rpx;height: 12rpx;margin-left: 10rpx;"/>
 					</view>
@@ -76,7 +80,7 @@
 				房间描述
 			</view>
 			<view class="content2_1">
-				<textarea value="{{from.phone}}" placeholder="请输入房间描述" bindinput='bindInput' data-name="from.phone"/>
+				<textarea value="{{from.description}}" placeholder="请输入房间描述" bindinput='bindInput' data-name="from.description"/>
 			</view>
 		</view>
 		<view class="logBtn" bindtap="add">

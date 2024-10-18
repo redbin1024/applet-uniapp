@@ -7,8 +7,6 @@ Page({
    * 页面的初始数据
    */
   data: {
-    currentDetail:'',
-    employeeDetail:'',
     bgColor:'',
     userId:'',
     selectedIndex: -1, // 默认选中第一个对象
@@ -16,21 +14,25 @@ Page({
     charIndex:-1,
     charList:[],
     from:{
-      name:'',
-      phone:'',
-      postId:'',
-      roleId:'',
+      levelId:'',
+      roomNumber:'',
+      suiteId:'',
+      roomId:''
     },
-    postName:'',
-    roleName:'',
+    floorNumber:'',
+    label:'',
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-   this.getroleList()
-   this.getcurrentDetail()
+    this.getlistLevel()//获取楼层列表
+    this.getsuiteOptions()////获取房型列表
+    this.getroomInfo(options.roomId)
+    this.setData({
+      'from.roomId':options.roomId
+    })
   },
 
   /**
@@ -92,20 +94,20 @@ Page({
       })
     }
   },
-  bindPickerChange(e) {//职位
+  bindPickerChange(e) {//楼层
     let value=e.detail.value
     this.setData({
       selectedIndex:value ,
-      'from.postId':this.data.chargeList[value].value,
-      postName:this.data.chargeList[value].label,
+      'from.levelId':this.data.chargeList[value].levelId,
+      floorNumber:this.data.chargeList[value].floorNumber,
   })
   },
-  bindPickerChanges(e) {//角色
+  bindPickerChanges(e) {//房型
     let value=e.detail.value
     this.setData({
       charIndex:value ,
-      'from.roleId':this.data.charList[value].id,
-      roleName:this.data.charList[value].name,
+      'from.suiteId':this.data.charList[value].value,
+      label:this.data.charList[value].label,
   })
   },
   bindInput(e){//输入框
@@ -116,39 +118,40 @@ Page({
     })
   },
   add(){//新增
-   let from=this.data.from
-   if(from.postId==''){
-    wx.showToast({
-      title: '请选择楼层',
-      icon: 'none',
-      duration: 2000//持续的时间
-    })
-    return
-   }
-   if(from.phone==''){
-    wx.showToast({
-      title: '请填写房间号',
-      icon: 'none',
-      duration: 2000//持续的时间
-    })
-    return
-   }
-   if(from.roleId==''){
-    wx.showToast({
-      title: '请选择房型',
-      icon: 'none',
-      duration: 2000//持续的时间
-    })
-    return
-   }
+    let from=this.data.from
+    if(from.levelId==''){
+     wx.showToast({
+       title: '请选择楼层',
+       icon: 'none',
+       duration: 2000//持续的时间
+     })
+     return
+    }
+    if(from.roomNumber==''){
+     wx.showToast({
+       title: '请填写房间号',
+       icon: 'none',
+       duration: 2000//持续的时间
+     })
+     return
+    }
+    if(from.suiteId==''){
+     wx.showToast({
+       title: '请选择房型',
+       icon: 'none',
+       duration: 2000//持续的时间
+     })
+     return
+    }
+    
     this.getadd()
   },
-  getadd(){//新增员工
+  getadd(){//修改房间
     let left=this
-    axios.post(api.employeeCreate,this.data.from).then(res => {
+    axios.put(api.addRoom,this.data.from).then(res => {
       if(res.data.code==200){
         wx.showToast({
-          title:  '新增成功',
+          title:  '修改成功',
           icon: 'none',
           duration: 2000//持续的时间
         })
@@ -166,9 +169,26 @@ Page({
           }
     })
   },
-  getroleList(){//查询员工角色列表
+  getlistLevel(){//获取楼层列表
     let left=this
-    axios.get(api.roleList).then(res => {
+    axios.get(api.listLevel).then(res => {
+      if(res.data.code==200){
+        let data=res.data.data
+            left.setData({
+              chargeList:data,
+            })
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
+  getsuiteOptions(){//获取房型列表
+    let left=this
+    axios.get(api.suiteOptions).then(res => {
       if(res.data.code==200){
         let data=res.data.data
             left.setData({
@@ -183,13 +203,27 @@ Page({
           }
     })
   },
-  getcurrentDetail(){//获取当前商户详情
+  cancel(){
+    wx.navigateBack({
+      delta: 1  // 返回的页面数，如果 delta 大于现有页面数，则返回到首页。
+    });
+  },
+  getroomInfo(roomId){//查询房间详情
     let left=this
-    axios.get(api.currentDetail).then(res => {
+    let data={
+      roomId:roomId
+    }
+    axios.get(api.infoMp,data).then(res => {
       if(res.data.code==200){
         let data=res.data.data
+        let chargeList=left.data.chargeList
+        let charList=left.data.charList
             left.setData({
-              currentDetail:data,
+              'from.levelId':data.levelId,
+              'from.roomNumber':data.roomNumber,
+              'from.suiteId':data.suiteId,
+              floorNumber:data.levelName,
+              label:data.suiteName
             })
           }else{
             wx.showToast({
@@ -199,10 +233,5 @@ Page({
             })
           }
     })
-  },
-  cancel(){
-    wx.navigateBack({
-      delta: 1  // 返回的页面数，如果 delta 大于现有页面数，则返回到首页。
-    });
   }
 })

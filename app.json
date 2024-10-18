@@ -187,7 +187,8 @@
     "pages/newRoom/addHouseType/addHouseType",
     "pages/newRoom/updateHouseType/updateHouseType",
     "pages/newRoom/addsetMeal/addsetMeal",
-    "pages/newRoom/updatesetMeal/updatesetMeal"
+    "pages/newRoom/updatesetMeal/updatesetMeal",
+    "pages/newsRoom/index/index"
   ],
   "subPackages": [
     {

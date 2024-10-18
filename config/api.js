@@ -209,5 +209,16 @@ module.exports = {
   //房间管理
   roomMplist: baseUrl + "mp/room/mpList", //查询房间列表 
   addLevel: baseUrl + "mp/room/add_level", //新增楼层 
+  addRoom: baseUrl + "mp/room/add_room", //新增房间 
+  listLevel: baseUrl + "mp/room/list_level", //获取楼层列表 
+  suiteOptions: baseUrl + "platform/suite/options", //获取房型列表 
+  infoMp: baseUrl + "mp/room/infoMp", // 查询房间列表
+    //房型管理
+    suiteMpList: baseUrl + "mp/suite/mpList", //查询房型列表
+    suiteSave: baseUrl + "mp/suite/save", //新增房型
+    suiteDelete: baseUrl + "mp/suite/remove", //删除房型
+    suiteInfoMp: baseUrl + "mp/suite/infoMp", //查询房型详情
+    //套餐管理
+    mpList: baseUrl + "mp/package/mpList", //查询房型列表
 };
 

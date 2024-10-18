@@ -1,0 +1,181 @@
+<view class="main">
+	<view class="headTab">
+	<view class="contentTab">
+		<view wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick" data-intentleve="{{item.name}}">
+			<view class="{{currentIndex==index?'title-sel-selected':'title-sel-selecteds'}}">
+				{{item.name}}
+				<view class="line-style" wx:if="{{currentIndex==index}}">
+				</view>
+			</view>
+		</view>
+	</view>
+	</view>
+	<view class="kb">
+	</view>
+	<view class="content">
+	    <view class="roomList" wx:if="{{currentIndex==0}}">
+				<view class="roomList1" wx:for="{{myPageList}}" wx:key="index">
+					 <view class="roomList1_1">
+						 <view>
+							 {{item.roomNumber}}
+						 </view>
+						 <view>
+							<text>房型:</text> <text>{{item.suiteName}}</text> 
+						 </view>
+					 </view>
+					 <view class="roomList1_2">
+						 <view class="roomBtn1" bindtap="addHouseType" data-type="4">
+							 修改
+						 </view>
+						 <!-- <view  class="roomBtn2" bindtap="deleteHouseType" data-id="{{item.roomId}}">
+							 删除
+						 </view> -->
+					 </view>
+				</view>
+			</view>
+			<view class="roomList" wx:if="{{currentIndex==1}}">
+				<view class="roomList1">
+					 <view class="roomList1_1">
+						 <view>
+							<text>房型:</text> <text>式古典房</text> 
+						 </view>
+						 <view>
+						 </view>
+					 </view>
+					 <view class="roomList1_2">
+						 <view class="roomBtn1" bindtap="addHouseType" data-type="5">
+							 修改
+						 </view>
+						 <view  class="roomBtn2">
+							 删除
+						 </view>
+					 </view>
+				</view>
+			</view>
+			<view class="setMealList" wx:if="{{currentIndex==2}}">
+				<view class="setMealList1">
+					<view>
+						<view>
+							<text>套餐名称:</text> <text>式古典房</text> 
+						</view>
+						<view>
+							<text>套餐价格:</text> <text>式古典房</text> 
+						</view>
+						<view>
+							<text>关联房型:</text> <text>式古典房</text> 
+						</view>
+					</view>
+					<view class="setMealBtn">
+						<view class="setMealBtn1" bindtap="addHouseType" data-type="6">
+							修改
+						</view>
+						<view  class="setMealBtn2">
+							删除
+						</view>
+					</view>
+				</view>
+			</view>
+	</view>
+	<view class="black">
+	</view>
+<view class="bootBtn" wx:if="{{currentIndex==0}}">
+	<view  class="bootBtn3" bindtap="addHouseType" data-type="1">
+		新增房间
+	</view>
+</view>
+<view class="bootBtn" wx:if="{{currentIndex==1}}">
+	<view  class="bootBtn3" bindtap="addHouseType" data-type="2">
+		新增房型
+	</view>
+</view>
+<view class="bootBtn" wx:if="{{currentIndex==2}}">
+	<view  class="bootBtn3" bindtap="addHouseType" data-type="3">
+		新增套餐
+	</view>
+</view>
+
+<!-- 中间弹窗 -->
+<view class="popup-box" wx:if="{{showIndex2=='2'}}" bindtap="closePopup1"></view> 
+<view class="info-center" style="top:{{height*0.3}}px;height:{{height*0.4}}px;"
+wx:if="{{showIndex2=='2'}}">
+  <view class="row-info1">
+		<view class="floorTitle">
+			{{currentIndex==0&&typeIf==1?'新增房间':currentIndex==0&&typeIf==4?'修改房间':currentIndex==1&&typeIf==2?'新增房型':currentIndex==1&&typeIf==5?'修改房型':currentIndex==2&&typeIf==3?'新增套餐':currentIndex==2&&typeIf==6?'修改套餐':''}}
+		</view>
+		<view wx:if="{{currentIndex==0}}">
+			<view class="floors_1">
+			  <view class="floors_2">
+					房间号
+				</view>
+			 <view class="floor" >
+				 <input type="text" value="{{from.roomNumber}}" style="width:80%;" bindinput="bindInput" data-name="from.roomNumber"/>
+			 </view>
+		</view>
+		<view class="floors_1">
+			<view class="floors_2">
+				房型
+			</view>
+		 <view class="floor" >
+			<picker bindchange="bindPickerChanges" mode="selector" mode:value="{{charIndex}}" range="{{charList}}" range-key="label">
+				<view class="pickers">
+					<view class="picker">
+						{{label==''?'请选择房型':label}}
+					</view>
+					<image src="http://cdn.xiaodingdang1.com/2024/10/09/ce85f4a71f134db089186576c7946706.png" mode="" style="width: 18rpx;height: 12rpx;margin-left: 10rpx;"/>
+				</view>
+			</picker>
+		 </view>
+	</view>
+		</view>
+		<view wx:if="{{currentIndex==1}}">
+			<view class="floors_1">
+			  <view class="floors_2">
+					房型名称
+				</view>
+			 <view class="floor" >
+				 <input type="text" value="{{floorNumber1}}" style="width:80%;" bindinput="bindInput1" data-index="{{index}}"/>
+			 </view>
+		</view>
+		</view>
+		<view wx:if="{{currentIndex==2}}">
+			<view class="floors_1">
+			  <view class="floors_2">
+					套餐名称
+				</view>
+			 <view class="floor" >
+				 <input type="text" value="{{floorNumber1}}" style="width:80%;" bindinput="bindInput1" data-index="{{index}}"/>
+			 </view>
+		</view>
+		<view class="floors_1">
+			<view class="floors_2">
+				套餐价格
+			</view>
+		 <view class="floor" >
+			 <input type="text" value="{{floorNumber1}}" style="width:80%;" bindinput="bindInput1" data-index="{{index}}"/>
+		 </view>
+	</view>
+		<view class="floors_1">
+			<view class="floors_2">
+				关联房型
+			</view>
+		 <view class="floor" >
+			<picker bindchange="bindPickerChanges" mode="selector" mode:value="{{charIndex}}" range="{{charList}}" range-key="label">
+				<view class="pickers">
+					<view class="picker">
+						{{label==''?'请选择房型':label}}
+					</view>
+					<image src="http://cdn.xiaodingdang1.com/2024/10/09/ce85f4a71f134db089186576c7946706.png" mode="" style="width: 18rpx;height: 12rpx;margin-left: 10rpx;"/>
+				</view>
+			</picker>
+		 </view>
+	</view>
+		</view>
+    <view class="row-btn">
+      <view class="left-btn" bindtap="closePopup1">取消</view>
+      <view class="right-btn" bindtap="save">保存</view>
+    </view>
+  </view>
+</view>
+</view>
+
+
