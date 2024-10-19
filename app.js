@@ -145,18 +145,18 @@ App({
 		// 获取胶囊信息
 		this.globalData.capsule = wx.getMenuButtonBoundingClientRect()
 		 		let token=wx.getStorageSync('token')
-		// if(token){
-		// 	wx.redirectTo({
-		// 		url: '/pages/newGuestCapital/index/index',
-		// 	})
-    // }else{
-		// 	// wx.redirectTo({
-		// 	// 	url: '/pages/internalRhyme/internalRhyme',
-		// 	// })
-		// 	wx.redirectTo({
-		// 		url: '/pages/newLogin/login/login',
-		// 	})
-		// }
+		if(token){
+			wx.redirectTo({
+				url: '/pages/newGuestCapital/index/index',
+			})
+    }else{
+			// wx.redirectTo({
+			// 	url: '/pages/internalRhyme/internalRhyme',
+			// })
+			wx.redirectTo({
+				url: '/pages/newLogin/login/login',
+			})
+		}
 	},
 	getUserInfo: function (loginType, cb) {
 		var that = this

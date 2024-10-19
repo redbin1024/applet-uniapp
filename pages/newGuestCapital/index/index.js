@@ -86,8 +86,11 @@ Page({
     })
   },
   room(){//房态管理
+    // wx.navigateTo({
+    //   url: '/pages/newGuestCapital/room/room',
+    // })
     wx.navigateTo({
-      url: '/pages/newGuestCapital/room/room',
+      url: '/pages/newsRoom/entrance/entrance',
     })
   },
   dataMessage(){//会所数据

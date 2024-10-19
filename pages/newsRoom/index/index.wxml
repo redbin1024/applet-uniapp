@@ -16,15 +16,15 @@
 	    <view class="roomList" wx:if="{{currentIndex==0}}">
 				<view class="roomList1" wx:for="{{myPageList}}" wx:key="index">
 					 <view class="roomList1_1">
-						 <view>
+						 <view class="roomList1_3">
 							 {{item.roomNumber}}
 						 </view>
 						 <view>
-							<text>房型:</text> <text>{{item.suiteName}}</text> 
+							<text class="roomList1_4">房型:</text> <text class="roomList1_5">{{item.suiteName}}</text> 
 						 </view>
 					 </view>
 					 <view class="roomList1_2">
-						 <view class="roomBtn1" bindtap="addHouseType" data-type="4">
+						 <view class="roomBtn1" bindtap="addHouseType" data-type="4" data-item="{{item}}">
 							 修改
 						 </view>
 						 <!-- <view  class="roomBtn2" bindtap="deleteHouseType" data-id="{{item.roomId}}">
@@ -34,42 +34,42 @@
 				</view>
 			</view>
 			<view class="roomList" wx:if="{{currentIndex==1}}">
-				<view class="roomList1">
+				<view class="roomList1" wx:for="{{myPageList}}" wx:key="index">
 					 <view class="roomList1_1">
 						 <view>
-							<text>房型:</text> <text>式古典房</text> 
+							<text class="roomList1_4">房型:</text> <text class="roomList1_5">{{item.roomName}}</text> 
 						 </view>
 						 <view>
 						 </view>
 					 </view>
 					 <view class="roomList1_2">
-						 <view class="roomBtn1" bindtap="addHouseType" data-type="5">
+						 <view class="roomBtn1" bindtap="addHouseType" data-type="5" data-item="{{item}}">
 							 修改
 						 </view>
-						 <view  class="roomBtn2">
+						 <view  class="roomBtn2" bindtap="deleteHouseType" data-id="{{item.suiteId}}">
 							 删除
 						 </view>
 					 </view>
 				</view>
 			</view>
-			<view class="setMealList" wx:if="{{currentIndex==2}}">
-				<view class="setMealList1">
+			<view class="setMealList" wx:if="{{currentIndex==2}}" wx:for="{{myPageList}}" wx:key="index">
+				<view class="setMealList1" >
 					<view>
 						<view>
-							<text>套餐名称:</text> <text>式古典房</text> 
+							<text class="roomList1_4">套餐名称:</text> <text class="roomList1_5">{{item.packageName}}</text> 
+						</view>
+						<view class="roomList1_6">
+							<text class="roomList1_4">套餐价格:</text> <text class="roomList1_5">{{item.packagePrice}}</text> 
 						</view>
 						<view>
-							<text>套餐价格:</text> <text>式古典房</text> 
-						</view>
-						<view>
-							<text>关联房型:</text> <text>式古典房</text> 
+							<text class="roomList1_4">关联房型:</text> <text class="roomList1_5">{{item.suiteName}}</text> 
 						</view>
 					</view>
 					<view class="setMealBtn">
-						<view class="setMealBtn1" bindtap="addHouseType" data-type="6">
+						<view class="setMealBtn1" bindtap="addHouseType" data-type="6" data-item="{{item}}">
 							修改
 						</view>
-						<view  class="setMealBtn2">
+						<view  class="setMealBtn2" bindtap="packageRemove" data-id="{{item.packageId}}">
 							删除
 						</view>
 					</view>
@@ -108,7 +108,7 @@ wx:if="{{showIndex2=='2'}}">
 					房间号
 				</view>
 			 <view class="floor" >
-				 <input type="text" value="{{from.roomNumber}}" style="width:80%;" bindinput="bindInput" data-name="from.roomNumber"/>
+				 <input type="text" placeholder="请填写房间号" value="{{from.roomNumber}}" style="width:80%;" bindinput="bindInput" data-name="from.roomNumber"/>
 			 </view>
 		</view>
 		<view class="floors_1">
@@ -133,7 +133,7 @@ wx:if="{{showIndex2=='2'}}">
 					房型名称
 				</view>
 			 <view class="floor" >
-				 <input type="text" value="{{floorNumber1}}" style="width:80%;" bindinput="bindInput1" data-index="{{index}}"/>
+				 <input type="text" placeholder="请填写房型名称" value="{{from1.roomName}}" style="width:80%;" bindinput="bindInput" data-name="from1.roomName"/>
 			 </view>
 		</view>
 		</view>
@@ -143,7 +143,7 @@ wx:if="{{showIndex2=='2'}}">
 					套餐名称
 				</view>
 			 <view class="floor" >
-				 <input type="text" value="{{floorNumber1}}" style="width:80%;" bindinput="bindInput1" data-index="{{index}}"/>
+				 <input type="text" placeholder="请填写套餐名称" value="{{from2.packageName}}" style="width:80%;" bindinput="bindInput" data-name="from2.packageName"/>
 			 </view>
 		</view>
 		<view class="floors_1">
@@ -151,7 +151,7 @@ wx:if="{{showIndex2=='2'}}">
 				套餐价格
 			</view>
 		 <view class="floor" >
-			 <input type="text" value="{{floorNumber1}}" style="width:80%;" bindinput="bindInput1" data-index="{{index}}"/>
+			 <input type="text" placeholder="请填写套餐价格" value="{{from2.packagePrice}}" style="width:80%;" bindinput="bindInput" data-name="from2.packagePrice"/>
 		 </view>
 	</view>
 		<view class="floors_1">
@@ -159,10 +159,10 @@ wx:if="{{showIndex2=='2'}}">
 				关联房型
 			</view>
 		 <view class="floor" >
-			<picker bindchange="bindPickerChanges" mode="selector" mode:value="{{charIndex}}" range="{{charList}}" range-key="label">
+			<picker bindchange="bindPickerChanges1" mode="selector" mode:value="{{charIndex}}" range="{{charList}}" range-key="label">
 				<view class="pickers">
 					<view class="picker">
-						{{label==''?'请选择房型':label}}
+						{{label1==''?'请选择房型':label1}}
 					</view>
 					<image src="http://cdn.xiaodingdang1.com/2024/10/09/ce85f4a71f134db089186576c7946706.png" mode="" style="width: 18rpx;height: 12rpx;margin-left: 10rpx;"/>
 				</view>

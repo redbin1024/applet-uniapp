@@ -220,5 +220,7 @@ module.exports = {
     suiteInfoMp: baseUrl + "mp/suite/infoMp", //查询房型详情
     //套餐管理
     mpList: baseUrl + "mp/package/mpList", //查询房型列表
+    packageSave: baseUrl + "mp/package/save", //新增修改套餐
+    packageRemove: baseUrl + "/mp/package/remove", //删除套餐
 };
 

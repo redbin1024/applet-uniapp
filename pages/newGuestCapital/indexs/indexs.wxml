@@ -16,7 +16,7 @@
 			<view class="dot">
 			</view>
 			<view class="title2">
-				老板端
+				管理端
 			</view>
 		<view class="next" bindtap="channelAnalysis">
 			<view class="next1">
