@@ -9,6 +9,9 @@ Page({
    * 页面的初始数据
    */
   data: {
+    tagGroupShow:true,
+    tagGroup:[],
+    myStats:'',
     titleList:[],
     dispatched:[],
     arrived:[],
@@ -101,6 +104,8 @@ Page({
     this.getMyReminders()
     this.getuserPage()
     this.getleadStats()
+    this.getmyStats()
+    this.tagGroup()
     // 初始化日期选项，推移六个月的日期
     const dateOptions = [
       {
@@ -461,6 +466,7 @@ data.timeCycle=left.data.timeCycle
         choiceIndex2:index
       })
       this.getList()
+      this.getmyStats()
     },
     // cluEchoice(e){
     //   const queryPeriod = e.currentTarget.dataset.index
@@ -666,7 +672,7 @@ wx.navigateTo({
     getOption() {
       let option = {
         tooltip: {
-          trigger: 'axis',
+          trigger: 'none',
           axisPointer: {
             type: 'cross',
             crossStyle: {
@@ -683,12 +689,12 @@ wx.navigateTo({
           }
         },
         legend: {
-          data: ['派发人员', '到店人数', '成交人数','成交金额'],
+          data: ['客资人数', '到店人数', '成交人数','成交金额'],
           orient: 'horizontal', // 布局方向，水平
           x: 'left', // 水平安放位置，默认左对齐
           y: 'bottom', // 垂直安放位置，默认顶部
           // 可以通过 top 改为 bottom 使图例在统计图下方
-          left: 20 // 调整图例距离统计图的距离
+          left: 20, // 调整图例距离统计图的距离
         },
         xAxis: [
           {
@@ -708,20 +714,24 @@ wx.navigateTo({
             type: 'value',
             name: '单位:人',
             axisLabel: {
-              formatter: '{value}'
+              formatter: '{value}',
+              interval:0,//这个参数：0代表下面的所有文本都显示，1就是隔一个显示。。。
+              rotate:-30//数字可以根据自己需要的来写，负数是指往右倾斜，正数就是往左倾斜
             }
           },
           {
             type: 'value',
             name: '单位:元',
             axisLabel: {
-              formatter: '{value}'
+              formatter: '{value}',
+              interval:0,//这个参数：0代表下面的所有文本都显示，1就是隔一个显示。。。
+              rotate:30//数字可以根据自己需要的来写，负数是指往右倾斜，正数就是往左倾斜
             }
           }
         ],
         series: [
           {
-            name: '派发人员',
+            name: '客资人数',
             type: 'bar',
             tooltip: {
               valueFormatter: function (value) {
@@ -780,7 +790,7 @@ wx.navigateTo({
     getOptions() {
       let option = {
         tooltip: {
-          trigger: 'axis',
+          trigger: 'none',
           axisPointer: {
             type: 'cross',
             crossStyle: {
@@ -797,7 +807,7 @@ wx.navigateTo({
           }
         },
         legend: {
-          data: ['派发人员', '到店人数', '成交人数','成交金额'],
+          data: ['客资人数', '到店人数', '成交人数','成交金额'],
           orient: 'horizontal', // 布局方向，水平
           x: 'left', // 水平安放位置，默认左对齐
           y: 'bottom', // 垂直安放位置，默认顶部
@@ -822,20 +832,24 @@ wx.navigateTo({
             type: 'value',
             name: '单位:人',
             axisLabel: {
-              formatter: '{value}'
+              formatter: '{value}',
+              interval:0,//这个参数：0代表下面的所有文本都显示，1就是隔一个显示。。。
+              rotate:-30//数字可以根据自己需要的来写，负数是指往右倾斜，正数就是往左倾斜
             }
           },
           {
             type: 'value',
             name: '单位:元',
             axisLabel: {
-              formatter: '{value}'
+              formatter: '{value}',
+              interval:0,//这个参数：0代表下面的所有文本都显示，1就是隔一个显示。。。
+              rotate:30//数字可以根据自己需要的来写，负数是指往右倾斜，正数就是往左倾斜
             }
           }
         ],
         series: [
           {
-            name: '派发人员',
+            name: '客资人数',
             type: 'bar',
             tooltip: {
               valueFormatter: function (value) {
@@ -890,5 +904,56 @@ wx.navigateTo({
         ]
       }
       return option;
-    }
+    },
+    getmyStats(){//我的客户统计 
+      let left=this
+      let data={
+
+      }
+      if(left.data.timeCycle){
+        data.timeCycle=left.data.timeCycle
+              }
+      axios.get(api.myStats,data).then(res => {
+        if(res.data.code==200){
+              left.setData({
+                myStats:res.data.data
+              })
+            }else{
+              wx.showToast({
+                title:  res.data.msg,
+                icon: 'none',
+                duration: 2000//持续的时间
+              })
+            }
+      })
+    },
+    tagGroup(){//标签分类统计 
+      let left=this
+      let data={
+        queryPeriod:1
+      }
+      axios.get(api.tagGroup,data).then(res => {
+        if(res.data.code==200){
+              left.setData({
+                tagGroup:res.data.data
+              })
+            }else{
+              wx.showToast({
+                title:  res.data.msg,
+                icon: 'none',
+                duration: 2000//持续的时间
+              })
+            }
+      })
+    },
+    unfold1(){
+      this.setData({
+        tagGroupShow:!this.data.tagGroupShow
+      })
+    },
+    unfold(){
+      this.setData({
+        tagGroupShow:!this.data.tagGroupShow
+      })
+    },
 })

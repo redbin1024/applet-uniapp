@@ -291,10 +291,10 @@ Page({
                 icon: 'none',
                 duration: 2000//持续的时间
               })
-              left.getmpList()
               left.setData({
                 pageNum:1
               })
+              left.getmpList()
                 }else{
                   wx.showToast({
                     title:  res.data.msg,
@@ -309,13 +309,13 @@ Page({
                   addHouseType(e){//新增房间
                     let type=e.currentTarget.dataset.type
                     let item=e.currentTarget.dataset.item
-                    if(type==6){//房型套餐
+                    if(type==6){//套餐
                       this.setData({
                         'from2.packageName':item.packageName,
                         'from2.packagePrice':item.packagePrice,
                         'from2.suiteId':item.suiteId,
                         label1:item.suiteName,
-                        'from.packageId':item.packageId
+                        'from2.packageId':item.packageId
                       })
                     }
                     if(type==5){//房型修改

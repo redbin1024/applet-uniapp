@@ -11,13 +11,13 @@
 			宝妈小叮当
 		</view>
 		<view class="icon">
-			<image src="http://cdn.xiaodingdang1.com/2024/09/23/e1ad5bb682cd4b2bbfc9c9a6ddb6af3c.png" mode="" style="width: 100rpx;height: 100rpx;"/>
+			<image src="http://cdn.xiaodingdang1.com/2024/09/23/e1ad5bb682cd4b2bbfc9c9a6ddb6af3c.png" mode="" style="width: 100rpx;height: 100rpx;margin-bottom: 50rpx;"/>
 			</view>
-			<view class="dot">
+			<!-- <view class="dot">
 			</view>
 			<view class="title2">
 				管理端
-			</view>
+			</view> -->
 		<view class="next" bindtap="channelAnalysis">
 			<view class="next1">
 				<view class="next1_1">

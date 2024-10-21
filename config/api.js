@@ -192,6 +192,7 @@ module.exports = {
   postList: baseUrl + "mp/merchant/post_list", //通过tenantId获取商户职位列表
   getCustomerSourceStats: baseUrl + "mp/customer_track/getCustomerSourceStats", //查询每个渠道的客户信息统计
   getCustomerSalesStats: baseUrl + "mp/customer_track/getCustomerSalesStats", //查询每个销售员的客户统计
+  tagGroup: baseUrl + "mp/customer_stats/tag_group", //标签分类统计
 
   employeePost: baseUrl + "mp/employee_post/options", //查询员工职位下拉列表选项
   currentDetail: baseUrl + "mp/merchant/current_detail", //获取当前商户详情

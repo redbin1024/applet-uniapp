@@ -282,8 +282,7 @@ Page({
     leadStats: "",
     mooonList: [
       { title: "本月", value: "month" },
-      { title: "本周", value: "week" },
-      { title: "当天", value: "day" },
+      { title: "历史", value: undefined },
     ],
     cloeList: [],
     moonIndex: 0,
@@ -633,9 +632,11 @@ Page({
       pageNum: _this.data.pageNum,
       reminderStatus: type,
       // orderByType: _this.data.orderByType,
-      timeCycle: this.data.mooonList[this.data.moonIndex].value,
       intentLeve: leve,
     };
+    if(this.data.moonIndex==0){
+      data.timeCycle=this.data.mooonList[this.data.moonIndex].value
+    }
     axios.get(api.myPage, data).then((res) => {
       if (res.data.code == 200) {
         let data = res.data.rows;
@@ -683,8 +684,10 @@ Page({
       }
       dataLab = {
         reminderStatus: type,
-        timeCycle: this.data.mooonList[this.data.moonIndex].value,
       };
+      if(this.data.moonIndex==0){
+        dataLab.timeCycle=this.data.mooonList[this.data.moonIndex].value
+      }
     } else {
       dataLab = {};
     }

@@ -103,12 +103,14 @@
 	display: flex;
 	align-items: center;
 	margin-top: 20rpx;
-	justify-content: space-between;
+}
+.inquire2_3 picker{
+	width: 90%;
 }
 .inquire2_4{
 	font-size: #333333;
 	font-size: 28rpx;
-	margin-right:20rpx;
+	width: 90%;
 }
 .inquireBtn{
 	width: 634rpx;

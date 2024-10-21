@@ -55,19 +55,19 @@
 					</view>
 				</view>
 			</view>
-			<view class="module" bindtap="employeeManagement">
+			<view class="module" bindtap="capital">
 				<view class="next1_1">
-					员工管理
+					订单查看
 				</view>
 				<view class="next1_2">
-					录入企业员工
+					快速查询订单
 				</view>
 				<view class="next4">
 					<view>
-					<image src="http://cdn.xiaodingdang1.com/2024/10/15/959346a77bc544f6a97d10f90ce46d2f.png" mode="" style="width:90rpx;height: 44rpx;"/>
+					<image src="http://cdn.xiaodingdang1.com/2024/09/23/e613fa134616435091177f3715f0a40e.png" mode="" style="width:90rpx;height: 44rpx;"/>
 					</view>
 					<view>
-					<image src="http://cdn.xiaodingdang1.com/2024/10/15/beee9c1c01b34c078e0489ef68ee642b.png" mode="" style="width:120rpx;height: 120rpx;"/>
+					<image src="http://cdn.xiaodingdang1.com/2024/09/23/8787edf7ddee498dad991c688a23eafe.png" mode="" style="width:120rpx;height: 120rpx;"/>
 					</view>
 				</view>
 			</view>
@@ -87,19 +87,20 @@
 					</view>
 				</view>
 			</view>
-			<view class="module" bindtap="capital">
+	
+			<view class="module" bindtap="employeeManagement">
 				<view class="next1_1">
-					订单查看
+					员工配置
 				</view>
 				<view class="next1_2">
-					快速查询订单
+					录入企业员工
 				</view>
 				<view class="next4">
 					<view>
-					<image src="http://cdn.xiaodingdang1.com/2024/09/23/e613fa134616435091177f3715f0a40e.png" mode="" style="width:90rpx;height: 44rpx;"/>
+					<image src="http://cdn.xiaodingdang1.com/2024/10/15/959346a77bc544f6a97d10f90ce46d2f.png" mode="" style="width:90rpx;height: 44rpx;"/>
 					</view>
 					<view>
-					<image src="http://cdn.xiaodingdang1.com/2024/09/23/8787edf7ddee498dad991c688a23eafe.png" mode="" style="width:120rpx;height: 120rpx;"/>
+					<image src="http://cdn.xiaodingdang1.com/2024/10/15/beee9c1c01b34c078e0489ef68ee642b.png" mode="" style="width:120rpx;height: 120rpx;"/>
 					</view>
 				</view>
 			</view>

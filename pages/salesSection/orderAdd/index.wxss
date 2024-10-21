@@ -53,6 +53,9 @@ picker {
 	margin: 20rpx 0;
 	border-radius: 10rpx;
 }
+.form_input input{
+width: 100%;
+}
 
 .input_list {
 	/* background: transparent; */

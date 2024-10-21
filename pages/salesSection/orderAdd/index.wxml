@@ -74,9 +74,7 @@
                 <view class="form_label">实收</view>
             </view>
             <view class="form_input">
-
-
-                <input name="paymentAmount" bindinput="inputPrice" value="{{  paymentAmount }}" style="width: 120rpx"
+                <input name="paymentAmount" bindinput="inputPrice" value="{{  paymentAmount }}" 
                     placeholder="请输入" />
             </view>
         </view>
