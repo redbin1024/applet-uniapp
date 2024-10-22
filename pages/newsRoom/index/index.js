@@ -306,9 +306,32 @@ Page({
                   },
 
                   //房间
-                  addHouseType(e){//新增房间
+                  addHouseType(e){//新增
                     let type=e.currentTarget.dataset.type
                     let item=e.currentTarget.dataset.item
+                    if(type==3){//新增套餐
+                      this.setData({
+                        'from2.packageName':'',
+                        'from2.packagePrice':'',
+                        'from2.suiteId':'',
+                        label1:'',
+                        'from2.packageId':''
+                      })
+                    }
+                    if(type==2){//新增房型
+                      this.setData({
+                        'from1.roomName':'',
+                        'from1.suiteId':''
+                      })
+                    }
+                    if(type==1){//新增房间
+                      this.setData({
+                        'from.roomId':'',
+                        'from.roomNumber':'',
+                         label:'',
+                        'from.suiteId':''
+                      })
+                    }
                     if(type==6){//套餐
                       this.setData({
                         'from2.packageName':item.packageName,

@@ -2,176 +2,32 @@ const axios = require('../../../utils/request.js').default;
 const api = require('../../../config/api.js');
 import * as echarts from '../components/ec-canvas/echarts';
 let chart = null; //echarts实例
-function initChart(canvas, width, height) {
-  const chart = echarts.init(canvas, null, {
-    width: width,
-    height: height
-  });
-  canvas.setChart(chart);
-
-  var option = {
-    title: {
-      text: '',
-      left: 'center'
-    },
-    tooltip: {
-      trigger: 'item'
-    },
-    legend: {
-      orient: '',
-      x: 'right', // 可设定图例在左、右、居中
-      y: 'center', // 可设定图例在上、下、居中
-      left: 'right'
-    },
-    series: [
-      {
-        name: 'Access From',
-        type: 'pie',
-        radius: '50%',
-        center: ['30%', '50%'], // 调整图位置，[0]左右，[1]上下
-        data: [
-          { value: 60, name: '套餐收入' },
-          { value: 15, name: '定金收入' },
-          { value: 15, name: '增值服务' },
-          { value: 15, name: '其他收入' },
-        ],
-        emphasis: {
-          itemStyle: {
-            shadowBlur: 10,
-            shadowOffsetX: 0,
-            shadowColor: 'rgba(0, 0, 0, 0.5)'
-          }
-        },
-        labelLine: {
-          normal: {
-              show: false,
-          }
-      },
-      label: {
-        normal: {
-            show: false,
-        }
-    },
-      }
-    ]
-};
-  chart.setOption(option);
-  return chart;
-}
-function histogram(canvas, width, height) {
-  const chart = echarts.init(canvas, null, {
-    width: width,
-    height: height
-  });
-  canvas.setChart(chart);
-
-  var option = {
-    xAxis: {
-      type: 'category',
-      data: ['美团', '抖音', '私流', '线下', '其他']
-    },
-    yAxis: {
-      type: 'value'
-    },
-    series: [
-      {
-        data: [15, 12, 15, 12, 14],
-        type: 'bar',
-        itemStyle: {
-          color: new echarts.graphic.LinearGradient(
-            0, 0, 0, 1, // 渐变方向：从上到下
-            [
-                {offset: 0, color: '#0050FF'},
-                {offset: 0.5, color: '#66DEFE'},
-                {offset: 1, color: '#66DEFE'}
-            ]
-        )
-      }
-      }
-    ]
-};
-  chart.setOption(option);
-  return chart;
-}
-function combo(canvas, width, height) {
-  const chart = echarts.init(canvas, null, {
-    width: width,
-    height: height
-  });
-  canvas.setChart(chart);
-
-  var option = {
-    xAxis: {
-      type: 'category',
-      data: ['套餐A', '套餐B', '套餐C', '套餐D', '套餐E']
-    },
-    yAxis: {
-      type: 'value'
-    },
-    series: [
-      {
-        data: [15, 12, 15, 12, 14],
-        type: 'bar',
-        itemStyle: {
-          color: new echarts.graphic.LinearGradient(
-            0, 0, 0, 1, // 渐变方向：从上到下
-            [
-                {offset: 0, color: '#0050FF'},
-                {offset: 0.5, color: '#66DEFE'},
-                {offset: 1, color: '#66DEFE'}
-            ]
-        )
-      }
-      }
-    ]
-};
-  chart.setOption(option);
-  return chart;
-}
-function staff(canvas, width, height) {
-  const chart = echarts.init(canvas, null, {
-    width: width,
-    height: height
-  });
-  canvas.setChart(chart);
-
-  var option = {
-    xAxis: {
-      type: 'category',
-      data: ['小李', '小杨', '小李', '小王', '小郭']
-    },
-    yAxis: {
-      type: 'value'
-    },
-    series: [
-      {
-        data: [15, 12, 15, 12, 14],
-        type: 'bar',
-        itemStyle: {
-          color: new echarts.graphic.LinearGradient(
-            0, 0, 0, 1, // 渐变方向：从上到下
-            [
-                {offset: 0, color: '#0050FF'},
-                {offset: 0.5, color: '#66DEFE'},
-                {offset: 1, color: '#66DEFE'}
-            ]
-        )
-      }
-      }
-    ]
-};
-  chart.setOption(option);
-  return chart;
-}
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
-    choicename2:'本月',
-    month:-1,
-    month1:-1,
+    indexSel:0,
+    queryPeriod:0,
+    choicename:'本月',
+    month:'-1',
+    year:'',
+    followerId:'',//来源
+    sourceList:[],
+    amountLists:[],
+    dateList:[],
+    amountList:[],
+    timeCycles:'day',
+    customerStatsInterest:[],
+    packageName:[],
+    num:[],
+    customerStatsPackage:[],
+    tagGroup:[],
+    customerStatsIncome:[],
+    customerStats:[],
+    cloeList:[],
+    choiceIndex:0,
     titleList:[],
     dispatched:[],
     arrived:[],
@@ -182,55 +38,31 @@ Page({
     dispatcheds:[],
     arriveds:[],
     completeds:[],
-    tabIndex:-1,
-    tabList:[
-      {
-        name:'全部',
-        index:-1
-      },
-      {
-        name:'已交定金',
-        index:0
-      },
-      {
-        name:'已交合同金',
-        index:1
-      },
-      {
-        name:'已入住',
-        index:2
-      },
-      {
-        name:'已入住',
-        index:2
-      },
-      {
-        name:'已入住',
-        index:2
-      },
-      {
-        name:'已入住',
-        index:2
-      },
-      {
-        name:'已入住',
-        index:2
-      },
-    ],
+    tabIndex:0,
+    tabList:[],
     tagList:[1,2,3,4,5,6,7,8],
     unfoldShow:true,
     wzColor:'#ffffff',
-    ec: {
-      onInit: initChart
-    },
-    zz: {
-      onInit: histogram
-    },
     tc:{
-      onInit:combo
+      lazyLoad: true //开启懒加载
     },
-    yg:{
-      onInit:staff
+    ec8: {
+      lazyLoad: true //开启懒加载
+    },
+    ec7: {
+      lazyLoad: true //开启懒加载
+    },
+    ec6: {
+      lazyLoad: true //开启懒加载
+    },
+    ec5: {
+      lazyLoad: true //开启懒加载
+    },
+    ec4: {
+      lazyLoad: true //开启懒加载
+    },
+    ec3: {
+      lazyLoad: true //开启懒加载
     },
     ec2: {
       lazyLoad: true //开启懒加载
@@ -255,8 +87,45 @@ Page({
   onLoad(options) {
     this.echartsComponnet = this.selectComponent('#mychart-dom-bars1');
     this.echartsComponnets = this.selectComponent('#mychart-dom-bars');
-    this.getCustomerSourceStats()
-    this.getCustomerSalesStats()
+    this.echartsComponnets1 = this.selectComponent('#mychart-dom-bars2');
+    this.echartsComponnets2 = this.selectComponent('#mychart-dom-bars3');
+    this.echartsComponnets3 = this.selectComponent('#mychart-dom-bars4');
+    this.echartsComponnets4 = this.selectComponent('#mychart-dom-bars5');
+    this.echartsComponnets5 = this.selectComponent('#mychart-dom-bars6');
+    this.echartsComponnets6 = this.selectComponent('#mychart-dom-bars7');
+    this.echartsComponnets7 = this.selectComponent('#mychart-dom-bars8');
+    this.getcustomerStatsLead()//客户线索统计
+    this.getcustomerStatsIncome()
+    this.getTagGroup()//标签分类
+    this.getCustomerStatsPackage()//套餐统计
+    this.getCustomerStatsInterest()//意向占比
+    this.getStoreDay()//渠道分析
+    this.getSourceDar()//渠道对比
+    this.getCustomerSourceList()
+    const dateOptions = [
+      {
+        month:-1,
+        name:'本月',
+      },
+    ];
+    for (let i = 5; i >= 0; i--) {
+      const date = new Date();
+      date.setMonth((date.getMonth()+1) -6, 1);
+      const year = date.getFullYear();
+      const month = (date.getMonth() +i).toString().padStart(2, '0');
+      let time=`${year}-${month}`
+      let times={
+        name:time,
+        year:year,
+        month:month
+      }
+      dateOptions.push(times);
+    }
+    dateOptions.push( {
+      month:-2,
+      name:'历史',
+    },);
+    this.setData({ cloeList:dateOptions });
   },
 
   /**
@@ -322,9 +191,22 @@ Page({
   },
   tab(e){
     let index=e.currentTarget.dataset.index
+    let followerId=e.currentTarget.dataset.item
     this.setData({
-      tabIndex:index
+      tabIndex:index,
+      followerId:followerId,
+      indexSel:0,
+      queryPeriod:0,
+      choicename:'本月',
+      month:'-1',
+      year:'',
     })
+      this.getcustomerStatsLead()
+      this.getCustomerStatsInterest()
+      this.getStoreDay()
+      this.getSourceDar()
+      this.getCustomerStatsPackage()
+      this.getcustomerStatsIncome()
   },
   next(){
     //  wx.navigateTo({
@@ -341,112 +223,103 @@ Page({
       unfoldShow:!this.data.unfoldShow
     })
   },
-  getCustomerSourceStats(){//查询每个渠道的客户信息统计
-    let left=this
-    let data={
-      queryPeriod:0
-    }
-    // if(left.data.month2==-1){
-    //   data.queryPeriod=0
-    // }
-    // if(left.data.month2==-2){
-    //   data.queryPeriod=1
-    // }
-    // console.log(left.data.month2);
-    // if(left.data.month2!=-2&&left.data.month2!=-1){
-    //   data.queryPeriod=1
-    //   data.month=left.data.month2
-    //   data.year=left.data.year2
-    // }
-    axios.get(api.getCustomerSourceStats,data).then(res => {
-      if(res.data.code==200){
-        let data=res.data.data
-        let titleList=[]
-        let dispatched=[]
-        let arrived=[]
-        let completed=[]
-        let transactionAmount=[]
-          data.forEach(item=>{
-            titleList.push(item.source)
-            dispatched.push(item.dispatched)
-            arrived.push(item.arrived)
-            completed.push(item.completed)
-            transactionAmount.push(item.transactionAmount)
-          })
-          left.setData({
-            titleLists:titleList,
-            transactionAmounts:transactionAmount,
-            dispatcheds:dispatched,
-            arriveds:arrived,
-            completeds:completed
-          })
-         left.initCharts()
-            wx.hideLoading()
-          }else{
-            wx.showToast({
-              title:  res.data.msg,
-              icon: 'none',
-              duration: 2000//持续的时间
-            })
-          }
+  IntentionRatio(){//意向占比
+    wx.navigateTo({
+      url: '/sub-pages/demos/IntentionRatio/IntentionRatio',
     })
   },
-  getCustomerSalesStats(){//查询每个销售员的客户统计
-    let left=this
-    let data={
-      queryPeriod:0
-    }
-    // if(left.data.month1==-1){
-    //   data.queryPeriod=0
-    // }
-    // if(left.data.month1==-2){
-    //   data.queryPeriod=1
-    // }
-    // if(left.data.month1!=-2&&left.data.month1!=-1){
-    //   data.queryPeriod=1
-    //   data.month=left.data.month1
-    //   data.year=left.data.year1
-    // }
-    axios.get(api.getCustomerSalesStats,data).then(res => {
-      if(res.data.code==200){
-        let data=res.data.data
-        let titleList=[]
-        let dispatched=[]
-        let arrived=[]
-        let completed=[]
-        let transactionAmount=[]
-          data.forEach(item=>{
-            titleList.push(item.salesperson)
-            dispatched.push(item.dispatched)
-            arrived.push(item.arrived)
-            completed.push(item.completed)
-            transactionAmount.push(item.transactionAmount)
-          })
-          left.setData({
-            titleList:titleList,
-            transactionAmount:transactionAmount,
-            dispatched:dispatched,
-            arrived:arrived,
-            completed:completed
-          })
-         left.initChart()
-            wx.hideLoading()
-          }else{
-            wx.showToast({
-              title:  res.data.msg,
-              icon: 'none',
-              duration: 2000//持续的时间
-            })
+        //初始化echarts图表
+        initCharts5() {
+          //如果是二次赋值，就需要先清空，避免bug
+          if(this.chart){
+            chart.clear(); 
           }
-    })
-  },
+          this.echartsComponnets6.init((canvas, width, height,dpr) => {
+            // 初始化图表
+            chart = echarts.init(canvas, null, {
+              width: width,
+              height: height,
+              devicePixelRatio: dpr //清晰度 使canvas的图表更加清晰
+            });
+            chart.setOption(this.getOptions5())
+            return chart;
+          });
+        },
+      //初始化echarts图表
+      initCharts4() {
+        //如果是二次赋值，就需要先清空，避免bug
+        if(this.chart){
+          chart.clear(); 
+        }
+        this.echartsComponnets4.init((canvas, width, height,dpr) => {
+          // 初始化图表
+          chart = echarts.init(canvas, null, {
+            width: width,
+            height: height,
+            devicePixelRatio: dpr //清晰度 使canvas的图表更加清晰
+          });
+          chart.setOption(this.getOptions4())
+          return chart;
+        });
+      },
+         //初始化echarts图表
+initCharts1() {
+  //如果是二次赋值，就需要先清空，避免bug
+  if(this.chart){
+    chart.clear(); 
+  }
+  this.echartsComponnets1.init((canvas, width, height,dpr) => {
+    // 初始化图表
+    chart = echarts.init(canvas, null, {
+      width: width,
+      height: height,
+      devicePixelRatio: dpr //清晰度 使canvas的图表更加清晰
+    });
+    chart.setOption(this.getOptions1())
+    return chart;
+  });
+},
+         //初始化echarts图表
+         initCharts2() {
+          //如果是二次赋值，就需要先清空，避免bug
+          if(this.chart){
+            chart.clear(); 
+          }
+          this.echartsComponnets2.init((canvas, width, height,dpr) => {
+            // 初始化图表
+            chart = echarts.init(canvas, null, {
+              width: width,
+              height: height,
+              devicePixelRatio: dpr //清晰度 使canvas的图表更加清晰
+            });
+            chart.setOption(this.getOptions2())
+            return chart;
+          });
+        },
+         //初始化echarts图表
+         initCharts3() {
+          //如果是二次赋值，就需要先清空，避免bug
+          if(this.chart){
+            chart.clear(); 
+          }
+          this.echartsComponnets3.init((canvas, width, height,dpr) => {
+            // 初始化图表
+            chart = echarts.init(canvas, null, {
+              width: width,
+              height: height,
+              devicePixelRatio: dpr //清晰度 使canvas的图表更加清晰
+            });
+            chart.setOption(this.getOptions3())
+            return chart;
+          });
+        },
        //初始化echarts图表
 initCharts() {
   //如果是二次赋值，就需要先清空，避免bug
   if(this.chart){
     chart.clear(); 
   }
-  this.echartsComponnets.init((canvas, width, height,dpr) => {
+  this.echartsComponnets5.init((canvas, width, height,dpr) => {
     // 初始化图表
     chart = echarts.init(canvas, null, {
       width: width,
@@ -463,7 +336,7 @@ initChart() {
   if(this.chart){
     chart.clear(); 
   }
-  this.echartsComponnet.init((canvas, width, height,dpr) => {
+  this.echartsComponnets7.init((canvas, width, height,dpr) => {
     // 初始化图表
     chart = echarts.init(canvas, null, {
       width: width,
@@ -477,7 +350,7 @@ initChart() {
   getOption() {
     let option = {
       tooltip: {
-        trigger: 'axis',
+        trigger: 'none',
         axisPointer: {
           type: 'cross',
           crossStyle: {
@@ -494,17 +367,17 @@ initChart() {
         }
       },
       legend: {
-        data: ['派发人员', '到店人数', '成交人数','成交金额'],
+        data: ['客资人数', '到店人数', '成交人数'],
         orient: 'horizontal', // 布局方向，水平
-        x: 'left', // 水平安放位置，默认左对齐
-        y: 'bottom', // 垂直安放位置，默认顶部
+        x: 'right', // 水平安放位置，默认左对齐
+        y: 'top', // 垂直安放位置，默认顶部
         // 可以通过 top 改为 bottom 使图例在统计图下方
-        left: 20 // 调整图例距离统计图的距离
+        left: 60 // 调整图例距离统计图的距离
       },
       xAxis: [
         {
           type: 'category',
-          data: this.data.titleList,
+          data: this.data.sourceList,
           axisPointer: {
             type: 'shadow'
           },
@@ -519,20 +392,15 @@ initChart() {
           type: 'value',
           name: '单位:人',
           axisLabel: {
-            formatter: '{value}'
-          }
-        },
-        {
-          type: 'value',
-          name: '单位:元',
-          axisLabel: {
-            formatter: '{value}'
+            formatter: '{value}',
+            interval:0,//这个参数：0代表下面的所有文本都显示，1就是隔一个显示。。。
+            rotate:-30//数字可以根据自己需要的来写，负数是指往右倾斜，正数就是往左倾斜
           }
         }
       ],
       series: [
         {
-          name: '派发人员',
+          name: '客资人数',
           type: 'bar',
           tooltip: {
             valueFormatter: function (value) {
@@ -569,20 +437,6 @@ initChart() {
           itemStyle:{
             color:'#0BBD71'
           }
-        },
-        {
-          name: '成交金额',
-          type: 'line',
-          yAxisIndex: 1,
-          tooltip: {
-            valueFormatter: function (value) {
-              return value 
-            }
-          },
-          data:this.data.transactionAmount,
-          itemStyle:{
-            color:'#3F6FFF'
-          }
         }
       ]
     }
@@ -591,7 +445,7 @@ initChart() {
   getOptions() {
     let option = {
       tooltip: {
-        trigger: 'axis',
+        trigger: 'none',
         axisPointer: {
           type: 'cross',
           crossStyle: {
@@ -608,17 +462,17 @@ initChart() {
         }
       },
       legend: {
-        data: ['派发人员', '到店人数', '成交人数','成交金额'],
+        data: ['客资人数', '到店人数', '成交人数'],
         orient: 'horizontal', // 布局方向，水平
-        x: 'left', // 水平安放位置，默认左对齐
-        y: 'bottom', // 垂直安放位置，默认顶部
+        x: 'right', // 水平安放位置，默认左对齐
+        y: 'top', // 垂直安放位置，默认顶部
         // 可以通过 top 改为 bottom 使图例在统计图下方
-        left: 20 // 调整图例距离统计图的距离
+        left: 60 // 调整图例距离统计图的距离
       },
       xAxis: [
         {
           type: 'category',
-          data: this.data.titleLists,
+          data: this.data.dateList,
           axisPointer: {
             type: 'shadow'
           },
@@ -633,20 +487,15 @@ initChart() {
           type: 'value',
           name: '单位:人',
           axisLabel: {
-            formatter: '{value}'
-          }
-        },
-        {
-          type: 'value',
-          name: '单位:元',
-          axisLabel: {
-            formatter: '{value}'
+            formatter: '{value}',
+            interval:0,//这个参数：0代表下面的所有文本都显示，1就是隔一个显示。。。
+            rotate:-30//数字可以根据自己需要的来写，负数是指往右倾斜，正数就是往左倾斜
           }
         }
       ],
       series: [
         {
-          name: '派发人员',
+          name: '客资人数',
           type: 'bar',
           tooltip: {
             valueFormatter: function (value) {
@@ -684,22 +533,520 @@ initChart() {
             color:'#0BBD71'
           }
         },
-        {
-          name: '成交金额',
-          type: 'line',
-          yAxisIndex: 1,
-          tooltip: {
-            valueFormatter: function (value) {
-              return value 
-            }
-          },
-          data:this.data.transactionAmounts,
-          itemStyle:{
-            color:'#3F6FFF'
-          }
-        }
       ]
     }
     return option;
+  },
+  getOptions1(){
+    var option = {
+      title: {
+        text: '',
+        left: 'center'
+      },
+      tooltip: {
+        trigger: 'none'
+      },
+      legend: {
+        orient: '',
+        x: 'right', // 可设定图例在左、右、居中
+        y: 'center', // 可设定图例在上、下、居中
+        left: 'right'
+      },
+      series: [
+        {
+          name: 'Access From',
+          type: 'pie',
+          radius: '50%',
+          center: ['30%', '50%'], // 调整图位置，[0]左右，[1]上下
+          data: this.data.customerStatsIncome,
+          emphasis: {
+            itemStyle: {
+              shadowBlur: 10,
+              shadowOffsetX: 0,
+              shadowColor: 'rgba(0, 0, 0, 0.5)'
+            }
+          },
+          labelLine: {
+            normal: {
+                show: false,
+            }
+        },
+        label: {
+          normal: {
+              show: true,
+              position: 'inside', // 在饼图内部显示标签
+                formatter: '{d}%'
+          }
+      },
+        }
+      ]
+  };
+    return option;
+  },
+  getcustomerStatsLead(){//客户线索统计
+    let left=this
+    let data={
+    }
+    if(left.data.month==-1){
+      data.queryPeriod=0
+    }
+    if(left.data.month==-2){
+      data.queryPeriod=1
+    }
+    if(left.data.month!=-2&&left.data.month!=-1){
+      data.queryPeriod=1
+      data.month=left.data.month
+      data.year=left.data.year
+    }
+      if(left.data.followerId){
+       data.followerId=left.data.followerId
+      }
+    axios.get(api.customerStatsLead,data).then(res => {
+      if(res.data.code==200){
+        let data=res.data.data
+          left.setData({
+            customerStats:data
+          })
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
+  bindPickerChange: function(e) {//下拉框
+    let type=e.currentTarget.dataset.type//1线索搜索 2意向占比 3渠道分析 4渠道对比
+    let value=e.detail.value
+    let cloeList=this.data.cloeList
+    let queryPeriod=value
+    const choicename =cloeList[value].name
+  const month = cloeList[value].month
+  const year = cloeList[value].year
+  this.setData({
+    indexSel: e.detail.value,
+    queryPeriod:queryPeriod,
+    choicename:choicename,
+    month:month,
+    year:year
+  })
+  if(type==1){//线索数据下拉查询
+    this.getcustomerStatsLead()
+    this.getcustomerStatsIncome()
+  }else if(type==2){//2意向占比下拉查询
+    this.getCustomerStatsInterest()
+  }else if(type==3){//渠道分析下拉查询
+  this.getStoreDay()
+  }else if(type==4){//4渠道对比下拉查询 
+    this.getSourceDar()
   }
+  },
+  getcustomerStatsIncome(){//客户收入统计
+    let left=this
+    let data={
+    }
+    if(left.data.month==-1){
+      data.queryPeriod=0
+    }
+    if(left.data.month==-2){
+      data.queryPeriod=1
+    }
+    if(left.data.month!=-2&&left.data.month!=-1){
+      data.queryPeriod=1
+      data.month=left.data.month
+      data.year=left.data.year
+    }
+      if(left.data.followerId){
+       data.followerId=left.data.followerId
+      }
+    axios.get(api.customerStatsIncome,data).then(res => {
+      if(res.data.code==200){
+        let data=[
+          {
+            value:res.data.data.depositAmount,
+            name:'定金收入',
+            itemStyle: {color: '#3F6FFF'}
+          },
+          {
+            value:res.data.data.contractAmount,
+            name:'合同金收入',
+            itemStyle: {color: '#65FF9F'}
+          }
+        ]
+          left.setData({
+            customerStatsIncome:data
+          })
+          left.initCharts1()
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
+  getTagGroup(){//标签分类统计
+    let left=this
+    let data={
+      queryPeriod:1
+    }
+    axios.get(api.tagGroup,data).then(res => {
+      if(res.data.code==200){
+          left.setData({
+            tagGroup:res.data.data
+          })
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
+  getCustomerStatsPackage(){//套餐收入统计
+    let left=this
+    let data={
+    }
+    if(left.data.followerId){
+      data.followerId=left.data.followerId
+    }
+    axios.get(api.customerStatsPackage,data).then(res => {
+      if(res.data.code==200){
+        let data=res.data.data
+        let packageName=[]
+        let num=[]
+        data.forEach(item=>{
+          packageName.push(item.packageName)
+          num.push(item.num)
+        })
+          left.setData({
+            packageName:packageName,
+            num:num
+          })
+          left.initCharts2()
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
+  getOptions2(){
+    var option = {
+      xAxis: {
+        type: 'category',
+        data: this.data.packageName
+      },
+      yAxis: {
+        type: 'value'
+      },
+      series: [
+        {
+          data: this.data.num,
+          type: 'bar',
+          itemStyle: {
+            color: new echarts.graphic.LinearGradient(
+              0, 0, 0, 1, // 渐变方向：从上到下
+              [
+                  {offset: 0, color: '#0050FF'},
+                  {offset: 0.5, color: '#66DEFE'},
+                  {offset: 1, color: '#66DEFE'}
+              ]
+          )
+        }
+        }
+      ]
+  };
+  return option
+  },
+
+  getOptions3(){//意向度统计
+    var option = {
+      title: {
+        text: '',
+        left: 'center'
+      },
+      tooltip: {
+        trigger: 'none'
+      },
+      legend: {
+        orient: '',
+        x: 'right', // 可设定图例在左、右、居中
+        y: 'center', // 可设定图例在上、下、居中
+        left: 'right'
+      },
+      series: [
+        {
+          name: 'Access From',
+          type: 'pie',
+          radius: '50%',
+          center: ['30%', '50%'], // 调整图位置，[0]左右，[1]上下
+          data: this.data.customerStatsInterest,
+          emphasis: {
+            itemStyle: {
+              shadowBlur: 10,
+              shadowOffsetX: 0,
+              shadowColor: 'rgba(0, 0, 0, 0.5)'
+            }
+          },
+          labelLine: {
+            normal: {
+                show: false,
+            }
+        },
+        label: {
+          normal: {
+            show: true,
+            position: 'inside', // 在饼图内部显示标签
+              formatter: '{d}%'
+          }
+      },
+        }
+      ]
+  };
+    return option;
+  },
+  getCustomerStatsInterest(){//意向度统计
+    let left=this
+    let data={
+    }
+    if(left.data.month==-1){
+      data.queryPeriod=0
+    }
+    if(left.data.month==-2){
+      data.queryPeriod=1
+    }
+    if(left.data.month!=-2&&left.data.month!=-1){
+      data.queryPeriod=1
+      data.month=left.data.month
+      data.year=left.data.year
+    }
+      if(left.data.followerId){
+       data.followerId=left.data.followerId
+      }
+    axios.get(api.customerStatsInterest,data).then(res => {
+      if(res.data.code==200){
+        if (res.data.data) {
+          let data=[
+            {
+             value:res.data.data.highIntent,
+             name:'高意向',
+             itemStyle: {color: '#3F6FFF'}
+            },
+            {
+              value:res.data.data.mediumIntent,
+              name:'中意向',
+              itemStyle: {color: '#F96A75'}
+             },
+             {
+              value:res.data.data.lowIntent,
+              name:'低意向',
+              itemStyle: {color: '#F9D967'}
+             },
+          ]
+            left.setData({
+              customerStatsInterest:data
+            })
+            left.initCharts3()
+        }
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
+  getOptions4(){//渠道分析
+   var option={
+    xAxis: {
+      type: 'category',
+      data: this.data.dateList,
+      axisPointer: {
+        type: 'shadow'
+      },
+      axisLabel: {
+        interval:0,//这个参数：0代表下面的所有文本都显示，1就是隔一个显示。。。
+        rotate:-15//数字可以根据自己需要的来写，负数是指往右倾斜，正数就是往左倾斜
+    },
+    },
+    yAxis: 
+      {
+        type: 'value',
+        name: '单位:元',
+        axisLabel: {
+          formatter: '{value}',
+          interval:0,//这个参数：0代表下面的所有文本都显示，1就是隔一个显示。。。
+          rotate:-30//数字可以根据自己需要的来写，负数是指往右倾斜，正数就是往左倾斜
+        }
+      },
+    series: [
+      {
+        data: this.data.amountList,
+        type: 'line'
+      }
+    ]
+   };
+   return option
+  },
+  getOptions5(){//渠道对比
+    var option={
+     xAxis:
+     {
+      type: 'category',
+      data: this.data.sourceList,
+      axisPointer: {
+        type: 'shadow'
+      },
+      axisLabel: {
+        interval:0,//这个参数：0代表下面的所有文本都显示，1就是隔一个显示。。。
+        rotate:-15//数字可以根据自己需要的来写，负数是指往右倾斜，正数就是往左倾斜
+    },
+    },
+     yAxis: 
+       {
+         type: 'value',
+         name: '单位:万',
+         axisLabel: {
+           formatter: '{value}',
+           interval:0,//这个参数：0代表下面的所有文本都显示，1就是隔一个显示。。。
+           rotate:-30//数字可以根据自己需要的来写，负数是指往右倾斜，正数就是往左倾斜
+         }
+       },
+     series: [
+       {
+         data: this.data.amountLists,
+         type: 'line'
+       }
+     ]
+    };
+    return option
+   },
+  getStoreDay(){//每日客户统计
+    let left=this
+    let data={
+    }
+    if(left.data.month==-1){
+      data.queryPeriod=0
+    }
+    if(left.data.month==-2){
+      data.queryPeriod=1
+    }
+    if(left.data.month!=-2&&left.data.month!=-1){
+      data.queryPeriod=1
+      data.month=left.data.month
+      data.year=left.data.year
+    }
+      if(left.data.followerId){
+       data.followerId=left.data.followerId
+      }
+    axios.get(api.storeDay,data).then(res => {
+      if(res.data.code==200){
+        let dateList=[]
+        let amountList=[]
+        let dispatcheds=[]
+        let arriveds=[]
+        let completeds=[]
+        res.data.data.forEach(item=>{
+          dateList.push(item.date)
+          amountList.push(item.transactionAmount)
+          dispatcheds.push(item.dispatched)
+          arriveds.push(item.arrived)
+          completeds.push(item.completed)
+        })
+            left.setData({
+              dateList:dateList,
+              amountList:amountList,
+              dispatcheds:dispatcheds,
+              arriveds:arriveds,
+              completeds:completeds
+            })
+            left.initCharts4()
+            left.initCharts()
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
+  getSourceDar(){//每个渠道的客户统计
+    let left=this
+    let data={
+    }
+    if(left.data.month==-1){
+      data.queryPeriod=0
+    }
+    if(left.data.month==-2){
+      data.queryPeriod=1
+    }
+    if(left.data.month!=-2&&left.data.month!=-1){
+      data.queryPeriod=1
+      data.month=left.data.month
+      data.year=left.data.year
+    }
+      if(left.data.followerId){
+       data.followerId=left.data.followerId
+      }
+    axios.get(api.salesBar,data).then(res => {
+      if(res.data.code==200){
+        let sourceList=[]
+        let amountLists=[]
+        let dispatched=[]
+        let arrived=[]
+        let completed=[]
+        res.data.data.forEach(item=>{
+          sourceList.push(item.salesperson)
+          amountLists.push(item.transactionAmount/10000)
+          dispatched.push(item.dispatched)
+          arrived.push(item.arrived)
+          completed.push(item.completed)
+        })
+            left.setData({
+              sourceList:sourceList,
+              amountLists:amountLists,
+              dispatched:dispatched,
+              arrived:arrived,
+              completed:completed
+            })
+            left.initCharts5()
+            left.initChart()
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
+  getCustomerSourceList(){//查询普通销售员工列表
+    let left=this
+    axios.get(api.salesOptions).then(res => {
+      if(res.data.code==200){
+        let data=res.data.data
+        data.splice(0,0,{
+          name:'全部',
+          userId:''
+        })
+            left.setData({
+              tabList:data
+            })
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
 })

@@ -222,6 +222,16 @@ module.exports = {
     //套餐管理
     mpList: baseUrl + "mp/package/mpList", //查询房型列表
     packageSave: baseUrl + "mp/package/save", //新增修改套餐
-    packageRemove: baseUrl + "/mp/package/remove", //删除套餐
+    packageRemove: baseUrl + "/mp/package/remove", //删除套餐 
+
+    //渠道分析
+    customerStatsLead: baseUrl + "mp/customer_stats/lead", //客户线索统计 
+    customerStatsIncome: baseUrl + "mp/customer_stats/income", //客户收入统计 
+    customerStatsPackage: baseUrl + "mp/customer_stats/package", //套餐收入统计 
+    customerStatsInterest: baseUrl + "mp/customer_stats/interest", //意向度统计 
+    storeDay: baseUrl + "mp/customer_stats/store_day", //每日客户统计 
+    sourceDar: baseUrl + "mp/customer_stats/source_bar", //每个渠道的客户统计 
+    customerSourceList: baseUrl + "mp/customer_track/customer_source_list", //查询客户来源列表 
+    salesBar: baseUrl + "mp/customer_stats/sales_bar", //查询每个销售员的客户统计 
 };
 

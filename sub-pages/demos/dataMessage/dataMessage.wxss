@@ -5,6 +5,7 @@
 	background: -o-linear-gradient(top, #C6D8FA 10%, #F3F3F4 100%);
 	background: -ms-linear-gradient(top, #C6D8FA 10%, #F3F3F4 100%); */
 	background: #f8f9f9;
+	overflow-x: hidden;
 }
 
 .mains {
@@ -21,7 +22,7 @@
 	background: #ffffff;
 	border-radius: 20rpx;
 	padding: 28rpx 26rpx;
-	margin-top: 20rpx;
+	margin-bottom: 20rpx;
 }
 .informs{
 	background: #ffffff;
@@ -51,8 +52,7 @@
 }
 
 .inform2_2 {
-	
-	margin-right: 52rpx;
+	width: 120rpx;
 	color: #333333;
 	font-size: 28rpx;
 }
@@ -158,7 +158,6 @@ ec-canvas{
 	padding-top: 24rpx;
 }
 
-
 .tab-bar-container {
   white-space: nowrap;
   width: 100%;
@@ -189,7 +188,6 @@ ec-canvas{
 	height: 50rpx;
 	line-height: 50rpx;
 }
-
 .container_canvas {
   width: 100%;
   /* height: 300rpx; */
@@ -204,8 +202,6 @@ ec-canvas {
   width: 100%;
   height: 300px;
 }
-
-
 
 
 

@@ -5,6 +5,7 @@
 	background: -o-linear-gradient(top, #C6D8FA 10%, #F3F3F4 100%);
 	background: -ms-linear-gradient(top, #C6D8FA 10%, #F3F3F4 100%); */
 	background: #f8f9f9;
+	overflow-x: hidden;
 }
 
 .mains {
@@ -51,8 +52,7 @@
 }
 
 .inform2_2 {
-	
-	margin-right: 52rpx;
+	width: 120rpx;
 	color: #333333;
 	font-size: 28rpx;
 }

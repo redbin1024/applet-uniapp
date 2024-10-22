@@ -128,7 +128,8 @@ Page({
           this.setData({
             //拿到当前索引并动态改变
             currentIndex:index,
-            pageNum:1
+            pageNum:1,
+            myPageList:[]
           })
           if(index==0){//员工列表
             this.getList()
