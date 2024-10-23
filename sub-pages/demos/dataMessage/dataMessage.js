@@ -85,6 +85,7 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    this.getCustomerSourceList()
     this.echartsComponnet = this.selectComponent('#mychart-dom-bars1');
     this.echartsComponnets = this.selectComponent('#mychart-dom-bars');
     this.echartsComponnets1 = this.selectComponent('#mychart-dom-bars2');
@@ -94,14 +95,7 @@ Page({
     this.echartsComponnets5 = this.selectComponent('#mychart-dom-bars6');
     this.echartsComponnets6 = this.selectComponent('#mychart-dom-bars7');
     this.echartsComponnets7 = this.selectComponent('#mychart-dom-bars8');
-    this.getcustomerStatsLead()//客户线索统计
-    this.getcustomerStatsIncome()
-    this.getTagGroup()//标签分类
-    this.getCustomerStatsPackage()//套餐统计
-    this.getCustomerStatsInterest()//意向占比
-    this.getStoreDay()//渠道分析
-    this.getSourceDar()//渠道对比
-    this.getCustomerSourceList()
+ 
     const dateOptions = [
       {
         month:-1,
@@ -1033,13 +1027,17 @@ initChart() {
     axios.get(api.salesOptions).then(res => {
       if(res.data.code==200){
         let data=res.data.data
-        data.splice(0,0,{
-          name:'全部',
-          userId:''
-        })
             left.setData({
-              tabList:data
+              tabList:data,
+              followerId:data[0].userId
             })
+            left.getcustomerStatsLead()//客户线索统计
+            left.getcustomerStatsIncome()
+            left.getTagGroup()//标签分类
+            left.getCustomerStatsPackage()//套餐统计
+            left.getCustomerStatsInterest()//意向占比
+            left.getStoreDay()//渠道分析
+            left.getSourceDar()//渠道对比
           }else{
             wx.showToast({
               title:  res.data.msg,

@@ -102,7 +102,7 @@
 				渠道收入
 			</view>
 			<view class="container">
-				<ec-canvas id="mychart-dom-bars2" canvas-id="mychart-bar" ec="{{ ec3 }}"></ec-canvas>
+				<ec-canvas id="mychart-dom-bars2"  canvas-id="mychart-bar" ec="{{ ec3 }}"></ec-canvas>
 			</view>
 			<view class="title" id="title">
 				标签分类
@@ -203,11 +203,11 @@
 	 </view>
 	</view>
 	<view class="container_canvas">
-		<ec-canvas force-use-old-canvas="false" id="mychart-dom-bars5" canvas-id="mychart-bar"
+		<ec-canvas  id="mychart-dom-bars5" canvas-id="mychart-bar"
 				ec="{{ ec5}}"></ec-canvas>
 		</view>
 		<view class="container_canvas">
-			<ec-canvas force-use-old-canvas="false" id="mychart-dom-bars6" canvas-id="mychart-bar"
+			<ec-canvas  id="mychart-dom-bars6" canvas-id="mychart-bar"
 					ec="{{ ec6}}"></ec-canvas>
 			</view>
  </view>
@@ -228,11 +228,11 @@
 	 </view>
 	</view>
 	<view class="container_canvas">
-		<ec-canvas force-use-old-canvas="false" id="mychart-dom-bars7" canvas-id="mychart-bar"
+		<ec-canvas  id="mychart-dom-bars7" canvas-id="mychart-bar"
 				ec="{{ec7}}"></ec-canvas>
 		</view>
 		<view class="container_canvas">
-			<ec-canvas force-use-old-canvas="false" id="mychart-dom-bars8" canvas-id="mychart-bar"
+			<ec-canvas  id="mychart-dom-bars8" canvas-id="mychart-bar"
 					ec="{{ec8}}"></ec-canvas>
 			</view>
  </view>

@@ -2184,6 +2184,27 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "sub-pages/demos/channelAnalysis/channelAnalysis",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "sub-pages/demos/channelAnalysis/channelAnalysis",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "sub-pages/demos/channelAnalysis/channelAnalysis",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

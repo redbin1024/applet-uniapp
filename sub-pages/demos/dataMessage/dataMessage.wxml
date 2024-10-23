@@ -29,7 +29,7 @@
 				</view>
 			 </view>
 			 <view class="inform2_3">
-				<view class="inform2_4">
+				<!-- <view class="inform2_4">
 					<view class="inform2_5">
 						投放
 					</view>
@@ -37,9 +37,9 @@
 						<view class="inform2_7">
 							{{customerStats.placements}}
 						</view>
-						<!-- <image src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png" mode="" style="width: 6rpx;height: 13rpx;"/> -->
+						<image src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png" mode="" style="width: 6rpx;height: 13rpx;"/>
 					</view>
-				</view>
+				</view> -->
 				<view class="inform2_4">
 				 <view class="inform2_5">
 					 毛客
@@ -62,9 +62,20 @@
 					 <image src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png" mode="" style="width: 6rpx;height: 13rpx;"/>
 				 </view>
 			 </view>
+			 <view class="inform2_4">
+				<view class="inform2_5">
+					成交
+				</view>
+				<view class="inform2_6">
+					<view class="inform2_7">
+					 {{customerStats.deals}}
+					</view>
+					<image src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png" mode="" style="width: 6rpx;height: 13rpx;"/>
+				</view>
+			</view>
 			</view>
 			<view class="inform2_3">
-				<view class="inform2_4">
+				<!-- <view class="inform2_4">
 					<view class="inform2_5">
 						到店
 					</view>
@@ -74,18 +85,8 @@
 						</view>
 						<image src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png" mode="" style="width: 6rpx;height: 13rpx;"/>
 					</view>
-				</view>
-				<view class="inform2_4">
-				 <view class="inform2_5">
-					 成交
-				 </view>
-				 <view class="inform2_6">
-					 <view class="inform2_7">
-						{{customerStats.deals}}
-					 </view>
-					 <image src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png" mode="" style="width: 6rpx;height: 13rpx;"/>
-				 </view>
-			 </view>
+				</view> -->
+
 			 <view class="inform2_4">
 				 <view class="inform2_5">
 					 金额
@@ -102,7 +103,7 @@
 				渠道收入
 			</view>
 			<view class="container">
-				<ec-canvas id="mychart-dom-bars2" canvas-id="mychart-bar" ec="{{ ec3 }}"></ec-canvas>
+				<ec-canvas id="mychart-dom-bars2"  canvas-id="mychart-bar" ec="{{ ec3 }}"></ec-canvas>
 			</view>
 			<view class="title" id="title">
 				标签分类
@@ -146,7 +147,7 @@
 		 </view>
 		</view>
 		<view class="container" >
-			<ec-canvas id="mychart-dom-bars4" canvas-id="mychart-bar" ec="{{ ec4 }}"></ec-canvas>
+			<ec-canvas id="mychart-dom-bars4"  canvas-id="mychart-bar" ec="{{ ec4 }}"></ec-canvas>
 		</view>
 	</view>
 	<view class="inform">
@@ -162,7 +163,7 @@
 		 </view>
 		</view>
 	 <view class="container">
-		 <ec-canvas id="mychart-dom-bars3" canvas-id="mychart-bar" ec="{{ tc }}"></ec-canvas>
+		 <ec-canvas id="mychart-dom-bars3"  canvas-id="mychart-bar" ec="{{ tc }}"></ec-canvas>
 	 </view>
  </view>
 
@@ -189,7 +190,7 @@
  <view class="inform">
 	<view class="inform2">
 	 <view class="title">
-		渠道分析
+		员工分析
 	 </view>
 	 <view class="inform2_1">
 		 <view class="inform2_2">
@@ -203,18 +204,18 @@
 	 </view>
 	</view>
 	<view class="container_canvas">
-		<ec-canvas force-use-old-canvas="false" id="mychart-dom-bars5" canvas-id="mychart-bar"
+		<ec-canvas  id="mychart-dom-bars5" canvas-id="mychart-bar"
 				ec="{{ ec5}}"></ec-canvas>
 		</view>
 		<view class="container_canvas">
-			<ec-canvas force-use-old-canvas="false" id="mychart-dom-bars6" canvas-id="mychart-bar"
+			<ec-canvas  id="mychart-dom-bars6" canvas-id="mychart-bar"
 					ec="{{ ec6}}"></ec-canvas>
 			</view>
  </view>
  <view class="inform">
 	<view class="inform2">
 	 <view class="title">
-		渠道对比
+		员工对比
 	 </view>
 	 <view class="inform2_1">
 		 <view class="inform2_2">
@@ -228,11 +229,11 @@
 	 </view>
 	</view>
 	<view class="container_canvas">
-		<ec-canvas force-use-old-canvas="false" id="mychart-dom-bars7" canvas-id="mychart-bar"
+		<ec-canvas  id="mychart-dom-bars7" canvas-id="mychart-bar"
 				ec="{{ec7}}"></ec-canvas>
 		</view>
 		<view class="container_canvas">
-			<ec-canvas force-use-old-canvas="false" id="mychart-dom-bars8" canvas-id="mychart-bar"
+			<ec-canvas  id="mychart-dom-bars8" canvas-id="mychart-bar"
 					ec="{{ec8}}"></ec-canvas>
 			</view>
  </view>

@@ -144,7 +144,7 @@ App({
 
 		// 获取胶囊信息
 		this.globalData.capsule = wx.getMenuButtonBoundingClientRect()
-		 		let token=wx.getStorageSync('token')
+				 let token=wx.getStorageSync('token')
 		if(token){
 			wx.redirectTo({
 				url: '/pages/newGuestCapital/index/index',

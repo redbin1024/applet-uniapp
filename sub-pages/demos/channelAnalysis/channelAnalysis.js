@@ -13,7 +13,7 @@ Page({
     choicename:'本月',
     month:'-1',
     year:'',
-    source:'全部',//来源
+    source:'其他',//来源
     sourceList:[],
     amountLists:[],
     dateList:[],
@@ -599,7 +599,7 @@ initChart() {
       data.month=left.data.month
       data.year=left.data.year
     }
-      if(left.data.source!='全部'){
+      if(left.data.source){
        data.source=left.data.source
       }
     axios.get(api.customerStatsLead,data).then(res => {
@@ -658,7 +658,7 @@ initChart() {
       data.month=left.data.month
       data.year=left.data.year
     }
-      if(left.data.source!='全部'){
+      if(left.data.source){
        data.source=left.data.source
       }
     axios.get(api.customerStatsIncome,data).then(res => {
@@ -711,7 +711,7 @@ initChart() {
     let left=this
     let data={
     }
-    if(left.data.source!='全部'){
+    if(left.data.source){
       data.source=left.data.source
     }
     axios.get(api.customerStatsPackage,data).then(res => {
@@ -827,7 +827,7 @@ initChart() {
       data.month=left.data.month
       data.year=left.data.year
     }
-      if(left.data.source!='全部'){
+      if(left.data.source){
        data.source=left.data.source
       }
     axios.get(api.customerStatsInterest,data).then(res => {
@@ -944,7 +944,7 @@ initChart() {
       data.month=left.data.month
       data.year=left.data.year
     }
-      if(left.data.source!='全部'){
+      if(left.data.source){
        data.source=left.data.source
       }
     axios.get(api.storeDay,data).then(res => {
@@ -994,7 +994,7 @@ initChart() {
       data.month=left.data.month
       data.year=left.data.year
     }
-      if(left.data.source!='全部'){
+      if(left.data.source){
        data.source=left.data.source
       }
     axios.get(api.sourceDar,data).then(res => {
@@ -1034,7 +1034,6 @@ initChart() {
     axios.get(api.customerSourceList).then(res => {
       if(res.data.code==200){
         let data=res.data.data
-        data.splice(0,0,'全部')
             left.setData({
               tabList:data
             })
