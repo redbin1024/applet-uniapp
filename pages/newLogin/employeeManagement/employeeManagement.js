@@ -217,6 +217,7 @@ Page({
     if(type==2){
       this.setData({
         showIndex:index,
+        type:type
       })
     }else{
       this.setData({

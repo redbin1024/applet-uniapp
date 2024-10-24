@@ -1,0 +1,44 @@
+<!-- <navigation background="{{bgColor}}" title='房态管理' isSowArrow="{{true}}"></navigation> -->
+<view class="main">
+	<view class="content">
+		<view class="title">
+			XiaoDingDang
+		</view>
+		<view class="title1">
+			欢迎来到 
+		</view>
+		<view class="title1">
+			宝妈小叮当
+		</view>
+		<view class="icon">
+			<image src="http://cdn.xiaodingdang1.com/2024/09/23/e1ad5bb682cd4b2bbfc9c9a6ddb6af3c.png" mode="" style="width: 100rpx;height: 100rpx;"/>
+			</view>
+			<!-- <view class="dot">
+			</view> -->
+			<view class="title2">
+				<!-- 管理端 -->
+			</view>
+		<view class="next" bindtap="channelAnalysis">
+			<view class="next1">
+				<view class="next1_1">
+					员工端体验入口
+				</view>
+			</view>
+			<view>
+				<image src="http://cdn.xiaodingdang1.com/2024/10/19/a8b86a0c2e0144faa88604b277ec48d5.png" mode="" style="width:164rpx;height: 164rpx;"/>
+			</view>
+		</view>
+		<view class="next" bindtap="dataMessage">
+			<view class="next1">
+				<view class="next1_1">
+					管理端体验入口
+				</view>
+			</view>
+			<view>
+			<image src="http://cdn.xiaodingdang1.com/2024/10/19/44787c07323848fd884e2999ed59fb73.png" mode="" style="width:164rpx;height: 164rpx;"/>
+			</view>
+		</view>
+		<view class="blank">
+		</view>
+		</view>
+</view>

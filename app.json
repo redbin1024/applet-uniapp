@@ -189,7 +189,8 @@
     "pages/newRoom/addsetMeal/addsetMeal",
     "pages/newRoom/updatesetMeal/updatesetMeal",
     "pages/newsRoom/index/index",
-    "pages/newsRoom/entrance/entrance"
+    "pages/newsRoom/entrance/entrance",
+    "pages/loginEntrance/loginEntrance"
   ],
   "subPackages": [
     {
