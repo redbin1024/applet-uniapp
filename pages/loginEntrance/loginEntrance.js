@@ -1,4 +1,6 @@
 // pages/newGuestCapital/index/index.js
+const axios = require('../../utils/request.js').default;
+const api = require('../../config/api.js');
 Page({
 
   /**
@@ -6,13 +8,19 @@ Page({
    */
   data: {
     bgColor:'',
+    code:''
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+    // wx.showToast({
+		// 	title:  options.share,
+		// 	icon: 'none',
+		// 	duration: 5000//持续的时间
+		// })
+  this.getLogin()
   },
 
   /**
@@ -74,15 +82,55 @@ Page({
     //   })
     // }
   },
-  dataMessage(){//房间管理
-    wx.navigateTo({
-      url: '/pages/newsRoom/index/index',
+  dataMessage(){//员工端体验入口
+    let phone='001'
+    let password='123456'
+ this.apply(phone,password)
+  },
+  channelAnalysis(){//管理端体验入口
+    let phone='002'
+    let password='123456'
+ this.apply(phone,password)
+  },
+  apply(phone,password){//登录
+    let left=this
+    let data={
+      phone:phone,
+      password:password,
+      clientId:'428a8310cd442757ae699df5d894f051',
+      grantType:'sales',
+      code: left.data.code,
+		  appid: wx.getAccountInfoSync().miniProgram.appId,
+    }
+    axios.post(api.salesLogin,data).then(res => {
+        if(res.data.code==200){
+          wx.setStorageSync('token', res.data.data.access_token)
+          wx.showToast({
+            title:'登录成功',
+            icon: 'none',
+            duration: 2000//持续的时间
+          })
+          wx.redirectTo({
+            url: '/pages/newGuestCapital/index/index',
+          })
+        }else{
+          wx.showToast({
+            title:  res.data.msg,
+            icon: 'none',
+            duration: 2000//持续的时间
+          })
+        }
     })
   },
-  channelAnalysis(){//房态管理
-    wx.navigateTo({
-      url: '/pages/newGuestCapital/room/room',
+  getLogin(){
+    const _this = this
+    wx.login({
+      success: function (res) {
+        _this.setData({
+          code:res.code
+        })
+      }
     })
-  }
+  },
   
 })

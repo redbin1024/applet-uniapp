@@ -1,6 +1,7 @@
 // pages/newGuestCapital/index/index.js
 const axios = require('../../../utils/request.js').default;
 const api = require('../../../config/api.js');
+const app = getApp();
 Page({
 
   /**
@@ -15,7 +16,12 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+    	wx.showToast({
+			title:  options.share,
+			icon: 'none',
+			duration: 5000//持续的时间
+		})
+ 		const scene = decodeURIComponent(options.scene)
   },
 
   /**
@@ -30,6 +36,11 @@ Page({
    */
   onShow() {
     let token=wx.getStorageSync('token')
+    if(!token){
+			wx.redirectTo({
+				url: '/pages/newLogin/login/login',
+			})
+    }
     if(token){
       this.loginDetail()
     }
@@ -136,6 +147,7 @@ Page({
             left.setData({
               roleCode:res.data.data.roleCode
              })
+             wx.setStorageSync('phone', res.data.data.phone)
           }else{
             wx.showToast({
               title:  res.data.msg,

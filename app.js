@@ -145,18 +145,18 @@ App({
 		// 获取胶囊信息
 		this.globalData.capsule = wx.getMenuButtonBoundingClientRect()
 				 let token=wx.getStorageSync('token')
-		if(token){
-			wx.redirectTo({
-				url: '/pages/newGuestCapital/index/index',
-			})
-    }else{
-			// wx.redirectTo({
-			// 	url: '/pages/internalRhyme/internalRhyme',
-			// })
-			wx.redirectTo({
-				url: '/pages/newLogin/login/login',
-			})
-		}
+		//     if(token){
+		// 	wx.redirectTo({
+		// 		url: '/pages/newGuestCapital/index/index',
+		// 	})
+    // }else{
+		// 	// wx.redirectTo({
+		// 	// 	url: '/pages/internalRhyme/internalRhyme',
+		// 	// })
+		// 	wx.redirectTo({
+		// 		url: '/pages/newLogin/login/login',
+		// 	})
+		// }
 	},
 	getUserInfo: function (loginType, cb) {
 		var that = this
@@ -255,40 +255,58 @@ App({
 		})
 	},
 	overShare: function () {
-		// //监听路由切换
-		// wx.onAppRoute(function (res) {
-		// 	//get加载的页面
-		// 	let pages = getCurrentPages(),
-		// 		//获取当前页面的对象
-		// 		view = pages[pages.length - 1],
-		// 		data;
-		// 	if (view) {
-		// 		data = view.data;
-		// 		if(view.route === 'packageA/pages/ground/ground'){
-		// 			view.onShareAppMessage = function () {
-		// 				return {
-		// 					title: wx.getStorageSync('clubName'),
-		// 					path: `packageA/pages/ground/ground?tenantId=${tenantId}`
-		// 				};
-		// 			}
-		// 			return;
-		// 		}
-		// 		//这里可以过滤不需要复用的内容
-		// 		if (!data.isOverShare) {
-		// 			data.isOverShare = true;
-		// 			const tenantId = wx.getStorageSync('tenantId');
-		// 			view.onShareAppMessage = function () {
-		// 				//你的分享配置
-		// 				return {
-		// 					title: wx.getStorageSync('clubName'),
-		// 					// path:view.route+'?tenantId='+tenantId
-		// 					path: `packageA/pages/index/index?tenantId=${tenantId}`
-		// 					// path: `packageA/pages/index/index?tenantId=000000`
-		// 				};
-		// 			}
-		// 		}
-		// 	}
-		// })
+		//监听路由切换
+		wx.onAppRoute(function (res) {
+			//get加载的页面
+			let pages = getCurrentPages(),
+				//获取当前页面的对象
+				view = pages[pages.length - 1],
+				data;
+				let phone=wx.getStorageSync('phone')
+				if(phone=='001'||phone=='002'||phone=='003'){
+					view.onShareAppMessage = function () {
+						return {
+							title: '宝妈小叮当管理版',
+							path:`pages/loginEntrance/loginEntrance?share=1`
+						};
+					}
+					return;
+				}else{
+					view.onShareAppMessage = function () {
+						return {
+							title: '宝妈小叮当管理版',
+							path:`pages/newGuestCapital/index/index`
+						};
+					}
+					return;
+				}
+			// if (view) {
+			// 	data = view.data;
+			// 	if(view.route === 'packageA/pages/ground/ground'){
+			// 		view.onShareAppMessage = function () {
+			// 			return {
+			// 				title: wx.getStorageSync('clubName'),
+			// 				path: `packageA/pages/ground/ground?tenantId=${tenantId}`
+			// 			};
+			// 		}
+			// 		return;
+			// 	}
+			// 	//这里可以过滤不需要复用的内容
+			// 	if (!data.isOverShare) {
+			// 		data.isOverShare = true;
+			// 		const tenantId = wx.getStorageSync('tenantId');
+			// 		view.onShareAppMessage = function () {
+			// 			//你的分享配置
+			// 			return {
+			// 				title: wx.getStorageSync('clubName'),
+			// 				// path:view.route+'?tenantId='+tenantId
+			// 				path: `packageA/pages/index/index?tenantId=${tenantId}`
+			// 				// path: `packageA/pages/index/index?tenantId=000000`
+			// 			};
+			// 		}
+			// 	}
+			// }
+		})
 	},
 	//小程序码参数解析
 	parseQuery: function (query) {

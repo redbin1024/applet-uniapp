@@ -2212,6 +2212,20 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/loginEntrance/loginEntrance",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/loginEntrance/loginEntrance",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }
