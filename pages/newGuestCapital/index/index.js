@@ -16,12 +16,6 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    	wx.showToast({
-			title:  options.share,
-			icon: 'none',
-			duration: 5000//持续的时间
-		})
- 		const scene = decodeURIComponent(options.scene)
   },
 
   /**
@@ -97,12 +91,10 @@ Page({
     })
   },
   room(){//房态管理
-    // wx.navigateTo({
-    //   url: '/pages/newGuestCapital/room/room',
-    // })
     wx.navigateTo({
-      url: '/pages/newsRoom/entrance/entrance',
+      url: '/pages/newGuestCapital/room/room',
     })
+
   },
   dataMessage(){//会所数据
     wx.navigateTo({
@@ -110,9 +102,12 @@ Page({
     })
   },
   employeeManagement(){//员工管理
-   wx.navigateTo({
-     url: '/pages/newLogin/employeeManagement/employeeManagement',
-   })
+  //  wx.navigateTo({
+  //    url: '/pages/newLogin/employeeManagement/employeeManagement',
+  //  })
+  wx.navigateTo({
+    url: '/pages/newsRoom/entrance/entrance',
+  })
   },
    capital(){//签约管理
         wx.navigateTo({

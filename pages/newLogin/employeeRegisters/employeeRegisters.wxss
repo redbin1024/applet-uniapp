@@ -86,3 +86,6 @@ margin-top: 32rpx;
 	align-items: center;
 	justify-content: space-between;
 }
+.inputContent2_1{
+	width: 100%;
+}

@@ -77,13 +77,20 @@ Page({
     // }
   },
   dataMessage(){//房间管理
-    wx.navigateTo({
-      url: '/pages/newsRoom/index/index',
-    })
+    // wx.navigateTo({
+    //   url: '/pages/newsRoom/index/index',
+    // })
+ 
+   wx.navigateTo({
+    url: '/pages/newsRoom/index/index',
+  })
   },
   channelAnalysis(){//房态管理
+    // wx.navigateTo({
+    //   url: '/pages/newGuestCapital/room/room',
+    // })
     wx.navigateTo({
-      url: '/pages/newGuestCapital/room/room',
+      url: '/pages/newLogin/employeeManagement/employeeManagement',
     })
   }
   

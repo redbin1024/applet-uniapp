@@ -1,4 +1,4 @@
-<navigation background="{{bgColor}}" title='房态管理' isSowArrow="{{true}}"></navigation>
+<navigation background="{{bgColor}}" title='基础配置' isSowArrow="{{true}}"></navigation>
 <view class="main">
 	<view class="content">
 		<view class="title">
@@ -21,10 +21,10 @@
 		<view class="next" bindtap="channelAnalysis">
 			<view class="next1">
 				<view class="next1_1">
-					房态管理
+					员工配置
 				</view>
 				<view class="next1_2">
-					智能化帮您更快了解
+					录入企业员工
 				</view>
 			</view>
 			<view>

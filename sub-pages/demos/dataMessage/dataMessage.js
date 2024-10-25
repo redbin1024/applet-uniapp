@@ -550,7 +550,7 @@ initChart() {
         {
           name: 'Access From',
           type: 'pie',
-          radius: '50%',
+          radius: '70%',
           center: ['30%', '50%'], // 调整图位置，[0]左右，[1]上下
           data: this.data.customerStatsIncome,
           emphasis: {
@@ -778,7 +778,7 @@ initChart() {
         {
           name: 'Access From',
           type: 'pie',
-          radius: '50%',
+          radius: '70%',
           center: ['30%', '50%'], // 调整图位置，[0]左右，[1]上下
           data: this.data.customerStatsInterest,
           emphasis: {

@@ -40,7 +40,7 @@
 					*姓名
 				</view>
 				<view class="inputContent2">
-				<input type="text" value="{{from.name}}"   placeholder="请输入姓名"  bindinput="bindInput" data-name="from.name"  placeholder-class="b-palceholder"/>
+				<input type="text" value="{{from.name}}" class="inputContent2_1"   placeholder="请输入姓名"  bindinput="bindInput" data-name="from.name"  placeholder-class="b-palceholder"/>
 				</view>
 			</view>
 			<view class="inputContent">
@@ -48,7 +48,7 @@
 					*联系方式
 				</view>
 				<view class="inputContent2">
-				<input type="number" value="{{from.phone}}"   placeholder="请输入联系电话"  bindblur="checkPhoneNumber" data-name="from.phone"  placeholder-class="b-palceholder"/>
+				<input type="number" value="{{from.phone}}"  class="inputContent2_1"   placeholder="请输入联系电话"  bindblur="checkPhoneNumber" data-name="from.phone"  placeholder-class="b-palceholder"/>
 				</view>
 			</view>
 			<view class="inputContent">
@@ -56,7 +56,7 @@
 					*密码
 				</view>
 				<view class="inputContent2">
-				<input type="number" value="{{from.password}}"   placeholder="请输入密码"  bindinput="bindInput" data-name="from.password"  placeholder-class="b-palceholder"/>
+				<input type="number" value="{{from.password}}"  class="inputContent2_1"  placeholder="请输入密码"  bindinput="bindInput" data-name="from.password"  placeholder-class="b-palceholder"/>
 				</view>
 			</view>
 			<view class="inputContent">
@@ -64,7 +64,7 @@
 					*确认密码
 				</view>
 				<view class="inputContent2">
-				<input type="number" value="{{from.confirmPassword}}"   placeholder="请输入确认密码"  bindinput="bindInput" data-name="from.confirmPassword"  placeholder-class="b-palceholder"/>
+				<input type="number" value="{{from.confirmPassword}}"  class="inputContent2_1"   placeholder="请输入确认密码"  bindinput="bindInput" data-name="from.confirmPassword"  placeholder-class="b-palceholder"/>
 				</view>
 			</view>
 		</view>

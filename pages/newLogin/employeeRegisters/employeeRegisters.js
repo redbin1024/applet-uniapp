@@ -232,10 +232,12 @@ this.setData({
   })
   },
   bindPickerChanges(e) {//角色
+    console.log(e);
+    console.log(this.data.charList);
     let value=e.detail.value
     this.setData({
       charIndex:value ,
-      'from.roleId':this.data.chargeList[value].id
+      'from.roleId':this.data.charList[value].id
   })
   },
   getroleList(tenantId){//查询员工角色列表

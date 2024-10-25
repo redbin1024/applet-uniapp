@@ -105,10 +105,10 @@
 			<view class="container">
 				<ec-canvas id="mychart-dom-bars2"  canvas-id="mychart-bar" ec="{{ ec3 }}"></ec-canvas>
 			</view>
-			<view class="title" id="title">
+			<!-- <view class="title" id="title">
 				标签分类
-			</view>
-				<view class="tag">
+			</view> -->
+				<!-- <view class="tag">
 					<view class="tagFL" wx:for="{{tagGroup}}" wx:key="index" wx:if="{{index<5&&unfoldShow}}">
 						{{item.tagName}}{{item.num}}
 					</view>
@@ -127,7 +127,7 @@
 						</view>
 						<image src="http://cdn.xiaodingdang1.com/2024/10/21/cdef5f46a5fb4f9795b028ca2b057949.png" mode="" style="width: 18rpx;height: 10rpx;margin-left: 10rpx;"/>
 					</view>
-				</view>
+				</view> -->
 		</view>
 <view>
 	<view class="inform">

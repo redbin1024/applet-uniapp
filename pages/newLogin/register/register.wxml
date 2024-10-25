@@ -10,7 +10,7 @@
 					*企业名称
 				</view>
 				<view class="inputContent2">
-				<input type="text"  placeholder="输入企业名称"  bindinput='bindInput' data-name="from.merchantName"  placeholder-class="b-palceholder"/>
+				<input type="text"  placeholder="输入企业名称" class="inputContent2_1"  bindinput='bindInput' data-name="from.merchantName"  placeholder-class="b-palceholder"/>
 				</view>
 			</view>
 			<view class="inputContent">
@@ -18,7 +18,7 @@
 					*联系人
 				</view>
 				<view class="inputContent2">
-				<input type="text"  placeholder="请输入联系人姓名"  bindinput='bindInput' data-name="from.contactName"  placeholder-class="b-palceholder"/>
+				<input type="text"  placeholder="请输入联系人姓名" class="inputContent2_1"  bindinput='bindInput' data-name="from.contactName"  placeholder-class="b-palceholder"/>
 				</view>
 			</view>
 			<view class="inputContent">
@@ -26,7 +26,7 @@
 					*联系电话
 				</view>
 				<view class="inputContent2">
-				<input type="number" value="{{from.contactPhone}}"   placeholder="请输入联系电话"  bindblur="checkPhoneNumber" data-name="from.contactPhone"  placeholder-class="b-palceholder"/>
+				<input type="number" value="{{from.contactPhone}}" class="inputContent2_1"   placeholder="请输入联系电话"  bindblur="checkPhoneNumber" data-name="from.contactPhone"  placeholder-class="b-palceholder"/>
 				</view>
 				<!-- <view class="hint">
 					会有工作人员与您联系开通权限
@@ -37,7 +37,7 @@
 					*密码
 				</view>
 				<view class="inputContent2">
-				<input type="number" value="{{from.password}}"   placeholder="请输入密码"  bindinput='bindInput' data-name="from.password"  placeholder-class="b-palceholder"/>
+				<input type="number" value="{{from.password}}" class="inputContent2_1"  placeholder="请输入密码"  bindinput='bindInput' data-name="from.password"  placeholder-class="b-palceholder"/>
 				</view>
 			</view>
 			<view class="inputContent">
