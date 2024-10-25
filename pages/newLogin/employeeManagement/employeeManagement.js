@@ -282,11 +282,11 @@ Page({
   },
   getupdate(){//修改职位
     let left=this
+    left.setData({
+      showIndex:null
+    })
     axios.post(api.employeePostUpdate,left.data.from).then(res => {
       if(res.data.code==200){
-        left.setData({
-          showIndex:null
-        })
         left.getemployeePostPage()
         wx.showToast({
           title:  '修改成功',
@@ -304,11 +304,11 @@ Page({
   },
   getadd(){//新增职位
     let left=this
+    left.setData({
+      showIndex:null
+    })
     axios.post(api.employeePostSave,left.data.from).then(res => {
       if(res.data.code==200){
-        left.setData({
-          showIndex:null
-        })
         left.getemployeePostPage()
         wx.showToast({
           title:  '新增成功',
