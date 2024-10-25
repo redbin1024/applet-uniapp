@@ -16,6 +16,15 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    let token=wx.getStorageSync('token')
+    if(!token){
+			wx.redirectTo({
+				url: '/pages/newLogin/login/login',
+			})
+    }
+    if(token){
+      this.loginDetail()
+    }
   },
 
   /**
@@ -29,15 +38,7 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-    let token=wx.getStorageSync('token')
-    if(!token){
-			wx.redirectTo({
-				url: '/pages/newLogin/login/login',
-			})
-    }
-    if(token){
-      this.loginDetail()
-    }
+    
   },
 
   /**
@@ -138,16 +139,14 @@ Page({
     loginDetail(){//登录
       let left=this
       axios.get(api.loginDetail).then(res => {
-          if(res.data.code==200){
+          if(res.data.code==200 && res.data.data){
             left.setData({
               roleCode:res.data.data.roleCode
              })
              wx.setStorageSync('phone', res.data.data.phone)
           }else{
-            wx.showToast({
-              title:  res.data.msg,
-              icon: 'none',
-              duration: 2000//持续的时间
+            wx.redirectTo({
+              url: '/pages/newLogin/login/login',
             })
           }
       })
