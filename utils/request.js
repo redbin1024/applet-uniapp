@@ -17,6 +17,7 @@ function getHeader(head) {
   let data = {
     'content-type': head == 'json' ? 'application/json' : 'application/x-www-form-urlencoded',
     'Clientid': '428a8310cd442757ae699df5d894f051',
+    'content-language': 'zh_CN'
   }
   if (wx.getStorageSync('token')) data['Authorization'] = "Bearer " + wx.getStorageSync('token')
   return data
