@@ -1,5 +1,5 @@
-<navigation background="{{'#fff'}}" title='新增客户' isSowArrow="{{true}}"></navigation>
-<view class="main" style="margin-top:{{navbarHeight}}px">
+<!-- <navigation background="{{'#fff'}}" title='新增客户' isSowArrow="{{true}}"></navigation> -->
+<view class="main">
     <form bindsubmit="formSubmit" catchreset="formReset">
         <view class="form_group">
           
@@ -34,7 +34,14 @@
                 <view class="form_label">线索来源</view>
             </view>
             <view class="form_input">
-                <input class="weui-input" name="source" value="{{source}}" placeholder="请输入线索来源" />
+                <!-- <input class="weui-input" name="source" value="{{source}}" placeholder="请输入线索来源" /> -->
+                <picker bindchange="bindPickerSourceChange" value="{{sourceIndex}}" range="{{sourceList}}">
+                    <view class="picker">
+                        {{sourceList[sourceIndex] || '请选择线索来源：'}}
+                        <image class="right-icon"
+                            src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
+                    </view>
+                </picker>
             </view>
 
         </view>

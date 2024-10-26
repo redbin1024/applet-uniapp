@@ -8,6 +8,7 @@ Page({
    */
   data: {
     bgColor:'',
+    wzColor:"black",
   },
 
   /**

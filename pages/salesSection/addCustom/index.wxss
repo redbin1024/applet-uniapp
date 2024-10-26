@@ -1,6 +1,5 @@
 /* pages/salesSection/addCustom/index.wxss */
 .main {
-	margin-top: 200rpx;
 	padding: 32rpx;
 	background: linear-gradient(179deg, #FBFBFC 0%, #F1F3F4 100%);
 	padding-bottom: 200rpx;

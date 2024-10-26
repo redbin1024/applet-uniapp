@@ -1,5 +1,5 @@
-<navigation background="{{'#fff'}}" title='签约详情' isSowArrow="{{true}}"></navigation>
-<view class="main" style="margin-top:{{navbarHeight}}px">
+<!-- <navigation background="{{'#fff'}}" title='签约详情' isSowArrow="{{true}}"></navigation> -->
+<view class="main" >
   <form bindsubmit="formSubmit">
     <view class="form_group">
       <view class="form_con">

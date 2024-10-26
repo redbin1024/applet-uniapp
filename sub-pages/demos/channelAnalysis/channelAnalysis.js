@@ -13,7 +13,7 @@ Page({
     choicename:'本月',
     month:'-1',
     year:'',
-    source:'其他',//来源
+    source:'美团',//来源
     sourceList:[],
     amountLists:[],
     dateList:[],
@@ -39,7 +39,7 @@ Page({
     arriveds:[],
     completeds:[],
     tabIndex:0,
-    tabList:[],
+    tabList:['美团','抖音','小红书','转介绍','自然到店','医院','其他'],
     tagList:[1,2,3,4,5,6,7,8],
     unfoldShow:true,
     wzColor:'#ffffff',
@@ -101,7 +101,7 @@ Page({
     this.getCustomerStatsInterest()//意向占比
     this.getStoreDay()//渠道分析
     this.getSourceDar()//渠道对比
-    this.getCustomerSourceList()
+    // this.getCustomerSourceList()
     const dateOptions = [
       {
         month:-1,
@@ -741,10 +741,14 @@ initChart() {
     var option = {
       xAxis: {
         type: 'category',
-        data: this.data.packageName
+        data: this.data.packageName,
+        axisLabel: {
+          interval:0,//这个参数：0代表下面的所有文本都显示，1就是隔一个显示。。。
+          rotate:-15//数字可以根据自己需要的来写，负数是指往右倾斜，正数就是往左倾斜
+      },
       },
       yAxis: {
-        type: 'value'
+        type: 'value',
       },
       series: [
         {
@@ -880,7 +884,7 @@ initChart() {
     yAxis: 
       {
         type: 'value',
-        name: '单位:元',
+        name: '单位:万/元',
         axisLabel: {
           formatter: '{value}',
           interval:0,//这个参数：0代表下面的所有文本都显示，1就是隔一个显示。。。
@@ -956,7 +960,7 @@ initChart() {
         let completeds=[]
         res.data.data.forEach(item=>{
           dateList.push(item.date)
-          amountList.push(item.transactionAmount)
+          amountList.push(item.transactionAmount/10000)
           dispatcheds.push(item.dispatched)
           arriveds.push(item.arrived)
           completeds.push(item.completed)

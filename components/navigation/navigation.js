@@ -19,7 +19,7 @@ Component({
     },
     color:{
       type: String,
-      value: ''
+      value: '#ffffff'
     },
     heightCustom:{
       type:Number,
@@ -35,19 +35,30 @@ Component({
     }
   },
   data:{
-    capsuleTop: '', //胶囊距离屏幕顶部的距离
-    capsuleHeight: '', //胶囊高度
+    // capsuleTop: '', //胶囊距离屏幕顶部的距离
+    // capsuleHeight: '', //胶囊高度
     navbarHeight: '' //导航栏高度
   },
-  lifetimes: {
-    attached: function () {
-      this.setData({
-        capsuleTop: App.globalData.capsule.top, 
-        capsuleHeight: App.globalData.capsule.height, 
-        navbarHeight: (App.globalData.capsule.top - App.globalData.system.statusBarHeight) * 2 + App.globalData.capsule.height + App.globalData.system.statusBarHeight, 
-      })
-     }
+  
+  ready(){
+    const sysInfo = wx.getSystemInfoSync();
+    this.setData({
+      navBarHeight: sysInfo.statusBarHeight
+    });
   },
+  // lifetimes: {
+  //   attached: function () {
+  //     const sysInfo = wx.getSystemInfoSync();
+  //   console.log(sysInfo)
+
+  //     this.setData({
+  //       capsuleTop: App.globalData.capsule.top, 
+  //       capsuleHeight: App.globalData.capsule.height, 
+  //       navbarHeight: (App.globalData.capsule.top - App.globalData.system.statusBarHeight) * 2 + App.globalData.capsule.height + App.globalData.system.statusBarHeight, 
+  //     })
+  //     console.log(App.globalData.capsule);
+  //    }
+  // },
   methods: {
     handleGoToBack(){
       wx.navigateBack({

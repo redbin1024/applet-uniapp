@@ -1,5 +1,5 @@
-<navigation background="{{'#fff'}}" title='录入订单' isSowArrow="{{true}}"></navigation>
-<view class="main" style="margin-top: {{navbarHeight}}px;">
+<!-- <navigation background="{{'#fff'}}" title='录入订单' isSowArrow="{{true}}"></navigation> -->
+<view class="main" >
     <form bindsubmit="formSubmit">
         <view class="form_group">
             <view class="form_con">
@@ -60,10 +60,10 @@
             <view class="form_input" style="background: transparent;">
                 <radio-group name="actualPaymentType">
                     <label>
-                        <radio value="0" />交定金
+                        <radio value="0" />定金
                     </label>
                     <label>
-                        <radio value="1" />叫合同金
+                        <radio value="1" />合同金
                     </label>
                 </radio-group>
             </view>
@@ -156,6 +156,15 @@
 
                 </picker>
 
+            </view>
+        </view>
+        <view class="form_group">
+            <view class="form_con">
+                <span class="icon">*</span>
+                <view class="form_label">备注</view>
+            </view>
+            <view class="form_input">
+                <textarea  name="contractNotes"  placeholder="请输入签约备注"  value="{{contractNotes}}" />
             </view>
         </view>
         <view class="btn-area">

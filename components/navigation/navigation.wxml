@@ -1,4 +1,4 @@
-<view class="navbar"
+<!-- <view class="navbar"
   style="background:{{background}};height:{{heightCustom==0?navbarHeight:heightCustom}}px;position:{{isFixed?'fixed':''}}">
   <image src="{{backgroundImg}}" alt="" class="img_nav" wx:if="{{backgroundImg}}"></image>
   <view style="height:{{capsuleHeight}}px;top:{{capsuleTop}}px;" class="arrow-content">
@@ -8,4 +8,19 @@
   </view>
   <view class="text" style="height:{{capsuleHeight}}px;top:{{capsuleTop}}px;color:{{color}}">{{title}}</view>
 
+</view> -->
+<!--components/Header/index.wxml-->
+<view class="header-wrap">
+  <view class="header-fixed-wrap" style="background:{{background}};">
+    <view class="nav-bar" style="height: {{navBarHeight}}px"></view>
+    <view class="flex-box"> 
+      <view class="left" bindtap="handleGoToBack">
+        <image src="http://cdn.xiaodingdang1.com/2024/10/26/455ca26ea37542baafbe94d3842e670e.png" alt="" class="img_nav" ></image>
+      </view>
+      <view class="middle" >
+        <view class="title" style="color:{{color}}" >{{title}}</view>
+      </view>
+      <view class="right"></view>
+    </view>
+  </view>
 </view>

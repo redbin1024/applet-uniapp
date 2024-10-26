@@ -1,4 +1,4 @@
-<navigation background="{{bgColor}}" title='数据分析' isSowArrow="{{true}}"></navigation>
+<navigation background="{{bgColor}}" color="{{wzColor}}" title='数据分析' isSowArrow="{{true}}"></navigation>
 <view class="main">
 	<view class="content">
 		<view class="title">

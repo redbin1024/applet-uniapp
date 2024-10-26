@@ -57,23 +57,23 @@
 	<view wx:if="{{unfoldShow}}">
 	<view class="list_4">
 		<view class="list_5">
-			{{item.followUpLogs[0].followUpDate}}
+			{{customerDetail.followUpLogs[0].followUpDate}}
 		</view>
 		<view class="list_6">
-			{{item.followUpLogs[0].customerTagName}}
+			{{customerDetail.followUpLogs[0].customerTagName}}
 		</view>
 	</view>
 	<view class="list_7" >
 		{{item.followUpLogs[0].notes}}
 	</view>
 </view>
-<view wx:for="{{item.followUpLogs}}" wx:key="index" wx:if="{{!unfoldShow}}">
+<view wx:for="{{customerDetail.followUpLogs}}" wx:key="index" wx:if="{{!unfoldShow}}">
 	<view class="list_4">
 		<view class="list_5">
-			{{item.followUpDate}}
+			{{customerDetail.followUpDate}}
 		</view>
 		<view class="list_6">
-			{{item.customerTagName}}
+			{{customerDetail.customerTagName}}
 		</view>
 	</view>
 	<view class="list_7" >

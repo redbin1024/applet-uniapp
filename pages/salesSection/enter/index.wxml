@@ -2,6 +2,7 @@
   background="{{ bgColor }}"
   title="客资跟踪"
   isSowArrow="{{ true }}"
+  color="{{wzColor}}"
 ></navigation>
 <view class="main" style="margin-top:{{ navbarHeight }}px">
   <view class="content">

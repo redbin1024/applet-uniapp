@@ -6,6 +6,9 @@ Page({
    * 页面的初始数据
    */
   data: {
+    source:'',
+    sourceIndex:'',
+    sourceList: ["美团", "抖音", "小红书","转介绍", "自然到店", "其他"],
     customerId: "",
     detail: {},
     customIndex: "",
@@ -124,6 +127,7 @@ Page({
           : "",
       isArrivedAtStore: this.data.isArrivedIndex == 0 ? true : false,
       customerId: this.data.customerId,
+      source:this.data.source
     };
     console.log(param);
     // return
@@ -165,6 +169,13 @@ Page({
           recoverList: res.data.data.followUpLogs.slice(0, 1),
         });
       }
+    });
+  },
+  bindPickerSourceChange(e){//线索来源
+    this.setData({
+      sourceIndex: e.detail.value,
+      'deatil.source':this.data.sourceList[e.detail.value],
+      source:this.data.sourceList[e.detail.value]
     });
   },
 });
