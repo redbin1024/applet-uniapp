@@ -9,6 +9,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    wzColor:"#ffffff",
     tagGroupShow:true,
     tagGroup:[],
     myStats:'',
@@ -189,11 +190,13 @@ Page({
   onPageScroll:function(e) {
     if(e.scrollTop>0){
       this.setData({
-        bgColor:'#ffffff'
+        bgColor:'#ffffff',
+        wzColor:'black'
       })
     }else if(e.scrollTop<2){
       this.setData({
-        bgColor:''
+        bgColor:'',
+        wzColor:''
       })
     }
   },

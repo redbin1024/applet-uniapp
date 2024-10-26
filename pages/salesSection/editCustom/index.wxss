@@ -1,5 +1,4 @@
 .main {
-	margin-top:200rpx;
 	padding: 32rpx;
 	padding-bottom: 200rpx;
 }

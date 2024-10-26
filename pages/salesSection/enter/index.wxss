@@ -1,12 +1,12 @@
 .main {
     background: url(http://cdn.xiaodingdang1.com/2024/09/02/5b5630d411c943458715c8477759c045.png) no-repeat;
     background-size: 100% auto;
+    height: 100vh;
 }
 
 .content {
-    padding: 0rpx 32rpx 0 32rpx;
+    padding:180rpx 32rpx 0 32rpx;
     text-align: center;
-    height: 100vh;
     /* top: 0;
     left: 0;
     right: 0;

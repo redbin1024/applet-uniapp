@@ -264,6 +264,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    wzColor:'#ffffff',
     indexSel:0,
     indexSel1:0,
     array:['全部','近一周','近一月','仅一季'],
@@ -449,11 +450,13 @@ Page({
   onPageScroll:function(e) {
     if(e.scrollTop>0){
       this.setData({
-        bgColor:'#ffffff'
+        bgColor:'#ffffff',
+        wzColor:'black'
       })
     }else if(e.scrollTop<2){
       this.setData({
-        bgColor:''
+        bgColor:'',
+        wzColor:''
       })
     }
   },

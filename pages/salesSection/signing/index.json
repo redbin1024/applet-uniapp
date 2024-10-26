@@ -2,5 +2,5 @@
   "usingComponents": {
     "navigation": "/components/navigation/navigation"
   },
-  "navigationStyle": "custom"
+  "navigationBarTitleText": "签约详情"
 }

@@ -10,6 +10,7 @@ Page({
   data: {
     date: "",
     momdate: "",
+    sourceList: ["美团", "抖音", "小红书","转介绍", "自然到店", "其他"],
     intentionList: ["高意向", "中意向", "低意向"],
     intentionIndex: "",
     recoverList: [],
@@ -29,6 +30,7 @@ Page({
     ],
     custom: ["是", "否", "待定"],
     customIndex: "",
+    sourceIndex:'',
     activeLabel: 0,
     isExpant: true,
     tel: "",
@@ -139,9 +141,9 @@ Page({
       });
       return
     }
-    if (!dataForm.source) {
+    if (!this.data.sourceIndex) {
       wx.showToast({
-        title: `请输入线索来源`,
+        title: `请选择线索来源`,
         icon: "none",
         duration: 2000,
       });
@@ -167,7 +169,7 @@ Page({
       name: dataForm.name,
       momBirthday: dataForm.momBirthday,
       tel: dataForm.tel,
-      source: dataForm.source,
+      source: this.data.sourceList[this.data.sourceIndex],
       dueDate: dataForm.dueDate,
       age: dataForm.age,
       wechat: dataForm.wechat,
@@ -248,6 +250,11 @@ Page({
     console.log("picker发送选择改变，携带值为", e.detail.value);
     this.setData({
       intentionIndex: e.detail.value,
+    });
+  },
+  bindPickerSourceChange(e){//线索来源
+    this.setData({
+      sourceIndex: e.detail.value,
     });
   },
   bindPickerCustomChange: function (e) {
