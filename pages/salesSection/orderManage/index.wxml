@@ -1,5 +1,5 @@
-<navigation background="{{'#fff'}}" title='订单管理' isSowArrow="{{true}}"></navigation>
-<view class="main" style="margin-top: {{navbarHeight}}px;">
+<!-- <navigation background="{{'#fff'}}" title='订单管理' isSowArrow="{{true}}"></navigation> -->
+<view class="main" >
     <view class="add_order">
         <h1>新增订单</h1>
         <view class="add_btn" bindtap="onCheck">

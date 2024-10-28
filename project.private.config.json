@@ -2289,6 +2289,48 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newGuestCapital/indexs/indexs",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/management/newDataAnalysis/newDataAnalysis",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newsRoom/entrance/entrance",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newLogin/employeeManagement/employeeManagement",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newGuestCapital/clientDetails/clientDetails",
+          "query": "customerId=1850101710110855169",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newLogin/employeeManagement/employeeManagement",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

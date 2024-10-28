@@ -125,6 +125,7 @@ Page({
       roomId: this.data.suiteIndex
         ? this.data.suitesList[this.data.suiteIndex].roomId
         : "",
+        followerId:wx.getStorageSync('userId')
     };
     delete param.price;
     // return;

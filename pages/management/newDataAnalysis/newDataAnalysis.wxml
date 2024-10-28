@@ -1,7 +1,7 @@
 <view class="next" style="background: {{bgColor}};height: {{navStatusBarHeight}}px;">
-  <!-- <view class="headImg" bindtap="next" >
+  <view class="headImg" bindtap="next" >
     <image src="http://cdn.xiaodingdang1.com/2024/05/28/6957b08ed5c14cb8b479c5fcc0f48c17png" mode="" style="width: 18rpx;height: 34rpx;" />
-  </view> -->
+  </view>
   <view class="headImg" >
   </view>
   <view class="headTitle">
@@ -73,11 +73,11 @@
 </view>
 <view class="blank"> 
 </view>
-<view class="cu-bar tabbar bg-white">
+<!-- <view class="cu-bar tabbar bg-white">
   <block wx:for="{{list}}" wx:key="index">
     <view class="text-active {{item.isSpecial?'adAction':''}}" bindtap="nav" data-path="{{item.pagePath}}" data-index="{{index}}" style="color:{{selected === index ? selectedColor : color}}">
       <image src="{{selected === index ? item.selectedIconPath : item.iconPath}}" class="tabImg" mode="aspectFit"></image>
       <view class="tabTitle">{{item.text}}{{phone}}</view>
     </view>
   </block>
-</view>
+</view> -->

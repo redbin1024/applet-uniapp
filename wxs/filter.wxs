@@ -1,3 +1,22 @@
+// 角色
+function roleCode(val) {
+  switch (val) {
+    case 'BOSS':
+      return '老板'
+    case 'NURSE':
+      return '护理'
+    case 'POSTPARTUM':
+      return '产康'
+    case 'CHEF':
+      return '厨师'
+    case 'MATERNITY_NANNY':
+      return '月嫂'
+      case 'SALES':
+        return '销售'
+    default:
+      return ''
+  }
+}
 // 线索阶段
 function operationType(val) {
   switch (val) {
@@ -54,5 +73,6 @@ function rolePermission(val) {
 module.exports = {
   leadStage:leadStage,
   rolePermission:rolePermission,
-  operationType:operationType
+  operationType:operationType,
+  roleCode:roleCode
 }

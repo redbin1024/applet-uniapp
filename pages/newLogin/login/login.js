@@ -7,6 +7,9 @@ Page({
    * 页面的初始数据
    */
   data: {
+    msg:'',
+    showIndex:null,//打开弹窗的对应下标
+      height:'',//屏幕高度
       userName:'',
       passWord:'',
       wzColor:'#ffffff',
@@ -138,11 +141,15 @@ Page({
             url: '/pages/newGuestCapital/index/index',
           })
         }else{
-          wx.showToast({
-            title:  res.data.msg,
-            icon: 'none',
-            duration: 2000//持续的时间
+          left.setData({
+            msg:res.data.msg,
+            showIndex:1
           })
+          setTimeout(()=>{
+            left.setData({
+              showIndex:null
+            })
+          },3000)
         }
     })
   },
@@ -172,6 +179,17 @@ Page({
         url: '/pages/newLogin/register/register',
       })
     }
+  },
+  onReady() {
+    var that = this;
+    // 动态获取屏幕高度
+    wx.getSystemInfo({
+      success: (result) => {
+        that.setData({
+          height: result.windowHeight
+        });
+      },
+    })
   },
 
 })

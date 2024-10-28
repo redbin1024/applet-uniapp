@@ -7,6 +7,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    roleCode:'',
     employeeId:'',
     oldPassword:'',
     newPassword:'',
@@ -45,13 +46,27 @@ Page({
     currentIndex:0,
     tabList:[
       {
-        name:'员工列表'
+        name:'员工审核',
       },
       {
-        name:'职位管理'
+        name:'销售录入',
+        type:'SALES'
       },
       {
-        name:'审核管理'
+        name:'护理录入',
+        type:'NURSE'
+      },
+      {
+        name:'产康录入',
+        type:'POSTPARTUM'
+      },
+      {
+        name:'厨师录入',
+        type:'CHEF'
+      },
+      {
+        name:'月嫂录入',
+        type:'MATERNITY_NANNY'
       },
     ]
   },
@@ -106,13 +121,14 @@ Page({
       this.setData({
         pageNum: this.data.pageNum + 1,
       })
-      if(this.data.currentIndex==0){//员工列表
-        this.getList()
-      }else if(this.data.currentIndex==1){//职位管理
-        this.getemployeePostPage()
-      }else if(this.data.currentIndex==2){//审核管理
-        this.getList()
-      }
+      this.getList()
+      // if(this.data.currentIndex==0){//员工列表
+      //   this.getList()
+      // }else if(this.data.currentIndex==1){//职位管理
+      //   this.getemployeePostPage()
+      // }else if(this.data.currentIndex==2){//审核管理
+      //   this.getList()
+      // }
       }
   },
 
@@ -125,19 +141,22 @@ Page({
        //用户点击tab时调用
        titleClick: function (e) {
         let index= e.currentTarget.dataset.index
+        let type= e.currentTarget.dataset.type
           this.setData({
             //拿到当前索引并动态改变
             currentIndex:index,
             pageNum:1,
-            myPageList:[]
+            myPageList:[],
+            roleCode:type
           })
-          if(index==0){//员工列表
-            this.getList()
-          }else if(index==1){//职位管理
-            this.getemployeePostPage()
-          }else if(index==2){//审核管理
-            this.getList()
-          }
+          this.getList()
+          // if(index==0){//员工列表
+          //   this.getList()
+          // }else if(index==1){//职位管理
+          //   this.getemployeePostPage()
+          // }else if(index==2){//审核管理
+          //   this.getList()
+          // }
       },
       getList(){
         let left=this
@@ -145,11 +164,14 @@ Page({
           pageSize:left.data.pageSize,
           pageNum:left.data.pageNum,
         }
-        if(left.data.name&&left.data.currentIndex==0){
+        if(left.data.name){
           data.keyword = left.data.name
         }
-        if(left.data.currentIndex==2){
+        if(left.data.currentIndex==0){
           data.auditStatus = 0
+        }
+        if(left.data.roleCode&&left.data.currentIndex!=0){
+          data.roleCode=left.data.roleCode
         }
         axios.get(api.employeePage,data).then(res => {
           if(res.data.code==200){
@@ -342,7 +364,7 @@ Page({
     var type = e.currentTarget.dataset.type;
     var employeeId = e.currentTarget.dataset.id
 wx.navigateTo({
-  url: '/pages/newLogin/addEmployee/addEmployee?type='+type+'&employeeId='+employeeId,
+  url: '/pages/newLogin/addEmployee/addEmployee?type='+type+'&employeeId='+employeeId+'&roleCode='+this.data.roleCode,
 })
   },
   employeDetails(e){//员工详情
@@ -367,13 +389,15 @@ wx.navigateTo({
   employeeDisable(e){//禁用员工
     let left=this
     var employeeId = e.currentTarget.dataset.id
+    var disable = e.currentTarget.dataset.disable
     let data={
-      employeeId:employeeId
+      employeeId:employeeId,
+      disable:!disable
     }
     axios.post(api.employeeDisable,data).then(res => {
       if(res.data.code==200){
         wx.showToast({
-          title:  '移除成功',
+          title:  '操作成功',
           icon: 'none',
           duration: 2000//持续的时间
         })

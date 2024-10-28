@@ -4,7 +4,6 @@ page {
 
 .main {
     /* padding: 0rpx 32rpx; */
-    margin-top: 60px;
     padding-bottom: 200rpx;
     padding-top: 20rpx;
 }

@@ -1,6 +1,7 @@
 .main {
 	background: url(	http://cdn.xiaodingdang1.com/2024/09/19/0cca984030ab4859acf3f11cdd8f1330.png) no-repeat;
 	background-size:  auto;
+	height: 100vh;
 }
 
 .mainss {

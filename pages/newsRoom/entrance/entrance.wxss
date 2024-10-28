@@ -67,3 +67,12 @@
 	-webkit-background-clip: text;
 	-webkit-text-fill-color: transparent;
 }
+
+.number{
+	text-align: center;
+}
+.number1{
+	color: #000000;
+	font-size: 32rpx;
+	font-weight: bold;
+}

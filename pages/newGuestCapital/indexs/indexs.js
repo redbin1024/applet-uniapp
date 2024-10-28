@@ -92,6 +92,13 @@ Page({
     // wx.navigateTo({
     //   url: '/pages/newGuestCapital/channel/channel',
     // })
+  },
+  customer(){
+    //客户分析
+        wx.navigateTo({
+            url: "/pages/management/newDataAnalysis/newDataAnalysis",
+          });
+      
   }
   
 })

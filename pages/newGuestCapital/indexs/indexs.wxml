@@ -18,6 +18,19 @@
 			<view class="title2">
 				管理端
 			</view> -->
+			<view class="next" bindtap="customer">
+				<view class="next1">
+					<view class="next1_1">
+						客户分析
+					</view>
+					<view class="next1_2">
+						智能化帮您分析客户机迹
+					</view>
+				</view>
+				<view>
+					<image src="http://cdn.xiaodingdang1.com/2024/10/28/8c6aa032128b4e7a8106cb13f96b2e2f.png" mode="" style="width:164rpx;height: 164rpx;"/>
+				</view>
+			</view>
 		<view class="next" bindtap="channelAnalysis">
 			<view class="next1">
 				<view class="next1_1">

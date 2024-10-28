@@ -1,4 +1,4 @@
-<navigation background="{{bgColor}}" title='{{titleName}}' isSowArrow="{{true}}"></navigation>
+<navigation background="{{bgColor}}" color="{{wzColor}}" title='{{titleName}}' isSowArrow="{{true}}"></navigation>
 <view class="main">
 	<view class="mains">
 		<image src="{{employeeDetail.photos}}" mode="" class="avatar"/>
@@ -37,7 +37,7 @@
 					<input type="number" value="{{from.phone}}" placeholder="请输入联系方式" bindinput='bindInput' data-name="from.phone" />
 				</view>
 			</view>
-			<view class="content2">
+			<!-- <view class="content2">
 				<view class="content1_1">
 					职业名称
 				</view>
@@ -51,8 +51,8 @@
 						</view>
 					</picker>
 				</view>
-			</view>
-			<view class="content2">
+			</view> -->
+			<!-- <view class="content2">
 				<view class="content1_1">
 					角色
 				</view>
@@ -66,7 +66,7 @@
 						</view>
 					</picker>
 				</view>
-			</view>
+			</view> -->
 			<!-- <view class="content2">
 				<view class="content1_1">
 					请输入密码

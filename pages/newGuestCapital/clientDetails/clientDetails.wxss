@@ -40,3 +40,15 @@
 	color: #333333;
 	margin-top: 12rpx;
 }
+#list1{
+	color: #3F6FFF;
+}
+.followUpLogs{
+	padding: 24rpx 24rpx;
+	border-radius: 20rpx;
+	background: #F9F9F9;
+	min-height: 200rpx;
+}
+.black{
+	height: 50rpx;
+}

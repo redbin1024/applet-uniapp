@@ -6,7 +6,43 @@
 	position: fixed;
 	width: 100%;
 }
-.contentTab {
+.tabs-container {
+  width: 100%;
+}
+ 
+.tabs {
+  white-space: nowrap;
+  width: 100%;
+	box-sizing: border-box;
+	background: #fff;
+	padding: 22rpx 0;
+}
+ 
+.tab {
+  display: inline-block;
+  padding: 10rpx 20rpx;
+	margin-right: 10rpx;
+	color: #333333;
+	font-size: 32rpx;
+}
+.selectTab{
+	display: inline-block;
+  padding: 10rpx 20rpx;
+	margin-right: 10rpx;
+	color: #3F6FFF;
+	font-size: 32rpx;
+}
+.line-style {
+	background: #3F6FFF;
+	height: 6rpx;
+	width: 60rpx;
+	position: relative;
+	margin-top: 10rpx;
+	border-radius: 20rpx;
+	left: 33rpx;
+}
+/* .contentTab {
+	width: 100vw;
 	display: flex;
 	align-items: center;
 	padding: 22rpx 68rpx;
@@ -14,7 +50,6 @@
 	z-index: 999;
 }
 .contentTab1{
-	width: 100%;
 }
 
 .title-sel-selected {
@@ -43,7 +78,7 @@
 	position: relative;
 	margin-top: 10rpx;
 	border-radius: 20rpx;
-}
+} */
 .kb{
 	height: 120rpx;
 }
@@ -57,7 +92,7 @@
 	font-size: 34rpx;
 }
 .list{
-	padding: 24rpx 40rpx;
+	padding: 24rpx 30rpx;
 	border-radius: 20rpx;
 	background: #ffffff;
 	margin-top: 24rpx;

@@ -5,7 +5,7 @@
 			员工注册
 		</view>
 		<view class="inputContent1">
-			<view class="inputContent">
+			<!-- <view class="inputContent">
 				<view class="titleName">
 					*职位
 				</view>
@@ -19,7 +19,7 @@
 						</view>
 					</picker>
 				</view>
-			</view>
+			</view> -->
 			<view class="inputContent">
 				<view class="titleName">
 					*角色

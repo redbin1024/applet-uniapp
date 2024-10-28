@@ -11,7 +11,26 @@ Page({
     selectedIndex: -1, // 默认选中第一个对象
     chargeList:[],
     charIndex:-1,
-    charList:[],
+    charList:[ {
+      name:'销售',
+      type:'SALES'
+    },
+    {
+      name:'护理',
+      type:'NURSE'
+    },
+    {
+      name:'产康',
+      type:'POSTPARTUM'
+    },
+    {
+      name:'厨师',
+      type:'CHEF'
+    },
+    {
+      name:'月嫂',
+      type:'MATERNITY_NANNY'
+    },],
     wzColor:"#ffffff",
     from:{
       name:'',
@@ -20,8 +39,9 @@ Page({
       password:'',
       tenantId:'',
       phone:'',
-      roleId:'',
-      postId:''
+      roleCode:''
+      // roleId:'',
+      // postId:''
     },
 
   },
@@ -30,8 +50,8 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-this.getroleList(options.tenantId)
-this.getpostList(options.tenantId)
+// this.getroleList(options.tenantId)
+// this.getpostList(options.tenantId)
 this.setData({
   'from.tenantId':options.tenantId
 })
@@ -131,15 +151,15 @@ this.setData({
   },
   add(){
     let from=this.data.from
-    if(from.postId==''){
-      wx.showToast({
-        title:'请选择职位',
-        icon: 'none',
-        duration: 2000//持续的时间
-      })
-      return
-    }
-    if(from.roleId==''){
+    // if(from.postId==''){
+    //   wx.showToast({
+    //     title:'请选择职位',
+    //     icon: 'none',
+    //     duration: 2000//持续的时间
+    //   })
+    //   return
+    // }
+    if(from.roleCode==''){
       wx.showToast({
         title:'请选择角色',
         icon: 'none',
@@ -214,8 +234,8 @@ this.setData({
       confirmPassword:'',
       tenantId:'',
       phone:'',
-      roleId:'',
-      postId:''
+      // roleId:'',
+      // postId:''
     }
     this.setData({
       'from':data
@@ -237,7 +257,7 @@ this.setData({
     let value=e.detail.value
     this.setData({
       charIndex:value ,
-      'from.roleId':this.data.charList[value].id
+      'from.roleCode':this.data.charList[value].type
   })
   },
   getroleList(tenantId){//查询员工角色列表

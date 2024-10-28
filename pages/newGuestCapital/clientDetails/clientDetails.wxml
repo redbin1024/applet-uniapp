@@ -18,10 +18,10 @@
 	</view>
 	<view class="fgx"></view>
 	<view class="list">
-		<view class="list1">
+		<view class="list1" id="list1">
 			线索来源
 		</view>
-		<view class="list2">
+		<view class="list2" id="list1">
 			{{customerDetail.source?customerDetail.source:'--'}}
 		</view>
 	</view>
@@ -36,10 +36,10 @@
 	</view>
 	<view class="fgx"></view>
 	<view class="list">
-		<view class="list1">
+		<view class="list1" id="list1">
 			是否为有效客户
 		</view>
-		<view class="list2">
+		<view class="list2" id="list1">
 			{{customerDetail.isValid?'是':'否'}}
 		</view>
 	</view>
@@ -94,17 +94,21 @@
 			跟进记录
 		</view>
 	</view>
-	<view wx:for="{{customerDetail.followUpLogs}}" wx:key="index">
-		<view class="list3">
-			<view class="list3_1">
-				{{item.followUpDate}}
+	<view class="followUpLogs">
+		<view wx:for="{{customerDetail.followUpLogs}}" wx:key="index">
+			<view class="list3">
+				<view class="list3_1">
+					{{item.followUpDate}}
+				</view>
+				<view class="list3_2">
+					{{item.customerTagName}}
+				</view>
 			</view>
-			<view class="list3_2">
-				{{item.customerTagName}}
+			<view class="list4">
+				{{item.notes}}
 			</view>
 		</view>
-		<view class="list4">
-			{{item.notes}}
-		</view>
+	</view>
+	<view class="black">
 	</view>
 </view>

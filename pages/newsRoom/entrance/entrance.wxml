@@ -15,6 +15,14 @@
 			</view>
 			<!-- <view class="dot">
 			</view> -->
+			<view class="number">
+				<view class="number1">
+					企业编号
+				</view>
+				<view class="number1">
+					{{tenantId}}
+				</view>
+			</view>
 			<view class="title2">
 				<!-- 管理端 -->
 			</view>

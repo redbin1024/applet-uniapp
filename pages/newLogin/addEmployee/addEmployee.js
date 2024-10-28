@@ -7,6 +7,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    wzColor:'black',
     currentDetail:'',
     employeeDetail:'',
     titleName:'',
@@ -19,8 +20,8 @@ Page({
     from:{
       name:'',
       phone:'',
-      postId:'',
-      roleId:'',
+      // postId:'',
+      // roleId:'',
       // password:''
     },
     postName:'',
@@ -33,14 +34,15 @@ Page({
   onLoad(options) {
     this.setData({
       type:options.type,
-      titleName:options.type==1?'修改员工':'新增员工'
+      titleName:options.type==1?'修改员工':'新增员工',
+      'from.roleCode':options.roleCode
     })
     if(options.type==1){
    this.employeeDetail(options.employeeId)
     }
-   this.getsalesOptions()
+  //  this.getsalesOptions()
    this.getpostList()
-   this.getroleList()
+  //  this.getroleList()
    this.getcurrentDetail()
   },
 
@@ -162,22 +164,30 @@ Page({
     })
     return
    }
-   if(from.postId==''){
+   if(from.phone.length!=11){
     wx.showToast({
-      title: '请选择职业名称',
+      title: '请填写11位联系方式',
       icon: 'none',
       duration: 2000//持续的时间
     })
     return
    }
-   if(from.roleId==''){
-    wx.showToast({
-      title: '请选择角色',
-      icon: 'none',
-      duration: 2000//持续的时间
-    })
-    return
-   }
+  //  if(from.postId==''){
+  //   wx.showToast({
+  //     title: '请选择职业名称',
+  //     icon: 'none',
+  //     duration: 2000//持续的时间
+  //   })
+  //   return
+  //  }
+  //  if(from.roleId==''){
+  //   wx.showToast({
+  //     title: '请选择角色',
+  //     icon: 'none',
+  //     duration: 2000//持续的时间
+  //   })
+  //   return
+  //  }
   //  if(from.password==''){
   //   wx.showToast({
   //     title: '请填写密码',
@@ -268,8 +278,8 @@ Page({
               employeeDetail:data,
               'from.name':data.name,
               'from.phone':data.phone,
-              'from.postId':data.postId,
-              'from.roleId':data.roleId,
+              // 'from.postId':data.postId,
+              // 'from.roleId':data.roleId,
               // 'from.password':'',
               'from.employeeId':data.employeeId,
               postName:data.postName,
