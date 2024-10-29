@@ -35,8 +35,8 @@ Page({
     },
     rool:false,
     principal:'',
-    choicename:'本月',
-    month:-1,
+    choicename:'当天',
+    month:-3,
     year:'',
     choicename1:'本月',
     month1:-1,
@@ -109,6 +109,10 @@ Page({
     this.tagGroup()
     // 初始化日期选项，推移六个月的日期
     const dateOptions = [
+      {
+        month:-3,
+        name:'当天',
+      },
       {
         month:-1,
         name:'本月',
@@ -366,7 +370,10 @@ data.timeCycle=left.data.timeCycle
       if(left.data.month==-2){
         data.queryPeriod=1
       }
-      if(left.data.month!=-2&&left.data.month!=-1){
+      if(left.data.month==-3){
+        data.queryPeriod=2
+      }
+      if(left.data.month!=-2&&left.data.month!=-1&&left.data.month!=-3){
         data.queryPeriod=1
         data.month=left.data.month
         data.year=left.data.year

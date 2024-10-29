@@ -367,6 +367,11 @@ Page({
       });
     }
   },
+  inputPrice1(e){
+    this.setData({
+      'detail.otherAmount': e.detail.value,
+    });
+  },
   bindDateChange(e) {
     this.setData({
       "detail.contractSignDate": e.detail.value,

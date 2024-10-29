@@ -19,9 +19,9 @@
 				</view>
 				<view class="inform2_1">
 					<view class="inform2_2">
-						<picker bindchange="bindPickerChange" mode="selector" mode:value="{{indexSel}}" range="{{cloeList}}" range-key="name" data-type="1">
+						<picker bindchange="bindPickerChange1" mode="selector" mode:value="{{indexSel}}" range="{{cloeList1}}" range-key="name" data-type="1">
 							<view class="picker">
-							{{choicename}}
+							{{choicename1}}
 							</view>
 						</picker>
 					</view>

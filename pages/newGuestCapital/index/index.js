@@ -130,7 +130,8 @@ Page({
           url = "/pages/salesSection/enter/index";
           break;
         case '3':
-          url = "/sub-pages/demos/analysis/index";
+          // url = "/sub-pages/demos/analysis/index";
+          url = "/sub-pages/demos/dataMessageS/dataMessage";
       }
       wx.navigateTo({
         url: url,

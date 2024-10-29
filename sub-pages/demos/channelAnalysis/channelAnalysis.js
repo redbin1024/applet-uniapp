@@ -11,8 +11,11 @@ Page({
     indexSel:0,
     queryPeriod:0,
     choicename:'本月',
+    choicename1:'当天',
     month:'-1',
     year:'',
+    month1:'-3',
+    year1:'',
     source:'美团',//来源
     sourceList:[],
     amountLists:[],
@@ -27,6 +30,7 @@ Page({
     customerStatsIncome:[],
     customerStats:[],
     cloeList:[],
+    cloeList1:[],
     choiceIndex:0,
     titleList:[],
     dispatched:[],
@@ -102,6 +106,16 @@ Page({
     this.getStoreDay()//渠道分析
     this.getSourceDar()//渠道对比
     // this.getCustomerSourceList()
+    const dateOptions1 = [
+      {
+        month:-3,
+        name:'当天',
+      },
+      {
+        month:-1,
+        name:'本月',
+      },
+    ];
     const dateOptions = [
       {
         month:-1,
@@ -120,12 +134,19 @@ Page({
         month:month
       }
       dateOptions.push(times);
+      dateOptions1.push(times)
     }
     dateOptions.push( {
       month:-2,
       name:'历史',
     },);
-    this.setData({ cloeList:dateOptions });
+    dateOptions1.push( {
+      month:-2,
+      name:'历史',
+    },);
+    this.setData({ cloeList:dateOptions,
+      cloeList1:dateOptions1,
+     });
   },
 
   /**
@@ -588,16 +609,19 @@ initChart() {
     let left=this
     let data={
     }
-    if(left.data.month==-1){
+    if(left.data.month1==-1){
       data.queryPeriod=0
     }
-    if(left.data.month==-2){
+    if(left.data.month1==-2){
       data.queryPeriod=1
     }
-    if(left.data.month!=-2&&left.data.month!=-1){
+    if(left.data.month1==-3){
+      data.queryPeriod=2
+    }
+    if(left.data.month1!=-2&&left.data.month1!=-1&&left.data.month1!=-3){
       data.queryPeriod=1
-      data.month=left.data.month
-      data.year=left.data.year
+      data.month=left.data.month1
+      data.year=left.data.year1
     }
       if(left.data.source){
        data.source=left.data.source
@@ -617,6 +641,25 @@ initChart() {
           }
     })
   },
+  bindPickerChange1: function(e) {//下拉框
+    let type=e.currentTarget.dataset.type//1线索搜索 2意向占比 3渠道分析 4渠道对比
+    let value=e.detail.value
+    let cloeList=this.data.cloeList1
+    let queryPeriod=value
+    const choicename =cloeList[value].name
+  const month = cloeList[value].month
+  const year = cloeList[value].year
+  this.setData({
+    indexSel: e.detail.value,
+    queryPeriod:queryPeriod,
+    choicename1:choicename,
+    month1:month,
+    year1:year
+  })
+//线索数据下拉查询
+    this.getcustomerStatsLead()
+    this.getcustomerStatsIncome()
+  },
   bindPickerChange: function(e) {//下拉框
     let type=e.currentTarget.dataset.type//1线索搜索 2意向占比 3渠道分析 4渠道对比
     let value=e.detail.value
@@ -632,10 +675,7 @@ initChart() {
     month:month,
     year:year
   })
-  if(type==1){//线索数据下拉查询
-    this.getcustomerStatsLead()
-    this.getcustomerStatsIncome()
-  }else if(type==2){//2意向占比下拉查询
+ if(type==2){//2意向占比下拉查询
     this.getCustomerStatsInterest()
   }else if(type==3){//渠道分析下拉查询
   this.getStoreDay()
@@ -647,16 +687,19 @@ initChart() {
     let left=this
     let data={
     }
-    if(left.data.month==-1){
+    if(left.data.month1==-1){
       data.queryPeriod=0
     }
-    if(left.data.month==-2){
+    if(left.data.month1==-2){
       data.queryPeriod=1
     }
-    if(left.data.month!=-2&&left.data.month!=-1){
+    if(left.data.month1==-3){
+      data.queryPeriod=2
+    }
+    if(left.data.month1!=-2&&left.data.month1!=-1&&left.data.month1!=-3){
       data.queryPeriod=1
-      data.month=left.data.month
-      data.year=left.data.year
+      data.month=left.data.month1
+      data.year=left.data.year1
     }
       if(left.data.source){
        data.source=left.data.source
@@ -672,8 +715,13 @@ initChart() {
           {
             value:res.data.data.contractAmount,
             name:'合同金收入',
-            itemStyle: {color: '#65FF9F'}
-          }
+            itemStyle: {color: '#62D6BA'}
+          },
+          {
+            value:res.data.data.otherAmount,
+            name:'其他',
+            itemStyle: {color: '#F96A75'}
+          },
         ]
           left.setData({
             customerStatsIncome:data
@@ -943,7 +991,7 @@ initChart() {
     if(left.data.month==-2){
       data.queryPeriod=1
     }
-    if(left.data.month!=-2&&left.data.month!=-1){
+    if(left.data.month!=-2&&left.data.month!=-1&&left.data.month!=-3){
       data.queryPeriod=1
       data.month=left.data.month
       data.year=left.data.year
@@ -993,7 +1041,7 @@ initChart() {
     if(left.data.month==-2){
       data.queryPeriod=1
     }
-    if(left.data.month!=-2&&left.data.month!=-1){
+    if(left.data.month!=-2&&left.data.month!=-1&&left.data.month!=-3){
       data.queryPeriod=1
       data.month=left.data.month
       data.year=left.data.year

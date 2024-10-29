@@ -120,4 +120,10 @@ Page({
           }
     })
   },
+  popUpShow(e){//查看客户备注
+    const customerId = e.currentTarget.dataset.customerid
+    wx.navigateTo({
+      url: '/pages/newGuestCapital/clientDetails/clientDetails?customerId='+customerId,
+    })
+  },
 })

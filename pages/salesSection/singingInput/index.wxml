@@ -1,5 +1,5 @@
-<navigation background="{{ '#fff' }}" title="签约管理" isSowArrow="{{ true }}"></navigation>
-<view class="main" style="margin-top: {{navbarHeight}}px;">
+<!-- <navigation background="{{ '#fff' }}" title="签约管理" isSowArrow="{{ true }}"></navigation> -->
+<view class="main">
     <form bindsubmit="formSubmit">
         <!-- <icon class="icon-box-img" type="success" size="93"></icon> -->
         <view class="form_group">
@@ -41,8 +41,17 @@
                     </view>
                 </view>
 
-                <input name="paymentAmount" bindinput="inputPrice" value="{{ detail.paymentAmount || paymentAmount }}"
+                <input name="paymentAmount" bindinput="inputPrice" value="{{ detail.paymentAmount }}"
                     style="width: 120rpx" placeholder="请输入" />
+            </view>
+        </view>
+        <view class="spice"> </view>
+        <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">其他费用</view>
+            </view>
+            <view class="form_input">
+                <input name="otherAmount" placeholder="请输入" bindinput="inputPrice1"  value="{{ detail.otherAmount }}" />
             </view>
         </view>
         <view class="spice"> </view>

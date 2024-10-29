@@ -81,6 +81,16 @@
         <view class="form_group">
             <view class="form_con">
                 <span class="icon">*</span>
+                <view class="form_label">其他收费</view>
+            </view>
+            <view class="form_input">
+                <input name="otherAmount" value="{{  otherAmount }}" 
+                    placeholder="请输入" />
+            </view>
+        </view>
+        <view class="form_group">
+            <view class="form_con">
+                <span class="icon">*</span>
                 <view class="form_label">入住房号</view>
             </view>
             <view class="form_input">

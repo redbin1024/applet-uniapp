@@ -274,9 +274,9 @@ Page({
     ec1: {
       onInit: combo1,
     },
-    month:-1,
+    month:-3,
     year:'',
-    choicename: "本月",
+    choicename: "当天",
     cluEpullDownShow: false,
     bgColor: "",
     queryPeriod: 0,
@@ -360,7 +360,7 @@ Page({
     pageSize: 10,
     pageNum: 1,
     orderByType: 1, // 1=时间降序；2=时间升序；
-    choiceIndex: -1,
+    choiceIndex: -3,
   },
 
   // "usingComponents": {
@@ -373,6 +373,10 @@ Page({
     // this.getPageList();
      // 初始化日期选项，推移六个月的日期
      const dateOptions = [
+      {
+        month:-3,
+        name:'当天',
+      },
       {
         month:-1,
         name:'本月',
@@ -464,7 +468,7 @@ Page({
     this.getleadStats();
     this.setData({
       cluEpullDownShow: !this.data.cluEpullDownShow,
-      choiceIndex: -1,
+      choiceIndex: -3,
     });
   },
   getleadStats() {
@@ -472,13 +476,16 @@ Page({
     let left = this;
     console.log(this.data.month);
     let data = {};
+    if (left.data.month == -3) {
+      data.queryPeriod = 2;
+    }
     if (left.data.month == -1) {
       data.queryPeriod = 0;
     }
     if (left.data.month == -2) {
       data.queryPeriod = 1;
     }
-    if (left.data.month != -2 && left.data.month != -1) {
+    if (left.data.month != -2 && left.data.month != -1&& left.data.month != -3) {
       data.queryPeriod = 1;
       data.month = left.data.month;
       data.year=left.data.year
@@ -667,7 +674,7 @@ Page({
   cluEpullDown() {
     this.setData({
       cluEpullDownShow: !this.data.cluEpullDownShow,
-      choicename: "本月",
+      choicename: "当天",
     });
   },
   getMyStats(isLab) {
