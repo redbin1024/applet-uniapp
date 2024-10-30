@@ -317,6 +317,11 @@ Page({
   this.setData({
     showIndex:null
   })
+  wx.setPageStyle({
+    style: {
+      overflow: 'auto'
+    }
+  })
   },
   /**
    * 生命周期函数--监听页面初次渲染完成
@@ -386,6 +391,11 @@ Page({
     this.getList()
     this.setData({
       showIndex:null
+    })
+    wx.setPageStyle({
+      style: {
+        overflow: 'auto'
+      }
     })
   }
 })

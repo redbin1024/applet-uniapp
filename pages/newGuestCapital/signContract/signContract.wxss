@@ -205,13 +205,17 @@
 .info-right{
   position: fixed;
   z-index: 999;
-  width: 90%;
+  width: 80%;
   height: 100%;
   right: 0;
   top: 0;
   background-color: white;
   border-top-left-radius: 10rpx;
-  border-bottom-left-radius: 10rpx;
+	border-bottom-left-radius: 10rpx;
+	overflow-y: auto;
+}
+.black{
+	height: 140rpx;
 }
 /* 自定义内容（根据自己需求更改,可删除） */
 button{

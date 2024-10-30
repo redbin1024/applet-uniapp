@@ -67,6 +67,7 @@
 		</view> -->
 		<view  class="lists">
 		 <view class="list" wx:for="{{myPageList}}" wx:key="index">
+			<view bindtap="log" data-id="{{item.id}}">
 			 <view class="listTitle">
 				 <view>
 					<text>{{item.customerName}}</text>
@@ -117,6 +118,7 @@
 				<view>
 					{{item.serviceStartDate}}
 				</view>
+			</view>
 			</view>
 			<view class="fgx">
 			</view>
@@ -206,6 +208,8 @@
 				{{item.name}}
 			</view>
 		</view>
+	</view>
+	<view class="black">
 	</view>
   <view class="row-btn fixed">
     <view class="left-btn" bindtap="closePopup">清空选择</view>

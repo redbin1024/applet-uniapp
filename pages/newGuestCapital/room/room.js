@@ -189,6 +189,7 @@ let datess=this.getOccupationStyless(lastMonth,lastMonths)
     this.setData({
       date3: e.detail.value,
     });
+    console.log(e.detail.value);
     this.checkinStatus()
   },
 
@@ -470,17 +471,20 @@ this.setData({
     let date=this.data.date3
     let year=date.substring(0,4)
     let months=Number(date.substring(5,8)) 
-      let dates= `${year}-${months +1}`;
+      
       if(month==12){
+        let dates= `${years+1}-${1}`;
         this.setData({
           year:years+1,
-          month:1
+          month:1,
+          date3:dates
         })
         this.checkinStatus()
       }else{
+        let dates= `${years}-${month +1}`;
         this.setData({
           month:month +1,
-          date3:'请选择时间'
+          date3:dates
         })
         this.checkinStatus()
       }
@@ -492,17 +496,19 @@ this.setData({
     let years=Number(this.data.year) 
     let year=date.substring(0,4)
     let months=Number(date.substring(5,8)) 
-      let dates= `${year}-${months -1}`;
       if(month==0){
+      let dates= `${years-1}-${12}`;
         this.setData({
           year:years-1,
-          month:12
+          month:12,
+          date3:dates
         })
         this.checkinStatus()
       }else{
+        let dates= `${years}-${month}`;
         this.setData({
           month:month,
-          date3:'请选择时间'
+          date3:dates
           // date3:dates,
           // currentDate:dates
         })
