@@ -674,7 +674,7 @@ Page({
   cluEpullDown() {
     this.setData({
       cluEpullDownShow: !this.data.cluEpullDownShow,
-      choicename: "当天",
+      // choicename: "本月",
     });
   },
   getMyStats(isLab) {
