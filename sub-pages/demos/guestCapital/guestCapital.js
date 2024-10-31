@@ -590,7 +590,7 @@ wx.navigateTo({
               dispatched.push(item.dispatched)
               arrived.push(item.arrived)
               completed.push(item.completed)
-              transactionAmount.push(item.transactionAmount)
+              transactionAmount.push(item.transactionAmount/10000)
             })
             left.setData({
               titleLists:titleList,
@@ -638,7 +638,7 @@ wx.navigateTo({
               dispatched.push(item.dispatched)
               arrived.push(item.arrived)
               completed.push(item.completed)
-              transactionAmount.push(item.transactionAmount)
+              transactionAmount.push(item.transactionAmount/10000)
             })
             left.setData({
               titleList:titleList,
@@ -744,7 +744,7 @@ wx.navigateTo({
           },
           {
             type: 'value',
-            name: '单位:元',
+            name: '单位:万/元',
             axisLabel: {
               formatter: '{value}',
               interval:0,//这个参数：0代表下面的所有文本都显示，1就是隔一个显示。。。
@@ -862,7 +862,7 @@ wx.navigateTo({
           },
           {
             type: 'value',
-            name: '单位:元',
+            name: '单位:万/元',
             axisLabel: {
               formatter: '{value}',
               interval:0,//这个参数：0代表下面的所有文本都显示，1就是隔一个显示。。。
