@@ -308,11 +308,11 @@ Page({
       packageId:'',
     })
     this.getList()
-    wx.setPageStyle({
-      style: {
-        overflow: 'auto'
-      }
-    })
+    // wx.setPageStyle({
+    //   style: {
+    //     overflow: 'auto'
+    //   }
+    // })
   },
   closePopup1(){
   this.setData({
