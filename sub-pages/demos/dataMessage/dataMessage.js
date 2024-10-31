@@ -13,8 +13,8 @@ Page({
     choicename:'本月',
     month:'-1',
     year:'',
-    choicename1:'当天',
-    month1:'-3',
+    choicename1:'本月',
+    month1:'-1',
     year1:'',
     followerId:'',//来源
     sourceList:[],
@@ -101,12 +101,12 @@ Page({
     this.echartsComponnets7 = this.selectComponent('#mychart-dom-bars8');
     const dateOptions1 = [
       {
-        month:-3,
-        name:'当天',
-      },
-      {
         month:-1,
         name:'本月',
+      },
+      {
+        month:-3,
+        name:'当天',
       },
     ];
     const dateOptions = [

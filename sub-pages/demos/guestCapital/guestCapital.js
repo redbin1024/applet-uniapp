@@ -35,8 +35,8 @@ Page({
     },
     rool:false,
     principal:'',
-    choicename:'当天',
-    month:-3,
+    choicename:'本月',
+    month:-1,
     year:'',
     choicename1:'本月',
     month1:-1,
@@ -73,6 +73,7 @@ Page({
     },
   ],
   cloeList:[],
+  cloeList1:[],
     popUpShow:false,
     bgColor:'',
     currentIndex:0,
@@ -108,11 +109,17 @@ Page({
     this.getmyStats()
     this.tagGroup()
     // 初始化日期选项，推移六个月的日期
-    const dateOptions = [
+    const dateOptions1 = [
+      {
+        month:-1,
+        name:'本月',
+      },
       {
         month:-3,
         name:'当天',
       },
+    ];
+    const dateOptions = [
       {
         month:-1,
         name:'本月',
@@ -130,12 +137,18 @@ Page({
         month:month
       }
       dateOptions.push(times);
+      dateOptions1.push(times)
     }
     dateOptions.push( {
       month:-2,
       name:'历史',
     },);
-    this.setData({ cloeList:dateOptions });
+    dateOptions1.push( {
+      month:-2,
+      name:'历史',
+    },);
+    this.setData({ cloeList:dateOptions ,
+      cloeList1:dateOptions1 });
   },
 
   /**
@@ -438,7 +451,7 @@ data.timeCycle=left.data.timeCycle
     },
     bindPickerChange3: function(e) {
       let value=e.detail.value
-      let cloeList=this.data.cloeList
+      let cloeList=this.data.cloeList1
       let queryPeriod=value
       const choicename =cloeList[value].name
     const month = cloeList[value].month

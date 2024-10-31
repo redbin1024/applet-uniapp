@@ -166,7 +166,7 @@
 	width: 7%;
 }
 .headInput2{
-	width: 75%;
+	width: 70%;
 }
 .headInput{
 	display: flex;
@@ -175,7 +175,7 @@
 	border: 1rpx solid #3D6BFE;
 	border-radius: 42rpx;
 	padding: 14rpx 32rpx;
-	width: 75%;
+	width: 70%;
 }
 .headInputBtn{
 	padding: 6rpx 20rpx;

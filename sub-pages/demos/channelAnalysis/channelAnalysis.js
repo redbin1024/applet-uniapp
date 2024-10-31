@@ -11,10 +11,10 @@ Page({
     indexSel:0,
     queryPeriod:0,
     choicename:'本月',
-    choicename1:'当天',
+    choicename1:'本月',
     month:'-1',
     year:'',
-    month1:'-3',
+    month1:'-1',
     year1:'',
     source:'美团',//来源
     sourceList:[],
@@ -108,12 +108,12 @@ Page({
     // this.getCustomerSourceList()
     const dateOptions1 = [
       {
-        month:-3,
-        name:'当天',
-      },
-      {
         month:-1,
         name:'本月',
+      },
+      {
+        month:-3,
+        name:'当天',
       },
     ];
     const dateOptions = [

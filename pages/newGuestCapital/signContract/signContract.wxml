@@ -123,12 +123,12 @@
 			<view class="fgx">
 			</view>
 			<view class="list3">
-				<view class="list3_1" bindtap="phoneCall" data-tel="{{item.salesTel}}">
+				<!-- <view class="list3_1" bindtap="phoneCall" data-tel="{{item.salesTel}}">
 					<image src="http://cdn.xiaodingdang1.com/2024/09/05/2d9b7ed86f7c4972ad38e60ca9f29de9.png" mode="" style="width: 24rpx;height: 24rpx;"/>
 					<view class="list3_3">
 						联系销售
 					</view>
-				</view>
+				</view> -->
 				<view class="list3_2" bindtap="log" data-id="{{item.id}}">
 					<image src="http://cdn.xiaodingdang1.com/2024/09/05/0671aee3d873476baece6c1dbcb7096e.png" mode="" style="width: 24rpx;height: 28rpx;"/>
 					<view class="list3_3">

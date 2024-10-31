@@ -274,9 +274,9 @@ Page({
     ec1: {
       onInit: combo1,
     },
-    month:-3,
+    month:-1,
     year:'',
-    choicename: "当天",
+    choicename: "本月",
     cluEpullDownShow: false,
     bgColor: "",
     queryPeriod: 0,
@@ -374,12 +374,12 @@ Page({
      // 初始化日期选项，推移六个月的日期
      const dateOptions = [
       {
-        month:-3,
-        name:'当天',
-      },
-      {
         month:-1,
         name:'本月',
+      },
+      {
+        month:-3,
+        name:'当天',
       },
     ];
     for (let i = 5; i >= 0; i--) {
