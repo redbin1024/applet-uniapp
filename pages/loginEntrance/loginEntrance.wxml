@@ -28,7 +28,7 @@
 			<image src="http://cdn.xiaodingdang1.com/2024/10/19/44787c07323848fd884e2999ed59fb73.png" mode="" style="width:164rpx;height: 164rpx;"/>
 			</view>
 		</view>
-		<view class="next" bindtap="channelAnalysis">
+		<!-- <view class="next" bindtap="channelAnalysis">
 			<view class="next1">
 				<view class="next1_1">
 					员工端体验入口
@@ -37,7 +37,7 @@
 			<view>
 				<image src="http://cdn.xiaodingdang1.com/2024/10/19/a8b86a0c2e0144faa88604b277ec48d5.png" mode="" style="width:164rpx;height: 164rpx;"/>
 			</view>
-		</view>
+		</view> -->
 		<view class="blank">
 		</view>
 		</view>
