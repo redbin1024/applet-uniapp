@@ -1,3 +1,4 @@
+<wxs src="../../../wxs/filter.wxs" module="filter"></wxs>
 <navigation background="{{bgColor}}" color="{{wzColor}}" title='客资跟踪' isSowArrow="{{true}}"></navigation>
 <view style="{{rool?'position: fixed;width: 100%;':''}}">
 <scroll-view class="main" scroll-y style="height:{{windowHeight}}px">
@@ -258,7 +259,7 @@
 				<view class="list1_1">
 					<view class="list1_5">
 						<view class="list1_2">{{item.name}}</view>
-						<view class="list1_3">{{item.tel}}</view>
+						<view class="list1_3">{{filter.toHide(item.tel)}}</view>
 					</view>
 					<view class="{{item.intentLeve=='高意向'?'list1_4':item.intentLeve=='中意向'?'list1_8':item.intentLeve=='低意向'?'list1_9':''}}">
 						{{item.intentLeve}}

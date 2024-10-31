@@ -59,12 +59,9 @@ Page({
     pageSize:10,
     pageNum:1,
     types:'',
-    tabIndex:-1,
+    tabIndex:0,
     tabList:[
-      {
-        name:'全部',
-        index:-1
-      },
+     
       {
         name:'已交定金',
         index:0
@@ -72,6 +69,10 @@ Page({
       {
         name:'已交合同金',
         index:1
+      },
+      {
+        name:'全部',
+        index:-1
       },
     ]
   },

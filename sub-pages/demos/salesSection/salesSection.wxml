@@ -1,3 +1,4 @@
+<wxs src="../../../wxs/filter.wxs" module="filter"></wxs>
 <navigation background="{{bgColor}}"  color="{{wzColor}}" title='客资跟踪' isSowArrow="{{true}}"></navigation>
 <view class="main">
     <view class="mains">
@@ -249,7 +250,7 @@
                                         {{item.name}}
                                     </view>
                                     <view>
-                                        {{item.tel}}
+                                        {{filter.toHide(item.tel)}}
                                     </view>
                                 </view>
                             </view>
