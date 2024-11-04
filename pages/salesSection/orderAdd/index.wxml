@@ -48,10 +48,26 @@
                 <view class="form_label">到店情况</view>
             </view>
             <view class="form_input">
-                <picker bindchange="bindPickerChange1" range="{{ sourceList }}" range-key="{{ 'source' }}"
-                    mode="selector" mode:value="{{indexSel2}}"  range-key="name">
+                <picker bindchange="bindPickerChange2" range="{{ isArrivedList }}" range-key="{{ 'isArrivedAtStore' }}"
+                    mode="selector" mode:value="{{indexSel3}}"  range-key="name">
                     <view class="picker">
-                        {{ source || "选择线索来源" }}
+                        {{ isArrivedAtStoreName || "选择到店情况" }}
+                        <image class="right-icon"
+                            src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
+                    </view>
+                </picker>
+            </view>
+        </view>
+        <view class="form_group" wx:if="{{isArrivedAtStoreName=='是'}}">
+            <view class="form_con">
+                <span class="icon">*</span>
+                <view class="form_label">到店次数</view>
+            </view>
+            <view class="form_input">
+                <picker bindchange="bindPickerChange3" range="{{ NumberList }}" range-key="{{ 'arrivedAtStoreNumber' }}"
+                    mode="selector" mode:value="{{indexSel4}}"  range-key="name">
+                    <view class="picker">
+                        {{ arrivedAtStoreNumber || "选择到店次数" }}
                         <image class="right-icon"
                             src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
                     </view>
@@ -67,7 +83,7 @@
                 <picker bindchange="bindPickerChange" range="{{ pageList }}" range-key="{{ 'packageName' }}"
                     mode="selector">
                     <view class="picker">
-                        {{ pageList[mealId].packageName || "选择套餐" }}
+                        {{ packageName || "选择套餐" }}
                         <image class="right-icon"
                             src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
                     </view>
@@ -80,7 +96,7 @@
                 <view class="form_label">套餐价格</view>
             </view>
             <view class="form_input">
-                <input name="price" placeholder="选择套餐后，价格带过来" disabled value="{{pageList[mealId].packagePrice}}" />
+                <input name="price" placeholder="选择套餐后，价格带过来" disabled value="{{packagePrice}}" />
             </view>
         </view>
         <view class="form_group">
@@ -91,10 +107,10 @@
             <view class="form_input" style="background: transparent;">
                 <radio-group name="actualPaymentType">
                     <label>
-                        <radio value="0" />定金
+                        <radio value="0" checked="{{actualPaymentType}}" />定金
                     </label>
                     <label>
-                        <radio value="1" />合同金
+                        <radio value="1" checked="{{actualPaymentType}}"/>合同金
                     </label>
                 </radio-group>
             </view>
@@ -128,7 +144,7 @@
                 <picker bindchange="bindSuiteChange" mode="selector" value="{{suiteIndex }}"
                     range-key="{{ 'roomNumber' }}" mode="selector" range="{{ suitesList }}">
                     <view class="picker">
-                        {{ suitesList[suiteIndex].roomNumber || "请选择" }}
+                        {{roomNumber || "请选择" }}
                         <image class="right-icon"
                             src="http://cdn.xiaodingdang1.com/2024/09/04/3969c8df6655434ca8abbd5d5ebcdac1.png" />
                     </view>

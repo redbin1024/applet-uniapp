@@ -6,12 +6,41 @@ Page({
    * 页面的初始数据
    */
   data: {
+    roomNumber:'',
+    packageName:'',
     source:'',
     indexSel2:0,
+    indexSel3:0,
+    isArrivedAtStore:'',
+    isArrivedAtStoreName:'',
+    indexSel4:0,
+    arrivedAtStoreNumber:'',
+    NumberList:[
+      {
+        name:'一次到店'
+      },
+      {
+        name:'二次到店'
+      },
+      {
+        name:'三次到店'
+      },
+      {
+        name:'四次到店'
+      },
+      {
+        name:'五次到店'
+      },
+    ],
     isArrivedList:[
       {
-
-      }
+        name:'是',
+        check:'true'
+      },
+      {
+        name:'否',
+        check:'false'
+      },
     ],
     sourceList:[
       {
@@ -45,9 +74,34 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    this.setData({
-      item:JSON.parse(options.item)
-    })
+    if(options.item){
+      let item=JSON.parse(options.item)
+      console.log(item);
+      this.setData({
+        name:item.customerName,
+        tel:item.tel,
+        wechat:item.wechat,
+        source:item.source,
+        isArrivedAtStore:item.isArrivedAtStore,
+        isArrivedAtStoreName:item.isArrivedAtStore?'是':'否',
+        arrivedAtStoreNumber:item.arrivedAtStoreNumber,
+        momBirthday:item.momBirthday,
+        dueDate:item.dueDate,
+        contractSignDate:item.contractSignDate,
+        serviceEndDate:item.serviceEndDate,
+        serviceStartDate:item.serviceStartDate,
+        otherAmount:item.otherAmount,
+        paymentAmount:item.paymentAmount,
+        actualPaymentType:item.actualPaymentType,
+        serviceEndDate:item.serviceEndDate,
+        contractNotes:item.contractNotes,
+        packageName:item.packageName,
+        packagePrice:item.packagePrice,
+        contractNotes:item.contractNotes,
+        contractNotes:item.contractNotes
+      })
+    }
+
   },
 
   /**
@@ -142,6 +196,7 @@ Page({
   bindSuiteChange(e) {
     this.setData({
       suiteIndex: e.detail.value,
+      roomNumber:this.data.suitesList[e.detail.value].roomNumber
     });
   },
   formSubmit(e) {
@@ -154,7 +209,10 @@ Page({
       roomId: this.data.suiteIndex
         ? this.data.suitesList[this.data.suiteIndex].roomId
         : "",
-        followerId:wx.getStorageSync('userId')
+        followerId:wx.getStorageSync('userId'),
+        source:this.data.source,
+        isArrivedAtStore:this.data.isArrivedAtStore,
+        arrivedAtStoreNumber:this.data.arrivedAtStoreNumber
     };
     delete param.price;
     // return;
@@ -183,6 +241,8 @@ Page({
     this.setData({
       mealId: e.detail.value,
       suiteIndex: "",
+      packageName:this.data.pageList[e.detail.value].packageName,
+      packagePrice:this.data.pageList[e.detail.value].packagePrice,
     });
     console.log(e, "eeee");
     this.getSuitesList();
@@ -229,6 +289,21 @@ Page({
     this.setData({
       indexSel2:value,
       source:this.data.sourceList[value].name
+    })
+  },
+  bindPickerChange2(e){
+    let value=e.detail.value
+    this.setData({
+      indexSel3:value,
+      isArrivedAtStore:this.data.isArrivedList[value].check,
+      isArrivedAtStoreName:this.data.isArrivedList[value].name,
+    })
+  },
+  bindPickerChange3(e){
+    let value=e.detail.value
+    this.setData({
+      indexSel4:value,
+      arrivedAtStoreNumber:this.data.NumberList[value].name
     })
   }
 });

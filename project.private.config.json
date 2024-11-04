@@ -2394,6 +2394,13 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/salesSection/orderManage/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }
