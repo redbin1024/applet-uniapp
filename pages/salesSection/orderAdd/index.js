@@ -6,12 +6,31 @@ Page({
    * 页面的初始数据
    */
   data: {
+    source:'',
+    indexSel2:0,
+    isArrivedList:[
+      {
+
+      }
+    ],
+    sourceList:[
+      {
+        name:'抖音'
+      },
+      {
+        name:'美团'
+      },
+      {
+        name:'小红书'
+      }
+    ],
     capsuleTop: "",
     capsuleHeight: "",
     navbarHeight: "",
     serviceStartDate: "",
     serviceEndDate: "",
     momBirthday: "",
+    dueDate:"",
     pageList: [],
     suiteIndex: "",
     mealId: "",
@@ -19,12 +38,17 @@ Page({
     roomId: "",
     paymentAmount: "",
     contractSignDate: "",
+    item:''
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
-  onLoad(options) {},
+  onLoad(options) {
+    this.setData({
+      item:JSON.parse(options.item)
+    })
+  },
 
   /**
    * 生命周期函数--监听页面初次渲染完成
@@ -103,6 +127,11 @@ Page({
   bindPickerMomChange(e) {
     this.setData({
       momBirthday: e.detail.value,
+    });
+  },
+  bindPickerMomChange1(e){
+    this.setData({
+      dueDate: e.detail.value,
     });
   },
   bindSingChange(e) {
@@ -195,4 +224,11 @@ Page({
       }
     });
   },
+  bindPickerChange1(e){
+    let value=e.detail.value
+    this.setData({
+      indexSel2:value,
+      source:this.data.sourceList[value].name
+    })
+  }
 });

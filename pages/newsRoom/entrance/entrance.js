@@ -95,6 +95,12 @@ Page({
     wx.navigateTo({
       url: '/pages/newLogin/employeeManagement/employeeManagement',
     })
+  },
+  channel(){
+    //渠道录入
+    wx.navigateTo({
+      url: '/pages/newsRoom/channel/channel',
+    })
   }
   
 })

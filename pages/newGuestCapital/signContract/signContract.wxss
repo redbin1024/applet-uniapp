@@ -119,6 +119,7 @@
 }
 .list3_3{
 	margin-left: 10rpx;
+	color: #3F6FFF;
 }
 
 /* 页面的 wxss 文件 */

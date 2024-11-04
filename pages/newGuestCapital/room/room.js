@@ -196,11 +196,14 @@ let datess=this.getOccupationStyless(lastMonth,lastMonths)
   room(e) {
     //信息
     let roomXX = e.currentTarget.dataset.item
-    console.log(roomXX);
-    this.setData({
-      popUpShow: !this.data.popUpShow,
-      roomXX:roomXX
-    });
+    // console.log(roomXX);
+    // this.setData({
+    //   popUpShow: !this.data.popUpShow,
+    //   roomXX:roomXX
+    // });
+    wx.navigateTo({
+      url: '/pages/newGuestCapital/roomDetails/roomDetails',
+    })
   },
   choice(e) {
     let dateType = e.currentTarget.dataset.datetype

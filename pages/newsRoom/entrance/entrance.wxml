@@ -36,7 +36,7 @@
 				</view>
 			</view>
 			<view>
-				<image src="http://cdn.xiaodingdang1.com/2024/10/19/44787c07323848fd884e2999ed59fb73.png" mode="" style="width:164rpx;height: 164rpx;"/>
+				<image src="http://cdn.xiaodingdang1.com/2024/10/19/a8b86a0c2e0144faa88604b277ec48d5.png" mode="" style="width:164rpx;height: 164rpx;"/>
 			</view>
 		</view>
 		<view class="next" bindtap="dataMessage">
@@ -49,7 +49,20 @@
 				</view>
 			</view>
 			<view>
-				<image src="http://cdn.xiaodingdang1.com/2024/10/19/a8b86a0c2e0144faa88604b277ec48d5.png" mode="" style="width:164rpx;height: 164rpx;"/>
+				<image src="http://cdn.xiaodingdang1.com/2024/11/04/4c4ca9def66546fd94e5cbd03193588c.png" mode="" style="width:164rpx;height: 164rpx;"/>
+			</view>
+		</view>
+		<view class="next" bindtap="channel">
+			<view class="next1">
+				<view class="next1_1">
+					渠道录入
+				</view>
+				<view class="next1_2">
+					自定义创建渠道来源
+				</view>
+			</view>
+			<view>
+				<image src="http://cdn.xiaodingdang1.com/2024/10/19/44787c07323848fd884e2999ed59fb73.png" mode="" style="width:164rpx;height: 164rpx;"/>
 			</view>
 		</view>
 		<view class="blank">

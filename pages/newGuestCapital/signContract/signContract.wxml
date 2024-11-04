@@ -130,9 +130,15 @@
 					</view>
 				</view> -->
 				<view class="list3_2" bindtap="log" data-id="{{item.id}}">
-					<image src="http://cdn.xiaodingdang1.com/2024/09/05/0671aee3d873476baece6c1dbcb7096e.png" mode="" style="width: 24rpx;height: 28rpx;"/>
+					<image src="http://cdn.xiaodingdang1.com/2024/11/04/209b4c62e04b41a4bdb291af76b2eeb6.png" mode="" style="width: 24rpx;height: 28rpx;"/>
 					<view class="list3_3">
 						查看
+					</view>
+				</view>
+						<view class="list3_1" bindtap="cancel" data-tel="{{item.salesTel}}">
+					<image src="http://cdn.xiaodingdang1.com/2024/11/04/6b68c4e0cd774958a5a7b01fd6329a5d.png" mode="" style="width: 24rpx;height: 24rpx;"/>
+					<view class="list3_3">
+						取消订单
 					</view>
 				</view>
 			</view>

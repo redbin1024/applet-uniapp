@@ -203,4 +203,11 @@ Page({
    * 用户点击右上角分享
    */
   onShareAppMessage() {},
+  amend(e){
+    //修改
+    let item=e.currentTarget.dataset.item
+    wx.navigateTo({
+      url: '/pages/salesSection/orderAdd/index?item='+JSON.stringify(item),
+    })
+  }
 });

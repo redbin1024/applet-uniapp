@@ -1,0 +1,48 @@
+<view class="main">
+	<view class="list" wx:for="{{list}}" wx:key="index">
+		<view>
+		<text class="title">渠道名称：</text><text>美团</text>
+		</view>
+		<view class="btn">
+			<view class="btn1" bindtap="update">
+				修改
+			</view>
+			<view class="btn2" bindtap="remove">
+				删除
+			</view>
+		</view>
+	</view>
+</view>
+<view class="black">
+</view>
+<view class="bootBtn">
+<view  class="bootBtn1" bindtap="addEmployee" >
+	新增
+</view>
+</view>
+<!-- 中间弹窗 -->
+<view class="popup-box" wx:if="{{showIndexs=='1'}}" bindtap="closePopup1"></view> 
+<view class="info-center" style="top:{{height*0.3}}px;height:{{height*0.4}}px;"
+wx:if="{{showIndexs=='1'}}">
+  <view class="row-info1">
+    <view class="row-info">
+      <view class="row-info2">
+        <text class="line left-line"></text>
+        <text>新增</text>
+        <text class="line right-line"></text>
+      </view>
+			<view class="lineInput">
+				<view class="lineInput1">
+					 <text style="color: #FF0000;">*</text>渠道名称
+				</view>
+				<view class="lineInput2">
+					<input type="text" value="{{oldPassword}}" placeholder="请输入渠道名称"  bindinput='bindInput2' data-name="oldPassword"/>
+				</view>
+			</view>
+    </view>
+    <view class="row-btn">
+      <view class="right-btn" bindtap="resetPassword">确认</view>
+      <view class="left-btn" bindtap="closePopup">取消</view>
+    </view>
+  </view>
+</view>

@@ -190,7 +190,10 @@
     "pages/newRoom/updatesetMeal/updatesetMeal",
     "pages/newsRoom/index/index",
     "pages/newsRoom/entrance/entrance",
-    "pages/loginEntrance/loginEntrance"
+    "pages/loginEntrance/loginEntrance",
+    "pages/newsRoom/channel/channel",
+    "pages/newsRoom/entranceIndex/entranceIndex",
+    "pages/newGuestCapital/roomDetails/roomDetails"
   ],
   "subPackages": [
     {

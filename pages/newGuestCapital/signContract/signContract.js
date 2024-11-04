@@ -398,5 +398,25 @@ Page({
         overflow: 'auto'
       }
     })
+  },
+  cancel(){//取消
+    wx.showModal({
+      title: '提示',
+      content: '确定取消订单吗?',
+      success: function (res) {
+        if (res.confirm) {
+          console.log('用户点击确定');
+          // 用户点击确定后的逻辑处理
+        } else if (res.cancel) {
+          console.log('用户点击取消');
+          // 用户点击取消后的逻辑处理
+        }
+      },
+      fail: function (err) {
+        console.error('弹窗失败', err);
+        // 弹窗失败的错误处理
+      }
+    });
+    
   }
 })
