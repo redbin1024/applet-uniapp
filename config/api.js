@@ -233,5 +233,7 @@ module.exports = {
     sourceDar: baseUrl + "mp/customer_stats/source_bar", //每个渠道的客户统计 
     customerSourceList: baseUrl + "mp/customer_track/customer_source_list", //查询客户来源列表 
     salesBar: baseUrl + "mp/customer_stats/sales_bar", //查询每个销售员的客户统计 
+
+    updateOrder: baseUrl + "mp/customer_track/updateOrder", //订单修改-销售端 
 };
 

@@ -7,7 +7,7 @@
                 <view class="form_label">客户姓名</view>
             </view>
             <view class="form_input">
-                <input name="name" value="{{name}}" placeholder="请输入客户姓名" />
+                <input name="name" disabled="{{disabledShow}}" value="{{name}}" placeholder="请输入客户姓名" />
             </view>
 
         </view>
@@ -18,7 +18,7 @@
             </view>
             <view class="input_list">
                 <view class="form_input">
-                    <input class="weui-input" name="tel" value="{{tel}}" placeholder="请输入手机号" />
+                    <input class="weui-input" disabled="{{disabledShow}}" name="tel" value="{{tel}}" placeholder="请输入手机号" />
                 </view>
                 <span>或</span>
                 <view class="form_input ">
@@ -96,7 +96,7 @@
                 <view class="form_label">套餐价格</view>
             </view>
             <view class="form_input">
-                <input name="price" placeholder="选择套餐后，价格带过来" disabled value="{{packagePrice}}" />
+                <input name="price" placeholder="套餐价格" disabled value="{{packagePrice}}" />
             </view>
         </view>
         <view class="form_group">
@@ -107,10 +107,10 @@
             <view class="form_input" style="background: transparent;">
                 <radio-group name="actualPaymentType">
                     <label>
-                        <radio value="0" checked="{{actualPaymentType}}" />定金
+                        <radio value="0" checked="{{actualPaymentType==0?true:false}}" />定金
                     </label>
                     <label>
-                        <radio value="1" checked="{{actualPaymentType}}"/>合同金
+                        <radio value="1" checked="{{actualPaymentType==1?true:false}}"/>合同金
                     </label>
                 </radio-group>
             </view>

@@ -67,7 +67,11 @@ Page({
     roomId: "",
     paymentAmount: "",
     contractSignDate: "",
-    item:''
+    item:'',
+    suitesId:'',
+    typeIf:'',
+    updateId:'',
+    disabledShow:false
   },
 
   /**
@@ -96,10 +100,15 @@ Page({
         serviceEndDate:item.serviceEndDate,
         contractNotes:item.contractNotes,
         packageName:item.packageName,
-        packagePrice:item.packagePrice,
-        contractNotes:item.contractNotes,
-        contractNotes:item.contractNotes
+        packagePrice:item.mealPrice,
+        suitesId:item.suiteId,
+        roomNumber:item.roomNumber,
+        typeIf:options.typeIf,
+        updateId:item.id,
+        roomId:item.roomId,
+        disabledShow:true
       })
+      this.getSuitesList();
     }
 
   },
@@ -196,7 +205,8 @@ Page({
   bindSuiteChange(e) {
     this.setData({
       suiteIndex: e.detail.value,
-      roomNumber:this.data.suitesList[e.detail.value].roomNumber
+      roomNumber:this.data.suitesList[e.detail.value].roomNumber,
+      roomId:this.data.suitesList[e.detail.value].roomId
     });
   },
   formSubmit(e) {
@@ -207,7 +217,7 @@ Page({
         ? this.data.pageList[this.data.mealId].packageId
         : "",
       roomId: this.data.suiteIndex
-        ? this.data.suitesList[this.data.suiteIndex].roomId
+        ? this.data.roomId
         : "",
         followerId:wx.getStorageSync('userId'),
         source:this.data.source,
@@ -216,7 +226,10 @@ Page({
     };
     delete param.price;
     // return;
-    axios.post(api.orderEntry, param).then((res) => {
+    if(this.data.typeIf==1){
+      param.id=this.data.updateId
+    }
+    axios.post(this.data.typeIf==1?api.updateOrder:api.orderEntry, param).then((res) => {
       if (res.data.code == 200) {
         wx.showToast({
           title: "录入成功",
@@ -243,14 +256,14 @@ Page({
       suiteIndex: "",
       packageName:this.data.pageList[e.detail.value].packageName,
       packagePrice:this.data.pageList[e.detail.value].packagePrice,
+      suitesId:this.data.pageList[e.detail.value].suiteId
     });
-    console.log(e, "eeee");
     this.getSuitesList();
   },
   getSuitesList() {
     axios
       .get(api.suitesList, {
-        suitesId: this.data.pageList[this.data.mealId].suiteId,
+        suitesId:this.data.suitesId,
       })
       .then((res) => {
         if (res.data.code == 200) {

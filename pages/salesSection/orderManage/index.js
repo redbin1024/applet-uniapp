@@ -7,6 +7,9 @@ Page({
    * 页面的初始数据
    */
   data: {
+    pageSize: 10,
+    pageNum: 1,
+    types:'',
     visibility: false,
     activeTab: 0,
     capsuleTop: "",
@@ -103,25 +106,37 @@ Page({
   },
   onCheck() {
     wx.navigateTo({
-      url: "/pages/salesSection/orderAdd/index",
+      url: "/pages/salesSection/orderAdd/index?typeIf=2",
     });
   },
   getList() {
     // wx.showLoading({
     //   title: "加载中",
     // });
+    let left=this
     const param = {
       actualPaymentType:
         this.data.activeTab == 0 ? "" : this.data.activeTab == 1 ? 0 : 1,
+        pageSize:left.data.pageSize,
+        pageNum:left.data.pageNum,
     };
     axios
-      .get(api.contractList, param)
+      .get(api.contractPage, param)
       .then((res) => {
         if (res.data.code == 200) {
           // wx.hideLoading();
-          this.setData({
-            list: res.data.data,
-          });
+          let data=res.data.rows
+          let types =data.length == 10 ? 1 : 2;
+          let dtnow;
+          if (left.data.pageNum == 1) {
+          dtnow = []
+          } else {
+          dtnow = left.data.list
+          }
+              left.setData({
+                list:dtnow.concat(data),
+                 types:types
+              })
         }
       });
   },
@@ -175,6 +190,7 @@ Page({
     let id = e.currentTarget.dataset.id;
     this.setData({
       activeTab: id,
+      pageNum:1
     });
     this.getList();
   },
@@ -197,7 +213,14 @@ Page({
   /**
    * 页面上拉触底事件的处理函数
    */
-  onReachBottom() {},
+  onReachBottom() {
+    if(this.data.types==1){
+      this.setData({
+        pageNum: this.data.pageNum + 1,
+      })
+      this.getList()
+      }
+  },
 
   /**
    * 用户点击右上角分享
@@ -207,7 +230,7 @@ Page({
     //修改
     let item=e.currentTarget.dataset.item
     wx.navigateTo({
-      url: '/pages/salesSection/orderAdd/index?item='+JSON.stringify(item),
+      url: '/pages/salesSection/orderAdd/index?item='+JSON.stringify(item)+'&typeIf=1',
     })
   }
 });
