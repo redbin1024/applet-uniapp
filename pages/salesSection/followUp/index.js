@@ -6,6 +6,37 @@ Page({
    * 页面的初始数据
    */
   data: {
+    numberIndex:-1,
+    arrivedAtStoreNumber:'',
+    numberList:[
+      {
+        name:'第一次到店',
+      },
+      {
+        name:'第二次到店',
+      },
+      {
+        name:'第三次到店',
+      },
+      {
+        name:'第四次到店',
+      },
+      {
+        name:'第五次到店',
+      },
+    ],
+    isArrivedAtStore:'',
+    reachIndex:-1,
+    reachList:[
+      {
+        name:'是',
+        index:1
+      },
+      {
+        name:'否',
+        index:0
+      }
+    ],
     intentionList: ["高意向", "中意向", "低意向"],
     intentionActive: 0,
     listId: 0,
@@ -119,6 +150,22 @@ Page({
       })
     }
   },
+  onClicknumber(e){
+    let name = e.currentTarget.dataset.name;
+    let id = e.currentTarget.dataset.id;
+    this.setData({
+      arrivedAtStoreNumber: name,
+      numberIndex: id,
+    });
+  },
+  onClickReach(e){
+    let id = e.currentTarget.dataset.id;
+    let index = e.currentTarget.dataset.index;
+    this.setData({
+      reachIndex: id,
+      isArrivedAtStore:index
+    });
+  },
   onClickLevel(e) {
     let id = e.currentTarget.dataset.id;
     this.setData({
@@ -140,7 +187,11 @@ Page({
       intentLeve: this.data.intentionList[this.data.intentionActive],
       customerId: this.data.customerId,
       customerTagId: this.data.listId,
+      isArrivedAtStore:this.data.isArrivedAtStore,
     };
+    if(this.data.isArrivedAtStore==1){
+      param.arrivedAtStoreNumber=this.data.arrivedAtStoreNumber
+    }
     axios.post(api.customerOperate, param).then((res) => {
       if (res.data.code == 200) {
         wx.showToast({

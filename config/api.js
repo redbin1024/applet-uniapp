@@ -235,5 +235,6 @@ module.exports = {
     salesBar: baseUrl + "mp/customer_stats/sales_bar", //查询每个销售员的客户统计 
 
     updateOrder: baseUrl + "mp/customer_track/updateOrder", //订单修改-销售端 
+    cancelOrder: baseUrl + "mp/customer_track/cancelOrder", //取消订单
 };
 

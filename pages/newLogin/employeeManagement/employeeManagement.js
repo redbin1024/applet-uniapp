@@ -364,7 +364,7 @@ Page({
     var type = e.currentTarget.dataset.type;
     var employeeId = e.currentTarget.dataset.id
 wx.navigateTo({
-  url: '/pages/newLogin/addEmployee/addEmployee?type='+type+'&employeeId='+employeeId+'&roleCode='+this.data.roleCode,
+  url: '/pages/newLogin/addEmployee/addEmployee?type='+type+'&employeeId='+employeeId+'&roleCode='+this.data.roleCode+'&currentindex='+this.data.currentIndex,
 })
   },
   employeDetails(e){//员工详情

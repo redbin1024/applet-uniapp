@@ -399,16 +399,17 @@ Page({
       }
     })
   },
-  cancel(){//取消
+  cancel(e){//取消
+    let left=this
+    let item=e.currentTarget.dataset.item
     wx.showModal({
       title: '提示',
-      content: '确定取消订单吗?',
+      content: '确定取消该订单吗?',
       success: function (res) {
         if (res.confirm) {
-          console.log('用户点击确定');
+          left.getCancel(item)
           // 用户点击确定后的逻辑处理
         } else if (res.cancel) {
-          console.log('用户点击取消');
           // 用户点击取消后的逻辑处理
         }
       },
@@ -418,5 +419,29 @@ Page({
       }
     });
     
-  }
+  },
+  getCancel(item){//取消订单
+    let left=this
+    let data={
+      id:item.id,
+      customerId:item.customerId,
+      tel:item.tel
+    }
+    axios.post(api.cancelOrder,data).then(res => {
+      if(res.data.code==200){
+        wx.showToast({
+          title: '取消成功',
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+        left.getList()
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
 })

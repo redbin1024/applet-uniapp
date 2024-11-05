@@ -8,6 +8,37 @@ Page({
    * 页面的初始数据
    */
   data: {
+    numberIndex:'',
+    arrivedAtStoreNumber:'',
+    numberList:[
+      {
+        name:'第一次到店',
+      },
+      {
+        name:'第二次到店',
+      },
+      {
+        name:'第三次到店',
+      },
+      {
+        name:'第四次到店',
+      },
+      {
+        name:'第五次到店',
+      },
+    ],
+    isArrivedAtStore:-1,
+    isArrivedIndex:'',
+    isArrivedList:[
+      {
+        name:'是',
+        index:1
+      },
+      {
+        name:'否',
+        index:0
+      }
+    ],
     date: "",
     momdate: "",
     sourceList: ["美团", "抖音", "小红书","转介绍", "自然到店", "其他"],
@@ -165,6 +196,23 @@ Page({
       });
       return
     }
+    if (this.data.isArrivedAtStore==-1) {
+      wx.showToast({
+        title: `请选择到店情况`,
+        icon: "none",
+        duration: 2000,
+      });
+      return
+    }
+    if (this.data.isArrivedAtStore==1&&!this.data.arrivedAtStoreNumber) {
+      wx.showToast({
+        title: `请选择到店次数`,
+        icon: "none",
+        duration: 2000,
+      });
+      return
+    }
+
     let param = {
       name: dataForm.name,
       momBirthday: dataForm.momBirthday,
@@ -187,7 +235,11 @@ Page({
           : this.data.customIndex == 1
             ? false
             : "",
+        isArrivedAtStore:this.data.isArrivedAtStore
     };
+    if(this.data.isArrivedAtStore==1){
+      param.arrivedAtStoreNumber=this.data.arrivedAtStoreNumber
+    }
     // console.log(param, "ppppp");
     // return;
     axios
@@ -261,6 +313,20 @@ Page({
     console.log("picker发送选择改变，携带值为", e.detail.value);
     this.setData({
       customIndex: e.detail.value,
+    });
+  },
+  bindPickerCustomChange2: function (e) {//到店次数
+    console.log("picker发送选择改变，携带值为", e.detail.value);
+    this.setData({
+      arrivedAtStoreNumber: this.data.numberList[e.detail.value].name,
+      numberIndex:e.detail.value
+    });
+  },
+  bindPickerCustomChange1: function (e) {//到店情况
+    console.log("picker发送选择改变，携带值为", e.detail.value);
+    this.setData({
+      isArrivedAtStore: this.data.isArrivedList[e.detail.value].index,
+      isArrivedIndex:e.detail.value
     });
   },
   onClickEx(e) {

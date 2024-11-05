@@ -7,6 +7,8 @@ Page({
    * 页面的初始数据
    */
   data: {
+    roomNumberIndex:'',
+    roomNumberList:[],
     wzColor:'black',
     currentDetail:'',
     employeeDetail:'',
@@ -17,6 +19,8 @@ Page({
     chargeList:[],
     charIndex:-1,
     charList:[],
+    roomNumber:[],
+    roomIds:[],
     from:{
       name:'',
       phone:'',
@@ -26,6 +30,8 @@ Page({
     },
     postName:'',
     roleName:'',
+    showIndex:null,//打开弹窗的对应下标,
+    currentIndex:''
   },
 
   /**
@@ -35,7 +41,8 @@ Page({
     this.setData({
       type:options.type,
       titleName:options.type==1?'修改员工':'新增员工',
-      'from.roleCode':options.roleCode
+      'from.roleCode':options.roleCode,
+      currentIndex:options.currentindex
     })
     if(options.type==1){
    this.employeeDetail(options.employeeId)
@@ -44,6 +51,7 @@ Page({
    this.getpostList()
   //  this.getroleList()
    this.getcurrentDetail()
+   this.getroom()
   },
 
   /**
@@ -107,11 +115,16 @@ Page({
   },
   bindPickerChange(e) {//职位
     let value=e.detail.value
+    let list=[]
+    let roomNumber=[]
+    list.push(this.data.roomNumberList[value].roomId)
+    roomNumber.push(this.data.roomNumberList[value].roomNumber)
     this.setData({
-      selectedIndex:value ,
-      'from.postId':this.data.chargeList[value].value,
-      postName:this.data.chargeList[value].label,
+      roomNumberIndex:value ,
+      roomNumber:roomNumber,
+      roomIds:list,
   })
+  console.log(list);
   },
   bindPickerChanges(e) {//角色
     let value=e.detail.value
@@ -171,6 +184,19 @@ Page({
       duration: 2000//持续的时间
     })
     return
+   }
+   if((this.data.roomIds.length==0&&this.data.currentIndex==2)||(this.data.roomIds.length==0&&this.data.currentIndex==3)){
+    wx.showToast({
+      title: '请选择房间号',
+      icon: 'none',
+      duration: 2000//持续的时间
+    })
+    return
+   }
+   if(this.data.currentIndex==2||this.data.currentIndex==3){
+     this.setData({
+       'from.roomIds':this.data.roomIds
+     })
    }
   //  if(from.postId==''){
   //   wx.showToast({
@@ -349,5 +375,77 @@ Page({
     wx.navigateBack({
       delta: 1  // 返回的页面数，如果 delta 大于现有页面数，则返回到首页。
     });
+  },
+  getroom(){//查询房间列表
+    let left=this
+    axios.get(api.roomMplist).then(res => {
+      if(res.data.code==200){
+        let data=res.data.data
+        data.forEach(item=>{
+          item.check=false
+        })
+           left.setData({
+            roomNumberList:data
+           })
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
+  // 打开弹窗
+  openPopup(e){
+    var index = e.currentTarget.dataset.index;
+    this.setData({
+      showIndex:index
+    })
+    wx.setPageStyle({
+      style: {
+        overflow: 'hidden'
+      }
+    })
+  },
+  //关闭弹窗
+  closePopup(){
+    this.setData({
+      showIndex:null
+    })
+    wx.setPageStyle({
+      style: {
+        overflow: 'auto'
+      }
+    })
+  },
+  affirm(){//确认
+    let roomNumber=[]
+    let roomIds=[]
+    this.data.roomNumberList.forEach(item=>{
+      if(item.check){
+        roomNumber.push(item.roomNumber)
+        roomIds.push(item.roomId)
+      }
+    })
+    this.setData({
+      showIndex:null,
+      roomNumber:roomNumber,
+      roomIds:roomIds
+    })
+    wx.setPageStyle({
+      style: {
+        overflow: 'auto'
+      }
+    })
+  },
+  checkboxChange(e){
+    let index=e.currentTarget.dataset.index
+    let roomNumberList=this.data.roomNumberList
+    roomNumberList[index].check=!this.data.roomNumberList[index].check
+     this.setData({
+      roomNumberList:roomNumberList
+    })
   }
+
 })

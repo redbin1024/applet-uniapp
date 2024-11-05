@@ -37,6 +37,34 @@
 					<input type="number" value="{{from.phone}}" placeholder="请输入联系方式" bindinput='bindInput' data-name="from.phone" />
 				</view>
 			</view>
+					<view class="content2" wx:if="{{currentIndex==2}}">
+				<view class="content1_1">
+					房间号
+				</view>
+				<view class="content2_1">
+					<picker bindchange="bindPickerChange" mode="selector" mode:value="{{roomNumberIndex}}" range="{{roomNumberList}}" range-key="roomNumber">
+						<view class="pickers">
+							<view class="picker">
+								{{roomNumber.length==0?'请选择房间号':roomNumber[0]}}
+							</view>
+							<image src="http://cdn.xiaodingdang1.com/2024/10/09/ce85f4a71f134db089186576c7946706.png" mode="" style="width: 18rpx;height: 12rpx;margin-left: 10rpx;"/>
+						</view>
+					</picker>
+				</view>
+			</view>
+			<view class="content2" wx:if="{{currentIndex==3}}">
+				<view class="content1_1">
+					房间号
+				</view>
+				<view class="content2_1" bindtap="openPopup" data-index="2">
+					<view wx:if="{{roomNumber.length==0}}">
+						请选择房间号
+					</view>
+					<view wx:for="{{roomNumber}}" wx:key="index">
+					{{item}},
+					</view>
+				</view>
+			</view>
 			<!-- <view class="content2">
 				<view class="content1_1">
 					职业名称
@@ -83,4 +111,32 @@
 			</view>
 		</view>
 	</view>
+</view>
+<!-- 底部弹窗 -->
+<view class="popup-box" wx:if="{{showIndex=='2'}}" bindtap="closePopup"></view> 
+<view class="info-bottom" wx:if="{{showIndex=='2'}}">
+  <view class="row-info">
+    <view wx:for="{{roomNumberList}}" wx:key="index" >
+			<view class="roomNumbers">
+				<view class="roomNumber1">
+					<checkbox-group bindchange="checkboxChange" data-id="{{item.roomId}}" data-name="{{item.suiteName}}" data-index="{{index}}">
+						<label class="weui-cell weui-check__label" >
+							<view class="weui-cell__hd">
+								<checkbox checked="{{item.check}}"/>
+							</view>
+						</label>
+					</checkbox-group>
+				</view>
+				<view class="roomNumber">
+					{{item.roomNumber}}
+				</view>
+			</view>
+		</view>
+	</view>
+	<view class="black">
+	</view>
+  <view class="row-btn">
+    <view class="left-btn" bindtap="closePopup">取消</view>
+    <view class="right-btn" bindtap="affirm">确认</view>
+  </view>
 </view>

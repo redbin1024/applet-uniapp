@@ -117,6 +117,21 @@
                 </picker>
             </view>
         </view>
+        <view class="form_group" wx:if="{{isArrivedList[isArrivedIndex]=='是'}}">
+            <view class="form_con">
+                <view class="form_label">到店次数</view>
+            </view>
+            <view class="form_input">
+                <picker bindchange="bindPickerArriveChange1"  range-key="{{ 'arrivedAtStoreNumber' }}"
+                mode="selector" mode:value="{{isArrivedIndex1}}"  range-key="name"  range="{{numberList}}">
+                    <view class="picker">
+                        {{arrivedAtStoreNumber || '请选择'}}
+                        <image class="right-icon"
+                            src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
+                    </view>
+                </picker>
+            </view>
+        </view>
         <view class="form_group">
             <view class="form_con">
                 <view class="form_label">年龄</view>

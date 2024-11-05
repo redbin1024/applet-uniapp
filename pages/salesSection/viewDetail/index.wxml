@@ -100,7 +100,7 @@
 			style="width: 22rpx;height: 14rpx;" />
 	</view>
 	
-	<view class="list">
+	<!-- <view class="list">
 		<view class="list_1">
 			<view class="list_2">
 				是否到店
@@ -109,8 +109,30 @@
 		<view class="list_2">
 			{{deatil.isArrivedAtStore?'是':'否'}}
 		</view>
+	</view> -->
+	<view class="list">
+		<view class="list_1">
+			<view class="list_2">
+				到店情况
+			</view>
+		</view>
+		<view class="list_2">
+			{{deatil.isArrivedAtStore?'是':'否'}}
+		</view>
 	</view>
 	<view class="fgx">
+	</view>
+		<view class="list" wx:if="{{deatil.isArrivedAtStore}}">
+			<view class="list_1">
+				<view class="list_2">
+					到店次数
+				</view>
+			</view>
+			<view class="list_2">
+				{{deatil.arrivedAtStoreNumber}}
+			</view>
+		</view>
+		<view class="fgx" wx:if="{{deatil.isArrivedAtStore}}">
 	</view>
 	<view class="list">
 		<view class="list_1">

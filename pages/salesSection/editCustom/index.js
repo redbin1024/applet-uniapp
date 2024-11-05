@@ -6,6 +6,25 @@ Page({
    * 页面的初始数据
    */
   data: {
+    arrivedAtStoreNumber:'',
+    isArrivedIndex1:'',
+    numberList:[
+      {
+        name:'第一次到店'
+      },
+      {
+        name:'第二次到店'
+      },
+      {
+        name:'第三次到店'
+      },
+      {
+        name:'第四次到店'
+      },
+      {
+        name:'第五次到店'
+      }
+    ],
     source:'',
     sourceIndex:'',
     sourceList: ["美团", "抖音", "小红书","转介绍", "自然到店", "其他"],
@@ -103,6 +122,12 @@ Page({
       isArrivedIndex: e.detail.value,
     });
   },
+  bindPickerArriveChange1: function (e) {//到店次数
+    this.setData({
+      arrivedAtStoreNumber: this.data.numberList[e.detail.value].name,
+      isArrivedIndex1:e.detail.value
+    });
+  },
   bindPickerDateChange: function (e) {
     console.log(e);
     this.setData({
@@ -127,7 +152,8 @@ Page({
           : "",
       isArrivedAtStore: this.data.isArrivedIndex == 0 ? true : false,
       customerId: this.data.customerId,
-      source:this.data.source
+      source:this.data.source,
+      arrivedAtStoreNumber:this.data.arrivedAtStoreNumber
     };
     console.log(param);
     // return
@@ -167,6 +193,7 @@ Page({
           isArrivedIndex: res.data.data.isArrivedAtStore == false ? 1 : 0,
           "deatil.followUpLogs": res.data.data.followUpLogs.slice(0, 1),
           recoverList: res.data.data.followUpLogs.slice(0, 1),
+          arrivedAtStoreNumber:res.data.data.arrivedAtStoreNumber
         });
       }
     });
