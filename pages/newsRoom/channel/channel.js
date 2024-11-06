@@ -1,19 +1,27 @@
 // pages/newsRoom/channel/channel.js
+const axios = require('../../../utils/request.js').default;
+const api = require('../../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
-  list:[1,2,3,4,6,7,8,9,9,9,9,9,9,9],
   showIndexs:null,
+  pageSize:10,
+  pageNum:1,
+  types:'',
+  myPageList:[],
+  typeIf:'',
+  channelName:'',
+  id:''
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+    this.getList()
   },
 
   /**
@@ -55,7 +63,12 @@ Page({
    * 页面上拉触底事件的处理函数
    */
   onReachBottom() {
-
+    if(this.data.types==1){
+      this.setData({
+        pageNum: this.data.pageNum + 1,
+      })
+        this.getList()
+      }
   },
 
   /**
@@ -64,10 +77,15 @@ Page({
   onShareAppMessage() {
 
   },
-  update(){
+  update(e){
     //修改
+    let type= e.currentTarget.dataset.type
+    let item= e.currentTarget.dataset.item
     this.setData({
       showIndexs:1,
+      typeIf:type,
+      id:item.id,
+      channelName:item.channelName
     })
     wx.setPageStyle({
       style: {
@@ -75,9 +93,11 @@ Page({
       }
     })
   },
-  addEmployee(){//新增
+  addEmployee(e){//新增
+    let type= e.currentTarget.dataset.type
     this.setData({
       showIndexs:1,
+      typeIf:type
     })
     wx.setPageStyle({
       style: {
@@ -86,6 +106,20 @@ Page({
     })
   },
   resetPassword(){//确认
+    if(this.data.channelName==''){
+      wx.showToast({
+        title:  '请填写渠道名称',
+        icon: 'none',
+        duration: 2000//持续的时间
+      })
+      return
+    }
+    if(this.data.typeIf==2){
+      this.getadd()
+    }
+    if(this.data.typeIf==1){
+      this.getupdate()
+    }
     this.setData({
       showIndexs:null,
     })
@@ -105,12 +139,15 @@ Page({
       }
     })
   },
-  remove(){
+  remove(e){
+    let left=this
+    let id= e.currentTarget.dataset.id
     wx.showModal({
       title: '提示',
       content: '确定删除该渠道吗?',
       success: function (res) {
         if (res.confirm) {
+          left.getRemove(id)
           console.log('用户点击确定');
           // 用户点击确定后的逻辑处理
         } else if (res.cancel) {
@@ -124,5 +161,113 @@ Page({
       }
     });
      
+  },
+  getList(){//渠道列表
+    let left=this
+    let data={
+      pageSize:left.data.pageSize,
+      pageNum:left.data.pageNum,
+    }
+    axios.get(api.channelPage,data).then(res => {
+      if(res.data.code==200){
+        let data=res.data.rows
+        let types =data.length == 10 ? 1 : 2;
+        let dtnow;
+        if (left.data.pageNum == 1) {
+        dtnow = []
+        } else {
+        dtnow = left.data.myPageList
+        }
+            left.setData({
+              myPageList:dtnow.concat(data),
+               types:types
+            })
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
+  getadd(){//渠道录入
+    let left=this
+    let data={
+      channelName:left.data.channelName,
+    }
+    axios.post(api.channelCreate,data).then(res => {
+      if(res.data.code==200){
+        wx.showToast({
+          title:  '新增成功',
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+        left.setData({
+          channelName:''
+        })
+        left.getList()
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
+  getupdate(){//修改渠道录入
+    let left=this
+    let data={
+      channelName:left.data.channelName,
+      id:left.data.id
+    }
+    axios.post(api.channelUpdate,data).then(res => {
+      if(res.data.code==200){
+        wx.showToast({
+          title:  '修改成功',
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+        left.setData({
+          channelName:''
+        })
+        left.getList()
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
+  getRemove(id){//删除渠道
+    let left=this
+    let data={
+      id:id
+    }
+    axios.get(api.channelRemove,data).then(res => {
+      if(res.data.code==200){
+        wx.showToast({
+          title:  '删除成功',
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+        left.getList()
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
+  bindInput(e){
+    let value=e.detail.value
+    this.setData({
+      channelName:value
+    })
   }
 })

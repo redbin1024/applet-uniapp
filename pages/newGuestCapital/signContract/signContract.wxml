@@ -74,7 +74,7 @@
 					<text class="listTitle1">{{item.tel}}</text>
 				 </view>
 				 <view class="status">
-					{{item.actualPaymentType==0?'已交定金':item.actualPaymentType==1?'已交合同金':''}} 
+					{{item.actualPaymentType==0?'已交定金':item.actualPaymentType==1?'已交合同金':item.actualPaymentType==3?'已取消':''}} 
 				 </view>
 			 </view>
 			 <view class="lists1">
@@ -135,7 +135,7 @@
 						查看
 					</view>
 				</view>
-						<view class="list3_1" bindtap="cancel" data-item="{{item}}">
+						<view class="list3_1" bindtap="cancel" data-item="{{item}}" wx:if="{{item.actualPaymentType!=3}}">
 					<image src="http://cdn.xiaodingdang1.com/2024/11/04/6b68c4e0cd774958a5a7b01fd6329a5d.png" mode="" style="width: 24rpx;height: 24rpx;"/>
 					<view class="list3_3">
 						取消订单

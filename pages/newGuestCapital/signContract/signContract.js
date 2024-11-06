@@ -424,10 +424,10 @@ Page({
     let left=this
     let data={
       id:item.id,
-      customerId:item.customerId,
-      tel:item.tel
+      // customerId:item.customerId,
+      // tel:item.tel
     }
-    axios.post(api.cancelOrder,data).then(res => {
+    axios.get(api.cancelOrder,data).then(res => {
       if(res.data.code==200){
         wx.showToast({
           title: '取消成功',

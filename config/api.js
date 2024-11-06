@@ -236,5 +236,11 @@ module.exports = {
 
     updateOrder: baseUrl + "mp/customer_track/updateOrder", //订单修改-销售端 
     cancelOrder: baseUrl + "mp/customer_track/cancelOrder", //取消订单
+
+    //渠道录入
+    channelPage: baseUrl + "mp/customer/channel/page", //分页查询渠道列表
+    channelCreate: baseUrl + "mp/customer/channel/create", //新增客户渠道
+    channelUpdate: baseUrl + "mp/customer/channel/update", //修改客户渠道
+    channelRemove: baseUrl + "mp/customer/channel/remove", //删除渠道
 };
 
