@@ -33,7 +33,7 @@
             </view>
             <view class="form_input">
                 <picker bindchange="bindPickerChange1" range="{{ sourceList }}" 
-                    mode="selector" mode:value="{{indexSel2}}"  range-key="name">
+                    mode="selector" mode:value="{{indexSel2}}"  range-key="channelName">
                     <view class="picker">
                         {{ source || "选择线索来源" }}
                         <image class="right-icon"
@@ -121,7 +121,7 @@
                 <view class="form_label">实收</view>
             </view>
             <view class="form_input">
-                <input name="paymentAmount" bindinput="inputPrice" value="{{  paymentAmount }}" 
+                <input type="number" name="paymentAmount" bindinput="inputPrice" value="{{  paymentAmount }}" 
                     placeholder="请输入" />
             </view>
         </view>
@@ -131,7 +131,7 @@
                 <view class="form_label">其他收费</view>
             </view>
             <view class="form_input">
-                <input name="otherAmount" value="{{  otherAmount }}" 
+                <input type="number" name="otherAmount" value="{{  otherAmount }}" 
                     placeholder="请输入" />
             </view>
         </view>

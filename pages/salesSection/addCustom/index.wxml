@@ -35,9 +35,9 @@
             </view>
             <view class="form_input">
                 <!-- <input class="weui-input" name="source" value="{{source}}" placeholder="请输入线索来源" /> -->
-                <picker bindchange="bindPickerSourceChange" value="{{sourceIndex}}" range="{{sourceList}}">
+                <picker bindchange="bindPickerSourceChange" mode:value="{{sourceIndex}}" value="{{sourceIndex}}" range="{{sourceList}}" range-key="channelName">
                     <view class="picker">
-                        {{sourceList[sourceIndex] || '请选择线索来源：'}}
+                        {{sourceList[sourceIndex].channelName || '请选择线索来源：'}}
                         <image class="right-icon"
                             src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
                     </view>

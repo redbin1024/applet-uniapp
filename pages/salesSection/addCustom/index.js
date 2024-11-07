@@ -41,7 +41,7 @@ Page({
     ],
     date: "",
     momdate: "",
-    sourceList: ["美团", "抖音", "小红书","转介绍", "自然到店", "其他"],
+    sourceList: [],
     intentionList: ["高意向", "中意向", "低意向"],
     intentionIndex: "",
     recoverList: [],
@@ -81,6 +81,7 @@ Page({
    */
   onLoad(options) {
     this.getTags();
+    this.getList()
   },
 
   /**
@@ -217,7 +218,7 @@ Page({
       name: dataForm.name,
       momBirthday: dataForm.momBirthday,
       tel: dataForm.tel,
-      source: this.data.sourceList[this.data.sourceIndex],
+      source: this.data.sourceList[this.data.sourceIndex].channelName,
       dueDate: dataForm.dueDate,
       age: dataForm.age,
       wechat: dataForm.wechat,
@@ -364,5 +365,26 @@ Page({
         }
       })
       .catch((error) => { });
+  },
+  getList(){//渠道列表
+    let left=this
+    let data={
+      pageSize:100,
+      pageNum:1,
+    }
+    axios.get(api.channelPage,data).then(res => {
+      if(res.data.code==200){
+        let data=res.data.rows
+            left.setData({
+              sourceList:data,
+            })
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
   },
 });

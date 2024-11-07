@@ -27,7 +27,7 @@ Page({
     ],
     source:'',
     sourceIndex:'',
-    sourceList: ["美团", "抖音", "小红书","转介绍", "自然到店", "其他"],
+    sourceList: [],
     customerId: "",
     detail: {},
     customIndex: "",
@@ -50,6 +50,7 @@ Page({
     this.setData({
       customerId: options.id,
     });
+    this.getList()
   },
 
   /**
@@ -201,8 +202,29 @@ Page({
   bindPickerSourceChange(e){//线索来源
     this.setData({
       sourceIndex: e.detail.value,
-      'deatil.source':this.data.sourceList[e.detail.value],
-      source:this.data.sourceList[e.detail.value]
+      'deatil.source':this.data.sourceList[e.detail.value].channelName,
+      source:this.data.sourceList[e.detail.value].channelName
     });
+  },
+  getList(){//渠道列表
+    let left=this
+    let data={
+      pageSize:100,
+      pageNum:1,
+    }
+    axios.get(api.channelPage,data).then(res => {
+      if(res.data.code==200){
+        let data=res.data.rows
+            left.setData({
+              sourceList:data,
+            })
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
   },
 });

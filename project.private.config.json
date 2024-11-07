@@ -2506,6 +2506,13 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/salesSection/editCustom/index",
+          "query": "id=1854437240634085378",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

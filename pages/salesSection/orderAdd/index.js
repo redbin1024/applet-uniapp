@@ -42,17 +42,7 @@ Page({
         check:'false'
       },
     ],
-    sourceList:[
-      {
-        name:'抖音'
-      },
-      {
-        name:'美团'
-      },
-      {
-        name:'小红书'
-      }
-    ],
+    sourceList:[],
     capsuleTop: "",
     capsuleHeight: "",
     navbarHeight: "",
@@ -78,6 +68,7 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    this.getList()
     if(options.item){
       let item=JSON.parse(options.item)
       console.log(item);
@@ -301,7 +292,7 @@ Page({
     let value=e.detail.value
     this.setData({
       indexSel2:value,
-      source:this.data.sourceList[value].name
+      source:this.data.sourceList[value].channelName
     })
   },
   bindPickerChange2(e){
@@ -318,5 +309,26 @@ Page({
       indexSel4:value,
       arrivedAtStoreNumber:this.data.NumberList[value].name
     })
-  }
+  },
+  getList(){//渠道列表
+    let left=this
+    let data={
+      pageSize:100,
+      pageNum:1,
+    }
+    axios.get(api.channelPage,data).then(res => {
+      if(res.data.code==200){
+        let data=res.data.rows
+            left.setData({
+              sourceList:data,
+            })
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
 });
