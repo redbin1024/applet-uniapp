@@ -100,7 +100,7 @@
                 <view class="form_label">到店情况</view>
             </view>
             <view class="form_input">
-                <picker bindchange="bindPickerCustomChange1" range-key="{{ 'isArrivedAtStore' }}"
+                <picker bindchange="bindPickerCustomChange1" 
                 mode="selector" mode:value="{{isArrivedIndex}}"  range-key="name"  range="{{isArrivedList}}">
                     <view class="picker">
                         {{isArrivedAtStore==1?'是':isArrivedAtStore==0?'否':'' || '请选择'}}
@@ -116,7 +116,7 @@
                 <view class="form_label">到店次数</view>
             </view>
             <view class="form_input">
-                <picker bindchange="bindPickerCustomChange2" range-key="{{ 'arrivedAtStoreNumber' }}"
+                <picker bindchange="bindPickerCustomChange2" 
                 mode="selector" mode:value="{{numberIndex}}"  range-key="name"  range="{{numberList}}">
                     <view class="picker">
                         {{arrivedAtStoreNumber|| '请选择'}}

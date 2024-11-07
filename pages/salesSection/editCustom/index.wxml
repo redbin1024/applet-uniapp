@@ -122,7 +122,7 @@
                 <view class="form_label">到店次数</view>
             </view>
             <view class="form_input">
-                <picker bindchange="bindPickerArriveChange1"  range-key="{{ 'arrivedAtStoreNumber' }}"
+                <picker bindchange="bindPickerArriveChange1"  
                 mode="selector" mode:value="{{isArrivedIndex1}}"  range-key="name"  range="{{numberList}}">
                     <view class="picker">
                         {{arrivedAtStoreNumber || '请选择'}}

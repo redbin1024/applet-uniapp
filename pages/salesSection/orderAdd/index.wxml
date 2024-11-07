@@ -32,7 +32,7 @@
                 <view class="form_label">线索来源</view>
             </view>
             <view class="form_input">
-                <picker bindchange="bindPickerChange1" range="{{ sourceList }}" range-key="{{ 'source' }}"
+                <picker bindchange="bindPickerChange1" range="{{ sourceList }}" 
                     mode="selector" mode:value="{{indexSel2}}"  range-key="name">
                     <view class="picker">
                         {{ source || "选择线索来源" }}
@@ -48,7 +48,7 @@
                 <view class="form_label">到店情况</view>
             </view>
             <view class="form_input">
-                <picker bindchange="bindPickerChange2" range="{{ isArrivedList }}" range-key="{{ 'isArrivedAtStore' }}"
+                <picker bindchange="bindPickerChange2" range="{{ isArrivedList }}" 
                     mode="selector" mode:value="{{indexSel3}}"  range-key="name">
                     <view class="picker">
                         {{ isArrivedAtStoreName || "选择到店情况" }}
@@ -64,7 +64,7 @@
                 <view class="form_label">到店次数</view>
             </view>
             <view class="form_input">
-                <picker bindchange="bindPickerChange3" range="{{ NumberList }}" range-key="{{ 'arrivedAtStoreNumber' }}"
+                <picker bindchange="bindPickerChange3" range="{{ NumberList }}" 
                     mode="selector" mode:value="{{indexSel4}}"  range-key="name">
                     <view class="picker">
                         {{ arrivedAtStoreNumber || "选择到店次数" }}
