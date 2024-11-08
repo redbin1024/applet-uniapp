@@ -190,7 +190,7 @@ Page({
       });
       return
     }
-    if (!this.data.intentionIndex) {
+    if (!this.data.intentionIndex&&this.data.customIndex!=1) {
       wx.showToast({
         title: `请选择意向度`,
         icon: "none",
