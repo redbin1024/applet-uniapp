@@ -48,6 +48,15 @@
         <view class="spice"> </view>
         <view class="form_group">
             <view class="form_con">
+                <view class="form_label">未收</view>
+            </view>
+            <view class="form_input">
+                <input type="number" name="unpaidAmount" placeholder="请输入"  value="{{ detail.unpaidAmount }}" />
+            </view>
+        </view>
+        <view class="spice"> </view>
+        <view class="form_group">
+            <view class="form_con">
                 <view class="form_label">其他费用</view>
             </view>
             <view class="form_input">

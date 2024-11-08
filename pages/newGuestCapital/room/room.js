@@ -201,9 +201,9 @@ let datess=this.getOccupationStyless(lastMonth,lastMonths)
     //   popUpShow: !this.data.popUpShow,
     //   roomXX:roomXX
     // });
-    wx.navigateTo({
-      url: '/pages/newGuestCapital/roomDetails/roomDetails',
-    })
+    // wx.navigateTo({
+    //   url: '/pages/newGuestCapital/roomDetails/roomDetails',
+    // })
   },
   choice(e) {
     let dateType = e.currentTarget.dataset.datetype

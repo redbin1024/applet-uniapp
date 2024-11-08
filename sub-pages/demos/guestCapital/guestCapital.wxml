@@ -28,7 +28,12 @@
 			 <view class="title">
 				 线索数据
 			 </view>
-			 <view class="inform2_1">
+			 <view class="problemtitle1">
+				<view wx:for="{{timeTabList}}" wx:key="index" class="{{timeTabIndex==index?'timeTabActive':'problemtitle2'}}" bindtap="timeTab" data-index="{{index}}" data-month="{{item.month}}">
+						{{item.name}}
+				</view>
+		</view>
+			 <!-- <view class="inform2_1">
 				 <view class="inform2_2">
 					 <picker bindchange="bindPickerChange3" mode="selector" mode:value="{{indexSel2}}" range="{{cloeList1}}" range-key="name">
 						 <view class="picker">
@@ -37,7 +42,7 @@
 					 </picker>
 				 </view>
 				 <image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
-			 </view>
+			 </view> -->
 			</view>
 			<view class="inform2_3">
 				<view class="inform2_4">

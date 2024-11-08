@@ -183,3 +183,12 @@ textarea {
 input{
 	width: 100%;
 }
+
+.form_group1{
+	width: 100%;
+	display: flex;
+	justify-content: space-between;
+}
+.form_group2{
+	width: 49%;
+}

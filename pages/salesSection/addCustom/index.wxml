@@ -59,41 +59,41 @@
                 </picker>
             </view>
         </view>
-        <view class="form_group">
-            <view class="form_con">
-                <span class="icon">*</span>
-                <view class="form_label">意向度</view>
+        <view class="form_group1">
+            <view class="form_group2">
+                <view class="form_con">
+                    <span class="icon">*</span>
+                    <view class="form_label">是否为有效客户</view>
+                </view>
+                <view class="form_input">
+                    <picker bindchange="bindPickerCustomChange" name="isValid" value="{{customIndex}}" range="{{custom}}">
+                        <view class="picker">
+                            {{custom[customIndex] || '请选择：'}}
+                            <image class="right-icon"
+                                src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
+                        </view>
+                    </picker>
+    
+                </view>
             </view>
-            <view class="form_input">
-                <picker bindchange="bindPickerIntentionChange" value="{{intentionIndex}}" range="{{intentionList}}">
-                    <view class="picker">
-                        {{intentionList[intentionIndex] || '请选择：'}}
-                        <image class="right-icon"
-                            src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
-                    </view>
-                </picker>
-
-            </view>
-
+            <view class="form_group2">
+                <view class="form_con">
+                    <span class="icon">*</span>
+                    <view class="form_label">意向度</view>
+                </view>
+                <view class="form_input">
+                    <picker bindchange="bindPickerIntentionChange" disabled="{{intentionShow}}"  value="{{intentionIndex}}" range="{{intentionList}}">
+                        <view class="picker">
+                            {{intentionList[intentionIndex] || '请选择：'}}
+                            <image class="right-icon"
+                                src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
+                        </view>
+                    </picker>
+                </view>
+            </view> 
         </view>
-        <view class="form_group">
-
-            <view class="form_con">
-                <span class="icon">*</span>
-                <view class="form_label">是否为有效客户</view>
-            </view>
-            <view class="form_input">
-                <picker bindchange="bindPickerCustomChange" name="isValid" value="{{customIndex}}" range="{{custom}}">
-                    <view class="picker">
-                        {{custom[customIndex] || '请选择：'}}
-                        <image class="right-icon"
-                            src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
-                    </view>
-                </picker>
-
-            </view>
-
-        </view>
+      
+    
         <view class="form_group">
             <view class="form_con">
                 <span class="icon">*</span>

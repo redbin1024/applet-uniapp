@@ -8,6 +8,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    intentionShow:true,
     numberIndex:'',
     arrivedAtStoreNumber:'',
     numberList:[
@@ -312,6 +313,15 @@ Page({
   },
   bindPickerCustomChange: function (e) {
     console.log("picker发送选择改变，携带值为", e.detail.value);
+    if(e.detail.value!=1){
+      this.setData({
+        intentionShow:false,
+      });
+    }else{
+      this.setData({
+        intentionShow:true,
+      });
+    }
     this.setData({
       customIndex: e.detail.value,
     });

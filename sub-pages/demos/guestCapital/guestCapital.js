@@ -9,6 +9,22 @@ Page({
    * 页面的初始数据
    */
   data: {
+    newMonth:-1,
+    timeTabIndex:1,
+    timeTabList:[
+      {
+        month:-3,
+        name:'今日',
+      },
+      {
+        month:-1,
+        name:'本月',
+      },
+      {
+        month:-2,
+        name:'历史',
+      },
+    ],
     wzColor:"#ffffff",
     tagGroupShow:true,
     tagGroup:[],
@@ -105,7 +121,8 @@ Page({
     this.getList()
     this.getMyReminders()
     this.getuserPage()
-    this.getleadStats()
+    // this.getleadStats()
+    this.getnewLeadStats()
     this.getmyStats()
     this.tagGroup()
     // 初始化日期选项，推移六个月的日期
@@ -977,6 +994,48 @@ wx.navigateTo({
     unfold(){
       this.setData({
         tagGroupShow:!this.data.tagGroupShow
+      })
+    },
+    timeTab(e){
+      let index=e.currentTarget.dataset.index
+      let month=e.currentTarget.dataset.month
+      this.setData({
+        timeTabIndex:index,
+        newMonth:month
+      })
+      this.getnewLeadStats()
+    },
+    getnewLeadStats(){//客户线索统计
+      let left=this
+      let data={
+      }
+      if (left.data.newMonth == -3) {
+        data.queryPeriod = 2;
+      }
+      if (left.data.newMonth == -1) {
+        data.queryPeriod = 0;
+      }
+      if (left.data.newMonth == -2) {
+        data.queryPeriod = 1;
+      }
+      // if(left.data.month!=-2&&left.data.month!=-1&&left.data.month!=-3){
+      //   data.queryPeriod=1
+      //   data.month=left.data.month
+      //   data.year=left.data.year
+      // }
+      axios.get(api.leadStats,data).then(res => {
+        if(res.data.code==200){
+                left.setData({
+                  leadStats:res.data.data
+                })
+              wx.hideLoading()
+            }else{
+              wx.showToast({
+                title:  res.data.msg,
+                icon: 'none',
+                duration: 2000//持续的时间
+              })
+            }
       })
     },
 })

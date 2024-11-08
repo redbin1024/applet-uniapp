@@ -33,9 +33,10 @@
 	border-radius: 20rpx;
 	height: 244rpx;
 	align-items: center;
-	justify-content: space-around;
+	justify-content: space-between;
 	margin-bottom: 20rpx;
 	opacity: 0.7;
+	padding: 0 30rpx 0 40rpx;
 }
 .next1_1{
 	font-size: 44rpx;

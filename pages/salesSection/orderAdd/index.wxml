@@ -128,6 +128,16 @@
         <view class="form_group">
             <view class="form_con">
                 <span class="icon">*</span>
+                <view class="form_label">未收</view>
+            </view>
+            <view class="form_input">
+                <input type="number" name="unpaidAmount"  value="{{  unpaidAmount }}" 
+                    placeholder="请输入" />
+            </view>
+        </view>
+        <view class="form_group">
+            <view class="form_con">
+                <span class="icon">*</span>
                 <view class="form_label">其他收费</view>
             </view>
             <view class="form_input">

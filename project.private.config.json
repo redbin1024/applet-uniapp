@@ -2513,6 +2513,20 @@
           "query": "id=1854437240634085378",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/salesSection/addCustom/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "sub-pages/demos/salesSection/salesSection",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }
