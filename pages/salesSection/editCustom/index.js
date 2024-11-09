@@ -6,6 +6,9 @@ Page({
    * 页面的初始数据
    */
   data: {
+    intentionList: ["高意向", "中意向", "低意向"],
+    intentLeveIndex:'',
+    intentLeve:'',
     arrivedAtStoreNumber:'',
     isArrivedIndex1:'',
     numberList:[
@@ -114,8 +117,19 @@ Page({
   },
   bindPickerCustomChange: function (e) {
     console.log("picker发送选择改变，携带值为", e.detail.value);
+    if(e.detail.value==1){
+      this.setData({
+        intentLeve: ''
+      });
+    }
     this.setData({
       customIndex: e.detail.value,
+    });
+  },
+  bindPickerIntentLeve: function (e) {
+    this.setData({
+      intentLeveIndex: e.detail.value,
+      intentLeve:this.data.intentionList[e.detail.value]
     });
   },
   bindPickerArriveChange: function (e) {
@@ -154,7 +168,8 @@ Page({
       isArrivedAtStore: this.data.isArrivedIndex == 0 ? true : false,
       customerId: this.data.customerId,
       source:this.data.source,
-      arrivedAtStoreNumber:this.data.arrivedAtStoreNumber
+      arrivedAtStoreNumber:this.data.arrivedAtStoreNumber,
+      intentLeve:this.data.intentLeve
     };
     console.log(param);
     // return
@@ -194,7 +209,8 @@ Page({
           isArrivedIndex: res.data.data.isArrivedAtStore == false ? 1 : 0,
           "deatil.followUpLogs": res.data.data.followUpLogs.slice(0, 1),
           recoverList: res.data.data.followUpLogs.slice(0, 1),
-          arrivedAtStoreNumber:res.data.data.arrivedAtStoreNumber
+          arrivedAtStoreNumber:res.data.data.arrivedAtStoreNumber,
+          intentLeve:res.data.data.intentLeve
         });
       }
     });

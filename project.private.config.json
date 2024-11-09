@@ -2527,6 +2527,20 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/salesSection/editCustom/index",
+          "query": "id=1854774303078223873",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newLogin/addEmployee/addEmployee",
+          "query": "type=1&employeeId=1854419611667791873&roleCode=NURSE&currentindex=2",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

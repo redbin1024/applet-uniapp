@@ -74,6 +74,21 @@
                 </picker>
             </view>
         </view>
+        <view class="form_group" wx:if="{{customIndex!=1}}">
+            <view class="form_con">
+                <view class="form_label">意向度</view>
+            </view>
+            <view class="form_input">
+                <picker bindchange="bindPickerIntentLeve"  
+                mode="selector" mode:value="{{intentLeveIndex}}"   range="{{intentionList}}">
+                    <view class="picker">
+                        {{intentLeve || '请选择'}}
+                        <image class="right-icon"
+                            src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
+                    </view>
+                </picker>
+            </view>
+        </view>
         <view class="form_group">
             <view class="record_content">
                 <view class="form_con">

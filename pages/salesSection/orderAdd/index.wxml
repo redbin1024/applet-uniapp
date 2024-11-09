@@ -117,7 +117,7 @@
         </view>
         <view class="form_group">
             <view class="form_con">
-                <span class="icon">*</span>
+                <span class="icon"></span>
                 <view class="form_label">实收</view>
             </view>
             <view class="form_input">
@@ -127,7 +127,7 @@
         </view>
         <view class="form_group">
             <view class="form_con">
-                <span class="icon">*</span>
+                <span class="icon"></span>
                 <view class="form_label">未收</view>
             </view>
             <view class="form_input">
@@ -137,7 +137,7 @@
         </view>
         <view class="form_group">
             <view class="form_con">
-                <span class="icon">*</span>
+                <span class="icon"></span>
                 <view class="form_label">其他收费</view>
             </view>
             <view class="form_input">
@@ -210,7 +210,7 @@
         </view>
         <view class="form_group">
             <view class="form_con">
-                <span class="icon">*</span>
+                <span class="icon"></span>
                 <view class="form_label">预产期</view>
             </view>
             <view class="form_input">
@@ -227,7 +227,7 @@
         </view>
         <view class="form_group">
             <view class="form_con">
-                <span class="icon">*</span>
+                <span class="icon"></span>
                 <view class="form_label">宝妈生日</view>
             </view>
             <view class="form_input">
@@ -244,7 +244,7 @@
         </view>
         <view class="form_group">
             <view class="form_con">
-                <span class="icon">*</span>
+                <span class="icon"></span>
                 <view class="form_label">备注</view>
             </view>
             <view class="form_input">

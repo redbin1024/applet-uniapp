@@ -51,7 +51,9 @@ Page({
    this.getpostList()
   //  this.getroleList()
    this.getcurrentDetail()
+   if(options.type!=1){
    this.getroom()
+   }
   },
 
   /**
@@ -310,7 +312,9 @@ Page({
               'from.employeeId':data.employeeId,
               postName:data.postName,
               roleName:data.roleName,
+              
             })
+            left.getroom()
           }else{
             wx.showToast({
               title:  res.data.msg,
@@ -380,12 +384,20 @@ Page({
     let left=this
     axios.get(api.roomMplist).then(res => {
       if(res.data.code==200){
+        let roomNumber=[]
         let data=res.data.data
+        let selectRoom=this.data.employeeDetail.rooms
         data.forEach(item=>{
           item.check=false
+          selectRoom.forEach(e=>{
+            if(item.roomId==e.roomId){
+            roomNumber.push(item.roomNumber)
+            }
+          })
         })
            left.setData({
-            roomNumberList:data
+            roomNumberList:data,
+            roomNumber:roomNumber
            })
           }else{
             wx.showToast({
@@ -399,8 +411,20 @@ Page({
   // 打开弹窗
   openPopup(e){
     var index = e.currentTarget.dataset.index;
+    let selectRoom=this.data.employeeDetail.rooms
+    let roomNumberList=this.data.roomNumberList
+    
+  roomNumberList.forEach(item=>{
+      selectRoom.forEach(res=>{
+        if(item.roomId==res.roomId){
+          item.check=true
+         
+        }
+      })
+    })
     this.setData({
-      showIndex:index
+      showIndex:index,
+      roomNumberList:roomNumberList,
     })
     wx.setPageStyle({
       style: {
