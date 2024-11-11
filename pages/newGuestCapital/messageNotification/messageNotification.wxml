@@ -109,7 +109,7 @@
 	</view>
 	<view class="fgx">
 	</view>
-	<!-- <view class="listTitle">
+	<view class="listTitle">
 		<view class="listTitle1">
 			签约备注
 		</view>
@@ -119,7 +119,7 @@
 	</view>
 	<view class="fgx">
 	</view>
-	<view class="listTitle">
+	<!-- <view class="listTitle">
 		<view class="listTitle1">
 			签约时间
 		</view>

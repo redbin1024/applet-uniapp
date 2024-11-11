@@ -126,7 +126,16 @@
         <input class="weui-input" name="momBirthday" disabled value="{{detail.momBirthday}}" placeholder="" />
       </view>
     </view>
-
+    <view class="fgx">
+    </view>
+    <view class="form_group">
+      <view class="form_con">
+        <view class="form_label">备注</view>
+      </view>
+      <view class="form_input">
+        <input class="weui-input" name="contractNotes" disabled value="{{detail.contractNotes}}" placeholder="" />
+      </view>
+    </view>
     <view class="btn-area" wx:if="{{ tapId !==3}}">
       <button class="btn_class" formType="submit">
         {{ !tapId ? "确认签约" : tapId == 0? "收取合同金" : "确认到店" }}
