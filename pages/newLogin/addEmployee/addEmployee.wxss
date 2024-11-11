@@ -51,6 +51,7 @@
 	color: #8F959E;
 	display: flex;
 	flex-wrap: wrap;
+	justify-content: space-between;
 }
 .pickers{
 	display: flex;

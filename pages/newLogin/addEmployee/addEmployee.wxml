@@ -57,11 +57,16 @@
 					房间号
 				</view>
 				<view class="content2_1" bindtap="openPopup" data-index="2">
-					<view wx:if="{{roomNumber.length==0}}">
-						请选择房间号
+					<view>
+						<view wx:if="{{roomNumber.length==0}}">
+							请选择房间号
+						</view>
+						<view wx:for="{{roomNumber}}" wx:key="index">
+						{{item}},
+						</view>
 					</view>
-					<view wx:for="{{roomNumber}}" wx:key="index">
-					{{item}},
+					<view>
+						<image src="http://cdn.xiaodingdang1.com/2024/11/11/67084cedd9794657a40521718f0972a5.png" mode="" style="width: 12rpx;height: 22rpx;"/>
 					</view>
 				</view>
 			</view>
