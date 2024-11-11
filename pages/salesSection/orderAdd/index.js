@@ -61,7 +61,8 @@ Page({
     suitesId:'',
     typeIf:'',
     updateId:'',
-    disabledShow:false
+    disabledShow:false,
+    unpaidAmount:''
   },
 
   /**
@@ -97,7 +98,8 @@ Page({
         typeIf:options.typeIf,
         updateId:item.id,
         roomId:item.roomId,
-        disabledShow:true
+        disabledShow:true,
+        unpaidAmount:item.unpaidAmount
       })
       this.getSuitesList();
     }

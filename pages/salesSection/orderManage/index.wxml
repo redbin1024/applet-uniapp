@@ -78,8 +78,10 @@
                         交合同金
                     </view>
                 </view>
+                <!-- <view class="footer_tab" data-customerId="{{item.customerId}}" data-id="{{item.id}} " data-item="{{item}}"
+                catchtap="amend" wx:if="{{item.actualPaymentType!=1&&item.isArrivedAtStore}}"> -->
                 <view class="footer_tab" data-customerId="{{item.customerId}}" data-id="{{item.id}} " data-item="{{item}}"
-                catchtap="amend" wx:if="{{item.actualPaymentType!=1&&item.isArrivedAtStore}}">
+                catchtap="amend">
                 <image src="http://cdn.xiaodingdang1.com/2024/09/23/27f637252800472c9195a60e709a3564.png"
                     class="footer_icon" />
 
