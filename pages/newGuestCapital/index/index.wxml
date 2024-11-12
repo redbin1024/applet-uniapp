@@ -55,55 +55,63 @@
 					</view>
 				</view>
 			</view>
-			<view class="module" bindtap="capital">
-				<view class="next1_1">
-					订单查看
+			<view class="modules">
+				<view id="module" bindtap="capital">
+					<view class="module1">
+						<view id="next1_1">
+							订单查看
+						</view>
+						<view id="next1_2">
+							快速查询订单
+						</view>
+						<view >
+							<view>
+							<image src="http://cdn.xiaodingdang1.com/2024/09/23/e613fa134616435091177f3715f0a40e.png" mode="" style="width:75rpx;height: 32rpx;margin-top: 16rpx;"/>
+							</view>
+							<view class="bigImg">
+							<image src="http://cdn.xiaodingdang1.com/2024/09/23/8787edf7ddee498dad991c688a23eafe.png" mode="" style="width:80rpx;height: 80rpx;margin-top: 8rpx;"/>
+							</view>
+						</view>
+					</view>
 				</view>
-				<view class="next1_2">
-					快速查询订单
-				</view>
-				<view class="next4">
-					<view>
-					<image src="http://cdn.xiaodingdang1.com/2024/09/23/e613fa134616435091177f3715f0a40e.png" mode="" style="width:90rpx;height: 44rpx;"/>
+				<view id="module" bindtap="dataMessage">
+					<view class="module1">
+					<view id="next1_1">
+						数据分析
+					</view>
+					<view id="next1_2">
+						智能化帮您更快分析
 					</view>
 					<view>
-					<image src="http://cdn.xiaodingdang1.com/2024/09/23/8787edf7ddee498dad991c688a23eafe.png" mode="" style="width:120rpx;height: 120rpx;"/>
+						<view>
+						<image src="http://cdn.xiaodingdang1.com/2024/09/23/5d256b64e54240369178cee17bb026b2.png" mode="" style="width:75rpx;height: 32rpx;margin-top: 16rpx;"/>
+						</view>
+						<view class="bigImg">
+						<image src="http://cdn.xiaodingdang1.com/2024/09/23/bba20961bcdc423dae91f1b33071a777.png" mode="" style="width:80rpx;height: 80rpx;margin-top: 8rpx;"/>
+						</view>
 					</view>
 				</view>
-			</view>
-			<view class="module" bindtap="dataMessage">
-				<view class="next1_1">
-					数据分析
 				</view>
-				<view class="next1_2">
-					智能化帮您更快分析
-				</view>
-				<view class="next4">
-					<view>
-					<image src="http://cdn.xiaodingdang1.com/2024/09/23/5d256b64e54240369178cee17bb026b2.png" mode="" style="width:90rpx;height: 44rpx;"/>
+				<view id="module" bindtap="employeeManagement">
+					<view class="module1">
+					<view id="next1_1">
+						基础配置
 					</view>
-					<view>
-					<image src="http://cdn.xiaodingdang1.com/2024/09/23/bba20961bcdc423dae91f1b33071a777.png" mode="" style="width:120rpx;height: 120rpx;"/>
+					<view id="next1_2">
+						录入员工房间搭建
+					</view>
+					<view >
+						<view>
+						<image src="http://cdn.xiaodingdang1.com/2024/10/15/959346a77bc544f6a97d10f90ce46d2f.png" mode="" style="width:75rpx;height: 32rpx;margin-top: 16rpx;"/>
+						</view>
+						<view class="bigImg">
+						<image src="http://cdn.xiaodingdang1.com/2024/10/15/beee9c1c01b34c078e0489ef68ee642b.png" mode="" style="width:80rpx;height: 80rpx;margin-top: 8rpx;"/>
+						</view>
+					</view>
 					</view>
 				</view>
 			</view>
 	
-			<view class="module" bindtap="employeeManagement">
-				<view class="next1_1">
-					基础配置
-				</view>
-				<view class="next1_2">
-					录入员工房间搭建
-				</view>
-				<view class="next4">
-					<view>
-					<image src="http://cdn.xiaodingdang1.com/2024/10/15/959346a77bc544f6a97d10f90ce46d2f.png" mode="" style="width:90rpx;height: 44rpx;"/>
-					</view>
-					<view>
-					<image src="http://cdn.xiaodingdang1.com/2024/10/15/beee9c1c01b34c078e0489ef68ee642b.png" mode="" style="width:120rpx;height: 120rpx;"/>
-					</view>
-				</view>
-			</view>
 	</view>
 		<!--销售端-->
 	<view class="next3" wx:if="{{roleCode=='SALES'}}">

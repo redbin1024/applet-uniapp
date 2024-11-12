@@ -97,3 +97,35 @@
 	width: 40%;
 	padding: 24rpx 24rpx;
 }
+
+.modules{
+	display: flex;
+	justify-content: space-between;
+	width: 100%;
+}
+#module{
+	background-image: linear-gradient(to right, #0174FF, #4DB8FF);
+	border-radius: 20rpx;
+	margin-bottom: 20rpx;
+	opacity: 0.7;
+	width: 30%;
+	padding: 24rpx 0rpx;
+}
+#next1_1 {
+	font-size: 26rpx;
+	color: #FFFFFF;
+	font-weight: bold;
+}
+
+#next1_2 {
+	font-size: 20rpx;
+	color: #FFFFFF;
+	margin-top: 8rpx;
+}
+.bigImg{
+	text-align: right;
+}
+.module1{
+	width: 84%;
+	margin-left: 8%;
+}
