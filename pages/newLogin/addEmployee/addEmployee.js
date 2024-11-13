@@ -386,15 +386,17 @@ Page({
       if(res.data.code==200){
         let roomNumber=[]
         let data=res.data.data
-        let selectRoom=this.data.employeeDetail.rooms
-        data.forEach(item=>{
-          item.check=false
-          selectRoom.forEach(e=>{
-            if(item.roomId==e.roomId){
-            roomNumber.push(item.roomNumber)
-            }
+        if(left.data.type!=2){
+          let selectRoom=this.data.employeeDetail.rooms
+          data.forEach(item=>{
+            item.check=false
+            selectRoom.forEach(e=>{
+              if(item.roomId==e.roomId){
+              roomNumber.push(item.roomNumber)
+              }
+            })
           })
-        })
+        }
            left.setData({
             roomNumberList:data,
             roomNumber:roomNumber
@@ -413,15 +415,16 @@ Page({
     var index = e.currentTarget.dataset.index;
     let selectRoom=this.data.employeeDetail.rooms
     let roomNumberList=this.data.roomNumberList
-    
-  roomNumberList.forEach(item=>{
-      selectRoom.forEach(res=>{
-        if(item.roomId==res.roomId){
-          item.check=true
-         
-        }
+    if(this.data.type!=2){
+      roomNumberList.forEach(item=>{
+        selectRoom.forEach(res=>{
+          if(item.roomId==res.roomId){
+            item.check=true
+           
+          }
+        })
       })
-    })
+    }
     this.setData({
       showIndex:index,
       roomNumberList:roomNumberList,

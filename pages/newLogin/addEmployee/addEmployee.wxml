@@ -57,11 +57,11 @@
 					房间号
 				</view>
 				<view class="content2_1" bindtap="openPopup" data-index="2">
-					<view>
+					<view style="display: flex;flex-wrap: wrap;">
 						<view wx:if="{{roomNumber.length==0}}">
 							请选择房间号
 						</view>
-						<view wx:for="{{roomNumber}}" wx:key="index">
+						<view wx:for="{{roomNumber}}" wx:key="index" >
 						{{item}},
 						</view>
 					</view>
