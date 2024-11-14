@@ -5,8 +5,34 @@ Page({
    * 页面的初始数据
    */
   data: {
+    navList: ['收藏', '点赞', '评论',"转发"],
+    nav_type: 0,
     wzColor:'',
-    bgColor:''
+    bgColor:'',
+    list:[
+      {
+        date:'2024-02-11',
+        coment:[
+          {
+            name:'浏览了《产康姐姐太细心》的动态',
+            title:'14:21 浏览3分钟'
+          },
+          {
+            name:'浏览了《产康姐姐太细心》的动态',
+            title:'14:21 浏览3分钟'
+          }
+        ]
+      },
+      {
+        date:'2024-02-11',
+        coment:[
+          {
+            name:'浏览了《产康姐姐太细心》的动态',
+            title:'14:21 浏览3分钟'
+          },
+        ]
+      }
+    ]
   },
 
   /**
@@ -76,5 +102,18 @@ Page({
         wzColor:''
       })
     }
+  },
+  changeType: function (e) {
+    let {
+      index
+    } = e.currentTarget.dataset;
+    if (this.data.nav_type=== index || index === undefined) {
+      return false;
+    } else {
+      this.setData({
+        nav_type: index
+      })
+    }
+ 
   },
 })

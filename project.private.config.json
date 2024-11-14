@@ -2569,6 +2569,20 @@
           "query": "userId=1856631956689698818",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/management/customer/customer",
+          "query": "userId=1856631956689698818",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/management/customer/customer",
+          "query": "userId=1856631956689698818",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }
