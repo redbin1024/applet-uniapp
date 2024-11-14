@@ -1,0 +1,15 @@
+.mian{
+	background: #F2F7FF;
+	padding: 180rpx 0 68rpx 0;
+}
+.clientName{
+	color: #333333;
+	font-size: 36rpx;
+}
+.clientPhone{
+	padding: 8rpx 12rpx;
+	border-radius: 8rpx;
+	background: #F8D8A8;
+	color: #964016;
+	font-weight: bold;
+}

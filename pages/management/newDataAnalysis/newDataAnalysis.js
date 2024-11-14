@@ -158,8 +158,11 @@ wx.getSystemInfo({
   },
   next(e){
     let userId= e.currentTarget.dataset.userid
+    // wx.navigateTo({
+    //   url: '/pages/management/dataAnalysisDetails/dataAnalysisDetails?userId='+userId,
+    // })
     wx.navigateTo({
-      url: '/pages/management/dataAnalysisDetails/dataAnalysisDetails?userId='+userId,
+      url: '/pages/management/customer/customer?userId='+userId,
     })
   },
   userStatsList(){//查询微信访问用户列表

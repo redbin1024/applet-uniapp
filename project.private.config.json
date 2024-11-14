@@ -2541,6 +2541,34 @@
           "query": "type=1&employeeId=1854419611667791873&roleCode=NURSE&currentindex=2",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/management/newDataAnalysis/newDataAnalysis",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/management/customer/customer",
+          "query": "userId=1856631956689698818",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/management/customer/customer",
+          "query": "userId=1856631956689698818",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/management/customer/customer",
+          "query": "userId=1856631956689698818",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

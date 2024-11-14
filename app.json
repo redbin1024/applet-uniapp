@@ -193,7 +193,8 @@
     "pages/loginEntrance/loginEntrance",
     "pages/newsRoom/channel/channel",
     "pages/newsRoom/entranceIndex/entranceIndex",
-    "pages/newGuestCapital/roomDetails/roomDetails"
+    "pages/newGuestCapital/roomDetails/roomDetails",
+    "pages/management/customer/customer"
   ],
   "subPackages": [
     {
