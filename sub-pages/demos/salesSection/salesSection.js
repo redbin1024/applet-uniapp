@@ -819,4 +819,9 @@ Page({
         }
       });
     },
+    reachtheStore(){
+      wx.navigateTo({
+        url: '/pages/newGuestCapital/ddList/ddList',
+      })
+    }
 });

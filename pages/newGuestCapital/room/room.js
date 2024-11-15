@@ -178,16 +178,23 @@ let datess=this.getOccupationStyless(lastMonth,lastMonths)
       date1: e.detail.value,
     });
     this.occupationRange()
+    this.inquire()
   },
   bindDateChanges: function (e) {
     this.setData({
       date2: e.detail.value,
     });
     this.occupationRange()
+    this.inquire()
   },
   bindDateChangess: function (e) {
+    let value=e.detail.value
+    let year=value.substring(0,4)
+    let months=Number(value.substring(5,8)) 
     this.setData({
       date3: e.detail.value,
+      year:year,
+      month:months
     });
     console.log(e.detail.value);
     this.checkinStatus()
@@ -245,6 +252,7 @@ let datess=this.getOccupationStyless(lastMonth,lastMonths)
   },
   inquire() {
    let datess= this.getOccupationStyless(this.data.date1,this.data.date2)
+   console.log(datess);
    this.setData({
     datess:datess
    })

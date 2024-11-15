@@ -238,6 +238,7 @@
 	align-items: center;
 	border-top-right-radius: 20rpx;
 	border-bottom-right-radius: 20rpx;
+	margin-bottom: 20rpx;
 }
 .comment2_1{
 	width: 22%;
@@ -251,7 +252,8 @@
 }
 .comment2_2{
 	font-size: 28rpx;
-	width: 76%;
+	width: 70%;
+	display: flex;
 }
 .comment2_3{
 	color: #5B6799;
@@ -259,4 +261,10 @@
 }
 .comment2_4{
 	color: #777777;
+}
+.comment2_5{
+	overflow: hidden;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
 }

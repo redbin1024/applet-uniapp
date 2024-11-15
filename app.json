@@ -194,7 +194,8 @@
     "pages/newsRoom/channel/channel",
     "pages/newsRoom/entranceIndex/entranceIndex",
     "pages/newGuestCapital/roomDetails/roomDetails",
-    "pages/management/customer/customer"
+    "pages/management/customer/customer",
+    "pages/newGuestCapital/ddList/ddList"
   ],
   "subPackages": [
     {
@@ -210,7 +211,8 @@
         "cueData/cueData",
         "amount/amount",
         "guestCapital/guestCapital",
-        "dataMessageS/dataMessage"
+        "dataMessageS/dataMessage",
+        "newDataAnalysis/newDataAnalysis"
       ]
     }
   ],

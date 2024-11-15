@@ -3,14 +3,14 @@
 	<view class="head">
 		<view class="head1">
 			<view>
-				<image src="http://cdn.xiaodingdang1.com/2024/11/14/0f8a491ad43b491491d02b0140642d94.png" mode="" style="width: 120rpx;height: 120rpx;border-radius: 100rpx;"/>
+				<image src="{{item.avatar}}" mode="" style="width: 120rpx;height: 120rpx;border-radius: 100rpx;"/>
 			</view>
 			<view class="head1_1">
 				<view class="clientName">
-					盛夏光年
+					{{item.nickname}}
 				</view>
 				<view class="clientPhone">
-					18634145231
+					{{item.tel}}
 				</view>
 			</view>
 		</view>
@@ -260,11 +260,11 @@
 			<view class="comments">
 				<view class="comment">
 					<view class="commentImg">
-						<image src="http://cdn.xiaodingdang1.com/2024/11/14/0f8a491ad43b491491d02b0140642d94.png" mode=""/>
+						<image src="{{item.avatar}}" mode=""/>
 					</view>
 					<view class="comment1">
 						<view class="comment1_1">
-							刘宇婷
+							{{item.nickname}}
 						</view>
 						<view class="comment1_2">
 							12分钟前
@@ -272,15 +272,17 @@
 					</view>
 				</view>
 				<view class="commentTitle">
-					收藏了
+					{{nav_type==0?'收藏了':nav_type==1?'点赞了':nav_type==2?'评论了':''}}
 				</view>
-				<view class="comment2">
+				<view class="comment2" wx:for="{{dataList}}" wx:key="index">
 					<view class="comment2_1">
-						<image src="http://cdn.xiaodingdang1.com/2024/11/14/0f8a491ad43b491491d02b0140642d94.png" mode=""/>
+						<image src="{{item.imgUrl}}" mode=""/>
 					</view>
 					<view class="comment2_2">
-						<text class="comment2_3">Ella：</text>
-						<text class="comment2_4">夜幕降临，我们会所的一切都安静下来但这份安静是为了更好</text>
+						<view class="comment2_5">
+							<text class="comment2_3">{{item.senderName}}：</text>
+							<text class="comment2_4">{{item.senderContent}}</text>
+						</view>
 					</view>
 				</view>
 			</view>

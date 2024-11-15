@@ -1038,4 +1038,9 @@ wx.navigateTo({
             }
       })
     },
+    reachtheStore(){
+      wx.navigateTo({
+        url: '/pages/newGuestCapital/ddList/ddList',
+      })
+    }
 })

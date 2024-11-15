@@ -242,5 +242,10 @@ module.exports = {
     channelCreate: baseUrl + "mp/customer/channel/create", //新增客户渠道
     channelUpdate: baseUrl + "mp/customer/channel/update", //修改客户渠道
     channelRemove: baseUrl + "mp/customer/channel/remove", //删除渠道
+    //客户轨迹
+    like: baseUrl + "mp/analysis/like", //用户点赞
+    forward: baseUrl + "mp/analysis/forward", //用户转发
+    comment: baseUrl + "mp/analysis/comment", //用户评论
+    collect: baseUrl + "mp/analysis/collect", //用户收藏
 };
 
