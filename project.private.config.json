@@ -2639,6 +2639,27 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/complaint/complaintList/complaint",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/complaint/feedback/feedback",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/complaint/complaintList/complaint",
+          "query": "type=2",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

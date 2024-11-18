@@ -1,0 +1,42 @@
+<view class="main">
+	<view class="list" wx:for="{{[1,2,3,4]}}" wx:key="index" bindtap="next">
+		<view class="listTitle">
+			宝妈A
+		</view>
+		<view class="fgx"></view>
+		<view class="listComent">
+			<text class="listComent1">投诉理由：</text>
+			<text class="listComent2">房间的月嫂真的非常不专业，吩咐她一点事情</text>
+		</view>
+		<view class="listComent">
+			<text class="listComent1">投诉时间：</text>
+			<text class="listComent2">2024年2月12日12:21:23</text>
+		</view>
+		<view class="fgx"></view>
+		<view class="dispose" wx:if="{{type==2}}">
+			<view class="disposeBtn"  catchtap="dispose">
+				去处理
+			</view>
+		</view>
+		<view class="reason">
+			<view class="listComent">
+				<text class="listComent1">处理人：</text>
+				<text class="listComent2">张三</text>
+			</view>
+			<view class="listComent">
+				<text class="listComent1">处理时间：</text>
+				<text class="listComent2">2024年2月12日12:21:23</text>
+			</view>
+			<view class="listComent3">
+				<text class="listComent1">处理结果：</text>
+				<text class="listComent2">我们非常重视您的投诉，并已经开始对此事进行深入调查。请放心，我们将全力以赴查明问题的根源并尽快提出解决方案。</text>
+			</view>
+		</view>
+		<view class="label" wx:if="{{index==0}}">
+			未处理
+		</view>
+		<view class="label1" wx:if="{{index==1}}">
+			已处理
+		</view>
+	</view>
+</view>

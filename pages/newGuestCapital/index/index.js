@@ -154,5 +154,12 @@ Page({
           }
       })
     },
+    complaint(e){
+      //客户投诉
+      let type=e.currentTarget.dataset.type
+      wx.navigateTo({
+        url: '/pages/complaint/complaintList/complaint?type='+type,
+      })
+    }
   
 })

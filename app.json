@@ -196,7 +196,9 @@
     "pages/newGuestCapital/roomDetails/roomDetails",
     "pages/management/customer/customer",
     "pages/newGuestCapital/ddList/ddList",
-    "pages/newGuestCapital/orderDetil/orderDetil"
+    "pages/newGuestCapital/orderDetil/orderDetil",
+    "pages/complaint/complaintList/complaint",
+    "pages/complaint/feedback/feedback"
   ],
   "subPackages": [
     {
