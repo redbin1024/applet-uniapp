@@ -1,7 +1,7 @@
 // pages/newRoom/roomList/roomList.js
 const axios = require('../../../utils/request.js').default;
 const api = require('../../../config/api.js');
-Page({
+Page({ 
 
   /**
    * 页面的初始数据

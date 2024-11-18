@@ -1,12 +1,17 @@
 // pages/management/customer/customer.js
 const axios = require('../../../utils/request.js').default;
 const api = require('../../../config/api.js');
+import * as echarts from '../components/ec-canvas/echarts';
+let chart = null; //echarts实例
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
+    fwplsj:[],
+    fwplcs:[],
+    trajectoryTop:'',
     item:'',
     collectList:[],//收藏
     likeList:[],//点赞
@@ -51,7 +56,10 @@ Page({
      item:JSON.parse(options.item)
    })
    this.collect()//收藏
+   this.trajectoryTop()
   //  this.forward()
+  this.echartsComponnets1 = this.selectComponent('#mychart-dom-bars2');
+  this.echartsComponnets2 = this.selectComponent('#mychart-dom-bars1');
   },
 
   /**
@@ -214,4 +222,211 @@ forward(){//评论
    }
 })
 },
+trajectoryTop(){//客户轨迹分析-头部信息
+  let left=this
+  let data={
+    userId:left.data.userId
+  }
+ axios.get(api.trajectoryTop,data).then(res => {
+   if(res.data.code==200){
+    let data=[
+      {
+        value:res.data.data.FWPLCS[0].number,
+        name:res.data.data.FWPLCS[0].title+res.data.data.FWPLCS[0].number+'次',
+        itemStyle: {color: '#3FC5FF'}
+      },
+      {
+        value:res.data.data.FWPLCS[1].number,
+        name:res.data.data.FWPLCS[1].title+res.data.data.FWPLCS[1].number+'次',
+        itemStyle: {color: '#953FFF'}
+      },
+      {
+        value:res.data.data.FWPLCS[2].number,
+        name:res.data.data.FWPLCS[2].title+res.data.data.FWPLCS[2].number+'次',
+        itemStyle: {color: '#FA8710'}
+      },
+      {
+        value:res.data.data.FWPLCS[3].number,
+        name:res.data.data.FWPLCS[3].title+res.data.data.FWPLCS[3].number+'次',
+        itemStyle: {color: '#1DBE86'}
+      },
+      {
+        value:res.data.data.FWPLCS[4].number,
+        name:res.data.data.FWPLCS[4].title+res.data.data.FWPLCS[4].number+'次',
+        itemStyle: {color: '#F56A75'}
+      },
+    ]
+
+    let data1=[
+      {
+        value:res.data.data.FWPLSJ[0].duration,
+        name:res.data.data.FWPLSJ[0].title+res.data.data.FWPLSJ[0].durationStr,
+        itemStyle: {color: '#3FC5FF'}
+      },
+      {
+        value:res.data.data.FWPLSJ[1].duration,
+        name:res.data.data.FWPLSJ[1].title+res.data.data.FWPLSJ[1].durationStr,
+        itemStyle: {color: '#953FFF'}
+      },
+      {
+        value:res.data.data.FWPLSJ[2].duration,
+        name:res.data.data.FWPLSJ[2].title+res.data.data.FWPLSJ[2].durationStr,
+        itemStyle: {color: '#FA8710'}
+      },
+      {
+        value:res.data.data.FWPLSJ[3].duration,
+        name:res.data.data.FWPLSJ[3].title+res.data.data.FWPLSJ[3].durationStr,
+        itemStyle: {color: '#1DBE86'}
+      },
+      {
+        value:res.data.data.FWPLSJ[4].duration,
+        name:res.data.data.FWPLSJ[4].title+res.data.data.FWPLSJ[3].durationStr,
+        itemStyle: {color: '#F56A75'}
+      },
+    ]
+     left.setData({
+      trajectoryTop:res.data.data,
+      fwplcs:data,
+      fwplsj:data1
+     })
+     left.initCharts1()
+     left.initCharts2()
+   }else{
+     wx.showToast({
+       title: res.data.msg,
+       icon: 'none',
+       duration: 2000//持续的时间
+     })
+   }
+})
+},
+
+         //初始化echarts图表
+         initCharts2() {
+          //如果是二次赋值，就需要先清空，避免bug
+          if(this.chart){
+            chart.clear(); 
+          }
+          this.echartsComponnets2.init((canvas, width, height,dpr) => {
+            // 初始化图表
+            chart = echarts.init(canvas, null, {
+              width: width,
+              height: height,
+              devicePixelRatio: dpr //清晰度 使canvas的图表更加清晰
+            });
+            chart.setOption(this.getOptions2())
+            return chart;
+          });
+        },
+         //初始化echarts图表
+         initCharts1() {
+          //如果是二次赋值，就需要先清空，避免bug
+          if(this.chart){
+            chart.clear(); 
+          }
+          this.echartsComponnets1.init((canvas, width, height,dpr) => {
+            // 初始化图表
+            chart = echarts.init(canvas, null, {
+              width: width,
+              height: height,
+              devicePixelRatio: dpr //清晰度 使canvas的图表更加清晰
+            });
+            chart.setOption(this.getOptions1())
+            return chart;
+          });
+        },
+        getOptions1(){
+          var option = {
+            title: {
+              text: '',
+              left: 'center'
+            },
+            tooltip: {
+              trigger: 'none'
+            },
+            legend: {
+              orient: '',
+              x: 'right', // 可设定图例在左、右、居中
+              y: 'center', // 可设定图例在上、下、居中
+              left: 'right'
+            },
+            series: [
+              {
+                name: 'Access From',
+                type: 'pie',
+                radius: '90%',
+                center: ['30%', '50%'], // 调整图位置，[0]左右，[1]上下
+                data: this.data.fwplcs,
+                emphasis: {
+                  itemStyle: {
+                    shadowBlur: 10,
+                    shadowOffsetX: 0,
+                    shadowColor: 'rgba(0, 0, 0, 0.5)'
+                  }
+                },
+                labelLine: {
+                  normal: {
+                      show: false,
+                  }
+              },
+              label: {
+                normal: {
+                    show: true,
+                    color: '#fff', // 设置文本颜色为红色
+                    position: 'inside', // 在饼图内部显示标签
+                      formatter: '{d}%'
+                }
+            },
+              }
+            ]
+        };
+          return option;
+        },
+        getOptions2(){
+          var option = {
+            title: {
+              text: '',
+              left: 'center'
+            },
+            tooltip: {
+              trigger: 'none'
+            },
+            legend: {
+              orient: '',
+              x: 'right', // 可设定图例在左、右、居中
+              y: 'center', // 可设定图例在上、下、居中
+              left: 'right'
+            },
+            series: [
+              {
+                name: 'Access From',
+                type: 'pie',
+                radius: '90%',
+                center: ['30%', '50%'], // 调整图位置，[0]左右，[1]上下
+                data: this.data.fwplsj,
+                emphasis: {
+                  itemStyle: {
+                    shadowBlur: 10,
+                    shadowOffsetX: 0,
+                    shadowColor: 'rgba(0, 0, 0, 0.5)'
+                  }
+                },
+                labelLine: {
+                  normal: {
+                      show: false,
+                  }
+              },
+              label: {
+                normal: {
+                    show: true,
+                    color: '#fff', // 设置文本颜色为红色
+                    position: 'inside', // 在饼图内部显示标签
+                      formatter: '{d}%'
+                }
+            },
+              }
+            ]
+        };
+          return option;
+        },
 })

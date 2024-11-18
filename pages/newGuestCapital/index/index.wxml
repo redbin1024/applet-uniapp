@@ -103,7 +103,7 @@
 					</view>
 				</view>
 			</view>
-			<view class="module" bindtap="dataMessage">
+			<view class="module" bindtap="employeeManagement">
 				<view class="next1_1">
 					基础配置
 				</view>

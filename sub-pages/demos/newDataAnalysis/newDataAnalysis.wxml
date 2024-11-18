@@ -29,7 +29,7 @@
 					 </view>
 				 </view>
 				 <view>
-					 <text>共58次 </text><text>总用时37分54秒</text>
+					 <text>共{{trajectoryTop.LJFW[0].number}}次 </text><text>总用时{{trajectoryTop.LJFW[0].durationStr}}</text>
 				 </view>
 			 </view>
 			 <view class="contrent1Detile">
@@ -40,15 +40,15 @@
 						访问详情
 					 </view>
 				 </view>
-				 <view class="contrent2Detile" wx:for="{{[1,2,3,4,5,6]}}" wx:key="index">
+				 <view class="contrent2Detile" wx:for="{{trajectoryTop.FWXQ}}" wx:key="index">
 					 <view class="black">
 					 </view>
 					 <view class="contrent2Detile_1">
 						 <view class="contrent2Detile_2">
-							2024-4-24 12:48:26 
+							{{item.lastTime}}
 						 </view>
 						 <view class="contrent2Detile_3">
-							访问了套房详情 浏览1小时8分钟
+							访问了{{item.title}} 浏览{{item.durationStr}}
 						 </view>
 					 </view>
 				 </view>
@@ -69,28 +69,20 @@
 					<view class="analyseTitle">
 						访问最多
 					</view>
-					<view class="analyse">
+					<!-- <view class="analyse">
 						<view class="analyse_1">
 							【房间模块】
 						</view>
 						<view class="analyse_2">
 							28次
 						</view>
-					</view>
-					<view class="analyse1">
+					</view> -->
+					<view class="analyse1" wx:for="{{trajectoryTop.FWZD}}" wx:key="index">
 						<view class="analyse1_1">
-							房间列表
+							{{item.title}}
 						</view>
 						<view class="analyse1_2">
-							28次
-						</view>
-					</view>
-					<view class="analyse1">
-						<view class="analyse1_1">
-							套房详情
-						</view>
-						<view class="analyse1_2">
-							28次
+							{{item.number}}次
 						</view>
 					</view>
 				</view>
@@ -98,41 +90,41 @@
 					<view class="analyseTitle">
 						访问时间
 					</view>
-					<view class="analyse">
+					<!-- <view class="analyse">
 						<view class="analyse_1">
 							【房间模块】
 						</view>
 						<view class="analyse_2">
 							28次
 						</view>
-					</view>
-					<view class="analyse1">
+					</view> -->
+					<view class="analyse1" wx:for="{{trajectoryTop.FWSJ}}" wx:key="index">
 						<view class="analyse1_1">
-							房间列表
+							{{item.title}}
 						</view>
 						<view class="analyse1_2">
-							28次
+							{{item.durationStr}}
 						</view>
 					</view>
-					<view class="analyse1">
+					<!-- <view class="analyse1">
 						<view class="analyse1_1">
 							套房详情
 						</view>
 						<view class="analyse1_2">
 							28次
 						</view>
-					</view>
+					</view> -->
 				</view>
 				<view>
 					<view class="analyseTitle">
 						最后访问
 					</view>
-					<view class="analyse1">
+					<view class="analyse1" wx:for="{{trajectoryTop.ZHFW}}" wx:key="index">
 						<view class="analyse1_1">
-							场后康复
+							{{item.title}}
 						</view>
 						<view class="analyse1_2">
-							2024-11-7
+							{{item.lastTime}}
 						</view>
 					</view>
 				</view>
@@ -248,7 +240,12 @@
 			<view class="contrent2Detile" >
 				<view class="black">
 				</view>
-
+				<view class="containers">
+					<ec-canvas id="mychart-dom-bars2"  canvas-id="mychart-bar" ec="{{ ec3 }}"></ec-canvas>
+				</view>
+				<view class="containers">
+					<ec-canvas id="mychart-dom-bars1"  canvas-id="mychart-bar" ec="{{ ec2 }}"></ec-canvas>
+				</view>
 			</view>
 		</view>
 		<view class="contrent1Detile">
@@ -266,9 +263,9 @@
 						<view class="comment1_1">
 							{{item.nickname}}
 						</view>
-						<view class="comment1_2">
+						<!-- <view class="comment1_2">
 							12分钟前
-						</view>
+						</view> -->
 					</view>
 				</view>
 				<view class="commentTitle">

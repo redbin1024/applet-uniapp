@@ -1,0 +1,123 @@
+<view class="main">
+	<view class="headTab">
+	<view class="contentTab">
+		<view wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick" data-intentleve="{{item.name}}">
+			<view class="{{currentIndex==index?'title-sel-selected':'title-sel-selecteds'}}">
+				{{item.name}}
+				<view class="line-style" wx:if="{{currentIndex==index}}">
+				</view>
+			</view>
+		</view>
+	</view>
+	</view>
+	<view class="kb">
+	</view>
+	<view class="content">
+			<view class="roomList">
+				<view class="roomList1" wx:for="{{myPageList}}" wx:key="index">
+					 <view class="roomList1_1">
+						 <view>
+							<text class="roomList1_4">房型:</text> <text class="roomList1_5">产康</text> 
+						 </view>
+						 <view>
+							<text class="roomList1_4">排序：</text> <text class="roomList1_5">产康</text> 
+						 </view>
+					 </view>
+					 <view class="roomList1_1">
+						<view>
+						 <text class="roomList1_4">类型：</text> <text class="roomList1_5">产康动态</text> 
+						</view>
+						<view>
+						 <text class="roomList1_4">标签：</text> <text class="roomList1_5">场后康复</text> 
+						</view>
+					</view>
+					 <view class="roomList1_2">
+						 <view class="roomBtn1" bindtap="addHouseType" data-type="5" data-item="{{item}}">
+							 修改
+						 </view>
+						 <view  class="roomBtn2" bindtap="packageRemove" data-id="{{item.suiteId}}">
+							 删除
+						 </view>
+					 </view>
+				</view>
+			</view>
+	</view>
+	<view class="black">
+	</view>
+<view class="bootBtn">
+	<view  class="bootBtn3" bindtap="addHouseType" data-type="1">
+		新增
+	</view>
+</view>
+<!-- 中间弹窗 -->
+<view class="popup-box" wx:if="{{showIndex2=='2'}}" bindtap="closePopup1"></view> 
+<view class="info-center" style="top:{{height*0.3}}px;height:{{height*0.4}}px;"
+wx:if="{{showIndex2=='2'}}">
+  <view class="row-info1">
+		<view class="floorTitle">
+			{{typeIf==1?'新增':typeIf==5?'修改':''}}
+		</view>
+		<view>
+			<view class="floors_1">
+				<view class="floors_2">
+					角色
+				</view>
+			 <view class="floor" >
+				<picker bindchange="bindPickerChanges" mode="selector" mode:value="{{charIndex}}" range="{{charList}}" range-key="label">
+					<view class="pickers">
+						<view class="picker">
+							{{label==''?'请选择角色':label}}
+						</view>
+						<image src="http://cdn.xiaodingdang1.com/2024/10/09/ce85f4a71f134db089186576c7946706.png" mode="" style="width: 18rpx;height: 12rpx;margin-left: 10rpx;"/>
+					</view>
+				</picker>
+			 </view>
+		</view>
+		<view class="floors_1">
+			<view class="floors_2">
+				类型
+			</view>
+		 <view class="floor" >
+			<picker bindchange="bindPickerChanges" mode="selector" mode:value="{{charIndex}}" range="{{charList}}" range-key="label">
+				<view class="pickers">
+					<view class="picker">
+						{{label==''?'请选择类型':label}}
+					</view>
+					<image src="http://cdn.xiaodingdang1.com/2024/10/09/ce85f4a71f134db089186576c7946706.png" mode="" style="width: 18rpx;height: 12rpx;margin-left: 10rpx;"/>
+				</view>
+			</picker>
+		 </view>
+	</view>
+			<view class="floors_1">
+			  <view class="floors_2">
+					标签
+				</view>
+			 <view class="floor" >
+				 <input type="text" placeholder="请填写标签" value="{{from.roomNumber}}" style="width:80%;" bindinput="bindInput" data-name="from.roomNumber"/>
+			 </view>
+		</view>
+		<view class="floors_1">
+			<view class="floors_2">
+				排序
+			</view>
+		 <view class="floor" >
+			<picker bindchange="bindPickerChanges" mode="selector" mode:value="{{charIndex}}" range="{{charList}}" range-key="label">
+				<view class="pickers">
+					<view class="picker">
+						{{label==''?'请选择排序':label}}
+					</view>
+					<image src="http://cdn.xiaodingdang1.com/2024/10/09/ce85f4a71f134db089186576c7946706.png" mode="" style="width: 18rpx;height: 12rpx;margin-left: 10rpx;"/>
+				</view>
+			</picker>
+		 </view>
+	</view>
+		</view>
+    <view class="row-btn">
+      <view class="right-btn" bindtap="save">确定</view>
+      <view class="left-btn" bindtap="closePopup1">取消</view>
+    </view>
+  </view>
+</view>
+</view>
+
+

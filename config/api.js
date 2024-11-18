@@ -247,5 +247,6 @@ module.exports = {
     forward: baseUrl + "mp/analysis/forward", //用户转发
     comment: baseUrl + "mp/analysis/comment", //用户评论
     collect: baseUrl + "mp/analysis/collect", //用户收藏
+    trajectoryTop: baseUrl + "mp/analysis/trajectoryTop", //客户轨迹分析-头部信息
 };
 

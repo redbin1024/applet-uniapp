@@ -198,7 +198,9 @@
     "pages/newGuestCapital/ddList/ddList",
     "pages/newGuestCapital/orderDetil/orderDetil",
     "pages/complaint/complaintList/complaint",
-    "pages/complaint/feedback/feedback"
+    "pages/complaint/feedback/feedback",
+    "pages/newsRoom/newEntrance/newEntrance",
+    "pages/tagConfiguration/tagList/tagList"
   ],
   "subPackages": [
     {

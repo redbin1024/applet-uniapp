@@ -268,3 +268,11 @@
 	-webkit-box-orient: vertical;
 	-webkit-line-clamp: 2;
 }
+ec-canvas {
+  width: 100%;
+	height: 280px;
+	z-index: 9;
+}
+.containers{
+	height: 400rpx;
+}

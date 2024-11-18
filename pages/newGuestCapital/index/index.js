@@ -106,9 +106,14 @@ Page({
   //  wx.navigateTo({
   //    url: '/pages/newLogin/employeeManagement/employeeManagement',
   //  })
+  // wx.navigateTo({
+  //   url: '/pages/newsRoom/entrance/entrance',
+  // })
   wx.navigateTo({
-    url: '/pages/newsRoom/entrance/entrance',
+    url: '/pages/newsRoom/newEntrance/newEntrance',
   })
+
+  
   },
    capital(){//签约管理
         wx.navigateTo({
