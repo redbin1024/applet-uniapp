@@ -1,0 +1,141 @@
+<view class="main">
+	<view class="title">
+		客户姓名
+	</view>
+	<view class="inp">
+		<input type="text" placeholder="请输入客户姓名"/>
+	</view>
+	<view class="title">
+		联系方式
+	</view>
+	<view class="inp">
+		<input type="text" placeholder="请输入联系方式"/>
+	</view>
+	<view class="title">
+		是否到店
+	</view>
+	<view class="inp" id="inp">
+		<view>
+			请选择到店情况
+		</view>
+		<view>
+			<image src="http://cdn.xiaodingdang1.com/2024/11/18/7fead5424a7a4e9c8305349fc5b8da16.png" mode="" style="width: 14rpx;height: 24rpx;"/>
+		</view>
+	</view>
+	<view class="title">
+		选择套餐
+	</view>
+	<view class="inp" id="inp">
+		<view>
+			请选择套餐
+		</view>
+		<view>
+			<image src="http://cdn.xiaodingdang1.com/2024/11/18/7fead5424a7a4e9c8305349fc5b8da16.png" mode="" style="width: 14rpx;height: 24rpx;"/>
+		</view>
+	</view>
+	<view class="title">
+		套餐价格
+	</view>
+	<view class="inp">
+		<input type="text" placeholder="套餐价格"/>
+	</view>
+	<view class="title">
+		收款方式
+	</view>
+	<view id="radio-label">
+		<radio-group bindchange="radioChange">
+			<label class="radio-label" wx:for="{{options}}" wx:key="id">
+				<radio value="{{item.id}}" checked="{{item.id === selectedId}}">{{item.name}}</radio>
+			</label>
+		</radio-group>
+	</view>
+	<view class="title">
+		实收
+	</view>
+	<view class="inp">
+		<input type="text" placeholder="请输入实收金额"/>
+	</view>
+	<view class="title">
+		未收
+	</view>
+	<view class="inp">
+		<input type="text" placeholder="请输入实收金额"/>
+	</view>
+	<view class="title">
+		其他收费
+	</view>
+	<view class="inp">
+		<input type="text" placeholder="请输入实收金额"/>
+	</view>
+	<view class="title">
+		入住房号
+	</view>
+	<view class="inp" id="inp">
+		<view>
+			请选择房号
+		</view>
+		<view>
+			<image src="http://cdn.xiaodingdang1.com/2024/11/18/7fead5424a7a4e9c8305349fc5b8da16.png" mode="" style="width: 14rpx;height: 24rpx;"/>
+		</view>
+	</view>
+	<view class="title">
+		服务开始时间
+	</view>
+	<view class="inp" id="inp">
+		<view>
+			请选择服务开始时间
+		</view>
+		<view>
+			<image src="http://cdn.xiaodingdang1.com/2024/11/18/7fead5424a7a4e9c8305349fc5b8da16.png" mode="" style="width: 14rpx;height: 24rpx;"/>
+		</view>
+	</view>
+	<view class="title">
+		服务结束时间
+	</view>
+	<view class="inp" id="inp">
+		<view>
+			请选择服务结束时间
+		</view>
+		<view>
+			<image src="http://cdn.xiaodingdang1.com/2024/11/18/7fead5424a7a4e9c8305349fc5b8da16.png" mode="" style="width: 14rpx;height: 24rpx;"/>
+		</view>
+	</view>
+	<view class="title">
+		签约时间
+	</view>
+	<view class="inp" id="inp">
+		<view>
+			请选择签约时间
+		</view>
+		<view>
+			<image src="http://cdn.xiaodingdang1.com/2024/11/18/7fead5424a7a4e9c8305349fc5b8da16.png" mode="" style="width: 14rpx;height: 24rpx;"/>
+		</view>
+	</view>
+	<view class="title">
+		宝妈生日
+	</view>
+	<view class="inp" id="inp">
+		<view>
+			请选择宝妈生日
+		</view>
+		<view>
+			<image src="http://cdn.xiaodingdang1.com/2024/11/18/7fead5424a7a4e9c8305349fc5b8da16.png" mode="" style="width: 14rpx;height: 24rpx;"/>
+		</view>
+	</view>
+	<view class="title">
+		备注
+	</view>
+	<view class="inp">
+		<textarea type="text" placeholder="备注内容" class="textarea"/>
+	</view>
+</view>
+<view class="black">
+</view>
+<view class="btn">
+	<view class="btn1">
+		修改
+	</view>
+	<view class="btn2">
+		确定
+	</view>
+</view>

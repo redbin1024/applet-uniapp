@@ -4,7 +4,6 @@
 	background-size: cover;
 	background-position: center; /* 可选，确保背景图片居中 */
 	background-repeat: no-repeat; /* 可选，确保背景图片不重复 */
-	height: 100vh;
 }
 .content{
 	padding:180rpx 32rpx 0 32rpx;

@@ -18,7 +18,7 @@
 			<view class="title2">
 				管理端
 			</view> -->
-			<view class="next" bindtap="customer">
+			<view class="next" bindtap="customer"> 
 				<view class="next1">
 					<view class="next1_1">
 						客户分析

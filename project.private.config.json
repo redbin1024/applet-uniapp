@@ -2632,6 +2632,13 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newGuestCapital/orderDetil/orderDetil",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

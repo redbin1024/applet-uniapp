@@ -195,7 +195,8 @@
     "pages/newsRoom/entranceIndex/entranceIndex",
     "pages/newGuestCapital/roomDetails/roomDetails",
     "pages/management/customer/customer",
-    "pages/newGuestCapital/ddList/ddList"
+    "pages/newGuestCapital/ddList/ddList",
+    "pages/newGuestCapital/orderDetil/orderDetil"
   ],
   "subPackages": [
     {

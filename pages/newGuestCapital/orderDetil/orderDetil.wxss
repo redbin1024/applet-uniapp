@@ -1,0 +1,64 @@
+.main{
+	background: #f9fbfc;
+	padding: 20rpx 32rpx;
+}
+.title{
+	color: #333333;
+	font-size: 30rpx;
+	margin-top: 20rpx;
+}
+.inp{
+	background: #ffff;
+	padding: 26rpx 24rpx;
+	border-radius: 3rpx;
+	margin-top: 20rpx;
+	color: #8F959E;
+	font-size: 28rpx;
+}
+#inp{
+	display: flex;
+	justify-content: space-between;
+	color: #8F959E;
+	font-size: 28rpx;
+}
+.textarea{
+	height: 180rpx;
+}
+.black{
+	height: 200rpx;
+}
+.btn{
+	position: fixed;
+	bottom: 0;
+	display: flex;
+	width: 100%;
+	justify-content: space-around;
+	padding: 20rpx 0 70rpx 0;
+background: #ffff;
+z-index: 999;
+}
+.btn1{
+	width: 45%;
+	border: 1rpx solid #AAAAAA;
+	border-radius: 100rpx;
+	height: 80rpx;
+	text-align: center;
+	line-height: 80rpx;
+	color: #333333;
+}
+.btn2{
+	width: 45%;
+	border-radius: 100rpx;
+	height: 80rpx;
+	text-align: center;
+	line-height: 80rpx;
+	background: #3F6FFF;
+	color: #ffff;
+}
+
+#radio-label{
+	margin: 40rpx 0;
+}
+.radio-label{
+	margin-right: 50rpx;
+}
