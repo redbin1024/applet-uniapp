@@ -1,4 +1,4 @@
-<navigation background="{{bgColor}}" color="{{wzColor}}" title='客资跟踪' isSowArrow="{{true}}"></navigation>
+<navigation background="{{bgColor}}" color="{{wzColor}}" title='客户轨迹' isSowArrow="{{true}}"></navigation>
 <view class="mian">
 	<view class="head">
 		<view class="head1">
@@ -14,7 +14,7 @@
 				</view>
 			</view>
 		</view>
-		<view>
+		<view bindtap="phoneCall" data-tel="{{item.tel}}">
 			<image src="http://cdn.xiaodingdang1.com/2024/11/14/42cfd22b83634547ac4ac7981359c24a.png" mode="" style="width: 116rpx;height: 80rpx;"/>
 		</view>
 	</view>
@@ -130,7 +130,7 @@
 				</view>
 			</view>
 		</view>
-		<view class="contrent1Detile">
+		<!-- <view class="contrent1Detile">
 			<view class="contrent1Detile_1">
 				<view class="fgx">
 				</view>
@@ -228,7 +228,7 @@
 					</view>
 				</view>
 			</view>
-		</view>
+		</view> -->
 		<view class="contrent1Detile">
 			<view class="contrent1Detile_1">
 				<view class="fgx">

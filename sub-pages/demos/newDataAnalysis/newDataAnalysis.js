@@ -260,27 +260,27 @@ trajectoryTop(){//客户轨迹分析-头部信息
     let data1=[
       {
         value:res.data.data.FWPLSJ[0].duration,
-        name:res.data.data.FWPLSJ[0].title+res.data.data.FWPLSJ[0].durationStr,
+        name:res.data.data.FWPLSJ[0].title+res.data.data.FWPLSJ[0].durationStrMinute,
         itemStyle: {color: '#3FC5FF'}
       },
       {
         value:res.data.data.FWPLSJ[1].duration,
-        name:res.data.data.FWPLSJ[1].title+res.data.data.FWPLSJ[1].durationStr,
+        name:res.data.data.FWPLSJ[1].title+res.data.data.FWPLSJ[1].durationStrMinute,
         itemStyle: {color: '#953FFF'}
       },
       {
         value:res.data.data.FWPLSJ[2].duration,
-        name:res.data.data.FWPLSJ[2].title+res.data.data.FWPLSJ[2].durationStr,
+        name:res.data.data.FWPLSJ[2].title+res.data.data.FWPLSJ[2].durationStrMinute,
         itemStyle: {color: '#FA8710'}
       },
       {
         value:res.data.data.FWPLSJ[3].duration,
-        name:res.data.data.FWPLSJ[3].title+res.data.data.FWPLSJ[3].durationStr,
+        name:res.data.data.FWPLSJ[3].title+res.data.data.FWPLSJ[3].durationStrMinute,
         itemStyle: {color: '#1DBE86'}
       },
       {
         value:res.data.data.FWPLSJ[4].duration,
-        name:res.data.data.FWPLSJ[4].title+res.data.data.FWPLSJ[3].durationStr,
+        name:res.data.data.FWPLSJ[4].title+res.data.data.FWPLSJ[3].durationStrMinute,
         itemStyle: {color: '#F56A75'}
       },
     ]
@@ -354,7 +354,7 @@ trajectoryTop(){//客户轨迹分析-头部信息
               {
                 name: 'Access From',
                 type: 'pie',
-                radius: '90%',
+                radius: '85%',
                 center: ['30%', '50%'], // 调整图位置，[0]左右，[1]上下
                 data: this.data.fwplcs,
                 emphasis: {
@@ -401,7 +401,7 @@ trajectoryTop(){//客户轨迹分析-头部信息
               {
                 name: 'Access From',
                 type: 'pie',
-                radius: '90%',
+                radius: '85%',
                 center: ['30%', '50%'], // 调整图位置，[0]左右，[1]上下
                 data: this.data.fwplsj,
                 emphasis: {
@@ -428,5 +428,15 @@ trajectoryTop(){//客户轨迹分析-头部信息
             ]
         };
           return option;
+        },
+        phoneCall(e){
+          let tel=e.currentTarget.dataset.tel 
+          console.log(tel);
+          wx.makePhoneCall({
+            phoneNumber:tel,
+            success: function () {
+            console.log("成功拨打电话")
+            },
+            })
         },
 })
