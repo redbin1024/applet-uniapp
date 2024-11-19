@@ -6,6 +6,10 @@ Page({
    * 页面的初始数据
    */
   data: {
+    indicatorDots: true,
+    autoplay: true,
+    interval: 2000,
+    duration: 500,
     dateType:'',
     year:'',
     month:0,
@@ -553,5 +557,8 @@ currentDate.setMonth(currentMonth - 1);
   var d = date.getDate()
   d = d < 10 ? '0' + d : d
   return y + '-' + m 
+},
+swiperChange(){
+  console.log('1111111');
 }
 });

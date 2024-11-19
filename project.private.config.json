@@ -2709,6 +2709,13 @@
           "query": "userId=1856637465660538882&item=%7B%22tenantId%22%3Anull%2C%22userId%22%3A%221856637465660538882%22%2C%22username%22%3Anull%2C%22unionid%22%3Anull%2C%22openid%22%3Anull%2C%22utype%22%3Anull%2C%22tel%22%3A%2215111129199%22%2C%22nickname%22%3A%22%E6%9D%8E%E5%AE%81%22%2C%22sex%22%3Anull%2C%22avatar%22%3Anull%2C%22city%22%3Anull%2C%22address%22%3Anull%2C%22lastLoginTime%22%3A%222024-11-18%2020%3A51%3A38%22%2C%22lastLoginIp%22%3A%2239.144.190.8%22%2C%22ipLocation%22%3A%22%E7%A7%BB%E5%8A%A8%22%2C%22rolePermission%22%3Anull%2C%22dueDate%22%3Anull%2C%22birthDate%22%3Anull%2C%22suiteName%22%3A%22%22%2C%22roomNumber%22%3A%22%22%2C%22staffPost%22%3A%22%22%2C%22clubName%22%3A%22%E6%BE%9C%E6%82%A6%E6%B9%BE%E6%9C%88%E5%AD%90%E4%BC%9A%E6%89%80%22%2C%22hasBindPhone%22%3Afalse%2C%22status%22%3Anull%2C%22appid%22%3Anull%2C%22roleKey%22%3Anull%2C%22followUpNum%22%3Anull%2C%22createTime%22%3Anull%2C%22customerName%22%3Anull%2C%22customerId%22%3Anull%2C%22source%22%3Anull%2C%22roles%22%3A%5B%5D%7D",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newGuestCapital/room/room",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

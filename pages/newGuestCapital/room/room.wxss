@@ -332,10 +332,14 @@
 	line-height: 70rpx;
 }
 
+swiper{
+	height: 100vh;
+}
 .rooms{
 	display: flex;
 	flex-wrap: wrap;
 	padding: 0rpx 30rpx 20rpx 30rpx;
+	height: 100vh;
 }
 .room{
 	margin-top: 20rpx;
