@@ -55,7 +55,7 @@
     </view>
   </view>
   <view class="list" wx:for="{{userStatsList}}" wx:key="index">
-  <view class="list1"  bindtap="next" data-userid="{{item.userId}}" data-item="{{item}}">
+  <view class="list1"  bindtap="nexts" data-userid="{{item.userId}}" data-item="{{item}}">
     <image src="{{item.avatar}}" mode="" style="width: 110rpx;height: 110rpx;border-radius: 50rpx;"/>
   <view class="list2">
     <view class="name">

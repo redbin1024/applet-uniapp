@@ -156,7 +156,12 @@ wx.getSystemInfo({
       })
     }
   },
-  next(e){
+  next(){
+    wx.navigateBack({
+      delta: 1
+    })
+  },
+  nexts(e){
     let userId= e.currentTarget.dataset.userid
     let item= e.currentTarget.dataset.item
     // wx.navigateTo({
