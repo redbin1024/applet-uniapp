@@ -2716,6 +2716,34 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newGuestCapital/orderDetil/orderDetil",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newGuestCapital/orderDetil/orderDetil",
+          "query": "customerId=1853269910199779329",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newGuestCapital/orderDetil/orderDetil",
+          "query": "customerId=1853269910199779329",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newGuestCapital/orderDetil/orderDetil",
+          "query": "customerId=1853269910199779329",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

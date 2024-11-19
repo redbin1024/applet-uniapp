@@ -6,6 +6,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    packageIndex:'',
     roomNumber:'',
     packageName:'',
     source:'',
@@ -69,40 +70,8 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    this.getOrderDetail(options.customerId)
     this.getList()
-    if(options.item){
-      let item=JSON.parse(options.item)
-      console.log(item);
-      this.setData({
-        name:item.customerName,
-        tel:item.tel,
-        wechat:item.wechat,
-        source:item.source,
-        isArrivedAtStore:item.isArrivedAtStore,
-        isArrivedAtStoreName:item.isArrivedAtStore?'是':'否',
-        arrivedAtStoreNumber:item.arrivedAtStoreNumber,
-        momBirthday:item.momBirthday,
-        dueDate:item.dueDate,
-        contractSignDate:item.contractSignDate,
-        serviceEndDate:item.serviceEndDate,
-        serviceStartDate:item.serviceStartDate,
-        otherAmount:item.otherAmount,
-        paymentAmount:item.paymentAmount,
-        actualPaymentType:item.actualPaymentType,
-        serviceEndDate:item.serviceEndDate,
-        contractNotes:item.contractNotes,
-        packageName:item.packageName,
-        packagePrice:item.mealPrice,
-        suitesId:item.suiteId,
-        roomNumber:item.roomNumber,
-        typeIf:options.typeIf,
-        updateId:item.id,
-        roomId:item.roomId,
-        disabledShow:true,
-        unpaidAmount:item.unpaidAmount
-      })
-      this.getSuitesList();
-    }
 
   },
 
@@ -124,7 +93,6 @@ Page({
         App.globalData.capsule.height +
         App.globalData.system.statusBarHeight,
     });
-    this.getPageList();
   },
 
   /**
@@ -159,7 +127,7 @@ Page({
   },
   inputPrice(e) {
     let number1 = parseFloat(e.detail.value);
-    let number2 = parseFloat(this.data.pageList[this.data.mealId].packagePrice);
+    let number2 = parseFloat(this.data.pageList[this.data.packageIndex].packagePrice);
     if (number1 < number2) {
       this.setData({
         paymentAmount: e.detail.value,
@@ -206,12 +174,8 @@ Page({
     console.log("form发生了submit事件，携带数据为：", e.detail.value);
     let param = {
       ...e.detail.value,
-      mealId: this.data.mealId
-        ? this.data.pageList[this.data.mealId].packageId
-        : "",
-      roomId: this.data.suiteIndex
-        ? this.data.roomId
-        : "",
+      mealId: this.data.mealId,
+      roomId: this.data.roomId,
         followerId:wx.getStorageSync('userId'),
         source:this.data.source,
         isArrivedAtStore:this.data.isArrivedAtStore,
@@ -245,15 +209,16 @@ Page({
   },
   bindPickerChange(e) {
     this.setData({
-      mealId: e.detail.value,
-      suiteIndex: "",
+      suiteIndex: e.detail.value,
       packageName:this.data.pageList[e.detail.value].packageName,
       packagePrice:this.data.pageList[e.detail.value].packagePrice,
-      suitesId:this.data.pageList[e.detail.value].suiteId
+      suitesId:this.data.pageList[e.detail.value].suiteId,
+      mealId:this.data.pageList[e.detail.value].packageId
     });
     this.getSuitesList();
   },
   getSuitesList() {
+    let left=this
     axios
       .get(api.suitesList, {
         suitesId:this.data.suitesId,
@@ -266,17 +231,22 @@ Page({
               suitesList: [{ roomNumber: "暂无数据", roomId: "-1" }],
             });
           } else {
+            let index=data.findIndex(
+              (item) => item.roomId == left.data.roomId
+            )
             this.setData({
               suitesList: data,
               suiteIndex: data.findIndex(
-                (item) => item.roomId == this.data.roomId
+                (item) => item.roomId == left.data.roomId
               ),
+              roomNumber:data[index].roomNumber
             });
           }
         }
       });
   },
   getPageList() {
+    let left=this
     let data = {
       pageSize: 100,
       pageNum: 1,
@@ -284,8 +254,16 @@ Page({
     axios.get(api.packageList, data).then((res) => {
       if (res.data.code == 200) {
         let data = res.data.data;
+        let index=data.findIndex(
+          (item) => item.packageId == left.data.mealId
+        )
         this.setData({
+          packageIndex: data.findIndex(
+            (item) => item.packageId == left.data.mealId
+          ),
           pageList: data,
+          packageName:data[index].packageName,
+          packagePrice:data[index].packagePrice,
         });
       }
     });
@@ -333,4 +311,52 @@ Page({
           }
     })
   },
+  getOrderDetail(customerId){
+    let left=this
+    let data={
+      customerId:customerId
+    }
+    axios.get(api.getOrderDetail,data).then(res => {
+      if(res.data.code==200){
+        let item=res.data.data
+          left.setData({
+            name:item.name,
+            tel:item.tel,
+            wechat:item.wechat,
+            source:item.source,
+            isArrivedAtStore:item.isArrivedAtStore,
+            isArrivedAtStoreName:item.isArrivedAtStore?'是':'否',
+            arrivedAtStoreNumber:item.arrivedAtStoreNumber,
+            momBirthday:item.momBirthday,
+            dueDate:item.dueDate,
+            contractSignDate:item.contractSignDate,
+            serviceEndDate:item.serviceEndDate,
+            serviceStartDate:item.serviceStartDate,
+            otherAmount:item.otherAmount,
+            paymentAmount:item.paymentAmount,
+            actualPaymentType:item.actualPaymentType,
+            serviceEndDate:item.serviceEndDate,
+            contractNotes:item.contractNotes,
+            packageName:item.packageName,
+            packagePrice:item.mealPrice,
+            suitesId:item.suiteId,
+            roomNumber:item.roomNumber,
+            updateId:item.id,
+            roomId:item.roomId,
+            disabledShow:true,
+            unpaidAmount:item.unpaidAmount,
+            mealId:item.mealId
+          })
+          left.getSuitesList()
+    left.getPageList();
+          
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  }
 });

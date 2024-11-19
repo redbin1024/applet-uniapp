@@ -213,7 +213,7 @@ let datess=this.getOccupationStyless(lastMonth,lastMonths)
     //   roomXX:roomXX
     // });
     wx.navigateTo({
-      url: '/pages/newGuestCapital/orderDetil/orderDetil',
+      url: '/pages/newGuestCapital/orderDetil/orderDetil?customerId='+roomXX.customerId,
     })
   },
   choice(e) {

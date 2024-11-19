@@ -80,7 +80,7 @@
 							<view class="form_label">选择套餐</view>
 					</view>
 					<view class="form_input">
-							<picker bindchange="bindPickerChange" range="{{ pageList }}" range-key="{{ 'packageName' }}"
+							<picker bindchange="bindPickerChange"  value="{{packageIndex }}" range="{{ pageList }}" range-key="{{ 'packageName' }}"
 									mode="selector">
 									<view class="picker">
 											{{ packageName || "选择套餐" }}

@@ -248,5 +248,7 @@ module.exports = {
     comment: baseUrl + "mp/analysis/comment", //用户评论
     collect: baseUrl + "mp/analysis/collect", //用户收藏
     trajectoryTop: baseUrl + "mp/analysis/trajectoryTop", //客户轨迹分析-头部信息
+
+    getOrderDetail: baseUrl + "mp/customer_track/getOrderDetail", //获取订单详情-销售端
 };
 
