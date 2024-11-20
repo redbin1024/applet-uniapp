@@ -191,5 +191,9 @@ Page({
       },
     })
   },
-
+  closePopup(){
+    this.setData({
+      showIndex:null
+    })
+  }
 })

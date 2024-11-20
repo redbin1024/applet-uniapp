@@ -318,8 +318,8 @@
 				</view>
 			</view>
 		</view>
-		<swiper bindchange="swiperChange" indicator-dots="{{indicatorDots}}" autoplay="{{autoplay}}" interval="{{interval}}" duration="{{duration}}">
-			<swiper-item>
+		<!-- <swiper bindchange="swiperChange" indicator-dots="{{indicatorDots}}" autoplay="{{autoplay}}" interval="{{interval}}" duration="{{duration}}">
+			<swiper-item> -->
 		<view class="rooms">
 			<view class="room" wx:for="{{checkinStatusList}}" wx:key="index">
 				<!-- <view class="roomTitle">
@@ -377,8 +377,8 @@
 				</view>
 			</view>
 		</view>
-	</swiper-item>
-</swiper>
+	<!-- </swiper-item>
+</swiper> -->
 </view>
 </scroll-view>
 </view>
