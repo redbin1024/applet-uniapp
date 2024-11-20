@@ -275,10 +275,10 @@ Page({
         month:-1,
         name:'本月',
       },
-      {
-        month:-2,
-        name:'历史',
-      },
+      // {
+      //   month:-2,
+      //   name:'历史',
+      // },
     ],
     wzColor:'#ffffff',
     indexSel:0,
@@ -292,7 +292,7 @@ Page({
     },
     month:-1,
     year:'',
-    choicename: "本月",
+    choicename: "历史",
     cluEpullDownShow: false,
     bgColor: "",
     queryPeriod: 0,
@@ -389,14 +389,14 @@ Page({
     // this.getPageList();
      // 初始化日期选项，推移六个月的日期
      const dateOptions = [
-      {
-        month:-1,
-        name:'本月',
-      },
-      {
-        month:-3,
-        name:'当天',
-      },
+      // {
+      //   month:-1,
+      //   name:'本月',
+      // },
+      // {
+      //   month:-3,
+      //   name:'当天',
+      // },
     ];
     for (let i = 5; i >= 0; i--) {
       const date = new Date();
@@ -486,6 +486,7 @@ Page({
     this.setData({
       cluEpullDownShow: !this.data.cluEpullDownShow,
       choiceIndex: -3,
+      timeTabIndex:-1
     });
   },
   getleadStats() {
@@ -533,9 +534,9 @@ Page({
   },
   onLab(e) {
     let id = e.currentTarget.dataset.id;
-    console.log(id);
     this.setData({
       intentLeve: id,
+      pageNum:1
     });
     this.getPageList();
   },
@@ -782,7 +783,8 @@ Page({
       let month=e.currentTarget.dataset.month
       this.setData({
         timeTabIndex:index,
-        newMonth:month
+        newMonth:month,
+        choicename:'历史'
       })
       this.getnewLeadStats()
     },

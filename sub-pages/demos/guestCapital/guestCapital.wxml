@@ -32,17 +32,17 @@
 				<view wx:for="{{timeTabList}}" wx:key="index" class="{{timeTabIndex==index?'timeTabActive':'problemtitle2'}}" bindtap="timeTab" data-index="{{index}}" data-month="{{item.month}}">
 						{{item.name}}
 				</view>
+				<view class="inform2_1">
+					<view class="inform2_2">
+						<picker bindchange="bindPickerChange3" mode="selector" mode:value="{{indexSel2}}" range="{{cloeList1}}" range-key="name">
+							<view class="picker">
+								{{choicename}}
+							</view>
+						</picker>
+					</view>
+					<image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
+				</view>
 		</view>
-			 <!-- <view class="inform2_1">
-				 <view class="inform2_2">
-					 <picker bindchange="bindPickerChange3" mode="selector" mode:value="{{indexSel2}}" range="{{cloeList1}}" range-key="name">
-						 <view class="picker">
-							 {{choicename}}
-						 </view>
-					 </picker>
-				 </view>
-				 <image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
-			 </view> -->
 			</view>
 			<view class="inform2_3">
 				<!-- <view class="inform2_4">
@@ -188,8 +188,8 @@
 		 </view>
 	
 		<view class="contentTab">
-			<view wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick" data-intentleve="{{item.name}}">
-				<view class="{{currentIndex==index?'title-sel-selected':'title-sel-selecteds'}}" wx:if="{{index==0}}">
+			<view wx:for="{{tabList}}" wx:key="index" >
+				<view class="{{currentIndex==index?'title-sel-selected':'title-sel-selecteds'}}" wx:if="{{index==0}}" data-index="{{index}}" bindtap="titleClick" data-intentleve="{{item.name}}">
 					<view>
 					{{item.name}}
 					</view>
@@ -199,7 +199,7 @@
 					<view class="line-style" wx:if="{{currentIndex==0}}">
 					</view>
 				</view>
-				<view class="{{currentIndex==index?'title-sel-selected1':'title-sel-selecteds1'}}" wx:if="{{index==1}}">
+				<view class="{{currentIndex==index?'title-sel-selected1':'title-sel-selecteds1'}}" wx:if="{{index==1}}" data-index="{{index}}" bindtap="titleClick" data-intentleve="{{item.name}}">
 					<view>
 					{{item.name}}
 					</view>
@@ -209,7 +209,7 @@
 				<view class="line-style1" wx:if="{{currentIndex==1}}">
 				</view>
 				</view>
-				<view class="{{currentIndex==index?'title-sel-selected2':'title-sel-selecteds2'}}" wx:if="{{index==2}}">
+				<view class="{{currentIndex==index?'title-sel-selected2':'title-sel-selecteds2'}}" wx:if="{{index==2}}" data-index="{{index}}" bindtap="titleClick" data-intentleve="{{item.name}}">
 					<view>
 					{{item.name}}
 					</view>
@@ -219,7 +219,7 @@
 					<view class="line-style2" wx:if="{{currentIndex==2}}">
 					</view>
 				</view>
-				<view class="{{currentIndex==index?'title-sel-selected3':'title-sel-selecteds3'}}" wx:if="{{index==3}}">
+				<view class="{{currentIndex==index?'title-sel-selected3':'title-sel-selecteds3'}}" wx:if="{{index==3}}" data-index="{{index}}" bindtap="titleClick" data-intentleve="{{item.name}}">
 					<view>
 						{{item.name}}
 					</view> 

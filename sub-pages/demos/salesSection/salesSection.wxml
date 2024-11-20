@@ -101,14 +101,14 @@
                                     {{item.name}}
                                 </view>
                             </view>
-                            <!-- <view class="inform2_1" bindtap="cluEpullDown">
+                            <view class="inform2_1" bindtap="cluEpullDown">
                                 <view class="inform2_2">
                                     {{choicename}}
                                 </view>
                                 <image
                                     src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png"
                                     mode="" style="width: 20rpx;height: 13rpx;" />
-                            </view> -->
+                            </view>
                         </view>
                         <view class="inform2_3">
                             <!-- <view class="inform2_4">
@@ -217,8 +217,8 @@
                         </view>
                     </view> -->
                     <view class="contentTab">
-                        <view wx:for="{{tabList}}" wx:key="index" data-id="{{item.id}}" bindtap="onLab" >
-                            <view class="{{intentLeve==index?'title-sel-selected':'title-sel-selecteds'}}" wx:if="{{index==0}}">
+                        <view wx:for="{{tabList}}" wx:key="index"  >
+                            <view class="{{intentLeve==index?'title-sel-selected':'title-sel-selecteds'}}" wx:if="{{index==0}}" data-id="{{item.id}}" bindtap="onLab">
                                 <view>
                                 {{item.name}}
                                 </view>
@@ -228,7 +228,7 @@
                                 <view class="line-style" wx:if="{{intentLeve==0}}">
                                 </view>
                             </view>
-                            <view class="{{intentLeve==index?'title-sel-selected1':'title-sel-selecteds1'}}" wx:if="{{index==1}}">
+                            <view class="{{intentLeve==index?'title-sel-selected1':'title-sel-selecteds1'}}" wx:if="{{index==1}}" data-id="{{item.id}}" bindtap="onLab">
                                 <view>
                                 {{item.name}}
                                 </view>
@@ -238,7 +238,7 @@
                             <view class="line-style1" wx:if="{{intentLeve==1}}">
                             </view>
                             </view>
-                            <view class="{{intentLeve==index?'title-sel-selected2':'title-sel-selecteds2'}}" wx:if="{{index==2}}">
+                            <view class="{{intentLeve==index?'title-sel-selected2':'title-sel-selecteds2'}}" wx:if="{{index==2}}" data-id="{{item.id}}" bindtap="onLab">
                                 <view>
                                 {{item.name}}
                                 </view>
@@ -248,7 +248,7 @@
                                 <view class="line-style2" wx:if="{{intentLeve==2}}">
                                 </view>
                             </view>
-                            <view class="{{intentLeve==index?'title-sel-selected3':'title-sel-selecteds3'}}" wx:if="{{index==3}}">
+                            <view class="{{intentLeve==index?'title-sel-selected3':'title-sel-selecteds3'}}" wx:if="{{index==3}}" data-id="{{item.id}}" bindtap="onLab">
                                 <view>
                                     {{item.name}}
                                 </view> 

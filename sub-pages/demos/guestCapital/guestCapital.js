@@ -20,10 +20,10 @@ Page({
         month:-1,
         name:'本月',
       },
-      {
-        month:-2,
-        name:'历史',
-      },
+      // {
+      //   month:-2,
+      //   name:'历史',
+      // },
     ],
     wzColor:"#ffffff",
     tagGroupShow:true,
@@ -51,7 +51,7 @@ Page({
     },
     rool:false,
     principal:'',
-    choicename:'本月',
+    choicename:'历史',
     month:-1,
     year:'',
     choicename1:'本月',
@@ -127,14 +127,14 @@ Page({
     this.tagGroup()
     // 初始化日期选项，推移六个月的日期
     const dateOptions1 = [
-      {
-        month:-1,
-        name:'本月',
-      },
-      {
-        month:-3,
-        name:'当天',
-      },
+      // {
+      //   month:-1,
+      //   name:'本月',
+      // },
+      // {
+      //   month:-3,
+      //   name:'当天',
+      // },
     ];
     const dateOptions = [
       {
@@ -240,8 +240,9 @@ Page({
       let intentLeve= e.currentTarget.dataset.intentleve
         this.setData({
           //拿到当前索引并动态改变
+          pageNum:1,
           currentIndex:index,
-          intentLeve:intentLeve
+          intentLeve:intentLeve,
         })
         this.getList()
     },
@@ -444,7 +445,7 @@ data.timeCycle=left.data.timeCycle
     cluEpullDown(){
       this.setData({
         cluEpullDownShow:!this.data.cluEpullDownShow,
-        choicename:'本月',
+        choicename:'历史',
         windowHeight:'',
         rool:!this.data.rool
       })
@@ -452,7 +453,7 @@ data.timeCycle=left.data.timeCycle
     cluEpullDown1(){
       this.setData({
         cluEpullDownShow:!this.data.cluEpullDownShow,
-        choicename:'本月',
+        choicename:'历史',
         windowHeight: wx.getSystemInfoSync().windowHeight,
         rool:!this.data.rool
       })
@@ -479,7 +480,8 @@ data.timeCycle=left.data.timeCycle
       choiceIndex:queryPeriod,
       choicename:choicename,
       month:month,
-      year:year
+      year:year,
+      timeTabIndex:-1
     })
     this.getleadStats()
     },
@@ -1001,7 +1003,8 @@ wx.navigateTo({
       let month=e.currentTarget.dataset.month
       this.setData({
         timeTabIndex:index,
-        newMonth:month
+        newMonth:month,
+        choicename:'历史'
       })
       this.getnewLeadStats()
     },
