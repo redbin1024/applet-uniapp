@@ -28,7 +28,7 @@ Page({
         name:'第五次到店',
       },
     ],
-    isArrivedAtStore:-1,
+    isToStore:-1,
     isArrivedIndex:'',
     isArrivedList:[
       {
@@ -198,7 +198,7 @@ Page({
       });
       return
     }
-    if (this.data.isArrivedAtStore==-1) {
+    if (this.data.isToStore==-1) {
       wx.showToast({
         title: `请选择到店情况`,
         icon: "none",
@@ -206,7 +206,7 @@ Page({
       });
       return
     }
-    if (this.data.isArrivedAtStore==1&&!this.data.arrivedAtStoreNumber) {
+    if (this.data.isToStore==1&&!this.data.arrivedAtStoreNumber) {
       wx.showToast({
         title: `请选择到店次数`,
         icon: "none",
@@ -237,9 +237,9 @@ Page({
           : this.data.customIndex == 1
             ? false
             : "",
-        isArrivedAtStore:this.data.isArrivedAtStore
+            isToStore:this.data.isToStore
     };
-    if(this.data.isArrivedAtStore==1){
+    if(this.data.isToStore==1){
       param.arrivedAtStoreNumber=this.data.arrivedAtStoreNumber
     }
     // console.log(param, "ppppp");
@@ -336,7 +336,7 @@ Page({
   bindPickerCustomChange1: function (e) {//到店情况
     console.log("picker发送选择改变，携带值为", e.detail.value);
     this.setData({
-      isArrivedAtStore: this.data.isArrivedList[e.detail.value].index,
+      isToStore: this.data.isArrivedList[e.detail.value].index,
       isArrivedIndex:e.detail.value
     });
   },

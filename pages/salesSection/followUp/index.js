@@ -25,7 +25,7 @@ Page({
         name:'第五次到店',
       },
     ],
-    isArrivedAtStore:'',
+    isToStore:'',
     reachIndex:-1,
     reachList:[
       {
@@ -163,7 +163,7 @@ Page({
     let index = e.currentTarget.dataset.index;
     this.setData({
       reachIndex: id,
-      isArrivedAtStore:index
+      isToStore:index
     });
   },
   onClickLevel(e) {
@@ -187,9 +187,9 @@ Page({
       intentLeve: this.data.intentionList[this.data.intentionActive],
       customerId: this.data.customerId,
       customerTagId: this.data.listId,
-      isArrivedAtStore:this.data.isArrivedAtStore,
+      isToStore:this.data.isToStore,
     };
-    if(this.data.isArrivedAtStore==1){
+    if(this.data.isToStore==1){
       param.arrivedAtStoreNumber=this.data.arrivedAtStoreNumber
     }
     axios.post(api.customerOperate, param).then((res) => {

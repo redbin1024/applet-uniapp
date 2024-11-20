@@ -158,14 +158,14 @@ Page({
     console.log("form发生了submit事件，携带数据为：", e.detail.value);
     const param = {
       ...e.detail.value,
-      isArrivedAtStore: e.detail.value.isArrivedAtStore == "是" ? true : false,
+      isToStore: e.detail.value.isToStore == "是" ? true : false,
       isValid:
         this.data.customIndex == 0
           ? true
           : this.data.customIndex == 1
           ? false
           : "",
-      isArrivedAtStore: this.data.isArrivedIndex == 0 ? true : false,
+          isToStore: this.data.isArrivedIndex == 0 ? true : false,
       customerId: this.data.customerId,
       source:this.data.source,
       arrivedAtStoreNumber:this.data.arrivedAtStoreNumber,
@@ -206,7 +206,7 @@ Page({
               : res.data.data.isValid == false
               ? 1
               : 0,
-          isArrivedIndex: res.data.data.isArrivedAtStore == false ? 1 : 0,
+          isArrivedIndex: res.data.data.isToStore == false ? 1 : 0,
           "deatil.followUpLogs": res.data.data.followUpLogs.slice(0, 1),
           recoverList: res.data.data.followUpLogs.slice(0, 1),
           arrivedAtStoreNumber:res.data.data.arrivedAtStoreNumber,

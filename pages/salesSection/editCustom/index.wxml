@@ -123,7 +123,7 @@
                 <view class="form_label">是否到店</view>
             </view>
             <view class="form_input">
-                <picker bindchange="bindPickerArriveChange" name="isArrivedAtStore" value="{{isArrivedIndex}}" range="{{isArrivedList}}">
+                <picker bindchange="bindPickerArriveChange" name="isToStore" value="{{isArrivedIndex}}" range="{{isArrivedList}}">
                     <view class="picker">
                         {{isArrivedList[isArrivedIndex] || '请选择：'}}
                         <image class="right-icon"

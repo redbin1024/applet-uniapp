@@ -103,14 +103,14 @@
                 <picker bindchange="bindPickerCustomChange1" 
                 mode="selector" mode:value="{{isArrivedIndex}}"  range-key="name"  range="{{isArrivedList}}">
                     <view class="picker">
-                        {{isArrivedAtStore==1?'是':isArrivedAtStore==0?'否':'' || '请选择'}}
+                        {{isToStore==1?'是':isToStore==0?'否':'' || '请选择'}}
                         <image class="right-icon"
                             src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
                     </view>
                 </picker>
             </view>
         </view>
-        <view class="form_group" wx:if="{{isArrivedAtStore==1}}">
+        <view class="form_group" wx:if="{{isToStore==1}}">
             <view class="form_con">
                 <span class="icon">*</span>
                 <view class="form_label">到店次数</view>

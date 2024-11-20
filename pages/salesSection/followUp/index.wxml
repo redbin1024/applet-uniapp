@@ -39,7 +39,7 @@
         </view>
       </view>
     </view>
-    <view class="label_top" wx:if="{{isArrivedAtStore==1}}">
+    <view class="label_top" wx:if="{{isToStore==1}}">
       <view class="header">
         <span class="icon">*</span>
         <view class="label"> 到店次数 </view>

@@ -12,7 +12,7 @@ Page({
     source:'',
     indexSel2:0,
     indexSel3:0,
-    isArrivedAtStore:'',
+    isToStore:'',
     isArrivedAtStoreName:'',
     indexSel4:0,
     arrivedAtStoreNumber:'',
@@ -178,18 +178,19 @@ Page({
       roomId: this.data.roomId,
         followerId:wx.getStorageSync('userId'),
         source:this.data.source,
-        isArrivedAtStore:this.data.isArrivedAtStore,
-        arrivedAtStoreNumber:this.data.arrivedAtStoreNumber
+        isToStore:this.data.isToStore,
+        arrivedAtStoreNumber:this.data.arrivedAtStoreNumber,
+        id:this.data.updateId
     };
     delete param.price;
     // return;
-    if(this.data.typeIf==1){
-      param.id=this.data.updateId
-    }
-    axios.post(this.data.typeIf==1?api.updateOrder:api.orderEntry, param).then((res) => {
+    // if(this.data.typeIf==1){
+    //   param.id=this.data.updateId
+    // }
+    axios.post(api.updateOrder, param).then((res) => {
       if (res.data.code == 200) {
         wx.showToast({
-          title: "录入成功",
+          title: "修改成功",
           icon: "success",
           duration: 2000,
         });
@@ -279,7 +280,7 @@ Page({
     let value=e.detail.value
     this.setData({
       indexSel3:value,
-      isArrivedAtStore:this.data.isArrivedList[value].check,
+      isToStore:this.data.isArrivedList[value].check,
       isArrivedAtStoreName:this.data.isArrivedList[value].name,
     })
   },
@@ -324,8 +325,8 @@ Page({
             tel:item.tel,
             wechat:item.wechat,
             source:item.source,
-            isArrivedAtStore:item.isArrivedAtStore,
-            isArrivedAtStoreName:item.isArrivedAtStore?'是':'否',
+            isToStore:item.isToStore,
+            isArrivedAtStoreName:item.isToStore?'是':'否',
             arrivedAtStoreNumber:item.arrivedAtStoreNumber,
             momBirthday:item.momBirthday,
             dueDate:item.dueDate,

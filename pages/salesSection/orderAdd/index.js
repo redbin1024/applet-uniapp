@@ -11,7 +11,7 @@ Page({
     source:'',
     indexSel2:0,
     indexSel3:0,
-    isArrivedAtStore:'',
+    isToStore:'',
     isArrivedAtStoreName:'',
     indexSel4:0,
     arrivedAtStoreNumber:'',
@@ -78,8 +78,8 @@ Page({
         tel:item.tel,
         wechat:item.wechat,
         source:item.source,
-        isArrivedAtStore:item.isArrivedAtStore,
-        isArrivedAtStoreName:item.isArrivedAtStore?'是':'否',
+        isToStore:item.isToStore,
+        isArrivedAtStoreName:item.isToStore?'是':'否',
         arrivedAtStoreNumber:item.arrivedAtStoreNumber,
         momBirthday:item.momBirthday,
         dueDate:item.dueDate,
@@ -214,7 +214,7 @@ Page({
         : "",
         followerId:wx.getStorageSync('userId'),
         source:this.data.source,
-        isArrivedAtStore:this.data.isArrivedAtStore,
+        isToStore:this.data.isToStore,
         arrivedAtStoreNumber:this.data.arrivedAtStoreNumber
     };
     delete param.price;
@@ -301,7 +301,7 @@ Page({
     let value=e.detail.value
     this.setData({
       indexSel3:value,
-      isArrivedAtStore:this.data.isArrivedList[value].check,
+      isToStore:this.data.isArrivedList[value].check,
       isArrivedAtStoreName:this.data.isArrivedList[value].name,
     })
   },
