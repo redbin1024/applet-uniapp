@@ -154,10 +154,10 @@
 						</view>
 					</view> -->
 					<view class="analyse1" wx:for="{{trajectoryTop.FWCSDynamics}}" wx:key="index">
-						<view class="analyse1_1">
+						<view class="{{index==0?'analyse1_3':'analyse1_1'}}">
 							{{item.title}}
 						</view>
-						<view class="analyse1_2">
+						<view class="{{index==0?'analyse1_3':'analyse1_2'}}">
 							{{item.number}}次
 						</view>
 					</view>
@@ -175,10 +175,10 @@
 						</view>
 					</view> -->
 					<view class="analyse1" wx:for="{{trajectoryTop.FWSJDynamics}}" wx:key="index">
-						<view class="analyse1_1">
+						<view class="{{index==0?'analyse1_3':'analyse1_1'}}">
 							{{item.title}}
 						</view>
-						<view class="analyse1_2">
+						<view class="{{index==0?'analyse1_3':'analyse1_2'}}">
 							{{item.durationStrMinute}}
 						</view>
 					</view>
@@ -196,7 +196,7 @@
 						</view>
 					</view>
 				</view>
-				<view class="step" wx:for="{{trajectoryTop.ZHFWDTDynamics}}" wx:key="index">
+				<view class="step" wx:for="{{ZHFWDTDynamics}}" wx:key="index">
 					<view class="step1">
 						{{item.lastTime}}
 					</view>

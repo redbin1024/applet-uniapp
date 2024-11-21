@@ -9,6 +9,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    ZHFWDTDynamics:[],
     fwplsj:[],
     fwplcs:[],
     trajectoryTop:'',
@@ -284,10 +285,16 @@ trajectoryTop(){//客户轨迹分析-头部信息
         itemStyle: {color: '#F56A75'}
       },
     ]
+    let ZHFWDTDynamics=res.data.data.ZHFWDTDynamics
+    ZHFWDTDynamics.forEach(item=>{
+      let lastTime=item.lastTime.slice(0, 10);
+      item.lastTime=lastTime
+    })
      left.setData({
       trajectoryTop:res.data.data,
       fwplcs:data,
-      fwplsj:data1
+      fwplsj:data1,
+      ZHFWDTDynamics:ZHFWDTDynamics
      })
      left.initCharts1()
      left.initCharts2()
