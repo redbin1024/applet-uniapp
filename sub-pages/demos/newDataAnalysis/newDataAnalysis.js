@@ -230,34 +230,56 @@ trajectoryTop(){//客户轨迹分析-头部信息
   }
  axios.get(api.trajectoryTop,data).then(res => {
    if(res.data.code==200){
-    let data=[
-      {
-        value:res.data.data.FWPLCS[0].number,
-        name:res.data.data.FWPLCS[0].title+res.data.data.FWPLCS[0].number+'次',
-        itemStyle: {color: '#3FC5FF'}
-      },
-      {
-        value:res.data.data.FWPLCS[1].number,
-        name:res.data.data.FWPLCS[1].title+res.data.data.FWPLCS[1].number+'次',
-        itemStyle: {color: '#953FFF'}
-      },
-      {
-        value:res.data.data.FWPLCS[2].number,
-        name:res.data.data.FWPLCS[2].title+res.data.data.FWPLCS[2].number+'次',
-        itemStyle: {color: '#FA8710'}
-      },
-      {
-        value:res.data.data.FWPLCS[3].number,
-        name:res.data.data.FWPLCS[3].title+res.data.data.FWPLCS[3].number+'次',
-        itemStyle: {color: '#1DBE86'}
-      },
-      {
-        value:res.data.data.FWPLCS[4].number,
-        name:res.data.data.FWPLCS[4].title+res.data.data.FWPLCS[4].number+'次',
-        itemStyle: {color: '#F56A75'}
-      },
-    ]
-
+    // let data=[]
+    // let FWPLCS=res.data.data.FWPLCS
+    // for (let j = 0; j < FWPLCS.length; j++) {
+    //   data.push(
+    //     {
+    //       value:FWPLCS[j].number,
+    //       name:FWPLCS[j].title+FWPLCS[j].number+'次',
+    //       itemStyle: {color:j=0?'#3FC5FF':j=1?'#953FFF':j=2?'#FA8710':j=3?'#1DBE86':j=4?'#F56A75':''}
+    //     },
+    //   )
+    // }
+    // let data1=[]
+    // let FWPLSJ=res.data.data.FWPLSJ
+    // for (let i = 0; i < FWPLSJ.length; i++) {
+    //   data1.push(
+    //     {
+    //       value:FWPLSJ[i].duration,
+    //       name:FWPLSJ[i].title+FWPLSJ[i].durationStrMinute,
+    //       itemStyle: {color:i=0?'#3FC5FF':i=1?'#953FFF':i=2?'#FA8710':i=3?'#1DBE86':i=4?'#F56A75':''}
+    //     },
+    //   )
+    // }
+      let data=[
+        {
+          value:res.data.data.FWPLCS[0].number,
+          name:res.data.data.FWPLCS[0].title+res.data.data.FWPLCS[0].number+'次',
+          itemStyle: {color: '#3FC5FF'}
+        },
+        {
+          value:res.data.data.FWPLCS[1].number,
+          name:res.data.data.FWPLCS[1].title+res.data.data.FWPLCS[1].number+'次',
+          itemStyle: {color: '#953FFF'}
+        },
+        {
+          value:res.data.data.FWPLCS[2].number,
+          name:res.data.data.FWPLCS[2].title+res.data.data.FWPLCS[2].number+'次',
+          itemStyle: {color: '#FA8710'}
+        },
+        {
+          value:res.data.data.FWPLCS[3].number,
+          name:res.data.data.FWPLCS[3].title+res.data.data.FWPLCS[3].number+'次',
+          itemStyle: {color: '#1DBE86'}
+        },
+        {
+          value:res.data.data.FWPLCS[4].number,
+          name:res.data.data.FWPLCS[4].title+res.data.data.FWPLCS[4].number+'次',
+          itemStyle: {color: '#F56A75'}
+        },
+      ]
+  
     let data1=[
       {
         value:res.data.data.FWPLSJ[0].duration,
@@ -286,10 +308,12 @@ trajectoryTop(){//客户轨迹分析-头部信息
       },
     ]
     let ZHFWDTDynamics=res.data.data.ZHFWDTDynamics
-    ZHFWDTDynamics.forEach(item=>{
-      let lastTime=item.lastTime.slice(0, 10);
-      item.lastTime=lastTime
-    })
+    if(res.data.data.ZHFWDTDynamics.length>0){
+      ZHFWDTDynamics.forEach(item=>{
+        let lastTime=item.lastTime.slice(0, 10);
+        item.lastTime=lastTime
+      })
+    }
      left.setData({
       trajectoryTop:res.data.data,
       fwplcs:data,
