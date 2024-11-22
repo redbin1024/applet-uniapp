@@ -7,7 +7,10 @@ Page({
    * 页面的初始数据
    */
   data: {
-    dispose:''
+    dispose:'',
+    complaintDetail:'',
+    feedbackContent:'',
+    complaintId:''
   },
 
   /**
@@ -15,8 +18,10 @@ Page({
    */
   onLoad(options) {
    this.setData({
-    dispose:options.dispose
+    dispose:options.dispose,
+    complaintId:options.complaintId
    })
+   this.getComplaintDetail(options.complaintId)
   },
 
   /**
@@ -67,13 +72,15 @@ Page({
   onShareAppMessage() {
 
   },
-  getList(){
+  getComplaintDetail(complaintId){
     let left=this
     let data={
+      complaintId:complaintId
     }
-    axios.get(api.allPage,data).then(res => {
+    axios.get(api.complaintDetail,data).then(res => {
       if(res.data.code==200){
             left.setData({
+              complaintDetail:res.data.data
             })
           }else{
             wx.showToast({
@@ -84,4 +91,54 @@ Page({
           }
     })
   },
+  back(){//返回
+    wx.navigateBack({
+      delta: 1  // 返回的页面数，如果 delta 大于现有页面数，则返回到首页。
+    });
+  },
+  add(){
+    //提交
+    if(this.data.feedbackContent==''){
+      wx.showToast({
+        title:  '请填写处理结果',
+        icon: 'none',
+        duration: 2000//持续的时间
+      })
+      return
+    }
+    this.getcomplaintHandle()
+  },
+  searchInput(e){
+    console.log(e);
+    this.setData({
+      feedbackContent:e.detail.value
+    })
+  },
+  getcomplaintHandle(){//处理投诉
+    let left=this
+    let data={
+      feedbackContent:left.data.feedbackContent,
+      complaintId:left.data.complaintId
+    }
+    axios.post(api.complaintHandle,data).then(res => {
+      if(res.data.code==200){
+        wx.showToast({
+          title:  '处理成功',
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+        setTimeout(()=>{
+          wx.navigateBack({
+            delta: 1  // 返回的页面数，如果 delta 大于现有页面数，则返回到首页。
+          });
+        },2000)
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  }
 })

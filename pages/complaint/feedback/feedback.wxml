@@ -4,31 +4,31 @@
 	</view>
 	<view class="feedbackComent">
 		<view class="feedbackComent_1">
-			我在这里要向你们提出一个正式的投诉。我最近购买了你们的产品，但它存在严重的问题。我希望你们能尽快解决这个问题，并采取必要的措施来纠正这个问题。我们重视每一位客户的反馈，如果您对我们的产品或服务有任何不满意的地方，请随时向我们投诉举报，我们会立即采取行动，确保您的权益得到保障。
+			{{complaintDetail.content}}
 		</view>
 		<view class="feedbackImg">
-			<view  wx:for="{{[1,2,3]}}" wx:key="index" class="feedbackImg1">
-			<image src="http://cdn.xiaodingdang1.com/2024/11/18/696c27bf6f8c4d97a0bfde35ff7d291a.png" mode="aspectFill" />
+			<view  wx:for="{{complaintDetail.contentPhotos}}" wx:key="index" class="feedbackImg1">
+			<image src="{{item}}" mode="aspectFill" />
 			</view>
 		</view>
 	</view>
 	<view class="title">
 		处理结果
 	</view>
-	<view class="feedbackComent" wx:if="{{dispose==1}}">
+	<view class="feedbackComent" wx:if="{{dispose==1&&complaintDetail.status==2}}">
 		<view class="feedbackComent_1">
-			我们非常重视您的投诉，并已经开始对此事进行深入调查，请放心，我们将全力以赴查明问题的根源并尽快提出解决方案。
+			{{complaintDetail.feedbackContent}}
 		</view>
 	</view>
-	<view class="feedbackComent" wx:if="{{dispose==2}}">
-	   <textarea placeholder="请输入处理结果！"/>
+	<view class="feedbackComent" wx:if="{{dispose==2&&complaintDetail.status==1}}">
+	   <textarea value="{{feedbackContent}}" bindinput ="searchInput" placeholder="请输入处理结果" />
 	</view>
 </view>
 <view class="btn">
-	<view class="btn1" wx:if="{{dispose==1}}">
+	<view class="btn1" wx:if="{{dispose==1}}" bindtap="back">
 		返回
 	</view>
-	<view class="btn1" wx:if="{{dispose==2}}">
+	<view class="btn1" wx:if="{{dispose==2}}" bindtap="add">
 		提交
 	</view>
 </view>

@@ -2800,6 +2800,20 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/complaint/complaintList/complaint",
+          "query": "type=1",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/complaint/feedback/feedback",
+          "query": "dispose=2&complaintId=1859896060328660994",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

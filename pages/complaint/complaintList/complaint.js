@@ -21,6 +21,7 @@ Page({
     this.setData({
       ifType:options.type
     })
+    this.getList()
   },
 
   /**
@@ -62,7 +63,12 @@ Page({
    * 页面上拉触底事件的处理函数
    */
   onReachBottom() {
-
+    if(this.data.types==1){
+      this.setData({
+        pageNum: this.data.pageNum + 1,
+      })
+      this.getList()
+    }
   },
 
   /**
@@ -71,15 +77,17 @@ Page({
   onShareAppMessage() {
 
   },
-  next(){
+  next(e){
+    let id=e.currentTarget.dataset.id
     wx.navigateTo({
-      url: '/pages/complaint/feedback/feedback?dispose=1',
+      url: '/pages/complaint/feedback/feedback?dispose=1&complaintId='+id,
     })
   },
-  dispose(){
+  dispose(e){
     //去处理
+    let id=e.currentTarget.dataset.id
     wx.navigateTo({
-      url: '/pages/complaint/feedback/feedback?dispose=2',
+      url: '/pages/complaint/feedback/feedback?dispose=2&complaintId='+id,
     })
   },
   getList(){
@@ -88,18 +96,7 @@ Page({
       pageSize:left.data.pageSize,
       pageNum:left.data.pageNum,
     }
-    if(left.data.timeCycle){
-data.timeCycle=left.data.timeCycle
-    }
-    if(left.data.userId){
-     data.followerId=left.data.userId
-     }
-     console.log(left.data.intentLeve);
-     if(left.data.intentLeve!='全部'){
-      data.intentLeve=left.data.intentLeve
-
-     }
-    axios.get(api.allPage,data).then(res => {
+    axios.get(api.complaintPage,data).then(res => {
       if(res.data.code==200){
         let data=res.data.rows
         let types =data.length == 10 ? 1 : 2;

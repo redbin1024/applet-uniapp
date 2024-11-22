@@ -1,6 +1,7 @@
 .main{
 	background: #F6F6F6;
 	padding: 42rpx 37rpx;
+	height: 100vh;
 }
 .title{
 	color: #333333;

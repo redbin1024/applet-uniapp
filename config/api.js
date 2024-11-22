@@ -250,5 +250,9 @@ module.exports = {
     trajectoryTop: baseUrl + "mp/analysis/trajectoryTop", //客户轨迹分析-头部信息
 
     getOrderDetail: baseUrl + "mp/customer_track/getOrderDetail", //获取订单详情-销售端
+
+    complaintPage: baseUrl + "mp/complaint/page", //分页获取所有客户投诉
+    complaintDetail: baseUrl + "mp/complaint/detail", //投诉id获取详情
+    complaintHandle: baseUrl + "mp/complaint/handle", //处理投诉
 };
 
