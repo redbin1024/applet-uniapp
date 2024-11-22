@@ -64,6 +64,9 @@
     <view class="list3">
       <text class="sitem">{{item.address}}</text><text class="phone">{{item.tel}}</text>
     </view>
+    <view class="list3">
+      <text class="sitem">最近访问:</text><text class="phone">{{item.lastLoginTime}}</text>
+    </view>
   </view>
   </view>
   <view class="phoneCall" bindtap="phoneCall" data-tel="{{item.tel}}">

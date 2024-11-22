@@ -1,4 +1,6 @@
 // pages/complaint/feedback/feedback.js
+const axios = require('../../../utils/request.js').default;
+const api = require('../../../config/api.js');
 Page({
 
   /**
@@ -64,5 +66,22 @@ Page({
    */
   onShareAppMessage() {
 
-  }
+  },
+  getList(){
+    let left=this
+    let data={
+    }
+    axios.get(api.allPage,data).then(res => {
+      if(res.data.code==200){
+            left.setData({
+            })
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
 })

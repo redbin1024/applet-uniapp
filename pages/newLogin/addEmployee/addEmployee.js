@@ -126,7 +126,6 @@ Page({
       roomNumber:roomNumber,
       roomIds:list,
   })
-  console.log(list);
   },
   bindPickerChanges(e) {//角色
     let value=e.detail.value
@@ -385,6 +384,7 @@ Page({
     axios.get(api.roomMplist).then(res => {
       if(res.data.code==200){
         let roomNumber=[]
+        let roomIds=[]
         let data=res.data.data
         if(left.data.type!=2){
           let selectRoom=this.data.employeeDetail.rooms
@@ -393,13 +393,15 @@ Page({
             selectRoom.forEach(e=>{
               if(item.roomId==e.roomId){
               roomNumber.push(item.roomNumber)
+              roomIds.push(item.roomId)
               }
             })
           })
         }
            left.setData({
             roomNumberList:data,
-            roomNumber:roomNumber
+            roomNumber:roomNumber,
+            roomIds:roomIds
            })
           }else{
             wx.showToast({

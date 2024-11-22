@@ -187,6 +187,9 @@ wx.getSystemInfo({
                 } else {
                 dtnow = left.data.userStatsList
                 }
+                data.forEach(item=>{
+                  item.lastLoginTime=item.lastLoginTime.slice(5)
+                })
                     left.setData({
                       userStatsList:dtnow.concat(data),
                 types:types

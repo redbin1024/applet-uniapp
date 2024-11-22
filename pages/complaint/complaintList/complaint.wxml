@@ -13,7 +13,7 @@
 			<text class="listComent2">2024年2月12日12:21:23</text>
 		</view>
 		<view class="fgx"></view>
-		<view class="dispose" wx:if="{{type==2}}">
+		<view class="dispose" wx:if="{{ifType==2}}">
 			<view class="disposeBtn"  catchtap="dispose">
 				去处理
 			</view>
