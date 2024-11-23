@@ -23,13 +23,16 @@
   </view>
   <view class="list" wx:for="{{longestList}}" wx:key="index" wx:if="{{index<5}}">
   <view class="list1" bindtap="next" data-userid="{{item.userId}}" >
-    <image src="{{item.avatar}}" mode="" style="width: 110rpx;height: 110rpx;border-radius: 50rpx;"/>
+    <image src="{{item.avatar?item.avatar:'http://cdn.xiaodingdang1.com/2024/11/08/6d8894bb65e1418880530c88baf5b001.png'}}" mode="" style="width: 110rpx;height: 110rpx;border-radius: 50rpx;"/>
   <view class="list2">
     <view class="name">
       {{item.nickname}}
     </view>
     <view class="list3">
-      <text class="sitem">{{item.address}}</text><text class="phone">{{item.tel}}</text>
+      <text class="sitem">{{item.address}}</text><text class="phone1">{{item.tel}}</text>
+    </view>
+    <view class="list3_1">
+      <text class="sitem">最近访问:</text><text class="phone">{{item.viewTimeStr}}</text>
     </view>
   </view>
   </view>
@@ -52,13 +55,16 @@
   </view>
   <view class="list" wx:for="{{maxList}}" wx:key="index"  wx:if="{{index<5}}">
   <view class="list1" bindtap="next" data-userid="{{item.userId}}">
-    <image src="{{item.avatar}}" mode="" style="width: 110rpx;height: 110rpx;border-radius: 50rpx;"/>
+    <image src="{{item.avatar?item.avatar:'http://cdn.xiaodingdang1.com/2024/11/08/6d8894bb65e1418880530c88baf5b001.png'}}" mode="" style="width: 110rpx;height: 110rpx;border-radius: 50rpx;"/>
   <view class="list2">
     <view class="name">
       {{item.nickname}}
     </view>
     <view class="list3">
-      <text class="sitem">{{item.address}}</text><text class="phone">{{item.tel}}</text>
+      <text class="sitem">{{item.address}}</text><text class="phone1">{{item.tel}}</text>
+    </view>
+    <view class="list3_1">
+      <text class="sitem">访问次数:</text><text class="phone">{{item.viewNum}}</text>
     </view>
   </view>
   </view>

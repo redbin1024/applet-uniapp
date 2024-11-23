@@ -214,7 +214,9 @@ Page({
       packageName:this.data.pageList[e.detail.value].packageName,
       packagePrice:this.data.pageList[e.detail.value].packagePrice,
       suitesId:this.data.pageList[e.detail.value].suiteId,
-      mealId:this.data.pageList[e.detail.value].packageId
+      mealId:this.data.pageList[e.detail.value].packageId,
+      roomNumber:'',
+      roomId:''
     });
     this.getSuitesList();
   },

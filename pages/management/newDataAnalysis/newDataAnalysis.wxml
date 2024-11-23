@@ -5,7 +5,7 @@
   <view class="headImg" >
   </view>
   <view class="headTitle">
-    宝妈社区
+    数据分析
   </view>
 </view>
 <view class="main">
@@ -23,23 +23,29 @@
   <view class="content">
     <view class="content1">
       <view class="content1_1" bindtap="analysisDetails" data-name="月子套房" data-module="room">
-        <image src="http://cdn.xiaodingdang1.com/2024/07/12/435658352ef54cf88cad361f8f0c8fce.png" mode="" style="width:352rpx;height:248rpx"/>
+        <image src="http://cdn.xiaodingdang1.com/2024/11/23/787eacdc44604034bd2edf88da39369c.png" mode="" style="width:100%;height:248rpx"/>
       </view>
-      <view class="content1_2">
+      <view class="content1_1" bindtap="analysisDetails" data-name="宝妈社区" data-module="community">
+        <image src="http://cdn.xiaodingdang1.com/2024/11/23/b40ab11de0a24a8ab9d006775509ac9b.png" mode="" style="width:100%;height:248rpx"/>
+      </view>
+      <!-- <view class="content1_2">
         <view bindtap="analysisDetails" data-name="月子膳食" data-module="meal">
         <image src="http://cdn.xiaodingdang1.com/2024/07/12/c382e4b46a7d495695df0775a2d0c038.png" mode="" style="width: 312rpx;height: 116rpx;"/>
         </view>
         <view bindtap="analysisDetails" data-name="护理团队" data-module="staff">
         <image src="http://cdn.xiaodingdang1.com/2024/07/12/d1591292371945338ce007e286770a2e.png" mode="" style="width: 326rpx;height: 116rpx;"/>
         </view>
-      </view>
+      </view> -->
     </view>
     <view class="content2">
-      <view bindtap="analysisDetails" data-name="产后康复" data-module="recovery">
-        <image src="http://cdn.xiaodingdang1.com/2024/07/12/e9e873a5a3bc4db2b47f8dc662253f57.png" mode="" style="width: 340rpx;height: 132rpx;"/>
+      <view bindtap="analysisDetails" data-name="产后康复" data-module="recovery" class="content2_1">
+        <image src="http://cdn.xiaodingdang1.com/2024/11/23/49b05c869d774bae85ca9da82fe0de48.png" mode="" style="width:100%;height: 220rpx;"/>
       </view>
-      <view bindtap="analysisDetails" data-name="宝妈社区" data-module="community">
-        <image src="http://cdn.xiaodingdang1.com/2024/07/12/ad776d2982e443fbbee89e70f711c1ec.png" mode=""style="width: 340rpx;height: 132rpx;"/>
+      <view bindtap="analysisDetails" data-name="月子膳食" data-module="meal" class="content2_1">
+        <image src="http://cdn.xiaodingdang1.com/2024/11/23/a87305d023f7416ebba3aa12a639e9c3.png" mode=""style="width: 100%;height: 220rpx;"/>
+      </view>
+      <view bindtap="analysisDetails" data-name="护理团队" data-module="staff" class="content2_1">
+        <image src="http://cdn.xiaodingdang1.com/2024/11/23/f9daefe6a7024432a5d771f04e0144af.png" mode=""style="width:100%;height: 220rpx;"/>
       </view>
     </view>
   </view>
@@ -56,7 +62,7 @@
   </view>
   <view class="list" wx:for="{{userStatsList}}" wx:key="index">
   <view class="list1"  bindtap="nexts" data-userid="{{item.userId}}" data-item="{{item}}">
-    <image src="{{item.avatar}}" mode="" style="width: 110rpx;height: 110rpx;border-radius: 50rpx;"/>
+    <image src="{{item.avatar?item.avatar:'http://cdn.xiaodingdang1.com/2024/11/08/6d8894bb65e1418880530c88baf5b001.png'}}" mode="" style="width: 110rpx;height: 110rpx;border-radius: 50rpx;"/>
   <view class="list2">
     <view class="name">
       {{item.nickname}}
@@ -64,8 +70,8 @@
     <view class="list3">
       <text class="sitem">{{item.address}}</text><text class="phone">{{item.tel}}</text>
     </view>
-    <view class="list3">
-      <text class="sitem">最近访问:</text><text class="phone">{{item.lastLoginTime}}</text>
+    <view class="list3_1">
+      <text class="sitem">最近访问:</text><text class="phone1">{{item.lastLoginTime}}</text>
     </view>
   </view>
   </view>

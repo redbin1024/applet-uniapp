@@ -137,12 +137,15 @@ wx.getSystemInfo({
     let data={
       pageSize:5,
       pageNum:left.data.pageNum,
-      orderBy:'view_time',
+      orderBy:'viewTime',
       module:left.data.module
     }
           axios.get(api.mList,data).then(res => {
               if(res.data.code==200){
                 let data=res.data.rows
+                // data.forEach(item=>{
+                //   item.lastLoginTime=item.lastLoginTime.slice(5)
+                // })
                     left.setData({
                       longestList:data,
                     })
@@ -160,7 +163,7 @@ wx.getSystemInfo({
     let data={
       pageSize:5,
       pageNum:left.data.pageNum,
-      orderBy:'view_num',
+      orderBy:'viewNum',
       module:left.data.module
     }
           axios.get(api.mList,data).then(res => {

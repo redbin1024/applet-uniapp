@@ -19,18 +19,27 @@
 
 .list1 {
   display: flex;
+  width: 75%;
 }
 
 .list2 {
-  margin-left: 24rpx;
+  margin-left: 15rpx;
+ 
 }
 
 .list3 {
   color: #777777;
-  margin-top: 24rpx;
-  font-size: 32rpx;
+  margin: 5rpx 0;
+  font-size: 28rpx;
 }
-
+.list3_1{
+  color: #777777;
+  font-size: 24rpx;
+}
+.phone1{
+  margin-left: 12rpx;
+  color: #3F6FFF;
+}
 .phone {
   margin-left: 12rpx;
 }
@@ -38,7 +47,7 @@
 .name {
   color: #333333;
   font-size: 32rpx;
-  font-weight: Medium;
+  font-weight: bold;
 }
 
 
@@ -117,7 +126,7 @@
 }
 
 .phoneCall{
-  background: #d9e0f1;
+  background: #E7ECFA;
   padding: 12rpx 14rpx;
   border-radius: 8rpx;
   color: #3F6FFF;
