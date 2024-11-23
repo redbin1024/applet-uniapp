@@ -33,7 +33,7 @@
 			</view>
 		</view>
 		<view class="label" wx:if="{{item.status==1}}">
-			处理中
+			未处理
 		</view>
 		<view class="label1" wx:if="{{item.status==2}}">
 			已处理
