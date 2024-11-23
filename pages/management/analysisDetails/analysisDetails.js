@@ -128,8 +128,12 @@ wx.getSystemInfo({
   },
   next(e){
     let userId= e.currentTarget.dataset.userid
+    let item= e.currentTarget.dataset.item
+    // wx.navigateTo({
+    //   url: '/pages/management/dataAnalysisDetails/dataAnalysisDetails?userId='+userId,
+    // })
     wx.navigateTo({
-      url: '/pages/management/dataAnalysisDetails/dataAnalysisDetails?userId='+userId,
+      url: '/sub-pages/demos/newDataAnalysis/newDataAnalysis?userId='+userId+'&item='+JSON.stringify(item),
     })
   },
   longestList(){//访问时间最长

@@ -152,6 +152,7 @@ Page({
              wx.setStorageSync('phone', res.data.data.phone)
              wx.setStorageSync('tenantId', res.data.data.tenantId)
              wx.setStorageSync('userId', res.data.data.userId)
+             wx.setStorageSync('companyName', res.data.data.companyName)
           }else{
             wx.redirectTo({
               url: '/pages/newLogin/login/login',

@@ -283,27 +283,27 @@ trajectoryTop(){//客户轨迹分析-头部信息
     let data1=[
       {
         value:res.data.data.FWPLSJ[0].duration,
-        name:res.data.data.FWPLSJ[0].title+res.data.data.FWPLSJ[0].durationStrMinute,
+        name:res.data.data.FWPLSJ[0].title+res.data.data.FWPLSJ[0].duration+'分钟',
         itemStyle: {color: '#3FC5FF'}
       },
       {
         value:res.data.data.FWPLSJ[1].duration,
-        name:res.data.data.FWPLSJ[1].title+res.data.data.FWPLSJ[1].durationStrMinute,
+        name:res.data.data.FWPLSJ[1].title+res.data.data.FWPLSJ[1].duration+'分钟',
         itemStyle: {color: '#953FFF'}
       },
       {
         value:res.data.data.FWPLSJ[2].duration,
-        name:res.data.data.FWPLSJ[2].title+res.data.data.FWPLSJ[2].durationStrMinute,
+        name:res.data.data.FWPLSJ[2].title+res.data.data.FWPLSJ[2].duration+'分钟',
         itemStyle: {color: '#FA8710'}
       },
       {
         value:res.data.data.FWPLSJ[3].duration,
-        name:res.data.data.FWPLSJ[3].title+res.data.data.FWPLSJ[3].durationStrMinute,
+        name:res.data.data.FWPLSJ[3].title+res.data.data.FWPLSJ[3].duration+'分钟',
         itemStyle: {color: '#1DBE86'}
       },
       {
         value:res.data.data.FWPLSJ[4].duration,
-        name:res.data.data.FWPLSJ[4].title+res.data.data.FWPLSJ[3].durationStrMinute,
+        name:res.data.data.FWPLSJ[4].title+res.data.data.FWPLSJ[3].duration+'分钟',
         itemStyle: {color: '#F56A75'}
       },
     ]

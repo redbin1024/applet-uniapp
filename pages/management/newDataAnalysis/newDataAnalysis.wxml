@@ -10,7 +10,7 @@
 </view>
 <view class="main">
   <view class="title">
-    艾尔高端月子会所
+    {{companyName}}
   </view>
   <view class="normal1">
     <view>

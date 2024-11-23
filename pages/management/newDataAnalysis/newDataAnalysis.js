@@ -49,6 +49,7 @@ Page({
       },
 
     ],
+    companyName:''
   },
 
   /**
@@ -56,6 +57,9 @@ Page({
    */
   onLoad(options) {
   this.userStatsList()
+  this.setData({
+    companyName:wx.getStorageSync('companyName')
+  })
   },
 
   /**

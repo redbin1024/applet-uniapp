@@ -7,7 +7,7 @@
 			{{complaintDetail.content}}
 		</view>
 		<view class="feedbackImg">
-			<view  wx:for="{{complaintDetail.contentPhotos}}" wx:key="index" class="feedbackImg1">
+			<view  wx:for="{{complaintDetail.contentPhotos}}" wx:key="index" class="feedbackImg1" bindtap="preview" data-url="{{item}}" data-contentphotos="{{complaintDetail.contentPhotos}}">
 			<image src="{{item}}" mode="aspectFill" />
 			</view>
 		</view>

@@ -56,6 +56,10 @@
 	align-items: center;
 }
 
+#contrent3Detile{
+	height: 300rpx;
+	overflow-y: auto;
+}
 .contrent1Detile {
 	background: #FFFFFF;
 	border-radius: 20rpx;

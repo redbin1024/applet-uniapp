@@ -140,5 +140,13 @@ Page({
             })
           }
     })
+  },
+  preview(e){
+    let url=e.currentTarget.dataset.url
+    let contentPhotos=e.currentTarget.dataset.contentphotos
+    wx.previewImage({
+      current: url, // 当前显示图片的http链接
+      urls: contentPhotos // 需要预览的图片http链接列表
+    })
   }
 })

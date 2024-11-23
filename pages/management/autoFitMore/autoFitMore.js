@@ -136,8 +136,12 @@ wx.getSystemInfo({
   },
   next(e){
     let userId= e.currentTarget.dataset.userid
+    let item= e.currentTarget.dataset.item
+    // wx.navigateTo({
+    //   url: '/pages/management/dataAnalysisDetails/dataAnalysisDetails?userId='+userId,
+    // })
     wx.navigateTo({
-      url: '/pages/management/dataAnalysisDetails/dataAnalysisDetails?userId='+userId,
+      url: '/sub-pages/demos/newDataAnalysis/newDataAnalysis?userId='+userId+'&item='+JSON.stringify(item),
     })
   },
   nexts(){
@@ -153,7 +157,7 @@ wx.getSystemInfo({
       pageNum:left.data.pageNum
     }
     if(left.data.ifType!=1){
-      data.orderBy=left.data.ifType==2?'view_time':'view_num'
+      data.orderBy=left.data.ifType==2?'viewTime':'viewNum'
       data.module=left.data.module
     }
           axios.get(left.data.ifType==1?api.lastList:api.mList,data).then(res => {

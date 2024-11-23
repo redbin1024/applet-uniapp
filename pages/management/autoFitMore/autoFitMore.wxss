@@ -20,6 +20,7 @@
 
 .list1 {
   display: flex;
+  width: 75%;
 }
 
 .list2 {
@@ -28,18 +29,25 @@
 
 .list3 {
   color: #777777;
-  margin-top: 24rpx;
-  font-size: 32rpx;
+  margin: 5rpx 0;
+  font-size: 28rpx;
+}
+.list3_1{
+  color: #777777;
+  font-size: 24rpx;
 }
 
 .phone {
   margin-left: 12rpx;
 }
-
+.phone1{
+  margin-left: 12rpx;
+  color: #3F6FFF;
+}
 .name {
   color: #333333;
   font-size: 32rpx;
-  font-weight: Medium;
+  font-weight: bold;
 }
 
 .normal1 {

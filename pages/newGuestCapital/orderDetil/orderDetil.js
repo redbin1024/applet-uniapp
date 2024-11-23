@@ -242,7 +242,7 @@ Page({
               suiteIndex: data.findIndex(
                 (item) => item.roomId == left.data.roomId
               ),
-              roomNumber:data[index].roomNumber
+              roomNumber:index!=-1?data[index].roomNumber:""
             });
           }
         }
