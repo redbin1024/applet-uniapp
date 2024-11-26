@@ -63,7 +63,6 @@ Page({
         name: '11月'
       }, {
         name: '12月'
-      },
     ],
     occupationRangeList: [],
     checkinStatusList: [{
