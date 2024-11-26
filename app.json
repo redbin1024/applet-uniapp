@@ -200,7 +200,8 @@
     "pages/complaint/complaintList/complaint",
     "pages/complaint/feedback/feedback",
     "pages/newsRoom/newEntrance/newEntrance",
-    "pages/tagConfiguration/tagList/tagList"
+    "pages/tagConfiguration/tagList/tagList",
+    "pages/clientele/list/list"
   ],
   "subPackages": [
     {

@@ -252,7 +252,13 @@ module.exports = {
     getOrderDetail: baseUrl + "mp/customer_track/getOrderDetail", //获取订单详情-销售端
 
     complaintPage: baseUrl + "mp/complaint/page", //分页获取所有客户投诉
-    complaintDetail: baseUrl + "mp/complaint/detail", //投诉id获取详情
+    comptaskNodelaintDetail: baseUrl + "mp/complaint/detail", //投诉id获取详情
     complaintHandle: baseUrl + "mp/complaint/handle", //处理投诉
+
+
+    listByType: baseUrl + "mp/taskNode/listByType", //通过类型与角色查询标签列表
+    taskNodeInsert: baseUrl + "mp/taskNode/insert", //新增标签
+    taskNodeUpdate: baseUrl + "mp/taskNode/update", //修改标签
+    taskNodeDelete: baseUrl + "mp/taskNode/delete", //删除标签
 };
 

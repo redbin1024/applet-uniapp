@@ -7,6 +7,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+ 
     typeIf:'',
     label:'',
     label1:'',
@@ -15,28 +16,47 @@ Page({
     floorNumber1:'',
     levelId:'',
     showIndex2:null,
-    tabIndex:-1,
-    floorList:[],
-    pageSize:10,
-    pageNum:1,
-    types:'',
     myPageList:[],
     currentIndex:0,
     tabList:[
       {
-        name:'护理'
+        name:'产康',
+        type:'POSTPARTUM'
       },
       {
-        name:'产康'
+        name:'护理',
+        type:'NURSE'
       },
       {
-        name:'厨师'
+        name:'厨师',
+        type:'CHEF'
+      },
+    ],
+    nurseTypeList:[
+      {
+        name:'产后康复',
+        type:'CHKF'
+      },
+      {
+        name:'月子膳食',
+        type:'YZSS'
+      },
+      {
+        name:'护理服务',
+        type:'HLFW'
+      },
+      {
+        name:'其他服务',
+        type:'QTFW'
       },
     ],
     from:{
       //房间
-      suiteId:'',
-      roomNumber:''
+      sortOrder:'',
+      nodeName:'',
+      nurseType:'',
+      nurseName:'',
+      nurseRole:'NURSE',
     },
   },
 
@@ -44,7 +64,7 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    this.getsuiteMpList()
+    this.getTabList(this.data.from.nurseRole)
   },
 
   /**
@@ -86,15 +106,7 @@ Page({
    * 页面上拉触底事件的处理函数
    */
   onReachBottom() {
-    if(this.data.types==1){
-      this.setData({
-        pageNum: this.data.pageNum + 1,
-      })
-      if(this.data.currentIndex==0){
-      }else if(this.data.currentIndex==1){
-      }else if(this.data.currentIndex==2){
-      }
-      }
+ 
   },
 
   /**
@@ -106,36 +118,25 @@ Page({
          //用户点击tab时调用
          titleClick: function (e) {
           let index= e.currentTarget.dataset.index
+          let type= e.currentTarget.dataset.type
             this.setData({
               //拿到当前索引并动态改变
               currentIndex:index,
-              pageNum:1,
-              myPageList:[]
+              myPageList:[],
+              'from.nurseRole':type
             })
-            if(index==0){
-            }else if(index==1){
-            }else if(index==2){
-            }
+            this.getTabList(type)
         },
-        getsuiteMpList(){//房型管理 
+        getTabList(type){//标签列表
           let left=this
           let data={
-            pageSize:left.data.pageSize,
-            pageNum:left.data.pageNum,
+            nurseRole:type
           }
-          axios.get(api.suiteMpList,data).then(res => {
+          axios.post(api.listByType,data).then(res => {
             if(res.data.code==200){
               let data=res.data.data
-              let types =data.length == 10 ? 1 : 2;
-              let dtnow;
-              if (left.data.pageNum == 1) {
-              dtnow = []
-              } else {
-              dtnow = left.data.myPageList
-              }
                   left.setData({
-                    myPageList:dtnow.concat(data),
-                     types:types
+                    myPageList:data
                   })
                 }else{
                   wx.showToast({
@@ -151,7 +152,7 @@ Page({
                     let packageId=e.currentTarget.dataset.id
                     wx.showModal({
                       title: '提示',
-                      content: '确认删除该套餐吗？',
+                      content: '确认删除该标签吗？',
                       success: function (res) {
                         if (res.confirm) {
                           left.getpackageRemove(packageId)
@@ -165,19 +166,16 @@ Page({
                   getpackageRemove(id){//删除套餐
                     let left=this
                     let data={
-                      packageId:id
+                      taskNodeId:id
                     }
-          axios.get(api.packageRemove,data).then(res => {
+          axios.get(api.taskNodeDelete,data).then(res => {
             if(res.data.code==200){
               wx.showToast({
                 title:  '删除成功',
                 icon: 'none',
                 duration: 2000//持续的时间
               })
-              left.setData({
-                pageNum:1
-              })
-              left.getmpList()
+              left.getTabList(this.data.from.nurseRole)
                 }else{
                   wx.showToast({
                     title:  res.data.msg,
@@ -187,26 +185,22 @@ Page({
                 }
           })
                   },
-
-                  //房间
                   addHouseType(e){//新增
                     let type=e.currentTarget.dataset.type
                     let item=e.currentTarget.dataset.item
-                    if(type==1){//新增房间
-                      this.setData({
-                        'from.roomId':'',
-                        'from.roomNumber':'',
-                         label:'',
-                        'from.suiteId':''
-                      })
+                    if(type==1){//新增
+                  
                     }
-                    if(type==5){//房型修改
-                      this.setData({
-                        'from1.roomName':item.roomName,
-                        'from1.suiteId':item.suiteId
-                      })
+                    if(type==5){//修改
+                     this.setData({
+                      'from.sortOrder':item.sortOrder,
+                      'from.nodeName':item.nodeName,
+                      'from.nurseType':item.nurseType,
+                      'from.nurseName':item.typeName,
+                      'from.nurseRole':item.nurseRole,
+                      'from.taskNodeId':item.taskNodeId
+                     })
                     }
-                    this.getsuiteOptions()
                     this.setData({
                       showIndex2:2,
                       typeIf:type
@@ -228,23 +222,6 @@ Page({
                     })
                   },
                  
-                  getsuiteOptions(){//获取房型列表
-                    let left=this
-                    axios.get(api.suiteOptions).then(res => {
-                      if(res.data.code==200){
-                        let data=res.data.data
-                            left.setData({
-                              charList:data,
-                            })
-                          }else{
-                            wx.showToast({
-                              title:  res.data.msg,
-                              icon: 'none',
-                              duration: 2000//持续的时间
-                            })
-                          }
-                    }) 
-                  },
                   bindInput(e){//输入框
                     let name=e.currentTarget.dataset.name
                     let value=e.detail.value
@@ -253,39 +230,42 @@ Page({
                     })
                   },
                   save(){
-                    let currentIndex=this.data.currentIndex
-                    let typeIf=this.data.typeIf
-                    let from=this.data.from
                       //新增
-                      if(from2.packageName==''){
+                      let data=this.data.from
+                      if(data.nurseType==''){
                         wx.showToast({
-                          title:  '请填写套餐名称',
+                          title:  '请选择类型',
                           icon: 'none',
                           duration: 2000//持续的时间
                         })
                         return
                       }
-                      if(from2.packagePrice==''){
+                      if(data.nodeName==''){
                         wx.showToast({
-                          title:  '请填写套餐价格',
+                          title:  '请填写标签',
                           icon: 'none',
                           duration: 2000//持续的时间
                         })
                         return
                       }
-                      if(from2.suiteId==''){
+                      if(data.sortOrder==''){
                         wx.showToast({
-                          title:  '请选择关联房型',
+                          title:  '请填写排序',
                           icon: 'none',
                           duration: 2000//持续的时间
                         })
                         return
                       }
-                      this.getpackageSave()
+                      if (this.data.typeIf==1) {
+                      this.getaddinsert()
+                      }
+                      if (this.data.typeIf==5) {
+                        this.getupdateinsert()
+                      }
                   },
-                  getaddRoom(){//房间新增
+                  getupdateinsert(){//修改
                     let left=this
-                    axios.put(api.addRoom,left.data.from).then(res => {
+                    axios.post(api.taskNodeUpdate,left.data.from).then(res => {
                       if(res.data.code==200){
                         wx.showToast({
                           title:  '操作成功',
@@ -293,17 +273,19 @@ Page({
                           duration: 2000//持续的时间
                         })
                         left.setData({
-                          showIndex2:null,
-                          'from.suiteId':'',
-                          'from.roomNumber':'',
-                          pageNum:1,
-                          label:'',
+                          'from.sortOrder':'',
+                      'from.nodeName':'',
+                           'from.nurseType':'',
+                    'from.nurseName':'',
+                    'from.taskNodeId':'',
+                    showIndex2:null
                         })
                         wx.setPageStyle({
                           style: {
                             overflow: 'auto'
                           }
                         })
+                        left.getTabList(this.data.from.nurseRole)
                           }else{
                             wx.showToast({
                               title:  res.data.msg,
@@ -313,6 +295,44 @@ Page({
                           }
                     }) 
                   },
-                  
+                  getaddinsert(){//新增
+                    let left=this
+                    axios.post(api.taskNodeInsert,left.data.from).then(res => {
+                      if(res.data.code==200){
+                        wx.showToast({
+                          title:  '操作成功',
+                          icon: 'none',
+                          duration: 2000//持续的时间
+                        })
+                        left.setData({
+                          'from.sortOrder':'',
+                          'from.nodeName':'',
+                               'from.nurseType':'',
+                        'from.nurseName':'',
+                    showIndex2:null
+                        })
+                        wx.setPageStyle({
+                          style: {
+                            overflow: 'auto'
+                          }
+                        })
+                        left.getTabList(this.data.from.nurseRole)
+                          }else{
+                            wx.showToast({
+                              title:  res.data.msg,
+                              icon: 'none',
+                              duration: 2000//持续的时间
+                            })
+                          }
+                    }) 
+                  },
+                  bindPickerChanges(e){
+                    let value=e.detail.value
+                     let nurseTypeList=this.data.nurseTypeList
+                     this.setData({
+                      'from.nurseType':nurseTypeList[value].type,
+                     'from.nurseName':nurseTypeList[value].name,
+                     })
+                  }
                   
 })

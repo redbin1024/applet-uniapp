@@ -2877,6 +2877,48 @@
           "query": "userId=1798253295011205122&item={\"tenantId\":null,\"userId\":\"1798253295011205122\",\"username\":null,\"unionid\":null,\"openid\":null,\"utype\":null,\"tel\":null,\"nickname\":\"微信用户\",\"sex\":null,\"avatar\":null,\"city\":null,\"address\":null,\"lastLoginTime\":null,\"lastLoginIp\":\"118.249.102.184\",\"ipLocation\":\"湖南省\",\"rolePermission\":null,\"dueDate\":null,\"birthDate\":null,\"suiteName\":\"\",\"roomNumber\":\"\",\"staffPost\":\"\",\"clubName\":\"澜悦湾月子会所\",\"hasBindPhone\":false,\"status\":null,\"appid\":null,\"followUpNum\":null,\"createTime\":null,\"customerName\":null,\"customerId\":null,\"source\":null,\"roles\":[],\"roomIds\":null,\"roleId\":null,\"viewTime\":2011134,\"viewTimeStr\":\"558小时 38分钟 54秒\",\"viewNum\":17}",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newsRoom/newEntrance/newEntrance",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/tagConfiguration/tagList/tagList",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/clientele/list/list",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/tagConfiguration/tagList/tagList",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newGuestCapital/room/room",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newGuestCapital/room/room",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

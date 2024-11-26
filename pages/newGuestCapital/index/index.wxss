@@ -12,7 +12,6 @@
 
 .title {
 	color: #3259ce;
-
 	font-size: 68rpx;
 	font-weight: bold;
 	text-align: center;
