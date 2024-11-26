@@ -275,14 +275,14 @@
 			</view>
 		</view>
 			<view class="monthSel">
-				<view class="leftArrows" bindtap="leftArrows">
+				<view class="leftArrows" bindtap="prevMonth">
 				<image src="http://cdn.xiaodingdang1.com/2024/10/14/4b9b8c1ccc944ac4b4e6c7170b779787.png" mode="" style="width: 48rpx;height: 48rpx;"/>
 				<!-- <image src="http://cdn.xiaodingdang1.com/2024/10/14/98e0d4fcb53d4f408393a2f043b50bd8.png" mode="" style="width: 48rpx;height: 48rpx;" wx:if="{{month==1}}"/> -->
 				</view>
 				<view>
-					{{year}}-{{month}}
+					{{nowYear}}-{{nowMonth}}
 				</view>
-				<view class="rightArrows" bindtap="rightArrows">
+				<view class="rightArrows" bindtap="nextMonth">
 				<image src="http://cdn.xiaodingdang1.com/2024/10/14/0d14e7c8d0a0497cb2c7f7f082ac25ca.png" mode="" style="width: 48rpx;height: 48rpx;"/>
 				<!-- <image src="http://cdn.xiaodingdang1.com/2024/10/14/e7783c40014d4142b4b3fa10a45b027b.png" mode="" style="width:48rpx;height: 48rpx;" wx:if="{{month==12}}"/> -->
 				</view>
@@ -313,65 +313,85 @@
 					<view class="status1_4">
 					</view>
 					<view class="status2">
-						入住{{currentTab}}
+						入住
 					</view>
 				</view>
 			</view>
 			<view class="containers">
-						<!-- 这里用 bindtouchstart 和 bindtouchend 两个事件来控制滑动的 -->
-								<view class="rooms {{slideOne?slideOne:slideTwo}}" bindtouchstart="touchStart" bindtouchend="touchEnd">
-									<view class="room" wx:for="{{checkinStatusList}}" wx:key="index">
-										<view class="roomList3_1" wx:if="{{item.status==0}}">
-											<view class="roomList3_2">
-												<view class="roomList3_6">
-													{{item.roomNumber}}
+				<swiper-limited-load 
+    id="swiper"
+    generic:item-view="item-view"
+    swiperHeight="{{swiperHeight}}"
+    swiperDuration="{{swiperDuration}}"
+    list="{{checkinStatusList}}"
+    current="{{calendarPageIndex}}"
+    bindchange="swiperChange">
+  </swiper-limited-load>
+				<!-- <view style="position:relative;">
+					<swiper style="height:{{swiperHeight}}px;" current="{{calendarPageIndex}}"circular="{{true}}"
+						bindchange="changeSwiper" bindanimationfinish="transitionStop" >
+						<block wx:for="{{checkinStatusList}}" wx:for-item="currentCalendar" wx:key="index">
+						<swiper-item>
+							<view class="day-box">
+										<view class="rooms">
+											<view class="room" wx:for="{{currentCalendar.list}}" wx:key="index" data-item="{{item}}" data-index="{{index}}">
+												<view class="roomList3_1" wx:if="{{item.status==0}}">
+													<view class="roomList3_2">
+														<view class="roomList3_6">
+															{{item.roomNumber}}
+														</view>
+													</view>
+													<view class="roomList3_3">
+														空房
+													</view>
+												</view>
+												<view class="roomList4_1" wx:if="{{item.status==1}}" bindtap="room" data-item="{{item}}">
+													<view class="roomList4_2">
+														{{item.roomNumber}}
+													</view>
+													<view class="roomList4_3">
+														<view class="roomList4_4">
+															{{item.customerName}}
+														</view>
+														<view class="roomList4_5">
+															{{item.checkOutDates}}
+														</view>
+													</view>
+												</view>
+												<view class="roomList5_1" wx:if="{{item.status==3}}" bindtap="room" data-item="{{item}}">
+													<view class="roomList5_2">
+														{{item.roomNumber}}
+													</view>
+													<view class="roomList5_3">
+														<view class="roomList5_4">
+															保留
+														</view>
+														<view class="roomList5_5">
+															{{item.reservationStarts}}~{{item.reservationEnds}}
+														</view>
+													</view>
+												</view>
+												<view class="roomList6_1" wx:if="{{item.status==2}}" bindtap="room" data-item="{{item}}">
+													<view class="roomList6_2">
+														{{item.roomNumber}}
+													</view>
+													<view class="roomList6_3">
+														<view class="roomList4_4">
+															{{item.customerName}}
+														</view>
+														<view class="roomList6_5">
+															{{item.reservationStarts}}~{{item.reservationEnds}}
+														</view>
+													</view>
 												</view>
 											</view>
-											<view class="roomList3_3">
-												空房
-											</view>
-										</view>
-										<view class="roomList4_1" wx:if="{{item.status==1}}" bindtap="room" data-item="{{item}}">
-											<view class="roomList4_2">
-												{{item.roomNumber}}
-											</view>
-											<view class="roomList4_3">
-												<view class="roomList4_4">
-													{{item.customerName}}
-												</view>
-												<view class="roomList4_5">
-													{{item.checkOutDates}}
-												</view>
-											</view>
-										</view>
-										<view class="roomList5_1" wx:if="{{item.status==3}}" bindtap="room" data-item="{{item}}">
-											<view class="roomList5_2">
-												{{item.roomNumber}}
-											</view>
-											<view class="roomList5_3">
-												<view class="roomList5_4">
-													保留
-												</view>
-												<view class="roomList5_5">
-													{{item.reservationStarts}}~{{item.reservationEnds}}
-												</view>
-											</view>
-										</view>
-										<view class="roomList6_1" wx:if="{{item.status==2}}" bindtap="room" data-item="{{item}}">
-											<view class="roomList6_2">
-												{{item.roomNumber}}
-											</view>
-											<view class="roomList6_3">
-												<view class="roomList4_4">
-													{{item.customerName}}
-												</view>
-												<view class="roomList6_5">
-													{{item.reservationStarts}}~{{item.reservationEnds}}
-												</view>
-											</view>
-										</view>
-									</view>
 								</view>
+							</view>
+						</swiper-item>
+						</block>
+					</swiper>
+				</view> -->
+						
 		</view>
 	</view>
 	</scroll-view>

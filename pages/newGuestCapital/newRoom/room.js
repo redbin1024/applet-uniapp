@@ -6,6 +6,11 @@ Page({
    * 页面的初始数据
    */
   data: {
+    swiperHeight:1000,
+    currentTime: "",
+    nowYear: "",
+    nowMonth: "",
+    calendarPageIndex: 1,
      // 左右滑动的class样式
      slideOne: "",
      slideTwo: "",
@@ -97,7 +102,12 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    this.getRoomList()
+    this.setData({
+      currentTime: `${new Date().getFullYear()}/${new Date().getMonth()}/${new Date().getDate()}`,
+      nowYear: new Date().getFullYear(),
+      nowMonth: new Date().getMonth() >9 ? new Date().getMonth()  : '0' + (new Date().getMonth())
+    })
+    this.getMonthDate()
    this.getDate()
     this.setData({
       windowHeight: wx.getSystemInfoSync().windowHeight
@@ -108,7 +118,7 @@ Page({
       });
     }
     this.gethouseTypeList()
-    this.checkinStatus()
+    // this.checkinStatus()
     this.occupationRange()
     const currentDate = new Date(); // 当前日期和时间
 const previousMonthDate = this.getPreviousMonth(currentDate); // 前一个月的日
@@ -204,10 +214,9 @@ let datess=this.getOccupationStyless(lastMonth,lastMonths)
     let months=Number(value.substring(5,8)) 
     this.setData({
       date3: e.detail.value,
-      year:year,
-      month:months
+      nowYear:year,
+      nowMonth:months
     });
-    console.log(e.detail.value);
     this.checkinStatus()
   },
 
@@ -319,16 +328,10 @@ let datess=this.getOccupationStyless(lastMonth,lastMonths)
  },
  checkinStatus(){
   let left=this
+  let calendarAllList=left.data.checkinStatusList
   let data={
-  }
-  if (left.data.date3) {
-    let date=left.data.date3.split('-')
-    data.year=date[0]
-    data.month=date[1]-1
-  }
-  if(left.data.date3=='请选择时间'||left.data.date3==''){
-    data.month=left.data.month-1
-    data.year=left.data.year
+    year:left.data.nowYear,
+    month:left.data.nowMonth
   }
   if(left.data.suiteId){
     data.suitesId=left.data.suiteId
@@ -341,8 +344,10 @@ let datess=this.getOccupationStyless(lastMonth,lastMonths)
        item.reservationStarts=item.reservationStart?item.reservationStart.slice(5):''
        item.reservationEnds=item.reservationEnd?item.reservationEnd.slice(5):''
      });
+
+     calendarAllList.push(item)
      left.setData({
-      checkinStatusList:listData
+      checkinStatusList:calendarAllList
      })
    }else{
      wx.showToast({
@@ -614,24 +619,94 @@ touchEnd: function(e) {
     }
   }
 },
-getRoomList(){
-// 获取当前时间
-const date = new Date();
-const currentYear = date.getFullYear();
-const currentMonth = date.getMonth(); // JavaScript中月份是从0开始的
-let year =''
-let adjustedMonth=''
-// 连续调用三个月的接口
-for (let i = 0; i < 3; i++) {
-  const month = currentMonth + i;
-  year = currentYear + (month > 12 ? 1 : 0);
- adjustedMonth = month > 12 ? month - 12 : month;
- let date=year+'-'+adjustedMonth
- this.setData({
-   date3:date
- })
-//  this.checkinStatus()
-}
+getMonthDate() {
+  this.getShowMonthList()
+},
+getShowMonthList() {
+  const timeArr = this.data.currentTime.split("/")
+  let searchMonthList = [`${timeArr[0]}-${timeArr[1]}`]
+  if (Number(timeArr[1]) > 1 && Number(timeArr[1]) < 12) {
+    const preMonth = Number(timeArr[1]) - 1 < 10 ? `0${Number(timeArr[1]) - 1}` : Number(timeArr[1]) - 1
+    const nextMonth = Number(timeArr[1]) + 1 < 10 ? `0${Number(timeArr[1]) + 1}` : Number(timeArr[1]) + 1
+    searchMonthList = [`${timeArr[0]}-${preMonth}`, searchMonthList[0], `${timeArr[0]}-${nextMonth}`]
+  } 
+  else if (Number(timeArr[1]) == 1) {
+    const preYear = Number(timeArr[0]) - 1
+    searchMonthList = [`${preYear}-12`, searchMonthList[0], `${timeArr[0]}-02`]
+  } 
+  else if (Number(timeArr[1]) == 12) {
+    const nextYear = Number(timeArr[0]) + 1
+    searchMonthList = [`${timeArr[0]}-11`, searchMonthList[0], `${nextYear}-01`]
+  }
+  this.setData({
+    searchMonthList:searchMonthList
+  })
+  searchMonthList.forEach(item=>{
+    let date=item.split("-")
+    this.setData({
+      date3:item,
+      nowYear:date[0],
+      nowMonth:date[1],
+    })
+    this.checkinStatus()
+  })
+  return searchMonthList
+},
+prevMonth(){
+  const index = this.data.calendarPageIndex
+  let pre = index == 0 ? 2 : index - 1
+  this.setData({
+    calendarPageIndex: pre,
+  })
+  let year = new Date(this.data.currentTime).getFullYear()
+  let month =  new Date(this.data.currentTime).getMonth() - 1
+  if (month < 0) {
+    month = 11
+    year--
+  }
+  this.initDate(new Date(year, month, 1))
+  this.getMonthDate()
+},
+nextMonth(){
+  const index = this.data.calendarPageIndex
+  let next = index == 2 ? 0: index + 1
+  this.setData({
+    calendarPageIndex: next,
+  })
+  let year = new Date(this.data.currentTime).getFullYear()
+  let month = new Date(this.data.currentTime).getMonth() + 1
+  if (month > 11) {
+    month = 0
+    year++
+  }
+  this.initDate(new Date(year,month,1))
+  this.getMonthDate()
+},
+initDate(date = new Date()) {
+  const year = date.getFullYear()
+  const month = date.getMonth() <9 ? "0" + (date.getMonth() + 1) : date.getMonth() + 1
+  const day = date.getDate() < 10 ? "0" + date.getDate() : date.getDate()
+  const currentDate = year + "/" + month + "/" +  day
+  this.setData({
+    currentTime: currentDate,
+    nowYear: year,
+    nowMonth: month
+  })
+  
+},
+changeSwiper(e){
+  let index =  this.data.calendarPageIndex
+  const diff = e.detail.current - index
 
-}
+  if(diff == 1 || diff == -2){// 向右边滑动，显示swiper左边内容
+    this.nextMonth()
+  }else if(diff == -1 || diff ==2){// 向左边滑动 显示swiper右边内容
+    this.prevMonth()
+  }
+},
+transitionStop(e){
+  this.setData({
+    calendarPageIndex: e.detail.current
+  })
+},
 });
