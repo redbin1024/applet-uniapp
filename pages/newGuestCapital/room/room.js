@@ -6,10 +6,16 @@ Page({
    * 页面的初始数据
    */
   data: {
-    indicatorDots: true,
-    autoplay: true,
-    interval: 2000,
-    duration: 500,
+     // 左右滑动的class样式
+     slideOne: "",
+     slideTwo: "",
+     // 左右滑动定义的状态变量
+     slideFlag: false,
+  
+     // 页面输出的数据
+    currentIndex:0,
+    startX: 0, // 记录开始触摸的X坐标
+    endX: 0, // 记录结束触摸的X坐标
     dateType:'',
     year:'',
     month:0,
@@ -91,6 +97,7 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    this.getRoomList()
    this.getDate()
     this.setData({
       windowHeight: wx.getSystemInfoSync().windowHeight
@@ -335,7 +342,7 @@ let datess=this.getOccupationStyless(lastMonth,lastMonths)
        item.reservationEnds=item.reservationEnd?item.reservationEnd.slice(5):''
      });
      left.setData({
-      checkinStatusList:res.data.data
+      checkinStatusList:listData
      })
    }else{
      wx.showToast({
@@ -364,8 +371,8 @@ let datess=this.getOccupationStyless(lastMonth,lastMonths)
      let listData=res.data.data
      for (let i = 0; i < listData.length; i++) {
        for (let j = 0; j < listData[i].occupations.length; j++) {
-        listData[i].occupations[j].startTimes=listData[i].occupations[j].startTime.slice(5,10)
-        listData[i].occupations[j].endTimes=listData[i].occupations[j].endTime.slice(5,10)
+        listData[i].occupations[j].startTimes=listData[i].occupations[j].startTime!=null?listData[i].occupations[j].startTime.slice(5,10):""
+        listData[i].occupations[j].endTimes=listData[i].occupations[j].endTime!=null?listData[i].occupations[j].endTime.slice(5,10):''
         let sss=this.getOccupationStyle(listData[i].occupations[j])
         listData[i].occupations[j].distance=sss.width
         listData[i].occupations[j].marginLeft=sss.marginLeft
@@ -558,7 +565,73 @@ currentDate.setMonth(currentMonth - 1);
   d = d < 10 ? '0' + d : d
   return y + '-' + m 
 },
-swiperChange(){
-  console.log('1111111');
+// 触摸开始事件
+touchStart: function(e) {
+  this.setData({
+    startX: e.touches[0].clientX
+  });
+},
+// 触摸结束事件
+touchEnd: function(e) {
+  if (!this.data.slideFlag) {
+    this.setData({
+      slideFlag: true,
+      endX: e.changedTouches[0].pageX
+    })
+    let disX = e.changedTouches[0].pageX - this.data.startX;
+    if (disX < -60) {
+      console.log("左滑")
+      this.setData({
+        slideOne: "animated fadeOutLeft",
+        slideTwo: "animated fadeInRight"
+      })
+      setTimeout(() => {
+        this.setData({
+          slideFlag: false,
+          slideOne: "",
+          slideTwo: ""
+        })
+      },500);
+      this.rightArrows()
+    } else if (disX > 60) {
+      console.log("右滑")
+      this.setData({
+        slideOne: "animated fadeOutRight",
+        slideTwo: "animated fadeInLeft"
+      })
+      setTimeout(() => {
+        this.setData({
+          slideFlag: false,
+          slideOne: "",
+          slideTwo: ""
+        })
+      },500);
+      this.leftArrows()
+    } else {
+      this.setData({
+        slideFlag: false
+      })
+    }
+  }
+},
+getRoomList(){
+// 获取当前时间
+const date = new Date();
+const currentYear = date.getFullYear();
+const currentMonth = date.getMonth(); // JavaScript中月份是从0开始的
+let year =''
+let adjustedMonth=''
+// 连续调用三个月的接口
+for (let i = 0; i < 3; i++) {
+  const month = currentMonth + i;
+  year = currentYear + (month > 12 ? 1 : 0);
+ adjustedMonth = month > 12 ? month - 12 : month;
+ let date=year+'-'+adjustedMonth
+ this.setData({
+   date3:date
+ })
+//  this.checkinStatus()
+}
+
 }
 });

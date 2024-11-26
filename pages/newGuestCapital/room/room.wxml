@@ -1,227 +1,257 @@
 <view style="{{rool?'position: fixed;width: 100%;':''}}">
-<scroll-view class="main" scroll-y style="height:{{windowHeight}}px">
-	<view class="headTab">
-		<view wx:for="{{tabList}}" wx:key="index" bindtap="tab" data-index="{{index}}"
-			class="{{tabIndex==index?'tabActive':'tab'}}">
-			{{item.name}}
+	<scroll-view class="main" scroll-y style="height:{{windowHeight}}px">
+		<view class="headTab">
+			<view wx:for="{{tabList}}" wx:key="index" bindtap="tab" data-index="{{index}}"
+				class="{{tabIndex==index?'tabActive':'tab'}}">
+				{{item.name}}
+			</view>
 		</view>
-	</view>
-	<view wx:if="{{tabIndex==1}}">
-		<!-- <view class="inquire">
-			<view class="inquire_1">
-				选择时间
-			</view>
-			<view class="inquire_2">
-				<picker mode="date" fields="month" value="{{date1}}" bindchange="bindDateChange" class="date1">
-					<view class="picker">
-						{{date1?date1:'请选择时间'}}
-					</view>
-				</picker>
-				<view class="date3">
-					--
+		<view wx:if="{{tabIndex==1}}">
+			<!-- <view class="inquire">
+				<view class="inquire_1">
+					选择时间
 				</view>
-				<picker mode="date"  fields="month" value="{{date2}}" bindchange="bindDateChanges" class="date2">
-					<view class="picker">
-						{{date2?date2:'请选择时间'}}
+				<view class="inquire_2">
+					<picker mode="date" fields="month" value="{{date1}}" bindchange="bindDateChange" class="date1">
+						<view class="picker">
+							{{date1?date1:'请选择时间'}}
+						</view>
+					</picker>
+					<view class="date3">
+						--
 					</view>
-				</picker>
-			</view>
-			<view class="fgx">
-			</view>
-			<view class="inquire2">
-				<view class="inquire2_1" bindtap="choice">
+					<picker mode="date"  fields="month" value="{{date2}}" bindchange="bindDateChanges" class="date2">
+						<view class="picker">
+							{{date2?date2:'请选择时间'}}
+						</view>
+					</picker>
+				</view>
+				<view class="fgx">
+				</view>
+				<view class="inquire2">
+					<view class="inquire2_1" bindtap="choice">
+						<view class="inquire_1">
+							选择房型
+						</view>
+						<view class="inquire2_3">
+							<view class="inquire2_4">
+								{{typeName}}
+							</view>
+							<image src="http://cdn.xiaodingdang1.com/2024/09/03/3ea1cc29c09b42d8ad3c307b0804fc98.png"
+								mode="" style="width: 24rpx;height: 14rpx;" />
+						</view>
+					</view>
+					<view class="inquire2_2">
 					<view class="inquire_1">
-						选择房型
+							全部
 					</view>
 					<view class="inquire2_3">
 						<view class="inquire2_4">
-							{{typeName}}
+							全部
 						</view>
-						<image src="http://cdn.xiaodingdang1.com/2024/09/03/3ea1cc29c09b42d8ad3c307b0804fc98.png"
-							mode="" style="width: 24rpx;height: 14rpx;" />
+						<image src="http://cdn.xiaodingdang1.com/2024/09/03/3ea1cc29c09b42d8ad3c307b0804fc98.png" mode="" style="width: 24rpx;height: 14rpx;"/>
 					</view>
 				</view>
-				<view class="inquire2_2">
+				</view>
+				<view class="fgx">
+				</view>
+				<view class="inquireBtn" bindtap="inquire">
+					查询
+				</view>
+			</view> -->
+			<view class="inquires">
+				<view class="inquires1">
+					快速筛选
+				</view>
 				<view class="inquire_1">
-						全部
+					日期
 				</view>
-				<view class="inquire2_3">
-					<view class="inquire2_4">
-						全部
-					</view>
-					<image src="http://cdn.xiaodingdang1.com/2024/09/03/3ea1cc29c09b42d8ad3c307b0804fc98.png" mode="" style="width: 24rpx;height: 14rpx;"/>
-				</view>
-			</view>
-			</view>
-			<view class="fgx">
-			</view>
-			<view class="inquireBtn" bindtap="inquire">
-				查询
-			</view>
-		</view> -->
-		<view class="inquires">
-			<view class="inquires1">
-				快速筛选
-			</view>
-			<view class="inquire_1">
-				日期
-			</view>
-			<view class="inquire_2">
-				<picker mode="date" fields="month" value="{{date1}}" bindchange="bindDateChange" class="date1">
-					<view class="picker">
-						{{date1?date1:'请选择时间'}}
-					</view>
-				</picker>
-				<view class="date3">
-					--
-				</view>
-				<picker mode="date"  fields="month" value="{{date2}}" bindchange="bindDateChanges" class="date2">
-					<view class="picker">
-						{{date2?date2:'请选择时间'}}
-					</view>
-				</picker>
-			</view>
-			<view class="fgx">
-			</view>
-			<view class="inquires2">
-				<view class="inquires2_1" bindtap="choice" data-datetype="2">
-					<view class="inquire_1">
-						房型
-					</view>
-					<view class="inquires4">
-						<view>
-							{{typeName}}
+				<view class="inquire_2">
+					<picker mode="date" fields="month" value="{{date1}}" bindchange="bindDateChange" class="date1">
+						<view class="picker">
+							{{date1?date1:'请选择时间'}}
 						</view>
-						<view>
-							<image src="http://cdn.xiaodingdang1.com/2024/10/14/1f406838ff8344a8bb4bdf7a8cd5c64c.png" mode="" style="width: 11rpx;height: 22rpx;"/>
+					</picker>
+					<view class="date3">
+						--
+					</view>
+					<picker mode="date"  fields="month" value="{{date2}}" bindchange="bindDateChanges" class="date2">
+						<view class="picker">
+							{{date2?date2:'请选择时间'}}
+						</view>
+					</picker>
+				</view>
+				<view class="fgx">
+				</view>
+				<view class="inquires2">
+					<view class="inquires2_1" bindtap="choice" data-datetype="2">
+						<view class="inquire_1">
+							房型
+						</view>
+						<view class="inquires4">
+							<view>
+								{{typeName}}
 							</view>
-					</view>
-					<!-- <view class="inquires2_3">
-						<view class="inquire2_4">
-							{{typeName}}
+							<view>
+								<image src="http://cdn.xiaodingdang1.com/2024/10/14/1f406838ff8344a8bb4bdf7a8cd5c64c.png" mode="" style="width: 11rpx;height: 22rpx;"/>
+								</view>
 						</view>
-						<image src="http://cdn.xiaodingdang1.com/2024/09/03/3ea1cc29c09b42d8ad3c307b0804fc98.png"
-							mode="" style="width: 24rpx;height: 14rpx;" />
-					</view> -->
-				</view>
-			</view>
-		</view>
-		<view class="status1">
-			<view class="status">
-				<view class="status1_2">
-				</view>
-				<view class="status2">
-					保留
-				</view>
-			</view>
-			<view class="status">
-				<view class="status1_3">
-				</view>
-				<view class="status2">
-					待入住
-				</view>
-			</view>
-			<view class="status">
-				<view class="status1_4">
-
-					
-				</view>
-				<view class="status2">
-					入住
-				</view>
-			</view>
-		</view>
-		<!-- <view class="housList">
-	<view class="hous"  wx:for="{{occupationRangeList}}" wx:key="index">
-		<view>
-			<view class="housType" >
-				房型
-			</view>
-		</view>
-		<view class="housType1">
-			<view class="housType1_1">
-			 {{item.roomName}}{{item.roomNumber}}
-			</view>
-		</view>
-		<view class="hous1" wx:for="{{item.message}}" wx:key="index"> 
-			<view class="{{item.status==0?'hous1_1':item.status==1?'hous2_2':item.status==2?'hous2_3':item.status==3?'hous2_4':''}}">
-				<view class="hous1_2">
-				{{item.startTime}}
-				</view>
-			</view>
-			<view class="{{item.status==0?'hous1_3':item.status==1?'hous4_3':item.status==2?'hous4_4':item.status==3?'hous4_5':''}}">
-				{{item.name}}
-			</view>
-			<view class="{{item.status==0?'hous1_4':item.status==1?'hous3_2':item.status==2?'hous3_3':item.status==3?'hous3_4':''}}">
-				<view class="hous1_5">
-					{{item.endTime}}
-				</view>
-			</view>
-		</view>
-	</view>
-</view> -->
-		<view class='table'>
-			<!-- 左侧固定 -->
-			<view class='table_left_column'>
-				<view class='left_col_item roomTitle' style="min-height: 64rpx;padding: 14rpx 0;box-sizing: border-box">
-					房型</view>
-				<view class='left_col_item' wx:for="{{occupationRangeList}}" wx:key="index">
-					<view class='tr_th tr_td'>
-						<view class="fh">{{item.roomNumber}}</view>
-						<view class="fm roomTitle">{{item.roomName}}</view>
+						<!-- <view class="inquires2_3">
+							<view class="inquire2_4">
+								{{typeName}}
+							</view>
+							<image src="http://cdn.xiaodingdang1.com/2024/09/03/3ea1cc29c09b42d8ad3c307b0804fc98.png"
+								mode="" style="width: 24rpx;height: 14rpx;" />
+						</view> -->
 					</view>
 				</view>
 			</view>
-			<!-- 右侧表格滚动 -->
-			<view class="table_right_scroll_box">
-				<view class="headDate1">
-					<view class="headDate" wx:for="{{datess}}" wx:key="index"
-						style="width: {{item.width}};	padding-left:40rpx;">
-						{{item.name}}
+			<view class="status1">
+				<view class="status">
+					<view class="status1_2">
+					</view>
+					<view class="status2">
+						保留
 					</view>
 				</view>
-
-				<view wx:for="{{occupationRangeList}}" wx:for-index="index" wx:key="index" class="roomContentss">
-					<view wx:for="{{item.occupations}}" wx:for-item="res" wx:for-index="i"
-						class="{{res.status==1?'bjs1':res.status==2?'bjs2':res.status==3?'bjs3':''}}"
-						style="width: {{res.distance}}rpx;transform: translate({{res.marginLeft}}rpx, 0);"
-						wx:if="{{res.status!=0}}">
-						<!-- <view class="titleComent">
-								<view class="{{res.titleComent1==1?'titleComent1':res.status==2?'titleComent1_1':res.status==3?'titleComent1_2':''}}">
+				<view class="status">
+					<view class="status1_3">
+					</view>
+					<view class="status2">
+						待入住
+					</view>
+				</view>
+				<view class="status">
+					<view class="status1_4">
+	
+						
+					</view>
+					<view class="status2">
+						入住
+					</view>
+				</view>
+			</view>
+			<!-- <view class="housList">
+		<view class="hous"  wx:for="{{occupationRangeList}}" wx:key="index">
+			<view>
+				<view class="housType" >
+					房型
+				</view>
+			</view>
+			<view class="housType1">
+				<view class="housType1_1">
+				 {{item.roomName}}{{item.roomNumber}}
+				</view>
+			</view>
+			<view class="hous1" wx:for="{{item.message}}" wx:key="index"> 
+				<view class="{{item.status==0?'hous1_1':item.status==1?'hous2_2':item.status==2?'hous2_3':item.status==3?'hous2_4':''}}">
+					<view class="hous1_2">
+					{{item.startTime}}
+					</view>
+				</view>
+				<view class="{{item.status==0?'hous1_3':item.status==1?'hous4_3':item.status==2?'hous4_4':item.status==3?'hous4_5':''}}">
+					{{item.name}}
+				</view>
+				<view class="{{item.status==0?'hous1_4':item.status==1?'hous3_2':item.status==2?'hous3_3':item.status==3?'hous3_4':''}}">
+					<view class="hous1_5">
+						{{item.endTime}}
+					</view>
+				</view>
+			</view>
+		</view>
+	</view> -->
+			<view class='table'>
+				<!-- 左侧固定 -->
+				<view class='table_left_column'>
+					<view class='left_col_item roomTitle' style="min-height: 64rpx;padding: 14rpx 0;box-sizing: border-box">
+						房型</view>
+					<view class='left_col_item' wx:for="{{occupationRangeList}}" wx:key="index">
+						<view class='tr_th tr_td'>
+							<view class="fh">{{item.roomNumber}}</view>
+							<view class="fm roomTitle">{{item.roomName}}</view>
+						</view>
+					</view>
+				</view>
+				<!-- 右侧表格滚动 -->
+				<view class="table_right_scroll_box" >
+						<view class="headDate1" >
+							<view class="headDate" wx:for="{{datess}}" wx:key="index"
+								style="width: {{item.width}};	padding-left:40rpx;">
+								{{item.name}}
+							</view>
+						</view>
+					<view wx:for="{{occupationRangeList}}" wx:for-index="index" wx:key="index" class="roomContentss">
+						<view wx:for="{{item.occupations}}" wx:for-item="res" wx:for-index="i" wx:key="i"
+							class="{{res.status==1?'bjs1':res.status==2?'bjs2':res.status==3?'bjs3':''}}"
+							style="width: {{res.distance}}rpx;transform: translate({{res.marginLeft}}rpx, 0);"
+							wx:if="{{res.status!=0}}">
+							<!-- <view class="titleComent">
+									<view class="{{res.titleComent1==1?'titleComent1':res.status==2?'titleComent1_1':res.status==3?'titleComent1_2':''}}">
+										<text>{{res.startTimes}}</text>
+										<text class="titleName">{{res.customerName}}</text>
+									</view>
+									<view class="{{res.titleComent1==1?'titleComent2':res.status==2?'titleComent2_1':res.status==3?'titleComent2_2':''}}">
+										<text>{{res.endTimes}}</text>
+										<text class="titleName">{{res.customerName}}</text>
+									</view>
+								</view>  -->
+							<view
+								class="{{res.status==1?'titleComent2':res.status==2?'titleComent2_1':res.status==3?'titleComent2_2':''}}">
+	
+								<view class="coment_top">
 									<text>{{res.startTimes}}</text>
-									<text class="titleName">{{res.customerName}}</text>
+									<text>{{res.customerName}}</text>
 								</view>
-								<view class="{{res.titleComent1==1?'titleComent2':res.status==2?'titleComent2_1':res.status==3?'titleComent2_2':''}}">
+								<text class="titleName"></text>
+	
+								<view class="coment_top">
 									<text>{{res.endTimes}}</text>
-									<text class="titleName">{{res.customerName}}</text>
+									<text>{{res.customerName}}</text>
 								</view>
-							</view>  -->
-						<view
-							class="{{res.status==1?'titleComent2':res.status==2?'titleComent2_1':res.status==3?'titleComent2_2':''}}">
-
-							<view class="coment_top">
-								<text>{{res.startTimes}}</text>
-								<text>{{res.customerName}}</text>
-							</view>
-							<text class="titleName"></text>
-
-							<view class="coment_top">
-								<text>{{res.endTimes}}</text>
-								<text>{{res.customerName}}</text>
 							</view>
 						</view>
 					</view>
 				</view>
 			</view>
 		</view>
-	</view>
-	<view wx:if="{{tabIndex==0}}">
-		<!-- <view class="inquire">
+		<view wx:if="{{tabIndex==0}}">
+			<!-- <view class="inquire">
+				<view class="inquire2">
+					<view class="inquire2_1">
+						<view class="inquire_1">
+							时间
+						</view>
+						<view class="inquire2_3">
+							<picker mode="date" fields="month" value="{{date3}}" bindchange="bindDateChangess"
+								class="date4">
+								<view class="picker">
+									{{date3?date3:'请选择时间'}}
+								</view>
+							</picker>
+						</view>
+					</view>
+					<view class="inquire2_1" bindtap="choice">
+						<view class="inquire_1">
+							房型
+						</view>
+						<view class="inquire2_3">
+							<view class="inquire2_4">
+								{{typeName}}
+							</view>
+							<image src="http://cdn.xiaodingdang1.com/2024/09/03/3ea1cc29c09b42d8ad3c307b0804fc98.png"
+								mode="" style="width: 24rpx;height: 14rpx;" />
+						</view>
+					</view>
+				</view>
+				<view class="fgx">
+				</view>
+				<view class="inquireBtn" bindtap="inquires">
+					查询
+				</view>
+			</view> -->
+			<view class="inquire">
 			<view class="inquire2">
 				<view class="inquire2_1">
-					<view class="inquire_1">
-						时间
-					</view>
 					<view class="inquire2_3">
 						<picker mode="date" fields="month" value="{{date3}}" bindchange="bindDateChangess"
 							class="date4">
@@ -229,269 +259,233 @@
 								{{date3?date3:'请选择时间'}}
 							</view>
 						</picker>
+						<image src="http://cdn.xiaodingdang1.com/2024/10/14/962e91dff8554847ba90309936857eba.png"
+							mode="" style="width: 24rpx;height: 24rpx;" />
 					</view>
 				</view>
-				<view class="inquire2_1" bindtap="choice">
-					<view class="inquire_1">
-						房型
-					</view>
+				<view class="inquire2_1" bindtap="choice" data-datetype="1">
 					<view class="inquire2_3">
 						<view class="inquire2_4">
 							{{typeName}}
 						</view>
-						<image src="http://cdn.xiaodingdang1.com/2024/09/03/3ea1cc29c09b42d8ad3c307b0804fc98.png"
-							mode="" style="width: 24rpx;height: 14rpx;" />
+						<image src="http://cdn.xiaodingdang1.com/2024/10/14/962e91dff8554847ba90309936857eba.png"
+							mode="" style="width: 24rpx;height: 24rpx;" />
 					</view>
 				</view>
 			</view>
-			<view class="fgx">
-			</view>
-			<view class="inquireBtn" bindtap="inquires">
-				查询
-			</view>
-		</view> -->
-		<view class="inquire">
-		<view class="inquire2">
-			<view class="inquire2_1">
-				<view class="inquire2_3">
-					<picker mode="date" fields="month" value="{{date3}}" bindchange="bindDateChangess"
-						class="date4">
-						<view class="picker">
-							{{date3?date3:'请选择时间'}}
-						</view>
-					</picker>
-					<image src="http://cdn.xiaodingdang1.com/2024/10/14/962e91dff8554847ba90309936857eba.png"
-						mode="" style="width: 24rpx;height: 24rpx;" />
+		</view>
+			<view class="monthSel">
+				<view class="leftArrows" bindtap="leftArrows">
+				<image src="http://cdn.xiaodingdang1.com/2024/10/14/4b9b8c1ccc944ac4b4e6c7170b779787.png" mode="" style="width: 48rpx;height: 48rpx;"/>
+				<!-- <image src="http://cdn.xiaodingdang1.com/2024/10/14/98e0d4fcb53d4f408393a2f043b50bd8.png" mode="" style="width: 48rpx;height: 48rpx;" wx:if="{{month==1}}"/> -->
+				</view>
+				<view>
+					{{year}}-{{month}}
+				</view>
+				<view class="rightArrows" bindtap="rightArrows">
+				<image src="http://cdn.xiaodingdang1.com/2024/10/14/0d14e7c8d0a0497cb2c7f7f082ac25ca.png" mode="" style="width: 48rpx;height: 48rpx;"/>
+				<!-- <image src="http://cdn.xiaodingdang1.com/2024/10/14/e7783c40014d4142b4b3fa10a45b027b.png" mode="" style="width:48rpx;height: 48rpx;" wx:if="{{month==12}}"/> -->
 				</view>
 			</view>
-			<view class="inquire2_1" bindtap="choice" data-datetype="1">
-				<view class="inquire2_3">
-					<view class="inquire2_4">
-						{{typeName}}
+			<view class="status1">
+				<view class="status">
+					<view class="status1_1">
 					</view>
-					<image src="http://cdn.xiaodingdang1.com/2024/10/14/962e91dff8554847ba90309936857eba.png"
-						mode="" style="width: 24rpx;height: 24rpx;" />
-				</view>
-			</view>
-		</view>
-	</view>
-		<view class="monthSel">
-			<view class="leftArrows" bindtap="leftArrows">
-			<image src="http://cdn.xiaodingdang1.com/2024/10/14/4b9b8c1ccc944ac4b4e6c7170b779787.png" mode="" style="width: 48rpx;height: 48rpx;"/>
-			<!-- <image src="http://cdn.xiaodingdang1.com/2024/10/14/98e0d4fcb53d4f408393a2f043b50bd8.png" mode="" style="width: 48rpx;height: 48rpx;" wx:if="{{month==1}}"/> -->
-			</view>
-			<view>
-				{{year}}-{{month}}
-			</view>
-			<view class="rightArrows" bindtap="rightArrows">
-			<image src="http://cdn.xiaodingdang1.com/2024/10/14/0d14e7c8d0a0497cb2c7f7f082ac25ca.png" mode="" style="width: 48rpx;height: 48rpx;"/>
-			<!-- <image src="http://cdn.xiaodingdang1.com/2024/10/14/e7783c40014d4142b4b3fa10a45b027b.png" mode="" style="width:48rpx;height: 48rpx;" wx:if="{{month==12}}"/> -->
-			</view>
-		</view>
-		<view class="status1">
-			<view class="status">
-				<view class="status1_1">
-				</view>
-				<view class="status2">
-					空房
-				</view>
-			</view>
-			<view class="status">
-				<view class="status1_2">
-				</view>
-				<view class="status2">
-					保留
-				</view>
-			</view>
-			<view class="status">
-				<view class="status1_3">
-				</view>
-				<view class="status2">
-					待入住
-				</view>
-			</view>
-			<view class="status">
-				<view class="status1_4">
-				</view>
-				<view class="status2">
-					入住
-				</view>
-			</view>
-		</view>
-		<!-- <swiper bindchange="swiperChange" indicator-dots="{{indicatorDots}}" autoplay="{{autoplay}}" interval="{{interval}}" duration="{{duration}}">
-			<swiper-item> -->
-		<view class="rooms">
-			<view class="room" wx:for="{{checkinStatusList}}" wx:key="index">
-				<!-- <view class="roomTitle">
-			 <text class="roomNane">{{item.roomNumber}}楼</text>  
-			 <text class="roomName1">（空闲{{item.kx}}，保留{{item.bl}}，待入住{{item.drz}}，入住{{item.rz}}）</text>
-		</view> -->
-				<view class="roomList3_1" wx:if="{{item.status==0}}">
-					<view class="roomList3_2">
-						<view class="roomList3_6">
-							{{item.roomNumber}}
-						</view>
-					</view>
-					<view class="roomList3_3">
+					<view class="status2">
 						空房
 					</view>
 				</view>
-				<view class="roomList4_1" wx:if="{{item.status==1}}" bindtap="room" data-item="{{item}}">
-					<view class="roomList4_2">
-						{{item.roomNumber}}
+				<view class="status">
+					<view class="status1_2">
 					</view>
-					<view class="roomList4_3">
-						<view class="roomList4_4">
-							{{item.customerName}}
-						</view>
-						<view class="roomList4_5">
-							{{item.checkOutDates}}
-						</view>
+					<view class="status2">
+						保留
 					</view>
 				</view>
-				<view class="roomList5_1" wx:if="{{item.status==3}}" bindtap="room" data-item="{{item}}">
-					<view class="roomList5_2">
-						{{item.roomNumber}}
+				<view class="status">
+					<view class="status1_3">
 					</view>
-					<view class="roomList5_3">
-						<view class="roomList5_4">
-							保留
-						</view>
-						<view class="roomList5_5">
-							{{item.reservationStarts}}~{{item.reservationEnds}}
-						</view>
+					<view class="status2">
+						待入住
 					</view>
 				</view>
-				<view class="roomList6_1" wx:if="{{item.status==2}}" bindtap="room" data-item="{{item}}">
-					<view class="roomList6_2">
-						{{item.roomNumber}}
+				<view class="status">
+					<view class="status1_4">
 					</view>
-					<view class="roomList6_3">
-						<view class="roomList4_4">
-							{{item.customerName}}
-						</view>
-						<view class="roomList6_5">
-							{{item.reservationStarts}}~{{item.reservationEnds}}
-						</view>
+					<view class="status2">
+						入住{{currentTab}}
 					</view>
 				</view>
 			</view>
-		</view>
-	<!-- </swiper-item>
-</swiper> -->
-</view>
-</scroll-view>
-</view>
-<view class="popUp" wx:if="{{popUpShow}}" bindtap="room">
-	<view class="popUpContent">
-		<view class="popTitle">
-			客户信息
-		</view>
-		<view class="popList">
-			<view class="popList1">
-				客户姓名:
-			</view>
-			<view class="popList2">
-				{{roomXX.customerName}}
-			</view>
-		</view>
-		<!-- <view class="popList">
-			<view class="popList1">
-				联系方式:
-			</view>
-			<view class="popList2">
-				13585465124
-			</view>
-		</view> -->
-		<!-- <view class="popList">
-			<view class="popList1">
-				金额:
-			</view>
-			<view class="popList2">
-				小红书
-			</view>
-		</view> -->
-		<!-- <view class="popList">
-			<view class="popList1">
-				入住房型:
-			</view>
-			<view class="popList2">
-				小李
-			</view>
-		</view> -->
-		<view class="popList">
-			<view class="popList1">
-				入住房号:
-			</view>
-			<view class="popList2">
-				{{roomXX.roomNumber}}
-			</view>
-		</view>
-		<view class="popList" wx:if="{{roomXX.status==1}}">
-			<view class="popList1">
-				入住时间:
-			</view>
-			<view class="popList2">
-				{{roomXX.checkInDate}}
-			</view>
-		</view>
-		<view class="popList" wx:if="{{roomXX.status==1}}">
-			<view class="popList1">
-				结束时间:
-			</view>
-			<view class="popList2">
-				{{roomXX.checkOutDate}}
-			</view>
-		</view>
-		<view class="popList" wx:if="{{roomXX.status==3||roomXX.status==2}}">
-			<view class="popList1">
-				预定开始时间:
-			</view>
-			<view class="popList2">
-				{{roomXX.reservationStart}}
-			</view>
-		</view>
-		<view class="popList" wx:if="{{roomXX.status==3||roomXX.status==2}}">
-			<view class="popList1">
-				预定结束时间:
-			</view>
-			<view class="popList2">
-				{{roomXX.reservationEnd}}
-			</view>
-		</view>
-		<view class="confirmBtn">
-			确定
+			<view class="containers">
+						<!-- 这里用 bindtouchstart 和 bindtouchend 两个事件来控制滑动的 -->
+								<view class="rooms {{slideOne?slideOne:slideTwo}}" bindtouchstart="touchStart" bindtouchend="touchEnd">
+									<view class="room" wx:for="{{checkinStatusList}}" wx:key="index">
+										<view class="roomList3_1" wx:if="{{item.status==0}}">
+											<view class="roomList3_2">
+												<view class="roomList3_6">
+													{{item.roomNumber}}
+												</view>
+											</view>
+											<view class="roomList3_3">
+												空房
+											</view>
+										</view>
+										<view class="roomList4_1" wx:if="{{item.status==1}}" bindtap="room" data-item="{{item}}">
+											<view class="roomList4_2">
+												{{item.roomNumber}}
+											</view>
+											<view class="roomList4_3">
+												<view class="roomList4_4">
+													{{item.customerName}}
+												</view>
+												<view class="roomList4_5">
+													{{item.checkOutDates}}
+												</view>
+											</view>
+										</view>
+										<view class="roomList5_1" wx:if="{{item.status==3}}" bindtap="room" data-item="{{item}}">
+											<view class="roomList5_2">
+												{{item.roomNumber}}
+											</view>
+											<view class="roomList5_3">
+												<view class="roomList5_4">
+													保留
+												</view>
+												<view class="roomList5_5">
+													{{item.reservationStarts}}~{{item.reservationEnds}}
+												</view>
+											</view>
+										</view>
+										<view class="roomList6_1" wx:if="{{item.status==2}}" bindtap="room" data-item="{{item}}">
+											<view class="roomList6_2">
+												{{item.roomNumber}}
+											</view>
+											<view class="roomList6_3">
+												<view class="roomList4_4">
+													{{item.customerName}}
+												</view>
+												<view class="roomList6_5">
+													{{item.reservationStarts}}~{{item.reservationEnds}}
+												</view>
+											</view>
+										</view>
+									</view>
+								</view>
 		</view>
 	</view>
-</view>
-
-
-
-<view class="pull-down" wx:if="{{cluEpullDownShow}}" bindtap="cluEpullDown">
-	<view class="pull-down1">
-		<view class="downBtn">
-			<view class="downBtn1" catchtap="cluEpullDown">
-				取消
+	</scroll-view>
+	</view>
+	<view class="popUp" wx:if="{{popUpShow}}" bindtap="room">
+		<view class="popUpContent">
+			<view class="popTitle">
+				客户信息
 			</view>
-			<view class="downBtn2" catchtap="cluEconfirm">
+			<view class="popList">
+				<view class="popList1">
+					客户姓名:
+				</view>
+				<view class="popList2">
+					{{roomXX.customerName}}
+				</view>
+			</view>
+			<!-- <view class="popList">
+				<view class="popList1">
+					联系方式:
+				</view>
+				<view class="popList2">
+					13585465124
+				</view>
+			</view> -->
+			<!-- <view class="popList">
+				<view class="popList1">
+					金额:
+				</view>
+				<view class="popList2">
+					小红书
+				</view>
+			</view> -->
+			<!-- <view class="popList">
+				<view class="popList1">
+					入住房型:
+				</view>
+				<view class="popList2">
+					小李
+				</view>
+			</view> -->
+			<view class="popList">
+				<view class="popList1">
+					入住房号:
+				</view>
+				<view class="popList2">
+					{{roomXX.roomNumber}}
+				</view>
+			</view>
+			<view class="popList" wx:if="{{roomXX.status==1}}">
+				<view class="popList1">
+					入住时间:
+				</view>
+				<view class="popList2">
+					{{roomXX.checkInDate}}
+				</view>
+			</view>
+			<view class="popList" wx:if="{{roomXX.status==1}}">
+				<view class="popList1">
+					结束时间:
+				</view>
+				<view class="popList2">
+					{{roomXX.checkOutDate}}
+				</view>
+			</view>
+			<view class="popList" wx:if="{{roomXX.status==3||roomXX.status==2}}">
+				<view class="popList1">
+					预定开始时间:
+				</view>
+				<view class="popList2">
+					{{roomXX.reservationStart}}
+				</view>
+			</view>
+			<view class="popList" wx:if="{{roomXX.status==3||roomXX.status==2}}">
+				<view class="popList1">
+					预定结束时间:
+				</view>
+				<view class="popList2">
+					{{roomXX.reservationEnd}}
+				</view>
+			</view>
+			<view class="confirmBtn">
 				确定
 			</view>
 		</view>
-		<view class="downfgx">
-		</view>
-		<view class="listContent">
+	</view>
+	
+	
+	
+	<view class="pull-down" wx:if="{{cluEpullDownShow}}" bindtap="cluEpullDown">
+		<view class="pull-down1">
+			<view class="downBtn">
+				<view class="downBtn1" catchtap="cluEpullDown">
+					取消
+				</view>
+				<view class="downBtn2" catchtap="cluEconfirm">
+					确定
+				</view>
+			</view>
 			<view class="downfgx">
 			</view>
-			<view wx:for="{{houseTypeList}}" wx:key="index" catchtap="cluEchoice" data-index="{{index}}"
-				data-choicename="{{item.roomName}}" data-suiteid="{{item.suiteId}}">
-				<view class="{{choiceIndex==index?'activeChoice':'downName'}}">
-					{{item.roomName}}
-				</view>
+			<view class="listContent">
 				<view class="downfgx">
 				</view>
-			</view>
-			<view class="kb">
+				<view wx:for="{{houseTypeList}}" wx:key="index" catchtap="cluEchoice" data-index="{{index}}"
+					data-choicename="{{item.roomName}}" data-suiteid="{{item.suiteId}}">
+					<view class="{{choiceIndex==index?'activeChoice':'downName'}}">
+						{{item.roomName}}
+					</view>
+					<view class="downfgx">
+					</view>
+				</view>
+				<view class="kb">
+				</view>
 			</view>
 		</view>
 	</view>
-</view>

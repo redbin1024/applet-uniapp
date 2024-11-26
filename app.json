@@ -201,7 +201,8 @@
     "pages/complaint/feedback/feedback",
     "pages/newsRoom/newEntrance/newEntrance",
     "pages/tagConfiguration/tagList/tagList",
-    "pages/clientele/list/list"
+    "pages/clientele/list/list",
+    "pages/newGuestCapital/newRoom/room"
   ],
   "subPackages": [
     {

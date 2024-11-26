@@ -338,11 +338,9 @@ swiper{
 .rooms{
 	display: flex;
 	flex-wrap: wrap;
-	padding: 0rpx 30rpx 20rpx 30rpx;
-	height: 100vh;
 }
 .room{
-	margin-top: 20rpx;
+	flex: 1;
 }
 .roomNane{
 	color: #333333;
@@ -359,13 +357,12 @@ swiper{
 	flex-wrap: wrap;
 }
 .roomList3_1{
-	width: 160rpx;
+	width: 150rpx;
 	height: 160rpx;
 	text-align: center;
 	border: 2rpx solid #4C8CF0;
 	border-radius: 4rpx;
 	margin-top: 20rpx;
-	margin-right: 8rpx;
 }
 .roomList3_2{
 	width: 100%;
@@ -386,18 +383,18 @@ swiper{
 	color: #4C8CF0;
 	white-space: nowrap;
     overflow: hidden;
-    text-overflow: ellipsis;
+		text-overflow: ellipsis;
+		
 }
 
 
 .roomList4_1{
-	width: 160rpx;
+	width: 150rpx;
 	height: 160rpx;
 	text-align: center;
 	border: 2rpx solid #F84343;
 	border-radius: 4rpx;
 	margin-top: 20rpx;
-	margin-right: 8rpx;
 }
 .roomList4_2{
 	height: 48rpx;
@@ -429,13 +426,12 @@ swiper{
 
 
 .roomList5_1{
-	width: 160rpx;
+	width: 150rpx;
 	height: 160rpx;
 	text-align: center;
 	border: 2rpx solid #5ACD74;
 	border-radius: 4rpx;
 	margin-top: 20rpx;
-	margin-right: 8rpx;
 }
 .roomList5_2{
 	height: 48rpx;
@@ -462,13 +458,12 @@ swiper{
 }
 
 .roomList6_1{
-	width: 160rpx;
+	width: 150rpx;
 	height: 160rpx;
 	text-align: center;
 	border: 2rpx solid #FFAD2F;
 	border-radius: 4rpx;
 	margin-top: 20rpx;
-	margin-right: 8rpx;
 }
 .roomList6_2{
 	height: 48rpx;
@@ -648,7 +643,7 @@ page {
   color: #000;
   font-weight: bolder;
 }
- 
+
 .table_right_scroll_box {
 	overflow-x: scroll;
 	overflow-y: hidden;
@@ -707,7 +702,7 @@ page {
 	position: relative;
 	top: 0;
 	padding: 14rpx 0;
-	box-sizing: border-box
+	box-sizing: border-box;
 }
 .headDate{
 	color: #000000;
@@ -716,6 +711,7 @@ page {
 	border-right: black solid 1rpx;
 	height: 64rpx;
 	line-height: 64rpx;
+
 }
 .fh{
 	font-family: PingFang SC, PingFang SC;
@@ -911,4 +907,81 @@ color: #777777;
 .rightArrows{
 	width: 20%;
 	text-align: right;
+}
+
+
+
+
+/* 例子的样式 */
+.containers {
+	font-size: 28rpx;
+	background: #f8f8f9;
+	overflow: hidden;
+	width: 95%;
+	margin: 0 auto;
+}
+/* 滑动的动画 */
+.animated {
+	-webkit-animation-duration: 1.5s;
+	animation-duration: 1.5s;
+	-webkit-animation-fill-mode: both;
+	animation-fill-mode: both;
+}
+
+@-webkit-keyframes fadeOutLeft {
+	from {
+			opacity: 1;
+	}
+
+	to {
+			opacity: 0;
+			-webkit-transform: translate3d(-100%, 0, 0);
+			transform: translate3d(-100%, 0, 0);
+	}
+}
+
+@keyframes fadeOutLeft {
+	from {
+			opacity: 1;
+	}
+
+	to {
+			opacity: 0;
+			-webkit-transform: translate3d(-100%, 0, 0);
+			transform: translate3d(-100%, 0, 0);
+	}
+}
+
+.fadeOutLeft {
+	-webkit-animation-name: fadeOutLeft;
+	animation-name: fadeOutLeft;
+}
+
+@-webkit-keyframes fadeOutRight {
+	from {
+			opacity: 1;
+	}
+
+	to {
+			opacity: 0;
+			-webkit-transform: translate3d(100%, 0, 0);
+			transform: translate3d(100%, 0, 0);
+	}
+}
+
+@keyframes fadeOutRight {
+	from {
+			opacity: 1;
+	}
+
+	to {
+			opacity: 0;
+			-webkit-transform: translate3d(100%, 0, 0);
+			transform: translate3d(100%, 0, 0);
+	}
+}
+
+.fadeOutRight {
+	-webkit-animation-name: fadeOutRight;
+	animation-name: fadeOutRight;
 }
