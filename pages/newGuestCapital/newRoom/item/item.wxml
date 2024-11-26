@@ -1,0 +1,64 @@
+<!-- <scroll-view style="height:{{swiperHeight}}px" scroll-y>
+
+	
+</scroll-view> -->
+
+<view class="day-box">
+	<view class="rooms">
+		<view class="room" wx:for="{{item.data}}" wx:key="index">
+
+			<view class="roomList3_1" wx:if="{{item.status==0}}">
+				<view class="roomList3_2">
+					<view class="roomList3_6">
+						{{item.roomNumber}}
+					</view>
+				</view>
+				<view class="roomList3_3">
+					空房
+				</view>
+			</view>
+			<view class="roomList4_1" wx:if="{{item.status==1}}" bindtap="room" data-item="{{item}}">
+				<view class="roomList4_2">
+					{{item.roomNumber}}
+				</view>
+				<view class="roomList4_3">
+					<view class="roomList4_4">
+						{{item.customerName}}
+					</view>
+					<view class="roomList4_5">
+						{{item.checkOutDates}}
+					</view>
+				</view>
+			</view>
+			<view class="roomList5_1" wx:if="{{item.status==3}}" bindtap="room" data-item="{{item}}">
+				<view class="roomList5_2">
+					{{item.roomNumber}}
+				</view>
+				<view class="roomList5_3">
+					<view class="roomList5_4">
+						保留
+					</view>
+					<view class="roomList5_5">
+						{{item.reservationStarts}}~{{item.reservationEnds}}
+					</view>
+				</view>
+			</view>
+			<view class="roomList6_1" wx:if="{{item.status==2}}" bindtap="room" data-item="{{item}}">
+				<view class="roomList6_2">
+					{{item.roomNumber}}
+				</view>
+				<view class="roomList6_3">
+					<view class="roomList4_4">
+						{{item.customerName}}
+					</view>
+					<view class="roomList6_5">
+						{{item.reservationStarts}}~{{item.reservationEnds}}
+					</view>
+				</view>
+			</view>
+		</view>
+	</view>
+</view>
+
+<!--pages/start/item/item-index.wxml-->
+

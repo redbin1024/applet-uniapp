@@ -1,5 +1,6 @@
 {
   "usingComponents": {
-    "swiper-limited-load": "../../../components/swiper-limited-load/index"
+    "swiper-limited-load": "../../../components/swiper-limited-load/index",
+    "item-view": "./item/item"
   }
 }

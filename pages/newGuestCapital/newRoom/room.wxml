@@ -75,7 +75,7 @@
 					<view class="date3">
 						--
 					</view>
-					<picker mode="date"  fields="month" value="{{date2}}" bindchange="bindDateChanges" class="date2">
+					<picker mode="date" fields="month" value="{{date2}}" bindchange="bindDateChanges" class="date2">
 						<view class="picker">
 							{{date2?date2:'请选择时间'}}
 						</view>
@@ -93,8 +93,10 @@
 								{{typeName}}
 							</view>
 							<view>
-								<image src="http://cdn.xiaodingdang1.com/2024/10/14/1f406838ff8344a8bb4bdf7a8cd5c64c.png" mode="" style="width: 11rpx;height: 22rpx;"/>
-								</view>
+								<image
+									src="http://cdn.xiaodingdang1.com/2024/10/14/1f406838ff8344a8bb4bdf7a8cd5c64c.png"
+									mode="" style="width: 11rpx;height: 22rpx;" />
+							</view>
 						</view>
 						<!-- <view class="inquires2_3">
 							<view class="inquire2_4">
@@ -123,8 +125,8 @@
 				</view>
 				<view class="status">
 					<view class="status1_4">
-	
-						
+
+
 					</view>
 					<view class="status2">
 						入住
@@ -163,7 +165,8 @@
 			<view class='table'>
 				<!-- 左侧固定 -->
 				<view class='table_left_column'>
-					<view class='left_col_item roomTitle' style="min-height: 64rpx;padding: 14rpx 0;box-sizing: border-box">
+					<view class='left_col_item roomTitle'
+						style="min-height: 64rpx;padding: 14rpx 0;box-sizing: border-box">
 						房型</view>
 					<view class='left_col_item' wx:for="{{occupationRangeList}}" wx:key="index">
 						<view class='tr_th tr_td'>
@@ -173,13 +176,13 @@
 					</view>
 				</view>
 				<!-- 右侧表格滚动 -->
-				<view class="table_right_scroll_box" >
-						<view class="headDate1" >
-							<view class="headDate" wx:for="{{datess}}" wx:key="index"
-								style="width: {{item.width}};	padding-left:40rpx;">
-								{{item.name}}
-							</view>
+				<view class="table_right_scroll_box">
+					<view class="headDate1">
+						<view class="headDate" wx:for="{{datess}}" wx:key="index"
+							style="width: {{item.width}};	padding-left:40rpx;">
+							{{item.name}}
 						</view>
+					</view>
 					<view wx:for="{{occupationRangeList}}" wx:for-index="index" wx:key="index" class="roomContentss">
 						<view wx:for="{{item.occupations}}" wx:for-item="res" wx:for-index="i" wx:key="i"
 							class="{{res.status==1?'bjs1':res.status==2?'bjs2':res.status==3?'bjs3':''}}"
@@ -197,13 +200,13 @@
 								</view>  -->
 							<view
 								class="{{res.status==1?'titleComent2':res.status==2?'titleComent2_1':res.status==3?'titleComent2_2':''}}">
-	
+
 								<view class="coment_top">
 									<text>{{res.startTimes}}</text>
 									<text>{{res.customerName}}</text>
 								</view>
 								<text class="titleName"></text>
-	
+
 								<view class="coment_top">
 									<text>{{res.endTimes}}</text>
 									<text>{{res.customerName}}</text>
@@ -250,41 +253,43 @@
 				</view>
 			</view> -->
 			<view class="inquire">
-			<view class="inquire2">
-				<view class="inquire2_1">
-					<view class="inquire2_3">
-						<picker mode="date" fields="month" value="{{date3}}" bindchange="bindDateChangess"
-							class="date4">
-							<view class="picker">
-								{{date3?date3:'请选择时间'}}
-							</view>
-						</picker>
-						<image src="http://cdn.xiaodingdang1.com/2024/10/14/962e91dff8554847ba90309936857eba.png"
-							mode="" style="width: 24rpx;height: 24rpx;" />
-					</view>
-				</view>
-				<view class="inquire2_1" bindtap="choice" data-datetype="1">
-					<view class="inquire2_3">
-						<view class="inquire2_4">
-							{{typeName}}
+				<view class="inquire2">
+					<view class="inquire2_1">
+						<view class="inquire2_3">
+							<picker mode="date" fields="month" value="{{date3}}" bindchange="bindDateChangess"
+								class="date4">
+								<view class="picker">
+									{{date3?date3:'请选择时间'}}
+								</view>
+							</picker>
+							<image src="http://cdn.xiaodingdang1.com/2024/10/14/962e91dff8554847ba90309936857eba.png"
+								mode="" style="width: 24rpx;height: 24rpx;" />
 						</view>
-						<image src="http://cdn.xiaodingdang1.com/2024/10/14/962e91dff8554847ba90309936857eba.png"
-							mode="" style="width: 24rpx;height: 24rpx;" />
+					</view>
+					<view class="inquire2_1" bindtap="choice" data-datetype="1">
+						<view class="inquire2_3">
+							<view class="inquire2_4">
+								{{typeName}}
+							</view>
+							<image src="http://cdn.xiaodingdang1.com/2024/10/14/962e91dff8554847ba90309936857eba.png"
+								mode="" style="width: 24rpx;height: 24rpx;" />
+						</view>
 					</view>
 				</view>
 			</view>
-		</view>
 			<view class="monthSel">
 				<view class="leftArrows" bindtap="prevMonth">
-				<image src="http://cdn.xiaodingdang1.com/2024/10/14/4b9b8c1ccc944ac4b4e6c7170b779787.png" mode="" style="width: 48rpx;height: 48rpx;"/>
-				<!-- <image src="http://cdn.xiaodingdang1.com/2024/10/14/98e0d4fcb53d4f408393a2f043b50bd8.png" mode="" style="width: 48rpx;height: 48rpx;" wx:if="{{month==1}}"/> -->
+					<image src="http://cdn.xiaodingdang1.com/2024/10/14/4b9b8c1ccc944ac4b4e6c7170b779787.png" mode=""
+						style="width: 48rpx;height: 48rpx;" />
+					<!-- <image src="http://cdn.xiaodingdang1.com/2024/10/14/98e0d4fcb53d4f408393a2f043b50bd8.png" mode="" style="width: 48rpx;height: 48rpx;" wx:if="{{month==1}}"/> -->
 				</view>
 				<view>
 					{{nowYear}}-{{nowMonth}}
 				</view>
 				<view class="rightArrows" bindtap="nextMonth">
-				<image src="http://cdn.xiaodingdang1.com/2024/10/14/0d14e7c8d0a0497cb2c7f7f082ac25ca.png" mode="" style="width: 48rpx;height: 48rpx;"/>
-				<!-- <image src="http://cdn.xiaodingdang1.com/2024/10/14/e7783c40014d4142b4b3fa10a45b027b.png" mode="" style="width:48rpx;height: 48rpx;" wx:if="{{month==12}}"/> -->
+					<image src="http://cdn.xiaodingdang1.com/2024/10/14/0d14e7c8d0a0497cb2c7f7f082ac25ca.png" mode=""
+						style="width: 48rpx;height: 48rpx;" />
+					<!-- <image src="http://cdn.xiaodingdang1.com/2024/10/14/e7783c40014d4142b4b3fa10a45b027b.png" mode="" style="width:48rpx;height: 48rpx;" wx:if="{{month==12}}"/> -->
 				</view>
 			</view>
 			<view class="status1">
@@ -318,15 +323,10 @@
 				</view>
 			</view>
 			<view class="containers">
-				<swiper-limited-load 
-    id="swiper"
-    generic:item-view="item-view"
-    swiperHeight="{{swiperHeight}}"
-    swiperDuration="{{swiperDuration}}"
-    list="{{checkinStatusList}}"
-    current="{{calendarPageIndex}}"
-    bindchange="swiperChange">
-  </swiper-limited-load>
+				<swiper-limited-load id="swiper" generic:item-view="item-view" swiperHeight="{{swiperHeight}}"
+					swiperDuration="{{swiperDuration}}" list="{{checkinStatusList}}" current="{{calendarPageIndex}}"
+					bindchange="swiperChange">
+				</swiper-limited-load>
 				<!-- <view style="position:relative;">
 					<swiper style="height:{{swiperHeight}}px;" current="{{calendarPageIndex}}"circular="{{true}}"
 						bindchange="changeSwiper" bindanimationfinish="transitionStop" >
@@ -391,25 +391,25 @@
 						</block>
 					</swiper>
 				</view> -->
-						
+
+			</view>
 		</view>
-	</view>
 	</scroll-view>
-	</view>
-	<view class="popUp" wx:if="{{popUpShow}}" bindtap="room">
-		<view class="popUpContent">
-			<view class="popTitle">
-				客户信息
+</view>
+<view class="popUp" wx:if="{{popUpShow}}" bindtap="room">
+	<view class="popUpContent">
+		<view class="popTitle">
+			客户信息
+		</view>
+		<view class="popList">
+			<view class="popList1">
+				客户姓名:
 			</view>
-			<view class="popList">
-				<view class="popList1">
-					客户姓名:
-				</view>
-				<view class="popList2">
-					{{roomXX.customerName}}
-				</view>
+			<view class="popList2">
+				{{roomXX.customerName}}
 			</view>
-			<!-- <view class="popList">
+		</view>
+		<!-- <view class="popList">
 				<view class="popList1">
 					联系方式:
 				</view>
@@ -417,7 +417,7 @@
 					13585465124
 				</view>
 			</view> -->
-			<!-- <view class="popList">
+		<!-- <view class="popList">
 				<view class="popList1">
 					金额:
 				</view>
@@ -425,7 +425,7 @@
 					小红书
 				</view>
 			</view> -->
-			<!-- <view class="popList">
+		<!-- <view class="popList">
 				<view class="popList1">
 					入住房型:
 				</view>
@@ -433,79 +433,79 @@
 					小李
 				</view>
 			</view> -->
-			<view class="popList">
-				<view class="popList1">
-					入住房号:
-				</view>
-				<view class="popList2">
-					{{roomXX.roomNumber}}
-				</view>
+		<view class="popList">
+			<view class="popList1">
+				入住房号:
 			</view>
-			<view class="popList" wx:if="{{roomXX.status==1}}">
-				<view class="popList1">
-					入住时间:
-				</view>
-				<view class="popList2">
-					{{roomXX.checkInDate}}
-				</view>
+			<view class="popList2">
+				{{roomXX.roomNumber}}
 			</view>
-			<view class="popList" wx:if="{{roomXX.status==1}}">
-				<view class="popList1">
-					结束时间:
-				</view>
-				<view class="popList2">
-					{{roomXX.checkOutDate}}
-				</view>
+		</view>
+		<view class="popList" wx:if="{{roomXX.status==1}}">
+			<view class="popList1">
+				入住时间:
 			</view>
-			<view class="popList" wx:if="{{roomXX.status==3||roomXX.status==2}}">
-				<view class="popList1">
-					预定开始时间:
-				</view>
-				<view class="popList2">
-					{{roomXX.reservationStart}}
-				</view>
+			<view class="popList2">
+				{{roomXX.checkInDate}}
 			</view>
-			<view class="popList" wx:if="{{roomXX.status==3||roomXX.status==2}}">
-				<view class="popList1">
-					预定结束时间:
-				</view>
-				<view class="popList2">
-					{{roomXX.reservationEnd}}
-				</view>
+		</view>
+		<view class="popList" wx:if="{{roomXX.status==1}}">
+			<view class="popList1">
+				结束时间:
 			</view>
-			<view class="confirmBtn">
+			<view class="popList2">
+				{{roomXX.checkOutDate}}
+			</view>
+		</view>
+		<view class="popList" wx:if="{{roomXX.status==3||roomXX.status==2}}">
+			<view class="popList1">
+				预定开始时间:
+			</view>
+			<view class="popList2">
+				{{roomXX.reservationStart}}
+			</view>
+		</view>
+		<view class="popList" wx:if="{{roomXX.status==3||roomXX.status==2}}">
+			<view class="popList1">
+				预定结束时间:
+			</view>
+			<view class="popList2">
+				{{roomXX.reservationEnd}}
+			</view>
+		</view>
+		<view class="confirmBtn">
+			确定
+		</view>
+	</view>
+</view>
+
+
+
+<view class="pull-down" wx:if="{{cluEpullDownShow}}" bindtap="cluEpullDown">
+	<view class="pull-down1">
+		<view class="downBtn">
+			<view class="downBtn1" catchtap="cluEpullDown">
+				取消
+			</view>
+			<view class="downBtn2" catchtap="cluEconfirm">
 				确定
 			</view>
 		</view>
-	</view>
-	
-	
-	
-	<view class="pull-down" wx:if="{{cluEpullDownShow}}" bindtap="cluEpullDown">
-		<view class="pull-down1">
-			<view class="downBtn">
-				<view class="downBtn1" catchtap="cluEpullDown">
-					取消
-				</view>
-				<view class="downBtn2" catchtap="cluEconfirm">
-					确定
-				</view>
-			</view>
+		<view class="downfgx">
+		</view>
+		<view class="listContent">
 			<view class="downfgx">
 			</view>
-			<view class="listContent">
+			<view wx:for="{{houseTypeList}}" wx:key="index" catchtap="cluEchoice" data-index="{{index}}"
+				data-choicename="{{item.roomName}}" data-suiteid="{{item.suiteId}}">
+				<view class="{{choiceIndex==index?'activeChoice':'downName'}}">
+					{{item.roomName}}
+				</view>
 				<view class="downfgx">
 				</view>
-				<view wx:for="{{houseTypeList}}" wx:key="index" catchtap="cluEchoice" data-index="{{index}}"
-					data-choicename="{{item.roomName}}" data-suiteid="{{item.suiteId}}">
-					<view class="{{choiceIndex==index?'activeChoice':'downName'}}">
-						{{item.roomName}}
-					</view>
-					<view class="downfgx">
-					</view>
-				</view>
-				<view class="kb">
-				</view>
+			</view>
+			<view class="kb">
 			</view>
 		</view>
 	</view>
+</view>
