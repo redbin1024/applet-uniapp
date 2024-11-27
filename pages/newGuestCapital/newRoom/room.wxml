@@ -322,7 +322,7 @@
 					</view>
 				</view>
 			</view>
-			<view class="containers">
+			<view class="containers" wx:if="{{checkinStatusList.length>0}}">
 				<swiper-limited-load id="swiper" generic:item-view="item-view" swiperHeight="{{swiperHeight}}"
 					swiperDuration="{{swiperDuration}}" list="{{checkinStatusList}}" current="{{calendarPageIndex}}"
 					bindchange="swiperChange">
@@ -391,7 +391,6 @@
 						</block>
 					</swiper>
 				</view> -->
-
 			</view>
 		</view>
 	</scroll-view>

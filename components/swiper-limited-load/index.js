@@ -9,7 +9,6 @@ Component({
   observers: {
     'current': function(index) {
       let that = this
-      console.log(that.data.list);
       let current = index % SWIPER_LENGTH
       let {swiperIndex, swiperList} = that.data
       if (swiperList.length == 0 || swiperList[current] == null) {

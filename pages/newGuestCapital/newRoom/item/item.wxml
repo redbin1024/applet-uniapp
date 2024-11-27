@@ -6,7 +6,6 @@
 <view class="day-box">
 	<view class="rooms">
 		<view class="room" wx:for="{{item.data}}" wx:key="index">
-
 			<view class="roomList3_1" wx:if="{{item.status==0}}">
 				<view class="roomList3_2">
 					<view class="roomList3_6">
@@ -59,6 +58,5 @@
 		</view>
 	</view>
 </view>
-
 <!--pages/start/item/item-index.wxml-->
 

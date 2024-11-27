@@ -6,6 +6,8 @@ Page({
    * 页面的初始数据
    */
   data: {
+    swiperDuration: '400',
+    listIndex:0,
     swiperHeight: 1000,
     currentTime: "",
     nowYear: "",
@@ -63,150 +65,11 @@ Page({
         name: '11月'
       }, {
         name: '12月'
+      }
     ],
     occupationRangeList: [],
-    checkinStatusList: [{
-      index: 0,
-      data: [{
-        checkInDate: null,
-        checkOutDate: null,
-        customerId: null,
-        customerName: null,
-        reservationEnd: null,
-        reservationStart: null,
-        roomId: "1795392531955027969",
-        roomNumber: "601",
-        status: 0
-      },
-      {
-        checkInDate: null,
-        checkOutDate: null,
-        customerId: null,
-        customerName: null,
-        reservationEnd: null,
-        reservationStart: null,
-        roomId: "1795392531955027969",
-        roomNumber: "601",
-        status: 0
-      },
-      {
-        checkInDate: null,
-        checkOutDate: null,
-        customerId: null,
-        customerName: null,
-        reservationEnd: null,
-        reservationStart: null,
-        roomId: "1795392531955027969",
-        roomNumber: "601",
-        status: 0
-      },
-      {
-        checkInDate: null,
-        checkOutDate: null,
-        customerId: null,
-        customerName: null,
-        reservationEnd: null,
-        reservationStart: null,
-        roomId: "1795392531955027969",
-        roomNumber: "601",
-        status: 0
-      },
-      {
-        checkInDate: null,
-        checkOutDate: null,
-        customerId: null,
-        customerName: null,
-        reservationEnd: null,
-        reservationStart: null,
-        roomId: "1795392531955027969",
-        roomNumber: "601",
-        status: 0
-      },
-      {
-        checkInDate: null,
-        checkOutDate: null,
-        customerId: null,
-        customerName: null,
-        reservationEnd: null,
-        reservationStart: null,
-        roomId: "1795392531955027969",
-        roomNumber: "601",
-        status: 0
-      },
-
-      ]
-    },
-    {
-      index: 1,
-      data: [{
-        checkInDate: null,
-        checkOutDate: null,
-        customerId: null,
-        customerName: null,
-        reservationEnd: null,
-        reservationStart: null,
-        roomId: "1795392531955027969",
-        roomNumber: "601",
-        status: 0
-      },
-      {
-        checkInDate: null,
-        checkOutDate: null,
-        customerId: null,
-        customerName: null,
-        reservationEnd: null,
-        reservationStart: null,
-        roomId: "1795392531955027969",
-        roomNumber: "601",
-        status: 0
-      },
-      {
-        checkInDate: null,
-        checkOutDate: null,
-        customerId: null,
-        customerName: null,
-        reservationEnd: null,
-        reservationStart: null,
-        roomId: "1795392531955027969",
-        roomNumber: "601",
-        status: 0
-      },
-      {
-        checkInDate: null,
-        checkOutDate: null,
-        customerId: null,
-        customerName: null,
-        reservationEnd: null,
-        reservationStart: null,
-        roomId: "1795392531955027969",
-        roomNumber: "601",
-        status: 0
-      },
-      {
-        checkInDate: null,
-        checkOutDate: null,
-        customerId: null,
-        customerName: null,
-        reservationEnd: null,
-        reservationStart: null,
-        roomId: "1795392531955027969",
-        roomNumber: "601",
-        status: 0
-      },
-      {
-        checkInDate: null,
-        checkOutDate: null,
-        customerId: null,
-        customerName: null,
-        reservationEnd: null,
-        reservationStart: null,
-        roomId: "1795392531955027969",
-        roomNumber: "601",
-        status: 0
-      },
-
-      ]
-    }],
+    checkinStatusList: [],
+    newCheckinStatusList: [],
     suiteId: '',
     houseTypeList: [],
     roomList: [],
@@ -247,7 +110,7 @@ Page({
       nowYear: new Date().getFullYear(),
       nowMonth: new Date().getMonth() > 9 ? new Date().getMonth() : '0' + (new Date().getMonth())
     })
-    this.getMonthDate()
+    this.getShowMonthList()
     this.getDate()
     this.setData({
       windowHeight: wx.getSystemInfoSync().windowHeight
@@ -277,7 +140,7 @@ Page({
       currentDate: currentDate.getFullYear() + '-' + currentDate.getMonth() + '-',
       data3: currentDate.getFullYear() + '年' + currentDate.getMonth() + '月'
     });
-    this.selectComponent('#swiper').init(0);
+   
   },
 
   /**
@@ -467,46 +330,7 @@ Page({
       }
     })
   },
-  checkinStatus() {
-    let left = this
-    let calendarAllList = left.data.checkinStatusList
-    let data = {
-      year: left.data.nowYear,
-      month: left.data.nowMonth
-    }
-    if (left.data.suiteId) {
-      data.suitesId = left.data.suiteId
-    }
-    axios.get(api.checkinStatus, data).then(res => {
-      if (res.data.code == 200) {
-        let listData = res.data.data
-        listData.forEach(item => {
-          item.checkOutDates = item.checkOutDate ? item.checkOutDate.slice(5) : ''
-          item.reservationStarts = item.reservationStart ? item.reservationStart.slice(5) : ''
-          item.reservationEnds = item.reservationEnd ? item.reservationEnd.slice(5) : ''
-        });
-        const item = {
-          index: 1,
-          data: listData
-        };
-
-        calendarAllList.push(item);
-        // left.setData({
-        //   checkinStatusList: calendarAllList
-        // });
-        // calendarAllList.push(item)
-        left.setData({
-          checkinStatusList: calendarAllList
-        })
-      } else {
-        wx.showToast({
-          title: res.data.msg,
-          icon: 'none',
-          duration: 2000//持续的时间
-        })
-      }
-    })
-  },
+  
   occupationRange() {
     let left = this
     let data = {
@@ -768,11 +592,9 @@ Page({
       }
     }
   },
-  getMonthDate() {
-    this.getShowMonthList()
-  },
   getShowMonthList() {
     const timeArr = this.data.currentTime.split("/")
+    console.log(timeArr);
     let searchMonthList = [`${timeArr[0]}-${timeArr[1]}`]
     if (Number(timeArr[1]) > 1 && Number(timeArr[1]) < 12) {
       const preMonth = Number(timeArr[1]) - 1 < 10 ? `0${Number(timeArr[1]) - 1}` : Number(timeArr[1]) - 1
@@ -798,7 +620,6 @@ Page({
         nowMonth: date[1],
       })
       this.checkinStatus();
-
     })
     return searchMonthList
   },
@@ -815,7 +636,7 @@ Page({
       year--
     }
     this.initDate(new Date(year, month, 1))
-    this.getMonthDate()
+    this.getShowMonthList()
   },
   nextMonth() {
     const index = this.data.calendarPageIndex
@@ -830,7 +651,7 @@ Page({
       year++
     }
     this.initDate(new Date(year, month, 1))
-    this.getMonthDate()
+    this.getShowMonthList()
   },
   initDate(date = new Date()) {
     const year = date.getFullYear()
@@ -868,6 +689,22 @@ Page({
     that.setData({
       calendarPageIndex: current
     })
+    console.log(current);
+    if(current==-2){
+      this.setData({
+        listIndex:0,
+        calendarPageIndex:0
+      })
+      this.getShowMonthList()
+    }
+    if(current==-1||current==0){
+      console.log('222222222');
+      this.setData({
+        listIndex:0,
+        calendarPageIndex:0
+      })
+      this.getShowMonthList()
+    }
     // if (current == NO_PREV_PAGE) {
     //   wx.showToast({
     //     title: "已经是第一题了",
@@ -884,5 +721,41 @@ Page({
     //   return
     // }
   },
-
+  checkinStatus() {
+    let left = this
+    let calendarAllList = left.data.newCheckinStatusList
+    let data = {
+      year: left.data.nowYear,
+      month: left.data.nowMonth
+    }
+    if (left.data.suiteId) {
+      data.suitesId = left.data.suiteId
+    }
+    axios.get(api.checkinStatus, data).then(res => {
+      if (res.data.code == 200) {
+        let listData = res.data.data
+        listData.forEach(item => {
+          item.checkOutDates = item.checkOutDate ? item.checkOutDate.slice(5) : ''
+          item.reservationStarts = item.reservationStart ? item.reservationStart.slice(5) : ''
+          item.reservationEnds = item.reservationEnd ? item.reservationEnd.slice(5) : ''
+        });
+        const item = {
+          index: left.data.listIndex,
+          data: listData
+        };
+        calendarAllList.push(item);
+        left.setData({
+          checkinStatusList: calendarAllList,
+          listIndex:this.data.listIndex+1
+        })
+        left.selectComponent('#swiper').init(0);
+      } else {
+        wx.showToast({
+          title: res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+      }
+    })
+  },
 });
