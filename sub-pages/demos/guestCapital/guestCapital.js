@@ -72,7 +72,7 @@ Page({
     userPage:[],
     timeCycle:'month',
     itemData:'',
-    pageSize:10,
+    pageSize:1000,
     pageNum:1,
     types:'',
     myPageList:[],
@@ -334,7 +334,7 @@ data.timeCycle=left.data.timeCycle
       axios.get(api.allPage,data).then(res => {
         if(res.data.code==200){
           let data=res.data.rows
-          let types =data.length == 10 ? 1 : 2;
+          let types =data.length == 1000 ? 1 : 2;
           let dtnow;
           if (left.data.pageNum == 1) {
           dtnow = []
@@ -736,7 +736,7 @@ wx.navigateTo({
           x: 'left', // 水平安放位置，默认左对齐
           y: 'bottom', // 垂直安放位置，默认顶部
           // 可以通过 top 改为 bottom 使图例在统计图下方
-          left: 20, // 调整图例距离统计图的距离
+          left: 10, // 调整图例距离统计图的距离
         },
         xAxis: [
           {
@@ -854,7 +854,7 @@ wx.navigateTo({
           x: 'left', // 水平安放位置，默认左对齐
           y: 'bottom', // 垂直安放位置，默认顶部
           // 可以通过 top 改为 bottom 使图例在统计图下方
-          left: 20 // 调整图例距离统计图的距离
+          left: 10 // 调整图例距离统计图的距离
         },
         xAxis: [
           {
@@ -864,6 +864,7 @@ wx.navigateTo({
               type: 'shadow'
             },
             axisLabel: {
+              align: 'center', // 设置标签文字居中
               interval:0,//这个参数：0代表下面的所有文本都显示，1就是隔一个显示。。。
               rotate:-15//数字可以根据自己需要的来写，负数是指往右倾斜，正数就是往左倾斜
           },

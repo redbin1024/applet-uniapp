@@ -31,7 +31,8 @@ Page({
     postName:'',
     roleName:'',
     showIndex:null,//打开弹窗的对应下标,
-    currentIndex:''
+    currentIndex:'',
+    roleCode:''
   },
 
   /**
@@ -42,8 +43,10 @@ Page({
       type:options.type,
       titleName:options.type==1?'修改员工':'新增员工',
       'from.roleCode':options.roleCode,
-      currentIndex:options.currentindex
+      currentIndex:options.currentindex,
+      roleCode:options.roleCode,
     })
+    console.log(options.roleCode);
     if(options.type==1){
    this.employeeDetail(options.employeeId)
     }
@@ -186,7 +189,7 @@ Page({
     })
     return
    }
-   if((this.data.roomIds.length==0&&this.data.currentIndex==2)||(this.data.roomIds.length==0&&this.data.currentIndex==3)){
+   if((this.data.roomIds.length==0&&this.data.roleCode=='NURSE')||(this.data.roomIds.length==0&&this.data.roleCode=='POSTPARTUM')){
     wx.showToast({
       title: '请选择房间号',
       icon: 'none',
@@ -194,7 +197,7 @@ Page({
     })
     return
    }
-   if(this.data.currentIndex==2||this.data.currentIndex==3){
+   if(this.data.roleCode=='NURSE'||this.data.roleCode=='POSTPARTUM'){
      this.setData({
        'from.roomIds':this.data.roomIds
      })

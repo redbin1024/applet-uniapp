@@ -3,6 +3,8 @@ function roleCode(val) {
   switch (val) {
     case 'BOSS':
       return '老板'
+      case 'ADMIN':
+      return '管理员'
     case 'NURSE':
       return '护理'
     case 'POSTPARTUM':

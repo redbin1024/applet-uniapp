@@ -49,6 +49,10 @@ Page({
         name:'员工审核',
       },
       {
+        name:'管理员录入',
+        type:'ADMIN'
+      },
+      {
         name:'销售录入',
         type:'SALES'
       },
@@ -64,10 +68,10 @@ Page({
         name:'厨师录入',
         type:'CHEF'
       },
-      {
-        name:'月嫂录入',
-        type:'MATERNITY_NANNY'
-      },
+      // {
+      //   name:'月嫂录入',
+      //   type:'MATERNITY_NANNY'
+      // },
     ]
   },
 

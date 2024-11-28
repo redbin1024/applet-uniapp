@@ -37,7 +37,7 @@
 					<input type="number" value="{{from.phone}}" placeholder="请输入联系方式" bindinput='bindInput' data-name="from.phone" />
 				</view>
 			</view>
-					<view class="content2" wx:if="{{currentIndex==2}}">
+					<view class="content2" wx:if="{{roleCode=='NURSE'}}">
 				<view class="content1_1">
 					房间号
 				</view>
@@ -52,7 +52,7 @@
 					</picker>
 				</view>
 			</view>
-			<view class="content2" wx:if="{{currentIndex==3}}">
+			<view class="content2" wx:if="{{roleCode=='POSTPARTUM'}}">
 				<view class="content1_1">
 					房间号
 				</view>

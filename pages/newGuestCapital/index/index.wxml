@@ -15,14 +15,14 @@
 		</view>
 		<view class="dot">
 		</view>
-		<view class="title2"  wx:if="{{roleCode=='BOSS'||roleCode=='SALES_MANAGER'}}">
+		<view class="title2"  wx:if="{{roleCode=='BOSS'||roleCode=='SALES_MANAGER'||roleCode=='ADMIN'}}">
 			管理端
 		</view>
 		<view class="title2" wx:if="{{roleCode=='SALES'}}">
 			员工端
 		</view>
 		<!--老板端-->
-		<view class="next3" wx:if="{{roleCode=='BOSS'||roleCode=='SALES_MANAGER'}}">
+		<view class="next3" wx:if="{{roleCode=='BOSS'||roleCode=='SALES_MANAGER'||roleCode=='ADMIN'}}">
 			<view class="module" bindtap="guestCapital">
 				<view class="next1_1">
 					客资管理

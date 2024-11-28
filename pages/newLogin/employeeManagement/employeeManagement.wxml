@@ -46,10 +46,10 @@
 						<text class="list1_1">{{item.name}}</text>
 					</view>
 					<view class="list2">
-						<text class="list1_3">角色：</text><text class="list1_4">	{{filter.roleCode(item.roleCode)}}</text>
+						<text class="list1_3">角色:</text><text class="list1_4">	{{filter.roleCode(item.roleCode)}}</text>
 					</view>
 					<view>
-						<text class="list1_3">联系方式：</text><text class="list1_4">{{item.phone}}</text>
+						<text class="list1_3">联系方式:</text><text class="list1_4">{{item.phone}}</text>
 					</view>
 				</view>
 				<view >

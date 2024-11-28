@@ -350,8 +350,8 @@
                                         是否到店：
                                     </view>
                                     <view class="info_text info"
-                                        style="color:{{item.isArrivedAtStore?'#646A73':'#3f6fff'}}">
-                                        {{item.isArrivedAtStore?'是':'否'}}</view>
+                                        style="color:{{item.isToStore?'#646A73':'#3f6fff'}}">
+                                        {{item.isToStore?'是':'否'}}</view>
                                 </view>
                                 <view class="clue_item">
                                     <image class="clue_icon"

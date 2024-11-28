@@ -49,7 +49,7 @@
 			是否到店
 		</view>
 		<view class="list2">
-			{{customerDetail.isArrivedAtStore?'是':'否'}}
+			{{customerDetail.isToStore?'是':'否'}}
 		</view>
 	</view>
 	<view class="fgx"></view>
