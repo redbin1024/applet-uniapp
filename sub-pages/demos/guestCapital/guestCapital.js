@@ -72,7 +72,7 @@ Page({
     userPage:[],
     timeCycle:'month',
     itemData:'',
-    pageSize:1000,
+    pageSize:100,
     pageNum:1,
     types:'',
     myPageList:[],
@@ -334,7 +334,7 @@ data.timeCycle=left.data.timeCycle
       axios.get(api.allPage,data).then(res => {
         if(res.data.code==200){
           let data=res.data.rows
-          let types =data.length == 1000 ? 1 : 2;
+          let types =data.length == 100 ? 1 : 2;
           let dtnow;
           if (left.data.pageNum == 1) {
           dtnow = []

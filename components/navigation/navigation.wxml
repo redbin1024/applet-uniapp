@@ -14,8 +14,8 @@
   <view class="header-fixed-wrap" style="background:{{background}};">
     <view class="nav-bar" style="height: {{navBarHeight}}px"></view>
     <view class="flex-box"> 
-      <view class="left" bindtap="handleGoToBack">
-        <image src="http://cdn.xiaodingdang1.com/2024/10/26/455ca26ea37542baafbe94d3842e670e.png" alt="" class="img_nav" ></image>
+      <view class="left" bindtap="handleGoToBack" >
+        <image src="http://cdn.xiaodingdang1.com/2024/10/26/455ca26ea37542baafbe94d3842e670e.png" alt="" class="img_nav" wx:if="{{isSowArrow}}"></image>
       </view>
       <view class="middle" >
         <view class="title" style="color:{{color}}" >{{title}}</view>

@@ -29,7 +29,7 @@
 				</view>
 			 </view>
 			 <view class="inform2_3">
-				<view class="inform2_4">
+				<!-- <view class="inform2_4">
 					<view class="inform2_5">
 						投放
 					</view>
@@ -37,9 +37,9 @@
 						<view class="inform2_7">
 							{{customerStats.placements}}
 						</view>
-						<!-- <image src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png" mode="" style="width: 6rpx;height: 13rpx;"/> -->
+						<image src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png" mode="" style="width: 6rpx;height: 13rpx;"/>
 					</view>
-				</view>
+				</view> -->
 				<view class="inform2_4">
 				 <view class="inform2_5">
 					 毛客
@@ -62,19 +62,19 @@
 					 <image src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png" mode="" style="width: 6rpx;height: 13rpx;"/>
 				 </view>
 			 </view>
+			 <view class="inform2_4">
+				<view class="inform2_5">
+					到店
+				</view>
+				<view class="inform2_6">
+					<view class="inform2_7">
+					 {{customerStats.arrivals}}
+					</view>
+					<image src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png" mode="" style="width: 6rpx;height: 13rpx;"/>
+				</view>
+			</view>
 			</view>
 			<view class="inform2_3">
-				<view class="inform2_4">
-					<view class="inform2_5">
-						到店
-					</view>
-					<view class="inform2_6">
-						<view class="inform2_7">
-						 {{customerStats.arrivals}}
-						</view>
-						<image src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png" mode="" style="width: 6rpx;height: 13rpx;"/>
-					</view>
-				</view>
 				<view class="inform2_4">
 				 <view class="inform2_5">
 					 成交
