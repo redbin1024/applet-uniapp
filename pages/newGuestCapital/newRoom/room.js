@@ -1,14 +1,14 @@
 // pages/newGuestCapital/room/room.js
 const axios = require('../../../utils/request.js').default;
 const api = require('../../../config/api.js');
+const Utils = require('./utils.js');
+const NO_PREV_PAGE = -1
+const NO_NEXT_PAGE = -2
 Page({
   /**
    * 页面的初始数据
    */
   data: {
-    swiperDuration: '400',
-    listIndex:0,
-    swiperHeight: 1000,
     currentTime: "",
     nowYear: "",
     nowMonth: "",
@@ -18,9 +18,6 @@ Page({
     slideTwo: "",
     // 左右滑动定义的状态变量
     slideFlag: false,
-
-    // 页面输出的数据
-    currentIndex: 0,
     startX: 0, // 记录开始触摸的X坐标
     endX: 0, // 记录结束触摸的X坐标
     dateType: '',
@@ -97,24 +94,28 @@ Page({
     timeHeigh3: 0,
     dataLength: '',
     dateKs: '',
-    windowHeight: ''
-
+    windowHeight: '',
+    cachePageDataMap: null,
+    list: [],
+    current: 0,
+    currentIndex: 0,
+    swiperDuration: "250",
+    currentPage: 1,
+    pageSize: 3,
+    total: 0,
+    requesting: false,
+    currentYear: new Date().getFullYear(),
+    currentMonth: new Date().getMonth(),
+    selectedYearMonth: '',
+    knownDateStr: `${new Date().getFullYear()}-${new Date().getMonth()}`,
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    this.setData({
-      currentTime: `${new Date().getFullYear()}/${new Date().getMonth()}/${new Date().getDate()}`,
-      nowYear: new Date().getFullYear(),
-      nowMonth: new Date().getMonth() > 9 ? new Date().getMonth() : '0' + (new Date().getMonth())
-    })
-    this.getShowMonthList()
+    // this.getShowMonthList()
     this.getDate()
-    this.setData({
-      windowHeight: wx.getSystemInfoSync().windowHeight
-    })
     if (options.tab) {
       this.setData({
         tabIndex: 0,
@@ -132,15 +133,24 @@ Page({
     let lastMonth = y + '-' + m
     let lastMonths = this.gethqDate()
     let datess = this.getOccupationStyless(lastMonth, lastMonths)
+    let total = Utils.TOTAL;
     this.setData({
+      currentTime: `${new Date().getFullYear()}/${new Date().getMonth()}/${new Date().getDate()}`,
+      nowYear: new Date().getFullYear(),
+      nowMonth: new Date().getMonth() > 9 ? new Date().getMonth() : '0' + (new Date().getMonth()),
       date1: lastMonth,
       // date2:lastMonths+'-12',
       date2: lastMonths,
       datess: datess,
       currentDate: currentDate.getFullYear() + '-' + currentDate.getMonth() + '-',
-      data3: currentDate.getFullYear() + '年' + currentDate.getMonth() + '月'
+      data3: currentDate.getFullYear() + '年' + currentDate.getMonth() + '月',
+      swiperHeight: wx.getSystemInfoSync().windowHeight,
+      total: total,
+      cachePageDataMap: new Map(),
+      selectedYearMonth: `${this.data.currentYear}-${this.data.currentMonth + 1 < 10 ? '0' : ''}${this.data.currentMonth + 1}`,
     });
-   
+
+    this.refresh(Utils.CURRENT_INDEX);
   },
 
   /**
@@ -188,7 +198,8 @@ Page({
       typeName: '全部'
     });
     if (this.data.tabIndex == 0) {
-      this.checkinStatus()
+      this.refresh(this.data.currentIndex)
+      
     } else if (this.data.tabIndex == 1) {
       this.occupationRange()
       let datess = this.getOccupationStyless(this.data.date1, this.data.date2)
@@ -212,18 +223,6 @@ Page({
     this.occupationRange()
     this.inquire()
   },
-  bindDateChangess: function (e) {
-    let value = e.detail.value
-    let year = value.substring(0, 4)
-    let months = Number(value.substring(5, 8))
-    this.setData({
-      date3: e.detail.value,
-      nowYear: year,
-      nowMonth: months
-    });
-    this.checkinStatus()
-  },
-
   room(e) {
     //信息
     let roomXX = e.currentTarget.dataset.item
@@ -261,6 +260,7 @@ Page({
       suiteId: '',
       rool: !this.data.rool
     });
+    this.reset();
   },
   cluEconfirm() {
     this.setData({
@@ -268,7 +268,8 @@ Page({
       rool: !this.data.rool
     });
     if (this.data.dateType == 1) {
-      this.checkinStatus()
+      // this.checkinStatus()
+      this.reset();
     }
     if (this.data.dateType == 2) {
       this.occupationRange()
@@ -330,7 +331,7 @@ Page({
       }
     })
   },
-  
+
   occupationRange() {
     let left = this
     let data = {
@@ -619,7 +620,7 @@ Page({
         nowYear: date[0],
         nowMonth: date[1],
       })
-      this.checkinStatus();
+      // this.checkinStatus();
     })
     return searchMonthList
   },
@@ -680,82 +681,276 @@ Page({
       calendarPageIndex: e.detail.current
     })
   },
+  swiperChange(e) {
+    let that = this;
+    let current = e.detail.current;
 
-
-  swiperChange (e) {
-    let that = this
-    console.log(e.detail)
-    let current = e.detail.current
+    if (current != NO_PREV_PAGE && current != NO_NEXT_PAGE && current > that.data.currentIndex) {
+      this.updateDate(1);
+    }
+    if (current != NO_PREV_PAGE && current != NO_NEXT_PAGE && current < that.data.currentIndex) {
+      this.updateDate(-1);
+    }
     that.setData({
-      calendarPageIndex: current
+      currentIndex: current
     })
-    console.log(current);
-    if(current==-2){
-      this.setData({
-        listIndex:0,
-        calendarPageIndex:0
-      })
-      this.getShowMonthList()
-    }
-    if(current==-1||current==0){
-      console.log('222222222');
-      this.setData({
-        listIndex:0,
-        calendarPageIndex:0
-      })
-      this.getShowMonthList()
-    }
-    // if (current == NO_PREV_PAGE) {
-    //   wx.showToast({
-    //     title: "已经是第一题了",
-    //     icon: "none"
-    //   })
-    //   return
-    // }
 
-    // if (current == NO_NEXT_PAGE) {
-    //   wx.showModal({
-    //     title: "提示",
-    //     content: "您已经答完所有题，是否退出？",
-    //   })
-    //   return
-    // }
-  },
-  checkinStatus() {
-    let left = this
-    let calendarAllList = left.data.newCheckinStatusList
-    let data = {
-      year: left.data.nowYear,
-      month: left.data.nowMonth
-    }
-    if (left.data.suiteId) {
-      data.suitesId = left.data.suiteId
-    }
-    axios.get(api.checkinStatus, data).then(res => {
-      if (res.data.code == 200) {
-        let listData = res.data.data
-        listData.forEach(item => {
-          item.checkOutDates = item.checkOutDate ? item.checkOutDate.slice(5) : ''
-          item.reservationStarts = item.reservationStart ? item.reservationStart.slice(5) : ''
-          item.reservationEnds = item.reservationEnd ? item.reservationEnd.slice(5) : ''
-        });
-        const item = {
-          index: left.data.listIndex,
-          data: listData
-        };
-        calendarAllList.push(item);
-        left.setData({
-          checkinStatusList: calendarAllList,
-          listIndex:this.data.listIndex+1
-        })
-        left.selectComponent('#swiper').init(0);
-      } else {
+    if (current == NO_PREV_PAGE || current == NO_NEXT_PAGE) {
+      if (that.data.requesting) {
         wx.showToast({
-          title: res.data.msg,
-          icon: 'none',
-          duration: 2000//持续的时间
+          title: "数据加载中",
+          icon: "none"
+        });       
+        return
+      }
+
+      if (current == NO_PREV_PAGE) {
+        wx.showToast({
+          title: "没有更多了",
+          icon: "none"
         })
+        return
+      }
+
+      if (current == NO_NEXT_PAGE) {
+        wx.showToast({
+          title: "没有更多了",
+          icon: "none",
+        })
+        return
+      }
+    }
+
+    this.loadMore(current)
+  },
+  loadMore(current) {
+    let list = this.data.list;
+    if (this.data.requesting || current == 0 || current == this.data.total - 1) return
+    // 是加载上一页
+    if (current == list[0].index) {
+      this.judgeLoadWay(list[0].currentPage - 1, current)
+    }
+    // 是加载下一页
+    if (current == list[list.length - 1].index) {
+      this.judgeLoadWay(list[list.length - 1].currentPage + 1, current);
+    }
+  },
+  judgeLoadWay(currentPage, currentIndex) {
+    let cachePageDataMap = this.data.cachePageDataMap;
+    if (cachePageDataMap.has(currentPage)) {
+      this.loadCacheOnePageInfo(currentPage, currentIndex);
+      return
+    }
+
+    this.requestOnePageInfo(currentPage, currentIndex)
+  },
+  loadCacheOnePageInfo(currentPage, currentIndex) {
+    let list = this.data.cachePageDataMap.get(currentPage)
+    this.handleOnePageInfo(list, currentIndex)
+  },
+  requestOnePageInfo(currentPage, currentIndex) {
+    let that = this
+    that.data.requesting = true
+    Utils.request({
+      params: {
+        "suiteId": that.data.suiteId,
+        "knownDateStr": that.data.knownDateStr
+      },
+      currentPage: currentPage,
+      size: that.data.pageSize,
+      onSuccess: function (info) {
+        that.data.requesting = false
+        that.data.cachePageDataMap.set(info.currentPage, info.dataList)
+        that.handleOnePageInfo(info.dataList, currentIndex)
+      },
+      onFailed: function (msg) {
+        that.data.requesting = false
+        console.error(msg);
       }
     })
   },
+  handleOnePageInfo(list, currentIndex) {
+    let that = this
+    let currentList = that.data.list
+    if (list == null || list.length == 0) return
+
+    if (currentList == null || currentList.length == 0) {
+      that.setData({
+        list: list
+      })
+      that.selectComponent("#swiper").init(currentIndex)
+      return
+    }
+
+    if (list[0].currentPage == currentList[0].currentPage) return
+
+    // 看是需要将新的list往前插还是往后插
+    let resultList = list[0].currentPage < currentList[0].currentPage ?
+      list.concat(currentList) : currentList.concat(list)
+    that.setData({
+      list: resultList
+    })
+    that.selectComponent("#swiper").init(currentIndex)
+  },
+  onClickLast: function (e) {
+    let that = this
+    if (that.data.currentIndex - 1 < 0) {
+      return
+    }
+    that.setData({
+      current: that.data.currentIndex - 1
+    })
+  },
+  onClickNext: function (e) {
+    let that = this
+    if (that.data.currentIndex + 1 > that.data.total - 1) {
+      return
+    }
+
+    that.setData({
+      current: that.data.currentIndex + 1
+    })
+  },
+  refresh(currentIndex) {
+    let that = this
+    // 根据index和size计算得出数据在第几页
+    let currentPage = Utils.getInitcurrentPage(currentIndex, that.data.pageSize)
+    that.setData({
+      currentIndex: currentIndex,
+      currentPage: currentPage,
+    })
+
+    let { pageSize, total } = that.data
+    // 不确定我们需要请求几个列表，可能是1个，也可能是2个
+    // 比如一页10条，我们上次答题答到了第10题，正好在这个临界点上，我们还需要第11道题的数据
+    // 那么我们需要一起请求第一页和第二页的数据
+    let pageList = Utils.getInitPageList(currentIndex, pageSize, currentPage, total);
+    that.judgeInitWay(pageList, currentIndex)
+  },
+  judgeInitWay(pageList, currentIndex) {
+    let cachePageDataMap = this.data.cachePageDataMap
+    let isNeedRequest = false;
+    pageList.forEach(function (item) {
+      if (!cachePageDataMap.has(item)) {
+        isNeedRequest = true
+      }
+    });
+
+    if (!isNeedRequest) {
+      this.loadCacheInitPageInfo(pageList, currentIndex)
+      return
+    }
+
+    this.requestInitPageInfo(pageList, currentIndex)
+  },
+  loadCacheInitPageInfo(pageList, currentIndex) {
+    let that = this
+    let results = []
+    pageList.forEach(function (item) {
+      let info = {}
+      info.currentPage = item
+      info.dataList = that.data.cachePageDataMap.get(item)
+      results.push(info)
+    })
+
+    that.handleInitInfo(results, currentIndex)
+  },
+  requestInitPageInfo(pageList, currentIndex) {
+    let that = this
+    that.data.requesting = true
+    Utils.requestMulti({
+      params: {
+        "suiteId": that.data.suiteId,
+        "knownDateStr": that.data.knownDateStr
+      },
+      pageList: pageList,
+      size: that.data.pageSize,
+      onSuccess: function (results) {
+        that.data.requesting = false
+        that.handleInitInfo(results, currentIndex)
+      },
+      onFailed: function (msg) {
+        that.data.requesting = false
+        throw new Error(msg);
+      }
+    })
+  },
+  handleInitInfo(results, currentIndex) {
+    let list = [];
+    results.forEach((resultItem) => {
+      this.data.cachePageDataMap.set(resultItem.currentPage, resultItem.dataList);
+      list = list.concat(resultItem.dataList);
+    });
+    this.setData({
+      list: list
+    });
+    this.selectComponent("#swiper").init(currentIndex);
+  },
+  /**
+   * 时间选择事件回调
+   * @param {事件} e 
+   */
+  onDateChange(e) {
+    const selectedDate = e.detail.value;
+    const [year, month] = selectedDate.split('-');
+
+    const selectedYear = parseInt(year, 10);
+    const selectedMonth = parseInt(month, 10) - 1;
+    
+    this.setData({
+      currentYear: selectedYear,
+      currentMonth: selectedMonth,
+      selectedYearMonth: selectedDate,
+      knownDateStr: `${selectedYear}-${selectedMonth.toString().padStart(2, '0')}`
+    }, ()=>{
+      this.reset();
+    });
+  },
+  updateDate(direction) {
+    let that = this;
+    let newMonth = that.data.currentMonth + direction;
+    let newYear = that.data.currentYear;
+
+    if (newMonth > 11) {
+      newYear += 1;
+      newMonth = 0;
+    } else if (newMonth < 0) {
+      newYear -= 1;
+      newMonth = 11;
+    }
+
+    that.setData({
+      currentYear: newYear,
+      currentMonth: newMonth
+    });
+
+    // 更新当前年月
+    that.setData({
+      selectedYearMonth: `${newYear}-${newMonth + 1 < 10 ? '0' : ''}${newMonth + 1}`
+    });
+  },
+  onClickLast: function (e) {
+    let that = this
+    if (that.data.currentIndex - 1 < 0) {
+      return 
+    }
+    that.setData({
+      current: that.data.currentIndex - 1
+    })
+  },
+  onClickNext: function (e) {
+    let that = this
+    if (that.data.currentIndex + 1 > that.data.total - 1) {
+      return 
+    }
+
+    that.setData({
+      current: that.data.currentIndex + 1
+    })
+  },
+  reset(index = Utils.CURRENT_INDEX){
+    this.data.cachePageDataMap.clear();
+    this.selectComponent("#swiper").clear();
+    this.refresh(index);
+  }
 });
