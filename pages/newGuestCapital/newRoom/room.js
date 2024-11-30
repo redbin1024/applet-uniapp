@@ -150,7 +150,7 @@ Page({
       selectedYearMonth: `${this.data.currentYear}-${this.data.currentMonth + 1 < 10 ? '0' : ''}${this.data.currentMonth + 1}`,
     });
 
-    this.refresh(Utils.CURRENT_INDEX);
+    this.refresh(Utils.KNOWN_INDEX);
   },
 
   /**
@@ -948,7 +948,7 @@ Page({
       current: that.data.currentIndex + 1
     })
   },
-  reset(index = Utils.CURRENT_INDEX){
+  reset(index = Utils.KNOWN_INDEX){
     this.data.cachePageDataMap.clear();
     this.selectComponent("#swiper").clear();
     this.refresh(index);

@@ -8,7 +8,7 @@ const axios = require('../../../utils/request.js').default;
 const api = require('../../../config/api.js');
 
 var TOTAL = 200;
-var CURRENT_INDEX = 100;
+var KNOWN_INDEX = 100;
 
 // 请求一页数据
 function request({ params, currentPage, size, onSuccess, onFailed }) {
@@ -20,7 +20,7 @@ function request({ params, currentPage, size, onSuccess, onFailed }) {
 
   for (let i = 0; i < size; i++) {
 
-    query = calculateDateForIndex(CURRENT_INDEX, params.knownDateStr, i + (currentPage - 1) * size);
+    query = calculateDateForIndex(KNOWN_INDEX, params.knownDateStr, i + (currentPage - 1) * size);
     if (params.suiteId) {
       query.suitesId = params.suiteId;
     }
@@ -122,7 +122,7 @@ var calculateDateForIndex = function (knownIndex, knownDateStr, targetIndex) {
 
 module.exports = {
   TOTAL: TOTAL,
-  CURRENT_INDEX: CURRENT_INDEX,
+  KNOWN_INDEX: KNOWN_INDEX,
   request: request,
   requestMulti: requestMulti,
   getInitcurrentPage: getInitcurrentPage,
