@@ -4,6 +4,7 @@
 		background-position: center; /* 可选，确保背景图片居中 */
 		background-repeat: no-repeat; /* 可选，确保背景图片不重复 */
 		padding: 20px 0; /* 内边距，确保内容不会覆盖在背景图片上 */
+		height: 100vh;
 }
 
 .content {
