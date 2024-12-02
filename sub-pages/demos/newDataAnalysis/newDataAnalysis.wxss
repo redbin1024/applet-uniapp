@@ -1,6 +1,7 @@
 .mian {
 	background: #F2F7FF;
 	padding: 220rpx 0 68rpx 0;
+	height: 100vh;
 }
 
 .head {
@@ -58,8 +59,11 @@
 
 #contrent3Detile{
 	height: 300rpx;
-	overflow-y: auto;
+	z-index: 999;
 }
+/* #contrent3Detiles{
+	height: 2000rpx;
+} */
 .contrent1Detile {
 	background: #FFFFFF;
 	border-radius: 20rpx;

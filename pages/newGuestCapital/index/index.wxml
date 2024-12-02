@@ -1,5 +1,5 @@
 <navigation background="{{bgColor}}" title='客资跟踪' isSowArrow="{{false}}"></navigation>
-<view class="main">
+<view class="{{roleCode=='SALES'?'main':'mains'}}">
 	<view class="content">
 		<view class="title">
 			XiaoDingDang
@@ -87,7 +87,7 @@
 					</view>
 				</view>
 			</view>
-			<view class="module" bindtap="complaint" data-type="1">
+			<!-- <view class="module" bindtap="complaint" data-type="1">
 				<view class="next1_1">
 					客户投诉
 				</view>
@@ -102,7 +102,7 @@
 					<image src="http://cdn.xiaodingdang1.com/2024/11/18/aecee35739eb41c2b9f27591d9b3fe16.png" mode="" style="width:120rpx;height: 120rpx;"/>
 					</view>
 				</view>
-			</view>
+			</view> -->
 			<view class="module" bindtap="employeeManagement">
 				<view class="next1_1">
 					基础配置
@@ -211,7 +211,58 @@
 				</view>
 			</view>
 		</view>
-		<view class="modules">
+		<view class="module" bindtap="onClick" data-index="2">
+			<view class="next1_1">
+				录入管理
+			</view>
+			<view class="next1_2">
+				订单录入 客资录入
+			</view>
+			<view class="next4">
+				<view>
+				<image src="http://cdn.xiaodingdang1.com/2024/09/23/e613fa134616435091177f3715f0a40e.png" mode="" style="width:90rpx;height: 44rpx;"/>
+				</view>
+				<view>
+				<image src="http://cdn.xiaodingdang1.com/2024/09/23/8787edf7ddee498dad991c688a23eafe.png" mode="" style="width:120rpx;height: 120rpx;"/>
+				</view>
+			</view>
+		</view>
+		<view class="module" bindtap="onClick" data-index="3">
+			<view class="next1_1">
+				数据分析
+			</view>
+			<view class="next1_2">
+				智能化帮您更快分析
+			</view>
+			<view class="next4">
+				<view>
+				<image src="http://cdn.xiaodingdang1.com/2024/09/23/5d256b64e54240369178cee17bb026b2.png" mode="" style="width:90rpx;height: 44rpx;"/>
+				</view>
+				<view>
+				<image src="http://cdn.xiaodingdang1.com/2024/09/23/bba20961bcdc423dae91f1b33071a777.png" mode="" style="width:120rpx;height: 120rpx;"/>
+				</view>
+			</view>
+		</view>
+		<!-- <view class="module" bindtap="onClick" data-index="3">
+			<view class="module1">
+			<view class="next1_1">
+				数据分析
+			</view>
+			<view class="next1_2">
+				智能化帮您更快分析
+			</view>
+			<view class="next4">
+				<view>
+				<image src="http://cdn.xiaodingdang1.com/2024/09/23/5d256b64e54240369178cee17bb026b2.png" mode="" style="width:90rpx;height: 44rpx;"/>
+				</view>
+				<view>
+				<image src="http://cdn.xiaodingdang1.com/2024/09/23/bba20961bcdc423dae91f1b33071a777.png" mode="" style="width:120rpx;height: 120rpx;"/>
+				</view>
+			</view>
+		</view>
+		</view> -->
+
+		<!-- <view class="modules">
 			<view id="module" bindtap="onClick" data-index="2">
 				<view class="module1">
 					<view id="next1_1">
@@ -266,7 +317,7 @@
 				</view>
 				</view>
 			</view>
-		</view>
+		</view> -->
 		<!-- <view class="module" bindtap="onClick" data-index="2">
 			<view class="next1_1">
 				录入管理

@@ -93,4 +93,47 @@ Page({
           }
     })
   },
+  cancel(e){//取消
+    let left=this
+    let id=e.currentTarget.dataset.id
+    wx.showModal({
+      title: '提示',
+      content: '确定取消该订单吗?',
+      success: function (res) {
+        if (res.confirm) {
+          left.getCancel(id)
+          // 用户点击确定后的逻辑处理
+        } else if (res.cancel) {
+          // 用户点击取消后的逻辑处理
+        }
+      },
+      fail: function (err) {
+        console.error('弹窗失败', err);
+        // 弹窗失败的错误处理
+      }
+    });
+    
+  },
+  getCancel(id){//取消订单
+    let left=this
+    let data={
+      id:id,
+    }
+    axios.get(api.cancelOrder,data).then(res => {
+      if(res.data.code==200){
+        wx.showToast({
+          title: '取消成功',
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+        left.getcontractDetail(id)
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
 })

@@ -65,8 +65,11 @@
 						<view id="listBtn" class="listBtn" bindtap="openUpdate" data-id="{{item.employeeId}}">
 							更改密码
 						</view>
-						<view class="remove" bindtap="employeeDisable" data-id="{{item.employeeId}}" data-disable="{{item.disable}}">
+						<view class="remove" bindtap="employeeDisable" data-id="{{item.employeeId}}" data-disable="{{item.disable}}" wx:if="{{roleCode!='NURSE'}}">
 							{{item.disable?'启用':'禁用'}}
+						</view>
+						<view class="remove" bindtap="employeeDel" data-id="{{item.employeeId}}" wx:if="{{roleCode=='NURSE'}}">
+						删除
 						</view>
 					</view>
 				</view>
@@ -90,7 +93,7 @@
 		</view> -->
 					<!--审核管理-->
 					<view class="list" wx:for="{{myPageList}}" wx:key="index" wx:if="{{currentIndex==0}}">
-						<view class="list1">
+						<view class="list1" >
 							<view class="list3">
 								<view>
 									<text class="list1_1">{{item.name}}</text><text class="list1_2">{{item.phone}}</text>

@@ -1,4 +1,4 @@
-<navigation background="{{bgColor}}" color="{{wzColor}}" title='基础配置' isSowArrow="{{false}}"></navigation>
+<navigation background="{{bgColor}}" color="{{wzColor}}" title='基础配置' isSowArrow="{{true}}"></navigation>
 <view class="main">
 	<view class="content">
 		<view class="title">
