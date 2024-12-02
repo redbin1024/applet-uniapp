@@ -597,7 +597,15 @@ initChart() {
           normal: {
               show: true,
               position: 'inside', // 在饼图内部显示标签
-                formatter: '{d}%'
+              formatter: function (params) {
+                // 当数据为0时不显示任何内容
+                if (params.value === 0) {
+                    return '';
+                } else {
+                    // 显示百分比
+                    return params.percent + '%';
+                }
+            }
           }
       },
         }
@@ -856,7 +864,15 @@ initChart() {
           normal: {
             show: true,
             position: 'inside', // 在饼图内部显示标签
-              formatter: '{d}%'
+            formatter: function (params) {
+              // 当数据为0时不显示任何内容
+              if (params.value === 0) {
+                  return '';
+              } else {
+                  // 显示百分比
+                  return params.percent + '%';
+              }
+          }
           }
       },
         }

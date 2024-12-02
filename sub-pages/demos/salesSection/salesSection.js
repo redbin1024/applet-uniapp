@@ -1,5 +1,6 @@
 const axios = require("../../../utils/request.js").default;
 const api = require("../../../config/api.js");
+let scrolling = false
 Page({
   /**
    * 页面的初始数据
@@ -90,21 +91,25 @@ Page({
         id: 0,
         name: "高意向",
         number: 0,
+        activeColor: '#3F6FFF'
       },
       {
         id: 1,
         name: "中意向",
         number: 0,
+        activeColor: '#FF6C11'
       },
       {
         id: 2,
         name: "低意向",
         number: 0,
+        activeColor: '#0BBD71'
       },
       {
         id: 3,
         name: "全部",
         number: 0,
+        activeColor: '#aaaaaa'
       },
     ],
     intentLeve: 0,
@@ -204,7 +209,13 @@ Page({
    */
   onShareAppMessage() {},
   onPageScroll:function(e) {
-    if(e.scrollTop>0){
+    if (scrolling) return; // 如果正在执行，则返回，不再执行
+    scrolling = true; // 设置正在执行标志
+    // 执行你需要的操作
+    // 100ms后重置执行标志，允许下一次执行
+    setTimeout(() => {
+      scrolling = false;
+          if(e.scrollTop>0){
       this.setData({
         bgColor:'#ffffff',
         wzColor:'black'
@@ -215,6 +226,7 @@ Page({
         wzColor:''
       })
     }
+    }, 300);
   },
   cluEconfirm() {
     // this.getleadStats();

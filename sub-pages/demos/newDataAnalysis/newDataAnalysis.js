@@ -405,7 +405,15 @@ trajectoryTop(){//客户轨迹分析-头部信息
                     show: true,
                     color: '#fff', // 设置文本颜色为红色
                     position: 'inside', // 在饼图内部显示标签
-                      formatter: '{d}%'
+                    formatter: function (params) {
+                      // 当数据为0时不显示任何内容
+                      if (params.value === 0) {
+                          return '';
+                      } else {
+                          // 显示百分比
+                          return params.percent + '%';
+                      }
+                  }
                 }
             },
               }
@@ -452,7 +460,15 @@ trajectoryTop(){//客户轨迹分析-头部信息
                     show: true,
                     color: '#fff', // 设置文本颜色为红色
                     position: 'inside', // 在饼图内部显示标签
-                      formatter: '{d}%'
+                    formatter: function (params) {
+                      // 当数据为0时不显示任何内容
+                      if (params.value === 0) {
+                          return '';
+                      } else {
+                          // 显示百分比
+                          return params.percent + '%';
+                      }
+                  }
                 }
             },
               }

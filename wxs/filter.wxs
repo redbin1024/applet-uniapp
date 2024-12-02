@@ -74,8 +74,10 @@ function rolePermission(val) {
 }
 // 放在utils或者自己建一个文件
 var toHide = function(array) {
-  var phone = array.substring(0, 3) + '****' + array.substring(7);
-  return phone;
+  if(array&&array!=null){
+    var phone = array.substring(0, 3) + '****' + array.substring(7);
+    return phone;
+  }
 }
 module.exports = {
   leadStage:leadStage,

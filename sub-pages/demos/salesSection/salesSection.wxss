@@ -774,7 +774,6 @@ ec-canvas {
 }
 
 .title-sel-selected {
-	color: #3F6FFF;
 	font-size: 36rpx;
 	display: flex;
 	flex-direction: column;
@@ -784,7 +783,6 @@ ec-canvas {
 }
 
 .title-sel-selecteds {
-	color: #3F6FFF;
 	font-size: 28rpx;
 	display: flex;
 	flex-direction: column;
@@ -851,7 +849,6 @@ ec-canvas {
 	margin-right: 36rpx;
 }
 .line-style {
-	background: #3F6FFF;
 	height: 6rpx;
 	width: 60rpx;
 	position: relative;

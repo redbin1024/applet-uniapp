@@ -2983,6 +2983,13 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "sub-pages/demos/guestCapital/guestCapital",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

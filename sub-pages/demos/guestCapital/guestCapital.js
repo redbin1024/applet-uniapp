@@ -3,6 +3,7 @@ const axios = require('../../../utils/request.js').default;
 const api = require('../../../config/api.js');
 import * as echarts from "../components/ec-canvas/echarts";
 let chart = null; //echarts实例
+let scrolling = false
 Page({
 
   /**
@@ -95,16 +96,20 @@ Page({
     currentIndex:0,
     tabList:[
       {
-        name:'高意向'
+        name:'高意向',
+        activeColor: '#3F6FFF'
       },
       {
-        name:'中意向'
+        name:'中意向',
+        activeColor: '#FF6C11'
       },
       {
-        name:'低意向'
+        name:'低意向',
+        activeColor: '#0BBD71'
       },
       {
-        name:'全部'
+        name:'全部',
+        activeColor: '#aaaaaa'
       },
     ],
     windowHeight:'',
@@ -222,7 +227,13 @@ Page({
 
   },
   onPageScroll:function(e) {
-    if(e.scrollTop>0){
+    if (scrolling) return; // 如果正在执行，则返回，不再执行
+    scrolling = true; // 设置正在执行标志
+    // 执行你需要的操作
+    // 100ms后重置执行标志，允许下一次执行
+    setTimeout(() => {
+      scrolling = false;
+          if(e.scrollTop>0){
       this.setData({
         bgColor:'#ffffff',
         wzColor:'black'
@@ -233,9 +244,10 @@ Page({
         wzColor:''
       })
     }
+    }, 300);
   },
      //用户点击tab时调用
-     titleClick: function (e) {
+     titleClick(e) {
       let index= e.currentTarget.dataset.index
       let intentLeve= e.currentTarget.dataset.intentleve
         this.setData({
@@ -315,6 +327,10 @@ Page({
       })
     },
     getList(){
+       //底部触发
+    wx.showLoading({
+      title: '加载中...',
+    })
       let left=this
       let data={
         pageSize:left.data.pageSize,
@@ -333,6 +349,7 @@ data.timeCycle=left.data.timeCycle
        }
       axios.get(api.allPage,data).then(res => {
         if(res.data.code==200){
+          wx.hideLoading()
           let data=res.data.rows
           let types =data.length == 100 ? 1 : 2;
           let dtnow;
