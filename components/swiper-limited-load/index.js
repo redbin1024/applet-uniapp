@@ -7,22 +7,22 @@ const NO_NEXT_PAGE = -2
 
 Component({
   observers: {
-    'current': function(index) {
+    'current': function (index) {
       let that = this
       let current = index % SWIPER_LENGTH
-      let {swiperIndex, swiperList} = that.data
+      let { swiperIndex, swiperList } = that.data
       if (swiperList.length == 0 || swiperList[current] == null) {
         return
       }
       // 如果change后还是之前的那一个item，直接return
       if (current == swiperIndex && swiperList[swiperIndex].index == index) {
-        return 
+        return
       }
       that.init(index)
       // 如果change之后还是当前的current，比如之前是1、点击后是4  之前是2、点击后是5之类
       // 那么不会走swiperChange的change方法，需要我们手动去给它加一个current，然后传出去
       if (current == swiperIndex) {
-        that.triggerEvent("change", {source: "",current: index})
+        that.triggerEvent("change", { source: "", current: index })
       }
     },
 
@@ -71,8 +71,8 @@ Component({
    * 组件的方法列表
    */
   methods: {
-    
-    init (defaulaIndex) {
+
+    init(defaulaIndex) {
       let that = this
       let list = that.data.list
       if (list == null || list.length == 0) {
@@ -87,7 +87,7 @@ Component({
       })
     },
 
-    clear () {
+    clear() {
       this.setData({
         list: [],
         swiperList: []
@@ -101,15 +101,15 @@ Component({
       let currentItem = that.data.swiperList[current]
       let info = {}
       info.source = e.detail.source
-     
+
       // 正向滑动，到下一个的时候
       // 是正向衔接
       let isLoopPositive = current == START && lastIndex == END
       if (current - lastIndex == 1 || isLoopPositive) {
         // 如果是滑到了左边界或者下一个还未有值，弹回去
         if (currentItem == null) {
-          info.current = NO_NEXT_PAGE
-          that.triggerEvent("change", info)
+          info.current = NO_NEXT_PAGE;
+          that.triggerEvent("change", info);
           that.setData({
             swiperCurrent: lastIndex
           })
@@ -140,20 +140,20 @@ Component({
         })
       }
 
-      if (currentItem == null) return 
+      if (currentItem == null) return
       info.current = currentItem.index
       that.triggerEvent("change", info)
       // 记录滑过来的位置，此值对于下一次滑动的计算很重要
       that.data.swiperIndex = current
     },
 
-        /**
+    /**
      * 获取初始化的swiperList
      */
-    getInitSwiperList : function (list, defaultIndex) {
+    getInitSwiperList: function (list, defaultIndex) {
       let that = this
       let current = defaultIndex % SWIPER_LENGTH
-      let realIndex = list.findIndex(function(item){
+      let realIndex = list.findIndex(function (item) {
         return item.index == defaultIndex
       })
       let currentItem = list[realIndex]
@@ -161,28 +161,27 @@ Component({
       swiperList[current] = currentItem
       swiperList[that.getLastSwiperChangeIndex(current)] = that.getLastSwiperNeedItem(currentItem, list)
       swiperList[that.getNextSwiperChangeIndex(current)] = that.getNextSwiperNeedItem(currentItem, list)
-      console.log("初始化swiperList",swiperList)
       return swiperList;
     },
     /**
      * 获取swiperList中current上一个的index
      */
-    getLastSwiperChangeIndex : function (current) {
+    getLastSwiperChangeIndex: function (current) {
       return current > START ? current - 1 : END
     },
     /**
      * 获取swiperLit中current下一个的index
      */
-    getNextSwiperChangeIndex : function (current) {
+    getNextSwiperChangeIndex: function (current) {
       return current < END ? current + 1 : START
     },
     /**
      * 获取上一个要替换的list中的item
      */
-    getLastSwiperNeedItem : function (currentItem, list) {
+    getLastSwiperNeedItem: function (currentItem, list) {
       if (currentItem == null) return null;
       let listNeedIndex = currentItem.index - 1
-      let realIndex = list.findIndex(function(item){
+      let realIndex = list.findIndex(function (item) {
         return item.index == listNeedIndex
       })
       if (realIndex == -1) return null
@@ -192,10 +191,10 @@ Component({
     /**
      * 获取下一个要替换的list中的item
      */
-    getNextSwiperNeedItem : function (currentItem, list) {
+    getNextSwiperNeedItem: function (currentItem, list) {
       if (currentItem == null) return null;
       let listNeedIndex = currentItem.index + 1
-      let realIndex = list.findIndex(function(item){
+      let realIndex = list.findIndex(function (item) {
         return item.index == listNeedIndex
       })
       if (realIndex == -1) return null
@@ -203,6 +202,6 @@ Component({
       let item = listNeedIndex == total ? null : list[realIndex]
       return item
     }
-    
+
   }
 })

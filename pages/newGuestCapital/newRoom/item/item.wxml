@@ -1,11 +1,9 @@
 <!-- <scroll-view style="height:{{swiperHeight}}px" scroll-y>
-
 	
 </scroll-view> -->
-
-<view class="day-box">
+<view class="day-box" style="height:{{swiperHeight}}px">
 	<view class="rooms">
-		<view class="room" wx:for="{{item.data}}" wx:key="index">
+		<view class="room" wx:for="{{item.data}}" wx:key="sss">
 			<view class="roomList3_1" wx:if="{{item.status==0}}">
 				<view class="roomList3_2">
 					<view class="roomList3_6">
@@ -25,7 +23,7 @@
 						{{item.customerName}}
 					</view>
 					<view class="roomList4_5">
-						{{item.checkOutDates}}
+						{{item.checkInDate}}~{{item.checkOutDate}}
 					</view>
 				</view>
 			</view>
@@ -38,7 +36,7 @@
 						保留
 					</view>
 					<view class="roomList5_5">
-						{{item.reservationStarts}}~{{item.reservationEnds}}
+						{{item.reservationStart}}~{{item.reservationEnd}}
 					</view>
 				</view>
 			</view>
@@ -51,12 +49,10 @@
 						{{item.customerName}}
 					</view>
 					<view class="roomList6_5">
-						{{item.reservationStarts}}~{{item.reservationEnds}}
+						{{item.reservationStart}}~{{item.reservationEnd}}
 					</view>
 				</view>
 			</view>
 		</view>
 	</view>
 </view>
-<!--pages/start/item/item-index.wxml-->
-

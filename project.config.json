@@ -48,7 +48,8 @@
     "minifyWXML": true,
     "showES6CompileOption": false,
     "useCompilerPlugins": false,
-    "condition": false
+    "condition": false,
+    "swc": false
   },
   "editorSetting": {
     "tabIndent": "auto",
