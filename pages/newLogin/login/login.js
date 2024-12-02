@@ -1,21 +1,22 @@
 // pages/internalRhyme/internalRhyme.js
 const axios = require('../../../utils/request.js').default;
 const api = require('../../../config/api.js');
+const AUTH = require('../../../utils/auth.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
-    msg:'',
-    showIndex:null,//打开弹窗的对应下标
-      height:'',//屏幕高度
-      userName:'',
-      passWord:'',
-      wzColor:'#ffffff',
-      code:'',
-      checkedShow:false,
-      array:['员工注册','商家入驻']
+    msg: '',
+    showIndex: null,//打开弹窗的对应下标
+    height: '',//屏幕高度
+    userName: '',
+    passWord: '',
+    wzColor: '#ffffff',
+    code: '',
+    checkedShow: false,
+    array: ['员工注册', '商家入驻']
   },
 
   /**
@@ -23,11 +24,11 @@ Page({
    */
   onLoad(options) {
     // 		let token=wx.getStorageSync('token')
-		// if(token){
+    // if(token){
     //   this.loginDetail()
     // }
     this.getLogin()
-     
+
   },
 
   /**
@@ -77,41 +78,41 @@ Page({
   onShareAppMessage() {
 
   },
-  bindInput(e){//输入框
-    let name=e.currentTarget.dataset.name
-    let value=e.detail.value
+  bindInput(e) {//输入框
+    let name = e.currentTarget.dataset.name
+    let value = e.detail.value
     this.setData({
-      [`${name}`]:value
+      [`${name}`]: value
     })
   },
-  onPageScroll:function(e) {
-    if(e.scrollTop>0){
+  onPageScroll: function (e) {
+    if (e.scrollTop > 0) {
       this.setData({
-        bgColor:'#ffffff'
+        bgColor: '#ffffff'
       })
-    }else if(e.scrollTop<2){
+    } else if (e.scrollTop < 2) {
       this.setData({
-        bgColor:''
+        bgColor: ''
       })
     }
   },
-  register(){
+  register() {
     wx.navigateTo({
       url: '/pages/register/register',
     })
   },
-  log(){
-    if(this.data.userName==''){
+  log() {
+    if (this.data.userName == '') {
       wx.showToast({
-        title:'请填写账号',
+        title: '请填写账号',
         icon: 'none',
         duration: 2000//持续的时间
       })
       return
     }
-    if(this.data.passWord==''){
+    if (this.data.passWord == '') {
       wx.showToast({
-        title:'请填写密码',
+        title: '请填写密码',
         icon: 'none',
         duration: 2000//持续的时间
       })
@@ -119,62 +120,67 @@ Page({
     }
     this.apply()
   },
-  apply(){//登录
-    let left=this
-    let data={
-      phone:left.data.userName,
-      password:left.data.passWord,
-      clientId:'428a8310cd442757ae699df5d894f051',
-      grantType:'sales',
-      code: left.data.code,
-		  appid: wx.getAccountInfoSync().miniProgram.appId,
-    }
-    axios.post(api.salesLogin,data).then(res => {
-        if(res.data.code==200){
-          wx.setStorageSync('token', res.data.data.access_token)
-          wx.showToast({
-            title:'登录成功',
-            icon: 'none',
-            duration: 2000//持续的时间
-          })
-          wx.redirectTo({
-            url: '/pages/newGuestCapital/index/index',
-          })
-        }else{
-          left.setData({
-            msg:res.data.msg,
-            showIndex:1
-          })
-          setTimeout(()=>{
-            left.setData({
-              showIndex:null
-            })
-          },3000)
+  apply() {//登录
+    let left = this
+    wx.login({
+      success(response) {
+        let data = {
+          phone: left.data.userName,
+          password: left.data.passWord,
+          clientId: '428a8310cd442757ae699df5d894f051',
+          grantType: 'sales',
+          code: response.code,
+          appid: wx.getAccountInfoSync().miniProgram.appId,
         }
+        axios.post(api.salesLogin, data).then(res => {
+          if (res.data.code == 200) {
+            wx.setStorageSync('token', res.data.data.access_token)
+            wx.showToast({
+              title: '登录成功',
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+            wx.redirectTo({
+              url: '/pages/newGuestCapital/index/index',
+            })
+          } else {
+            left.setData({
+              msg: res.data.msg,
+              showIndex: 1
+            })
+            setTimeout(() => {
+              left.setData({
+                showIndex: null
+              })
+            }, 3000)
+          }
+        })
+      }
     })
+
   },
-  getLogin(){
+  getLogin() {
     const _this = this
     wx.login({
       success: function (res) {
         _this.setData({
-          code:res.code
+          code: res.code
         })
       }
     })
   },
-  radio(){
+  radio() {
     this.setData({
-      checkedShow:!this.data.checkedShow
+      checkedShow: !this.data.checkedShow
     })
   },
-  bindPickerChange: function(e) {
-    let value=e.detail.value
-    if(value==0){
+  bindPickerChange: function (e) {
+    let value = e.detail.value
+    if (value == 0) {
       wx.navigateTo({
         url: '/pages/newLogin/employeeRegister/employeeRegister',
       })
-    }else if (value==1) {
+    } else if (value == 1) {
       wx.navigateTo({
         url: '/pages/newLogin/register/register',
       })
@@ -191,9 +197,9 @@ Page({
       },
     })
   },
-  closePopup(){
+  closePopup() {
     this.setData({
-      showIndex:null
+      showIndex: null
     })
   }
 })
