@@ -7,6 +7,9 @@ Page({
    * 页面的初始数据
    */
   data: {
+    selName:'',
+     newMonth:'',
+            year:'',
     pageSize:10,
     pageNum:1,
     types:'',
@@ -16,7 +19,7 @@ Page({
     userId:'',
     nickname:'负责人',
     userPage:[],
-    timeCycle:'month',
+    timeCycle:'',
     downList:[{
       name:'本月',
       timeCycle:'month'
@@ -26,12 +29,20 @@ Page({
       timeCycle:''
     },
   ],
+  source:'',
+  followerId:''
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+     this.setData({
+            newMonth:options.newMonth,
+            year:options.year,
+      source:options.source,
+      followerId:options.followerId
+          })
     this.getList()
     this.getuserPage()
   },
@@ -99,12 +110,37 @@ Page({
       pageNum:left.data.pageNum,
       customerType:3
     }
-    if(left.data.timeCycle){
-data.timeCycle=left.data.timeCycle
+    if(left.data.source){
+      data.source=left.data.source
     }
+    if(left.data.followerId){
+      data.followerId=left.data.followerId
+    }
+//     if(left.data.timeCycle){
+// data.timeCycle=left.data.timeCycle
+//     }
     if(left.data.userId){
      data.userId=left.data.userId
      }
+     if (left.data.newMonth == -3) {
+            data.queryPeriod = 2;
+          }
+          if (left.data.newMonth == -1) {
+            data.queryPeriod = 0;
+          }
+          if (left.data.newMonth == -2) {
+            data.queryPeriod = 1;
+          }
+          if (left.data.newMonth != -2 && left.data.newMonth != -1&& left.data.newMonth != -3) {
+            data.queryPeriod = 1;
+            if(left.data.year==1){
+              data.month = left.data.newMonth-1;
+            data.year=left.data.year-1
+            }else{
+              data.month = left.data.newMonth-1;
+              data.year=left.data.year
+            }
+          }
 //      if(left.data.intentLeve!='全部'){
 //       data.intentLeve=left.data.intentLeve
 
@@ -175,10 +211,14 @@ data.timeCycle=left.data.timeCycle
     let value=e.detail.value
     let downList=this.data.downList
     const timeCycle = downList[value].timeCycle
+    const selName = downList[value].name
     const index =value
     this.setData({
       timeCycle:timeCycle,
-      choiceIndex2:index
+      choiceIndex2:index,
+      selName:selName,
+       newMonth:'',
+            year:'',
     })
     this.getList()
   },

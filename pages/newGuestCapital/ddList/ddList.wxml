@@ -12,19 +12,19 @@
 		</view>
 		<image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
 	</view>
-	<view class="informIf">
+	<!-- <view class="informIf">
 		<view class="informIf_1">
 			筛选:
 		</view>
 		<view class="informIf_2" >
 				<picker bindchange="bindPickerChange5" mode="selector" mode:value="{{choiceIndex2}}" range="{{downList}}" range-key="name">
 				<view class="picker">
-					{{timeCycle=='month'?'本月':'历史'}}
+					{{selName==''?'请选择':selName}}
 				</view>
 			</picker>
 		</view>
 		<image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
-	</view>
+	</view> -->
 </view>
 <view class="black">
 </view>

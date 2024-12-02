@@ -1,275 +1,16 @@
 const axios = require("../../../utils/request.js").default;
 const api = require("../../../config/api.js");
-import * as echarts from "../components/ec-canvas/echarts";
-function combo(canvas, width, height) {
-  const chart = echarts.init(canvas, null, {
-    width: width,
-    height: height,
-  });
-  canvas.setChart(chart);
-
-  var option = {
-      tooltip: {
-        trigger: 'axis',
-        axisPointer: {
-          type: 'cross',
-          crossStyle: {
-            color: '#999'
-          }
-        }
-      },
-      toolbox: {
-        feature: {
-          dataView: { show: false, readOnly: false },
-          magicType: { show: false, type: ['line', 'bar'] },
-          restore: { show: false },
-          saveAsImage: { show: false }
-        }
-      },
-      legend: {
-        data: ['派发人员', '到店人数', '成交人数','成交金额'],
-        orient: 'horizontal', // 布局方向，水平
-        x: 'left', // 水平安放位置，默认左对齐
-        y: 'bottom', // 垂直安放位置，默认顶部
-        // 可以通过 top 改为 bottom 使图例在统计图下方
-        left: 20 // 调整图例距离统计图的距离
-      },
-      xAxis: [
-        {
-          type: 'category',
-          data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
-          axisPointer: {
-            type: 'shadow'
-          }
-        }
-      ],
-      yAxis: [
-        {
-          type: 'value',
-          name: '单位:人',
-          min: 0,
-          max: 250,
-          interval: 50,
-          axisLabel: {
-            formatter: '{value}'
-          }
-        },
-        {
-          type: 'value',
-          name: '单位:元',
-          min: 0,
-          max: 25,
-          interval: 5,
-          axisLabel: {
-            formatter: '{value}'
-          }
-        }
-      ],
-      series: [
-        {
-          name: '派发人员',
-          type: 'bar',
-          tooltip: {
-            valueFormatter: function (value) {
-              return value 
-            }
-          },
-          data: [
-            2.0, 4.9, 7.0, 23.2, 25.6, 76.7, 135.6, 162.2, 32.6, 20.0, 6.4, 3.3
-          ],
-          itemStyle:{
-            color:'#3F6FFF'
-          }
-        },
-        {
-          name: '到店人数',
-          type: 'bar',
-          tooltip: {
-            valueFormatter: function (value) {
-              return value 
-            }
-          },
-          data: [
-            2.6, 5.9, 9.0, 26.4, 28.7, 70.7, 175.6, 182.2, 48.7, 18.8, 6.0, 2.3
-          ],
-          itemStyle:{
-            color:'#FF6C11'
-          }
-        },
-        {
-          name: '成交人数',
-          type: 'bar',
-          tooltip: {
-            valueFormatter: function (value) {
-              return value 
-            }
-          },
-          data: [
-            2.6, 5.9, 9.0, 26.4, 28.7, 70.7, 175.6, 182.2, 48.7, 18.8, 6.0, 2.3
-          ],
-          itemStyle:{
-            color:'#0BBD71'
-          }
-        },
-        {
-          name: '成交金额',
-          type: 'line',
-          yAxisIndex: 1,
-          tooltip: {
-            valueFormatter: function (value) {
-              return value 
-            }
-          },
-          data: [2.0, 2.2, 3.3, 4.5, 6.3, 10.2, 20.3, 23.4, 23.0, 16.5, 12.0, 6.2],
-          itemStyle:{
-            color:'#3F6FFF'
-          }
-        }
-      ]
-  };
-  chart.setOption(option);
-  return chart;
-}
-function combo1(canvas, width, height) {
-  const chart = echarts.init(canvas, null, {
-    width: width,
-    height: height,
-  });
-  canvas.setChart(chart);
-
-  var option = {
-      tooltip: {
-        trigger: 'axis',
-        axisPointer: {
-          type: 'cross',
-          crossStyle: {
-            color: '#999'
-          }
-        }
-      },
-      toolbox: {
-        feature: {
-          dataView: { show: false, readOnly: false },
-          magicType: { show: false, type: ['line', 'bar'] },
-          restore: { show: false },
-          saveAsImage: { show: false }
-        }
-      },
-      legend: {
-        data: ['派发人员', '到店人数', '成交人数','成交金额'],
-        orient: 'horizontal', // 布局方向，水平
-        x: 'left', // 水平安放位置，默认左对齐
-        y: 'bottom', // 垂直安放位置，默认顶部
-        // 可以通过 top 改为 bottom 使图例在统计图下方
-        left: 20 // 调整图例距离统计图的距离
-      },
-      xAxis: [
-        {
-          type: 'category',
-          data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
-          axisPointer: {
-            type: 'shadow'
-          }
-        }
-      ],
-      yAxis: [
-        {
-          type: 'value',
-          name: '单位:人',
-          min: 0,
-          max: 250,
-          interval: 50,
-          axisLabel: {
-            formatter: '{value}'
-          }
-        },
-        {
-          type: 'value',
-          name: '单位:元',
-          min: 0,
-          max: 25,
-          interval: 5,
-          axisLabel: {
-            formatter: '{value}'
-          }
-        }
-      ],
-      series: [
-        {
-          name: '派发人员',
-          type: 'bar',
-          tooltip: {
-            valueFormatter: function (value) {
-              return value 
-            }
-          },
-          data: [
-            2.0, 4.9, 7.0, 23.2, 25.6, 76.7, 135.6, 162.2, 32.6, 20.0, 6.4, 3.3
-          ],
-          itemStyle:{
-            color:'#3F6FFF'
-          }
-        },
-        {
-          name: '到店人数',
-          type: 'bar',
-          tooltip: {
-            valueFormatter: function (value) {
-              return value 
-            }
-          },
-          data: [
-            2.6, 5.9, 9.0, 26.4, 28.7, 70.7, 175.6, 182.2, 48.7, 18.8, 6.0, 2.3
-          ],
-          itemStyle:{
-            color:'#FF6C11'
-          }
-        },
-        {
-          name: '成交人数',
-          type: 'bar',
-          tooltip: {
-            valueFormatter: function (value) {
-              return value 
-            }
-          },
-          data: [
-            2.6, 5.9, 9.0, 26.4, 28.7, 70.7, 175.6, 182.2, 48.7, 18.8, 6.0, 2.3
-          ],
-          itemStyle:{
-            color:'#0BBD71'
-          }
-        },
-        {
-          name: '成交金额',
-          type: 'line',
-          yAxisIndex: 1,
-          tooltip: {
-            valueFormatter: function (value) {
-              return value 
-            }
-          },
-          data: [2.0, 2.2, 3.3, 4.5, 6.3, 10.2, 20.3, 23.4, 23.0, 16.5, 12.0, 6.2],
-          itemStyle:{
-            color:'#3F6FFF'
-          }
-        }
-      ]
-  };
-  chart.setOption(option);
-  return chart;
-}
 Page({
   /**
    * 页面的初始数据
    */
   data: {
     newMonth:-1,
-    timeTabIndex:1,
+    timeTabIndex:1, 
     timeTabList:[
       {
         month:-3,
-        name:'今日',
+        name:'今日', 
       },
       {
         month:-1,
@@ -284,12 +25,6 @@ Page({
     indexSel:0,
     indexSel1:0,
     array:['全部','近一周','近一月','仅一季'],
-    ec: {
-      onInit: combo,
-    },
-    ec1: {
-      onInit: combo1,
-    },
     month:-1,
     year:'',
     choicename: "历史",
@@ -482,7 +217,8 @@ Page({
     }
   },
   cluEconfirm() {
-    this.getleadStats();
+    // this.getleadStats();
+    this.getnewLeadStats()
     this.setData({
       cluEpullDownShow: !this.data.cluEpullDownShow,
       choiceIndex: -3,
@@ -554,11 +290,12 @@ Page({
     const choicename = e.currentTarget.dataset.choicename;
     const month = e.currentTarget.dataset.month;
     const year = e.currentTarget.dataset.year
+    console.log(month);
     this.setData({
       queryPeriod: queryPeriod,
       choiceIndex: queryPeriod,
       choicename: choicename,
-      month: month,
+      newMonth: month,
       year:year
     });
   },
@@ -753,27 +490,25 @@ Page({
   },
       mkList(){//毛客列表
            wx.navigateTo({
-             url: '/pages/newGuestCapital/mkList/mkList',
+             url: '/pages/newGuestCapital/mkList/mkList?newMonth='+this.data.newMonth+'&year='+this.data.year,
            })
         },
         effective(){//有效
       wx.navigateTo({
-        url: '/pages/newGuestCapital/effective/effective',
+        url: '/pages/newGuestCapital/effective/effective?newMonth='+this.data.newMonth+'&year='+this.data.year,
       })
         },
         transaction(){//成交
     wx.navigateTo({
-      url: '/pages/newGuestCapital/transaction/transaction',
+      url: '/pages/newGuestCapital/transaction/transaction?newMonth='+this.data.newMonth+'&year='+this.data.year,
     })
         },
     bindPickerChange1: function(e) {
-      console.log('picker发送选择改变，携带值为', e.detail.value)
       this.setData({
         indexSel: e.detail.value
       })
     },
     bindPickerChange2: function(e) {
-      console.log('picker发送选择改变，携带值为', e.detail.value)
       this.setData({
         indexSel1: e.detail.value
       })
@@ -801,11 +536,16 @@ Page({
       if (left.data.newMonth == -2) {
         data.queryPeriod = 1;
       }
-      // if (left.data.month != -2 && left.data.month != -1&& left.data.month != -3) {
-      //   data.queryPeriod = 1;
-      //   data.month = left.data.month;
-      //   data.year=left.data.year
-      // }
+      if (left.data.newMonth != -2 && left.data.newMonth != -1&& left.data.newMonth != -3) {
+        data.queryPeriod = 1;
+        if(left.data.year==1){
+          data.month = left.data.newMonth-1;
+        data.year=left.data.year-1
+        }else{
+          data.month = left.data.newMonth-1;
+          data.year=left.data.year
+        }
+      }
       axios.get(api.leadStats, data).then((res) => {
         if (res.data.code == 200) {
           left.setData({
@@ -823,7 +563,7 @@ Page({
     },
     reachtheStore(){
       wx.navigateTo({
-        url: '/pages/newGuestCapital/ddList/ddList',
+        url: '/pages/newGuestCapital/ddList/ddList?newMonth='+this.data.newMonth+'&year='+this.data.year,
       })
     }
 });

@@ -1097,4 +1097,24 @@ initChart() {
           }
     })
   },
+  mkList(){//毛客列表
+           wx.navigateTo({
+             url: '/pages/newGuestCapital/mkList/mkList?newMonth='+this.data.month1+'&year='+this.data.year1,
+           })
+        },
+    effective(){//有效
+        wx.navigateTo({
+          url: '/pages/newGuestCapital/effective/effective?newMonth='+this.data.month1+'&year='+this.data.year1,
+        })
+          },
+          transaction(){//成交
+      wx.navigateTo({
+        url: '/pages/newGuestCapital/transaction/transaction?newMonth='+this.data.month1+'&year='+this.data.year1,
+      })
+          },
+      reachtheStore(){
+        wx.navigateTo({
+          url: '/pages/newGuestCapital/ddList/ddList?newMonth='+this.data.month1+'&year='+this.data.year1,
+        })
+      }
 })

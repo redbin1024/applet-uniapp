@@ -7,6 +7,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    date:'',
     pageSize: 10,
     pageNum: 1,
     types:'',
@@ -120,6 +121,9 @@ Page({
         pageSize:left.data.pageSize,
         pageNum:left.data.pageNum,
     };
+    if(left.data.date){
+      param.contractSignDate=left.data.date
+    }
     axios
       .get(api.contractPage, param)
       .then((res) => {
@@ -232,5 +236,19 @@ Page({
     wx.navigateTo({
       url: '/pages/salesSection/orderAdd/index?item='+JSON.stringify(item)+'&typeIf=1',
     })
+  },
+  bindPickerChange(e){
+    //时间查询
+    let date=e.detail.value
+    this.setData({
+      date:date
+    })
+    this.getList()
+  },
+  onClick(){
+    this.setData({
+      date:''
+    })
+    this.getList()
   }
 });

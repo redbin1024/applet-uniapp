@@ -7,6 +7,8 @@ Page({
    * 页面的初始数据
    */
   data: {
+     newMonth:'',
+            year:'',
     myPageList:[],
     pageSize:10,
     pageNum:1,
@@ -25,13 +27,21 @@ Page({
         name:'已交合同金',
         index:1
       },
-    ]
+    ],
+    followerId:'',
+    source:''
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+     this.setData({
+            newMonth:options.newMonth,
+            year:options.year,
+      followerId:options.followerId,
+      source:options.source
+          })
     this.getList()
   },
 
@@ -113,17 +123,40 @@ Page({
        })
    },
    getList(){
+    let left=this
+    var newDate = new Date()
+    var year = newDate.getFullYear()
+    var  mont =newDate.getMonth() + 1
+    var day=newDate.getDate();
+    var  monthDate=year+'-'+mont
+    var  contractSignDate=year+'-'+mont+'-'+day
+    let newMonth=left.data.newMonth-1
+    let newMonths=left.data.year +'-'+ newMonth
     wx.showLoading({
       title: '加载中',
       })
-    let left=this
     let data={
       pageSize:left.data.pageSize,
       pageNum:left.data.pageNum,
     }
+    if(left.data.followerId){
+      data.userId=left.data.followerId
+    }
+    if(left.data.source){
+      data.source=left.data.source
+    }
     if(left.data.tabIndex!=-1){
       data.actualPaymentType=left.data.tabIndex
     }
+    if (left.data.newMonth == -3) {//今日
+            data.contractSignDate=contractSignDate
+          }
+          if (left.data.newMonth == -1) {//本月
+            data.monthDate= monthDate;
+          }
+          if (left.data.newMonth != -1&& left.data.newMonth != -3&& left.data.newMonth != -2) {
+              data.newMonth =newMonths
+          }
     axios.get(api.contractPage,data).then(res => {
       if(res.data.code==200){
         let data=res.data.rows

@@ -93,7 +93,7 @@ Page({
   },
   room(){//房态管理
     wx.navigateTo({
-      url: '/pages/newGuestCapital/room/room',
+      url: '/pages/newGuestCapital/newRoom/room',
     })
 
   },
@@ -129,7 +129,8 @@ Page({
           url = "/sub-pages/demos/salesSection/salesSection";
           break;
         case '1':
-          url = "/pages/newGuestCapital/room/room?tab=sale";
+          // url = "/pages/newGuestCapital/room/room?tab=sale";
+          url = "/pages/newGuestCapital/newRoom/room";
           break;
         case '2':
           url = "/pages/salesSection/enter/index";

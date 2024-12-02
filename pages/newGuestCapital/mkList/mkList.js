@@ -11,12 +11,22 @@ Page({
     pageNum:1,
     types:'',
     myPageList:[],
+    newMonth:'',
+      year:'',
+      source:'',
+      followerId:''
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    this.setData({
+      newMonth:options.newMonth,
+      year:options.year,
+      source:options.source,
+      followerId:options.followerId
+    })
     this.getList()
   },
 
@@ -82,6 +92,31 @@ Page({
       pageSize:left.data.pageSize,
       pageNum:left.data.pageNum,
       customerType:1
+    }
+    if (left.data.newMonth == -3) {
+      data.queryPeriod = 2;
+    }
+    if (left.data.newMonth == -1) {
+      data.queryPeriod = 0;
+    }
+    if (left.data.newMonth == -2) {
+      data.queryPeriod = 1;
+    }
+    if(left.data.source){
+      data.source=left.data.source
+    }
+    if(left.data.followerId){
+      data.followerId=left.data.followerId
+    }
+    if (left.data.newMonth != -2 && left.data.newMonth != -1&& left.data.newMonth != -3) {
+      data.queryPeriod = 1;
+      if(left.data.year==1){
+        data.month = left.data.newMonth-1;
+      data.year=left.data.year-1
+      }else{
+        data.month = left.data.newMonth-1;
+        data.year=left.data.year
+      }
     }
 //     if(left.data.timeCycle){
 // data.timeCycle=left.data.timeCycle

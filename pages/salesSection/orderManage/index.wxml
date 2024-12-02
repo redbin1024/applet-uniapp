@@ -14,8 +14,19 @@
             {{item}}
             <i class="tab_icon" wx:if="{{activeTab==index}}"></i>
         </view>
-
     </view>
+      <view class="selTime">
+        <picker bindchange="bindPickerChange" mode="date" fields="month" value="{{date}}">
+        <view class="picker">
+            {{ date || "请选择时间" }}
+            <view class="dateImg">
+                <image src="http://cdn.xiaodingdang1.com/2024/12/02/a6547d784f974203af3c8e9ae50c82b7.png" mode="" style="width: 24rpx;height: 24rpx;margin-right: 30rpx;" catchtap="onClick" wx:if="{{date}}"/>
+                <image class="right-icons"
+                src="http://cdn.xiaodingdang1.com/2024/12/02/e2e14a75b1fb4ff4a507e9a1127361a8.png" />
+            </view>
+        </view>
+    </picker>
+      </view>
     <view class="content_list">
         <view class="list" wx:for="{{list}}" wx:key="index" bindtap="onFooterBtn" data-id="{{index}}">
             <view class="name_header">

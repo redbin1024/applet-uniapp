@@ -7,7 +7,26 @@ page {
     padding-bottom: 200rpx;
     padding-top: 20rpx;
 }
-
+.selTime{
+    width: 80%;
+    background: #ffffff;
+    margin: 20rpx auto;
+    padding: 20rpx 24rpx;
+    border-radius: 6rpx;
+}
+.picker{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.right-icons{
+    width: 24rpx;
+    height: 10rpx;
+}
+.dateImg{
+    display: flex;
+    align-items: center;
+}
 .tab_list {
     display: flex;
     /* background: #fff; */

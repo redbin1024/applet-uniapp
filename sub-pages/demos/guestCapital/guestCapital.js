@@ -479,11 +479,12 @@ data.timeCycle=left.data.timeCycle
       queryPeriod:queryPeriod,
       choiceIndex:queryPeriod,
       choicename:choicename,
-      month:month,
+      newMonth:month,
       year:year,
       timeTabIndex:-1
     })
-    this.getleadStats()
+    // this.getleadStats()
+    this.getnewLeadStats()
     },
     bindPickerChange4: function(e) {
       let value=e.detail.value
@@ -528,17 +529,17 @@ data.timeCycle=left.data.timeCycle
     },
     mkList(){//毛客列表
        wx.navigateTo({
-         url: '/pages/newGuestCapital/mkList/mkList',
+         url: '/pages/newGuestCapital/mkList/mkList?newMonth='+this.data.newMonth+'&year='+this.data.year,
        })
     },
     effective(){//有效
   wx.navigateTo({
-    url: '/pages/newGuestCapital/effective/effective',
+    url: '/pages/newGuestCapital/effective/effective?newMonth='+this.data.newMonth+'&year='+this.data.year,
   })
     },
     transaction(){//成交
 wx.navigateTo({
-  url: '/pages/newGuestCapital/transaction/transaction',
+   url: '/pages/newGuestCapital/transaction/transaction?newMonth='+this.data.newMonth+'&year='+this.data.year,
 })
     },
   getLastSixMonthsDate() {
@@ -590,11 +591,15 @@ wx.navigateTo({
       if(left.data.month2==-2){
         data.queryPeriod=1
       }
-      console.log(left.data.month2);
       if(left.data.month2!=-2&&left.data.month2!=-1){
         data.queryPeriod=1
-        data.month=left.data.month2
-        data.year=left.data.year2
+        if (left.data.month2==1) {
+          data.month=left.data.month2-1
+          data.year=left.data.year2-1
+        }else{
+          data.month=left.data.month2-1
+          data.year=left.data.year2
+        }
       }
       axios.get(api.getCustomerSourceStats,data).then(res => {
         if(res.data.code==200){
@@ -641,8 +646,14 @@ wx.navigateTo({
       }
       if(left.data.month1!=-2&&left.data.month1!=-1){
         data.queryPeriod=1
-        data.month=left.data.month1
-        data.year=left.data.year1
+        if(left.data.month1==1){
+          data.month=left.data.month1-1
+          data.year=left.data.year1-1
+        }else{
+          data.month=left.data.month1-1
+          data.year=left.data.year1
+        }
+    
       }
       axios.get(api.getCustomerSalesStats,data).then(res => {
         if(res.data.code==200){
@@ -1025,11 +1036,17 @@ wx.navigateTo({
       if (left.data.newMonth == -2) {
         data.queryPeriod = 1;
       }
-      // if(left.data.month!=-2&&left.data.month!=-1&&left.data.month!=-3){
-      //   data.queryPeriod=1
-      //   data.month=left.data.month
-      //   data.year=left.data.year
-      // }
+      if(left.data.newMonth!=-2&&left.data.newMonth!=-1&&left.data.newMonth!=-3){
+        data.queryPeriod=1
+        if(left.data.newMonth==1){
+          data.month=left.data.newMonth-1
+          data.year=left.data.year-1
+        }else{
+          data.month=left.data.newMonth-1
+          data.year=left.data.year
+        }
+     
+      }
       axios.get(api.leadStats,data).then(res => {
         if(res.data.code==200){
                 left.setData({
@@ -1047,7 +1064,7 @@ wx.navigateTo({
     },
     reachtheStore(){
       wx.navigateTo({
-        url: '/pages/newGuestCapital/ddList/ddList',
+        url: '/pages/newGuestCapital/ddList/ddList?newMonth='+this.data.newMonth+'&year='+this.data.year,
       })
     }
 })
