@@ -1,6 +1,5 @@
 .main{
 	background: #F8F9F9;
-	margin-bottom: 40rpx;
 }
 .headTab{
 	position: fixed;

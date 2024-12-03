@@ -1,34 +1,25 @@
 <wxs src="../../../wxs/filter.wxs" module="filter"></wxs>
-<view class="main">
-	<view class="headTab">
-		<!-- <view class="contentTab">
-			<view wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick" data-intentleve="{{item.name}}" class="contentTab1">
-				<view class="{{currentIndex==index?'title-sel-selected':'title-sel-selecteds'}}">
-					{{item.name}}
-					<view class="line-style" wx:if="{{currentIndex==index}}">
-					</view>
-				</view>
+<view class="headTab">
+	<view class="tabs-container">
+		<scroll-view scroll-x class="tabs">
+			<view class="{{currentIndex==index?'selectTab':'tab'}}" wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick" data-intentleve="{{item.name}}" data-type="{{item.type}}">
+			<view>
+				{{item.name}}
+			</view>	
+			<view class="line-style" wx:if="{{currentIndex==index}}">
 			</view>
-		</view> -->
-		<view class="tabs-container">
-			<scroll-view scroll-x class="tabs">
-				<view class="{{currentIndex==index?'selectTab':'tab'}}" wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick" data-intentleve="{{item.name}}" data-type="{{item.type}}">
-				<view>
-					{{item.name}}
-				</view>	
-				<view class="line-style" wx:if="{{currentIndex==index}}">
-				</view>
-				</view>
-			</scroll-view>
-		</view>
+			</view>
+		</scroll-view>
 	</view>
+</view>
+<view class="main">
 	<view class="kb">
 	</view>
 	<view class="contentList" >
 		<!-- <view class="title" wx:if="{{currentIndex==2}}">
 			审核列表
 		</view> -->
-		<view class="headInput" >
+		<view class="headInput" wx:if="{{currentIndex!=0}}">
 			<view class="headInput1">
 			<image src="http://cdn.xiaodingdang1.com/2024/10/15/f4577159d7ac4ae8b58bc1cb267bf955.png" mode="" style="width: 30rpx;height: 32rpx;"/>
 			</view>
@@ -37,6 +28,7 @@
 				搜索
 			</view>
 		</view>
+		<include src="../../../utils/no-data.wxml" wx:if="{{myPageList.length==0}}"/>
 		<!--员工列表-->
 		<view class="list" wx:for="{{myPageList}}" wx:key="index" wx:if="{{currentIndex!=0}}">
 			<view class="list1">

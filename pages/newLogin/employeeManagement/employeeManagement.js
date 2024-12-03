@@ -7,6 +7,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    hasData: false,
     roleCode:'',
     employeeId:'',
     oldPassword:'',
@@ -192,7 +193,7 @@ Page({
              });
                 left.setData({
                   myPageList:dtnow.concat(data),
-            types:types
+            types:types,
                 })
               }else{
                 wx.showToast({
