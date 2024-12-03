@@ -7,6 +7,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    toLoad:false,
     bgColor:'',
     navStatusBarHeight:'',
     pageNum:1,
@@ -177,6 +178,9 @@ wx.getSystemInfo({
   },
   userStatsList(){//查询微信访问用户列表
     let left=this
+    left.setData({
+      toLoad:true
+    })
     let data={
       pageSize:10,
       pageNum:left.data.pageNum
@@ -196,7 +200,8 @@ wx.getSystemInfo({
                 })
                     left.setData({
                       userStatsList:dtnow.concat(data),
-                types:types
+                types:types,
+                toLoad:false
                     })
               }else{
                 wx.showToast({

@@ -28,7 +28,8 @@
 				搜索
 			</view>
 		</view>
-		<include src="../../../utils/no-data.wxml" wx:if="{{myPageList.length==0}}"/>
+		<include src="../../../utils/no-data.wxml" wx:if="{{hasData}}"/>
+		<view wx:else>
 		<!--员工列表-->
 		<view class="list" wx:for="{{myPageList}}" wx:key="index" wx:if="{{currentIndex!=0}}">
 			<view class="list1">
@@ -67,6 +68,26 @@
 				</view>
 			</view>
 		</view>
+			<!--审核管理-->
+			<view class="list" wx:for="{{myPageList}}" wx:key="index" wx:if="{{currentIndex==0}}">
+				<view class="list1" >
+					<view class="list3">
+						<view>
+							<text class="list1_1">{{item.name}}</text><text class="list1_2">{{item.phone}}</text>
+						</view>
+						<view class="list2">
+							<text class="list1_3">角色：</text><text class="list1_4">{{filter.roleCode(item.roleCode)}}</text>
+						</view>
+						<view>
+							<text class="list1_3">联系方式：</text><text class="list1_4">{{item.phone}}</text>
+						</view>
+					</view>
+					<view class="listBtn" bindtap="examine" data-id="{{item.employeeId}}">
+						审核
+					</view>
+				</view>
+			</view>
+		</view>
 			<!--职位管理-->
 		<!-- <view class="list" wx:for="{{employeePostPageList}}" wx:key="index" wx:if="{{currentIndex==1}}">
 			<view class="list1">
@@ -83,25 +104,7 @@
 				</view>
 			</view>
 		</view> -->
-					<!--审核管理-->
-					<view class="list" wx:for="{{myPageList}}" wx:key="index" wx:if="{{currentIndex==0}}">
-						<view class="list1" >
-							<view class="list3">
-								<view>
-									<text class="list1_1">{{item.name}}</text><text class="list1_2">{{item.phone}}</text>
-								</view>
-								<view class="list2">
-									<text class="list1_3">角色：</text><text class="list1_4">{{filter.roleCode(item.roleCode)}}</text>
-								</view>
-								<view>
-									<text class="list1_3">联系方式：</text><text class="list1_4">{{item.phone}}</text>
-								</view>
-							</view>
-							<view class="listBtn" bindtap="examine" data-id="{{item.employeeId}}">
-								审核
-							</view>
-						</view>
-					</view>
+				
 	</view>
 	<view class="black">
 	</view>

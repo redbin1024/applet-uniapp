@@ -7,6 +7,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    toLoad:false,
     date:'',
     pageSize: 10,
     pageNum: 1,
@@ -115,6 +116,9 @@ Page({
     //   title: "加载中",
     // });
     let left=this
+    left.setData({
+      toLoad:true
+    })
     const param = {
       actualPaymentType:
         this.data.activeTab == 0 ? "" : this.data.activeTab == 1 ? 0 : 1,
@@ -122,7 +126,7 @@ Page({
         pageNum:left.data.pageNum,
     };
     if(left.data.date){
-      param.contractSignDate=left.data.date
+      param.contractSignDate=left.data.date+'-01'
     }
     axios
       .get(api.contractPage, param)
@@ -139,7 +143,8 @@ Page({
           }
               left.setData({
                 list:dtnow.concat(data),
-                 types:types
+                 types:types,
+                 toLoad:false
               })
         }
       });

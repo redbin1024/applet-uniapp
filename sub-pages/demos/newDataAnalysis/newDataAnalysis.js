@@ -388,12 +388,9 @@ trajectoryTop(){//客户轨迹分析-头部信息
                 radius: '85%',
                 center: ['30%', '50%'], // 调整图位置，[0]左右，[1]上下
                 data: this.data.fwplcs,
+                
                 emphasis: {
-                  itemStyle: {
-                    shadowBlur: 10,
-                    shadowOffsetX: 0,
-                    shadowColor: 'rgba(0, 0, 0, 0.5)'
-                  }
+               
                 },
                 labelLine: {
                   normal: {
@@ -443,12 +440,16 @@ trajectoryTop(){//客户轨迹分析-头部信息
                 radius: '85%',
                 center: ['30%', '50%'], // 调整图位置，[0]左右，[1]上下
                 data: this.data.fwplsj,
+                itemStyle: {
+                  borderWidth: 0, // 设置边框宽度为0
+                  borderColor: 'transparent', // 设置边框颜色为透明
+              },
                 emphasis: {
-                  itemStyle: {
-                    shadowBlur: 10,
-                    shadowOffsetX: 0,
-                    shadowColor: 'rgba(0, 0, 0, 0.5)'
-                  }
+                  // itemStyle: {
+                  //   shadowBlur: 10,
+                  //   shadowOffsetX: 0,
+                  //   shadowColor: 'rgba(0, 0, 0, 0.5)'
+                  // }
                 },
                 labelLine: {
                   normal: {
@@ -486,4 +487,18 @@ trajectoryTop(){//客户轨迹分析-头部信息
             },
             })
         },
+       next(){
+        wx.navigateToMiniProgram({
+          appId: 'wx1df89e340decbc7a',  //appid
+          path: '/pages/index/index',//path
+          extraData: {  //参数
+            foo: 'bar'
+          },
+          envVersion: 'develop', //开发版develop 开发版 trial   体验版 release 正式版 
+          success(res) {
+            console.log('成功')
+            // 打开成功
+          }
+        })
+       } 
 })

@@ -582,11 +582,11 @@ initChart() {
           center: ['30%', '50%'], // 调整图位置，[0]左右，[1]上下
           data: this.data.customerStatsIncome,
           emphasis: {
-            itemStyle: {
-              shadowBlur: 10,
-              shadowOffsetX: 0,
-              shadowColor: 'rgba(0, 0, 0, 0.5)'
-            }
+            // itemStyle: {
+            //   shadowBlur: 10,
+            //   shadowOffsetX: 0,
+            //   shadowColor: 'rgba(0, 0, 0, 0.5)'
+            // }
           },
           labelLine: {
             normal: {
@@ -849,11 +849,11 @@ initChart() {
           center: ['30%', '50%'], // 调整图位置，[0]左右，[1]上下
           data: this.data.customerStatsInterest,
           emphasis: {
-            itemStyle: {
-              shadowBlur: 10,
-              shadowOffsetX: 0,
-              shadowColor: 'rgba(0, 0, 0, 0.5)'
-            }
+            // itemStyle: {
+            //   shadowBlur: 10,
+            //   shadowOffsetX: 0,
+            //   shadowColor: 'rgba(0, 0, 0, 0.5)'
+            // }
           },
           labelLine: {
             normal: {

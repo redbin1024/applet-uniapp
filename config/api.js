@@ -260,5 +260,7 @@ module.exports = {
     taskNodeInsert: baseUrl + "mp/taskNode/insert", //新增标签
     taskNodeUpdate: baseUrl + "mp/taskNode/update", //修改标签
     taskNodeDelete: baseUrl + "mp/taskNode/delete", //删除标签
+
+    employeeDelete: baseUrl + "mp/employee/delete", //删除员工
 };
 

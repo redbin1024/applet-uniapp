@@ -10,6 +10,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    toLoad:false,
     newMonth:-1,
     timeTabIndex:1,
     timeTabList:[
@@ -73,7 +74,7 @@ Page({
     userPage:[],
     timeCycle:'month',
     itemData:'',
-    pageSize:100,
+    pageSize:50,
     pageNum:1,
     types:'',
     myPageList:[],
@@ -328,10 +329,13 @@ Page({
     },
     getList(){
        //底部触发
-    wx.showLoading({
-      title: '加载中...',
-    })
+    // wx.showLoading({
+    //   title: '加载中...',
+    // })
       let left=this
+      left.setData({
+        toLoad:true
+      })
       let data={
         pageSize:left.data.pageSize,
         pageNum:left.data.pageNum,
@@ -349,9 +353,9 @@ data.timeCycle=left.data.timeCycle
        }
       axios.get(api.allPage,data).then(res => {
         if(res.data.code==200){
-          wx.hideLoading()
+          // wx.hideLoading()
           let data=res.data.rows
-          let types =data.length == 100 ? 1 : 2;
+          let types =data.length == 50 ? 1 : 2;
           let dtnow;
           if (left.data.pageNum == 1) {
           dtnow = []
@@ -363,7 +367,8 @@ data.timeCycle=left.data.timeCycle
            });
               left.setData({
                 myPageList:dtnow.concat(data),
-          types:types
+          types:types,
+          toLoad:false
               })
             }else{
               wx.showToast({
@@ -825,7 +830,7 @@ wx.navigateTo({
             },
             data:this.data.arrived,
             itemStyle:{
-              color:'#FF6C11'
+              color:'#F76A75'
             }
           },
           {
@@ -838,7 +843,7 @@ wx.navigateTo({
             },
             data: this.data.completed,
             itemStyle:{
-              color:'#0BBD71'
+              color:'#1CBF87'
             }
           },
           {
@@ -945,7 +950,7 @@ wx.navigateTo({
             },
             data:this.data.arriveds,
             itemStyle:{
-              color:'#FF6C11'
+              color:'#F76A75'
             }
           },
           {
@@ -958,7 +963,7 @@ wx.navigateTo({
             },
             data: this.data.completeds,
             itemStyle:{
-              color:'#0BBD71'
+              color:'#1CBF87'
             }
           },
           {
@@ -1082,6 +1087,12 @@ wx.navigateTo({
     reachtheStore(){
       wx.navigateTo({
         url: '/pages/newGuestCapital/ddList/ddList?newMonth='+this.data.newMonth+'&year='+this.data.year,
+      })
+    },
+    tabDetails(e){
+      let id=e.currentTarget.dataset.id
+      wx.navigateTo({
+        url: '/sub-pages/demos/tabDetails/tabDetails?customerTagId='+id+'&tagGroup='+JSON.stringify(this.data.tagGroup),
       })
     }
 })

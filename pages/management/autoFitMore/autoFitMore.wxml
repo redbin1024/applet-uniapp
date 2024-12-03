@@ -36,6 +36,12 @@
     联系客户
   </view>
   </view>
+  <view wx:if="{{types==2}}" class="more">
+    没有更多数据了
 </view>
-<view class="blank"> 
+<view wx:if="{{types==1&&toLoad}}" class="more">
+    努力加载中....
+</view> 
 </view>
+<!-- <view class="blank"> 
+</view> -->

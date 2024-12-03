@@ -58,7 +58,7 @@
 }
 
 #contrent3Detile{
-	height: 300rpx;
+	height: 500rpx;
 	z-index: 999;
 }
 /* #contrent3Detiles{
@@ -247,6 +247,10 @@
 	font-weight: bold;
 	color: #333333;
 	padding: 16rpx 0;
+}
+.comment3{
+	height: 640rpx;
+	overflow-y: auto;
 }
 .comment2{
 	background: #F2F7FF;

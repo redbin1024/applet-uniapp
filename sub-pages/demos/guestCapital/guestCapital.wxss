@@ -606,27 +606,45 @@ ec-canvas {
 }
 .tablists{
 	display: flex;
-	flex-wrap: wrap;
-	margin-top: 20rpx;
+  flex-wrap: wrap;
+	width: 100%;
 	align-items: center;
 }
 .tab{
-	padding: 8rpx 20rpx;
-	border-radius: 112rpx;
-	background: #E3EAFF;
+	background-color: #F7F7F7;
+  color: #ffffff;
+  height: 110rpx;
+  width: calc((100% - 40rpx) / 3);
+  margin-right: 20rpx;
+	margin-top: 20rpx;
+	border-radius: 12rpx;
+	text-align: center;
+}
+.tabName{
+	color: #777777;
+	font-size: 28rpx;
+	height: 55rpx;
+	line-height: 55rpx;
+}
+.tabNum{
 	color: #3F6FFF;
-	margin-right: 20rpx;
-	margin-bottom: 20rpx;
+	font-size: 38rpx;
+	font-weight: bold;
+}
+.tab:nth-child(3n) {
+  margin-right: 0;
 }
 .unfold{
 	display: flex;
 	align-items: center;
-	height: 56rpx;
-	margin-bottom: 20rpx;
-	margin-left: 20rpx;
+	justify-content: center;
+	height: 68rpx;
+	margin-top: 20rpx;
+	width: 100%;
+	background: #F7F7F7;
 }
 .unfoldTitle{
-	color: #3F6FFF;
+	color: #777777;
 	font-size: 28rpx;
 }
 .problemtitle1{
@@ -654,3 +672,11 @@ ec-canvas {
 	line-height: 60rpx;
 	margin-right: 15rpx;
 }
+
+.more{
+	text-align: center;
+	font-size: 24rpx;
+	color: #aaaaaa;
+	height: 80rpx;
+	line-height:80rpx;
+	}

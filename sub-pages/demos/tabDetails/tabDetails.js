@@ -41,13 +41,24 @@ Page({
     pageNum:1,
     types:'',
     myPageList:[],
+    tagGroup:[]
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    this.getList()
+    this.getList(options.tagGroup)
+    let tagGroup=JSON.parse(options.tagGroup)
+    tagGroup.forEach(item=>{
+      item.check=false
+      if(item.tagGroup==options.tagGroup){
+        item.check=true
+      }
+    })
+    this.setData({
+      tagGroup:tagGroup
+    })
   },
 
   /**
@@ -109,7 +120,7 @@ Page({
       tabIndex:index
     })
   },
-  getList(){
+  getList(id){
     wx.showLoading({
       title: '加载中',
       })
@@ -117,6 +128,7 @@ Page({
     let data={
       pageSize:left.data.pageSize,
       pageNum:left.data.pageNum,
+      customerTagId:id
     }
 //     if(left.data.timeCycle){
 // data.timeCycle=left.data.timeCycle
@@ -128,7 +140,7 @@ Page({
     //   data.intentLeve=left.data.intentLeve
 
     //  }
-    axios.get(api.allPage,data).then(res => {
+    axios.get(api.contractPage,data).then(res => {
       if(res.data.code==200){
         let data=res.data.rows
         let types =data.length == 10 ? 1 : 2;

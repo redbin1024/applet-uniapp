@@ -267,14 +267,16 @@
 				<view class="commentTitle">
 					{{nav_type==0?'收藏了':nav_type==1?'点赞了':nav_type==2?'评论了':''}}
 				</view>
-				<view class="comment2" wx:for="{{dataList}}" wx:key="index">
-					<view class="comment2_1">
-						<image src="{{item.imgUrl?item.imgUrl:'http://cdn.xiaodingdang1.com/2024/11/08/6d8894bb65e1418880530c88baf5b001.png'}}" mode=""/>
-					</view>
-					<view class="comment2_2">
-						<view class="comment2_5">
-							<text class="comment2_3">{{item.senderName}}：</text>
-							<text class="comment2_4">{{item.senderContent}}</text>
+				<view class="comment3">
+					<view class="comment2" wx:for="{{dataList}}" wx:key="index" bindtap="next">
+						<view class="comment2_1">
+							<image src="{{item.imgUrl?item.imgUrl:'http://cdn.xiaodingdang1.com/2024/11/08/6d8894bb65e1418880530c88baf5b001.png'}}" mode=""/>
+						</view>
+						<view class="comment2_2">
+							<view class="comment2_5">
+								<text class="comment2_3">{{item.senderName}}：</text>
+								<text class="comment2_4">{{item.senderContent}}</text>
+							</view>
 						</view>
 					</view>
 				</view>

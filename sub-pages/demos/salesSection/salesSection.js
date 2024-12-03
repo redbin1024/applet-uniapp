@@ -6,6 +6,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    toLoad:false,
     newMonth:-1,
     timeTabIndex:1, 
     timeTabList:[
@@ -113,7 +114,7 @@ Page({
       },
     ],
     intentLeve: 0,
-    pageSize: 10,
+    pageSize: 50,
     pageNum: 1,
     orderByType: 1, // 1=时间降序；2=时间升序；
     choiceIndex: -3,
@@ -168,7 +169,7 @@ Page({
    */
   onShow() {
     this.getPageList();
-    this.getMyStats(true);
+    this.getMyStats(false);
     this.getNotification();
     // this.getleadStats();
     this.getnewLeadStats()
@@ -387,6 +388,9 @@ Page({
   },
   getPageList() {
     let _this = this;
+    _this.setData({
+      toLoad:true
+    })
     let leve =
       _this.data.tabList[this.data.intentLeve].name !== "全部"
         ? _this.data.tabList[this.data.intentLeve].name
@@ -417,7 +421,7 @@ Page({
     axios.get(api.myPage, data).then((res) => {
       if (res.data.code == 200) {
         let data = res.data.rows;
-        let types = data.length == 10 ? 1 : 2;
+        let types = data.length == 50 ? 1 : 2;
         let dtnow;
         if (_this.data.pageNum == 1) {
           dtnow = [];
@@ -428,6 +432,7 @@ Page({
         _this.setData({
           clueList: dtnow.concat(data),
           types: types,
+          toLoad:false
         });
       } else {
         wx.showToast({

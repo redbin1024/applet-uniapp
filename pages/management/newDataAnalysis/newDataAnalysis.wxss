@@ -194,3 +194,10 @@
   font-size: 28rpx;
   font-weight: bold;
 }
+.more{
+	text-align: center;
+	font-size: 24rpx;
+	color: #aaaaaa;
+	height: 80rpx;
+	line-height:80rpx;
+	}

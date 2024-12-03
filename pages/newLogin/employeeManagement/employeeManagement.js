@@ -191,8 +191,10 @@ Page({
              data.forEach(item => {
                item.check=false
              });
+             let dataList=dtnow.concat(data)
                 left.setData({
-                  myPageList:dtnow.concat(data),
+                  hasData: dataList.length==0, // 根据数据是否为空更新hasData
+                  myPageList:dataList,
             types:types,
                 })
               }else{
@@ -539,9 +541,9 @@ wx.navigateTo({
   getRemove(id){
     let left=this
     let data={
-      employeeId:employeeId,
+      employeeId:id,
     }
-    axios.post(api.employeeDisable,data).then(res => {
+    axios.get(api.employeeDelete,data).then(res => {
       if(res.data.code==200){
         wx.showToast({
           title:  '删除成功',

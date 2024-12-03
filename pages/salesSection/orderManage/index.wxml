@@ -112,6 +112,12 @@
             </view>
         </view>
     </view>
+    <view wx:if="{{types==2}}" class="more">
+        没有更多数据了
+    </view>
+    <view wx:if="{{types==1&&toLoad}}" class="more">
+        努力加载中....
+    </view> 
     <view class="pop_model" wx:if="{{ visibility }}">
         <view class="pop_main">
             <view class="pop_title">

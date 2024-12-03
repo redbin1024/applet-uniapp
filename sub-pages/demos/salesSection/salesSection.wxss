@@ -881,3 +881,9 @@ ec-canvas {
 	margin-top: 10rpx;
 	border-radius: 20rpx;
 }
+.more{
+text-align: center;
+margin: 20rpx 0;
+font-size: 24rpx;
+color: #aaaaaa;
+}

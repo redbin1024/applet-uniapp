@@ -411,3 +411,10 @@ h1 {
 	height: 28rpx;
 	object-fit: cover;
 }
+.more{
+text-align: center;
+font-size: 24rpx;
+height: 80rpx;
+line-height: 80rpx;
+color: #aaaaaa;
+}

@@ -65,10 +65,10 @@
     <image src="{{item.avatar?item.avatar:'http://cdn.xiaodingdang1.com/2024/11/08/6d8894bb65e1418880530c88baf5b001.png'}}" mode="" style="width: 110rpx;height: 110rpx;border-radius: 50rpx;"/>
   <view class="list2">
     <view class="name">
-      {{item.nickname}}
+      {{item.nickname==null?'---':item.nickname}}
     </view>
     <view class="list3">
-      <text class="sitem">{{item.address}}</text><text class="phone">{{item.tel}}</text>
+      <text class="sitem">{{item.ipLocation==null?'---':item.ipLocation}}</text><text class="phone">{{item.tel}}</text>
     </view>
     <view class="list3_1">
       <text class="sitem">最近访问:</text><text class="phone1">{{item.lastLoginTime}}</text>
@@ -79,9 +79,15 @@
     联系客户
   </view>
   </view>
+  <view wx:if="{{types==2}}" class="more">
+    没有更多数据了
 </view>
-<view class="blank"> 
+<view wx:if="{{types==1&&toLoad}}" class="more">
+    努力加载中....
+</view> 
 </view>
+<!-- <view class="blank"> 
+</view> -->
 <!-- <view class="cu-bar tabbar bg-white">
   <block wx:for="{{list}}" wx:key="index">
     <view class="text-active {{item.isSpecial?'adAction':''}}" bindtap="nav" data-path="{{item.pagePath}}" data-index="{{index}}" style="color:{{selected === index ? selectedColor : color}}">

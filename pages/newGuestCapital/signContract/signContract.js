@@ -7,6 +7,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    toLoad:false,
     checkinStatus:'',
     dateType:'',
     keyword:'',
@@ -164,10 +165,13 @@ Page({
        })
    },
    getList(){
-    wx.showLoading({
-      title: '加载中',
-      })
+    // wx.showLoading({
+    //   title: '加载中',
+    //   })
     let left=this
+     left.setData({
+              toLoad:true
+            })
     let data={
       pageSize:left.data.pageSize,
       pageNum:left.data.pageNum,
@@ -213,9 +217,10 @@ Page({
         }
             left.setData({
               myPageList:dtnow.concat(data),
-        types:types
+        types:types,
+        toLoad:false,
             })
-            wx.hideLoading()
+            // wx.hideLoading()
           }else{
             wx.showToast({
               title:  res.data.msg,

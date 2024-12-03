@@ -121,27 +121,37 @@
 		 </view>
 		 </view>
 		 <view class="tablists" wx:if="{{tagGroupShow}}">
-			<view class="tab" wx:for="{{tagGroup}}" wx:key="index" wx:if="{{index<=7}}">
-				{{item.tagName}}{{item.num}}
-			 </view>
-			 <view class="unfold" bindtap="unfold" wx:if="{{tagGroup.length>7}}">
-				 <view class="unfoldTitle">
-					 展开
-				 </view>
-					 <image src="http://cdn.xiaodingdang1.com/2024/10/21/6156c9b133f240b8b3fc708dc0c88bac.png" mode="" style="width: 28rpx;height: 16rpx;margin-left: 10rpx;"/>
+			<view class="tab" wx:for="{{tagGroup}}" wx:key="index" wx:if="{{index<=6}}" bindtap="tabDetails" data-id="{{item.customerTagId}}">
+				<view class="tabName">
+					{{item.tagName}}
+				</view>
+				<view class="tabNum">
+					{{item.num}}
+				</view>
 			 </view>
 		 </view>
 		 <view class="tablists" wx:if="{{!tagGroupShow}}">
-			<view class="tab" wx:for="{{tagGroup}}" wx:key="index">
-				{{item.tagName}}{{item.num}}
-			 </view>
-			 <view class="unfold" bindtap="unfold1">
-				 <view class="unfoldTitle">
-					 收起
-				 </view>
-					 <image src="http://cdn.xiaodingdang1.com/2024/10/21/cdef5f46a5fb4f9795b028ca2b057949.png" mode="" style="width: 28rpx;height: 16rpx;margin-left: 10rpx;"/>
+			<view class="tab" wx:for="{{tagGroup}}" wx:key="index" bindtap="tabDetails" data-id="{{item.customerTagId}}">
+				<view class="tabName">
+					{{item.tagName}}
+				</view>
+				<view class="tabNum">
+					{{item.num}}
+				</view>
 			 </view>
 		 </view>
+		 <view class="unfold" bindtap="unfold1" wx:if="{{!tagGroupShow}}">
+			<view class="unfoldTitle">
+				收起
+			</view>
+				<image src="http://cdn.xiaodingdang1.com/2024/12/03/b94f8b177cce44299a0262e09f3cc192.png" mode="" style="width: 28rpx;height: 16rpx;margin-left: 10rpx;"/>
+		</view>
+		 <view class="unfold" bindtap="unfold" wx:if="{{tagGroup.length>6}}">
+			<view class="unfoldTitle">
+				查看更多
+			</view>
+				<image src="http://cdn.xiaodingdang1.com/2024/12/03/f71d3e1741124e74ad97630f5f6039e1.png" mode="" style="width: 28rpx;height: 16rpx;margin-left: 10rpx;"/>
+		</view>
 	 </view>
 		 <view class="inform">
 			<view class="inform2">
@@ -348,6 +358,13 @@
 					</view>
 				</view>
 			</view>
+			<view wx:if="{{types==2}}" class="more">
+				没有更多数据了
+		</view>
+		<view wx:if="{{types==1&&toLoad}}" class="more">
+				努力加载中....
+		</view> 
+
 		</view>
 	</view>
 </view>

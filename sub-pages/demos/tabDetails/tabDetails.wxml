@@ -1,13 +1,13 @@
 <view class="main">
 	<view class="intentionalitys">
-		<view class="{{index==tabIndex?'activeIntentionality':'intentionality'}}" wx:for="{{intentionalityList}}" wx:key="index" bindtap="tab" data-index="{{index}}">
+		<view class="{{item.check?'activeIntentionality':'intentionality'}}" wx:for="{{tagGroup}}" wx:key="index" bindtap="tab" data-index="{{index}}">
 			<view class="{{index==tabIndex?'activeIntentionality1':'intentionality1'}}">
-				{{item.name}}
+				{{item.tagName}}
 			</view>
 		</view>
-		<view class="unfold">
+		<!-- <view class="unfold">
 			展开
-		</view>
+		</view> -->
 	</view>
 	<view class="IntentionAnalysis">
 		<image src="http://cdn.xiaodingdang1.com/2024/10/09/2c973bbaaf7b4eb6a2fd24da41b3e1d6.png" mode="" style="width: 160rpx;height: 52rpx;"/>
