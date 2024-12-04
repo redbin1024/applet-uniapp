@@ -422,7 +422,8 @@ initChart() {
           },
           data:this.data.dispatched,
           itemStyle:{
-            color:'#3F6FFF'
+            color:'#3F6FFF',
+            barBorderRadius:[2,2,2,2] ,
           }
         },
         {
@@ -435,7 +436,8 @@ initChart() {
           },
           data:this.data.arrived,
           itemStyle:{
-            color:'#FF6C11'
+            color:'#F76A75',
+            barBorderRadius:[2,2,2,2] ,
           }
         },
         {
@@ -448,7 +450,8 @@ initChart() {
           },
           data: this.data.completed,
           itemStyle:{
-            color:'#0BBD71'
+            color:'#1CBF87',
+            barBorderRadius:[2,2,2,2] ,
           }
         }
       ]
@@ -517,7 +520,8 @@ initChart() {
           },
           data:this.data.dispatcheds,
           itemStyle:{
-            color:'#3F6FFF'
+            color:'#3F6FFF',
+            barBorderRadius:[2,2,2,2] ,
           }
         },
         {
@@ -530,7 +534,8 @@ initChart() {
           },
           data:this.data.arriveds,
           itemStyle:{
-            color:'#FF6C11'
+            color:'#F76A75',
+            barBorderRadius:[2,2,2,2] ,
           }
         },
         {
@@ -543,7 +548,8 @@ initChart() {
           },
           data: this.data.completeds,
           itemStyle:{
-            color:'#0BBD71'
+            color:'#1CBF87',
+            barBorderRadius:[2,2,2,2] ,
           }
         },
       ]
@@ -611,8 +617,13 @@ initChart() {
     }
     if(left.data.month1!=-2&&left.data.month1!=-1&&left.data.month1!=-3){
       data.queryPeriod=1
-      data.month=left.data.month1
-      data.year=left.data.year1
+      if(left.data.month1==1){
+        data.month=left.data.month1-1
+        data.year=left.data.year1-1
+      }else{
+        data.month=left.data.month1-1
+        data.year=left.data.year1
+      }
     }
       // if(left.data.followerId){
       //  data.followerId=left.data.followerId
@@ -689,8 +700,13 @@ initChart() {
     }
     if(left.data.month1!=-2&&left.data.month1!=-1&&left.data.month1!=-3){
       data.queryPeriod=1
-      data.month=left.data.month1
-      data.year=left.data.year1
+      if(left.data.month1==1){
+        data.month=left.data.month1-1
+        data.year=left.data.year1-1
+      }else{
+        data.month=left.data.month1-1
+        data.year=left.data.year1
+      }
     }
       // if(left.data.followerId){
       //  data.followerId=left.data.followerId
@@ -867,8 +883,13 @@ initChart() {
     }
     if(left.data.month!=-2&&left.data.month!=-1){
       data.queryPeriod=1
-      data.month=left.data.month
-      data.year=left.data.year
+      if(left.data.month==1){
+        data.month=left.data.month-1
+        data.year=left.data.year-1
+      }else{
+        data.month=left.data.month-1
+        data.year=left.data.year
+      }
     }
       // if(left.data.followerId){
       //  data.followerId=left.data.followerId
@@ -984,8 +1005,13 @@ initChart() {
     }
     if(left.data.month!=-2&&left.data.month!=-1){
       data.queryPeriod=1
-      data.month=left.data.month
-      data.year=left.data.year
+      if(left.data.month==1){
+        data.month=left.data.month-1
+        data.year=left.data.year-1
+      }else{
+        data.month=left.data.month-1
+        data.year=left.data.year
+      }
     }
       // if(left.data.followerId){
       //  data.followerId=left.data.followerId
@@ -1034,8 +1060,13 @@ initChart() {
     }
     if(left.data.month!=-2&&left.data.month!=-1){
       data.queryPeriod=1
-      data.month=left.data.month
-      data.year=left.data.year
+      if(left.data.month==1){
+        data.month=left.data.month-1
+        data.year=left.data.year-1
+      }else{
+        data.month=left.data.month-1
+        data.year=left.data.year
+      }
     }
       // if(left.data.followerId){
       //  data.followerId=left.data.followerId

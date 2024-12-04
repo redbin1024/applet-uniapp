@@ -487,18 +487,36 @@ trajectoryTop(){//客户轨迹分析-头部信息
             },
             })
         },
-       next(){
-        wx.navigateToMiniProgram({
-          appId: 'wx1df89e340decbc7a',  //appid
-          path: '/pages/index/index',//path
-          extraData: {  //参数
-            foo: 'bar'
-          },
-          envVersion: 'develop', //开发版develop 开发版 trial   体验版 release 正式版 
-          success(res) {
-            console.log('成功')
-            // 打开成功
-          }
-        })
+       next(e){
+         let postType=e.currentTarget.dataset.type
+         let postId=e.currentTarget.dataset.id
+         if(postType==1){
+           //动态
+           wx.navigateToMiniProgram({
+            appId: 'wx1df89e340decbc7a',  //appid
+            path: '/pageA/pageB/home/sending?postId='+postId+'&userId='+this.data.userId,//path
+            extraData: {  //参数
+            },
+            envVersion: 'trial', //开发版develop 开发版 trial   体验版 release 正式版 
+            success(res) {
+              console.log('成功')
+              // 打开成功
+            }
+          })
+         }else if(postType==2){
+           //社区
+           wx.navigateToMiniProgram({
+            appId: 'wx1df89e340decbc7a',  //appid
+            path: '/pageA/pageB/community/topicdetail/commentdetail?postId='+postId,//path
+            extraData: {  //参数
+            },
+            envVersion: 'trial', //开发版develop 开发版 trial   体验版 release 正式版 
+            success(res) {
+              console.log('成功')
+              // 打开成功
+            }
+          })
+         }
+       
        } 
 })

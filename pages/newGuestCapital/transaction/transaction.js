@@ -29,7 +29,8 @@ Page({
       },
     ],
     followerId:'',
-    source:''
+    source:'',
+    toLoad:false
   },
 
   /**
@@ -132,9 +133,9 @@ Page({
     var  contractSignDate=year+'-'+mont+'-'+day
     let newMonth=left.data.newMonth-1
     let newMonths=left.data.year +'-'+ newMonth
-    wx.showLoading({
-      title: '加载中',
-      })
+left.setData({
+  toLoad:true
+})
     let data={
       pageSize:left.data.pageSize,
       pageNum:left.data.pageNum,
@@ -155,7 +156,7 @@ Page({
             data.monthDate= monthDate;
           }
           if (left.data.newMonth != -1&& left.data.newMonth != -3&& left.data.newMonth != -2) {
-              data.newMonth =newMonths
+              data.monthDate=newMonths
           }
     axios.get(api.contractPage,data).then(res => {
       if(res.data.code==200){
@@ -169,9 +170,9 @@ Page({
         }
             left.setData({
               myPageList:dtnow.concat(data),
-        types:types
+        types:types,
+        toLoad:false
             })
-            wx.hideLoading()
           }else{
             wx.showToast({
               title:  res.data.msg,

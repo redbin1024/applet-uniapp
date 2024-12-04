@@ -149,6 +149,7 @@ Page({
         let type= e.currentTarget.dataset.type
           this.setData({
             //拿到当前索引并动态改变
+            hasData:false,
             currentIndex:index,
             pageNum:1,
             myPageList:[],

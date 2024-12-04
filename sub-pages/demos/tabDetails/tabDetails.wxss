@@ -13,24 +13,55 @@
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	margin-top: 20rpx;
+	width: 100%;
 }
 .intentionality{
-	border-radius: 20rpx;
-	background: #ffffff;
-	padding: 0rpx 20rpx;
-	height: 64rpx;
-	line-height: 64rpx;
-	margin-right: 10rpx;
+	background-color: #ffffff;
+	height: 110rpx;
+  width: calc((100% - 40rpx) / 3);
+  margin-right: 20rpx;
+	margin-top: 20rpx;
+	border-radius: 12rpx;
+	text-align: center;
 }
 .activeIntentionality{
 	background: #E4EBFF;
-	border:solid #3F6FFF 2rpx;
-	border-radius: 20rpx;
-	padding: 0rpx 20rpx;
-	height: 64rpx;
-	line-height: 64rpx;
-	margin-right: 10rpx;
+  height: 110rpx;
+  width: calc((100% - 40rpx) / 3);
+  margin-right: 20rpx;
+	margin-top: 20rpx;
+	border-radius: 12rpx;
+	text-align: center;
+}
+.tabName{
+	color: #777777;
+	font-size: 28rpx;
+	height: 55rpx;
+	line-height: 55rpx;
+}
+.tabNum{
+	color: #3F6FFF;
+	font-size: 38rpx;
+	font-weight: bold;
+}
+.intentionality:nth-child(3n) {
+  margin-right: 0;
+}
+.activeIntentionality:nth-child(3n) {
+  margin-right: 0;
+}
+.unfold{
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 68rpx;
+	margin-top: 20rpx;
+	width: 100%;
+	background: #F7F7F7;
+}
+.unfoldTitle{
+	color: #777777;
+	font-size: 28rpx;
 }
 .intentionality1{
 	color: #333333;
@@ -251,3 +282,79 @@
 	font-size: 24rpx;
 	color: #ffffff;
 }
+.more{
+	text-align: center;
+	font-size: 24rpx;
+	color: #aaaaaa;
+	height: 80rpx;
+	line-height:80rpx;
+	}
+
+	.popUps {
+		position: fixed;
+		top: 0;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		background-color: rgba(0, 0, 0, 0.2);
+		z-index: 99;
+	}
+	
+	.popUp2 {
+		width: 80%;
+		height: 730rpx;
+		border-radius: 60rpx;
+		background: #FFFFFF;
+		position: absolute;
+		z-index: 100;
+		top: 20%;
+		left: 10%;
+	}
+	
+	.popImg {
+		text-align: right;
+		margin-top: 40rpx;
+		margin-right: 40rpx;
+	}
+	
+	.popImg1 {
+		width: 40rpx;
+		height: 40rpx;
+		right: 48rpx;
+		top: 48rpx;
+	}
+	
+	.popTitle {
+		text-align: center;
+		color: #333333;
+		font-size: 34rpx;
+		font-weight: bold;
+		margin-top: 20rpx;
+		margin-bottom: 50rpx;
+	}
+	
+	.popTitle1 {
+		width: 460rpx;
+		height: 78rpx;
+		background: #E3EAFF;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		margin: 24rpx auto;
+		border-radius: 100rpx;
+	}
+	
+	.popTitle1_1 {
+		color: #333333;
+		font-size: 28rpx;
+		margin-left: 8rpx;
+	}
+	
+	.pop_btn {
+		background: #3F6FFF;
+		/* border-radius: 0rpx 0rpx 0rpx 0rpx; */
+		font-family: PingFang SC, PingFang SC;
+		font-weight: 500;
+		font-size: 34rpx;
+		
+	}

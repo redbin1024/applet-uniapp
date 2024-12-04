@@ -404,8 +404,10 @@ initChart() {
             type: 'shadow'
           },
           axisLabel: {
+            align: 'center', // 设置标签文字居中
             interval:0,//这个参数：0代表下面的所有文本都显示，1就是隔一个显示。。。
-            rotate:-15//数字可以根据自己需要的来写，负数是指往右倾斜，正数就是往左倾斜
+            rotate:-15,//数字可以根据自己需要的来写，负数是指往右倾斜，正数就是往左倾斜
+            margin: 10, // 调整标签与轴线之间的距离
         },
         }
       ],
@@ -431,7 +433,8 @@ initChart() {
           },
           data:this.data.dispatched,
           itemStyle:{
-            color:'#3F6FFF'
+            color:'#3F6FFF',
+            barBorderRadius:[2,2,2,2] ,
           }
         },
         {
@@ -444,7 +447,8 @@ initChart() {
           },
           data:this.data.arrived,
           itemStyle:{
-            color:'#FF6C11'
+            color:'#F76A75',
+            barBorderRadius:[2,2,2,2] ,
           }
         },
         {
@@ -457,7 +461,8 @@ initChart() {
           },
           data: this.data.completed,
           itemStyle:{
-            color:'#0BBD71'
+            color:'#1CBF87',
+            barBorderRadius:[2,2,2,2] ,
           }
         }
       ]
@@ -499,8 +504,10 @@ initChart() {
             type: 'shadow'
           },
           axisLabel: {
+            align: 'center', // 设置标签文字居中
             interval:0,//这个参数：0代表下面的所有文本都显示，1就是隔一个显示。。。
-            rotate:-15//数字可以根据自己需要的来写，负数是指往右倾斜，正数就是往左倾斜
+            rotate:-15,//数字可以根据自己需要的来写，负数是指往右倾斜，正数就是往左倾斜
+            margin: 10, // 调整标签与轴线之间的距离
         },
         }
       ],
@@ -526,7 +533,8 @@ initChart() {
           },
           data:this.data.dispatcheds,
           itemStyle:{
-            color:'#3F6FFF'
+            color:'#3F6FFF',
+            barBorderRadius:[2,2,2,2] ,
           }
         },
         {
@@ -539,7 +547,8 @@ initChart() {
           },
           data:this.data.arriveds,
           itemStyle:{
-            color:'#FF6C11'
+            color:'#F76A75',
+            barBorderRadius:[2,2,2,2] ,
           }
         },
         {
@@ -552,7 +561,8 @@ initChart() {
           },
           data: this.data.completeds,
           itemStyle:{
-            color:'#0BBD71'
+            color:'#1CBF87',
+            barBorderRadius:[2,2,2,2] ,
           }
         },
       ]
@@ -628,8 +638,13 @@ initChart() {
     }
     if(left.data.month1!=-2&&left.data.month1!=-1&&left.data.month1!=-3){
       data.queryPeriod=1
-      data.month=left.data.month1
-      data.year=left.data.year1
+      if(left.data.month1==1){
+        data.month=left.data.month1-1
+        data.year=left.data.year1-1
+      }else{
+        data.month=left.data.month1-1
+        data.year=left.data.year1
+      }
     }
       if(left.data.source){
        data.source=left.data.source
@@ -706,8 +721,13 @@ initChart() {
     }
     if(left.data.month1!=-2&&left.data.month1!=-1&&left.data.month1!=-3){
       data.queryPeriod=1
-      data.month=left.data.month1
-      data.year=left.data.year1
+      if(left.data.month1==1){
+        data.month=left.data.month1-1
+        data.year=left.data.year1-1
+      }else{
+        data.month=left.data.month1-1
+        data.year=left.data.year1
+      }
     }
       if(left.data.source){
        data.source=left.data.source
@@ -799,8 +819,10 @@ initChart() {
         type: 'category',
         data: this.data.packageName,
         axisLabel: {
+          align: 'center', // 设置标签文字居中
           interval:0,//这个参数：0代表下面的所有文本都显示，1就是隔一个显示。。。
-          rotate:-15//数字可以根据自己需要的来写，负数是指往右倾斜，正数就是往左倾斜
+          rotate:-15,//数字可以根据自己需要的来写，负数是指往右倾斜，正数就是往左倾斜
+          margin: 10, // 调整标签与轴线之间的距离
       },
       },
       yAxis: {
@@ -892,8 +914,13 @@ initChart() {
     }
     if(left.data.month!=-2&&left.data.month!=-1){
       data.queryPeriod=1
-      data.month=left.data.month
-      data.year=left.data.year
+      if(left.data.month==1){
+        data.month=left.data.month-1
+        data.year=left.data.year-1
+      }else{
+        data.month=left.data.month-1
+        data.year=left.data.year
+      }
     }
       if(left.data.source){
        data.source=left.data.source
@@ -941,8 +968,10 @@ initChart() {
         type: 'shadow'
       },
       axisLabel: {
+        align: 'center', // 设置标签文字居中
         interval:0,//这个参数：0代表下面的所有文本都显示，1就是隔一个显示。。。
-        rotate:-15//数字可以根据自己需要的来写，负数是指往右倾斜，正数就是往左倾斜
+        rotate:-15,//数字可以根据自己需要的来写，负数是指往右倾斜，正数就是往左倾斜
+        margin: 10, // 调整标签与轴线之间的距离
     },
     },
     yAxis: 
@@ -974,8 +1003,10 @@ initChart() {
         type: 'shadow'
       },
       axisLabel: {
+        align: 'center', // 设置标签文字居中
         interval:0,//这个参数：0代表下面的所有文本都显示，1就是隔一个显示。。。
-        rotate:-15//数字可以根据自己需要的来写，负数是指往右倾斜，正数就是往左倾斜
+        rotate:-15,//数字可以根据自己需要的来写，负数是指往右倾斜，正数就是往左倾斜
+        margin: 10, // 调整标签与轴线之间的距离
     },
     },
      yAxis: 
@@ -1009,8 +1040,13 @@ initChart() {
     }
     if(left.data.month!=-2&&left.data.month!=-1&&left.data.month!=-3){
       data.queryPeriod=1
-      data.month=left.data.month
-      data.year=left.data.year
+      if(left.data.month==1){
+        data.month=left.data.month-1
+        data.year=left.data.year-1
+      }else{
+        data.month=left.data.month-1
+        data.year=left.data.year
+      }
     }
       if(left.data.source){
        data.source=left.data.source
@@ -1059,8 +1095,13 @@ initChart() {
     }
     if(left.data.month!=-2&&left.data.month!=-1&&left.data.month!=-3){
       data.queryPeriod=1
-      data.month=left.data.month
-      data.year=left.data.year
+      if(left.data.month==1){
+        data.month=left.data.month-1
+        data.year=left.data.year-1
+      }else{
+        data.month=left.data.month-1
+        data.year=left.data.year
+      }
     }
       if(left.data.source){
        data.source=left.data.source

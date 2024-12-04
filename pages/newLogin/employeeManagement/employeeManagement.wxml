@@ -106,10 +106,10 @@
 		</view> -->
 				
 	</view>
-	<view class="black">
+	<view class="black" wx:if="{{currentIndex!=0}}">
 	</view>
-<view class="bootBtn">
-	<view  class="bootBtn1" bindtap="addEmployee" data-type="2"  wx:if="{{currentIndex!=0}}">
+<view class="bootBtn" wx:if="{{currentIndex!=0}}">
+	<view  class="bootBtn1" bindtap="addEmployee" data-type="2"  >
 		新增
 	</view>
 	<!-- <view wx:if="{{currentIndex==1}}" class="bootBtn1"  bindtap="openPopup" data-index="1" data-type="2">

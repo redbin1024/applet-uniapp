@@ -27,7 +27,7 @@ Page({
       //   name:'历史',
       // },
     ],
-    wzColor:"#ffffff",
+    wzColor:"#ffffff", 
     tagGroupShow:true,
     tagGroup:[],
     myStats:'',
@@ -817,7 +817,8 @@ wx.navigateTo({
             },
             data:this.data.dispatched,
             itemStyle:{
-              color:'#3F6FFF'
+              color:'#3F6FFF',
+              barBorderRadius:[2,2,2,2] ,
             }
           },
           {
@@ -830,7 +831,8 @@ wx.navigateTo({
             },
             data:this.data.arrived,
             itemStyle:{
-              color:'#F76A75'
+              color:'#F76A75',
+              barBorderRadius:[2,2,2,2] ,
             }
           },
           {
@@ -843,7 +845,8 @@ wx.navigateTo({
             },
             data: this.data.completed,
             itemStyle:{
-              color:'#1CBF87'
+              color:'#1CBF87',
+              barBorderRadius:[2,2,2,2] ,
             }
           },
           {
@@ -857,7 +860,7 @@ wx.navigateTo({
             },
             data:this.data.transactionAmount,
             itemStyle:{
-              color:'#3F6FFF'
+              color:'#3F6FFF',
             }
           }
         ]
@@ -937,7 +940,8 @@ wx.navigateTo({
             },
             data:this.data.dispatcheds,
             itemStyle:{
-              color:'#3F6FFF'
+              color:'#3F6FFF',
+              barBorderRadius:[2,2,2,2] ,
             }
           },
           {
@@ -950,7 +954,8 @@ wx.navigateTo({
             },
             data:this.data.arriveds,
             itemStyle:{
-              color:'#F76A75'
+              color:'#F76A75',
+              barBorderRadius:[2,2,2,2] ,
             }
           },
           {
@@ -963,7 +968,8 @@ wx.navigateTo({
             },
             data: this.data.completeds,
             itemStyle:{
-              color:'#1CBF87'
+              color:'#1CBF87',
+              barBorderRadius:[2,2,2,2] ,
             }
           },
           {

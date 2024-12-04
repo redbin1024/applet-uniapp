@@ -7,7 +7,8 @@ Page({
    * 页面的初始数据
    */
   data: {
-    contractDetail:''
+    contractDetail:'',
+    showBtn:false
   },
 
   /**
@@ -81,7 +82,8 @@ Page({
     axios.get(api.contractDetail,data).then(res => {
       if(res.data.code==200){
               left.setData({
-                contractDetail:res.data.data
+                contractDetail:res.data.data,
+                showBtn:res.data.data.actualPaymentType!=3
               })
             wx.hideLoading()
           }else{

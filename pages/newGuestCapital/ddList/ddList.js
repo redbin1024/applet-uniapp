@@ -30,7 +30,8 @@ Page({
     },
   ],
   source:'',
-  followerId:''
+  followerId:'',
+  toLoad:false
   },
 
   /**
@@ -101,10 +102,11 @@ Page({
 
   },
   getList(){
-    wx.showLoading({
-      title: '加载中',
-      })
+
     let left=this
+    left.setData({
+      toLoad:true
+    })
     let data={
       pageSize:left.data.pageSize,
       pageNum:left.data.pageNum,
@@ -160,9 +162,9 @@ Page({
          });
             left.setData({
               myPageList:dtnow.concat(data),
-        types:types
+        types:types,
+        toLoad:false
             })
-            wx.hideLoading()
           }else{
             wx.showToast({
               title:  res.data.msg,

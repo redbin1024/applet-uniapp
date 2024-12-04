@@ -3018,6 +3018,41 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "sub-pages/demos/guestCapital/guestCapital",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "sub-pages/demos/tabDetails/tabDetails",
+          "query": "customerTagId=1849027528736378881&tagGroup=[{\"customerTagId\":\"1849026984282165250\",\"tagName\":\"备孕期\",\"num\":1},{\"customerTagId\":\"1849026912077221889\",\"tagName\":\"觉得贵\",\"num\":1},{\"customerTagId\":\"1849027528736378881\",\"tagName\":\"需要商量\",\"num\":1},{\"customerTagId\":\"1849027338147205122\",\"tagName\":\"没时间到店\",\"num\":1}]",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newLogin/employeeManagement/employeeManagement",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "sub-pages/demos/channelAnalysis/channelAnalysis",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "sub-pages/demos/dataMessageS/dataMessage",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

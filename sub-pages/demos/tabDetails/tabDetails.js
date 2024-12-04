@@ -7,57 +7,28 @@ Page({
    * 页面的初始数据
    */
   data: {
-    intentionalityList:[
-      {
-        name:'高意向',
-      },
-      {
-        name:'中意向',
-      },
-      {
-        name:'低意向',
-      },
-      {
-        name:'高意向',
-      },
-      {
-        name:'中意向',
-      },
-      {
-        name:'低意向',
-      },
-      {
-        name:'高意向',
-      },
-      {
-        name:'中意向',
-      },
-      {
-        name:'低意向',
-      }
-    ],
+    signinShow:false,
+    toLoad:false,
+    intentionalityList:[],
     tabIndex:0,
     pageSize:10,
     pageNum:1,
     types:'',
     myPageList:[],
-    tagGroup:[]
+    tagGroup:[],
+    customerTagId:'',
+    tagGroupShow:true,
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    this.getList(options.tagGroup)
+    this.getList(options.customerTagId)
     let tagGroup=JSON.parse(options.tagGroup)
-    tagGroup.forEach(item=>{
-      item.check=false
-      if(item.tagGroup==options.tagGroup){
-        item.check=true
-      }
-    })
     this.setData({
-      tagGroup:tagGroup
+      tagGroup:tagGroup,
+      customerTagId:options.customerTagId
     })
   },
 
@@ -115,16 +86,20 @@ Page({
 
   },
   tab(e){
-    let index=e.currentTarget.dataset.index
+    let customerTagId=e.currentTarget.dataset.id
     this.setData({
-      tabIndex:index
+      customerTagId:customerTagId
     })
+    this.getList(customerTagId)
   },
   getList(id){
-    wx.showLoading({
-      title: '加载中',
-      })
+    // wx.showLoading({
+    //   title: '加载中',
+    //   })
     let left=this
+    left.setData({
+      toLoad:true
+    })
     let data={
       pageSize:left.data.pageSize,
       pageNum:left.data.pageNum,
@@ -140,7 +115,7 @@ Page({
     //   data.intentLeve=left.data.intentLeve
 
     //  }
-    axios.get(api.contractPage,data).then(res => {
+    axios.get(api.allPage,data).then(res => {
       if(res.data.code==200){
         let data=res.data.rows
         let types =data.length == 10 ? 1 : 2;
@@ -155,9 +130,10 @@ Page({
          });
             left.setData({
               myPageList:dtnow.concat(data),
-        types:types
+        types:types,
+        toLoad:false
             })
-            wx.hideLoading()
+            // wx.hideLoading()
           }else{
             wx.showToast({
               title:  res.data.msg,
@@ -165,6 +141,74 @@ Page({
               duration: 2000//持续的时间
             })
           }
+    })
+  },
+  popUpShow(e){//查看客户备注
+    const customerId = e.currentTarget.dataset.customerid
+    wx.navigateTo({
+      url: '/pages/newGuestCapital/clientDetails/clientDetails?customerId='+customerId,
+    })
+  },
+  solution(){
+    //解决方案
+    this.setData({
+      signinShow:!this.data.signinShow
+    })
+  },
+  systemScheme(e) {
+    //系统方案
+    let type = e.currentTarget.dataset.type;
+    if (type == 1) {
+      let listData = this.data.labelList[this.data.listIndex].solution;
+      wx.navigateTo({
+        url:
+          "/pages/newTailAfter/systemScheme/systemScheme?listData=" +
+          JSON.stringify(listData),
+      });
+    }
+    if (type == 2) {
+      let listData = this.data.labelList[this.data.listIndex].expertList;
+      console.log(listData, "list2");
+      if (listData.length >= 1) {
+        wx.navigateTo({
+          url:
+            "/pages/newTailAfter/expertConsultation/expertConsultation?listData=" +
+            JSON.stringify(listData),
+        });
+      } else {
+        wx.showToast({
+          title: `暂无数据`,
+          icon: "none",
+          duration: 2000,
+        });
+      }
+    }
+    if (type == 3) {
+      let listData = this.data.labelList[this.data.listIndex].professionalList;
+      console.log(listData, "list3");
+      if (listData.length >= 1) {
+        wx.navigateTo({
+          url:
+            "/pages/newTailAfter/professionalSpeech/professionalSpeech?listData=" +
+            JSON.stringify(listData),
+        });
+      } else {
+        wx.showToast({
+          title: `暂无数据`,
+          icon: "none",
+          duration: 2000,
+        });
+      }
+    }
+  },
+  unfold1(){
+    this.setData({
+      tagGroupShow:!this.data.tagGroupShow
+    })
+  },
+  unfold(){
+    this.setData({
+      tagGroupShow:!this.data.tagGroupShow
     })
   },
 })

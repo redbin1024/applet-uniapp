@@ -132,6 +132,6 @@
 	<view class="blank">
 	</view>
 </view>
-<view class="btn" bindtap="cancel" data-id="{{contractDetail.id}}" wx:if="{{contractDetail.actualPaymentType!=3}}">
+<view class="btn" bindtap="cancel" data-id="{{contractDetail.id}}" wx:if="{{showBtn}}">
 	取消订单
 </view>
