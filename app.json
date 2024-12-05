@@ -203,7 +203,8 @@
     "pages/tagConfiguration/tagList/tagList",
     "pages/clientele/list/list",
     "pages/newGuestCapital/newRoom/room",
-    "pages/roomCS/cs"
+    "pages/roomCS/cs",
+    "pages/newGuestCapital/newOrderDetil/orderDetil"
   ],
   "subPackages": [
     {

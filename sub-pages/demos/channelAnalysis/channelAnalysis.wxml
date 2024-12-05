@@ -154,12 +154,12 @@
 		 <view class="title">
 			套餐统计
 		 </view>
-		 <view class="inform2_1">
-			 <!-- <view class="inform2_2">
+		 <!-- <view class="inform2_1">
+			 <view class="inform2_2">
 				 本月
 			 </view>
-			 <image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/> -->
-		 </view>
+			 <image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
+		 </view> -->
 		</view>
 	 <view class="container">
 		 <ec-canvas id="mychart-dom-bars3" canvas-id="mychart-bar" ec="{{ tc }}"></ec-canvas>
@@ -195,7 +195,7 @@
 		 <view class="inform2_2">
 			<picker bindchange="bindPickerChange" mode="selector" mode:value="{{indexSel}}" range="{{cloeList}}" range-key="name" data-type="3">
 				<view class="picker">
-				{{choicename}}
+				{{choicename2}}
 				</view>
 			</picker>
 		 </view>
@@ -220,7 +220,7 @@
 		 <view class="inform2_2">
 			<picker bindchange="bindPickerChange" mode="selector" mode:value="{{indexSel}}" range="{{cloeList}}" range-key="name" data-type="4">
 				<view class="picker">
-				{{choicename}}
+				{{choicename3}}
 				</view>
 			</picker>
 		 </view>

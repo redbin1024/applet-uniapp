@@ -516,7 +516,34 @@ trajectoryTop(){//客户轨迹分析-头部信息
               // 打开成功
             }
           })
-         }
+         }else if(postType==3){
+          //社区
+          wx.navigateToMiniProgram({
+           appId: 'wx1df89e340decbc7a',  //appid
+           path: '/pageA/pageB/home/sending?postId='+postId+'&userId='+this.data.userId,//path
+           extraData: {  //参数
+           },
+           envVersion: 'trial', //开发版develop 开发版 trial   体验版 release 正式版 
+           success(res) {
+             console.log('成功')
+             // 打开成功
+           }
+         })
+        }
+        else if(postType==4){
+          //社区
+          wx.navigateToMiniProgram({
+           appId: 'wx1df89e340decbc7a',  //appid
+           path: '/pageA/pageB/home/sending?postId='+postId+'&userId='+this.data.userId,//path
+           extraData: {  //参数
+           },
+           envVersion: 'trial', //开发版develop 开发版 trial   体验版 release 正式版 
+           success(res) {
+             console.log('成功')
+             // 打开成功
+           }
+         })
+        }
        
        } 
 })

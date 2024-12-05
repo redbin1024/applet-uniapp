@@ -136,7 +136,7 @@ Page({
           if (left.data.newMonth != -2 && left.data.newMonth != -1&& left.data.newMonth != -3) {
             data.queryPeriod = 1;
             if(left.data.year==1){
-              data.month = left.data.newMonth-1;
+              data.month = 12;
             data.year=left.data.year-1
             }else{
               data.month = left.data.newMonth-1;

@@ -114,7 +114,7 @@ Page({
       },
     ],
     intentLeve: 0,
-    pageSize: 50,
+    pageSize: 10,
     pageNum: 1,
     orderByType: 1, // 1=时间降序；2=时间升序；
     choiceIndex: -3,
@@ -421,7 +421,7 @@ Page({
     axios.get(api.myPage, data).then((res) => {
       if (res.data.code == 200) {
         let data = res.data.rows;
-        let types = data.length == 50 ? 1 : 2;
+        let types = data.length == 10 ? 1 : 2;
         let dtnow;
         if (_this.data.pageNum == 1) {
           dtnow = [];
@@ -555,8 +555,8 @@ Page({
       }
       if (left.data.newMonth != -2 && left.data.newMonth != -1&& left.data.newMonth != -3) {
         data.queryPeriod = 1;
-        if(left.data.year==1){
-          data.month = left.data.newMonth-1;
+        if(left.data.newMonth==1){
+          data.month = 12;
         data.year=left.data.year-1
         }else{
           data.month = left.data.newMonth-1;

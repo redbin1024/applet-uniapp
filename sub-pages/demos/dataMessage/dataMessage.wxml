@@ -196,7 +196,7 @@
 		 <view class="inform2_2">
 			<picker bindchange="bindPickerChange" mode="selector" mode:value="{{indexSel}}" range="{{cloeList}}" range-key="name" data-type="3">
 				<view class="picker">
-				{{choicename}}
+				{{choicename2}}
 				</view>
 			</picker>
 		 </view>
@@ -221,7 +221,7 @@
 		 <view class="inform2_2">
 			<picker bindchange="bindPickerChange" mode="selector" mode:value="{{indexSel}}" range="{{cloeList}}" range-key="name" data-type="4">
 				<view class="picker">
-				{{choicename}}
+				{{choicename3}}
 				</view>
 			</picker>
 		 </view>

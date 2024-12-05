@@ -1,0 +1,160 @@
+<view class="main">
+	<view class="list">
+		<view>
+			姓名
+		</view>
+		<view>
+			{{orderDetailList.name?orderDetailList.name:'--'}}
+		</view>
+	</view>
+	<view class="fgx"></view>
+	<view class="list">
+		<view>
+			联系方式
+		</view>
+		<view>
+			{{orderDetailList.tel?orderDetailList.tel:'--'}}
+		</view>
+	</view>
+	<view class="fgx"></view>
+	<view class="list">
+		<view>
+			线索来源
+		</view>
+		<view>
+			{{orderDetailList.source?orderDetailList.source:'--'}}
+		</view>
+	</view>
+	<view class="fgx"></view>
+	<view class="list">
+		<view>
+			是否到店
+		</view>
+		<view>
+			{{orderDetailList.isToStore?'是':'否'}}
+		</view>
+	</view>
+	<view class="fgx"></view>
+	<view class="list">
+		<view>
+			已购套餐
+		</view>
+		<view>
+			{{orderDetailList.mealName?orderDetailList.mealName:''}}
+		</view>
+	</view>
+	<view class="fgx"></view>
+	<view class="list">
+		<view>
+			套餐价格
+		</view>
+		<view>
+			{{orderDetailList.mealAmount?orderDetailList.mealAmount:''}}
+		</view>
+	</view>
+	<view class="fgx"></view>
+	<view class="list">
+		<view>
+			收款方式
+		</view>
+		<view>
+			{{orderDetailList.actualPaymentType==0?'交定金':'交合同金'}}
+		</view>
+	</view>
+	<view class="fgx"></view>
+	<view class="list">
+		<view>
+			实收
+		</view>
+		<view>
+			{{orderDetailList.paymentAmount?orderDetailList.paymentAmount:'--'}}
+		</view>
+	</view>
+	<view class="fgx"></view>
+	<view class="list">
+		<view>
+			未收
+		</view>
+		<view>
+			{{orderDetailList.unpaidAmount?orderDetailList.unpaidAmount:'--'}}
+		</view>
+	</view>
+	<view class="fgx"></view>
+
+	<view class="list">
+		<view>
+			其他收费
+		</view>
+		<view>
+			{{orderDetailList.otherAmount?orderDetailList.otherAmount:'--'}}
+		</view>
+	</view>
+	<view class="fgx"></view>
+	<view class="list">
+		<view>
+			入住房号
+		</view>
+		<view>
+			{{orderDetailList.roomNumber?orderDetailList.roomNumber:'--'}}
+		</view>
+	</view>
+	<view class="fgx"></view>
+	<view class="list">
+		<view>
+			服务开始时间
+		</view>
+		<view>
+			{{orderDetailList.serviceStartDate?orderDetailList.serviceStartDate:'--'}}
+		</view>
+	</view>
+	<view class="fgx"></view>
+	<view class="list">
+		<view>
+			服务结束时间
+		</view>
+		<view>
+			{{orderDetailList.serviceEndDate?orderDetailList.serviceEndDate:'--'}}
+		</view>
+	</view>
+	<view class="fgx"></view>
+	<view class="list">
+		<view>
+			签约时间
+		</view>
+		<view>
+			{{orderDetailList.contractSignDate?orderDetailList.contractSignDate:'--'}}
+		</view>
+	</view>
+	<view class="fgx"></view>
+	<view class="list">
+		<view>
+			宝妈生日
+		</view>
+		<view>
+			{{orderDetailList.momBirthday?orderDetailList.momBirthday:'--'}}
+		</view>
+	</view>
+	<view class="fgx"></view>
+	<view class="list">
+		<view>
+			预产期
+		</view>
+		<view>
+			{{orderDetailList.dueDate?orderDetailList.dueDate:'--'}}
+		</view>
+	</view>
+	<view class="fgx"></view>
+	<view>
+		<view class="title">
+			签约备注
+		</view>
+		<view>
+			<textarea value="{{orderDetailList.contractNotes}}" disabled class="textarea"/>
+		</view>
+	</view>
+</view>
+<view class="black">
+</view>
+<view class="btn-area">
+	<button class="btn_class" bindtap="next">修改</button>
+</view>

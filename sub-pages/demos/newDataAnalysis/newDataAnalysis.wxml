@@ -50,7 +50,7 @@
 							 {{item.lastTime}}
 							</view>
 							<view class="contrent2Detile_3">
-							 访问了{{item.title}} 浏览{{item.durationStr}}
+							 访问了{{item.title}} 浏览{{item.durationStrMinute}}
 							</view>
 						</view>
 					</view>
@@ -107,7 +107,7 @@
 							{{item.title}}
 						</view>
 						<view class="analyse1_2">
-							{{item.durationStr}}
+							{{item.durationStrMinute}}
 						</view>
 					</view>
 					<!-- <view class="analyse1">

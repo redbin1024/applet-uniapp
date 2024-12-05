@@ -11,6 +11,8 @@ Page({
     indexSel:0,
     queryPeriod:0,
     choicename:'本月',
+    choicename2:'本月',
+    choicename3:'本月',
     month:'-1',
     year:'',
     choicename1:'本月',
@@ -622,7 +624,7 @@ initChart() {
     if(left.data.month1!=-2&&left.data.month1!=-1&&left.data.month1!=-3){
       data.queryPeriod=1
       if(left.data.month1==1){
-        data.month=left.data.month1-1
+        data.month=12
         data.year=left.data.year1-1
       }else{
         data.month=left.data.month1-1
@@ -682,10 +684,19 @@ initChart() {
     year:year
   })
    if(type==2){//2意向占比下拉查询
+    this.setData({
+      choicename:choicename,
+    })
     this.getCustomerStatsInterest()
   }else if(type==3){//渠道分析下拉查询
+    this.setData({
+      choicename2:choicename,
+    })
   this.getStoreDay()
   }else if(type==4){//4渠道对比下拉查询 
+    this.setData({
+      choicename3:choicename,
+    })
     this.getSourceDar()
   }
   },
@@ -705,7 +716,7 @@ initChart() {
     if(left.data.month1!=-2&&left.data.month1!=-1&&left.data.month1!=-3){
       data.queryPeriod=1
       if(left.data.month1==1){
-        data.month=left.data.month1-1
+        data.month=12
         data.year=left.data.year1-1
       }else{
         data.month=left.data.month1-1
@@ -890,7 +901,7 @@ initChart() {
     if(left.data.month!=-2&&left.data.month!=-1){
       data.queryPeriod=1
       if(left.data.month==1){
-        data.month=left.data.month-1
+        data.month=12
         data.year=left.data.year-1
       }else{
         data.month=left.data.month-1
@@ -1016,7 +1027,7 @@ initChart() {
     if(left.data.month!=-2&&left.data.month!=-1){
       data.queryPeriod=1
       if(left.data.month==1){
-        data.month=left.data.month-1
+        data.month=12
         data.year=left.data.year-1
       }else{
         data.month=left.data.month-1
@@ -1071,7 +1082,7 @@ initChart() {
     if(left.data.month!=-2&&left.data.month!=-1){
       data.queryPeriod=1
       if(left.data.month==1){
-        data.month=left.data.month-1
+        data.month=12
         data.year=left.data.year-1
       }else{
         data.month=left.data.month-1

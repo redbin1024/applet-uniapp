@@ -195,9 +195,9 @@ wx.getSystemInfo({
                 } else {
                 dtnow = left.data.userStatsList
                 }
-                // data.forEach(item=>{
-                //   item.lastLoginTime=item.lastLoginTime&&item.lastLoginTime!=null?item.lastLoginTime.slice(5):''
-                // })
+                dataList.forEach(item=>{
+                  item.lastLoginTime=item.lastLoginTime&&item.lastLoginTime!=null?item.lastLoginTime.slice(5):''
+                })
                     left.setData({
                       userStatsList:dtnow.concat(dataList),
                 types:types,

@@ -226,13 +226,8 @@ Page({
   room(e) {
     //信息
     let roomXX = e.currentTarget.dataset.item
-    // console.log(roomXX);
-    // this.setData({
-    //   popUpShow: !this.data.popUpShow,
-    //   roomXX:roomXX
-    // });
     wx.navigateTo({
-      url: '/pages/newGuestCapital/orderDetil/orderDetil?customerId=' + roomXX.customerId,
+      url: '/pages/newGuestCapital/newOrderDetil/orderDetil?customerId=' + roomXX.customerId,
     })
   },
   choice(e) {

@@ -254,7 +254,8 @@ Page({
     //时间查询
     let date=e.detail.value
     this.setData({
-      date:date
+      date:date,
+      pageNum:1
     })
     this.getList()
   },

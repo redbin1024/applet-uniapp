@@ -3053,6 +3053,34 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newGuestCapital/newRoom/room",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newGuestCapital/newOrderDetil/orderDetil",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newGuestCapital/newOrderDetil/orderDetil",
+          "query": "customerId=1853269785771556865",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newGuestCapital/newOrderDetil/orderDetil",
+          "query": "customerId=1853269785771556865",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }
