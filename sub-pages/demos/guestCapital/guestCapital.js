@@ -74,7 +74,7 @@ Page({
     userPage:[],
     timeCycle:'month',
     itemData:'',
-    pageSize:50,
+    pageSize:10,
     pageNum:1,
     types:'',
     myPageList:[],
@@ -355,7 +355,7 @@ data.timeCycle=left.data.timeCycle
         if(res.data.code==200){
           // wx.hideLoading()
           let data=res.data.rows
-          let types =data.length == 50 ? 1 : 2;
+          let types =data.length == 10 ? 1 : 2;
           let dtnow;
           if (left.data.pageNum == 1) {
           dtnow = []
@@ -365,11 +365,12 @@ data.timeCycle=left.data.timeCycle
            data.forEach(item => {
              item.check=false
            });
-              left.setData({
-                myPageList:dtnow.concat(data),
+              this.setData({
+          myPageList:dtnow.concat(data),
           types:types,
           toLoad:false
               })
+              console.log(this.data.myPageList);
             }else{
               wx.showToast({
                 title:  res.data.msg,

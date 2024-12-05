@@ -57,7 +57,7 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-  this.userStatsList()
+  this.getuserStatsList()
   this.setData({
     companyName:wx.getStorageSync('companyName')
   })
@@ -142,7 +142,7 @@ wx.getSystemInfo({
       this.setData({
         pageNum: this.data.pageNum + 1,
       })
-      this.userStatsList()
+      this.getuserStatsList()
       }
   },
 
@@ -176,7 +176,7 @@ wx.getSystemInfo({
       url: '/sub-pages/demos/newDataAnalysis/newDataAnalysis?userId='+userId+'&item='+JSON.stringify(item),
     })
   },
-  userStatsList(){//查询微信访问用户列表
+  getuserStatsList(){//查询微信访问用户列表
     let left=this
     left.setData({
       toLoad:true
@@ -187,22 +187,23 @@ wx.getSystemInfo({
     }
           axios.get(api.lastList,data).then(res => {
               if(res.data.code==200){
-                let data=res.data.rows
-                let types =data.length == 10 ? 1 : 2;
+                let dataList=res.data.rows
+                let types =dataList.length == 10 ? 1 : 2;
                 let dtnow;
                 if (left.data.pageNum == 1) {
                 dtnow = []
                 } else {
                 dtnow = left.data.userStatsList
                 }
-                data.forEach(item=>{
-                  item.lastLoginTime=item.lastLoginTime&&item.lastLoginTime!=null?item.lastLoginTime.slice(5):''
-                })
+                // data.forEach(item=>{
+                //   item.lastLoginTime=item.lastLoginTime&&item.lastLoginTime!=null?item.lastLoginTime.slice(5):''
+                // })
                     left.setData({
-                      userStatsList:dtnow.concat(data),
+                      userStatsList:dtnow.concat(dataList),
                 types:types,
                 toLoad:false
                     })
+                    console.log(left.data.userStatsList);
               }else{
                 wx.showToast({
                   title:  res.data.msg,

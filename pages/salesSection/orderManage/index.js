@@ -126,7 +126,15 @@ Page({
         pageNum:left.data.pageNum,
     };
     if(left.data.date){
-      param.contractSignDate=left.data.date+'-01'
+    let time=left.data.date.split('-')
+    if(time[1]==1){
+      console.log(time[0]);
+      param.monthDate=time[0]-1+'-'+12
+    }else{
+      let year=time[0]
+      let month=time[1]-1
+      param.monthDate=year+'-'+month
+    }
     }
     axios
       .get(api.contractPage, param)
