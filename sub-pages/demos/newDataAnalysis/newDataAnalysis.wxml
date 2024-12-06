@@ -40,7 +40,7 @@
 						访问详情
 					 </view>
 				 </view>
-				 <scroll-view id="contrent3Detile" scroll-y="true">
+				 <scroll-view id="contrent3Detile" scroll-y="true" 	show-scrollbar="false" enhanced="false" show-scrollbar="true">
 					 <view class="contrent3Detiles">
 					<view class="contrent2Detile" wx:for="{{trajectoryTop.FWXQ}}" wx:key="index">
 						<view class="black">

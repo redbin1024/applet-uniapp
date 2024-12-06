@@ -1,7 +1,9 @@
 .mian {
-	background: #F2F7FF;
+	background: url(http://cdn.xiaodingdang1.com/2024/12/06/8d90dd93760145ce8aec0551a47ea590.png) no-repeat;
+		background-size: cover;
+		background-position: center; /* 可选，确保背景图片居中 */
+		background-repeat: no-repeat; /* 可选，确保背景图片不重复 */
 	padding: 220rpx 0 68rpx 0;
-	height: 100vh;
 }
 
 .head {
@@ -61,9 +63,9 @@
 	height: 500rpx;
 	z-index: 999;
 }
-/* #contrent3Detiles{
-	height: 2000rpx;
-} */
+.contrent3Detiles{
+	height: 600rpx;
+}
 .contrent1Detile {
 	background: #FFFFFF;
 	border-radius: 20rpx;
@@ -94,7 +96,7 @@
 .black {
 	width: 100%;
 	height: 2rpx;
-	background: #cccccc;
+	background: #F2F7FF;
 }
 .contrent2Detile{
 	
