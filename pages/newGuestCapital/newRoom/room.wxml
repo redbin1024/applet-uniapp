@@ -1,5 +1,5 @@
-<view style="{{rool?'position: fixed;width: 100%;':''}}">
-	<scroll-view class="main" scroll-y style="height:{{windowHeight}}px">
+<view class="page-container">
+	<scroll-view class="vertical-scroll" scroll-y="true">
 		<view class="headTab">
 			<view wx:for="{{tabList}}" wx:key="index" bindtap="tab" data-index="{{index}}"
 				class="{{tabIndex==index?'tabActive':'tab'}}">
@@ -7,58 +7,7 @@
 			</view>
 		</view>
 		<view wx:if="{{tabIndex==1}}">
-			<!-- <view class="inquire">
-				<view class="inquire_1">
-					选择时间
-				</view>
-				<view class="inquire_2">
-					<picker mode="date" fields="month" value="{{date1}}" bindchange="bindDateChange" class="date1">
-						<view class="picker">
-							{{date1?date1:'请选择时间'}}
-						</view>
-					</picker>
-					<view class="date3">
-						--
-					</view>
-					<picker mode="date"  fields="month" value="{{date2}}" bindchange="bindDateChanges" class="date2">
-						<view class="picker">
-							{{date2?date2:'请选择时间'}}
-						</view>
-					</picker>
-				</view>
-				<view class="fgx">
-				</view>
-				<view class="inquire2">
-					<view class="inquire2_1" bindtap="choice">
-						<view class="inquire_1">
-							选择房型
-						</view>
-						<view class="inquire2_3">
-							<view class="inquire2_4">
-								{{typeName}}
-							</view>
-							<image src="http://cdn.xiaodingdang1.com/2024/09/03/3ea1cc29c09b42d8ad3c307b0804fc98.png"
-								mode="" style="width: 24rpx;height: 14rpx;" />
-						</view>
-					</view>
-					<view class="inquire2_2">
-					<view class="inquire_1">
-							全部
-					</view>
-					<view class="inquire2_3">
-						<view class="inquire2_4">
-							全部
-						</view>
-						<image src="http://cdn.xiaodingdang1.com/2024/09/03/3ea1cc29c09b42d8ad3c307b0804fc98.png" mode="" style="width: 24rpx;height: 14rpx;"/>
-					</view>
-				</view>
-				</view>
-				<view class="fgx">
-				</view>
-				<view class="inquireBtn" bindtap="inquire">
-					查询
-				</view>
-			</view> -->
+
 			<view class="inquires">
 				<view class="inquires1">
 					快速筛选
@@ -98,17 +47,10 @@
 									mode="" style="width: 11rpx;height: 22rpx;" />
 							</view>
 						</view>
-						<!-- <view class="inquires2_3">
-							<view class="inquire2_4">
-								{{typeName}}
-							</view>
-							<image src="http://cdn.xiaodingdang1.com/2024/09/03/3ea1cc29c09b42d8ad3c307b0804fc98.png"
-								mode="" style="width: 24rpx;height: 14rpx;" />
-						</view> -->
 					</view>
 				</view>
 			</view>
-			<view class="status1">
+			<view class="status1" style="margin-bottom: 20rpx;">
 				<view class="status">
 					<view class="status1_2">
 					</view>
@@ -125,96 +67,55 @@
 				</view>
 				<view class="status">
 					<view class="status1_4">
-
-
 					</view>
 					<view class="status2">
 						入住
 					</view>
 				</view>
 			</view>
-			<!-- <view class="housList">
-		<view class="hous"  wx:for="{{occupationRangeList}}" wx:key="index">
-			<view>
-				<view class="housType" >
-					房型
-				</view>
-			</view>
-			<view class="housType1">
-				<view class="housType1_1">
-				 {{item.roomName}}{{item.roomNumber}}
-				</view>
-			</view>
-			<view class="hous1" wx:for="{{item.message}}" wx:key="index"> 
-				<view class="{{item.status==0?'hous1_1':item.status==1?'hous2_2':item.status==2?'hous2_3':item.status==3?'hous2_4':''}}">
-					<view class="hous1_2">
-					{{item.startTime}}
+			<view class='table-container'>
+				<view class="fixed-column">
+					<view class="fixed-header">房型</view>
+					<view class="fixed-cell" wx:for="{{tableData}}" wx:key="index">
+						<view class="room-number">{{item.roomNumber}}</view>
+						<view class="room-type">{{item.roomName}}</view>
 					</view>
 				</view>
-				<view class="{{item.status==0?'hous1_3':item.status==1?'hous4_3':item.status==2?'hous4_4':item.status==3?'hous4_5':''}}">
-					{{item.name}}
-				</view>
-				<view class="{{item.status==0?'hous1_4':item.status==1?'hous3_2':item.status==2?'hous3_3':item.status==3?'hous3_4':''}}">
-					<view class="hous1_5">
-						{{item.endTime}}
-					</view>
-				</view>
-			</view>
-		</view>
-	</view> -->
-			<view class='table'>
-				<!-- 左侧固定 -->
-				<view class='table_left_column'>
-					<view class='left_col_item roomTitle'
-						style="min-height: 64rpx;padding: 14rpx 0;box-sizing: border-box">
-						房型</view>
-					<view class='left_col_item' wx:for="{{occupationRangeList}}" wx:key="index">
-						<view class='tr_th tr_td'>
-							<view class="fh">{{item.roomNumber}}</view>
-							<view class="fm roomTitle">{{item.roomName}}</view>
+				<scroll-view 
+					class="scroll-container" 
+					scroll-x="true" 
+					enhanced="true"
+					show-scrollbar="false" 
+					fast-deceleration="true">
+					<view class="grid-container" style="width: {{totalWidth + 200}}rpx">
+						<!-- 月份 -->
+						<view class="month-header" wx:for="{{headerList}}" wx:key="yearMonth"
+							style="width:{{item.width}}rpx">
+							<text class="month-text">{{item.text}}</text>
+							<text class="days-count">({{item.daysInMonth}}天)</text>
 						</view>
 					</view>
-				</view>
-				<!-- 右侧表格滚动 -->
-				<view class="table_right_scroll_box">
-					<view class="headDate1">
-						<view class="headDate" wx:for="{{datess}}" wx:key="index"
-							style="width: {{item.width}};	padding-left:40rpx;">
-							{{item.name}}
-						</view>
-					</view>
-					<view wx:for="{{occupationRangeList}}" wx:for-index="index" wx:key="index" class="roomContentss">
-						<view wx:for="{{item.occupations}}" wx:for-item="res" wx:for-index="i" wx:key="i"
-							class="{{res.status==1?'bjs1':res.status==2?'bjs2':res.status==3?'bjs3':''}}"
-							style="width: {{res.distance}}rpx;transform: translate({{res.marginLeft}}rpx, 0);"
-							wx:if="{{res.status!=0}}">
-							<!-- <view class="titleComent">
-									<view class="{{res.titleComent1==1?'titleComent1':res.status==2?'titleComent1_1':res.status==3?'titleComent1_2':''}}">
-										<text>{{res.startTimes}}</text>
-										<text class="titleName">{{res.customerName}}</text>
-									</view>
-									<view class="{{res.titleComent1==1?'titleComent2':res.status==2?'titleComent2_1':res.status==3?'titleComent2_2':''}}">
-										<text>{{res.endTimes}}</text>
-										<text class="titleName">{{res.customerName}}</text>
-									</view>
-								</view>  -->
-							<view
-								class="{{res.status==1?'titleComent2':res.status==2?'titleComent2_1':res.status==3?'titleComent2_2':''}}">
 
-								<view class="coment_top">
-									<text>{{res.startTimes}}</text>
-									<text>{{res.customerName}}</text>
-								</view>
-								<text class="titleName"></text>
 
-								<view class="coment_top">
-									<text>{{res.endTimes}}</text>
-									<text>{{res.customerName}}</text>
+					<view class="table-content" style="width: {{totalWidth + 200}}rpx;">
+						<view class="table-row" wx:for="{{tableData}}" wx:key="index">
+							<view 
+								wx:for="{{item.cells}}" 
+								wx:key="cellIndex" 
+								wx:for-item="cell"
+								wx:for-index="cellIndex" 
+								wx:if="{{cell.status != 0}}"
+								class="table-cell cell-status-{{cell.status}}"
+								style="left: {{cell.offset}}rpx; width: {{cell.width}}rpx;">
+								<view class="cell-content">
+									<view class="cell-date">{{cell.startTime}}</view>
+									<view class="cell-name">{{cell.customerName}}</view>
+									<view class="cell-date">{{cell.endTime}}</view>
 								</view>
 							</view>
 						</view>
 					</view>
-				</view>
+				</scroll-view>
 			</view>
 		</view>
 		<view wx:if="{{tabIndex==0}}">
@@ -310,30 +211,6 @@
 				{{roomXX.customerName}}
 			</view>
 		</view>
-		<!-- <view class="popList">
-				<view class="popList1">
-					联系方式:
-				</view>
-				<view class="popList2">
-					13585465124
-				</view>
-			</view> -->
-		<!-- <view class="popList">
-				<view class="popList1">
-					金额:
-				</view>
-				<view class="popList2">
-					小红书
-				</view>
-			</view> -->
-		<!-- <view class="popList">
-				<view class="popList1">
-					入住房型:
-				</view>
-				<view class="popList2">
-					小李
-				</view>
-			</view> -->
 		<view class="popList">
 			<view class="popList1">
 				入住房号:
@@ -404,8 +281,6 @@
 				</view>
 				<view class="downfgx">
 				</view>
-			</view>
-			<view class="kb">
 			</view>
 		</view>
 	</view>

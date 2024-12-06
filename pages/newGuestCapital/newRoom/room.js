@@ -13,60 +13,10 @@ Page({
     nowYear: "",
     nowMonth: "",
     calendarPageIndex: 0,
-    // 左右滑动的class样式
-    slideOne: "",
-    slideTwo: "",
-    // 左右滑动定义的状态变量
-    slideFlag: false,
-    startX: 0, // 记录开始触摸的X坐标
-    endX: 0, // 记录结束触摸的X坐标
     dateType: '',
     year: '',
     month: 0,
-    rool: false,
-    roomXX: '',
-    dateWidth: '',
     datess: [],
-    dateList: [
-      {
-        name: '1月'
-      },
-      {
-        name: '2月'
-      },
-      {
-        name: '3月'
-      },
-      {
-        name: '4月'
-      },
-      {
-        name: '5月'
-      },
-      {
-        name: '6月'
-      },
-
-      {
-        name: '7月'
-      },
-      {
-        name: '8月'
-      },
-      {
-        name: '9月'
-      },
-      {
-        name: '10月'
-      }, {
-        name: '11月'
-      }, {
-        name: '12月'
-      }
-    ],
-    occupationRangeList: [],
-    checkinStatusList: [],
-    newCheckinStatusList: [],
     suiteId: '',
     houseTypeList: [],
     roomList: [],
@@ -89,11 +39,6 @@ Page({
     date2: "",
     date3: "",
     isTab: false,
-    timeHeight1: 0,
-    timeHeigh2: 0,
-    timeHeigh3: 0,
-    dataLength: '',
-    dateKs: '',
     windowHeight: '',
     cachePageDataMap: null,
     list: [],
@@ -108,13 +53,18 @@ Page({
     currentMonth: new Date().getMonth(),
     selectedYearMonth: '',
     knownDateStr: `${new Date().getFullYear()}-${new Date().getMonth()}`,
+    totalWidth: 0,
+    dayWidth: 13,
+    baseDate: '',
+    headerList: [],
+    tableData: [],
+    scrollLeft: 0
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    // this.getShowMonthList()
     this.getDate()
     if (options.tab) {
       this.setData({
@@ -122,17 +72,14 @@ Page({
       });
     }
     this.gethouseTypeList()
-    // this.checkinStatus()
     this.occupationRange()
     const currentDate = new Date(); // 当前日期和时间
-    const previousMonthDate = this.getPreviousMonth(currentDate); // 前一个月的日
-    // let lastMonth=previousMonthDate.toISOString().substr(0, 7)
-    // let lastMonths=currentDate.toISOString().substr(0, 4)
+    const previousMonthDate = this.getPreviousMonth(currentDate);
     var y = currentDate.getFullYear()
     var m = currentDate.getMonth()
     let lastMonth = y + '-' + m
     let lastMonths = this.gethqDate()
-    let datess = this.getOccupationStyless(lastMonth, lastMonths)
+
     let total = Utils.TOTAL;
     this.setData({
       currentTime: `${new Date().getFullYear()}/${new Date().getMonth()}/${new Date().getDate()}`,
@@ -141,10 +88,9 @@ Page({
       date1: lastMonth,
       // date2:lastMonths+'-12',
       date2: lastMonths,
-      datess: datess,
       currentDate: currentDate.getFullYear() + '-' + currentDate.getMonth() + '-',
       data3: currentDate.getFullYear() + '年' + currentDate.getMonth() + '月',
-      swiperHeight: wx.getSystemInfoSync().windowHeight,
+      swiperHeight: wx.getWindowInfo().windowHeight,
       total: total,
       cachePageDataMap: new Map(),
       selectedYearMonth: `${this.data.currentYear}-${this.data.currentMonth + 1 < 10 ? '0' : ''}${this.data.currentMonth + 1}`,
@@ -152,43 +98,6 @@ Page({
 
     this.refresh(Utils.KNOWN_INDEX);
   },
-
-  /**
-   * 生命周期函数--监听页面初次渲染完成
-   */
-  onReady() {
-
-  },
-
-  /**
-   * 生命周期函数--监听页面显示
-   */
-  onShow() { },
-
-  /**
-   * 生命周期函数--监听页面隐藏
-   */
-  onHide() { },
-
-  /**
-   * 生命周期函数--监听页面卸载
-   */
-  onUnload() { },
-
-  /**
-   * 页面相关事件处理函数--监听用户下拉动作
-   */
-  onPullDownRefresh() { },
-
-  /**
-   * 页面上拉触底事件的处理函数
-   */
-  onReachBottom() { },
-
-  /**
-   * 用户点击右上角分享
-   */
-  onShareAppMessage() { },
   tab(e) {
     let index = e.currentTarget.dataset.index;
     this.setData({
@@ -199,13 +108,9 @@ Page({
     });
     if (this.data.tabIndex == 0) {
       this.refresh(this.data.currentIndex)
-      
+
     } else if (this.data.tabIndex == 1) {
       this.occupationRange()
-      let datess = this.getOccupationStyless(this.data.date1, this.data.date2)
-      this.setData({
-        datess: datess
-      })
     }
 
   },
@@ -234,7 +139,6 @@ Page({
     let dateType = e.currentTarget.dataset.datetype
     this.setData({
       cluEpullDownShow: !this.data.cluEpullDownShow,
-      rool: !this.data.rool,
       dateType: dateType
     });
   },
@@ -253,17 +157,14 @@ Page({
       cluEpullDownShow: !this.data.cluEpullDownShow,
       typeName: "全部",
       suiteId: '',
-      rool: !this.data.rool
     });
     this.reset();
   },
   cluEconfirm() {
     this.setData({
       cluEpullDownShow: !this.data.cluEpullDownShow,
-      rool: !this.data.rool
     });
     if (this.data.dateType == 1) {
-      // this.checkinStatus()
       this.reset();
     }
     if (this.data.dateType == 2) {
@@ -271,35 +172,7 @@ Page({
     }
   },
   inquire() {
-    let datess = this.getOccupationStyless(this.data.date1, this.data.date2)
-    console.log(datess);
-    this.setData({
-      datess: datess
-    })
-    let registrationTime = this.estimateRegistrationTime(this.data.date1, this.data.date2)
-    if (registrationTime) {
-      wx.showToast({
-        title: '时间查询只能在一年范围之内',
-        icon: 'none',
-        duration: 2000//持续的时间
-      })
-    } else {
-      this.occupationRange()
-    }
-    // 输出结果
-    // const startDate = new Date(this.data.date1);
-    // const endDate = new Date(this.data.date2);
-    // 获取当前月份，需要加1因为getMonth返回的是0-11的值
-    // var currentMonth = startDate.getMonth();
-    // 加一之后创建新的日期对象
-    this.setData({
-      // dataLength:this.monthsBetween(startDate,endDate),
-      // dateKs:currentMonth+1,
-      // dateWidth:date/7
-    })
-  },
-  inquires() {
-    this.checkinStatus()
+    this.occupationRange()
   },
   gethouseTypeList() {//查询月子套房列表
     let left = this
@@ -343,18 +216,11 @@ Page({
     axios.get(api.occupationRange, data).then(res => {
       if (res.data.code == 200) {
         let listData = res.data.data
-        for (let i = 0; i < listData.length; i++) {
-          for (let j = 0; j < listData[i].occupations.length; j++) {
-            listData[i].occupations[j].startTimes = listData[i].occupations[j].startTime != null ? listData[i].occupations[j].startTime.slice(5, 10) : ""
-            listData[i].occupations[j].endTimes = listData[i].occupations[j].endTime != null ? listData[i].occupations[j].endTime.slice(5, 10) : ''
-            let sss = this.getOccupationStyle(listData[i].occupations[j])
-            listData[i].occupations[j].distance = sss.width
-            listData[i].occupations[j].marginLeft = sss.marginLeft
-          }
-        }
-        left.setData({
-          occupationRangeList: res.data.data
-        })
+        const params = {
+          startDate: left.data.date1,
+          endDate: left.data.date2
+        };
+        this.initTable(params, listData);
       } else {
         wx.showToast({
           title: res.data.msg,
@@ -376,20 +242,6 @@ Page({
       marginLeft: leftOffset
     };
   },
-  monthsBetween(start, end) {
-    let months;
-    months = (end.getFullYear() - start.getFullYear()) * 12;
-    months -= start.getMonth();
-    months += end.getMonth();
-    return months <= 0 ? 0 : months + 1;
-  },
-  // getOccupationStyles(occupation) {
-  //   const startDates = new Date(this.data.date1);
-  //   const endDate = new Date(this.data.date2);
-  //   const dayLength = (endDate - startDates) / (1000 * 60 * 60 * 24); // 计算天数
-  //   const width = dayLength * 13; // 每天13px宽
-  //   return width;
-  //   },
   getOccupationStyless(start, end) {
 
     const startDate = new Date(start);
@@ -401,7 +253,7 @@ Page({
 
     for (let i = 0; i < months.length; i++) {
       const dayLength = (months[i].end - months[i].start) / (1000 * 60 * 60 * 24); // 计算天数
-      const width = dayLength * 13 + 'rpx'; // 每天10px宽
+      const width = (dayLength * 13) + 'rpx'; // 每天10px宽
       const name = `${months[i].start.getMonth() + 1}月`;
       result.push({
         width: width,
@@ -475,14 +327,12 @@ Page({
         month: 1,
         date3: dates
       })
-      this.checkinStatus()
     } else {
       let dates = `${years}-${month + 1}`;
       this.setData({
         month: month + 1,
         date3: dates
       })
-      this.checkinStatus()
     }
 
   },
@@ -499,7 +349,6 @@ Page({
         month: 12,
         date3: dates
       })
-      this.checkinStatus()
     } else {
       let dates = `${years}-${month}`;
       this.setData({
@@ -508,7 +357,6 @@ Page({
         // date3:dates,
         // currentDate:dates
       })
-      this.checkinStatus()
     }
 
   },
@@ -539,55 +387,6 @@ Page({
     d = d < 10 ? '0' + d : d
     return y + '-' + m
   },
-  // 触摸开始事件
-  touchStart: function (e) {
-    this.setData({
-      startX: e.touches[0].clientX
-    });
-  },
-  // 触摸结束事件
-  touchEnd: function (e) {
-    if (!this.data.slideFlag) {
-      this.setData({
-        slideFlag: true,
-        endX: e.changedTouches[0].pageX
-      })
-      let disX = e.changedTouches[0].pageX - this.data.startX;
-      if (disX < -60) {
-        console.log("左滑")
-        this.setData({
-          slideOne: "animated fadeOutLeft",
-          slideTwo: "animated fadeInRight"
-        })
-        setTimeout(() => {
-          this.setData({
-            slideFlag: false,
-            slideOne: "",
-            slideTwo: ""
-          })
-        }, 500);
-        this.rightArrows()
-      } else if (disX > 60) {
-        console.log("右滑")
-        this.setData({
-          slideOne: "animated fadeOutRight",
-          slideTwo: "animated fadeInLeft"
-        })
-        setTimeout(() => {
-          this.setData({
-            slideFlag: false,
-            slideOne: "",
-            slideTwo: ""
-          })
-        }, 500);
-        this.leftArrows()
-      } else {
-        this.setData({
-          slideFlag: false
-        })
-      }
-    }
-  },
   getShowMonthList() {
     const timeArr = this.data.currentTime.split("/")
     console.log(timeArr);
@@ -615,7 +414,6 @@ Page({
         nowYear: date[0],
         nowMonth: date[1],
       })
-      // this.checkinStatus();
     })
     return searchMonthList
   },
@@ -695,7 +493,7 @@ Page({
         wx.showToast({
           title: "数据加载中",
           icon: "none"
-        });       
+        });
         return
       }
 
@@ -787,25 +585,6 @@ Page({
     })
     that.selectComponent("#swiper").init(currentIndex)
   },
-  onClickLast: function (e) {
-    let that = this
-    if (that.data.currentIndex - 1 < 0) {
-      return
-    }
-    that.setData({
-      current: that.data.currentIndex - 1
-    })
-  },
-  onClickNext: function (e) {
-    let that = this
-    if (that.data.currentIndex + 1 > that.data.total - 1) {
-      return
-    }
-
-    that.setData({
-      current: that.data.currentIndex + 1
-    })
-  },
   refresh(currentIndex) {
     let that = this
     // 根据index和size计算得出数据在第几页
@@ -891,13 +670,13 @@ Page({
 
     const selectedYear = parseInt(year, 10);
     const selectedMonth = parseInt(month, 10) - 1;
-    
+
     this.setData({
       currentYear: selectedYear,
       currentMonth: selectedMonth,
       selectedYearMonth: selectedDate,
       knownDateStr: `${selectedYear}-${selectedMonth.toString().padStart(2, '0')}`
-    }, ()=>{
+    }, () => {
       this.reset();
     });
   },
@@ -927,7 +706,7 @@ Page({
   onClickLast: function (e) {
     let that = this
     if (that.data.currentIndex - 1 < 0) {
-      return 
+      return
     }
     that.setData({
       current: that.data.currentIndex - 1
@@ -936,16 +715,105 @@ Page({
   onClickNext: function (e) {
     let that = this
     if (that.data.currentIndex + 1 > that.data.total - 1) {
-      return 
+      return
     }
 
     that.setData({
       current: that.data.currentIndex + 1
     })
   },
-  reset(index = Utils.KNOWN_INDEX){
+  reset(index = Utils.KNOWN_INDEX) {
     this.data.cachePageDataMap.clear();
     this.selectComponent("#swiper").clear();
     this.refresh(index);
-  }
+  },
+  /**
+ * 处理数据，计算宽度和偏移量
+ */
+  processTableData(rawData) {
+    const tableData = rawData.map(row => {
+      const cells = row.occupations.map(cell => {
+        const position = this.calculateCellPosition(cell.startTime, cell.endTime);
+        return {
+          ...cell,
+          width: position.width,
+          offset: position.offset,
+          startTime: cell.startTime ? cell.startTime.substring(5) : '',
+          endTime: cell.endTime ? cell.endTime.substring(5) : ''
+        };
+      });
+      return {
+        ...row,
+        cells
+      };
+    });
+    this.setData({ tableData });
+  },
+  /**
+ * 生成月份表头
+ * @param {String} startDate 开始日期 YYYY-MM
+ * @param {String} endDate 结束日期 YYYY-MM
+ */
+  generateMonthHeaders(startDate, endDate) {
+    const start = new Date(startDate + '-01');
+    const end = new Date(endDate + '-01');
+    const headerList = [];
+    let totalWidth = 0;
+
+    // 遍历月份
+    for (let date = new Date(start); date <= end; date.setMonth(date.getMonth() + 1)) {
+      const year = date.getFullYear();
+      const month = date.getMonth() + 1;
+      const daysInMonth = new Date(year, month, 0).getDate();
+
+      // 计算这个月的宽度
+      const width = daysInMonth * this.data.dayWidth;
+
+      headerList.push({
+        text: `${month}月`,
+        width: width,
+        daysInMonth: daysInMonth,
+        yearMonth: `${year}-${month.toString().padStart(2, '0')}`
+      });
+
+      totalWidth += width;
+    }
+
+    this.setData({
+      headerList,
+      totalWidth,
+      baseDate: startDate + '-01'
+    });
+  },
+
+
+  /**
+* 计算单元格宽度和位置
+* @param {String} startDate YYYY-MM-DD
+* @param {String} endDate YYYY-MM-DD
+*/
+  calculateCellPosition(startDate, endDate) {
+    const start = new Date(startDate);
+    const end = new Date(endDate);
+    const days = (end - start) / (1000 * 60 * 60 * 24);
+
+    // 计算相对于基准日期的偏移天数
+    const baseDate = new Date(this.data.baseDate);
+    const offsetDays = (start - baseDate) / (1000 * 60 * 60 * 24);
+
+    return {
+      width: days * this.data.dayWidth,
+      offset: offsetDays * this.data.dayWidth
+    };
+  },
+  /**
+ * 初始化表格
+ * @param {Object} params 查询参数
+ * @param {Array} data 数据
+ */
+  initTable(params, data) {
+    const { startDate, endDate } = params;
+    this.generateMonthHeaders(startDate, endDate);
+    this.processTableData(data);
+  },
 });
