@@ -18,7 +18,10 @@
                 <span class="icon">*</span>
                 <view class="form_label">联系方式</view>
             </view>
-            <view class="input_list">
+            <view class="form_input">
+                <input class="weui-input" name="tel" value="{{tel}}" placeholder="请输入手机号" />
+            </view>
+            <!-- <view class="input_list">
                 <view class="form_input">
                     <input class="weui-input" name="tel" value="{{tel}}" placeholder="请输入手机号" />
                 </view>
@@ -26,7 +29,7 @@
                 <view class="form_input ">
                     <input class="weui-input" name="wechat" value="{{wechat}}" placeholder="请输入微信号" />
                 </view>
-            </view>
+            </view> -->
         </view>
         <view class="form_group">
             <view class="form_con">

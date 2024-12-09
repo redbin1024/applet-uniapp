@@ -166,9 +166,17 @@ Page({
       });
       return
     }
-    if (!dataForm.tel && !dataForm.wechat) {
+    // if (!dataForm.tel && !dataForm.wechat) {
+    //   wx.showToast({
+    //     title: `请输入客户姓名或微信号`,
+    //     icon: "none",
+    //     duration: 2000,
+    //   });
+    //   return
+    // }
+    if (!dataForm.tel) {
       wx.showToast({
-        title: `请输入客户姓名或微信号`,
+        title: `请输入联系方式`,
         icon: "none",
         duration: 2000,
       });

@@ -21,7 +21,7 @@
 </view>
 </view>
 <!-- 中间弹窗 -->
-<view class="popup-box" wx:if="{{showIndexs=='1'}}" bindtap="closePopup1"></view> 
+<view class="popup-box" wx:if="{{showIndexs=='1'}}" bindtap="closePopup"></view> 
 <view class="info-center" style="top:{{height*0.3}}px;height:{{height*0.4}}px;"
 wx:if="{{showIndexs=='1'}}">
   <view class="row-info1">
