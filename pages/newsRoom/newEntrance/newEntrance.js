@@ -110,5 +110,11 @@ Page({
     wx.navigateTo({
       url: '/pages/tagConfiguration/tagList/tagList',
     })
+  },
+  clientTab(){
+    //客户标签
+    wx.navigateTo({
+      url: '/pages/clientTab/tagList/tagList',
+    })
   }
 })

@@ -1,4 +1,4 @@
-<navigation background="{{bgColor}}" color="{{wzColor}}" title='基础配置' isSowArrow="{{true}}"></navigation>
+<navigation background="{{bgColor}}" color="{{wzColor}}" title='后台配置' isSowArrow="{{true}}"></navigation>
 <view class="main">
 	<view class="content">
 		<view class="title">
@@ -56,7 +56,7 @@
 					</view>
 				</view>
 			</view>
-			<view class="module" bindtap="channel">
+			<!-- <view class="module" bindtap="channel">
 				<view class="next1_1">
 					渠道录入
 				</view>
@@ -71,8 +71,8 @@
 					<image src="http://cdn.xiaodingdang1.com/2024/10/19/44787c07323848fd884e2999ed59fb73.png" mode="" style="width:120rpx;height: 120rpx;"/>
 					</view>
 				</view>
-			</view>
-			<view class="module" bindtap="tagConfiguration">
+			</view> -->
+			<!-- <view class="module" bindtap="tagConfiguration">
 				<view class="next1_1">
 					标签配置
 				</view>
@@ -87,7 +87,51 @@
 					<image src="http://cdn.xiaodingdang1.com/2024/11/18/77a9d4518f654b4eaf102e6c94b25202.png" mode="" style="width:120rpx;height: 120rpx;"/>
 					</view>
 				</view>
+			</view> -->
+	</view>
+	<view class="moduleBtn">
+		 <view class="moduleBtn1" bindtap="channel">
+			 <view class="moduleBtnTitle">
+				渠道录入
+			 </view>
+			 <view class="moduleBtnTitle1">
+				自定义标签配置
+			 </view>
+			 <view class="moduleBtnTitle2">
+				<image src="http://cdn.xiaodingdang1.com/2024/09/23/e613fa134616435091177f3715f0a40e.png" mode="" style="width:85rpx;height: 38rpx;"/>
+			 </view>
+			 <view class="moduleBtnTitle3">
+				<image src="http://cdn.xiaodingdang1.com/2024/10/19/44787c07323848fd884e2999ed59fb73.png" mode="" style="width:90rpx;height: 90rpx;"/>
+				</view>
+		 </view>
+		<view class="moduleBtn1" bindtap="clientTab">
+			<view class="moduleBtnTitle">
+			 客户标签
 			</view>
+			<view class="moduleBtnTitle1">
+			 员工跟进客户标签
+			</view>
+			<view class="moduleBtnTitle2">
+			 <image src="http://cdn.xiaodingdang1.com/2024/09/23/e613fa134616435091177f3715f0a40e.png" mode="" style="width:85rpx;height: 38rpx;"/>
+			</view>
+			<view class="moduleBtnTitle3">
+			 <image src="http://cdn.xiaodingdang1.com/2024/10/19/44787c07323848fd884e2999ed59fb73.png" mode="" style="width:90rpx;height: 90rpx;"/>
+			 </view>
+		</view>
+		<view class="moduleBtn1" bindtap="tagConfiguration">
+			<view class="moduleBtnTitle">
+				标签配置
+			</view>
+			<view class="moduleBtnTitle1">
+				自定义标签配置
+			</view>
+			<view class="moduleBtnTitle2">
+			 <image src="http://cdn.xiaodingdang1.com/2024/09/23/5d256b64e54240369178cee17bb026b2.png" mode="" style="width:85rpx;height: 38rpx;"/>
+			</view>
+			<view class="moduleBtnTitle3">
+			 <image src="http://cdn.xiaodingdang1.com/2024/11/18/77a9d4518f654b4eaf102e6c94b25202.png" mode="" style="width:90rpx;height: 90rpx;"/>
+			 </view>
+		</view>
 	</view>
 		</view>
 </view>

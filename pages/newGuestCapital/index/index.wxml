@@ -105,7 +105,7 @@
 			</view> -->
 			<view class="module" bindtap="employeeManagement">
 				<view class="next1_1">
-					基础配置
+					后台配置
 				</view>
 				<view class="next1_2">
 					录入员工房间搭建

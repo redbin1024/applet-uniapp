@@ -3081,6 +3081,34 @@
           "query": "customerId=1853269785771556865",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newsRoom/newEntrance/newEntrance",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newsRoom/newEntrance/newEntrance",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newsRoom/newEntrance/newEntrance",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/clientTab/tagList/tagList",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

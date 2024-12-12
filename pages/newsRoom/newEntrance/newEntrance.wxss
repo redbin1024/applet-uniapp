@@ -94,7 +94,7 @@
 	background-image: linear-gradient(to right, #0174FF, #4DB8FF);
 	border-radius: 20rpx;
 	margin-bottom: 20rpx;
-	opacity: 0.7;
+	opacity: 0.5;
 	width: 40%;
 	padding: 24rpx 24rpx;
 }
@@ -139,4 +139,36 @@
 	color: #000000;
 	font-size: 32rpx;
 	font-weight: bold;
+}
+
+
+.moduleBtn{
+	display: flex;
+	justify-content: space-between;
+	width: 100%;
+}
+.moduleBtn1{
+	background-image: linear-gradient(to right, #0174FF, #4DB8FF);
+	border-radius: 20rpx;
+	margin-bottom: 20rpx;
+	opacity: 0.5;
+	width: 24%;
+	padding: 24rpx 24rpx;
+}
+.moduleBtnTitle{
+	font-size: 30rpx;
+	color: #FFFFFF;
+	font-weight: bold;
+}
+.moduleBtnTitle1{
+	font-size: 24rpx;
+	color: #FFFFFF;
+	margin-top: 10rpx;
+}
+.moduleBtnTitle2{
+	margin-top: 10rpx;
+}
+.moduleBtnTitle3{
+	display: flex;
+	justify-content: flex-end;
 }

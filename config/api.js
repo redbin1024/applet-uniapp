@@ -262,5 +262,10 @@ module.exports = {
     taskNodeDelete: baseUrl + "mp/taskNode/delete", //删除标签
 
     employeeDelete: baseUrl + "mp/employee/delete", //删除员工
+
+    customerTag: baseUrl + "mp/customer_tag/page", //分页查询客户标签列表
+    customerTagSave: baseUrl + "mp/customer_tag/save", //新增客户标签
+    customerTagUpdate: baseUrl + "/mp/customer_tag/update", //修改客户标签
+    customerTagDelete: baseUrl + "mp/customer_tag/delete", //删除客户标签
 };
 

@@ -204,7 +204,8 @@
     "pages/clientele/list/list",
     "pages/newGuestCapital/newRoom/room",
     "pages/roomCS/cs",
-    "pages/newGuestCapital/newOrderDetil/orderDetil"
+    "pages/newGuestCapital/newOrderDetil/orderDetil",
+    "pages/clientTab/tagList/tagList"
   ],
   "subPackages": [
     {
