@@ -141,6 +141,11 @@ Page({
       cluEpullDownShow: !this.data.cluEpullDownShow,
       dateType: dateType
     });
+    wx.setPageStyle({
+      style: {
+        overflow: 'hidden'
+      }
+    })
   },
   cluEchoice(e) {
     let index = e.currentTarget.dataset.index;
@@ -159,6 +164,11 @@ Page({
       suiteId: '',
     });
     this.reset();
+    wx.setPageStyle({
+      style: {
+        overflow: 'auto'
+      }
+    })
   },
   cluEconfirm() {
     this.setData({
@@ -170,6 +180,11 @@ Page({
     if (this.data.dateType == 2) {
       this.occupationRange()
     }
+    wx.setPageStyle({
+      style: {
+        overflow: 'auto'
+      }
+    })
   },
   inquire() {
     this.occupationRange()

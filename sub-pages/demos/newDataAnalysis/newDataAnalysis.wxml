@@ -7,7 +7,7 @@
 			</view>
 			<view class="head1_1">
 				<view class="clientName">
-					{{item.nickname}}
+					{{item.nickname?item.nickname:'微信用户'}}
 				</view>
 				<view class="clientPhone">
 					{{item.tel}}
@@ -157,12 +157,17 @@
 							28次
 						</view>
 					</view> -->
-					<view class="analyse1" wx:for="{{trajectoryTop.FWCSDynamics}}" wx:key="index">
+					<view class="analyse1" wx:for="{{trajectoryTop.FWCSDynamics}}" wx:key="index" wx:if="{{trajectoryTop.FWCSDynamics.length>0}}">
 						<view class="{{index==0?'analyse1_3':'analyse1_1'}}">
 							{{item.title}}
 						</view>
 						<view class="{{index==0?'analyse1_3':'analyse1_2'}}">
 							{{item.number}}次
+						</view>
+					</view>
+					<view wx:if="{{trajectoryTop.FWCSDynamics.length==0}}" class="analyse1" >
+						<view class="analyse1_3">
+							暂无访问记录
 						</view>
 					</view>
 				</view>
@@ -178,7 +183,7 @@
 							28分钟
 						</view>
 					</view> -->
-					<view class="analyse1" wx:for="{{trajectoryTop.FWSJDynamics}}" wx:key="index">
+					<view class="analyse1" wx:for="{{trajectoryTop.FWSJDynamics}}" wx:key="index" wx:if="{{trajectoryTop.FWSJDynamics.length>0}}">
 						<view class="{{index==0?'analyse1_3':'analyse1_1'}}">
 							{{item.title}}
 						</view>
@@ -186,17 +191,27 @@
 							{{item.durationStrMinute}}
 						</view>
 					</view>
+					<view wx:if="{{trajectoryTop.FWSJDynamics.length==0}}" class="analyse1" >
+						<view class="analyse1_3">
+							暂无访问记录
+						</view>
+					</view>
 				</view>
 				<view>
 					<view class="analyseTitle">
 						最后访问
 					</view>
-					<view class="analyse1"  wx:for="{{trajectoryTop.ZHFWDynamics}}" wx:key="index">
+					<view class="analyse1"  wx:for="{{trajectoryTop.ZHFWDynamics}}" wx:key="index" wx:if="{{trajectoryTop.ZHFWDynamics.length>0}}">
 						<view class="analyse1_1">
 							{{item.title}}
 						</view>
 						<view class="analyse1_2">
 							{{item.lastTime}}
+						</view>
+					</view>
+					<view wx:if="{{trajectoryTop.ZHFWDynamics.length==0}}" class="analyse1" >
+						<view class="analyse1_3">
+							暂无访问记录
 						</view>
 					</view>
 				</view>
