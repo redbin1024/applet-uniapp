@@ -167,6 +167,12 @@ Page({
       wx.navigateTo({
         url: '/pages/complaint/complaintList/complaint?type='+type,
       })
+    },
+    clientList(){
+      //客户列表
+      wx.navigateTo({
+        url: '/pages/clientList/list/list',
+      })
     }
   
 })

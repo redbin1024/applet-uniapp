@@ -1,0 +1,90 @@
+.main{
+	background: #F8F9F9;
+	padding: 20rpx 32rpx;
+}
+.title{
+	color: #333333;
+	font-size: 30rpx;
+	font-weight: bold;
+}
+.inp{
+	width: 94%;
+	background: #ffffff;
+	padding: 26rpx 24rpx;
+	margin: 20rpx 0;
+}
+.inp input{
+	width: 100%;
+}
+.title text{
+	color: #FF0000;
+}
+.inp textarea{
+	height: 180rpx;
+	border-radius: 12rpx;
+}
+.right-icon {
+	width: 10.78rpx;
+	height: 21.69rpx;
+}
+.picker{
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	color: #8F959E;
+}
+
+.btns{
+	position: fixed;
+	bottom: 0;
+	padding:20rpx 24rpx 68rpx 24rpx;
+	background: #ffffff;
+	width: 100%;
+	z-index: 999;
+}
+.btn{
+	width: 94%;
+	height: 80rpx;
+	background: #3F6FFF;
+	color: #ffffff;
+	font-size: 28rpx;
+	text-align: center;
+	line-height: 80rpx;
+	border-radius: 100rpx;
+}
+.black{
+	height: 160rpx;
+}
+
+.tag{
+	display: flex;
+	flex-wrap: wrap;
+margin-top: 20rpx;
+}
+.tag1{
+	padding: 10rpx 20rpx;
+	background: #3F6FFF;
+	font-size: 28rpx;
+	color: #ffffff;
+	border-radius: 8rpx;
+	margin-right: 20rpx;
+	margin-bottom: 20rpx;
+}
+.tag2{
+	padding: 10rpx 20rpx;
+	background: #EBEBEB;
+	font-size: 28rpx;
+	color: #777777;
+	border-radius: 8rpx;
+	margin-right: 20rpx;
+	margin-bottom: 20rpx;
+}
+
+.unfold{
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #3F6FFF;
+	font-size: 30rpx;
+	font-weight: bold;
+}

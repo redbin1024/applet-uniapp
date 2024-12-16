@@ -205,7 +205,9 @@
     "pages/newGuestCapital/newRoom/room",
     "pages/roomCS/cs",
     "pages/newGuestCapital/newOrderDetil/orderDetil",
-    "pages/clientTab/tagList/tagList"
+    "pages/clientTab/tagList/tagList",
+    "pages/clientList/list/list",
+    "pages/clientList/add/index"
   ],
   "subPackages": [
     {

@@ -54,6 +54,9 @@
 	justify-content: space-between;
 	width: 93%;
 }
+.content2_1 input{
+	width: 100%;
+}
 .pickers{
 	display: flex;
 	align-items: center;

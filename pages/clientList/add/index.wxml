@@ -1,0 +1,134 @@
+<view class="main">
+	<view class="title">
+		客户姓名
+	</view>
+	<view class="inp">
+		<input type="text" placeholder="请输入客户姓名"/>
+	</view>
+	<view class="title">
+		<text>*</text>联系方式
+	</view>
+	<view class="inp">
+		<input type="text" placeholder="请输入手机号"/>
+	</view>
+	<view class="title">
+		<text>*</text>线索来源
+	</view>
+	<view class="inp">
+		<picker bindchange="bindPickerChange" range="{{ sourceList }}" 
+									mode="selector" mode:value="{{index}}"  range-key="name">
+									<view class="picker">
+											{{ source || "选择线索来源" }}
+											<image class="right-icon"
+													src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
+									</view>
+							</picker>
+	</view>
+	<view class="title">
+		预产期
+	</view>
+	<view class="inp">
+		<picker mode="date" value="{{date}}" bindchange="bindDateChange">
+				<view class="picker">
+					{{date?date:'请选择预产期'}}
+					<image class="right-icon"
+							src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
+			</view>
+		</picker>
+	</view>
+	<view class="title">
+		<text>*</text>是否有效
+	</view>
+	<view class="inp">
+		<picker bindchange="bindPickerChange1" range="{{ isArrivedList }}" 
+									mode="selector" mode:value="{{index1}}"  range-key="name">
+									<view class="picker">
+											{{ isArrivedAtStoreName || "选择是否有效" }}
+											<image class="right-icon"
+													src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
+									</view>
+							</picker>
+	</view>
+	<view class="title">
+		意向度
+	</view>
+	<view class="inp">
+		<picker bindchange="bindPickerChange2" range="{{ intentionalityList }}" 
+									mode="selector" mode:value="{{index2}}"  range-key="name">
+									<view class="picker">
+											{{ intentionality || "选择意向度" }}
+											<image class="right-icon"
+													src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
+									</view>
+							</picker>
+	</view>
+	<view class="title">
+		<text>*</text>到店情况
+	</view>
+	<view class="inp">
+		<picker bindchange="bindPickerChange3" range="{{ NumberList }}" 
+									mode="selector" mode:value="{{index3}}"  range-key="name">
+									<view class="picker">
+											{{ arrivedAtStoreNumber || "选择到店情况" }}
+											<image class="right-icon"
+													src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
+									</view>
+							</picker>
+	</view>
+	<view class="title">
+	写更进
+	</view>
+	<view class="inp">
+		<textarea value="" placeholder="请填写跟进..."/>
+	</view>
+	<view class="title">
+		客户标签
+		</view>
+		<view class="tag" wx:if="{{tagGroupShow}}">
+			 <view class="{{tagIndex==index?'tag1':'tag2'}}" wx:for="{{tagList}}" wx:if="{{index<=5}}" wx:key="index" bindtap="tag" data-index="{{index}}">
+				价格不透明
+			 </view>
+		</view>
+		<view class="tag" wx:if="{{!tagGroupShow}}">
+			<view class="{{tagIndex==index?'tag1':'tag2'}}" wx:for="{{tagList}}" wx:key="index" bindtap="tag" data-index="{{index}}">
+			 价格不透明
+			</view>
+	 </view>
+	 <view class="unfold" wx:if="{{tagList.length>6}}" bindtap="unfold">
+		<view>
+			{{tagGroupShow?'展开':'收起'}}
+		</view>
+		<image src="http://cdn.xiaodingdang1.com/2024/12/16/38b939d5e6074797874e32ff11baadb7.png" mode="" style="width: 20rpx;height: 13rpx;margin-left: 10rpx;"/>
+	</view>
+	<view class="title">
+		年龄
+	</view>
+	<view class="inp">
+		<input type="text" placeholder="请输入年龄"/>
+	</view>
+	<view class="title">
+		宝妈生日
+	</view>
+	<view class="inp">
+		<picker mode="date" value="{{date1}}" bindchange="bindDateChange1">
+			<view class="picker">
+				{{date1?date1:'请选择宝妈生日'}}
+				<image class="right-icon"
+						src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
+		</view>
+	</picker>
+	</view>
+	<view class="title">
+		地址
+	</view>
+	<view class="inp">
+		<input type="text" placeholder="请输入地址"/>
+	</view>
+</view>
+<view class="black">
+</view>
+<view class="btns">
+	<view class="btn">
+		确定
+	</view>
+</view>
