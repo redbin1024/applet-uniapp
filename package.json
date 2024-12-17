@@ -1,0 +1,16 @@
+{
+  "name": "applet",
+  "version": "1.0.0",
+  "main": ".eslintrc.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@vant/weapp": "^1.11.7",
+    "miniprogram-sm-crypto": "^0.3.13"
+  }
+}

@@ -267,5 +267,8 @@ module.exports = {
     customerTagSave: baseUrl + "mp/customer_tag/save", //新增客户标签
     customerTagUpdate: baseUrl + "/mp/customer_tag/update", //修改客户标签
     customerTagDelete: baseUrl + "mp/customer_tag/delete", //删除客户标签
+
+    //公海
+    seasPage: baseUrl + "mp/customer_track/seasPage", //公海分页查询
 };
 

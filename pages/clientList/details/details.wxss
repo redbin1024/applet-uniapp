@@ -1,0 +1,163 @@
+.main{
+	background: #F8F9F9;
+}
+.head{
+	background: #fff;
+	padding: 24rpx 32rpx;
+}
+.list1{
+	display: flex;
+	align-items: center;
+	height: 48rpx;
+}
+.listName{
+	color: #000000;
+	font-size: 32rpx;
+	font-weight: bold;
+}
+.listPhone{
+	color:#000000;
+	font-size: 28rpx;
+	margin: 0 24rpx;
+}
+.listStatus{
+	background: #E8EEFF;
+	width: 96rpx;
+	border-radius: 10rpx;
+	height: 42rpx;
+	color: #1456F0;
+	font-size: 24rpx;
+	text-align: center;
+	line-height: 42rpx;
+}
+
+.list2{
+	display: flex;
+	justify-content: space-between;
+	width: 100%;
+	font-size: 28rpx;
+	margin: 22rpx 0;
+}
+.list2_1{
+	width: 30%;
+}
+.list2_4{
+	width: 40%;
+}
+.list2_2{
+	color: #AAAAAA;
+}
+#list2_3{
+color: #FF0000;
+}
+.list2_3{
+	color: #000000;
+}
+#list2{
+	display: flex;
+}
+
+.navBar {
+  display: flex;
+  justify-content: space-around;
+  height: 100rpx;
+  position: relative;
+	background: #fff;
+	margin-top: 20rpx;
+	border-bottom: 1rpx solid #EBEBEB;
+}
+.label{
+	position: absolute;
+	width: 104rpx;
+	height: 42rpx;
+	text-align: center;
+	line-height: 42rpx;
+	color: #fff;
+	font-size: 24rpx;
+	top: 0;
+	right: 0;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+	border-bottom: 4rpx solid transparent;
+	color: #464646;
+}
+
+.active {
+  color: #3F6FFF;
+  border-bottom: 4rpx solid #3F6FFF;
+}
+
+.content_wrapper{
+	flex: 1;
+	padding: 24rpx 24rpx;
+}
+
+.details{
+	background: #fff;
+}
+.detailsTitle{
+	padding: 22rpx 32rpx;
+	display: flex;
+	justify-content: space-between;
+	border-bottom:1rpx solid #EBEBEB ;
+	color: #333333;
+	font-size: 28rpx;
+}
+.detailsTitle3{
+	width: 88%;
+	border: 1rpx solid #EBEBEB;
+	border-radius: 12rpx;
+	height: 180rpx;
+	margin: 20rpx auto;
+	padding: 24rpx 24rpx;
+}
+.detailsTitle4{
+	padding: 24rpx 32rpx;
+	color: #333333;
+	font-size: 28rpx;
+}
+.record{
+	background: #fff;
+	padding: 24rpx 32rpx;
+}
+
+.title{
+	font-size: 30rpx;
+	color: #333333;
+	font-weight: bold;
+}
+
+.intentionTab{
+	display: flex;
+	flex-wrap: wrap;
+	margin: 24rpx 0;
+	width: 100%;
+}
+.intentionTab1{
+	background: #3F6FFF;
+	border-radius: 8rpx;
+	color: #FFFFFF;
+	font-size: 28rpx;
+	height: 64rpx;
+	line-height: 64rpx;
+	width: calc((100% - 40rpx) / 3);
+	margin-right: 10rpx;
+	text-align: center;
+	margin-bottom: 20rpx;
+}
+.intentionTab2{
+	background: #F3F4F8;
+	border-radius: 8rpx;
+	color: #333333;
+	font-size: 28rpx;
+	height: 64rpx;
+	line-height: 64rpx;
+	width: calc((100% - 40rpx) / 3);
+	margin-right: 10rpx;
+	text-align: center;
+	margin-bottom: 20rpx;
+}

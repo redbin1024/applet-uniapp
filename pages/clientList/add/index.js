@@ -1,27 +1,39 @@
-// pages/clientList/add/index.js
+const axios = require('../../../utils/request.js').default;
+const api = require('../../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
+    from:{
+     name:'',
+     tel:'',
+     source:'',
+     isValid:'',
+     isArrivedAtStore:'',
+     arrivedAtStoreNumber:'',
+     age:'',
+     address:'',
+     momBirthday:''
+    },
+    isArrivedAtStore:'',
+    ifisArrivedAtStore:'',
     tagGroupShow:true,
     tagList:[1,2,3,4,5,6,7],
     tagIndex:-1,
     date1:'',
-    date:'',
-    sourceList:[{
-      name:'美团',
-    }],
-    source:'',
+    sourceList:[],
     isArrivedList:[
       {
         name:'是',
-        check:'true'
+        check:'true',
+        checked:1
       },
       {
         name:'否',
-        check:'false'
+        check:'false',
+        checked:0
       },
     ],
     index1:'',
@@ -57,14 +69,14 @@ Page({
       },
     ],
     index3:'',
-    arrivedAtStoreNumber:''
+    index4:''
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+   this.getSourceList()
   },
 
   /**
@@ -117,7 +129,7 @@ Page({
   },
   bindDateChange: function(e) {//预产期
     this.setData({
-      date: e.detail.value
+      'from.dueDate': e.detail.value
     })
   },
   bindPickerChange(e){
@@ -125,7 +137,7 @@ Page({
     let value=e.detail.value
     this.setData({
       index:value,
-      source:this.data.sourceList[value].name
+      'from.source':this.data.sourceList[value].channelName
     })
   },
   bindPickerChange1(e){
@@ -133,7 +145,8 @@ Page({
     let value=e.detail.value
     this.setData({
       index1:value,
-      isArrivedAtStoreName:this.data.isArrivedList[value].name
+      isArrivedAtStoreName:this.data.isArrivedList[value].name,
+      'from.isValid':this.data.isArrivedList[value].check
     })
   },
   bindPickerChange2(e){
@@ -141,20 +154,37 @@ Page({
      let value=e.detail.value
      this.setData({
        index2:value,
-       intentionality:this.data.isArrivedList[value].name
+       intentionality:this.data.intentionalityList[value].name
      })
   },
   bindPickerChange3(e){
-    //到点情况
+    //到店次数
     let value=e.detail.value
     this.setData({
-      index3:value,
-      arrivedAtStoreNumber:this.data.NumberList[value].name
+      index4:value,
+      'from.arrivedAtStoreNumber':this.data.NumberList[value].name
     })
  },
+ bindPickerChange4(e){
+  //是否到店
+  let value=e.detail.value
+  this.setData({
+    index3:value,
+    isArrivedAtStore:this.data.isArrivedList[value].name,
+    'from.isArrivedAtStore':this.data.isArrivedList[value].check,
+    ifisArrivedAtStore:this.data.isArrivedList[value].checked,
+  })
+  if (this.data.isArrivedList[value].checked==0) {
+    this.setData({
+      index4:'',
+      'from.arrivedAtStoreNumber':''
+    })
+  }
+},
  bindDateChange1: function(e) {//宝妈生日
   this.setData({
-    date1: e.detail.value
+    date1: e.detail.value,
+    'from.momBirthday':e.detail.value,
   })
 },
 tag(e){
@@ -169,4 +199,93 @@ unfold(){
     tagGroupShow:!this.data.tagGroupShow
   })
 },
+getadd(){//新增
+  let left=this
+  axios.post(api.createCustomer,this.data.from).then(res => {
+    if(res.data.code==200){
+      wx.showToast({
+        title:  '新增成功',
+        icon: 'none',
+        duration: 2000//持续的时间
+      }) 
+      setTimeout(()=>{
+        wx.navigateBack({
+          delta: 1  // 返回的页面数，如果 delta 大于现有页面数，则返回到首页。
+        });
+      },2000)
+        }else{
+          wx.showToast({
+            title:  res.data.msg,
+            icon: 'none',
+            duration: 2000//持续的时间
+          })
+        }
+  })
+},
+getSourceList(){//线索来源
+  let left=this
+  let data={
+    pageSize:100,
+    pageNum:1,
+  }
+  axios.get(api.channelPage,data).then(res => {
+    if(res.data.code==200){
+      let data=res.data.rows
+          left.setData({
+            sourceList:data,
+          })
+        }else{
+          wx.showToast({
+            title:  res.data.msg,
+            icon: 'none',
+            duration: 2000//持续的时间
+          })
+        }
+  })
+},
+bindInput(e){//输入框
+  let name=e.currentTarget.dataset.name
+  let value=e.detail.value
+  this.setData({
+    [`${name}`]:value
+  })
+},
+confirm(){
+  //确定
+  let data=this.data.from
+  console.log(data.tel);
+  if(data.tel==''){
+    wx.showToast({
+      title:  '请填写联系方式',
+      icon: 'none',
+      duration: 2000//持续的时间
+    })
+    return
+  }
+  if(data.source==''){
+    wx.showToast({
+      title:  '请选择线索来源',
+      icon: 'none',
+      duration: 2000//持续的时间
+    })
+    return
+  }
+  if(data.isValid==''){
+    wx.showToast({
+      title:  '请选择是否有效',
+      icon: 'none',
+      duration: 2000//持续的时间
+    })
+    return
+  }
+  if(data.isArrivedAtStore==''){
+    wx.showToast({
+      title:  '请选择是否到店',
+      icon: 'none',
+      duration: 2000//持续的时间
+    })
+    return
+  }
+  this.getadd()
+}
 })

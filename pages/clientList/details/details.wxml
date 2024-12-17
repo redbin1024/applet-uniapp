@@ -1,0 +1,274 @@
+<view class="main">
+	<view class="head">
+		<view class="list1">
+			<view class="listName">
+			 {{customerDetail.name}}
+			</view>
+			<view class="listPhone">
+			  {{customerDetail.tel}}
+			</view>
+			<view class="listStatus">
+				{{customerDetail.status}}
+			</view>
+		</view>
+		<view class="list2">
+			<view class="list2_1">
+				<text class="list2_2">渠道：</text>
+				<text id="list2_3"> {{customerDetail.source}}</text>
+			</view>
+			<view class="list2_4">
+			 <text class="list2_2">客户归属：</text>
+			 <text class="list2_3"> {{customerDetail.followerName}}</text>
+		 </view>
+		 <view class="list2_1">
+			 <text class="list2_2">是否有效：</text>
+			 <text class="list2_3"> {{customerDetail.isValid?'是':'否'}}</text>
+		 </view>
+		</view>
+		<view id="list2">
+		 <view class="list2_1">
+			<text class="list2_2">创建人：</text>
+			<text class="list2_3"> {{customerDetail.createUserName}}</text>
+		</view>
+		<view>
+			<text class="list2_2">创建日期：</text>
+			<text class="list2_3"> {{customerDetail.createTime}}</text>
+		</view>
+	 </view>
+	 <view class="label">
+		<view wx:if="{{customerDetail.intentLeve=='高意向'}}" style="background: #FF0000;border-top-left-radius: 20rpx;border-bottom-left-radius: 20rpx;">高意向</view>
+		<view wx:if="{{customerDetail.intentLeve=='中意向'}}" style="background: #F59A23;border-top-left-radius: 20rpx;border-bottom-left-radius: 20rpx;">中意向</view>
+		<view wx:if="{{customerDetail.intentLeve=='低意向'}}" style="background: #70B603;border-top-left-radius: 20rpx;border-bottom-left-radius: 20rpx;">低意向</view>
+	</view>
+	 <view class="fgx">
+	 </view>
+ </view>
+ <view class="navBar">
+	<block wx:for="{{tabs}}" wx:key="item">
+		<view id="{{index}}" class="navItem {{tabIndex == index ? 'active' : '' }}" bindtap="onTabClick">
+			<view class="navItemTitle">{{item.name}}</view>
+		</view>
+	</block>
+</view>
+<view>
+	<view class="details" wx:if="{{tabIndex==0}}">
+		<view class="detailsTitle">
+			<view class="detailsTitle1">
+				姓名：
+			</view>
+			<view class="detailsTitle2">
+				{{customerDetail.name}}
+			</view>
+		</view>
+		<view class="detailsTitle">
+			<view class="detailsTitle1">
+				联系方式：
+			</view>
+			<view class="detailsTitle2">
+				{{customerDetail.tel}}
+			</view>
+		</view>
+		<view class="detailsTitle">
+			<view class="detailsTitle1">
+				宝妈生日：
+			</view>
+			<view class="detailsTitle2">
+				{{customerDetail.birthday}}
+			</view>
+		</view>
+		<view class="detailsTitle">
+			<view class="detailsTitle1">
+				预产期：
+			</view>
+			<view class="detailsTitle2">
+				{{customerDetail.dueDate}}
+			</view>
+		</view>
+		<view class="detailsTitle">
+			<view class="detailsTitle1">
+				地址：
+			</view>
+			<view class="detailsTitle2">
+				{{customerDetail.address}}
+			</view>
+		</view>
+		<view class="detailsTitle">
+			<view class="detailsTitle1">
+				渠道：
+			</view>
+			<view class="detailsTitle2">
+				{{customerDetail.source}}
+			</view>
+		</view>
+		<view class="detailsTitle">
+			<view class="detailsTitle1">
+				是否有效：
+			</view>
+			<view class="detailsTitle2">
+				{{customerDetail.isValid?'是':'否'}}
+			</view>
+		</view>
+		<view class="detailsTitle">
+			<view class="detailsTitle1">
+				意向度：
+			</view>
+			<view class="detailsTitle2">
+				{{customerDetail.intentLeve}}
+			</view>
+		</view>
+		<view class="detailsTitle" wx:if="{{customerDetail.arrivedAtStoreNumber}}">
+			<view class="detailsTitle1">
+				到店次数：
+			</view>
+			<view class="detailsTitle2">
+				{{customerDetail.arrivedAtStoreNumber}}
+			</view>
+		</view>
+		<view class="detailsTitle">
+			<view class="detailsTitle1">
+				创建时间：
+			</view>
+			<view class="detailsTitle2">
+				{{customerDetail.createTime}}
+			</view>
+		</view>
+		<view class="detailsTitle4">
+			备注信息：
+		</view>
+		<view class="detailsTitle3">
+			{{customerDetail.notes}}
+		</view>
+	</view>
+	<view wx:if="{{tabIndex==1}}" class="record">
+		<view class="title">
+			意向度
+		</view>
+		<view class="intentionTab">
+			<view wx:for="{{intentionTab}}" wx:key="index" class="{{customerDetail.intentLeve==item?'intentionTab1':'intentionTab2'}}">
+				{{item}}
+			</view>
+		</view>
+		<view class="title">
+			是否到店
+		</view>
+		<view class="intentionTab">
+			<view wx:for="{{statusList}}" wx:key="index" class="{{customerDetail.isToStore==item.check?'intentionTab1':'intentionTab2'}}">
+				{{item.name}}
+			</view>
+		</view>
+		<view class="intentionTab">
+			<view wx:for="{{numList}}" wx:key="index" class="{{customerDetail.arrivedAtStoreNumber==item?'intentionTab1':'intentionTab2'}}">
+				{{item}}
+			</view>
+		</view>
+		<view class="title">
+			客户标签
+		</view>
+		<view class="intentionTab">
+			<view wx:for="{{statusList}}" wx:key="index" class="intentionTab1">
+				{{item}}
+			</view>
+		</view>
+		<view class="title">
+			跟进历史
+		</view>
+		<van-steps direction="vertical" active-color="#1E90FF" active="4" steps="{{steps}}">
+		</van-steps>
+	</view>
+	<view class="details" wx:if="{{tabIndex==2}}">
+		<view class="detailsTitle">
+			<view class="detailsTitle1">
+				选择套餐：
+			</view>
+			<view class="detailsTitle2">
+				陆子云
+			</view>
+		</view>
+		<view class="detailsTitle">
+			<view class="detailsTitle1">
+				套餐价格：
+			</view>
+			<view class="detailsTitle2">
+				陆子云
+			</view>
+		</view>
+		<view class="detailsTitle">
+			<view class="detailsTitle1">
+				收款方式：
+			</view>
+			<view class="detailsTitle2">
+				陆子云
+			</view>
+		</view>
+		<view class="detailsTitle">
+			<view class="detailsTitle1">
+				实收：
+			</view>
+			<view class="detailsTitle2">
+				陆子云
+			</view>
+		</view>
+		<view class="detailsTitle">
+			<view class="detailsTitle1">
+				未收：
+			</view>
+			<view class="detailsTitle2">
+				陆子云
+			</view>
+		</view>
+		<view class="detailsTitle">
+			<view class="detailsTitle1">
+				其他收费：
+			</view>
+			<view class="detailsTitle2">
+				陆子云
+			</view>
+		</view>
+		<view class="detailsTitle">
+			<view class="detailsTitle1">
+				服务开始时间：
+			</view>
+			<view class="detailsTitle2">
+				陆子云
+			</view>
+		</view>
+		<view class="detailsTitle">
+			<view class="detailsTitle1">
+				服务结束时间：
+			</view>
+			<view class="detailsTitle2">
+				陆子云
+			</view>
+		</view>
+		<view class="detailsTitle">
+			<view class="detailsTitle1">
+				签约房型：
+			</view>
+			<view class="detailsTitle2">
+				陆子云
+			</view>
+		</view>
+		<view class="detailsTitle">
+			<view class="detailsTitle1">
+				签约房号：
+			</view>
+			<view class="detailsTitle2">
+				陆子云
+			</view>
+		</view>
+		<view class="detailsTitle">
+			<view class="detailsTitle1">
+				签约时间：
+			</view>
+			<view class="detailsTitle2">
+				陆子云
+			</view>
+		</view>
+		<view class="detailsTitle4">
+			备注信息：
+		</view>
+		<view class="detailsTitle3">
+		</view>
+	</view>
+</view>
+</view>

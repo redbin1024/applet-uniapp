@@ -1,6 +1,6 @@
 {
   "usingComponents": {
-    "i-button": "/path/to/dist/button/index"
+    "van-popup": "@vant/weapp/popup/index"
   },
   "navigationBarTitleText": "客户列表"
 }

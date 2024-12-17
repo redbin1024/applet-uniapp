@@ -3,7 +3,7 @@
 		<!-- 导航条.tab太多的时候需要使用scrollview -->
 		<view class="navBar">
 			<block wx:for="{{tabs}}" wx:key="item">
-				<view id="{{index}}" class="navItem {{tabIndex == index ? 'active' : '' }}" bindtap="onTabClick">
+				<view id="{{index}}" class="navItem {{tabIndex == index ? 'active' : '' }}" bindtap="onTabClick" data-isallocation="{{item.isAllocation}}">
 					<view class="navItemTitle">{{item.name}}({{item.num}})</view>
 				</view>
 			</block>
@@ -17,7 +17,7 @@
 					<view class="section1">
 					<picker bindchange="bindPickerChange" value="{{indexSel}}" range="{{intentionalityList}}">
 						<view class="picker">
-						{{intentionalityList[indexSel]}}
+						{{intentLeve}}
 						</view>
 					</picker>
 					<image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
@@ -26,60 +26,72 @@
 			 <view class="section">
 				<view class="section__title">筛选:</view>
 				<view class="section1">
-					<picker mode="date" value="{{date}}" bindchange="bindDateChange">
+					<picker bindchange="bindPickerChange1" mode="selector" mode:value="{{indexSel1}}" range="{{followerList}}" range-key="name">
 						<view class="picker">
-							{{date?date:'请选择时间'}}
+						{{followerName}}
 						</view>
 					</picker>
 					<image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
 				</view>
-				
 					</view>
 			</view>
+			<view class="section2">
+				<view class="section__title1">筛选:</view>
+				<view class="section1_1">
+				<picker mode="date" value="{{date}}" bindchange="bindDateChange">
+					<view class="picker1">
+						{{date?date:'请选择时间'}}
+					</view>
+				</picker>
+				<image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
+			</view>
+		</view>
 		</view>
 		 <view>
 		 </view>
    <view class="list" wx:for="{{myPageList}}" wx:key="index">
+		 <view bindtap="next" data-id="{{item.customerId}}">
 		 <view class="list1">
 			 <view class="checkbox" wx:if="{{checkboxShow}}">
 				<checkbox checked="{{item.check}}" bindtap="check" data-id="{{item.customerId}}"/>
 			 </view>
 			 <view class="listName">
-				张三
+				{{item.name}}
 			 </view>
 			 <view class="listPhone">
-				13044251587
+				{{item.tel}}
 			 </view>
 			 <view class="listStatus">
-				 未入住
+				 {{item.status}}
 			 </view>
 		 </view>
 		 <view class="list2">
 			 <view class="list2_1">
 				 <text class="list2_2">渠道：</text>
-				 <text id="list2_3">小红书</text>
+				 <text id="list2_3">{{item.source}}</text>
 			 </view>
-			 <view class="list2_1">
+			 <view class="list2_4">
 				<text class="list2_2">客户归属：</text>
-				<text class="list2_3">李梅</text>
+				<text class="list2_3">{{item.followerName}}</text>
 			</view>
 			<view class="list2_1">
 				<text class="list2_2">是否有效：</text>
-				<text class="list2_3">是</text>
+				<text class="list2_3">{{item.isValid?'是':'否'}}</text>
 			</view>
 		 </view>
 		 <view id="list2">
 			<view class="list2_1">
 			 <text class="list2_2">创建人：</text>
-			 <text class="list2_3">李梅</text>
+			 <text class="list2_3">{{item.createUserName}}</text>
 		 </view>
 		 <view>
 			 <text class="list2_2">创建日期：</text>
-			 <text class="list2_3">2024-02-01</text>
+			 <text class="list2_3">{{item.createTime}}</text>
 		 </view>
 		</view>
 		<view class="fgx">
 		</view>
+	</view>
 		<view class="btns">
 			<view class="btn">
 				分配
@@ -89,9 +101,9 @@
 			</view>
 		</view>
 		<view class="label">
-			<view wx:if="{{tabIndex==0}}" style="background: #FF0000;border-top-right-radius: 20rpx;border-bottom-left-radius: 20rpx;">高意向</view>
-			<view wx:if="{{tabIndex==1}}" style="background: #F59A23;border-top-right-radius: 20rpx;border-bottom-left-radius: 20rpx;">中意向</view>
-			<view wx:if="{{tabIndex==2}}" style="background: #70B603;border-top-right-radius: 20rpx;border-bottom-left-radius: 20rpx;">低意向</view>
+			<view wx:if="{{item.intentLeve=='高意向'}}" style="background: #FF0000;border-top-right-radius: 20rpx;border-bottom-left-radius: 20rpx;">{{item.intentLeve}}</view>
+			<view wx:if="{{item.intentLeve=='中意向'}}" style="background: #F59A23;border-top-right-radius: 20rpx;border-bottom-left-radius: 20rpx;">{{item.intentLeve}}</view>
+			<view wx:if="{{item.intentLeve=='低意向'}}" style="background: #70B603;border-top-right-radius: 20rpx;border-bottom-left-radius: 20rpx;">{{item.intentLeve}}</view>
 		</view>
 	 </view>
 		</view>
@@ -99,7 +111,6 @@
 	<view class="black">
 	</view>
 	<view class="buttons" wx:if="{{!checkboxShow}}">
-		<i-button type="primary" bind:click="handleClick">这是一个按钮</i-button>
 		<view class="button" bindtap="add">
 			新增
 		</view>
@@ -115,4 +126,37 @@
 			确认分配
 		</view>
 	</view>
+
 </view>
+<!-- 中间弹窗 -->
+<view class="popup-box" wx:if="{{showIndex=='0'}}" bindtap="closePopup1"></view> 
+<view class="info-center"
+wx:if="{{showIndex=='0'}}">
+  <view class="row-info1">
+		<view class="floorTitle">
+			分配客户
+		</view>
+		<view >
+		<view class="floors_1">
+			<view class="floors_2">
+				员工姓名
+			</view>
+		 <view class="floor" >
+			<picker bindchange="bindPickerChanges" mode="selector" mode:value="{{charIndex}}" range="{{charList}}" range-key="label">
+				<view class="pickers">
+					<view class="picker">
+						{{label==''?'请选择':label}}
+					</view>
+					<image src="http://cdn.xiaodingdang1.com/2024/10/09/ce85f4a71f134db089186576c7946706.png" mode="" style="width: 18rpx;height: 12rpx;margin-left: 10rpx;"/>
+				</view>
+			</picker>
+		 </view>
+	</view>
+		</view>
+    <view class="row-btn">
+      <view class="left-btn" bindtap="closePopup1">取消</view>
+      <view class="right-btn" bindtap="allocationConfirm">确定</view>
+    </view>
+  </view>
+</view>
+

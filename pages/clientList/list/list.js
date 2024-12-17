@@ -7,6 +7,27 @@ Page({
    * 页面的初始数据
    */
   data: {
+    followerName:'负责人',
+    followerId:'',
+    followerList:[],
+    intentLeve:'全部',
+    isAllocation:0,
+    label:'',
+    showIndex:null,
+    show:false,
+    joinModeList: [{
+      name:'11111'
+    },
+    {
+      name:'2222'
+    },
+    {
+      name:'3333'
+    },
+    {
+      name:'44444'
+    }
+  ],
     pageSize:10,
     pageNum:1,
     types:'',
@@ -19,15 +40,18 @@ Page({
     tabs: [
       {
         name:'未分配',
-        num:'1000'
+        num:'1000',
+        isAllocation:0
       },
       {
         name:'已分配',
-        num:'999'
+        num:'999',
+        isAllocation:1
       },
       {
         name:'全部',
-        num:'1999'
+        num:'1999',
+        isAllocation:-1
       }
     ],
     tabIndex: 0
@@ -52,6 +76,7 @@ Page({
    */
   onShow() {
     this.getList()
+    this.getSales()//查询普通销售员工列表
   },
 
   /**
@@ -93,22 +118,45 @@ Page({
   onShareAppMessage() {
 
   },
+  togglePopup() {
+    this.setData({
+      show: !this.data.show,
+    });
+  },
    // 处理点击tab
    onTabClick(e) {
     let id = e.currentTarget.id;
+    let isAllocation=e.currentTarget.dataset.isallocation
     this.setData({
       tabIndex: id,
+      isAllocation:isAllocation,
+      pageNum:1
     })
+    this.getList()
   },
   bindPickerChange: function(e) {//意向度
     this.setData({
-      indexSel: e.detail.value
+      indexSel: e.detail.value,
+      intentLeve:this.data.intentionalityList[e.detail.value],
+      pageNum:1
     })
+    this.getList()
+  },
+  bindPickerChange1(e){//负责人
+    this.setData({
+      indexSel1: e.detail.value,
+      followerName:this.data.followerList[e.detail.value].name,
+      followerId:this.data.followerList[e.detail.value].userId,
+      pageNum:1
+    })
+    this.getList()
   },
   bindDateChange: function(e) {//时间筛选
     this.setData({
-      date: e.detail.value
+      date: e.detail.value,
+      pageNum:1
     })
+    this.getList()
   },
   checkbox(){
     //分配客户 取消分配
@@ -118,22 +166,14 @@ Page({
   },
   confirm(){
     //确认分配
-    wx.showActionSheet({
-      itemList: ['选项1', '选项2', '选项3'],
-      itemColor: '#FF0000', // 自定义文字颜色
-      showCancel:'取消',
-      confirmText:'确定',
-      success (res) {
-        if (!res.cancel) {
-          console.log(res.tapIndex);
-          // 这里可以根据点击的索引执行相应操作
-        }
-      },
-      fail (res) {
-        console.log(res.errMsg);
+    this.setData({
+      showIndex:0
+    })
+    wx.setPageStyle({
+      style: {
+        overflow: 'hidden'
       }
-    });
-    
+    })
     // if(this.data.listId.length==0){
     //   wx.showToast({
     //     title: '请选择需要分配的客户',
@@ -151,7 +191,19 @@ Page({
 			pageSize:left.data.pageSize,
 			pageNum:left.data.pageNum
     }
-    axios.get(api.allPage,data).then(res => {
+    if(left.data.isAllocation!=-1){
+      data.isAllocation=left.data.isAllocation
+    }
+    if(left.data.intentLeve!='全部'){
+      data.intentLeve=left.data.intentLeve
+    }
+    if(left.data.date){
+      data.createTime=left.data.date
+    }
+    if(left.data.followerId){
+      data.followerId=left.data.followerId
+    }
+    axios.get(api.seasPage,data).then(res => {
 			if(res.data.code==200){
         let data=res.data.rows
         let types =data.length == 10 ? 1 : 2;
@@ -198,5 +250,66 @@ Page({
     wx.navigateTo({
       url: '/pages/clientList/add/index',
     })
+  },
+  next(e){
+    let customerId=e.currentTarget.dataset.id
+    wx.navigateTo({
+      url: '/pages/clientList/details/details?customerId='+customerId,
+    })
+  },
+  onConfirm(value, index) {
+    Toast(`当前值：${value}, 当前索引：${index}`);
+  },
+  onCancel() {
+    Toast('取消');
+  },
+  closePopup1(){
+    //分配取消
+    this.setData({
+      showIndex:null
+    })
+    wx.setPageStyle({
+      style: {
+        overflow: 'auto'
+      }
+    })
+  },
+  allocationConfirm(){
+    //分配确定
+    this.setData({
+      showIndex:null
+    })
+    wx.setPageStyle({
+      style: {
+        overflow: 'auto'
+      }
+    })
+  },
+  add(){
+    //新增
+    wx.navigateTo({
+      url: '/pages/clientList/add/index',
+    })
+  },
+  getSales(){//查询普通销售员工列表
+    let left=this
+    axios.get(api.salesOptions).then(res => {
+			if(res.data.code==200){
+        let data=res.data.data
+        data.unshift({
+          userId:'',
+          name:'全部'
+        });
+           left.setData({
+            followerList:data
+           })
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+		})
   }
 })

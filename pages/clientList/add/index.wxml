@@ -3,22 +3,22 @@
 		客户姓名
 	</view>
 	<view class="inp">
-		<input type="text" placeholder="请输入客户姓名"/>
+		<input type="text" placeholder="请输入客户姓名" bindinput='bindInput' data-name="from.name"/>
 	</view>
 	<view class="title">
 		<text>*</text>联系方式
 	</view>
 	<view class="inp">
-		<input type="text" placeholder="请输入手机号"/>
+		<input type="number" placeholder="请输入手机号" bindinput='bindInput' data-name="from.tel"/>
 	</view>
 	<view class="title">
 		<text>*</text>线索来源
 	</view>
 	<view class="inp">
 		<picker bindchange="bindPickerChange" range="{{ sourceList }}" 
-									mode="selector" mode:value="{{index}}"  range-key="name">
+									mode="selector" mode:value="{{index}}"  range-key="channelName">
 									<view class="picker">
-											{{ source || "选择线索来源" }}
+											{{ from.source || "选择线索来源" }}
 											<image class="right-icon"
 													src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
 									</view>
@@ -28,9 +28,9 @@
 		预产期
 	</view>
 	<view class="inp">
-		<picker mode="date" value="{{date}}" bindchange="bindDateChange">
+		<picker mode="date" value="{{from.dueDate}}" bindchange="bindDateChange">
 				<view class="picker">
-					{{date?date:'请选择预产期'}}
+					{{from.dueDate?from.dueDate:'请选择预产期'}}
 					<image class="right-icon"
 							src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
 			</view>
@@ -66,10 +66,23 @@
 		<text>*</text>到店情况
 	</view>
 	<view class="inp">
-		<picker bindchange="bindPickerChange3" range="{{ NumberList }}" 
+		<picker bindchange="bindPickerChange4" range="{{ isArrivedList }}" 
 									mode="selector" mode:value="{{index3}}"  range-key="name">
 									<view class="picker">
-											{{ arrivedAtStoreNumber || "选择到店情况" }}
+											{{ isArrivedAtStore || "选择到店情况" }}
+											<image class="right-icon"
+													src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
+									</view>
+							</picker>
+	</view>
+	<view class="title" wx:if="{{ifisArrivedAtStore==1}}">
+		到店次数
+	</view>
+	<view class="inp"  wx:if="{{ifisArrivedAtStore==1}}">
+		<picker bindchange="bindPickerChange3" range="{{ NumberList }}" 
+									mode="selector" mode:value="{{index4}}"  range-key="name">
+									<view class="picker">
+											{{ from.arrivedAtStoreNumber || "选择到店次数" }}
 											<image class="right-icon"
 													src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
 									</view>
@@ -104,7 +117,7 @@
 		年龄
 	</view>
 	<view class="inp">
-		<input type="text" placeholder="请输入年龄"/>
+		<input type="number" placeholder="请输入年龄" bindinput='bindInput' data-name="from.age"/>
 	</view>
 	<view class="title">
 		宝妈生日
@@ -122,13 +135,13 @@
 		地址
 	</view>
 	<view class="inp">
-		<input type="text" placeholder="请输入地址"/>
+		<input type="text" placeholder="请输入地址" bindinput='bindInput' data-name="from.address"/>
 	</view>
 </view>
 <view class="black">
 </view>
 <view class="btns">
-	<view class="btn">
+	<view class="btn" bindtap="confirm">
 		确定
 	</view>
 </view>
