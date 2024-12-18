@@ -212,7 +212,7 @@ module.exports = {
   addLevel: baseUrl + "mp/room/add_level", //新增楼层 
   addRoom: baseUrl + "mp/room/add_room", //新增房间 
   listLevel: baseUrl + "mp/room/list_level", //获取楼层列表 
-  suiteOptions: baseUrl + "platform/suite/options", //获取房型列表 
+  suiteOptions: baseUrl + "mp/suite/options", //获取房型列表 
   infoMp: baseUrl + "mp/room/infoMp", // 查询房间列表
     //房型管理
     suiteMpList: baseUrl + "mp/suite/mpList", //查询房型列表
@@ -270,5 +270,7 @@ module.exports = {
 
     //公海
     seasPage: baseUrl + "mp/customer_track/seasPage", //公海分页查询
+    allocationCustomer: baseUrl + "mp/customer_track/allocationCustomer", //客户分配
+    seasTotal: baseUrl + "mp/customer_track/seasTotal", //公海数量查询
 };
 

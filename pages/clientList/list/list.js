@@ -7,11 +7,17 @@ Page({
    * 页面的初始数据
    */
   data: {
+    seasTotal:'',
+    customerIds:[],
+    indexSel2:'',
+    indexSel4:'',
+    staffName:'',
+    userId:'',
     followerName:'负责人',
     followerId:'',
     followerList:[],
     intentLeve:'全部',
-    isAllocation:0,
+    isAllocation:1,
     label:'',
     showIndex:null,
     show:false,
@@ -40,17 +46,17 @@ Page({
     tabs: [
       {
         name:'未分配',
-        num:'1000',
-        isAllocation:0
-      },
-      {
-        name:'已分配',
-        num:'999',
+        num:0,
         isAllocation:1
       },
       {
+        name:'已分配',
+        num:0,
+        isAllocation:2
+      },
+      {
         name:'全部',
-        num:'1999',
+        num:0,
         isAllocation:-1
       }
     ],
@@ -61,7 +67,7 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+  
   },
 
   /**
@@ -77,6 +83,7 @@ Page({
   onShow() {
     this.getList()
     this.getSales()//查询普通销售员工列表
+    this.getSeasTotal()
   },
 
   /**
@@ -158,6 +165,13 @@ Page({
     })
     this.getList()
   },
+  deleteDate(){
+    this.setData({
+      date:'',
+      pageNum:1
+    })
+    this.getList()
+  },
   checkbox(){
     //分配客户 取消分配
     this.setData({
@@ -166,6 +180,14 @@ Page({
   },
   confirm(){
     //确认分配
+     if(this.data.customerIds.length==0){
+      wx.showToast({
+        title: '请选择需要分配的客户',
+        icon: 'none',
+        duration: 2000//持续的时间
+      })
+      return
+    }
     this.setData({
       showIndex:0
     })
@@ -174,13 +196,7 @@ Page({
         overflow: 'hidden'
       }
     })
-    // if(this.data.listId.length==0){
-    //   wx.showToast({
-    //     title: '请选择需要分配的客户',
-    //     icon: 'none',
-    //     duration: 2000//持续的时间
-    //   })
-    // }
+   
   },
   getList(){
     wx.showLoading({
@@ -232,18 +248,19 @@ Page({
   },
   check(e){
     //勾选
-    let listId=this.data.listId
+    let customerIds=this.data.customerIds
+    let index=e.currentTarget.dataset.index
     let id= e.currentTarget.dataset.id
-    listId.forEach(item=>{
-      if(item==id){
-
+    const indexs = customerIds.indexOf(id);
+      if (indexs > -1) {
+        customerIds.splice(indexs, 1); // 已选中，移除
+      } else {
+        customerIds.push(id); // 未选中，添加
       }
-    })
-    listId.push(id)
     this.setData({
-      listId:listId
+      customerIds:customerIds
     })
-    console.log(listId);
+    console.log(customerIds,indexs);
   },
   add(){
     //新增
@@ -266,7 +283,25 @@ Page({
   closePopup1(){
     //分配取消
     this.setData({
-      showIndex:null
+      showIndex:null,
+       staffName:'',
+       userId:'',
+       indexSel4:''
+    })
+    wx.setPageStyle({
+      style: {
+        overflow: 'auto'
+      }
+    })
+  },
+  allocation(e){
+    //单个分配
+    let id=e.currentTarget.dataset.id
+    let customerId=[]
+    customerId.push(id)
+    this.setData({
+      showIndex:0,
+      customerIds:customerId,
     })
     wx.setPageStyle({
       style: {
@@ -276,14 +311,24 @@ Page({
   },
   allocationConfirm(){
     //分配确定
+    if(this.data.userId==''){
+      wx.showToast({
+        title:  '请选择需要分配的客户',
+        icon: 'none',
+        duration: 2000//持续的时间
+      })
+      return
+    }
     this.setData({
-      showIndex:null
+      showIndex:null,
+    
     })
     wx.setPageStyle({
       style: {
         overflow: 'auto'
       }
     })
+    this.getAllocationCustomer()
   },
   add(){
     //新增
@@ -296,10 +341,10 @@ Page({
     axios.get(api.salesOptions).then(res => {
 			if(res.data.code==200){
         let data=res.data.data
-        data.unshift({
-          userId:'',
-          name:'全部'
-        });
+        // data.unshift({
+        //   userId:'',
+        //   name:'全部'
+        // });
            left.setData({
             followerList:data
            })
@@ -311,5 +356,75 @@ Page({
             })
           }
 		})
-  }
+  },
+  bindPickerChanges(e){//分配客户
+    console.log(this.data.followerList[e.detail.value].userId);
+    this.setData({
+      indexSel4: e.detail.value,
+      staffName:this.data.followerList[e.detail.value].name,
+      userId:this.data.followerList[e.detail.value].userId,
+    })
+  },
+  getAllocationCustomer(){//客户分配
+    let left=this
+    let data={
+      customerIds:left.data.customerIds,
+      userId:left.data.userId
+    }
+    axios.post(api.allocationCustomer,data).then(res => {
+			if(res.data.code==200){
+        wx.showToast({
+          title:  '分配成功',
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+        left.setData({
+          showIndex:null,
+          staffName:'',
+          userId:'',
+          indexSel4:'',
+          customerIds:[],
+          checkboxShow:!left.data.checkboxShow
+        })
+        wx.setPageStyle({
+          style: {
+            overflow: 'auto'
+          }
+        })
+        left.getList()
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+		})
+  },
+  revamp(e){
+    //修改
+    let id=e.currentTarget.dataset.id
+    wx.navigateTo({
+      url: '/pages/salesSection/editCustom/index?id='+id,
+    })
+  },
+  getSeasTotal(){//公海数量查询
+    let left=this
+    axios.get(api.seasTotal).then(res => {
+			if(res.data.code==200){
+        let data=res.data.data
+           left.setData({
+            [`tabs[${0}].num`]:data.unTotal,
+            [`tabs[${1}].num`]:data.stTotal,
+            [`tabs[${2}].num`]:data.sumTotal
+           })
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+		})
+  },
 })

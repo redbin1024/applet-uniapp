@@ -3,13 +3,13 @@
 		客户姓名
 	</view>
 	<view class="inp">
-		<input type="text" placeholder="请输入客户姓名" bindinput='bindInput' data-name="from.name"/>
+		<input type="text" value="{{from.name}}" placeholder="请输入客户姓名" bindinput='bindInput' data-name="from.name"/>
 	</view>
 	<view class="title">
 		<text>*</text>联系方式
 	</view>
 	<view class="inp">
-		<input type="number" placeholder="请输入手机号" bindinput='bindInput' data-name="from.tel"/>
+		<input type="number" value="{{from.tel}}" placeholder="请输入手机号" bindinput='bindInput' data-name="from.tel"/>
 	</view>
 	<view class="title">
 		<text>*</text>线索来源
@@ -69,7 +69,7 @@
 		<picker bindchange="bindPickerChange4" range="{{ isArrivedList }}" 
 									mode="selector" mode:value="{{index3}}"  range-key="name">
 									<view class="picker">
-											{{ isArrivedAtStore || "选择到店情况" }}
+											{{ isToStore || "选择到店情况" }}
 											<image class="right-icon"
 													src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
 									</view>
@@ -92,32 +92,32 @@
 	写更进
 	</view>
 	<view class="inp">
-		<textarea value="" placeholder="请填写跟进..."/>
+		<textarea value="{{from.customerOperateBO.followUpLog}}" placeholder="请填写跟进..." bindinput='bindInput' data-name="from.customerOperateBO.followUpLog"/>
 	</view>
 	<view class="title">
 		客户标签
 		</view>
 		<view class="tag" wx:if="{{tagGroupShow}}">
-			 <view class="{{tagIndex==index?'tag1':'tag2'}}" wx:for="{{tagList}}" wx:if="{{index<=5}}" wx:key="index" bindtap="tag" data-index="{{index}}">
-				价格不透明
+			 <view class="{{tagIndex==index?'tag1':'tag2'}}" wx:for="{{tagsList}}" wx:if="{{index<=5}}" wx:key="index" bindtap="tag" data-index="{{index}}" data-id="{{item.id}}">
+				{{item.tagName}}
 			 </view>
 		</view>
 		<view class="tag" wx:if="{{!tagGroupShow}}">
-			<view class="{{tagIndex==index?'tag1':'tag2'}}" wx:for="{{tagList}}" wx:key="index" bindtap="tag" data-index="{{index}}">
-			 价格不透明
+			<view class="{{tagIndex==index?'tag1':'tag2'}}" wx:for="{{tagsList}}" wx:key="index" bindtap="tag" data-index="{{index}}" data-id="{{item.id}}">
+				{{item.tagName}}
 			</view>
 	 </view>
-	 <view class="unfold" wx:if="{{tagList.length>6}}" bindtap="unfold">
+	 <view class="unfold" wx:if="{{tagsList.length>6}}" bindtap="unfold">
 		<view>
 			{{tagGroupShow?'展开':'收起'}}
 		</view>
-		<image src="http://cdn.xiaodingdang1.com/2024/12/16/38b939d5e6074797874e32ff11baadb7.png" mode="" style="width: 20rpx;height: 13rpx;margin-left: 10rpx;"/>
+		<image src="{{tagGroupShow?'http://cdn.xiaodingdang1.com/2024/12/18/1049bba0c24049d395b5adb9141e796d.png':'http://cdn.xiaodingdang1.com/2024/12/18/f45a41ed9ebc46f6b5c4a662a1109a55.png'}}" mode="" style="width: 30rpx;height: 33rpx;margin-left: 10rpx;"/>
 	</view>
 	<view class="title">
 		年龄
 	</view>
 	<view class="inp">
-		<input type="number" placeholder="请输入年龄" bindinput='bindInput' data-name="from.age"/>
+		<input type="number" value="{{from.age}}" placeholder="请输入年龄" bindinput='bindInput' data-name="from.age"/>
 	</view>
 	<view class="title">
 		宝妈生日
@@ -135,7 +135,7 @@
 		地址
 	</view>
 	<view class="inp">
-		<input type="text" placeholder="请输入地址" bindinput='bindInput' data-name="from.address"/>
+		<input type="text" value="{{from.address}}" placeholder="请输入地址" bindinput='bindInput' data-name="from.address"/>
 	</view>
 </view>
 <view class="black">

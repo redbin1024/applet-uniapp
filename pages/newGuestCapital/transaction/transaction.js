@@ -127,7 +127,7 @@ Page({
     let left=this
     var newDate = new Date()
     var year = newDate.getFullYear()
-    var  mont =newDate.getMonth() + 1
+    var  mont =newDate.getMonth()
     var day=newDate.getDate();
     var  monthDate=year+'-'+mont
     var  contractSignDate=year+'-'+mont+'-'+day
@@ -153,7 +153,7 @@ left.setData({
             data.contractSignDate=contractSignDate
           }
           if (left.data.newMonth == -1) {//本月
-            data.monthDate= monthDate;
+            data.monthDate=monthDate;
           }
           if (left.data.newMonth != -1&& left.data.newMonth != -3&& left.data.newMonth != -2) {
               data.monthDate=newMonths

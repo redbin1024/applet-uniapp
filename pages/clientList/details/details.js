@@ -6,13 +6,9 @@ Page({
    * 页面的初始数据
    */
   data: {
+    OrderDetail:'',
     customerDetail:'',
-    steps:[
-			{text:'2024年2月5日',desc:'这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录'},
-			{text:'2024年2月5日',desc:'这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录'},
-			{text:'2024年2月5日',desc:'这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录'},
-			{text:'2024年2月5日',desc:'这是一条跟进记录这是一条跟进记录这是一条跟进记录这是一条跟进记录'}
-		],
+    steps:[],
     tabs: [
       {
         name:'详情信息',
@@ -24,7 +20,7 @@ Page({
         name:'订单详情',
       }
     ],
-    tabIndex:1,
+    tabIndex:0,
     intentionTab:['高意向','中意向','低意向'],
     statusList:[
       {
@@ -45,6 +41,8 @@ Page({
    */
   onLoad(options) {
     this.getCustomerDetail(options.customerId)//查询客户详情
+    this.getFollowedLogs(options.customerId)//分页查询跟进记录列表
+    this.getOrderDetail(options.customerId)//获取订单详情-销售端
   },
 
   /**
@@ -110,15 +108,37 @@ Page({
       axios.get(api.customerDetail,data).then(res => {
         if(res.data.code==200){
           let data=res.data.data
+             left.setData({
+              customerDetail:data,
+             })
+            }else{
+              wx.showToast({
+                title:  res.data.msg,
+                icon: 'none',
+                duration: 2000//持续的时间
+              })
+            }
+      })
+    },
+    getFollowedLogs(customerId){//分页查询跟进记录列表
+      let left=this
+      let data={
+        pageSize:100,
+        pageNum:1,
+        customerId:customerId
+      }
+      axios.get(api.followedLogs,data).then(res => {
+        if(res.data.code==200){
+          let data=res.data.rows
           let steps=[]
-             data.followUpLogs.forEach(item=>{
+             data.forEach(item=>{
               steps.push({
                 text:item.updateTime,
                 desc:item.notes
               })
              })
              left.setData({
-              customerDetail:data,
+              followedLogs:data,
               steps:steps
              })
             }else{
@@ -129,5 +149,25 @@ Page({
               })
             }
       })
-    }
+    },
+    getOrderDetail(customerId){//获取订单详情-销售端
+      let left=this
+      let data={
+        customerId:customerId
+      }
+      axios.get(api.getOrderDetail,data).then(res => {
+        if(res.data.code==200){
+          let data=res.data.data
+             left.setData({
+              OrderDetail:data,
+             })
+            }else{
+              wx.showToast({
+                title:  res.data.msg,
+                icon: 'none',
+                duration: 2000//持续的时间
+              })
+            }
+      })
+    },
 })

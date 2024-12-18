@@ -15,7 +15,7 @@
 				<view class="section">
 						<view class="section__title">意向度:</view>
 					<view class="section1">
-					<picker bindchange="bindPickerChange" value="{{indexSel}}" range="{{intentionalityList}}">
+					<picker bindchange="bindPickerChange" value="{{indexSel2}}" range="{{intentionalityList}}">
 						<view class="picker">
 						{{intentLeve}}
 						</view>
@@ -39,8 +39,13 @@
 				<view class="section__title1">筛选:</view>
 				<view class="section1_1">
 				<picker mode="date" value="{{date}}" bindchange="bindDateChange">
-					<view class="picker1">
-						{{date?date:'请选择时间'}}
+					<view class="picker2">
+						<view class="picker1">
+							{{date?date:'请选择时间'}}
+						</view>
+						<view class="picker3">
+					<image src="http://cdn.xiaodingdang1.com/2024/12/18/97049940beff4dab867a6d2e38ac31a0.png" mode="" style="width: 30rpx;height: 30rpx;" bindtap="deleteDate"/>
+						</view>
 					</view>
 				</picker>
 				<image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
@@ -53,26 +58,26 @@
 		 <view bindtap="next" data-id="{{item.customerId}}">
 		 <view class="list1">
 			 <view class="checkbox" wx:if="{{checkboxShow}}">
-				<checkbox checked="{{item.check}}" bindtap="check" data-id="{{item.customerId}}"/>
+				<checkbox checked="{{item.check}}" catchtap="check" data-id="{{item.customerId}}" data-index="{{index}}"/>
 			 </view>
 			 <view class="listName">
-				{{item.name}}
+				{{item.name?item.name:'--'}}
 			 </view>
 			 <view class="listPhone">
-				{{item.tel}}
+				{{item.tel?item.tel:'--'}}
 			 </view>
 			 <view class="listStatus">
-				 {{item.status}}
+				 {{item.followerId?'已分配':'未分配'}}
 			 </view>
 		 </view>
 		 <view class="list2">
 			 <view class="list2_1">
 				 <text class="list2_2">渠道：</text>
-				 <text id="list2_3">{{item.source}}</text>
+				 <text id="list2_3">{{item.source?item.source:'--'}}</text>
 			 </view>
 			 <view class="list2_4">
 				<text class="list2_2">客户归属：</text>
-				<text class="list2_3">{{item.followerName}}</text>
+				<text class="list2_3">{{item.followerName?item.followerName:'--'}}</text>
 			</view>
 			<view class="list2_1">
 				<text class="list2_2">是否有效：</text>
@@ -82,21 +87,21 @@
 		 <view id="list2">
 			<view class="list2_1">
 			 <text class="list2_2">创建人：</text>
-			 <text class="list2_3">{{item.createUserName}}</text>
+			 <text class="list2_3">{{item.createUserName?item.createUserName:'--'}}</text>
 		 </view>
 		 <view>
 			 <text class="list2_2">创建日期：</text>
-			 <text class="list2_3">{{item.createTime}}</text>
+			 <text class="list2_3">{{item.createTime?item.createTime:'--'}}</text>
 		 </view>
 		</view>
 		<view class="fgx">
 		</view>
 	</view>
 		<view class="btns">
-			<view class="btn">
+			<view class="btn" wx:if="{{!item.followerId}}"  bindtap="allocation" data-id="{{item.customerId}}" data-userid="{{item.userId}}">
 				分配
 			</view>
-			<view class="btn">
+			<view class="btn" bindtap="revamp" data-id="{{item.customerId}}">
 				修改
 			</view>
 		</view>
@@ -142,10 +147,10 @@ wx:if="{{showIndex=='0'}}">
 				员工姓名
 			</view>
 		 <view class="floor" >
-			<picker bindchange="bindPickerChanges" mode="selector" mode:value="{{charIndex}}" range="{{charList}}" range-key="label">
+			<picker bindchange="bindPickerChanges" mode="selector" mode:value="{{indexSel4}}" range="{{followerList}}" range-key="name">
 				<view class="pickers">
 					<view class="picker">
-						{{label==''?'请选择':label}}
+						{{staffName?staffName:'请选择'}}
 					</view>
 					<image src="http://cdn.xiaodingdang1.com/2024/10/09/ce85f4a71f134db089186576c7946706.png" mode="" style="width: 18rpx;height: 12rpx;margin-left: 10rpx;"/>
 				</view>

@@ -208,7 +208,8 @@
     "pages/clientTab/tagList/tagList",
     "pages/clientList/list/list",
     "pages/clientList/add/index",
-    "pages/clientList/details/details"
+    "pages/clientList/details/details",
+    "pages/clientList/update/update"
   ],
   "subPackages": [
     {
@@ -284,11 +285,11 @@
       "desc": "你的位置信息将用于小程序位置接口的效果展示"
     }
   },
-  "usingComponents":{
-    "van-button":"@vant/weapp/button/index",
-    "van-search":"@vant/weapp/search/index",
-    "van-icon":"@vant/weapp/icon/index",
-    "van-grid-item":"@vant/weapp/grid-item/index",
+  "usingComponents": {
+    "van-button": "@vant/weapp/button/index",
+    "van-search": "@vant/weapp/search/index",
+    "van-icon": "@vant/weapp/icon/index",
+    "van-grid-item": "@vant/weapp/grid-item/index",
     "van-steps": "@vant/weapp/steps/index",
     "van-picker": "@vant/weapp/picker/index"
   }

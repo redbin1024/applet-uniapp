@@ -6,18 +6,25 @@ Page({
    * 页面的初始数据
    */
   data: {
+    tagsList:[],
     from:{
      name:'',
      tel:'',
      source:'',
      isValid:'',
-     isArrivedAtStore:'',
+     isToStore:'',
      arrivedAtStoreNumber:'',
      age:'',
      address:'',
-     momBirthday:''
+     momBirthday:'',
+     dueDate:'',
+     customerOperateBO:{
+      followUpLog:'',
+      customerTagId:'',
+      intentLeve:''
+     }
     },
-    isArrivedAtStore:'',
+    isToStore:'',
     ifisArrivedAtStore:'',
     tagGroupShow:true,
     tagList:[1,2,3,4,5,6,7],
@@ -77,6 +84,11 @@ Page({
    */
   onLoad(options) {
    this.getSourceList()
+   this.getTagsList()
+   if(options.customerId){
+    this.getCustomerDetail(options.customerId)
+   }
+   
   },
 
   /**
@@ -154,7 +166,8 @@ Page({
      let value=e.detail.value
      this.setData({
        index2:value,
-       intentionality:this.data.intentionalityList[value].name
+       intentionality:this.data.intentionalityList[value].name,
+       'from.customerOperateBO.intentLeve':this.data.intentionalityList[value].name
      })
   },
   bindPickerChange3(e){
@@ -170,8 +183,8 @@ Page({
   let value=e.detail.value
   this.setData({
     index3:value,
-    isArrivedAtStore:this.data.isArrivedList[value].name,
-    'from.isArrivedAtStore':this.data.isArrivedList[value].check,
+    isToStore:this.data.isArrivedList[value].name,
+    'from.isToStore':this.data.isArrivedList[value].check,
     ifisArrivedAtStore:this.data.isArrivedList[value].checked,
   })
   if (this.data.isArrivedList[value].checked==0) {
@@ -190,8 +203,10 @@ Page({
 tag(e){
   //标签选择
   let index=e.currentTarget.dataset.index
+  let id=e.currentTarget.dataset.id
   this.setData({
-    tagIndex:index
+    tagIndex:index,
+    'from.customerOperateBO.customerTagId':id
   })
 },
 unfold(){
@@ -278,7 +293,7 @@ confirm(){
     })
     return
   }
-  if(data.isArrivedAtStore==''){
+  if(data.isToStore==''){
     wx.showToast({
       title:  '请选择是否到店',
       icon: 'none',
@@ -287,5 +302,26 @@ confirm(){
     return
   }
   this.getadd()
-}
+},
+getTagsList(){//查询客户标签列表
+  let left=this
+  let data={
+    pageSize:100,
+    pageNum:1
+  }
+  axios.get(api.tagsList,data).then(res => {
+    if(res.data.code==200){
+      let data=res.data.data
+         left.setData({
+          tagsList:data
+         })
+        }else{
+          wx.showToast({
+            title:  res.data.msg,
+            icon: 'none',
+            duration: 2000//持续的时间
+          })
+        }
+  })
+},
 })

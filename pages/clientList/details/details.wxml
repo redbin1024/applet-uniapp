@@ -2,23 +2,23 @@
 	<view class="head">
 		<view class="list1">
 			<view class="listName">
-			 {{customerDetail.name}}
+			 {{customerDetail.name?customerDetail.name:'--'}}
 			</view>
 			<view class="listPhone">
-			  {{customerDetail.tel}}
+			  {{customerDetail.tel?customerDetail.tel:'--'}}
 			</view>
 			<view class="listStatus">
-				{{customerDetail.status}}
+				{{customerDetail.followerId?'已分配':"未分配"}}
 			</view>
 		</view>
 		<view class="list2">
 			<view class="list2_1">
 				<text class="list2_2">渠道：</text>
-				<text id="list2_3"> {{customerDetail.source}}</text>
+				<text id="list2_3"> {{customerDetail.source?customerDetail.source:'--'}}</text>
 			</view>
 			<view class="list2_4">
 			 <text class="list2_2">客户归属：</text>
-			 <text class="list2_3"> {{customerDetail.followerName}}</text>
+			 <text class="list2_3"> {{customerDetail.followerName?customerDetail.followerName:'--'}}</text>
 		 </view>
 		 <view class="list2_1">
 			 <text class="list2_2">是否有效：</text>
@@ -28,11 +28,11 @@
 		<view id="list2">
 		 <view class="list2_1">
 			<text class="list2_2">创建人：</text>
-			<text class="list2_3"> {{customerDetail.createUserName}}</text>
+			<text class="list2_3"> {{customerDetail.createUserName?customerDetail.createUserName:'--'}}</text>
 		</view>
 		<view>
 			<text class="list2_2">创建日期：</text>
-			<text class="list2_3"> {{customerDetail.createTime}}</text>
+			<text class="list2_3"> {{customerDetail.createTime?customerDetail.createTime:'--'}}</text>
 		</view>
 	 </view>
 	 <view class="label">
@@ -57,7 +57,7 @@
 				姓名：
 			</view>
 			<view class="detailsTitle2">
-				{{customerDetail.name}}
+				{{customerDetail.name?customerDetail.name:'--'}}
 			</view>
 		</view>
 		<view class="detailsTitle">
@@ -65,7 +65,7 @@
 				联系方式：
 			</view>
 			<view class="detailsTitle2">
-				{{customerDetail.tel}}
+				{{customerDetail.tel?customerDetail.tel:'--'}}
 			</view>
 		</view>
 		<view class="detailsTitle">
@@ -73,7 +73,7 @@
 				宝妈生日：
 			</view>
 			<view class="detailsTitle2">
-				{{customerDetail.birthday}}
+				{{customerDetail.birthday?customerDetail.birthday:'--'}}
 			</view>
 		</view>
 		<view class="detailsTitle">
@@ -81,7 +81,7 @@
 				预产期：
 			</view>
 			<view class="detailsTitle2">
-				{{customerDetail.dueDate}}
+				{{customerDetail.dueDate?customerDetail.dueDate:'--'}}
 			</view>
 		</view>
 		<view class="detailsTitle">
@@ -89,7 +89,7 @@
 				地址：
 			</view>
 			<view class="detailsTitle2">
-				{{customerDetail.address}}
+				{{customerDetail.address?customerDetail.address:'--'}}
 			</view>
 		</view>
 		<view class="detailsTitle">
@@ -97,7 +97,7 @@
 				渠道：
 			</view>
 			<view class="detailsTitle2">
-				{{customerDetail.source}}
+				{{customerDetail.source?customerDetail.source:"--"}}
 			</view>
 		</view>
 		<view class="detailsTitle">
@@ -113,7 +113,7 @@
 				意向度：
 			</view>
 			<view class="detailsTitle2">
-				{{customerDetail.intentLeve}}
+				{{customerDetail.intentLeve?customerDetail.intentLeve:'--'}}
 			</view>
 		</view>
 		<view class="detailsTitle" wx:if="{{customerDetail.arrivedAtStoreNumber}}">
@@ -121,7 +121,7 @@
 				到店次数：
 			</view>
 			<view class="detailsTitle2">
-				{{customerDetail.arrivedAtStoreNumber}}
+				{{customerDetail.arrivedAtStoreNumber?customerDetail.arrivedAtStoreNumber:'--'}}
 			</view>
 		</view>
 		<view class="detailsTitle">
@@ -129,14 +129,14 @@
 				创建时间：
 			</view>
 			<view class="detailsTitle2">
-				{{customerDetail.createTime}}
+				{{customerDetail.createTime?customerDetail.createTime:'--'}}
 			</view>
 		</view>
 		<view class="detailsTitle4">
 			备注信息：
 		</view>
 		<view class="detailsTitle3">
-			{{customerDetail.notes}}
+			{{customerDetail.notes?customerDetail.notes:'--'}}
 		</view>
 	</view>
 	<view wx:if="{{tabIndex==1}}" class="record">
@@ -165,8 +165,8 @@
 			客户标签
 		</view>
 		<view class="intentionTab">
-			<view wx:for="{{statusList}}" wx:key="index" class="intentionTab1">
-				{{item}}
+			<view wx:for="{{followedLogs}}" wx:key="index" class="intentionTab1">
+				{{item.customerTagName}}
 			</view>
 		</view>
 		<view class="title">
@@ -181,7 +181,7 @@
 				选择套餐：
 			</view>
 			<view class="detailsTitle2">
-				陆子云
+				{{OrderDetail.mealName?OrderDetail.mealName:'--'}}
 			</view>
 		</view>
 		<view class="detailsTitle">
@@ -189,7 +189,7 @@
 				套餐价格：
 			</view>
 			<view class="detailsTitle2">
-				陆子云
+				{{OrderDetail.mealAmount?OrderDetail.mealAmount:'--'}}
 			</view>
 		</view>
 		<view class="detailsTitle">
@@ -197,7 +197,7 @@
 				收款方式：
 			</view>
 			<view class="detailsTitle2">
-				陆子云
+				{{OrderDetail.actualPaymentType==0?'定金':OrderDetail.actualPaymentType==1?'合同金':'--'}}
 			</view>
 		</view>
 		<view class="detailsTitle">
@@ -205,7 +205,7 @@
 				实收：
 			</view>
 			<view class="detailsTitle2">
-				陆子云
+				{{OrderDetail.paymentAmount?OrderDetail.paymentAmount:'--'}}
 			</view>
 		</view>
 		<view class="detailsTitle">
@@ -213,7 +213,7 @@
 				未收：
 			</view>
 			<view class="detailsTitle2">
-				陆子云
+				{{OrderDetail.unpaidAmount?OrderDetail.unpaidAmount:'--'}}
 			</view>
 		</view>
 		<view class="detailsTitle">
@@ -221,7 +221,7 @@
 				其他收费：
 			</view>
 			<view class="detailsTitle2">
-				陆子云
+				{{OrderDetail.otherAmount?OrderDetail.otherAmount:'--'}}
 			</view>
 		</view>
 		<view class="detailsTitle">
@@ -229,7 +229,7 @@
 				服务开始时间：
 			</view>
 			<view class="detailsTitle2">
-				陆子云
+				{{OrderDetail.serviceStartDate?OrderDetail.serviceStartDate:'--'}}
 			</view>
 		</view>
 		<view class="detailsTitle">
@@ -237,7 +237,7 @@
 				服务结束时间：
 			</view>
 			<view class="detailsTitle2">
-				陆子云
+				{{OrderDetail.serviceEndDate?OrderDetail.serviceEndDate:'--'}}
 			</view>
 		</view>
 		<view class="detailsTitle">
@@ -245,7 +245,7 @@
 				签约房型：
 			</view>
 			<view class="detailsTitle2">
-				陆子云
+				<!-- {{OrderDetail.}} -->
 			</view>
 		</view>
 		<view class="detailsTitle">
@@ -253,7 +253,7 @@
 				签约房号：
 			</view>
 			<view class="detailsTitle2">
-				陆子云
+				{{OrderDetail.roomNumber?OrderDetail.roomNumber:'--'}}
 			</view>
 		</view>
 		<view class="detailsTitle">
@@ -261,13 +261,14 @@
 				签约时间：
 			</view>
 			<view class="detailsTitle2">
-				陆子云
+				{{OrderDetail.contractSignDate?OrderDetail.contractSignDate:'--'}}
 			</view>
 		</view>
 		<view class="detailsTitle4">
 			备注信息：
 		</view>
 		<view class="detailsTitle3">
+			{{OrderDetail.contractNotes?OrderDetail.contractNotes:'--'}}
 		</view>
 	</view>
 </view>
