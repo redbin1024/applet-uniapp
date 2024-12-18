@@ -39,16 +39,16 @@
 				<view class="section__title1">筛选:</view>
 				<view class="section1_1">
 				<picker mode="date" value="{{date}}" bindchange="bindDateChange">
-					<view class="picker2">
 						<view class="picker1">
 							{{date?date:'请选择时间'}}
 						</view>
-						<view class="picker3">
-					<image src="http://cdn.xiaodingdang1.com/2024/12/18/97049940beff4dab867a6d2e38ac31a0.png" mode="" style="width: 30rpx;height: 30rpx;" bindtap="deleteDate"/>
-						</view>
-					</view>
 				</picker>
+				<view class="picker2">
+					<view class="picker3">
+						<image src="http://cdn.xiaodingdang1.com/2024/12/18/97049940beff4dab867a6d2e38ac31a0.png" mode="" style="width: 30rpx;height: 30rpx;" bindtap="deleteDate"/>
+							</view>
 				<image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
+					</view>
 			</view>
 		</view>
 		</view>

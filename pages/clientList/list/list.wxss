@@ -54,7 +54,7 @@
 	width: 12%;
 }
 .section__title{
-	width: 32%;
+	width: 35%;
 }
 .section1_1{
 	width: 85%;
@@ -63,7 +63,7 @@
 	justify-content: space-between;
 }
 .section1{
-	width: 60%;
+	width: 57%;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -290,7 +290,7 @@ color: #FF0000;
 }
 
 .picker1{
-	width: 80%;
+	width: 85%;
 }
 .picker3{
 	width: 20%;
@@ -299,4 +299,6 @@ color: #FF0000;
 .picker2{
 	display: flex;
 	align-items: center;
+	justify-content: space-between;
+	width: 15%;
 }
