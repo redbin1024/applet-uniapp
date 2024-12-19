@@ -272,5 +272,7 @@ module.exports = {
     seasPage: baseUrl + "mp/customer_track/seasPage", //公海分页查询
     allocationCustomer: baseUrl + "mp/customer_track/allocationCustomer", //客户分配
     seasTotal: baseUrl + "mp/customer_track/seasTotal", //公海数量查询
+    refundSeas: baseUrl + "mp/customer_track/refundSeas", //退回公海
 };
+
 

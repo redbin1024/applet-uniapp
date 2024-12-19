@@ -370,11 +370,17 @@ color: #646A73;
   margin-right: 12rpx;
   display: flex;
 }
-
-.clue_item {
+.clue_item1 {
   display: flex;
   align-items: center;
   width: 50%;
+  position: relative;
+}
+.clue_item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  position: relative;
 }
 
 .clue_item .clue_icon {
@@ -414,6 +420,16 @@ color: #646A73;
   border-radius: 6rpx 6rpx 6rpx 6rpx;
   font-family: PingFang SC, PingFang SC;
   font-weight: 400;
+  font-size: 28rpx;
+  color: #ffffff;
+  padding: 6rpx 20rpx;
+  position: absolute;
+  right: 0;
+}
+.onbtn1{
+  background: #3f6fff;
+  border-radius: 6rpx 6rpx 6rpx 6rpx;
+  font-family: PingFang SC, PingFang SC;
   font-size: 28rpx;
   color: #ffffff;
   padding: 6rpx 20rpx;

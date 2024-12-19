@@ -582,5 +582,49 @@ Page({
       wx.navigateTo({
         url: '/pages/newGuestCapital/ddList/ddList?newMonth='+this.data.newMonth+'&year='+this.data.year,
       })
+    },
+    sendBack(e){
+      let left=this
+      let customerId=e.currentTarget.dataset.id
+      //退回公海
+      wx.showModal({
+        title: '提示',
+        content: '是否确定退回公海?',
+        success: function (res) {
+          if (res.confirm) {
+            // 用户点击确定后的逻辑处理
+            left.getRefundSeas(customerId)
+          } else if (res.cancel) {
+            // 用户点击取消后的逻辑处理
+          }
+        },
+        fail: function (err) {
+          console.error('弹窗失败', err);
+          // 弹窗失败的错误处理
+        }
+      });
+      
+    },
+    getRefundSeas(customerId){
+      let left=this
+      let data={
+        customerId:customerId
+      }
+      axios.get(api.refundSeas, data).then((res) => {
+        if (res.data.code == 200) {
+          wx.showToast({
+            title: '退回成功',
+            icon: "none",
+            duration: 2000, //持续的时间
+          });
+          left.getPageList();
+        } else {
+          wx.showToast({
+            title: res.data.msg,
+            icon: "none",
+            duration: 2000, //持续的时间
+          });
+        }
+      });
     }
 });

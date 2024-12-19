@@ -38,7 +38,7 @@
 			<view class="section2">
 				<view class="section__title1">筛选:</view>
 				<view class="section1_1">
-				<picker mode="date" value="{{date}}" bindchange="bindDateChange">
+				<picker mode="date" fields="month" value="{{date}}" bindchange="bindDateChange">
 						<view class="picker1">
 							{{date?date:'请选择时间'}}
 						</view>

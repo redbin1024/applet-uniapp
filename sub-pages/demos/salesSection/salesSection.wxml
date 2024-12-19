@@ -305,7 +305,7 @@
                                 </view>
                             </view>
                             <view class="clue_itme_content">
-                                <view class="clue_item">
+                                <view class="clue_item1">
                                     <image class="clue_icon"
                                         src="http://cdn.xiaodingdang1.com/2024/09/03/f3f0b8dcbaec498a93e4f6fa2046b0da.png" />
                                     <view class="info">
@@ -326,7 +326,7 @@
                                     <span
                                         class="{{item.reminderStatus?'reminded':'not-reminded'}}">{{item.reminderStatus?'已开启':'未开启'}}</span>
                                 </view> -->
-                                <view class="clue_item">
+                                <view class="clue_item1">
                                     <image class="clue_icon"
                                         src="http://cdn.xiaodingdang1.com/2024/10/10/ef4ad2e3c0724e33909331a01f5e902f.png" />
                                     <view class="info">
@@ -352,6 +352,7 @@
                                     <view class="info_text info"
                                         style="color:{{item.isToStore?'#646A73':'#3f6fff'}}">
                                         {{item.isToStore?'是':'否'}}</view>
+                                        <view class="onbtn1" catchtap="sendBack" data-id="{{item.customerId}}" wx:if="{{item.followerId}}">退回公海</view>
                                 </view>
                                 <view class="clue_item">
                                     <image class="clue_icon"

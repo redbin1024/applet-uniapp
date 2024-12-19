@@ -162,11 +162,11 @@ Page({
               OrderDetail:data,
              })
             }else{
-              wx.showToast({
-                title:  res.data.msg,
-                icon: 'none',
-                duration: 2000//持续的时间
-              })
+              // wx.showToast({
+              //   title:  res.data.msg,
+              //   icon: 'none',
+              //   duration: 2000//持续的时间
+              // })
             }
       })
     },
