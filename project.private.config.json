@@ -3270,6 +3270,20 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newLogin/addEmployee/addEmployee",
+          "query": "type=2&employeeId=undefined&roleCode=ADMIN&currentindex=1",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newGuestCapital/newRoom/room",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

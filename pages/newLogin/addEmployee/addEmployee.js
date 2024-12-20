@@ -7,6 +7,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    open:false,
     roomNumberIndex:'',
     roomNumberList:[],
     wzColor:'black',
@@ -24,6 +25,7 @@ Page({
     from:{
       name:'',
       phone:'',
+      initPassword:''
       // postId:'',
       // roleId:'',
       // password:''
@@ -184,6 +186,14 @@ Page({
    if(from.phone.length!=11){
     wx.showToast({
       title: '请填写11位联系方式',
+      icon: 'none',
+      duration: 2000//持续的时间
+    })
+    return
+   }
+   if(from.initPassword==''&&this.data.type==2){
+    wx.showToast({
+      title: '请填写登录密码',
       icon: 'none',
       duration: 2000//持续的时间
     })
@@ -478,6 +488,11 @@ Page({
      this.setData({
       roomNumberList:roomNumberList
     })
-  }
+  },
+  switch() {
+    this.setData({
+      open: !this.data.open
+    })
+  },
 
 })

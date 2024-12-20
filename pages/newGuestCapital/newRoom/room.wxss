@@ -121,9 +121,14 @@
 .inquire2_3 picker {
 	width: 90%;
 }
-
+.picker{
+	color: #3F6FFF;
+}
+.inquires4_1{
+	color: #3F6FFF;
+}
 .inquire2_4 {
-	font-size: #333333;
+	color: #3F6FFF;
 	font-size: 28rpx;
 	width: 90%;
 }
@@ -1137,4 +1142,9 @@ page {
 	width: 0;
 	height: 0;
 	color: transparent;
+}
+
+.baseSty{
+	height: 80rpx;
+	background: #fff;
 }

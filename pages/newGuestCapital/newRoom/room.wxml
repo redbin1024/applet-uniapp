@@ -38,7 +38,7 @@
 							房型
 						</view>
 						<view class="inquires4">
-							<view>
+							<view  class="inquires4_1">
 								{{typeName}}
 							</view>
 							<view>
@@ -116,6 +116,8 @@
 						</view>
 					</view>
 				</scroll-view>
+				<view class="baseSty">
+				</view>
 			</view>
 		</view>
 		<view wx:if="{{tabIndex==0}}">

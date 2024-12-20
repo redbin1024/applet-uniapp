@@ -183,3 +183,15 @@ button{
   bottom: 0;
   width: 50%;
 }
+.eye {
+  width: 40rpx;
+  height: 40rpx;
+  margin-left: 20rpx;
+  flex-shrink: 0;
+}
+.content2_2{
+	width: 90%;
+}
+.content2_3{
+	width: 10%;
+}

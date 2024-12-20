@@ -1,4 +1,4 @@
-<navigation background="{{bgColor}}" color="{{wzColor}}" title='注册登陆' isSowArrow="{{false}}"></navigation>
+<navigation background="{{bgColor}}" color="{{wzColor}}" title='注册登录' isSowArrow="{{false}}"></navigation>
 <view class="main">
 	<view class="mainss">
 		<image src="http://cdn.xiaodingdang1.com/2024/09/19/0323badff2c3464a8e091163002d4676.png" mode="" style="width: 96rpx;height: 96rpx;"/>
@@ -10,7 +10,7 @@
 		</view>
 		<view class="inputContent1">
 			<view class="inputContent">
-				<input type="text"  placeholder="请输入用户名称"  bindinput='bindInput' data-name="userName"  placeholder-class="b-palceholder"/>
+				<input type="text"  placeholder="请输入联系方式"  bindinput='bindInput' data-name="userName"  placeholder-class="b-palceholder"/>
 			</view>
 			<view class="inputContent" id="inputContent">
 				<input type="text" bindinput='bindInput' placeholder="请输入登录密码"  data-name="passWord" placeholder-class="b-palceholder"/>
