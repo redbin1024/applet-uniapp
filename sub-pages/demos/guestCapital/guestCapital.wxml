@@ -121,7 +121,7 @@
 		 </view>
 		 </view>
 		 <view class="tablists" wx:if="{{tagGroupShow}}">
-			<view class="tab" wx:for="{{tagGroup}}" wx:key="index" wx:if="{{index<=6}}" bindtap="tabDetails" data-id="{{item.customerTagId}}">
+			<view class="tab" wx:for="{{tagGroup}}" wx:key="index" wx:if="{{index<6}}" bindtap="tabDetails" data-id="{{item.customerTagId}}">
 				<view class="tabName">
 					{{item.tagName}}
 				</view>
@@ -140,13 +140,13 @@
 				</view>
 			 </view>
 		 </view>
-		 <view class="unfold" bindtap="unfold1" wx:if="{{!tagGroupShow}}">
+		 <view class="unfold" bindtap="unfold" wx:if="{{!tagGroupShow}}">
 			<view class="unfoldTitle">
 				收起
 			</view>
 				<image src="http://cdn.xiaodingdang1.com/2024/12/03/b94f8b177cce44299a0262e09f3cc192.png" mode="" style="width: 28rpx;height: 16rpx;margin-left: 10rpx;"/>
 		</view>
-		 <view class="unfold" bindtap="unfold" wx:if="{{tagGroup.length>6}}">
+		 <view class="unfold" bindtap="unfold" wx:if="{{tagGroupShow&&tagGroup.length>6}}">
 			<view class="unfoldTitle">
 				查看更多
 			</view>

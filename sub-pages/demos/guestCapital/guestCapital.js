@@ -1032,11 +1032,6 @@ wx.navigateTo({
             }
       })
     },
-    unfold1(){
-      this.setData({
-        tagGroupShow:!this.data.tagGroupShow
-      })
-    },
     unfold(){
       this.setData({
         tagGroupShow:!this.data.tagGroupShow
