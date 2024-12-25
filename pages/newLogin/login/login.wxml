@@ -13,7 +13,10 @@
 				<input type="text"  placeholder="请输入联系方式"  bindinput='bindInput' data-name="userName"  placeholder-class="b-palceholder"/>
 			</view>
 			<view class="inputContent" id="inputContent">
-				<input type="text" bindinput='bindInput' placeholder="请输入登录密码"  data-name="passWord" placeholder-class="b-palceholder"/>
+				<input type="text" password="{{!open}}" bindinput='bindInput' placeholder="请输入登录密码"  data-name="passWord" placeholder-class="b-palceholder"/>
+				<view class="inputContent2">
+				<image src="{{open?'http://cdn.xiaodingdang1.com/2024/12/19/5df8204aefc34236a39067d428a022ca.png':'http://cdn.xiaodingdang1.com/2024/12/19/8a5bf6251be342409b61a583e511492e.png'}}" class="eye" catchtap="switch" />
+				</view>
 			</view>
 			<!-- <view class="radionSel">
 					<radio  checked="{{checkedShow}}" bindtap="radio"/>

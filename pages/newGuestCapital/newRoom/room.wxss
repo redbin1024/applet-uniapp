@@ -960,7 +960,7 @@ page {
   position: sticky;
   left: 0;
   top:0;
-	width: 200rpx;
+	width: 150rpx;
 	/* 固定列宽度 */
 	z-index: 10;
 	background: #fff;
@@ -981,8 +981,8 @@ page {
   position: sticky;
   left: 0;
   top: 0;
-  width: 199rpx;
-  border-right: 1rpx solid #000000;
+  width: 149rpx;
+  /* border-right: 1rpx solid #000000; */
   z-index: 10;
 }
 

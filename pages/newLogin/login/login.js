@@ -8,6 +8,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    open:false,
     msg: '',
     showIndex: null,//打开弹窗的对应下标
     height: '',//屏幕高度
@@ -211,13 +212,18 @@ Page({
            wx.setStorageSync('companyName', res.data.data.companyName)
            wx.setStorageSync('roleCode', res.data.data.roleCode)
            wx.redirectTo({
-            url: '/pages/newGuestCapital/index/index',
+            url: '/pages/freshIndex/index',
           })
         }else{
           wx.redirectTo({
             url: '/pages/newLogin/login/login',
           })
         }
+    })
+  },
+  switch() {
+    this.setData({
+      open: !this.data.open
     })
   },
 })

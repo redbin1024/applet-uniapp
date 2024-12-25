@@ -16,13 +16,21 @@ height: 100vh;
 .title1{
 	width: 65%;
 	font-size: 32rpx;
-	color: #ffffff;
+	color: #ffffff; 
 	margin-top: 8rpx;
 }
 .inputContent{
 	padding: 18rpx 0;
 	border-bottom: 3rpx solid #ffffff;
-	color: #ffffff;
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+}
+.inputContent input{
+  width: 90%;
+}
+.inputContent2{
+  width: 10%;
 }
 .b-palceholder{
 	color: #ffffff;
@@ -147,4 +155,9 @@ button{
   position: fixed;
   bottom: 0;
   width: 50%;
+}
+.eye {
+  width: 40rpx;
+  height: 40rpx;
+  flex-shrink: 0;
 }

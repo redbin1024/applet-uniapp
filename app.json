@@ -1,5 +1,6 @@
 {
   "pages": [
+    "pages/freshIndex/index",
     "pages/newGuestCapital/index/index",
     "pages/internalRhyme/internalRhyme",
     "pages/newGuestCapital/indexs/indexs",
@@ -210,6 +211,7 @@
     "pages/clientList/add/index",
     "pages/clientList/details/details",
     "pages/clientList/update/update"
+   
   ],
   "subPackages": [
     {

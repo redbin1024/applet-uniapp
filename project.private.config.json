@@ -3291,6 +3291,20 @@
           "query": "customerId=1865935030041772033&tel=13123453333",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/freshIndex/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newLogin/login/login",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

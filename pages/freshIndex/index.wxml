@@ -1,0 +1,80 @@
+<view class="main" >
+	<view class="loggedin" wx:if="{{roleCode}}">
+	<view class="content">
+		<view>
+		<view class="headImg">
+			<view>
+			<image src="http://cdn.xiaodingdang1.com/2024/09/23/e1ad5bb682cd4b2bbfc9c9a6ddb6af3c.png" mode="" style="width: 120rpx;height: 120rpx;"/>
+			</view>
+			<view bindtap="quit">
+			<image src="http://cdn.xiaodingdang1.com/2024/12/19/4c18e5ec07244b7a9e291727e41f97fe.png" mode="" style="width: 64rpx;height: 64rpx;"/>
+			</view>
+		</view>
+		<view class="title">
+			宝妈小叮当
+		</view>
+		<view class="title3">
+			<text class="title1">助力宝妈</text><text class="title2">轻松安居，</text><text class="title1">打造贴心</text><text class="title2">服务</text>
+		</view>
+	</view>
+	<view class="img" wx:if="{{roleCode=='BOSS'||roleCode=='SALES_MANAGER'||roleCode=='ADMIN'}}">
+	  <view class="headLayout">
+			<view class="headLayout_1"  bindtap="guestCapital">
+				333333
+			</view>
+			<view class="headLayout_2">
+				<view bindtap="room">
+					1111
+				</view>
+				<view bindtap="dataMessage">
+					22222
+				</view>
+			</view>
+		</view>
+		<view class="img2" wx:if="{{roleCode=='BOSS'||roleCode=='SALES_MANAGER'||roleCode=='ADMIN'}}">
+			<image src="http://cdn.xiaodingdang1.com/2024/12/20/b8f7d91771bd48b1aca64b64df78d769.png" mode="" class="img2_3" bindtap="capital"/>
+			<image src="http://cdn.xiaodingdang1.com/2024/12/20/2dc1554f5a7144c485791fa051092936.png" mode="" class="img2_4" bindtap="clientList"/>
+			<image src="http://cdn.xiaodingdang1.com/2024/12/20/3142eed21fe541f5b3102f8a967aaff3.png" mode="" class="img2_5" bindtap="employeeManagement"/>
+		</view>
+	</view>
+	<view class="img" wx:if="{{roleCode=='SALES'}}">
+	  <view class="headLayout1">
+			<view class="headLayout1_1" bindtap="onClick" data-index="0">
+				333333
+			</view>
+			<view class="headLayout1_2" bindtap="onClick" data-index="1">
+			44444
+			</view>
+		</view>
+		<view class="headLayout1">
+			<view class="headLayout1_1" bindtap="onClick" data-index="2">
+				333333
+			</view>
+			<view class="headLayout1_2" bindtap="onClick" data-index="3">
+			44444
+			</view>
+		</view>
+	</view>
+	</view>
+	<view class="hints">
+		<view class="hint">
+			有任何问题，随时联系我们
+		</view>
+		<view class="btn">
+			<button show-message-card='true' open-type="contact"  bindcontact="handleContact" style="	background: #2F6CF4;color: #fff;font-size: 32rpx;width: 60vw;height: 88rpx;text-align: center;line-height: 85rpx;border-radius: 20rpx;">
+				联系我们
+		</button>
+		</view>
+	</view>
+</view>
+<view class="noLoggedin" wx:if="{{!roleCode}}">
+	<image src="http://cdn.xiaodingdang1.com/2024/12/25/0500940d3ec140aead4b7289c17f514a.png" mode="" class="noImg"/>
+	<view class="noLoggedin1">宝妈小叮当管理</view>
+	<view class="title3">
+		<text class="title1">助力宝妈</text><text class="title2">轻松安居，</text><text class="title1">打造贴心</text><text class="title2">服务</text>
+	</view>
+	<view class="btns" bindtap="login">
+		立即使用
+	</view>
+</view>
+</view>
