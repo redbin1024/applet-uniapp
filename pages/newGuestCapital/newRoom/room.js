@@ -99,7 +99,10 @@ Page({
     this.refresh(Utils.KNOWN_INDEX);
   },
   onShow() {
-    this.reset(this.data.currentIndex)
+    let refreshIf=wx.getStorageSync('refreshIf')
+    if(refreshIf){
+      this.reset(this.data.currentIndex)
+    }
   },
   tab(e) {
     let index = e.currentTarget.dataset.index;

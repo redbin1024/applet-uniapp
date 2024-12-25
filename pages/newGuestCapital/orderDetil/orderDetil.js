@@ -199,6 +199,7 @@ Page({
             delta: 1,
           });
         }, 500);
+        wx.setStorageSync('refreshIf', true)
       } else {
         wx.showToast({
           title: `${res.data.msg}`,
