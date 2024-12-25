@@ -140,9 +140,8 @@ Page({
               icon: 'none',
               duration: 2000//持续的时间
             })
-            wx.redirectTo({
-              url: '/pages/newGuestCapital/index/index',
-            })
+            left.loginDetail()
+         
           } else {
             left.setData({
               msg: res.data.msg,
@@ -201,5 +200,24 @@ Page({
     this.setData({
       showIndex: null
     })
-  }
+  },
+  loginDetail(){//登录
+    let left=this
+    axios.get(api.loginDetail).then(res => {
+        if(res.data.code==200 && res.data.data){
+           wx.setStorageSync('phone', res.data.data.phone)
+           wx.setStorageSync('tenantId', res.data.data.tenantId)
+           wx.setStorageSync('userId', res.data.data.userId)
+           wx.setStorageSync('companyName', res.data.data.companyName)
+           wx.setStorageSync('roleCode', res.data.data.roleCode)
+           wx.redirectTo({
+            url: '/pages/newGuestCapital/index/index',
+          })
+        }else{
+          wx.redirectTo({
+            url: '/pages/newLogin/login/login',
+          })
+        }
+    })
+  },
 })

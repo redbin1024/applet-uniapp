@@ -6,6 +6,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    tel:'',
     pageList: [],
     actualPaymentType: 0,
     priceList: [
@@ -49,6 +50,7 @@ Page({
       customerId: options.customerId,
       id: options.id,
       tapId: options.tapId ? options.tapId : "",
+      'detail.tel':options.tel?options.tel:''
     });
 
     // if (options.id) {
@@ -111,6 +113,14 @@ Page({
     console.log("form发生了submit事件，携带数据为：", this.data.detail.suiteIndex,e.detail.value);
 
     if (this.data.tapId == "") {
+      if (!e.detail.value.tel) {
+        wx.showToast({
+          title: `请填写联系方式`,
+          icon: "none",
+          duration: 2000,
+        });
+        return
+      }
       if (!this.data.detail.mealId || this.data.detail.mealId==-1) {
         wx.showToast({
           title: `请选择套餐`,

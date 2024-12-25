@@ -13,7 +13,7 @@
 					快速筛选
 				</view>
 				<view class="inquire_1">
-					日期
+					选择日期
 				</view>
 				<view class="inquire_2">
 					<picker mode="date" fields="month" value="{{date1}}" bindchange="bindDateChange" class="date1">
@@ -35,7 +35,7 @@
 				<view class="inquires2">
 					<view class="inquires2_1" bindtap="choice" data-datetype="2">
 						<view class="inquire_1">
-							房型
+							选择房型
 						</view>
 						<view class="inquires4">
 							<view  class="inquires4_1">
@@ -77,7 +77,7 @@
 				<view class="fixed-column">
 					<view class="fixed-header">房型</view>
 					<view class="fixed-cell" wx:for="{{tableData}}" wx:key="index">
-						<view class="room-number">{{item.roomNumber}}</view>
+						<view class="room-number">{{item.roomNumber}}2</view>
 						<view class="room-type">{{item.roomName}}</view>
 					</view>
 				</view>

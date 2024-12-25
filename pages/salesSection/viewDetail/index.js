@@ -90,7 +90,7 @@ Page({
     let id = e.currentTarget.dataset.id;
     if (data.index == 1) {
       wx.navigateTo({
-        url: "/pages/salesSection/singingInput/index?customerId=" + id,
+        url: "/pages/salesSection/singingInput/index?customerId=" + id+'&tel='+this.data.deatil.tel,
       });
     } else {
       wx.navigateTo({

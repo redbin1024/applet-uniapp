@@ -174,14 +174,14 @@ Page({
     //   });
     //   return
     // }
-    if (!dataForm.tel) {
-      wx.showToast({
-        title: `请输入联系方式`,
-        icon: "none",
-        duration: 2000,
-      });
-      return
-    }
+    // if (!dataForm.tel) {
+    //   wx.showToast({
+    //     title: `请输入联系方式`,
+    //     icon: "none",
+    //     duration: 2000,
+    //   });
+    //   return
+    // }
     if (!this.data.sourceIndex) {
       wx.showToast({
         title: `请选择线索来源`,
