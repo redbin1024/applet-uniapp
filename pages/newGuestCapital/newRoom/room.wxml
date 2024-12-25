@@ -1,5 +1,6 @@
 <view class="page-container">
 	<scroll-view class="vertical-scroll" scroll-y="true">
+    <view>
 		<view class="headTab">
 			<view wx:for="{{tabList}}" wx:key="index" bindtap="tab" data-index="{{index}}"
 				class="{{tabIndex==index?'tabActive':'tab'}}">
@@ -7,7 +8,6 @@
 			</view>
 		</view>
 		<view wx:if="{{tabIndex==1}}">
-
 			<view class="inquires">
 				<view class="inquires1">
 					快速筛选
@@ -74,31 +74,34 @@
 				</view>
 			</view>
 			<view class='table-container'>
-				<view class="fixed-column">
-					<view class="fixed-header">房型</view>
-					<view class="fixed-cell" wx:for="{{tableData}}" wx:key="index">
-						<view class="room-number">{{item.roomNumber}}2</view>
-						<view class="room-type">{{item.roomName}}</view>
-					</view>
-				</view>
-				<scroll-view 
+        <scroll-view 
 					class="scroll-container" 
-					scroll-x="true" 
+          scroll-x="true" 
+          scroll-y="true"
 					enhanced="true"
 					show-scrollbar="false" 
-					fast-deceleration="true">
+          fast-deceleration="true"
+          using-sticky="true">
+          <view>
 					<view class="grid-container" style="width: {{totalWidth + 200}}rpx">
+            <view class="fixed-header">房型</view>
 						<!-- 月份 -->
 						<view class="month-header" wx:for="{{headerList}}" wx:key="yearMonth"
 							style="width:{{item.width}}rpx">
 							<text class="month-text">{{item.text}}</text>
 							<text class="days-count">({{item.daysInMonth}}天)</text>
-						</view>
-					</view>
+            </view>
+          </view>
 
-
-					<view class="table-content" style="width: {{totalWidth + 200}}rpx;">
-						<view class="table-row" wx:for="{{tableData}}" wx:key="index">
+					<view class="table-content" style="width: {{totalWidth + 200}}rpx;" >
+            <view class="fixed-column">
+              <view class="fixed-cell" wx:for="{{tableData}}" wx:key="index">
+                <view class="room-number">{{item.roomNumber}}2</view>
+                <view class="room-type">{{item.roomName}}</view>
+              </view>
+            </view>
+            <view >
+              <view class="table-row" wx:for="{{tableData}}" wx:key="index">
 							<view 
 								wx:for="{{item.cells}}" 
 								wx:key="cellIndex" 
@@ -113,8 +116,11 @@
 									<view class="cell-date">{{cell.endTime}}</view>
 								</view>
 							</view>
-						</view>
-					</view>
+            </view>
+          </view>
+						
+          </view>
+        </view>
 				</scroll-view>
 				<view class="baseSty">
 				</view>
@@ -197,7 +203,8 @@
 					bindchange="swiperChange">
 				</swiper-limited-load>
 			</view>
-		</view>
+    </view>
+  </view>
 	</scroll-view>
 </view>
 <view class="popUp" wx:if="{{popUpShow}}" bindtap="room">

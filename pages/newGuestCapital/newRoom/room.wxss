@@ -865,9 +865,12 @@ page {
 
 .scroll-container {
 	width: 100%;
-	overflow-x: scroll;
+	/* overflow-x: scroll; */
 	-webkit-overflow-scrolling: touch;
-	margin-left: 200rpx;
+  /* margin-left: 200rpx; */
+  position: relative;
+  height: calc(100vh - 450rpx);
+  padding-bottom: 80rpx;
 }
 
 /* 容器样式 */
@@ -875,7 +878,12 @@ page {
 	display: inline-flex;
 	flex-direction: row;
 	align-items: center;
-	min-width: 100%;
+  min-width: 100%;
+  /* height: 80rpx; */
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 999;
 }
 
 /* 单个格子基础样式 */
@@ -928,8 +936,8 @@ page {
 
 /* 外层容器 */
 .page-container {
-	height: 100vh;
-	overflow: hidden;
+	/* height: 100vh; */
+	/* overflow: hidden; */
 }
 
 
@@ -943,21 +951,24 @@ page {
 .table-container {
 	position: relative;
 	width: 100%;
-	overflow: hidden;
+	/* overflow: hidden; */
 }
 
 
 /* 固定列样式 */
 .fixed-column {
-	position: absolute;
-	left: 0;
-	top: 0;
+  position: sticky;
+  left: 0;
+  top:0;
 	width: 200rpx;
 	/* 固定列宽度 */
 	z-index: 10;
 	background: #fff;
 	border-right: 2rpx solid #EBEBEB;
-	box-shadow: 4rpx 0 8rpx rgba(0, 0, 0, 0.1);
+  box-shadow: 4rpx 0 8rpx rgba(0, 0, 0, 0.1);
+  /* height: 800rpx; */
+  /* overflow-y: scroll; */
+  /* padding-top: 80rpx; */
 }
 
 
@@ -966,12 +977,18 @@ page {
 	line-height: 80rpx;
 	background: #EBEBEB;
 	text-align: center;
-	font-weight: bold;
+  font-weight: bold;
+  position: sticky;
+  left: 0;
+  top: 0;
+  width: 199rpx;
+  border-right: 1rpx solid #000000;
+  z-index: 10;
 }
 
 .fixed-cell {
-	height: 90rpx;
-	line-height: 90rpx;
+  height: 88rpx;
+  line-height: 88rpx;
 	text-align: center;
 	border-bottom: 1rpx solid #EBEBEB;
 	background: #fff;
@@ -999,7 +1016,8 @@ page {
 /* 表格内容样式 */
 .table-content {
 	position: relative;
-	background: #fff;
+  background: #fff;
+  display: flex;
 }
 
 /* 表格行容器 */
@@ -1145,6 +1163,12 @@ page {
 }
 
 .baseSty{
-	height: 80rpx;
+	/* height: 80rpx; */
 	background: #fff;
+}
+.fixed-column :-webkit-scrollbar {
+  display: none;
+	width: 0;
+	height: 0;
+	color: transparent;
 }

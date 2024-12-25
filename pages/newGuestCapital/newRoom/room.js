@@ -58,7 +58,7 @@ Page({
     baseDate: '',
     headerList: [],
     tableData: [],
-    scrollLeft: 0
+    scrollLeft: 0,
   },
 
   /**
