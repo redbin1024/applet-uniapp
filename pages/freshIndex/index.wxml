@@ -20,38 +20,38 @@
 	<view class="img" wx:if="{{roleCode=='BOSS'||roleCode=='SALES_MANAGER'||roleCode=='ADMIN'}}">
 	  <view class="headLayout">
 			<view class="headLayout_1"  bindtap="guestCapital">
-				333333
+				<image src="http://cdn.xiaodingdang1.com/2024/12/26/4664047c72ff4938965288d005436cbb.png" mode="" class="img6"/>
 			</view>
 			<view class="headLayout_2">
 				<view bindtap="room">
-					1111
+					<image src="http://cdn.xiaodingdang1.com/2024/12/26/2bd663fbfc134aa5936bc6b85ef0f012.png" mode="" class="img5"/>
 				</view>
 				<view bindtap="dataMessage">
-					22222
+					<image src="http://cdn.xiaodingdang1.com/2024/12/26/270f2d0406cb4db3855194ffa64e4c49.png" mode="" class="img3"/>
 				</view>
 			</view>
 		</view>
-		<view class="img2" wx:if="{{roleCode=='BOSS'||roleCode=='SALES_MANAGER'||roleCode=='ADMIN'}}">
-			<image src="http://cdn.xiaodingdang1.com/2024/12/20/b8f7d91771bd48b1aca64b64df78d769.png" mode="" class="img2_3" bindtap="capital"/>
-			<image src="http://cdn.xiaodingdang1.com/2024/12/20/2dc1554f5a7144c485791fa051092936.png" mode="" class="img2_4" bindtap="clientList"/>
-			<image src="http://cdn.xiaodingdang1.com/2024/12/20/3142eed21fe541f5b3102f8a967aaff3.png" mode="" class="img2_5" bindtap="employeeManagement"/>
+		<view class="img2">
+			<image src="http://cdn.xiaodingdang1.com/2024/12/26/e4981a3698f24288922d1ebc937737f4.png" mode="" class="img2_3" bindtap="capital"/>
+			<image src="http://cdn.xiaodingdang1.com/2024/12/26/5939e6544b8b4775934db0d48d728bca.png" mode="" class="img2_4" bindtap="clientList"/>
+			<image src="http://cdn.xiaodingdang1.com/2024/12/26/de8859ddf58840469696c2e3adf7fa3b.png" mode="" class="img2_5" bindtap="employeeManagement"/>
 		</view>
 	</view>
 	<view class="img" wx:if="{{roleCode=='SALES'}}">
 	  <view class="headLayout1">
 			<view class="headLayout1_1" bindtap="onClick" data-index="0">
-				333333
+				<image src="http://cdn.xiaodingdang1.com/2024/12/26/f9743601546146b095747c11f0384f15.png" mode="" class="img4"/>
 			</view>
 			<view class="headLayout1_2" bindtap="onClick" data-index="1">
-			44444
+			<image src="http://cdn.xiaodingdang1.com/2024/12/26/372cffab0cb94d918794a2ed46a14a61.png" mode="" class="img4"/>
 			</view>
 		</view>
-		<view class="headLayout1">
+		<view class="headLayout2">
 			<view class="headLayout1_1" bindtap="onClick" data-index="2">
-				333333
+				<image src="http://cdn.xiaodingdang1.com/2024/12/26/541dafcb9a3c451f9960ed607a5d37d9.png" mode="" class="img4"/>
 			</view>
 			<view class="headLayout1_2" bindtap="onClick" data-index="3">
-			44444
+			<image src="http://cdn.xiaodingdang1.com/2024/12/26/507e15ed304b4161a6565e5bc05e7bdf.png " mode="" class="img4"/>
 			</view>
 		</view>
 	</view>
