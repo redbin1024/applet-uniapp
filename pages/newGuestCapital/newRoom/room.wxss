@@ -881,8 +881,7 @@ page {
   min-width: 100%;
   /* height: 80rpx; */
   position: sticky;
-  top: 0;
-  left: 0;
+  top: -2rpx;
   z-index: 999;
 }
 
@@ -950,17 +949,19 @@ page {
 /* 表格布局 */
 .table-container {
 	position: relative;
-	width: 100%;
+  width: 100%;
+  height: calc(100vh - 450rpx);
 	/* overflow: hidden; */
 }
 
 
 /* 固定列样式 */
 .fixed-column {
+  display: inline-block;
   position: sticky;
   left: 0;
-  top:0;
-	width: 130rpx;
+  top: 80rpx;
+	width: 200rpx;
 	/* 固定列宽度 */
 	z-index: 10;
 	background: #fff;
@@ -981,16 +982,17 @@ page {
   position: sticky;
   left: 0;
   top: 0;
-  width: 129rpx;
-  /* border-right: 1rpx solid #000000; */
+  width: 199rpx;
+  border-right: 1rpx solid #000000;
   z-index: 10;
 }
 
 .fixed-cell {
   height: 88rpx;
   line-height: 88rpx;
+  box-sizing: content-box;
 	text-align: center;
-	border-bottom: 1rpx solid #EBEBEB;
+	border-bottom: 2rpx solid #EBEBEB;
 	background: #fff;
 	display: flex;
 	flex-direction: column;
@@ -1007,7 +1009,7 @@ page {
 }
 
 .room-type {
-	font-size: 20rpx;
+	font-size: 24rpx;
 	color: #666;
 	line-height: 1.2;
 	margin-top: 4rpx;
@@ -1018,6 +1020,7 @@ page {
 	position: relative;
   background: #fff;
   display: flex;
+  /* height: calc(100vh - 450rpx); */
 }
 
 /* 表格行容器 */
@@ -1172,4 +1175,3 @@ page {
 	height: 0;
 	color: transparent;
 }
-
