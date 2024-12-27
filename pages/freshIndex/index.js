@@ -172,7 +172,7 @@ Page({
             url = "/pages/newGuestCapital/newRoom/room";
             break;
           case '2':
-            url = "/pages/salesSection/enter/index";
+            url = "/pages/guestCapital/index";
             break;
           case '3':
             // url = "/sub-pages/demos/analysis/index";
@@ -194,8 +194,11 @@ Page({
     
       },
       dataMessage(){//会所数据
+        // wx.navigateTo({
+        //   url: '/pages/newGuestCapital/indexs/indexs',
+        // })
         wx.navigateTo({
-          url: '/pages/newGuestCapital/indexs/indexs',
+          url: '/pages/dataAnalysis/index',
         })
       },
        capital(){//签约管理
@@ -216,10 +219,12 @@ Page({
           // wx.navigateTo({
           //   url: '/pages/newsRoom/entrance/entrance',
           // })
+          // wx.navigateTo({
+          //   url: '/pages/newsRoom/newEntrance/newEntrance',
+          // })
           wx.navigateTo({
-            url: '/pages/newsRoom/newEntrance/newEntrance',
+            url: '/pages/HTconfiguration/index',
           })
-        
           
           },
 })

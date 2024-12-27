@@ -36,7 +36,7 @@
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	background: #F9F9F9;
+	background: #E8EEFF;
 	padding: 0 24rpx;
 	margin-top: 20rpx;
 	border-radius: 6rpx;
@@ -961,7 +961,7 @@ page {
   position: sticky;
   left: 0;
   top: 80rpx;
-	width: 200rpx;
+	width: 130rpx;
 	/* 固定列宽度 */
 	z-index: 10;
 	background: #fff;
@@ -982,8 +982,8 @@ page {
   position: sticky;
   left: 0;
   top: 0;
-  width: 199rpx;
-  border-right: 1rpx solid #000000;
+  width: 129rpx;
+  /* border-right: 1rpx solid #000000; */
   z-index: 10;
 }
 

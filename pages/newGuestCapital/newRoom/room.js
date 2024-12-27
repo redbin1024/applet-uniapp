@@ -20,7 +20,7 @@ Page({
     suiteId: '',
     houseTypeList: [],
     roomList: [],
-    typeName: "全部",
+    typeName: "选择房型",
     choiceIndex: -1,
     cloeList: [],
     cluEpullDownShow: false,
@@ -110,7 +110,7 @@ Page({
       tabIndex: index,
       suiteId: '',
       choiceIndex: -1,
-      typeName: '全部'
+      typeName: '选择房型'
     });
     if (this.data.tabIndex == 0) {
       this.refresh(this.data.currentIndex)
@@ -166,7 +166,7 @@ Page({
   cluEpullDown() {
     this.setData({
       cluEpullDownShow: !this.data.cluEpullDownShow,
-      typeName: "全部",
+      typeName: "选择房型",
       suiteId: '',
     });
     this.reset();

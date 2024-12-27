@@ -35,7 +35,7 @@
 				<view class="inquires2">
 					<view class="inquires2_1" bindtap="choice" data-datetype="2">
 						<view class="inquire_1">
-							选择房型
+							<!-- 选择房型 -->
 						</view>
 						<view class="inquires4">
 							<view  class="inquires4_1">

@@ -210,8 +210,10 @@
     "pages/clientList/list/list",
     "pages/clientList/add/index",
     "pages/clientList/details/details",
-    "pages/clientList/update/update"
-   
+    "pages/clientList/update/update",
+    "pages/HTconfiguration/index",
+    "pages/dataAnalysis/index",
+    "pages/guestCapital/index"
   ],
   "subPackages": [
     {
