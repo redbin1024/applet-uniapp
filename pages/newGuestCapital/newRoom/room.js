@@ -46,7 +46,7 @@ Page({
     currentIndex: 0,
     swiperDuration: "250",
     currentPage: 1,
-    pageSize: 20,
+    pageSize: 10,
     total: 0,
     requesting: false,
     currentYear: new Date().getFullYear(),

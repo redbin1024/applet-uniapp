@@ -618,6 +618,10 @@ Page({
             duration: 2000, //持续的时间
           });
           left.getPageList();
+          left.getMyStats(false);
+          left.setData({
+            pageNum:1
+          });
         } else {
           wx.showToast({
             title: res.data.msg,

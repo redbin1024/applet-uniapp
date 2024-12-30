@@ -1,9 +1,9 @@
-<navigation
+<!-- <navigation
   background="{{ '#fff' }}"
   title="跟进记录"
   isSowArrow="{{ true }}"
-></navigation>
-<view class="main" style="margin-top:{{navbarHeight}}px">
+></navigation> -->
+<view class="main" >
   <form bindsubmit="formSubmit">
     <view class="label_top">
       <view class="header">

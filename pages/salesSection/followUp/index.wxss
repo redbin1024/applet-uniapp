@@ -1,12 +1,11 @@
 .main {
 	background: #Fff;
 	padding: 26rpx 32rpx;
-	margin-top: 108rpx;
 }
 
-.label_top {
+/* .label_top {
 	margin-top: 40rpx;
-}
+} */
 
 .header {
 	font-family: PingFang SC, PingFang SC;
