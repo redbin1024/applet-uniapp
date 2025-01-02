@@ -3326,6 +3326,20 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/excellentMom/list/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/excellentMom/add/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

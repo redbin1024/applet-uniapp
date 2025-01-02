@@ -213,7 +213,9 @@
     "pages/clientList/update/update",
     "pages/HTconfiguration/index",
     "pages/dataAnalysis/index",
-    "pages/guestCapital/index"
+    "pages/guestCapital/index",
+    "pages/excellentMom/list/index",
+    "pages/excellentMom/add/index"
   ],
   "subPackages": [
     {

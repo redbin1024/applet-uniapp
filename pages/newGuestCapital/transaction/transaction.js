@@ -127,11 +127,11 @@ Page({
     let left=this
     var newDate = new Date()
     var year = newDate.getFullYear()
-    var  mont =newDate.getMonth()
+    var  mont =newDate.getMonth()+1
     var day=newDate.getDate();
     var  monthDate=year+'-'+mont
     var  contractSignDate=year+'-'+mont+'-'+day
-    let newMonth=left.data.newMonth-1
+    let newMonth=left.data.newMonth
     let newMonths=left.data.year +'-'+ newMonth
 left.setData({
   toLoad:true

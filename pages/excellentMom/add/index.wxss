@@ -1,0 +1,55 @@
+.main{
+	padding: 30rpx 30rpx;
+}
+.title{
+	font-size: 48rpx;
+	color: #333333;
+}
+.list{
+	display: flex;
+	align-items: center;
+	margin: 24rpx 0;
+}
+.listTitle{
+	width: 20%;
+	color: #333333;
+	font-size: 28rpx;
+}
+.listTitle1{
+	width: 80%;
+	display: flex;
+	align-items: center;
+	background: #F4F7FD;
+	padding: 18rpx 20rpx;
+}
+.listTitle1_1{
+	width: 100%;
+}
+.listTitle1 input{
+	width: 100%;
+}
+.addBtn{
+	display: flex;
+	justify-content: center;
+}
+.bootBtn{
+	width: 100%;
+	padding: 20rpx 0 62rpx 0;
+	background: #ffffff;
+	position: fixed;
+	bottom: 0;
+}
+.bootBtn1{
+	width: 90%;
+	height: 90rpx;
+	background: #3F6FFF;
+	border-radius: 108rpx;
+	color: #ffffff;
+	font-size: 30rpx;
+	text-align: center;
+	line-height: 90rpx;
+	margin-left: 5%;
+}
+.black{
+	height: 200rpx;
+}

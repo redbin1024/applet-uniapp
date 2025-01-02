@@ -1,0 +1,78 @@
+<view class="main">
+	<view class="title">
+		基本信息
+	</view>
+	<view class="list">
+		<view class="listTitle">
+			选择姓名
+		</view>
+		<view class="listTitle1">
+			<input type="text" value="{{from.name}}" placeholder="请输入姓名"/>
+	 </view>
+	</view>
+	<view class="list">
+		<view class="listTitle">
+			联系电话
+		</view>
+		<view class="listTitle1">
+		   <input type="text" value="{{from.tel}}" placeholder="请输入电话号码"/>
+		</view>
+	</view>
+	<view class="list">
+		<view class="listTitle">
+			入住时间
+		</view>
+		<view class="listTitle1">
+		   <input type="text" value="{{from.date}}" placeholder="请输入入住时间"/>
+		</view>
+	</view>
+	<view class="list">
+		<view class="listTitle">
+			宝宝体重
+		</view>
+		<view class="listTitle1">
+		   <input type="text" value="{{from.weight}}" placeholder="请输入宝宝体重"/>
+		</view>
+	</view>
+	<view class="title">
+		医护团队
+	</view>
+	<view wx:for="{{from.list}}" wx:key="index">
+		<view class="list">
+			<view class="listTitle">
+				选择姓名
+			</view>
+			<view class="listTitle1">
+				<picker class="listTitle1_1" bindchange="bindPickerChange3" mode="selector" mode:value="{{index}}" range="{{cloeList1}}" range-key="name">
+					<view class="picker">
+						{{name?name:'请选择姓名'}}
+					</view>
+				</picker>
+				<image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
+			</view>
+		</view>
+		<view class="list">
+			<view class="listTitle">
+				选择姓名
+			</view>
+			<view class="listTitle1">
+				<picker class="listTitle1_1" bindchange="bindPickerChange3" mode="selector" mode:value="{{index}}" range="{{cloeList1}}" range-key="name">
+					<view class="picker">
+						{{name?name:'请选择姓名'}}
+					</view>
+				</picker>
+				<image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
+			</view>
+		</view>
+	</view>
+	<view class="addBtn" bindtap="add">
+		<image src="http://cdn.xiaodingdang1.com/2025/01/02/d6e9d898f45e4945971b7cb84aea7dae.png" mode="" style="width: 76rpx;height: 76rpx;"/>
+	</view>
+</view>
+<view class="black">
+</view>
+<view class="bootBtn">
+	<view  class="bootBtn1" bindtap="add" >
+		保存
+	</view>
+</view>

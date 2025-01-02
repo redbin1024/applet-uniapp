@@ -696,7 +696,7 @@ initChart() {
   this.setData({
     indexSel: e.detail.value,
     queryPeriod:queryPeriod,
-    choicename:choicename,
+    // choicename:choicename,
     month:month,
     year:year
   })
