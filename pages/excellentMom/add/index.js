@@ -1,23 +1,48 @@
 // pages/excellentMom/add/index.js
+const axios = require('../../../utils/request.js').default;
+const api = require('../../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
-    index:'',
+    employeeIds:[],
+    index2:'',
+    nameList:[],
+    roleName:'',//角色
+    index1:'',
     from:{
       name:'',
+      age:'',
       tel:'',
-      date:'',
-      weight:'',
-      list:[
-        {
-          name:'',
-          role:''
-        }
-      ]
-    }
+      babyWeight:'',
+      serviceStartDate:'',
+    },
+    listType:[
+      {
+        name:'客户',
+        type:'CUSTOMER'
+      },
+      {
+        name:'护理',
+        type:'NURSE'
+      },
+      {
+        name:'产康',
+        type:'POSTPARTUM'
+      },
+      {
+        name:'厨师',
+        type:'CHEF'
+      }
+    ],
+    medicList:[
+      {
+        role:'',
+        name:''
+      }
+    ]
   },
 
   /**
@@ -76,13 +101,148 @@ Page({
 
   },
   add(){
-    let list=this.data.from.list
+    let list=this.data.medicList
     list.push( {
       name:'',
       role:''
     })
     this.setData({
-      'from.list':list
+      medicList:list
     })
+  },
+  delete(e){
+    let index= e.currentTarget.dataset.index
+    let list=this.data.medicList
+    list.splice(index,1)
+    this.setData({
+      medicList:list
+    })
+  },
+  save(){//保存
+    let from=this.data.from
+if(from.name==''){
+  wx.showToast({
+    title:  '请填写姓名',
+    icon: 'none',
+    duration: 2000//持续的时间
+  })
+  return
+}
+if(from.age==''){
+  wx.showToast({
+    title:  '请填写年龄',
+    icon: 'none',
+    duration: 2000//持续的时间
+  })
+  return
+}
+if(from.tel==''){
+  wx.showToast({
+    title:  '请填写手机号码',
+    icon: 'none',
+    duration: 2000//持续的时间
+  })
+  return
+}
+if(from.serviceStartDate==''){
+  wx.showToast({
+    title:  '请选择入住时间',
+    icon: 'none',
+    duration: 2000//持续的时间
+  })
+  return
+}
+if(from.babyWeight==''){
+  wx.showToast({
+    title:  '请填写宝宝体重',
+    icon: 'none',
+    duration: 2000//持续的时间
+  })
+  return
+}
+this.data.medicList.forEach(item=>{
+  if(item.role==''){
+    wx.showToast({
+      title:  '请选择角色',
+      icon: 'none',
+      duration: 2000//持续的时间
+    })
+    return
   }
+  if(item.name==''){
+    wx.showToast({
+      title:  '请选择姓名',
+      icon: 'none',
+      duration: 2000//持续的时间
+    })
+    return
+  }
+})
+this.getAdd()
+  },
+  getAdd() {
+    let left=this
+    left.setData({
+      'from.employeeIds':left.data.employeeIds
+    })
+    axios.post(api.diaryMomCreate, this.data.from)
+      .then((res) => {
+        if (res.data.code == 200) {
+        }
+      });
+  },
+  searchInput(e) {
+    let name = e.currentTarget.dataset.name
+    let value = e.detail.value
+    this.setData({
+      [`${name}`]: value
+    })
+  },
+    bindDateChange(e){
+      //入住时间
+      let date=e.detail.value
+      this.setData({
+        'from.serviceStartDate':date
+      })
+    },
+    bindPickerChange(e){
+      //角色
+      let index=e.currentTarget.dataset.index
+      let value=e.detail.value
+      console.log(this.data.medicList[index].role);
+      this.setData({
+        roleName:this.data.listType[value].name,
+        index1:value,
+        [`medicList[${index}].role`]:this.data.listType[value].name,
+      })
+      this.getMomTeam(this.data.listType[value].type)
+    },
+    getMomTeam(roleCode){//通过角色编码获取人员
+      let left=this
+      let data={
+        roleCode:roleCode
+      }
+      axios.get(api.getMomTeam, data)
+        .then((res) => {
+          if (res.data.code == 200) {
+            left.setData({
+              nameList:res.data.data
+            })
+          }else{
+
+          }
+        });
+    },
+    bindPickerChange1(e){
+      //姓名
+      let index=e.currentTarget.dataset.index
+      let value=e.detail.value
+      let id=this.data.nameList[value].employeeId
+      let employeeIds=this.data.employeeIds
+      employeeIds.push(id)
+      this.setData({
+        employeeIds:employeeIds,
+        [`medicList[${index}].name`]:this.data.nameList[value].name,
+      })
+    }
 })

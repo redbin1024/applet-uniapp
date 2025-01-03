@@ -273,6 +273,11 @@ module.exports = {
     allocationCustomer: baseUrl + "mp/customer_track/allocationCustomer", //客户分配
     seasTotal: baseUrl + "mp/customer_track/seasTotal", //公海数量查询
     refundSeas: baseUrl + "mp/customer_track/refundSeas", //退回公海
+
+    //优质宝妈
+    diaryMomPage: baseUrl + "mp/diary_mom/page", //分页查询优质宝妈列表
+    diaryMomCreate: baseUrl + "mp/diary_mom/create", //新增优质宝妈
+    getMomTeam: baseUrl + "mp/diary_mom/getMomTeam", //通过角色编码获取人员
 };
 
 

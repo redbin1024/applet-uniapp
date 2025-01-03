@@ -52,7 +52,7 @@ Page({
     currentYear: new Date().getFullYear(),
     currentMonth: new Date().getMonth(),
     selectedYearMonth: '',
-    knownDateStr: `${new Date().getFullYear()}-${new Date().getMonth()+1}`,
+    knownDateStr: `${new Date().getFullYear()}-${(new Date().getMonth() + 1).toString().padStart(2, '0')}`,
     totalWidth: 0,
     dayWidth: 13,
     baseDate: '',
@@ -76,8 +76,9 @@ Page({
     const currentDate = new Date(); // 当前日期和时间
     const previousMonthDate = this.getPreviousMonth(currentDate);
     var y = currentDate.getFullYear()
-    var m = currentDate.getMonth()+1
+    var m = (currentDate.getMonth() + 1).toString().padStart(2, '0');
     let lastMonth = y + '-' + m
+    console.log(lastMonth);
     let lastMonths = this.gethqDate()
 
     let total = Utils.TOTAL;

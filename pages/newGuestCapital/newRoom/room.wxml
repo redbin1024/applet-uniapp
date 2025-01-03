@@ -96,7 +96,7 @@
 					<view class="table-content" style="width: {{totalWidth + 200}}rpx;" >
             <view class="fixed-column">
               <view class="fixed-cell" wx:for="{{tableData}}" wx:key="index">
-                <view class="room-number">{{item.roomNumber}}2</view>
+                <view class="room-number">{{item.roomNumber}}</view>
                 <view class="room-type">{{item.roomName}}</view>
               </view>
             </view>

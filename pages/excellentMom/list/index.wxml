@@ -1,25 +1,27 @@
 <wxs src="../../../wxs/filter.wxs" module="filter"></wxs>
-<view class="main">
-	<view class="list" wx:for="{{[1,2,3,4,5,6,7]}}" wx:key="index">
+<include src="../../../utils/no-data.wxml" wx:if="{{hasData}}"/>
+<view class="main" wx:else>
+	<view class="mains">
+	<view class="list" wx:for="{{listData}}" wx:key="index">
 		<view class="list1">
 				<image src="http://cdn.xiaodingdang1.com/2025/01/02/ed20f82681e64ce494fa36c70ce00454.png" mode="" style="width: 26rpx;height: 30rpx;"/>
 			<view class="list1_1">
-				张先宁
+				{{item.name}}
 			</view>
-			<view>
+			<!-- <view>
 				{{filter.toHide(tel)}}
-			</view>
+			</view> -->
 		</view>
 		<view class="list2">
 			<view>
-				入住时间：2024-12-26
+				入住时间：{{item.serviceStartDate}}
 			</view>
 			<view class="list2_1">
 				<view>
 					是否推荐：
 				</view>
 				<view>
-					<switch checked bindchange="switch1Change" color="#26a2ff" />
+					<switch checked="{{item.isShow}}" bindchange="switch1Change" color="#26a2ff" />
 				</view>
 			</view>
 		</view>
@@ -37,6 +39,7 @@
 			</view>
 		</view>
 	</view>
+</view>
 </view>
 <view class="black">
 </view>
