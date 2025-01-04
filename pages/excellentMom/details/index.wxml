@@ -1,0 +1,70 @@
+<view class="main">
+	<view class="message">
+	<view class="title">
+		基本信息
+	</view>
+	<view class="list">
+		<view class="listTitle">
+			姓名
+		</view>
+		<view class="listTitle1">
+			<input type="text" value="{{momDetail.name}}"  disabled="true"/>
+	 </view>
+	</view>
+	<view class="list">
+		<view class="listTitle">
+			年龄
+		</view>
+		<view class="listTitle1">
+			<input type="text" value="{{momDetail.age}}" disabled="true"/>
+	 </view>
+	</view>
+	<view class="list">
+		<view class="listTitle">
+			手机号码
+		</view>
+		<view class="listTitle1">
+		   <input type="text" value="{{momDetail.tel}}"  disabled="true"/>
+		</view>
+	</view>
+	<view class="list">
+		<view class="listTitle">
+			入住时间
+		</view>
+		<view class="listTitle1">
+			<input type="text" value="{{momDetail.serviceStartDate}}" disabled="true"/>
+		</view>
+	</view>
+	<view class="list">
+		<view class="listTitle">
+			宝宝体重
+		</view>
+		<view class="listTitle1">
+		   <input type="text" value="{{momDetail.babyWeight}}" disabled="true"/>
+		</view>
+	</view>
+</view>
+<view class="message">
+	<view class="title">
+		医护团队
+	</view>
+	<view wx:for="{{momDetail.employees}}" wx:key="index" class="addList">
+		<view class="list">
+			<view class="listTitle">
+				角色
+			</view>
+			<view class="listTitle1">
+				<input type="text" value="{{item.roleName}}" disabled="true"/>
+			</view>
+		</view>
+		<view class="list">
+			<view class="listTitle">
+				姓名
+			</view>
+			<view class="listTitle1">
+				<input type="text" value="{{item.name}}" disabled="true"/>
+			</view>
+		</view>
+	</view>
+</view>
+</view>

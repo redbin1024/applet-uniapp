@@ -215,7 +215,9 @@
     "pages/dataAnalysis/index",
     "pages/guestCapital/index",
     "pages/excellentMom/list/index",
-    "pages/excellentMom/add/index"
+    "pages/excellentMom/add/index",
+    "pages/excellentMom/details/index",
+    "pages/excellentMom/update/index"
   ],
   "subPackages": [
     {

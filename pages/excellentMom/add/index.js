@@ -40,7 +40,8 @@ Page({
     medicList:[
       {
         role:'',
-        name:''
+        name:'',
+        employeeIds:''
       }
     ]
   },
@@ -104,7 +105,8 @@ Page({
     let list=this.data.medicList
     list.push( {
       name:'',
-      role:''
+      role:'',
+      employeeIds:''
     })
     this.setData({
       medicList:list
@@ -160,8 +162,8 @@ if(from.babyWeight==''){
   })
   return
 }
-this.data.medicList.forEach(item=>{
-  if(item.role==''){
+for (let i = 0; i < this.data.medicList.length; i++) {
+  if(this.data.medicList[i].role==''){
     wx.showToast({
       title:  '请选择角色',
       icon: 'none',
@@ -169,7 +171,7 @@ this.data.medicList.forEach(item=>{
     })
     return
   }
-  if(item.name==''){
+  if(this.data.medicList[i].name==''){
     wx.showToast({
       title:  '请选择姓名',
       icon: 'none',
@@ -177,17 +179,38 @@ this.data.medicList.forEach(item=>{
     })
     return
   }
-})
+}
+
+ let employeeIds=[]
+ this.data.medicList.forEach(item=>{
+  employeeIds.push(item.employeeIds)
+ })
+ this.setData({
+   'from.employeeIds':employeeIds
+ })
 this.getAdd()
   },
   getAdd() {
     let left=this
-    left.setData({
-      'from.employeeIds':left.data.employeeIds
-    })
     axios.post(api.diaryMomCreate, this.data.from)
       .then((res) => {
         if (res.data.code == 200) {
+          wx.showToast({
+            title: '保存成功',
+            icon: 'none',
+            duration: 2000//持续的时间
+          })
+          setTimeout(()=>{
+            wx.navigateBack({
+              delta: 1
+            });
+          },2000)
+        }else{
+          wx.showToast({
+            title: res.data.msg,
+            icon: 'none',
+            duration: 2000//持续的时间
+          })
         }
       });
   },
@@ -209,11 +232,12 @@ this.getAdd()
       //角色
       let index=e.currentTarget.dataset.index
       let value=e.detail.value
-      console.log(this.data.medicList[index].role);
       this.setData({
         roleName:this.data.listType[value].name,
         index1:value,
         [`medicList[${index}].role`]:this.data.listType[value].name,
+        [`medicList[${index}].name`]:'',
+        [`medicList[${index}].employeeIds`]:'',
       })
       this.getMomTeam(this.data.listType[value].type)
     },
@@ -229,7 +253,11 @@ this.getAdd()
               nameList:res.data.data
             })
           }else{
-
+            wx.showToast({
+              title: res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
           }
         });
     },
@@ -238,11 +266,10 @@ this.getAdd()
       let index=e.currentTarget.dataset.index
       let value=e.detail.value
       let id=this.data.nameList[value].employeeId
-      let employeeIds=this.data.employeeIds
-      employeeIds.push(id)
       this.setData({
-        employeeIds:employeeIds,
         [`medicList[${index}].name`]:this.data.nameList[value].name,
+        [`medicList[${index}].employeeIds`]:id
       })
-    }
+    },
+    
 })

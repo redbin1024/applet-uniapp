@@ -3375,6 +3375,41 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/excellentMom/add/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/excellentMom/details/index",
+          "query": "id=1875166226977755138",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/excellentMom/list/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/excellentMom/update/index",
+          "query": "id=1875387620290301953",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/excellentMom/update/index",
+          "query": "id=1875166226977755138",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

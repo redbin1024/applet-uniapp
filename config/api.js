@@ -278,6 +278,10 @@ module.exports = {
     diaryMomPage: baseUrl + "mp/diary_mom/page", //分页查询优质宝妈列表
     diaryMomCreate: baseUrl + "mp/diary_mom/create", //新增优质宝妈
     getMomTeam: baseUrl + "mp/diary_mom/getMomTeam", //通过角色编码获取人员
+    diaryMomDetail: baseUrl + "mp/diary_mom/detail", //获取优质宝妈详情（包括医护团队）
+    diaryMomUpdate: baseUrl + "mp/diary_mom/update", //修改优质宝妈信息
+    diaryMomDelete: baseUrl + "mp/diary_mom/delete", //删除宝妈
+    diaryMomIsShow: baseUrl + "mp/diary_mom/isShow", //是否推荐
 };
 
 

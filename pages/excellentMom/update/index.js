@@ -1,0 +1,321 @@
+// pages/excellentMom/add/index.js
+const axios = require('../../../utils/request.js').default;
+const api = require('../../../config/api.js');
+Page({
+
+  /**
+   * 页面的初始数据
+   */
+  data: {
+    employeeId:[],
+    index2:'',
+    nameList:[],
+    roleName:'',//角色
+    index1:'',
+    from:{
+      name:'',
+      age:'',
+      tel:'',
+      babyWeight:'',
+      serviceStartDate:'',
+    },
+    listType:[
+      {
+        name:'客户',
+        type:'CUSTOMER'
+      },
+      {
+        name:'护理',
+        type:'NURSE'
+      },
+      {
+        name:'产康',
+        type:'POSTPARTUM'
+      },
+      {
+        name:'厨师',
+        type:'CHEF'
+      }
+    ],
+    medicList:[
+      
+    ]
+  },
+
+  /**
+   * 生命周期函数--监听页面加载
+   */
+  onLoad(options) {
+    this.getMomTeamub()
+   this.getDiaryMomDetail(options.id)
+  },
+
+  /**
+   * 生命周期函数--监听页面初次渲染完成
+   */
+  onReady() {
+
+  },
+
+  /**
+   * 生命周期函数--监听页面显示
+   */
+  onShow() {
+
+  },
+
+  /**
+   * 生命周期函数--监听页面隐藏
+   */
+  onHide() {
+
+  },
+
+  /**
+   * 生命周期函数--监听页面卸载
+   */
+  onUnload() {
+
+  },
+
+  /**
+   * 页面相关事件处理函数--监听用户下拉动作
+   */
+  onPullDownRefresh() {
+
+  },
+
+  /**
+   * 页面上拉触底事件的处理函数
+   */
+  onReachBottom() {
+
+  },
+
+  /**
+   * 用户点击右上角分享
+   */
+  onShareAppMessage() {
+
+  },
+  add(){
+    let list=this.data.medicList
+    list.push( {
+      name:'',
+      roleName:'',
+      employeeId:''
+    })
+    this.setData({
+      medicList:list
+    })
+  },
+  delete(e){
+    let index= e.currentTarget.dataset.index
+    let list=this.data.medicList
+    list.splice(index,1)
+    this.setData({
+      medicList:list
+    })
+  },
+  save(){//保存
+    let from=this.data.from
+if(from.name==''){
+  wx.showToast({
+    title:  '请填写姓名',
+    icon: 'none',
+    duration: 2000//持续的时间
+  })
+  return
+}
+if(from.age==''){
+  wx.showToast({
+    title:  '请填写年龄',
+    icon: 'none',
+    duration: 2000//持续的时间
+  })
+  return
+}
+if(from.tel==''){
+  wx.showToast({
+    title:  '请填写手机号码',
+    icon: 'none',
+    duration: 2000//持续的时间
+  })
+  return
+}
+if(from.serviceStartDate==''){
+  wx.showToast({
+    title:  '请选择入住时间',
+    icon: 'none',
+    duration: 2000//持续的时间
+  })
+  return
+}
+if(from.babyWeight==''){
+  wx.showToast({
+    title:  '请填写宝宝体重',
+    icon: 'none',
+    duration: 2000//持续的时间
+  })
+  return
+}
+for (let i = 0; i < this.data.medicList.length; i++) {
+  if(this.data.medicList[i].roleName==''){
+    wx.showToast({
+      title:  '请选择角色',
+      icon: 'none',
+      duration: 2000//持续的时间
+    })
+    return
+  }
+  if(this.data.medicList[i].name==''){
+    wx.showToast({
+      title:  '请选择姓名',
+      icon: 'none',
+      duration: 2000//持续的时间
+    })
+    return
+  }
+}
+
+ let employeeId=[]
+ this.data.medicList.forEach(item=>{
+  employeeId.push(item.employeeId)
+ })
+ this.setData({
+   'from.employeeIds':employeeId
+ })
+this.getAdd()
+  },
+  getAdd() {
+    let left=this
+    axios.post(api.diaryMomUpdate, this.data.from)
+      .then((res) => {
+        if (res.data.code == 200) {
+          wx.showToast({
+            title: '保存成功',
+            icon: 'none',
+            duration: 2000//持续的时间
+          })
+          setTimeout(()=>{
+            wx.navigateBack({
+              delta: 1
+            });
+          },2000)
+        }else{
+          wx.showToast({
+            title: res.data.msg,
+            icon: 'none',
+            duration: 2000//持续的时间
+          })
+        }
+      });
+  },
+  searchInput(e) {
+    let name = e.currentTarget.dataset.name
+    let value = e.detail.value
+    this.setData({
+      [`${name}`]: value
+    })
+  },
+    bindDateChange(e){
+      //入住时间
+      let date=e.detail.value
+      this.setData({
+        'from.serviceStartDate':date
+      })
+    },
+    bindPickerChange(e){
+      //角色
+      let index=e.currentTarget.dataset.index
+      let value=e.detail.value
+      this.setData({
+        roleName:this.data.listType[value].name,
+        index1:value,
+        [`medicList[${index}].roleName`]:this.data.listType[value].name,
+        [`medicList[${index}].name`]:'',
+        [`medicList[${index}].employeeId`]:'',
+      })
+      this.getMomTeam(this.data.listType[value].type)
+    },
+    getMomTeam(roleCode){//通过角色编码获取人员
+      let left=this
+      let data={
+        roleCode:roleCode
+      }
+      axios.get(api.getMomTeam, data)
+        .then((res) => {
+          if (res.data.code == 200) {
+            left.setData({
+              nameList:res.data.data
+            })
+          }else{
+            wx.showToast({
+              title: res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+        });
+    },
+    bindPickerChange1(e){
+      //姓名
+      let index=e.currentTarget.dataset.index
+      let value=e.detail.value
+      let id=this.data.nameList[value].employeeId
+      this.setData({
+        [`medicList[${index}].name`]:this.data.nameList[value].name,
+        [`medicList[${index}].employeeId`]:id
+      })
+    },
+    getDiaryMomDetail(id){//详情
+          let left=this
+          let data={
+            id:id
+          }
+          axios.get(api.diaryMomDetail, data)
+            .then((res) => {
+              if (res.data.code == 200) {
+                left.setData({
+                'from.name':res.data.data.name,
+                 'from.age':res.data.data.age,
+                 'from.tel':res.data.data.tel,
+                'from.serviceStartDate':res.data.data.serviceStartDate,
+                'from.babyWeight':res.data.data.babyWeight,
+                 'from.momId':res.data.data.momId,
+                 medicList:res.data.data.employees
+                })
+              }else{
+                wx.showToast({
+                  title: res.data.msg,
+                  icon: 'none',
+                  duration: 2000//持续的时间
+                })
+              }
+            });
+        },
+      inquire(e){
+        let code=e.currentTarget.dataset.code
+        this.getMomTeam(code)
+      },
+      getMomTeamub(){//通过角色编码获取人员
+        let left=this
+        let data={
+          roleCode:''
+        }
+        axios.get(api.getMomTeam,data)
+          .then((res) => {
+            if (res.data.code == 200) {
+              left.setData({
+                nameList:res.data.data
+              })
+            }else{
+              wx.showToast({
+                title: res.data.msg,
+                icon: 'none',
+                duration: 2000//持续的时间
+              })
+            }
+          });
+      },
+})

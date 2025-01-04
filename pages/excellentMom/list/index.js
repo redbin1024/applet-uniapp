@@ -108,4 +108,95 @@ Page({
         }
       });
   },
+  details(e){
+    //查看
+    let id=e.currentTarget.dataset.id
+    wx.navigateTo({
+      url: '/pages/excellentMom/details/index?id='+id,
+    })
+  },
+  update(e){
+    //修改
+    let id=e.currentTarget.dataset.id
+    wx.navigateTo({
+      url: '/pages/excellentMom/update/index?id='+id,
+    })
+  },
+  delete(e){
+    //删除
+    let left=this
+    let id=e.currentTarget.dataset.id
+    wx.showModal({
+      title: '提示',
+      content: '确定删除该优质宝妈吗?',
+      success: function (res) {
+        if (res.confirm) {
+          left.getRemove(id)
+          console.log('用户点击确定');
+          // 用户点击确定后的逻辑处理
+        } else if (res.cancel) {
+          console.log('用户点击取消');
+          // 用户点击取消后的逻辑处理
+        }
+      },
+      fail: function (err) {
+        console.error('弹窗失败', err);
+        // 弹窗失败的错误处理
+      }
+    });
+  },
+  getRemove(id){//删除
+    let left=this
+    let data={
+      id:id
+    }
+    axios.get(api.diaryMomDelete, data)
+      .then((res) => {
+        if (res.data.code == 200) {
+          wx.showToast({
+            title: '删除成功',
+            icon: 'none',
+            duration: 2000//持续的时间
+          })
+          left.setData({
+            pageNum:1
+          })
+          left.getList()
+        }else{
+          wx.showToast({
+            title: res.data.msg,
+            icon: 'none',
+            duration: 2000//持续的时间
+          })
+        }
+      });
+  },
+  switch1Change(e){
+    //是否推荐
+    let id=e.currentTarget.dataset.id
+    let left=this
+    let data={
+      id:id
+    }
+    axios.get(api.diaryMomIsShow, data)
+      .then((res) => {
+        if (res.data.code == 200) {
+          wx.showToast({
+            title: '推荐成功',
+            icon: 'none',
+            duration: 2000//持续的时间
+          })
+          left.setData({
+            pageNum:1
+          })
+          left.getList()
+        }else{
+          wx.showToast({
+            title: res.data.msg,
+            icon: 'none',
+            duration: 2000//持续的时间
+          })
+        }
+      });
+  }
 })
