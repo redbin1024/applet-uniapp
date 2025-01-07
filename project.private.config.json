@@ -3410,6 +3410,27 @@
           "query": "id=1875166226977755138",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/management/newDataAnalysis/newDataAnalysis",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/visitDetails/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/excellentMom/update/index",
+          "query": "id=1875166226977755138",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

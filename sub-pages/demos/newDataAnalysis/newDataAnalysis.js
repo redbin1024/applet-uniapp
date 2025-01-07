@@ -545,5 +545,12 @@ trajectoryTop(){//客户轨迹分析-头部信息
          })
         }
        
-       } 
+       },
+       examine(e){
+         //访问详情
+         let trajectoryTop=this.data.trajectoryTop.FWXQ
+         wx.navigateTo({
+           url: '/pages/visitDetails/index?list='+JSON.stringify(trajectoryTop),
+         })
+       }
 })

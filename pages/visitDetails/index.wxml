@@ -1,0 +1,13 @@
+<navigation background="{{bgColor}}" color="{{wzColor}}" title='访问详情' isSowArrow="{{true}}"></navigation>
+<view class="main">
+	<view class="coment">
+		<view class="coment1" wx:for="{{list}}" wx:key="index">
+			<view class="coment1_1">
+				{{item.lastTime}}
+			</view>
+			<view class="coment1_2">
+				访问了{{item.title}} 浏览{{item.durationStrMinute}}
+			</view>
+		</view>
+	</view>
+</view>

@@ -60,11 +60,9 @@
 }
 
 #contrent3Detile{
-	height: 500rpx;
 	z-index: 999;
 }
 .contrent3Detiles{
-	height: 600rpx;
 }
 .contrent1Detile {
 	background: #FFFFFF;
@@ -76,7 +74,8 @@
 .contrent1Detile_1 {
 	display: flex;
 	align-items: center;
-	margin-bottom: 20rpx;
+	height: 70rpx;
+	/* margin-bottom: 20rpx; */
 }
 
 .contrent1Detile_2 {
@@ -298,4 +297,15 @@ ec-canvas {
 }
 .containers{
 	height: 400rpx;
+}
+.contrent1Detile_3{
+	display: flex;
+	color: #AAAAAA;
+	font-size: 22rpx;
+	align-items: center;
+}
+.contrent1Detile_4{
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
 }

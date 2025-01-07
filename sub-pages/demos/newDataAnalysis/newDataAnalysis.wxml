@@ -33,16 +33,24 @@
 				 </view>
 			 </view>
 			 <view class="contrent1Detile">
-				 <view class="contrent1Detile_1">
-					 <view class="fgx">
-					 </view>
-					 <view class="contrent1Detile_2">
-						访问详情
-					 </view>
+				 <view class="contrent1Detile_4">
+					<view class="contrent1Detile_1">
+						<view class="fgx">
+						</view>
+						<view class="contrent1Detile_2">
+						 访问详情
+						</view>
+					</view>
+					<view class="contrent1Detile_3" bindtap="examine" wx:if="{{trajectoryTop.FWXQ.length>5}}">
+						<view>
+							查看详情
+						</view>
+						<image src="http://cdn.xiaodingdang1.com/2025/01/06/6e3deb0f6bbb4f2aa485ec20ec381ac9.png" mode=""  style="width: 30rpx;height: 40rpx;"/>
+					</view>
 				 </view>
 				 <scroll-view id="contrent3Detile" scroll-y="true" 	show-scrollbar="false" enhanced="false" show-scrollbar="true">
 					 <view class="contrent3Detiles">
-					<view class="contrent2Detile" wx:for="{{trajectoryTop.FWXQ}}" wx:key="index">
+					<view class="contrent2Detile" wx:for="{{trajectoryTop.FWXQ}}" wx:if="{{trajectoryTop.FWXQ.length<=5}}" wx:key="index">
 						<view class="black">
 						</view>
 						<view class="contrent2Detile_1">

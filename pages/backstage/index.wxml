@@ -1,0 +1,35 @@
+<navigation background="{{bgColor}}" color="{{wzColor}}" title='后台配置' isSowArrow="{{true}}"></navigation>
+<view class="main" >
+	<view class="loggedin">
+	<view class="content">
+		<view>
+		<view class="headImg">
+			<view>
+			<image src="http://cdn.xiaodingdang1.com/2024/09/23/e1ad5bb682cd4b2bbfc9c9a6ddb6af3c.png" mode="" style="width: 120rpx;height: 120rpx;"/>
+			</view>
+			<!-- <view bindtap="quit">
+			<image src="http://cdn.xiaodingdang1.com/2024/12/19/4c18e5ec07244b7a9e291727e41f97fe.png" mode="" style="width: 64rpx;height: 64rpx;"/>
+			</view> -->
+		</view>
+		<view class="title">
+			宝妈小叮当
+		</view>
+		<view class="title3">
+			<text class="title1">助力宝妈</text><text class="title2">轻松安居，</text><text class="title1">打造贴心</text><text class="title2">服务</text>
+		</view>
+		<!-- <view>
+			<text class="title2">企业编号：</text><text class="title1">{{tenantId}}</text>
+		</view> -->
+	</view>
+	<view class="img">
+		<view class="img1">
+			<image src="http://cdn.xiaodingdang1.com/2025/01/07/ec0cce46e722443c96e97dd4a2826115.png" mode="" bindtap="onClick" data-index="0"/>
+		</view>
+		<view class="img1">
+			<image src="http://cdn.xiaodingdang1.com/2025/01/07/83ef2bbe1e554fc2b3623ab2f9857052.png" mode="" bindtap="onClick" data-index="1"/>
+		</view>
+	</view>
+	</view>
+
+</view>
+</view>

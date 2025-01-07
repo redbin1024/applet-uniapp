@@ -1,0 +1,27 @@
+.main {
+	background: url(http://cdn.xiaodingdang1.com/2024/12/06/8d90dd93760145ce8aec0551a47ea590.png) no-repeat;
+		background-size: cover;
+		background-position: center; /* 可选，确保背景图片居中 */
+		background-repeat: no-repeat; /* 可选，确保背景图片不重复 */
+	padding: 190rpx 32rpx 68rpx 32rpx;
+}
+.coment{
+	background: #ffffff;
+	padding:24rpx 24rpx;
+	border-radius: 20rpx;
+	box-shadow: 5px 5px 5px 0 rgba(236, 235, 235, 0.5);
+}
+.coment1{
+	display: flex;
+	color: #333333;
+	font-size: 24rpx;
+	width: 100%;
+	border-bottom: 1rpx solid #F2F7FF;
+	padding: 26rpx 0;
+}
+.coment1_1{
+	width: 36%;
+}
+.coment1_2{
+	width: 64%;
+}

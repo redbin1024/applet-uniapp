@@ -7,6 +7,10 @@ Page({
    * 页面的初始数据
    */
   data: {
+    khList:[],
+    hlList:[],
+    ckList:[],
+    csList:[],
     employeeId:[],
     index2:'',
     nameList:[],
@@ -46,7 +50,10 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    this.getMomTeamub()
+   this.getkh()
+   this.gethl()
+   this.getck()
+   this.getcs()
    this.getDiaryMomDetail(options.id)
   },
 
@@ -236,9 +243,9 @@ this.getAdd()
         [`medicList[${index}].name`]:'',
         [`medicList[${index}].employeeId`]:'',
       })
-      this.getMomTeam(this.data.listType[value].type)
+      this.getMomTeam(this.data.listType[value].type,index)
     },
-    getMomTeam(roleCode){//通过角色编码获取人员
+    getMomTeam(roleCode,index){//通过角色编码获取人员
       let left=this
       let data={
         roleCode:roleCode
@@ -247,7 +254,7 @@ this.getAdd()
         .then((res) => {
           if (res.data.code == 200) {
             left.setData({
-              nameList:res.data.data
+              [`medicList[${index}].nameList`]:res.data.data
             })
           }else{
             wx.showToast({
@@ -262,9 +269,9 @@ this.getAdd()
       //姓名
       let index=e.currentTarget.dataset.index
       let value=e.detail.value
-      let id=this.data.nameList[value].employeeId
+      let id=this.data.medicList[index].nameList[value].employeeId
       this.setData({
-        [`medicList[${index}].name`]:this.data.nameList[value].name,
+        [`medicList[${index}].name`]:this.data.medicList[index].nameList[value].name,
         [`medicList[${index}].employeeId`]:id
       })
     },
@@ -276,14 +283,29 @@ this.getAdd()
           axios.get(api.diaryMomDetail, data)
             .then((res) => {
               if (res.data.code == 200) {
-                left.setData({
+          let employees=res.data.data.employees
+               employees.forEach(item=>{
+                 if (item.roleCode=='CUSTOMER') {
+                     item.nameList=left.data.khList
+                 }
+                 if (item.roleCode=='NURSE') {
+                  item.nameList=left.data.hlList
+              }
+              if (item.roleCode=='POSTPARTUM') {
+                item.nameList=left.data.ckList
+            }
+            if (item.roleCode=='CHEF') {
+              item.nameList=left.data.csList
+          }
+               })
+                         left.setData({
                 'from.name':res.data.data.name,
                  'from.age':res.data.data.age,
                  'from.tel':res.data.data.tel,
                 'from.serviceStartDate':res.data.data.serviceStartDate,
                 'from.babyWeight':res.data.data.babyWeight,
                  'from.momId':res.data.data.momId,
-                 medicList:res.data.data.employees
+                 medicList:employees
                 })
               }else{
                 wx.showToast({
@@ -298,16 +320,76 @@ this.getAdd()
         let code=e.currentTarget.dataset.code
         this.getMomTeam(code)
       },
-      getMomTeamub(){//通过角色编码获取人员
+      getkh(){//通过角色编码获取人员
         let left=this
         let data={
-          roleCode:''
+          roleCode:'CUSTOMER'
         }
         axios.get(api.getMomTeam,data)
           .then((res) => {
             if (res.data.code == 200) {
               left.setData({
-                nameList:res.data.data
+                khList:res.data.data
+              })
+            }else{
+              wx.showToast({
+                title: res.data.msg,
+                icon: 'none',
+                duration: 2000//持续的时间
+              })
+            }
+          });
+      },
+      gethl(){//通过角色编码获取人员
+        let left=this
+        let data={
+          roleCode:'NURSE'
+        }
+        axios.get(api.getMomTeam,data)
+          .then((res) => {
+            if (res.data.code == 200) {
+              left.setData({
+                hlList:res.data.data
+              })
+            }else{
+              wx.showToast({
+                title: res.data.msg,
+                icon: 'none',
+                duration: 2000//持续的时间
+              })
+            }
+          });
+      },
+      getck(){//通过角色编码获取人员
+        let left=this
+        let data={
+          roleCode:'POSTPARTUM'
+        }
+        axios.get(api.getMomTeam,data)
+          .then((res) => {
+            if (res.data.code == 200) {
+              left.setData({
+                ckList:res.data.data
+              })
+            }else{
+              wx.showToast({
+                title: res.data.msg,
+                icon: 'none',
+                duration: 2000//持续的时间
+              })
+            }
+          });
+      },
+      getcs(){//通过角色编码获取人员
+        let left=this
+        let data={
+          roleCode:'CHEF'
+        }
+        axios.get(api.getMomTeam,data)
+          .then((res) => {
+            if (res.data.code == 200) {
+              left.setData({
+                csList:res.data.data
               })
             }else{
               wx.showToast({

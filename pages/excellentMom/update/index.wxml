@@ -59,7 +59,7 @@
 			<view class="listTitle">
 				角色
 			</view>
-			<view class="listTitle2" bindtap="inquire" data-code="{{item.roleCode}}">
+			<view class="listTitle2">
 				<picker class="listTitle1_1" bindchange="bindPickerChange" data-index="{{index}}" mode="selector" mode:value="{{index1}}" range="{{listType}}" range-key="name">
 					<view class="picker">
 						{{item.roleName?item.roleName:'请选择角色'}}
@@ -72,8 +72,8 @@
 			<view class="listTitle">
 				姓名
 			</view>
-			<view class="listTitle2" bindtap="inquire" data-code="{{item.roleCode}}">
-				<picker class="listTitle1_1" bindchange="bindPickerChange1" data-index="{{index}}" mode="selector" mode:value="{{index2}}" range="{{nameList}}" range-key="name">
+			<view class="listTitle2">
+				<picker class="listTitle1_1" bindchange="bindPickerChange1" data-index="{{index}}" mode="selector" mode:value="{{index2}}" range="{{item.nameList}}" range-key="name">
 					<view class="picker">
 						{{item.name?item.name:'请选择姓名'}}
 					</view>

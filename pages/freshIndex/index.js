@@ -179,8 +179,8 @@ Page({
             url = "/sub-pages/demos/dataMessageS/dataMessage";
             break;
             case '4':
-              // url = "/sub-pages/demos/analysis/index";
-              url = "/pages/excellentMom/list/index";
+              // url = "/pages/excellentMom/list/index";
+              url = "/pages/backstage/index";
         }
         wx.navigateTo({
           url: url,

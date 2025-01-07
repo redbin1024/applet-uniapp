@@ -217,7 +217,9 @@
     "pages/excellentMom/list/index",
     "pages/excellentMom/add/index",
     "pages/excellentMom/details/index",
-    "pages/excellentMom/update/index"
+    "pages/excellentMom/update/index",
+    "pages/visitDetails/index",
+    "pages/backstage/index"
   ],
   "subPackages": [
     {
