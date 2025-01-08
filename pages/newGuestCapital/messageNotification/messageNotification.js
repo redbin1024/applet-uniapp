@@ -128,7 +128,12 @@ Page({
           icon: 'none',
           duration: 2000//持续的时间
         })
-        left.getcontractDetail(id)
+        // left.getcontractDetail(id)
+        setTimeout(()=>{
+          wx.navigateBack({
+            delta: 1  // 返回的页面数，如果 delta 大于现有页面数，则返回到首页。
+          });
+        },2000)
           }else{
             wx.showToast({
               title:  res.data.msg,

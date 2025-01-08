@@ -7,7 +7,6 @@ Page({
    * 页面的初始数据
    */
   data: {
-    khList:[],
     hlList:[],
     ckList:[],
     csList:[],
@@ -24,10 +23,6 @@ Page({
       serviceStartDate:'',
     },
     listType:[
-      {
-        name:'客户',
-        type:'CUSTOMER'
-      },
       {
         name:'护理',
         type:'NURSE'
@@ -50,7 +45,6 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-   this.getkh()
    this.gethl()
    this.getck()
    this.getcs()
@@ -285,9 +279,6 @@ this.getAdd()
               if (res.data.code == 200) {
           let employees=res.data.data.employees
                employees.forEach(item=>{
-                 if (item.roleCode=='CUSTOMER') {
-                     item.nameList=left.data.khList
-                 }
                  if (item.roleCode=='NURSE') {
                   item.nameList=left.data.hlList
               }
@@ -319,26 +310,6 @@ this.getAdd()
       inquire(e){
         let code=e.currentTarget.dataset.code
         this.getMomTeam(code)
-      },
-      getkh(){//通过角色编码获取人员
-        let left=this
-        let data={
-          roleCode:'CUSTOMER'
-        }
-        axios.get(api.getMomTeam,data)
-          .then((res) => {
-            if (res.data.code == 200) {
-              left.setData({
-                khList:res.data.data
-              })
-            }else{
-              wx.showToast({
-                title: res.data.msg,
-                icon: 'none',
-                duration: 2000//持续的时间
-              })
-            }
-          });
       },
       gethl(){//通过角色编码获取人员
         let left=this

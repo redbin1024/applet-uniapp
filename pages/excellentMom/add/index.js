@@ -21,10 +21,6 @@ Page({
     },
     listType:[
       {
-        name:'客户',
-        type:'CUSTOMER'
-      },
-      {
         name:'护理',
         type:'NURSE'
       },

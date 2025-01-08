@@ -82,9 +82,7 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    this.getList()
-    this.getpackageList()
-    this.getsalesOptions()
+    
   },
 
   /**
@@ -98,7 +96,9 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-
+    this.getList()
+    this.getpackageList()
+    this.getsalesOptions()
   },
 
   /**
