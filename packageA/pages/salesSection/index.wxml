@@ -1,0 +1,43 @@
+<wxs src="../../../wxs/filter.wxs" module="filter"></wxs>
+<navigation background="{{bgColor}}"  color="{{wzColor}}" title='客资管理' isSowArrow="{{true}}"></navigation>
+<view class="main">
+	<view class="headImg">
+		<image src="http://cdn.xiaodingdang1.com/2025/01/10/6ac95815461e495cbaa8e35118b0c144.png" mode=""/>
+	</view>
+	<view class="remind">
+		<view class="remind_1">
+			<image src="http://cdn.xiaodingdang1.com/2025/01/10/ae4d9082455042eea8d3056e43264306.png" mode="" style="width: 50rpx;height: 50rpx;border-radius: 100rpx;"/>
+			<view class="remind_2">
+				小李刚刚添加了一个标签
+			</view>
+		</view>
+		<view class="remind_3">
+			15分钟前
+		</view>
+	</view>
+	<view class="threadData">
+		<view>
+			<view>
+				线索数据
+			</view>
+			<view>
+				<view class="problemtitle1">
+					<view wx:for="{{timeTabList}}" wx:key="index" class="{{timeTabIndex==index?'timeTabActive':'problemtitle2'}}" bindtap="timeTab" data-index="{{index}}" data-month="{{item.month}}">
+						{{item.name}}
+					</view>
+				</view>
+				<view>
+					<picker bindchange="bindMoonChange" mode="selector" range-key="{{'title'}}"
+                                value="{{moonIndex}}" range="{{mooonList}}">
+                                <view class="picker">
+                                    筛选: <span>{{mooonList[moonIndex].title}}</span>
+                                    <image
+                                        src="http://cdn.xiaodingdang1.com/2024/09/04/02355be628434f89a391294d986a8e98.png">
+                                    </image>
+                                </view>
+                            </picker>
+				</view>
+			</view>
+		</view>
+	</view>
+</view>

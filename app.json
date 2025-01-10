@@ -219,7 +219,8 @@
     "pages/excellentMom/details/index",
     "pages/excellentMom/update/index",
     "pages/visitDetails/index",
-    "pages/backstage/index"
+    "pages/backstage/index",
+    "packageA/pages/salesSection/index"
   ],
   "subPackages": [
     {

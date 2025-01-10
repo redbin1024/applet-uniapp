@@ -3431,6 +3431,13 @@
           "query": "id=1875166226977755138",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packageA/pages/salesSection/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

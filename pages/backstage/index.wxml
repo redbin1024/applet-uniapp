@@ -25,9 +25,9 @@
 		<view class="img1">
 			<image src="http://cdn.xiaodingdang1.com/2025/01/07/ec0cce46e722443c96e97dd4a2826115.png" mode="" bindtap="onClick" data-index="0"/>
 		</view>
-		<!-- <view class="img1">
+		<view class="img1">
 			<image src="http://cdn.xiaodingdang1.com/2025/01/07/83ef2bbe1e554fc2b3623ab2f9857052.png" mode="" bindtap="onClick" data-index="1"/>
-		</view> -->
+		</view>
 	</view>
 	</view>
 
