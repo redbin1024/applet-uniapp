@@ -72,7 +72,7 @@
 			<view class="listTitle">
 				姓名
 			</view>
-			<view class="listTitle2" bindtap="openPopup" data-code="{{item.type}}" data-index="{{index}}" data-name="{{item.name}}">
+			<view class="listTitle2" bindtap="openPopup" data-code="{{item.type}}" data-index="{{index}}" data-id="{{item.employeeId}}">
 				<view class="listTitle1_1">
 					{{item.name?item.name:'请选择姓名'}}
 				</view>
@@ -104,7 +104,7 @@
 <view class="popup-box" wx:if="{{showIndex=='2'}}" bindtap="closePopup"></view> 
 <view class="info-bottom" wx:if="{{showIndex=='2'}}">
   <view class="row-info">
-    <view wx:for="{{nameList}}" wx:key="index" bindtap="choice" data-item="{{item}}" data-index="{{index}}" data-name="{{item.name}}" class="{{item.name==name?'choice':''}}">
+    <view wx:for="{{nameList}}" wx:key="index" bindtap="choice" data-item="{{item}}" data-index="{{index}}" data-id="{{item.employeeId}}" class="{{item.employeeId==employeeId?'choice':''}}">
 			{{item.name}}
 		</view>
   </view>

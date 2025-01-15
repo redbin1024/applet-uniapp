@@ -7,7 +7,7 @@ Page({
    * 页面的初始数据
    */
   data: {
-    name:'',
+    employeeId:'',
     nameIndex:'',
     choiceIndex:-1,
     item:[],
@@ -281,10 +281,10 @@ this.getAdd()
   openPopup(e){
     let code=e.currentTarget.dataset.code
     let index=e.currentTarget.dataset.index
-    let name=e.currentTarget.dataset.name
+    let id=e.currentTarget.dataset.id
    this.setData({
   nameIndex:index,
-  name:name
+  employeeId:id
      })
     if(code){
       this.getMomTeam(code)
@@ -300,11 +300,11 @@ this.getAdd()
     //选择姓名
     let item=e.currentTarget.dataset.item
     let index=e.currentTarget.dataset.index
-    let name=e.currentTarget.dataset.name
+    let id=e.currentTarget.dataset.id
     this.setData({
       item:item,
       choiceIndex:index,
-      name:name
+      employeeId:id
     })
   },
   confirmChoice(){
