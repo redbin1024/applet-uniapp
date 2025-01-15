@@ -454,6 +454,11 @@ Page({
     this.initDate(new Date(year, month, 1))
     this.getShowMonthList()
   },
+  fullScreen(){
+wx.navigateTo({
+  url: '/pages/newGuestCapital/newRoom/fullScreen/index',
+})
+  },
   nextMonth() {
     const index = this.data.calendarPageIndex
     let next = index == 2 ? 0 : index + 1

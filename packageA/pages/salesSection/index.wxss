@@ -1,4 +1,7 @@
 .main{
+	background: #EFF2F5;
+}
+.mains{
 	background: url(http://cdn.xiaodingdang1.com/2025/01/10/3f975bc0383448a9908c76c3caa2f2a7.png)
     no-repeat;
 	background-size: 100% auto;
@@ -36,7 +39,16 @@
 	border-radius: 32rpx;
 	margin: 28rpx 0;
 }
-
+.threadData_1{
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+}
+.threadData_2{
+	font-size: 35rpx;
+	color: #414D55;
+	font-weight: bold;
+}
 .problemtitle1{
   display: flex;
 }
@@ -61,4 +73,145 @@
   text-align: center;
   line-height: 60rpx;
   margin-right: 15rpx;
+}
+.dateSel{
+	width: 163rpx;
+	height: 60rpx;
+	line-height: 60rpx;
+	background: #F2F5F8;
+	padding: 0 5rpx;
+	border-radius: 12rpx;
+}
+.threadTab{
+	display: flex;
+}
+.picker{
+	display: flex;
+	align-items: center;
+}
+.pickerTitle{
+	width: 80%;
+}
+
+.threadData1{
+	display: flex;
+	align-items: center;
+	width: 33%;
+	margin-bottom: 22rpx;
+}
+.threadData1_1{
+	display: flex;
+	align-items: center;
+}
+.threadData1_2{
+	color: #FF715B;
+	font-size: 36rpx;
+	font-weight: bold;
+}
+.threadData1_3{
+	font-size: 24rpx;
+	color:#696D6E;
+}
+.threadData1_4{
+	margin-left: 6rpx;
+}
+.threadData1_5{
+	width: 100%;
+	display: flex;
+	flex-wrap: wrap;
+	margin-top: 32rpx;
+}
+/*
+* 标签分类
+*/
+.tag{
+	display: flex;
+	width: 100%;
+	flex-wrap: wrap;
+	margin-top: 24rpx;
+}
+.tag1{
+	width: 32%;
+	padding: 16rpx 0;
+	background: #F4F8FF;
+	border-radius: 16rpx;
+	color: #3F6FFF;
+	font-size: 28rpx;
+	text-align: center;
+	margin-bottom: 20rpx;
+	margin-right: 1%;
+}
+.tag3{
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 16rpx 0;
+	width: 32%;
+	margin-bottom: 20rpx;
+}
+.tag2{
+	font-size: 28rpx;
+	color: #3F6FFF;
+}
+/*意向度*/
+.intentionTab{
+	display: flex;
+	justify-content: space-between;
+	font-size: 28rpx;
+	align-items: center;
+	text-align: center;
+}
+.selIf{
+	display: flex;
+	justify-content: space-between;
+	width: 100%;
+	margin-top: 35rpx;
+}
+.selIf_1{
+	width: 45%;
+	background: #F2F5F8;
+	padding: 14rpx 10rpx;
+	color: #777777;
+	font-size: 28rpx;
+}
+.pickerTitle1{
+	width: 30%;
+}
+.pickerTitle2{
+	width: 60%;
+}
+
+.list1{
+	display: flex;
+  justify-content: space-between;
+}
+.list1_1{
+	color: #333333;
+	font-size: 30rpx;
+}
+.list1_1 text{
+	margin-right: 10rpx;
+}
+.status{
+	background: #F4F8FF;
+	 font-size: 24rpx;
+	 border-radius: 10rpx;
+	 padding: 8rpx 18rpx;
+}
+.log{
+	background: #F2F5F8;
+	padding: 16rpx 20rpx;
+}
+.log3{
+	display: flex;
+	color: #5D5D5D;
+	font-size: 24rpx;
+	width: 100%;
+	margin-bottom: 5rpx;
+}
+.log1{
+	width: 40%;
+}
+.log2{
+	width: 60%;
 }

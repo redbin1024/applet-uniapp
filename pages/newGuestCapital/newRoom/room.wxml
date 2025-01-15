@@ -72,6 +72,13 @@
 						入住
 					</view>
 				</view>
+				<!-- <view class="status" bindtap="fullScreen">
+					<view class="status1_4">
+					</view>
+					<view class="status2">
+						全屏
+					</view>
+				</view> -->
 			</view>
 			<view class='table-container'>
         <scroll-view 

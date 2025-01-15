@@ -16,6 +16,64 @@ Page({
         name:'本月',
       },
     ],
+    tagList:[
+      {
+        name:'预算低',
+        num:'1234'
+      },
+      {
+        name:'预算低预算低',
+        num:'1234'
+      },
+      {
+        name:'预算低预算',
+        num:'1234'
+      },
+      {
+        name:'预算低预',
+        num:'1234'
+      },
+      {
+        name:'预算低预',
+        num:'1234'
+      },
+      {
+        name:'预算低预',
+        num:'1234'
+      },
+      {
+        name:'预算低预',
+        num:'1234'
+      },
+      {
+        name:'预算低预',
+        num:'1234'
+      }
+    ],
+    showTag:false,
+    intentionTab:[
+      {
+        name:'高意向',
+        num:'1234',
+        color:'#3F6FFF'
+      },
+      {
+        name:'中意向',
+        num:'1234',
+        color:'#F84343'
+      },
+      {
+        name:'低意向',
+        num:'123',
+        color:'#34D1BF'
+      },
+      {
+        name:'全部',
+        num:'34',
+        color:'#696D6E'
+      }
+    ],
+    status:1
   },
 
   /**
@@ -83,4 +141,9 @@ Page({
     })
     this.getnewLeadStats()
   },
+  unfold(){
+    this.setData({
+      showTag:!this.data.showTag
+    })
+  }
 })

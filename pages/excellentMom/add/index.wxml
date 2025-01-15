@@ -72,12 +72,15 @@
 			<view class="listTitle">
 				姓名
 			</view>
-			<view class="listTitle2">
-				<picker class="listTitle1_1" bindchange="bindPickerChange1" data-index="{{index}}" mode="selector" mode:value="{{index2}}" range="{{nameList}}" range-key="name">
+			<view class="listTitle2" bindtap="openPopup" data-code="{{item.type}}" data-index="{{index}}" data-name="{{item.name}}">
+				<view class="listTitle1_1">
+					{{item.name?item.name:'请选择姓名'}}
+				</view>
+				<!-- <picker disabled="{{isDisabled}}" class="listTitle1_1" bindchange="bindPickerChange1" data-index="{{index}}" mode="selector" mode:value="{{index2}}" range="{{nameList}}" range-key="name">
 					<view class="picker">
 						{{item.name?item.name:'请选择姓名'}}
 					</view>
-				</picker>
+				</picker> -->
 				<image src="http://cdn.xiaodingdang1.com/2025/01/03/194ac6923ab043b29c1bbdf57806eaa0.png" mode="" style="width: 44rpx;height: 44rpx;"/>
 			</view>
 		</view>
@@ -96,4 +99,17 @@
 	<view  class="bootBtn1" bindtap="save" >
 		保存
 	</view>
+</view>
+<!-- 底部弹窗 -->
+<view class="popup-box" wx:if="{{showIndex=='2'}}" bindtap="closePopup"></view> 
+<view class="info-bottom" wx:if="{{showIndex=='2'}}">
+  <view class="row-info">
+    <view wx:for="{{nameList}}" wx:key="index" bindtap="choice" data-item="{{item}}" data-index="{{index}}" data-name="{{item.name}}" class="{{item.name==name?'choice':''}}">
+			{{item.name}}
+		</view>
+  </view>
+  <view class="row-btn">
+    <view class="left-btn" bindtap="closePopup">取消</view>
+    <view class="right-btn" bindtap="confirmChoice">确认</view>
+  </view>
 </view>

@@ -1,12 +1,13 @@
 <wxs src="../../../wxs/filter.wxs" module="filter"></wxs>
 <navigation background="{{bgColor}}"  color="{{wzColor}}" title='客资管理' isSowArrow="{{true}}"></navigation>
 <view class="main">
+	<view class="mains">
 	<view class="headImg">
 		<image src="http://cdn.xiaodingdang1.com/2025/01/10/6ac95815461e495cbaa8e35118b0c144.png" mode=""/>
 	</view>
 	<view class="remind">
 		<view class="remind_1">
-			<image src="http://cdn.xiaodingdang1.com/2025/01/10/ae4d9082455042eea8d3056e43264306.png" mode="" style="width: 50rpx;height: 50rpx;border-radius: 100rpx;"/>
+			<image src="http://cdn.xiaodingdang1.com/2025/01/13/8f9275de8ce54d6e9d20634df7625165.png" mode="" style="width: 50rpx;height: 50rpx;border-radius: 100rpx;"/>
 			<view class="remind_2">
 				小李刚刚添加了一个标签
 			</view>
@@ -15,29 +16,238 @@
 			15分钟前
 		</view>
 	</view>
+	<!--线索数据-->
 	<view class="threadData">
-		<view>
-			<view>
+		<view class="threadData_1">
+			<view class="threadData_2">
 				线索数据
 			</view>
-			<view>
+			<view class="threadTab">
 				<view class="problemtitle1">
 					<view wx:for="{{timeTabList}}" wx:key="index" class="{{timeTabIndex==index?'timeTabActive':'problemtitle2'}}" bindtap="timeTab" data-index="{{index}}" data-month="{{item.month}}">
 						{{item.name}}
 					</view>
 				</view>
-				<view>
+				<view class="dateSel">
 					<picker bindchange="bindMoonChange" mode="selector" range-key="{{'title'}}"
-                                value="{{moonIndex}}" range="{{mooonList}}">
-                                <view class="picker">
-                                    筛选: <span>{{mooonList[moonIndex].title}}</span>
-                                    <image
-                                        src="http://cdn.xiaodingdang1.com/2024/09/04/02355be628434f89a391294d986a8e98.png">
-                                    </image>
-                                </view>
-                            </picker>
+           value="{{moonIndex}}" range="{{mooonList}}">
+           <view class="picker">
+            <view class="pickerTitle">
+							历史
+						</view>
+            <image
+            src="http://cdn.xiaodingdang1.com/2024/09/04/02355be628434f89a391294d986a8e98.png" style="width: 22rpx;height: 18rpx;">
+           </image>
+           </view>
+           </picker>
+				</view>
+			</view>
+		</view>
+		<view class="threadData1_5">
+			<view class="threadData1">
+				<view>
+					<image src="http://cdn.xiaodingdang1.com/2025/01/13/354d3aa08f9a4e299a025e76e19c5645.png" mode="" style="width: 64rpx;height: 64rpx;"/>
+				</view>
+				<view class="threadData1_4">
+					<view class="threadData1_2">
+						68
+					</view>
+					<view class="threadData1_1">
+						<view class="threadData1_3">
+							毛客
+						</view>
+						<view class="threadData1_4">
+							<image src="http://cdn.xiaodingdang1.com/2025/01/13/d2c389aa792047a08ae99d21d5e73312.png" mode="" style="width: 23rpx;height: 23rpx;"/>
+						</view>
+					</view>
+				</view>
+			</view>
+			<view class="threadData1">
+				<view>
+					<image src="http://cdn.xiaodingdang1.com/2025/01/13/d72dbd32921a4c539fca2ede53098bd2.png" mode="" style="width: 64rpx;height: 64rpx;"/>
+				</view>
+				<view class="threadData1_4">
+					<view class="threadData1_2">
+						68
+					</view>
+					<view class="threadData1_1">
+						<view class="threadData1_3">
+							有效
+						</view>
+						<view class="threadData1_4">
+							<image src="http://cdn.xiaodingdang1.com/2025/01/13/d2c389aa792047a08ae99d21d5e73312.png" mode="" style="width: 23rpx;height: 23rpx;"/>
+						</view>
+					</view>
+				</view>
+			</view>
+			<view class="threadData1">
+				<view>
+					<image src="http://cdn.xiaodingdang1.com/2025/01/13/f260b13aabe7487bba7077cfacecae1c.png" mode="" style="width: 64rpx;height: 64rpx;"/>
+				</view>
+				<view class="threadData1_4">
+					<view class="threadData1_2">
+						68
+					</view>
+					<view class="threadData1_1">
+						<view class="threadData1_3">
+							到店
+						</view>
+						<view class="threadData1_4">
+							<image src="http://cdn.xiaodingdang1.com/2025/01/13/d2c389aa792047a08ae99d21d5e73312.png" mode="" style="width: 23rpx;height: 23rpx;"/>
+						</view>
+					</view>
+				</view>
+			</view>
+			<view class="threadData1">
+				<view>
+					<image src="http://cdn.xiaodingdang1.com/2025/01/13/1b514d21af2c47778734b9f4fffa1bf3.png" mode="" style="width: 64rpx;height: 64rpx;"/>
+				</view>
+				<view class="threadData1_4">
+					<view class="threadData1_2">
+						68
+					</view>
+					<view class="threadData1_1">
+						<view class="threadData1_3">
+							成交
+						</view>
+						<view class="threadData1_4">
+							<image src="http://cdn.xiaodingdang1.com/2025/01/13/d2c389aa792047a08ae99d21d5e73312.png" mode="" style="width: 23rpx;height: 23rpx;"/>
+						</view>
+					</view>
+				</view>
+			</view>
+			<view class="threadData1">
+				<view>
+					<image src="http://cdn.xiaodingdang1.com/2025/01/13/7f1882ed4db842999dd0175e4ae46e94.png" mode="" style="width: 64rpx;height: 64rpx;"/>
+				</view>
+				<view class="threadData1_4">
+					<view class="threadData1_2">
+						68
+					</view>
+					<view class="threadData1_1">
+						<view class="threadData1_3">
+							金额
+						</view>
+						<!-- <view class="threadData1_4">
+							<image src="http://cdn.xiaodingdang1.com/2025/01/13/d2c389aa792047a08ae99d21d5e73312.png" mode="" style="width: 23rpx;height: 23rpx;"/>
+						</view> -->
+					</view>
 				</view>
 			</view>
 		</view>
 	</view>
+	<!--标签分类-->
+	<view class="threadData">
+		<view class="threadData_2">
+			标签分类
+		</view>
+		<view class="tag" wx:if="{{!showTag}}">
+			<view wx:for="{{tagList}}" wx:key="index" class="tag1" wx:if="{{index<=4}}">
+				 {{item.name}}
+			</view>
+			<view class="tag3" bindtap="unfold" wx:if="{{tagList.length>4}}">
+				<view class="tag2">
+					展开
+				</view>
+					<image src="http://cdn.xiaodingdang1.com/2025/01/13/bea7e86d30384f589aa70a8b5348b557.png" mode="" style="width: 20rpx;height: 10rpx;margin-left: 6rpx;"/>
+			</view>
+		</view>
+		<view class="tag" wx:if="{{showTag}}">
+			<view wx:for="{{tagList}}" wx:key="index" class="tag1" >
+				 {{item.name}}
+			</view>
+			<view class="tag3" bindtap="unfold">
+				<view class="tag2">
+					收起
+				</view>
+					<image src="http://cdn.xiaodingdang1.com/2025/01/13/0cc2575b5ec6437899ba663c3c96d854.png" mode="" style="width: 24rpx;height: 24rpx;margin-left: 6rpx;"/>
+			</view>
+		</view>
+	</view>
+		<!--意向度-->
+		<view class="threadData">
+        <view class="intentionTab">
+					 <view wx:for="{{intentionTab}}" wx:key="index" style="color: {{item.color}};">
+						 <view class="intentionTab_1">
+							{{item.name}}
+						 </view>
+						 <view class="intentionTab_2">
+							 ({{item.num}})
+						 </view>
+					 </view>
+				</view>
+				<view class="selIf">
+					<view class="selIf_1">
+						<picker bindchange="bindMoonChange" mode="selector" range-key="{{'title'}}"
+						value="{{moonIndex}}" range="{{mooonList}}">
+						<view class="picker">
+							<view class="pickerTitle1">
+								筛选:
+							</view>
+						 <view class="pickerTitle2">
+							 历史
+						 </view>
+						 <image
+						 src="http://cdn.xiaodingdang1.com/2024/09/04/02355be628434f89a391294d986a8e98.png" style="width: 22rpx;height: 18rpx;">
+						</image>
+						</view>
+						</picker>
+					</view>
+					<view class="selIf_1">
+						<picker bindchange="bindMoonChange" mode="selector" range-key="{{'title'}}"
+						value="{{moonIndex}}" range="{{mooonList}}">
+						<view class="picker">
+							<view class="pickerTitle1">
+								筛选:
+							</view>
+						 <view class="pickerTitle2">
+							 历史
+						 </view>
+						 <image
+						 src="http://cdn.xiaodingdang1.com/2024/09/04/02355be628434f89a391294d986a8e98.png" style="width: 22rpx;height: 18rpx;">
+						</image>
+						</view>
+						</picker>
+					</view>
+				</view>
+		</view>
+			<!--意向度数据-->
+			<view class="threadData">
+         <view class="list1">
+					 <view class="list1_1">
+						 <text>陆川云</text><text>18631412548</text>
+					 </view>
+					 <view class="status" wx:if="{{status==1}}" style="color: #3F6FFF;">
+						 高意向
+					 </view>
+					 <view class="status" wx:if="{{status==2}}" style="color: #F84343;">
+						中意向
+					</view>
+					<view class="status" wx:if="{{status==3}}" style="color: #34D1BF;">
+						低意向
+					</view>
+				 </view>
+				 <view class="log">
+					 <view class="log3" wx:for="{{[1,2,3,4]}}" wx:key="index">
+						<view class="log1">
+							操作日志：添加标签
+						 </view>
+						 <view class="log2">
+							操作时间：2024.04.02 10:00:00
+						 </view>
+					 </view>
+				 </view>
+				 <view class="">
+					 <view>
+					 <image src="http://cdn.xiaodingdang1.com/2025/01/13/aa067a610e42412aab6489f8c90afb4c.png" mode="" style="width: 40rpx; height: 40rpx;"/>
+					 </view>
+					 <view>
+					 <image src="http://cdn.xiaodingdang1.com/2025/01/13/bf143b65adfa4236a9d8146354be0943.png" mode="" style="width: 25rpx; height: 15rpx;"/>
+					 </view>
+					 <view>
+					 <image src="http://cdn.xiaodingdang1.com/2025/01/13/aa067a610e42412aab6489f8c90afb4c.png" mode="" style="width: 40rpx; height: 40rpx;"/>
+					 </view>
+				 </view>
+			</view>
+</view>
 </view>

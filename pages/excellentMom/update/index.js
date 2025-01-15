@@ -7,6 +7,11 @@ Page({
    * 页面的初始数据
    */
   data: {
+    name:'',
+    nameIndex:'',
+    choiceIndex:-1,
+    item:[],
+    showIndex:null,//打开弹窗的对应下标
     hlList:[],
     ckList:[],
     csList:[],
@@ -248,7 +253,8 @@ this.getAdd()
         .then((res) => {
           if (res.data.code == 200) {
             left.setData({
-              [`medicList[${index}].nameList`]:res.data.data
+              [`medicList[${index}].nameList`]:res.data.data,
+              showIndex:2
             })
           }else{
             wx.showToast({
@@ -371,4 +377,52 @@ this.getAdd()
             }
           });
       },
+      nameSel(e){
+        let code=e.currentTarget.dataset.code
+        let index=e.currentTarget.dataset.index
+        if(code){
+           this.getMomTeam(code,index)
+        }
+      },
+      // 打开弹窗
+  openPopup(e){
+    let code=e.currentTarget.dataset.code
+    let index=e.currentTarget.dataset.index
+    let name=e.currentTarget.dataset.name
+   this.setData({
+  nameIndex:index,
+  name:name
+     })
+    if(code){
+      this.getMomTeam(code,index)
+    }
+  },
+  //关闭弹窗
+  closePopup(){
+    this.setData({
+      showIndex:null
+    })
+  },
+  choice(e){
+    //选择姓名
+    let item=e.currentTarget.dataset.item
+    let index=e.currentTarget.dataset.index
+    let name=e.currentTarget.dataset.name
+    this.setData({
+      item:item,
+      choiceIndex:index,
+      name:name
+    })
+  },
+  confirmChoice(){
+    //确定选择
+    let item=this.data.item
+    let index=this.data.nameIndex
+    this.setData({
+      [`medicList[${index}].name`]:item.name,
+      [`medicList[${index}].employeeIds`]:item.employeeId,
+      showIndex:null,
+      choiceIndex:-1
+    })
+  }
 })

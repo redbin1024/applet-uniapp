@@ -1,4 +1,4 @@
-// pages/excellentMom/add/index.js
+ // pages/excellentMom/add/index.js
 const axios = require('../../../utils/request.js').default;
 const api = require('../../../config/api.js');
 Page({
@@ -7,6 +7,12 @@ Page({
    * 页面的初始数据
    */
   data: {
+    name:'',
+    nameIndex:'',
+    choiceIndex:-1,
+    item:[],
+    showIndex:null,//打开弹窗的对应下标
+    isDisabled:true,
     employeeIds:[],
     index2:'',
     nameList:[],
@@ -232,10 +238,12 @@ this.getAdd()
         roleName:this.data.listType[value].name,
         index1:value,
         [`medicList[${index}].role`]:this.data.listType[value].name,
+        [`medicList[${index}].type`]:this.data.listType[value].type,
         [`medicList[${index}].name`]:'',
         [`medicList[${index}].employeeIds`]:'',
       })
-      this.getMomTeam(this.data.listType[value].type)
+      // this.getMomTeam(this.data.listType[value].type)
+      
     },
     getMomTeam(roleCode){//通过角色编码获取人员
       let left=this
@@ -246,7 +254,8 @@ this.getAdd()
         .then((res) => {
           if (res.data.code == 200) {
             left.setData({
-              nameList:res.data.data
+              nameList:res.data.data,
+              showIndex:2
             })
           }else{
             wx.showToast({
@@ -264,8 +273,50 @@ this.getAdd()
       let id=this.data.nameList[value].employeeId
       this.setData({
         [`medicList[${index}].name`]:this.data.nameList[value].name,
-        [`medicList[${index}].employeeIds`]:id
+        [`medicList[${index}].employeeIds`]:id,
+        nameList:[]
       })
     },
+      // 打开弹窗
+  openPopup(e){
+    let code=e.currentTarget.dataset.code
+    let index=e.currentTarget.dataset.index
+    let name=e.currentTarget.dataset.name
+   this.setData({
+  nameIndex:index,
+  name:name
+     })
+    if(code){
+      this.getMomTeam(code)
+    }
+  },
+  //关闭弹窗
+  closePopup(){
+    this.setData({
+      showIndex:null
+    })
+  },
+  choice(e){
+    //选择姓名
+    let item=e.currentTarget.dataset.item
+    let index=e.currentTarget.dataset.index
+    let name=e.currentTarget.dataset.name
+    this.setData({
+      item:item,
+      choiceIndex:index,
+      name:name
+    })
+  },
+  confirmChoice(){
+    //确定选择
+    let item=this.data.item
+    let index=this.data.nameIndex
+    this.setData({
+      [`medicList[${index}].name`]:item.name,
+      [`medicList[${index}].employeeIds`]:item.employeeId,
+      showIndex:null,
+      choiceIndex:-1
+    })
+  }
     
 })
