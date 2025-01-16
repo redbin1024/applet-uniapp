@@ -3,7 +3,12 @@
 	<view class="contentTab">
 		<view wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick" data-intentleve="{{item.name}}">
 			<view class="{{currentIndex==index?'title-sel-selected':'title-sel-selecteds'}}">
+				<view class="{{currentIndex==index?'num':'num1'}}">
+					{{item.num}}
+				</view>
+			 <view>
 				{{item.name}}
+			 </view>
 				<view class="line-style" wx:if="{{currentIndex==index}}">
 				</view>
 			</view>
@@ -15,42 +20,42 @@
 	<view class="content">
 	    <view class="roomList" wx:if="{{currentIndex==0}}">
 				<view class="roomList1" wx:for="{{myPageList}}" wx:key="index">
-					 <view class="roomList1_1">
-						 <view class="roomList1_3">
-							 {{item.roomNumber}}
-						 </view>
-						 <view>
-							<text class="roomList1_4">房型:</text> <text class="roomList1_5">{{item.suiteName}}</text> 
-						 </view>
-					 </view>
-					 <view class="roomList1_2">
-						 <view class="roomBtn1" bindtap="addHouseType" data-type="4" data-item="{{item}}">
-							 修改
-						 </view>
-						 <!-- <view  class="roomBtn2" bindtap="deleteHouseType" data-id="{{item.roomId}}">
-							 删除
-						 </view> -->
-					 </view>
-				</view>
+					<view class="roomList1_1">
+						<view>
+						 <text class="roomList1_4">房型:</text> <text class="roomList1_5">{{item.roomName}}</text> 
+						</view>
+						<view>
+						</view>
+					</view>
+					<view class="roomList1_2">
+						<view class="roomBtn1" bindtap="addHouseType" data-type="5" data-item="{{item}}">
+							修改
+						</view>
+						<view  class="roomBtn2" bindtap="deleteHouseType" data-id="{{item.suiteId}}">
+							删除
+						</view>
+					</view>
+			 </view>
 			</view>
 			<view class="roomList" wx:if="{{currentIndex==1}}">
 				<view class="roomList1" wx:for="{{myPageList}}" wx:key="index">
-					 <view class="roomList1_1">
-						 <view>
-							<text class="roomList1_4">房型:</text> <text class="roomList1_5">{{item.roomName}}</text> 
-						 </view>
-						 <view>
-						 </view>
-					 </view>
-					 <view class="roomList1_2">
-						 <view class="roomBtn1" bindtap="addHouseType" data-type="5" data-item="{{item}}">
-							 修改
-						 </view>
-						 <view  class="roomBtn2" bindtap="deleteHouseType" data-id="{{item.suiteId}}">
-							 删除
-						 </view>
-					 </view>
-				</view>
+					<view class="roomList1_1">
+						<view class="roomList1_3">
+							{{item.roomNumber}}
+						</view>
+						<view>
+						 <text class="roomList1_4">房型:</text> <text class="roomList1_5">{{item.suiteName}}</text> 
+						</view>
+					</view>
+					<view class="roomList1_2">
+						<view class="roomBtn1" bindtap="addHouseType" data-type="4" data-item="{{item}}">
+							修改
+						</view>
+						<!-- <view  class="roomBtn2" bindtap="deleteHouseType" data-id="{{item.roomId}}">
+							删除
+						</view> -->
+					</view>
+			 </view>
 			</view>
 			<view class="setMealList" wx:if="{{currentIndex==2}}" wx:for="{{myPageList}}" wx:key="index">
 				<view class="setMealList1" >
@@ -78,12 +83,12 @@
 	</view>
 	<view class="black">
 	</view>
-<view class="bootBtn" wx:if="{{currentIndex==0}}">
+<view class="bootBtn" wx:if="{{currentIndex==1}}">
 	<view  class="bootBtn3" bindtap="addHouseType" data-type="1">
 		新增房间
 	</view>
 </view>
-<view class="bootBtn" wx:if="{{currentIndex==1}}">
+<view class="bootBtn" wx:if="{{currentIndex==0}}">
 	<view  class="bootBtn3" bindtap="addHouseType" data-type="2">
 		新增房型
 	</view>
@@ -100,9 +105,9 @@
 wx:if="{{showIndex2=='2'}}">
   <view class="row-info1">
 		<view class="floorTitle">
-			{{currentIndex==0&&typeIf==1?'新增房间':currentIndex==0&&typeIf==4?'修改房间':currentIndex==1&&typeIf==2?'新增房型':currentIndex==1&&typeIf==5?'修改房型':currentIndex==2&&typeIf==3?'新增套餐':currentIndex==2&&typeIf==6?'修改套餐':''}}
+			{{currentIndex==1&&typeIf==1?'新增房间':currentIndex==1&&typeIf==4?'修改房间':currentIndex==0&&typeIf==2?'新增房型':currentIndex==0&&typeIf==5?'修改房型':currentIndex==2&&typeIf==3?'新增套餐':currentIndex==2&&typeIf==6?'修改套餐':''}}
 		</view>
-		<view wx:if="{{currentIndex==0}}">
+		<view wx:if="{{currentIndex==1}}">
 			<view class="floors_1">
 			  <view class="floors_2">
 					房间号
@@ -127,7 +132,7 @@ wx:if="{{showIndex2=='2'}}">
 		 </view>
 	</view>
 		</view>
-		<view wx:if="{{currentIndex==1}}">
+		<view wx:if="{{currentIndex==0}}">
 			<view class="floors_1">
 			  <view class="floors_2">
 					房型名称

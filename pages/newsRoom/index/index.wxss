@@ -237,3 +237,24 @@ display: flex;
 	margin-bottom: 10rpx;
 	padding: 10rpx 24rpx 0 24rpx;
 }
+
+.num{
+	background: #3F6FFF;
+	color: #ffffff;
+	width: 30rpx;
+	height: 30rpx;
+	border-radius: 100rpx;
+	font-size: 20rpx;
+	text-align: center;
+	line-height: 30rpx;
+}
+.num1{
+	border: 2rpx solid #777777;
+	color: #777777;
+	width: 30rpx;
+	height: 30rpx;
+	border-radius: 100rpx;
+	font-size: 20rpx;
+	text-align: center;
+	line-height: 30rpx;
+}

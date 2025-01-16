@@ -8,6 +8,7 @@ Page({
   data: {
     tagsList:[],
     from:{
+      idCard:'',
      name:'',
      tel:'',
      source:'',

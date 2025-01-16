@@ -1,0 +1,85 @@
+<wxs src="../../wxs/filter.wxs" module="filter"></wxs>
+<view class="main">
+	<view class="coment">
+		<view class="title">
+			<view>
+				姓名
+			</view>
+			<view class="title_1">
+				<input type="text" value="{{from.name}}" placeholder="请填写姓名" bindinput ="searchInput" data-name="from.name"/>
+			</view>
+		</view>
+		<view class="title">
+			<view>
+				联系方式
+			</view>
+			<view class="title_1">
+				<input type="text" value="{{from.phone}}" placeholder="请填写联系方式" bindinput ="searchInput" data-name="from.phone"/>
+			</view>
+		</view>
+		<view class="title">
+			<view>
+				职位
+			</view>
+			<view class="title_1">
+				<input type="text" value="{{from.postDescription}}" placeholder="请填写职位" bindinput ="searchInput" data-name="from.postDescription"/>
+			</view>
+		</view>
+		<view class="title">
+			<view>
+				密码
+			</view>
+			<view class="title_2" bindtap="openPopup" data-index="1">
+			  <view>
+					去修改
+				</view>
+				<view class="title_3">
+				<image src="http://cdn.xiaodingdang1.com/2025/01/16/9c863177171c4e94a0954047f800a595.png" mode="" style="width: 10rpx;height: 16rpx;"/>
+				</view>
+			</view>
+		</view>
+	</view>
+	<view class="btn">
+		<view class="quit" bindtap="quit">
+			退出登录
+		</view>
+		<view class="save" bindtap="save">
+			保存
+		</view>
+	</view>
+
+</view>
+<!-- 中间弹窗 -->
+<view class="popup-box" wx:if="{{showIndex=='1'}}" bindtap="closePopup"></view> 
+<view class="info-center" style="top:{{height*0.3}}px;height:{{height*0.4}}px;"
+wx:if="{{showIndex=='1'}}">
+  <view>
+    <view class="row-info">
+      <view>
+        <text class="line left-line"></text>
+        <text>重置密码</text>
+        <text class="line right-line"></text>
+			</view>
+			<view class="password">
+				<view class="passwordTitle">
+					新密码
+				</view>
+				<view class="passwordInput">
+					<input type="text" placeholder="请输入新密码"  bindinput='bindInput' data-name="newPassword"/>
+				</view>
+			</view>
+			<view class="password">
+				<view class="passwordTitle">
+					确认密码
+				</view>
+				<view class="passwordInput">
+					<input type="text"  placeholder="请再次输入新密码" bindinput='bindInput' data-name="newPassword1"/>
+				</view>
+			</view>
+    </view>
+    <view class="row-btn">
+      <view class="left-btn" bindtap="closePopup">取消</view>
+      <view class="right-btn" bindtap="confirm">确认</view>
+    </view>
+  </view>
+</view>

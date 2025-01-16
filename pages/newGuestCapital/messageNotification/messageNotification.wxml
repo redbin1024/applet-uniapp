@@ -111,6 +111,16 @@
 	</view>
 	<view class="listTitle">
 		<view class="listTitle1">
+			宝妈身份证
+		</view>
+		<view class="listTitle2">
+			{{contractDetail.idCard}}
+		</view>
+	</view>
+	<view class="fgx">
+	</view>
+	<view class="listTitle">
+		<view class="listTitle1">
 			签约备注
 		</view>
 		<view class="listTitle2">

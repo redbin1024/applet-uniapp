@@ -24,13 +24,17 @@ Page({
     currentIndex:0,
     tabList:[
       {
-        name:'房间管理'
+        name:'房型录入',
+        num:1
       },
       {
-        name:'房型管理'
+        name:'房间搭建',
+        num:2
       },
+      
       {
-        name:'套餐管理'
+        name:'套餐录入',
+        num:3
       },
     ],
     from:{
@@ -54,7 +58,7 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-   this.getRoomMplist()
+    this.getsuiteMpList()
   },
 
   /**
@@ -101,9 +105,9 @@ Page({
         pageNum: this.data.pageNum + 1,
       })
       if(this.data.currentIndex==0){
-        this.getRoomMplist()
-      }else if(this.data.currentIndex==1){
         this.getsuiteMpList()
+      }else if(this.data.currentIndex==1){
+        this.getRoomMplist()
       }else if(this.data.currentIndex==2){
         this.getmpList()
       }
@@ -126,9 +130,9 @@ Page({
               myPageList:[]
             })
             if(index==0){
-              this.getRoomMplist()
-            }else if(index==1){
               this.getsuiteMpList()
+            }else if(index==1){
+              this.getRoomMplist()
             }else if(index==2){
               this.getmpList()
             }
@@ -424,7 +428,7 @@ Page({
                     let from=this.data.from
                     let from1=this.data.from1
                     let from2=this.data.from2
-                    if(currentIndex==0&&typeIf==1||currentIndex==0&&typeIf==4){
+                    if(currentIndex==1&&typeIf==1||currentIndex==1&&typeIf==4){
                       //房间新增
                       if(from.roomNumber==''){
                         wx.showToast({
@@ -444,7 +448,7 @@ Page({
                       }
                       this.getaddRoom()
                     }
-                    if(currentIndex==1&&typeIf==2||currentIndex==1&&typeIf==5){
+                    if(currentIndex==0&&typeIf==2||currentIndex==0&&typeIf==5){
                       //房间新增
                       if(from1.roomName==''){
                         wx.showToast({

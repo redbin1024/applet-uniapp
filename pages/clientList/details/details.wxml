@@ -70,6 +70,14 @@
 		</view>
 		<view class="detailsTitle">
 			<view class="detailsTitle1">
+				宝妈身份证：
+			</view>
+			<view class="detailsTitle2">
+				{{customerDetail.idCard?customerDetail.idCard:'--'}}
+			</view>
+		</view>
+		<view class="detailsTitle">
+			<view class="detailsTitle1">
 				宝妈生日：
 			</view>
 			<view class="detailsTitle2">

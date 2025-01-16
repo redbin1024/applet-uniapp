@@ -173,6 +173,14 @@
         </view>
         <view class="form_group">
             <view class="form_con">
+                <view class="form_label">宝妈身份证</view>
+            </view>
+            <view class="form_input">
+                <input class="weui-input" name="idCard" value="{{deatil.idCard}}" placeholder="请输入宝妈身份证" />
+            </view>
+        </view>
+        <view class="form_group">
+            <view class="form_con">
                 <view class="form_label">地址</view>
             </view>
             <view class="form_input">

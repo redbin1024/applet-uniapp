@@ -231,4 +231,9 @@ Page({
           })
           
           },
+          install(){//设置
+          wx.navigateTo({
+            url: '/pages/install/index',
+          })
+          }
 })

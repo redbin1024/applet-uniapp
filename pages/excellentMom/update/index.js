@@ -239,10 +239,11 @@ this.getAdd()
         roleName:this.data.listType[value].name,
         index1:value,
         [`medicList[${index}].roleName`]:this.data.listType[value].name,
+        [`medicList[${index}].roleCode`]:this.data.listType[value].type,
         [`medicList[${index}].name`]:'',
         [`medicList[${index}].employeeId`]:'',
       })
-      this.getMomTeam(this.data.listType[value].type,index)
+      // this.getMomTeam(this.data.listType[value].type,index)
     },
     getMomTeam(roleCode,index){//通过角色编码获取人员
       let left=this
@@ -386,6 +387,7 @@ this.getAdd()
       },
       // 打开弹窗
   openPopup(e){
+    console.log(e);
     let code=e.currentTarget.dataset.code
     let index=e.currentTarget.dataset.index
     let name=e.currentTarget.dataset.name
@@ -395,12 +397,22 @@ this.getAdd()
      })
     if(code){
       this.getMomTeam(code,index)
+      wx.setPageStyle({
+        style: {
+          overflow: 'hidden'
+        }
+      })
     }
   },
   //关闭弹窗
   closePopup(){
     this.setData({
       showIndex:null
+    })
+    wx.setPageStyle({
+      style: {
+        overflow: 'auto'
+      }
     })
   },
   choice(e){
@@ -423,6 +435,11 @@ this.getAdd()
       [`medicList[${index}].employeeIds`]:item.employeeId,
       showIndex:null,
       choiceIndex:-1
+    })
+    wx.setPageStyle({
+      style: {
+        overflow: 'auto'
+      }
     })
   }
 })

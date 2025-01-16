@@ -25,7 +25,8 @@ Page({
     from:{
       name:'',
       phone:'',
-      initPassword:''
+      initPassword:'',
+      postDescription:''
       // postId:'',
       // roleId:'',
       // password:''
@@ -191,14 +192,14 @@ Page({
     })
     return
    }
-   if(from.initPassword==''&&this.data.type==2){
-    wx.showToast({
-      title: '请填写登录密码',
-      icon: 'none',
-      duration: 2000//持续的时间
-    })
-    return
-   }
+  //  if(from.initPassword==''&&this.data.type==2){
+  //   wx.showToast({
+  //     title: '请填写登录密码',
+  //     icon: 'none',
+  //     duration: 2000//持续的时间
+  //   })
+  //   return
+  //  }
    if((this.data.roomIds.length==0&&this.data.roleCode=='NURSE')||(this.data.roomIds.length==0&&this.data.roleCode=='POSTPARTUM')){
     wx.showToast({
       title: '请选择房间号',
@@ -322,6 +323,7 @@ Page({
               // 'from.roleId':data.roleId,
               // 'from.password':'',
               'from.employeeId':data.employeeId,
+              'from.postDescription':data.postDescription,
               postName:data.postName,
               roleName:data.roleName,
               

@@ -288,12 +288,22 @@ this.getAdd()
      })
     if(code){
       this.getMomTeam(code)
+      wx.setPageStyle({
+        style: {
+          overflow: 'hidden'
+        }
+      })
     }
   },
   //关闭弹窗
   closePopup(){
     this.setData({
       showIndex:null
+    })
+    wx.setPageStyle({
+      style: {
+        overflow: 'auto'
+      }
     })
   },
   choice(e){
@@ -316,6 +326,11 @@ this.getAdd()
       [`medicList[${index}].employeeIds`]:item.employeeId,
       showIndex:null,
       choiceIndex:-1
+    })
+    wx.setPageStyle({
+      style: {
+        overflow: 'auto'
+      }
     })
   }
     

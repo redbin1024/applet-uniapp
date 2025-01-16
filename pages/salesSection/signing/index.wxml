@@ -130,6 +130,16 @@
     </view>
     <view class="form_group">
       <view class="form_con">
+        <view class="form_label">宝妈身份证</view>
+      </view>
+      <view class="form_input">
+        <input class="weui-input" name="momBirthday" disabled value="{{detail.idCard}}" placeholder="" />
+      </view>
+    </view>
+    <view class="fgx">
+    </view>
+    <view class="form_group">
+      <view class="form_con">
         <view class="form_label">备注</view>
       </view>
       <view class="form_input">

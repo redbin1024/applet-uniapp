@@ -71,6 +71,7 @@ Page({
     address: "",
     name: "",
     age: "",
+    idCard:"",
     wechat: "",
     capsuleTop: "", //胶囊距离屏幕顶部的距离
     capsuleHeight: "", //胶囊高度
@@ -230,6 +231,7 @@ Page({
       source: this.data.sourceList[this.data.sourceIndex].channelName,
       dueDate: dataForm.dueDate,
       age: dataForm.age,
+      idCard: dataForm.idCard,
       wechat: dataForm.wechat,
       customerOperateBO: {
         followUpLog: dataForm.followUpLog,
@@ -293,6 +295,7 @@ Page({
       address: "",
       name: "",
       age: "",
+      idCard:"",
       wechat: "",
     });
   },

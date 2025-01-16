@@ -165,7 +165,7 @@
                     <view class="picker">
                         {{roomNumber || "请选择" }}
                         <image class="right-icon"
-                            src="http://cdn.xiaodingdang1.com/2024/09/04/3969c8df6655434ca8abbd5d5ebcdac1.png" />
+                            src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
                     </view>
                 </picker>
             </view>
@@ -233,6 +233,14 @@
                 </picker>
 
             </view>
+        </view>
+        <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">宝妈身份证</view>
+            </view>
+                <view class="form_input">
+                    <input class="weui-input" disabled="{{disabledShow}}" name="idCard" value="{{idCard}}" placeholder="请输入身份证号" />
+                </view>
         </view>
         <view class="form_group">
             <view class="form_con">

@@ -75,6 +75,7 @@ Page({
       console.log(item);
       this.setData({
         name:item.customerName,
+        idCard:item.idCard,
         tel:item.tel,
         wechat:item.wechat,
         source:item.source,

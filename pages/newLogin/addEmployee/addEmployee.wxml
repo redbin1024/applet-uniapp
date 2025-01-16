@@ -37,7 +37,15 @@
 					<input type="number" value="{{from.phone}}" placeholder="请输入联系方式" bindinput='bindInput' data-name="from.phone" />
 				</view>
 			</view>
-			<view class="content2" wx:if="{{type==2}}">
+			<view class="content2">
+				<view class="content1_1">
+					职位
+				</view>
+				<view class="content2_1">
+					<input type="text" value="{{from.postDescription}}" placeholder="请输入职位" bindinput='bindInput' data-name="from.postDescription" />
+				</view>
+			</view>
+			<!-- <view class="content2" wx:if="{{type==2}}">
 				<view class="content1_1">
 					登录密码
 				</view>
@@ -49,7 +57,7 @@
 					<image src="{{open?'http://cdn.xiaodingdang1.com/2024/12/19/5df8204aefc34236a39067d428a022ca.png':'http://cdn.xiaodingdang1.com/2024/12/19/8a5bf6251be342409b61a583e511492e.png'}}" class="eye" catchtap="switch" />
 					</view>
 				</view>
-			</view>
+			</view> -->
 					<view class="content2" wx:if="{{roleCode=='NURSE'}}">
 				<view class="content1_1">
 					房间号

@@ -120,6 +120,12 @@
 		<input type="number" value="{{from.age}}" placeholder="请输入年龄" bindinput='bindInput' data-name="from.age"/>
 	</view>
 	<view class="title">
+		宝妈身份证
+	</view>
+	<view class="inp">
+		<input type="number" value="{{from.idCard}}" placeholder="请输入宝妈身份证" bindinput='bindInput' data-name="from.idCard"/>
+	</view>
+	<view class="title">
 		宝妈生日
 	</view>
 	<view class="inp">
