@@ -3515,6 +3515,13 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newGuestCapital/newRoom/room",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

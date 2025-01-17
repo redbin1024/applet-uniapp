@@ -8,7 +8,39 @@
 			</view>
 		</view>
 		<view wx:if="{{tabIndex==1}}">
-			<view class="inquires">
+			<view class="newInquire">
+				<view class="inquire_2">
+					<picker mode="date" fields="month" value="{{date1}}" bindchange="bindDateChange" class="date1">
+						<view class="picker" style="text-align: center;">
+							{{date1?date1:'请选择时间'}}
+						</view>
+					</picker>
+					<view class="date3">
+						--
+					</view>
+					<picker mode="date" fields="month" value="{{date2}}" bindchange="bindDateChanges" class="date2">
+						<view class="picker" style="text-align: center;">
+							{{date2?date2:'请选择时间'}}
+						</view>
+					</picker>
+				</view>
+					<view class="inquires2_1" bindtap="choice" data-datetype="2">
+						<view class="inquire_1">
+							<!-- 选择房型 -->
+						</view>
+						<view class="inquires4">
+							<view  class="inquires4_1">
+								{{typeName}}
+							</view>
+							<view>
+								<image
+									src="http://cdn.xiaodingdang1.com/2024/10/14/1f406838ff8344a8bb4bdf7a8cd5c64c.png"
+									mode="" style="width: 11rpx;height: 22rpx;" />
+							</view>
+						</view>
+					</view>
+			</view>
+			<!-- <view class="inquires">
 				<view class="inquires1">
 					快速筛选
 				</view>
@@ -35,7 +67,6 @@
 				<view class="inquires2">
 					<view class="inquires2_1" bindtap="choice" data-datetype="2">
 						<view class="inquire_1">
-							<!-- 选择房型 -->
 						</view>
 						<view class="inquires4">
 							<view  class="inquires4_1">
@@ -49,7 +80,7 @@
 						</view>
 					</view>
 				</view>
-			</view>
+			</view> -->
 			<view class="status1" style="margin-bottom: 20rpx;">
 				<view class="status">
 					<view class="status1_2">
@@ -72,6 +103,12 @@
 						入住
 					</view>
 				</view>
+				<view class="status" bindtap="fullScreen">
+					<image src="http://cdn.xiaodingdang1.com/2025/01/15/a53bf792ade94dfb814fa9b5b1648bfb.png" mode="" style="width: 44rpx;height: 44rpx;"/>
+				<view class="status2">
+					横屏
+				</view>
+			</view>
 				<!-- <view class="status" bindtap="fullScreen">
 					<view class="status1_4">
 					</view>

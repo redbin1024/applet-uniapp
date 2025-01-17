@@ -36,7 +36,7 @@
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	background: #E8EEFF;
+	background: #ffffff;
 	padding: 0 24rpx;
 	margin-top: 20rpx;
 	border-radius: 6rpx;
@@ -60,13 +60,24 @@
 	color: #777777;
 	font-size: 28rpx;
 }
+.newInquire{
+	width: 100%;
+	display: flex;
+	margin: 0 24rpx;
+}
 
 .inquire_2 {
+	width: 55%;
+	height: 92rpx;
+	line-height: 92rpx;
 	display: flex;
 	justify-content: space-between;
+	align-items: center;
 	margin-top: 20rpx;
 	color: #333333;
 	font-size: 28rpx;
+	background: #fff;
+	border-radius: 6rpx;
 }
 
 .fgx {
@@ -88,7 +99,8 @@
 }
 
 .inquires2_1 {
-	width: 100%;
+		width: 34%;
+		margin-left: 2%;
 }
 
 .inquire2_1 {
