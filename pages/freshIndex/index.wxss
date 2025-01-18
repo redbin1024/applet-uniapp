@@ -159,12 +159,12 @@ font-weight: bold;
 	height: 286rpx;
 }
 .install{
-	width: 80rpx;
-	height: 40rpx;
+	width: 112rpx;
+	height: 60rpx;
 	border-radius: 50rpx;
 	background: #fff;
 	color:#1C2438 ;
-	font-size: 20rpx;
+	font-size: 28rpx;
 	text-align: center;
-	line-height: 40rpx;
+	line-height: 60rpx;
 }

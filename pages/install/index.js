@@ -178,7 +178,8 @@ Page({
       return
     }
     let data={
-      newPassword:left.data.newPassword
+      newPassword:left.data.newPassword,
+      employeeId:left.data.loginDetail.employeeId
     }
     axios.post(api.resetPassword,data).then(res => {
         if(res.data.code==200){
