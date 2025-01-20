@@ -14,13 +14,13 @@
 					空房
 				</view>
 			</view>
-			<view class="roomList4_1" wx:if="{{item.status==1}}" bindtap="room" data-item="{{item}}">
+			<view class="roomList4_1" wx:if="{{item.status==1||item.status==4}}" bindtap="room" data-item="{{item}}">
 				<view class="roomList4_2">
 					{{item.roomNumber}}
 				</view>
 				<view class="roomList4_3">
 					<view class="roomList4_4">
-						{{item.customerName}}
+						{{item.status==1?item.customerName:'已退房'}}
 					</view>
 					<view class="roomList4_5">
 						{{item.checkInDate}}~{{item.checkOutDate}}

@@ -11,6 +11,10 @@
 	margin: 24rpx 0;
 	border-bottom: 1rpx solid #F0F0F0;
 }
+.listTitle1_3{
+	width: 100%;
+	text-align: right;
+}
 .listTitle{
 	width: 20%;
 	color: #333333;

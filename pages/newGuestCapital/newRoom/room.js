@@ -455,9 +455,9 @@ Page({
     this.getShowMonthList()
   },
   fullScreen(){
-wx.navigateTo({
-  url: '/pages/newGuestCapital/newRoom/fullScreen/index',
-})
+    wx.navigateTo({
+      url: '/pages/newGuestCapital/newRoom/fullScreen/index?date1='+this.data.date1+'&date2='+this.data.date2+'&suitesId='+this.data.suiteId,
+    })
   },
   nextMonth() {
     const index = this.data.calendarPageIndex

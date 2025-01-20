@@ -26,6 +26,7 @@ Page({
       tel:'',
       babyWeight:'',
       serviceStartDate:'',
+      avatar:''
     },
     listType:[
       {
@@ -125,6 +126,14 @@ Page({
   },
   save(){//保存
     let from=this.data.from
+    if(from.avatar==''){
+      wx.showToast({
+        title:  '请上传头像',
+        icon: 'none',
+        duration: 2000//持续的时间
+      })
+      return
+    }
 if(from.name==''){
   wx.showToast({
     title:  '请填写姓名',
@@ -303,6 +312,7 @@ this.getAdd()
                 'from.serviceStartDate':res.data.data.serviceStartDate,
                 'from.babyWeight':res.data.data.babyWeight,
                  'from.momId':res.data.data.momId,
+                 'from.avatar':res.data.data.avatar,
                  medicList:employees
                 })
               }else{
@@ -441,5 +451,55 @@ this.getAdd()
         overflow: 'auto'
       }
     })
-  }
+  },
+    // 上传图片
+ chooseImg: function (e) { 
+  var that = this;
+  wx.chooseImage({                                                                         
+    // count: 1, // 默认9
+    sizeType: ['compressed'], // 可以指定是原图还是压缩图，默认二者都有
+    sourceType: ['album', 'camera'], // 可以指定来源是相册还是相机，默认二者都有
+    success: function (res) {
+      var tempFilePaths = res.tempFilePaths;
+      var contentPhotos = that.data.contentPhotos;
+        wx.showLoading({
+          title: '图片上传中',
+        })
+          wx.uploadFile({
+            filePath: tempFilePaths[0],
+            name: 'file',
+            url: api.uploadOSS,
+            formData: {
+            },
+            header: {
+              "Content-Type": "multipart/form-data",
+              "Authorization": "Bearer "+wx.getStorageSync('token'),
+              "Accept-Encoding": 'gzip',
+              'Clientid': '428a8310cd442757ae699df5d894f051',
+            },
+            success: function (rests) {
+              let data = JSON.parse(rests.data)
+              if(data.code==200){
+                wx.hideLoading()
+                that.setData({
+                  'from.avatar': data.data.url,
+                })
+              }else{
+                wx.showToast({
+                  icon: 'none',
+                  title: data.msg,
+                })
+              }
+         
+           
+            }
+          })
+      // 返回选定照片的本地文件路径列表，tempFilePath可以作为img标签的src属性显示图片
+      that.setData({
+        contentPhotos: contentPhotos,
+      });
+    
+    }
+  });
+},
 })

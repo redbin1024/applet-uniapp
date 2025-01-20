@@ -13,7 +13,6 @@
     "pages/maternitySuite/maternitySuite",
     "pages/monthlyDiet/monthlyDiet",
     "components/bottom/bottom",
-    "pages/suiteDetails/suiteDetails",
     "pages/nurseryTeam/nurseryTeam",
     "pages/overflowSuiteDetails/overflowSuiteDetails",
     "pages/postbirthRecovery/postbirthRecovery",
@@ -30,7 +29,6 @@
     "pages/discountPackage/discountPackage",
     "pages/distribution/distribution",
     "pages/topicDetails/topicDetails",
-    "pages/signIn/signIn",
     "pages/community/community",
     "pages/dynamic/dynamic",
     "pages/myMessage/myMessage",
@@ -53,7 +51,6 @@
     "pages/serverSide/historicalDynamics/historicalDynamics",
     "pages/management/suiteDetails/suiteDetails",
     "pages/nurseryTeamDetails/nurseryTeamDetails",
-    "pages/healthDetails/healthDetails",
     "pages/myOrder/myOrder",
     "pages/orderDetails/orderDetails",
     "pages/evaluate/evaluate",
@@ -73,8 +70,6 @@
     "packageA/pages/participateProject/participateProject",
     "pages/pregnancyAssistant/pregnancyAssistant",
     "packageA/pages/login/login",
-    "pages/roomDetails/roomDetails",
-    "pages/roomList/roomList",
     "pages/postpartum/postpartum",
     "pages/postpartumDetails/postpartumDetails",
     "pages/newMonthlyDiet/newMonthlyDiet",
@@ -95,7 +90,6 @@
     "packageA/pages/newMotherSpeak/newMotherSpeak",
     "pages/newMomDetails/newMomDetails",
     "packageA/pages/momCommunity/momCommunity",
-    "pages/newRoomList/newRoomList",
     "pages/newPostpartum/newPostpartum",
     "pages/management/newDataAnalysis/newDataAnalysis",
     "pages/management/autoFitMore/autoFitMore",
@@ -221,7 +215,8 @@
     "pages/visitDetails/index",
     "pages/backstage/index",
     "packageA/pages/salesSection/index",
-    "pages/install/index"
+    "pages/install/index",
+    "pages/newGuestCapital/newRoom/fullScreen/index"
   ],
   "subPackages": [
     {

@@ -103,12 +103,12 @@
 						入住
 					</view>
 				</view>
-				<!-- <view class="status" bindtap="fullScreen">
+				<view class="status" bindtap="fullScreen">
 					<image src="http://cdn.xiaodingdang1.com/2025/01/15/a53bf792ade94dfb814fa9b5b1648bfb.png" mode="" style="width: 44rpx;height: 44rpx;"/>
 				<view class="status2">
 					横屏
 				</view>
-			</view> -->
+			</view>
 				<!-- <view class="status" bindtap="fullScreen">
 					<view class="status1_4">
 					</view>
