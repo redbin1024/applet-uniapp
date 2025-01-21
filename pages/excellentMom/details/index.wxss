@@ -28,6 +28,10 @@
 	align-items: center;
 	padding: 18rpx 20rpx;
 }
+.listTitle1_3{
+	width: 100%;
+	text-align: right;
+}
 .listTitle1_1{
 	width: 100%;
 	text-align: right;

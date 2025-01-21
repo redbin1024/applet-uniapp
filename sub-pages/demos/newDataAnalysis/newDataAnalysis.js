@@ -520,7 +520,7 @@ trajectoryTop(){//客户轨迹分析-头部信息
           //社区
           wx.navigateToMiniProgram({
            appId: 'wx1df89e340decbc7a',  //appid
-           path: '/pageA/pageB/home/sending?postId='+postId+'&userId='+this.data.userId,//path
+           path: '/pageA/pageB/community/sending?postId='+postId+'&userId='+this.data.userId,//path
            extraData: {  //参数
            },
            envVersion: 'trial', //开发版develop 开发版 trial   体验版 release 正式版 
@@ -534,7 +534,7 @@ trajectoryTop(){//客户轨迹分析-头部信息
           //社区
           wx.navigateToMiniProgram({
            appId: 'wx1df89e340decbc7a',  //appid
-           path: '/pageA/pageB/community/motherspeak/momdetail?postId='+postId+'&userId='+this.data.userId,//path
+           path: '/pageA/pageB/community/staffdetail?postId='+postId+'&userId='+this.data.userId,//path
            extraData: {  //参数
            },
            envVersion: 'trial', //开发版develop 开发版 trial   体验版 release 正式版 

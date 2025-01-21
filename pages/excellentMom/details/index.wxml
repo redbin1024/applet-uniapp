@@ -5,6 +5,14 @@
 	</view>
 	<view class="list">
 		<view class="listTitle">
+			头像
+		</view>
+		<view class="listTitle1_3" >
+			<image src="{{momDetail.avatar?momDetail.avatar:'http://cdn.xiaodingdang1.com/2025/01/20/901f1b2808944213a1c9c600ffd9f28e.png'}}" mode="" style="width: 80rpx;height: 80rpx;border-radius: 100rpx;"/>
+	 </view>
+	</view>
+	<view class="list">
+		<view class="listTitle">
 			姓名
 		</view>
 		<view class="listTitle1">

@@ -68,7 +68,7 @@
       {{item.nickname==null?'微信用户':item.nickname}}
     </view>
     <view class="list3">
-      <text class="sitem">{{item.ipLocation==null?'---':item.ipLocation}}</text><text class="phone">{{item.tel}}</text>
+      <text class="sitem">{{item.ipLocation==null?'---':item.ipLocation}}</text><text class="phone">{{item.tel==null?'':item.tel}}</text>
     </view>
     <view class="list3_1">
       <text class="sitem">最近访问:</text><text class="phone1">{{item.lastLoginTime}}</text>

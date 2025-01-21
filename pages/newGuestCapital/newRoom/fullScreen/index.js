@@ -72,7 +72,7 @@ Page({
       });
     }
     this.gethouseTypeList()
-    this.occupationRange()
+    // this.occupationRange()
     const currentDate = new Date(); // 当前日期和时间
     const previousMonthDate = this.getPreviousMonth(currentDate);
     var y = currentDate.getFullYear()

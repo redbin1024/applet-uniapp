@@ -3529,6 +3529,13 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newGuestCapital/newRoom/fullScreen/index",
+          "query": "date1=2025-01&date2=2025-07&suitesId=",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }
