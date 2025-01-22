@@ -3536,6 +3536,27 @@
           "query": "date1=2025-01&date2=2025-07&suitesId=",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/salesSection/addCustom/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/salesSection/followUp/index",
+          "query": "customerId=1879821158950375425&intentLeve=%E9%AB%98%E6%84%8F%E5%90%91&customerTagId=0",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/HTconfiguration/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

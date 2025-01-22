@@ -77,6 +77,17 @@
           {{ item.tagName }}
         </view>
       </view>
+      <view class="addTag">
+        <view class="addTag_2" wx:if="{{addTag}}">
+            <input type="text" placeholder="请填写标签" bindinput="onInput"/>
+        </view>
+        <view class="addTag_1" bindtap="addTag" wx:if="{{!addTag}}">
+            + 新增标签
+        </view>
+        <view class="addTag_1" wx:if="{{addTag}}" bindtap="confirmAddTag">
+            确 定
+        </view>
+    </view>
       <view class="expand" bindtap="onClickEx" data-id="{{ isExpant }}">
         <p>{{ isExpant ? "展开" : "收回" }}</p>
         <image

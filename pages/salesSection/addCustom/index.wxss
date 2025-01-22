@@ -81,7 +81,7 @@ textarea {
 	/* justify-content: space-between; */
 	/* height: 170rpx; */
 	overflow: hidden;
-	margin-bottom: 16rpx;
+	
 }
 
 .expand {
@@ -191,4 +191,32 @@ input{
 }
 .form_group2{
 	width: 49%;
+}
+
+.addTag{
+	display: flex;
+	margin-left: 20rpx;
+	margin-bottom: 16rpx;
+	width: 100%;
+} 
+.addTag_2{
+	width: 60%;
+	background: #EBEBEB;
+	border-radius: 6rpx;
+}
+.addTag_2 input{
+	height: 60rpx;
+	padding:0 10rpx;
+}
+.addTag_1{
+	width: 40%;
+	height: 60rpx;
+	line-height: 60rpx;
+	text-align: center;
+	background: #EBEBEB;
+	border-radius: 8rpx 8rpx 8rpx 8rpx;
+	font-family: PingFang SC, PingFang SC;
+	font-size: 28rpx;
+	color: #777777;
+	margin-left: 20rpx;
 }

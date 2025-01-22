@@ -8,6 +8,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    tagName:'',
     intentionShow:true,
     numberIndex:'',
     arrivedAtStoreNumber:'',
@@ -76,6 +77,7 @@ Page({
     capsuleTop: "", //胶囊距离屏幕顶部的距离
     capsuleHeight: "", //胶囊高度
     navbarHeight: "", //导航栏高度
+    addTag:false
   },
 
   /**
@@ -408,4 +410,50 @@ Page({
           }
     })
   },
+  addTag(){
+    this.setData({
+      addTag:!this.data.addTag
+    })
+  },
+  onInput(e){
+   let tagName=e.detail.value
+   this.setData({
+    tagName:tagName
+   })
+  },
+  confirmAddTag(){
+    //新增标签
+    let left=this
+    if(left.data.tagName==''){
+      wx.showToast({
+        title:  '请填写标签',
+        icon: 'none',
+        duration: 2000//持续的时间
+      })
+      return
+    }
+    let data={
+      tagName:left.data.tagName,
+    }
+    axios.put(api.customerTagSave,data).then(res => {
+      if(res.data.code==200){
+        wx.showToast({
+          title:  '新增成功',
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+        left.getTags()
+        left.setData({
+          tagName:'',
+          addTag:!left.data.addTag
+        })
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  }
 });
