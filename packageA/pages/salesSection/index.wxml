@@ -212,7 +212,7 @@
 				</view>
 		</view>
 			<!--意向度数据-->
-			<view class="threadData">
+			<view class="threadData" wx:for="{{[1,2,3,4,5]}}" wx:key="index">
          <view class="list1">
 					 <view class="list1_1">
 						 <text>陆川云</text><text>18631412548</text>
@@ -237,17 +237,28 @@
 						 </view>
 					 </view>
 				 </view>
-				 <view class="">
-					 <view>
+				 <view class="list1_2">
 					 <image src="http://cdn.xiaodingdang1.com/2025/01/13/aa067a610e42412aab6489f8c90afb4c.png" mode="" style="width: 40rpx; height: 40rpx;"/>
-					 </view>
-					 <view>
-					 <image src="http://cdn.xiaodingdang1.com/2025/01/13/bf143b65adfa4236a9d8146354be0943.png" mode="" style="width: 25rpx; height: 15rpx;"/>
-					 </view>
-					 <view>
+					 <image src="http://cdn.xiaodingdang1.com/2025/01/13/bf143b65adfa4236a9d8146354be0943.png" mode="" style="width: 25rpx; height: 15rpx;margin: 0 12rpx;"/>
 					 <image src="http://cdn.xiaodingdang1.com/2025/01/13/aa067a610e42412aab6489f8c90afb4c.png" mode="" style="width: 40rpx; height: 40rpx;"/>
+				 </view>
+				 <view class="list1_3">
+					 <image src="http://cdn.xiaodingdang1.com/2025/01/23/e9549506877b4a3ab2d1fde3c1adfa74.png" mode="" style="width: 30rpx;height: 30rpx;"/>
+					 <view class="list1_4">
+						业务负责人 : <text class="list1_5">王安雨</text> 
 					 </view>
 				 </view>
+				 <view class="list1_3">
+					<image src="http://cdn.xiaodingdang1.com/2025/01/23/7ff6c6180ed34979abd7c8edf884b5db.png" mode="" style="width: 30rpx;height: 30rpx;"/>
+					<view class="list1_4">
+						创建时间：2022-01-26  15:58:12
+					</view>
+				</view>
+				<view class="logRemark">
+					<view class="remark">
+						查看客户备注
+					</view>
+				</view>
 			</view>
 </view>
 </view>

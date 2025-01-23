@@ -1,0 +1,147 @@
+<wxs src="../../../wxs/filter.wxs" module="filter"></wxs>
+<navigation background="{{bgColor}}"  color="{{wzColor}}" title='客资管理' isSowArrow="{{true}}"></navigation>
+<view class="main">
+	<view class="mains">
+		<scroll-view class="tab-bar-container" scroll-x="true" style="width: 100%">
+			<view class="tab-bar">
+				<block wx:for="{{tabList}}" wx:key="index">
+					<view class="{{index==tabIndex?'activeTabs':'tabss'}}" style="margin-right: 50rpx;" bindtap="tab" data-index="{{index}}" data-item="{{item.userId}}">
+						<view>
+						{{item.name}}
+						</view>
+						<view class="underline">
+						</view>
+					</view>
+				</block>
+			</view>
+		</scroll-view>
+	<view class="headImg">
+		<image src="http://cdn.xiaodingdang1.com/2025/01/10/6ac95815461e495cbaa8e35118b0c144.png" mode=""/>
+	</view>
+	<!--线索数据-->
+	<view class="threadData">
+		<view class="threadData_1">
+			<view class="threadData_2">
+				线索数据
+			</view>
+			<view class="threadTab">
+				<view class="problemtitle1">
+					<view wx:for="{{timeTabList}}" wx:key="index" class="{{timeTabIndex==index?'timeTabActive':'problemtitle2'}}" bindtap="timeTab" data-index="{{index}}" data-month="{{item.month}}">
+						{{item.name}}
+					</view>
+				</view>
+				<view class="dateSel">
+					<picker bindchange="bindMoonChange" mode="selector" range-key="{{'title'}}"
+           value="{{moonIndex}}" range="{{mooonList}}">
+           <view class="picker">
+            <view class="pickerTitle">
+							历史
+						</view>
+            <image
+            src="http://cdn.xiaodingdang1.com/2024/09/04/02355be628434f89a391294d986a8e98.png" style="width: 22rpx;height: 18rpx;">
+           </image>
+           </view>
+           </picker>
+				</view>
+			</view>
+		</view>
+		<view class="threadData1_5">
+			<view class="threadData1">
+				<view>
+					<image src="http://cdn.xiaodingdang1.com/2025/01/13/354d3aa08f9a4e299a025e76e19c5645.png" mode="" style="width: 64rpx;height: 64rpx;"/>
+				</view>
+				<view class="threadData1_4">
+					<view class="threadData1_2">
+						68
+					</view>
+					<view class="threadData1_1">
+						<view class="threadData1_3">
+							毛客
+						</view>
+						<view class="threadData1_4">
+							<image src="http://cdn.xiaodingdang1.com/2025/01/13/d2c389aa792047a08ae99d21d5e73312.png" mode="" style="width: 23rpx;height: 23rpx;"/>
+						</view>
+					</view>
+				</view>
+			</view>
+			<view class="threadData1">
+				<view>
+					<image src="http://cdn.xiaodingdang1.com/2025/01/13/d72dbd32921a4c539fca2ede53098bd2.png" mode="" style="width: 64rpx;height: 64rpx;"/>
+				</view>
+				<view class="threadData1_4">
+					<view class="threadData1_2">
+						68
+					</view>
+					<view class="threadData1_1">
+						<view class="threadData1_3">
+							有效
+						</view>
+						<view class="threadData1_4">
+							<image src="http://cdn.xiaodingdang1.com/2025/01/13/d2c389aa792047a08ae99d21d5e73312.png" mode="" style="width: 23rpx;height: 23rpx;"/>
+						</view>
+					</view>
+				</view>
+			</view>
+			<view class="threadData1">
+				<view>
+					<image src="http://cdn.xiaodingdang1.com/2025/01/13/f260b13aabe7487bba7077cfacecae1c.png" mode="" style="width: 64rpx;height: 64rpx;"/>
+				</view>
+				<view class="threadData1_4">
+					<view class="threadData1_2">
+						68
+					</view>
+					<view class="threadData1_1">
+						<view class="threadData1_3">
+							到店
+						</view>
+						<view class="threadData1_4">
+							<image src="http://cdn.xiaodingdang1.com/2025/01/13/d2c389aa792047a08ae99d21d5e73312.png" mode="" style="width: 23rpx;height: 23rpx;"/>
+						</view>
+					</view>
+				</view>
+			</view>
+			<view class="threadData1">
+				<view>
+					<image src="http://cdn.xiaodingdang1.com/2025/01/13/1b514d21af2c47778734b9f4fffa1bf3.png" mode="" style="width: 64rpx;height: 64rpx;"/>
+				</view>
+				<view class="threadData1_4">
+					<view class="threadData1_2">
+						68
+					</view>
+					<view class="threadData1_1">
+						<view class="threadData1_3">
+							成交
+						</view>
+						<view class="threadData1_4">
+							<image src="http://cdn.xiaodingdang1.com/2025/01/13/d2c389aa792047a08ae99d21d5e73312.png" mode="" style="width: 23rpx;height: 23rpx;"/>
+						</view>
+					</view>
+				</view>
+			</view>
+			<view class="threadData1">
+				<view>
+					<image src="http://cdn.xiaodingdang1.com/2025/01/13/7f1882ed4db842999dd0175e4ae46e94.png" mode="" style="width: 64rpx;height: 64rpx;"/>
+				</view>
+				<view class="threadData1_4">
+					<view class="threadData1_2">
+						68
+					</view>
+					<view class="threadData1_1">
+						<view class="threadData1_3">
+							金额
+						</view>
+						<!-- <view class="threadData1_4">
+							<image src="http://cdn.xiaodingdang1.com/2025/01/13/d2c389aa792047a08ae99d21d5e73312.png" mode="" style="width: 23rpx;height: 23rpx;"/>
+						</view> -->
+					</view>
+				</view>
+			</view>
+		</view>
+	</view>
+	<!--渠道收入-->
+	
+	<!--套餐统计-->
+	<!--意向占比-->
+	<!--员工对比-->
+</view>
+</view>

@@ -5,7 +5,6 @@
 	background: url(http://cdn.xiaodingdang1.com/2025/01/10/3f975bc0383448a9908c76c3caa2f2a7.png)
     no-repeat;
 	background-size: 100% auto;
-	height: 100vh;
 	padding: 180rpx 24rpx 0 24rpx;
 }
 .headImg image{
@@ -201,6 +200,7 @@
 .log{
 	background: #F2F5F8;
 	padding: 16rpx 20rpx;
+	margin-top: 20rpx;
 }
 .log3{
 	display: flex;
@@ -214,4 +214,37 @@
 }
 .log2{
 	width: 60%;
+}
+.list1_2{
+	display: flex;
+	align-items: center;
+	margin: 24rpx 0;
+}
+.list1_3{
+	display: flex;
+	align-items: center;
+	margin-bottom: 10rpx;
+}
+.list1_4{
+	margin-left: 10rpx;
+	color: #646A73;
+	font-size: 28rpx;
+}
+.list1_5{
+	color: #1456F0;
+}
+.logRemark{
+	display: flex;
+	justify-content: flex-end;
+	margin-top: 40rpx;
+}
+.remark{
+	background: #3F6FFF;
+	border-radius: 14rpx;
+	color: #ffffff;
+	font-size: 24rpx;
+	width: 184rpx;
+	height: 66rpx;
+	text-align: center;
+	line-height: 66rpx;
 }

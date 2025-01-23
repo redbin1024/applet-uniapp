@@ -233,7 +233,8 @@
         "amount/amount",
         "guestCapital/guestCapital",
         "dataMessageS/dataMessage",
-        "newDataAnalysis/newDataAnalysis"
+        "newDataAnalysis/newDataAnalysis",
+        "employeeAnalysis/index"
       ]
     }
   ],

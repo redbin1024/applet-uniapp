@@ -1,0 +1,139 @@
+.main{
+	background: #EFF2F5;
+}
+.mains{
+	background: url(http://cdn.xiaodingdang1.com/2025/01/10/3f975bc0383448a9908c76c3caa2f2a7.png)
+    no-repeat;
+	background-size: 100% auto;
+	padding: 180rpx 24rpx 0 24rpx;
+}
+
+/* pages/swiper/swipr.wxss */
+.tab-bar-container {
+  white-space: nowrap;
+  width: 100%;
+	overflow-x: auto;
+	padding: 24rpx 24rpx; 
+}
+ 
+.tab-bar {
+  display: inline-flex;
+	white-space: nowrap;
+
+}
+ 
+.tab-item {
+  display: inline-block;
+  padding: 10px;
+}
+.activeTabs{
+	color: #333333;
+	font-size: 36rpx;
+	font-weight: bold;
+	height: 50rpx;
+	line-height: 50rpx;
+}
+.tabss{
+	color: #AAAAAA;
+	font-size: 28rpx;
+	height: 50rpx;
+	line-height: 50rpx;
+}
+.underline{
+	background: #3F6FFF;
+	height: 10rpx;
+	border-radius: 24rpx;
+	margin-top: 10rpx;
+
+}
+.headImg image{
+	width: 100%;
+	height: 180rpx;
+}
+.threadData_1{
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+ }
+ .threadData_2{
+	 font-size: 35rpx;
+	 color: #414D55;
+	 font-weight: bold;
+ }
+ .problemtitle1{
+	 display: flex;
+ }
+ .problemtitle2{
+	 width: 96rpx;
+	 height: 60rpx;
+	 border-radius: 12rpx;
+	 background: #f3f3f3;
+	 color: #333333;
+	 font-size: 28rpx;
+	 text-align: center;
+	 line-height: 60rpx;
+	 margin-right: 15rpx;
+ }
+ .timeTabActive{
+	 width: 96rpx;
+	 height: 60rpx;
+	 border-radius: 12rpx;
+	 background: #3F6FFF;
+	 color: #ffffff;
+	 font-size: 28rpx;
+	 text-align: center;
+	 line-height: 60rpx;
+	 margin-right: 15rpx;
+ }
+ .dateSel{
+	 width: 163rpx;
+	 height: 60rpx;
+	 line-height: 60rpx;
+	 background: #F2F5F8;
+	 padding: 0 5rpx;
+	 border-radius: 12rpx;
+ }
+ .threadTab{
+	 display: flex;
+ }
+ .picker{
+	 display: flex;
+	 align-items: center;
+ }
+ .pickerTitle{
+	 width: 80%;
+ }
+.threadData{
+	padding: 50rpx 38rpx;
+	background: #ffffff;
+	border-radius: 32rpx;
+	margin: 28rpx 0;
+}
+.threadData1{
+	display: flex;
+	align-items: center;
+	width: 33%;
+	margin-bottom: 22rpx;
+}
+.threadData1_1{
+	display: flex;
+	align-items: center;
+}
+.threadData1_2{
+	color: #FF715B;
+	font-size: 36rpx;
+	font-weight: bold;
+}
+.threadData1_3{
+	font-size: 24rpx;
+	color:#696D6E;
+}
+.threadData1_4{
+	margin-left: 6rpx;
+}
+.threadData1_5{
+	width: 100%;
+	display: flex;
+	flex-wrap: wrap;
+	margin-top: 32rpx;
+}
