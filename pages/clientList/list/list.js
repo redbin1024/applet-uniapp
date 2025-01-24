@@ -60,7 +60,8 @@ Page({
         isAllocation:-1
       }
     ],
-    tabIndex: 0
+    tabIndex: 0,
+    selName:''
   },
 
   /**
@@ -207,8 +208,11 @@ Page({
 			pageSize:left.data.pageSize,
 			pageNum:left.data.pageNum
     }
-    if(left.data.isAllocation!=-1){
-      data.isAllocation=left.data.isAllocation
+    // if(left.data.isAllocation!=-1){
+    //   data.isAllocation=left.data.isAllocation
+    // }
+    if(left.data.selName!=''){
+      data.name=left.data.selName
     }
     if(left.data.intentLeve!='全部'){
       data.intentLeve=left.data.intentLeve
@@ -427,4 +431,11 @@ Page({
           }
 		})
   },
+  bindInput(e){
+    let value=e.detail.value
+    this.setData({
+      selName:value
+    })
+    this.getList()
+  }
 })

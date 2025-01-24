@@ -42,22 +42,21 @@
 }
 .section2{
 	display: flex;
-	width:95%;
+	width:44%;
 	background: #FFFFFF;
 	height: 72rpx;
 	align-items: center;
 	border-radius: 12rpx;
 	padding: 0 16rpx;
-	margin-top: 20rpx;
 }
 .section__title1{
-	width: 12%;
+	width: 20%;
 }
 .section__title{
 	width: 35%;
 }
 .section1_1{
-	width: 85%;
+	width: 95%;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -301,4 +300,12 @@ color: #FF0000;
 	align-items: center;
 	justify-content: space-between;
 	width: 15%;
+}
+
+
+.screenInp{
+	background: #fff;
+	border-radius: 30rpx;
+	margin-bottom: 24rpx;
+	padding: 20rpx 24rpx;
 }

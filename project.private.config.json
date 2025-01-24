@@ -3585,6 +3585,13 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/clientList/list/list",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

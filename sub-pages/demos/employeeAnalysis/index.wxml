@@ -2,14 +2,14 @@
 <navigation background="{{bgColor}}"  color="{{wzColor}}" title='客资管理' isSowArrow="{{true}}"></navigation>
 <view class="main">
 	<view class="mains">
-		<scroll-view class="tab-bar-container" scroll-x="true" style="width: 100%">
+		<scroll-view class="tab-bar-container" scroll-x="true" style="width: 100%;height: 100rpx;">
 			<view class="tab-bar">
 				<block wx:for="{{tabList}}" wx:key="index">
 					<view class="{{index==tabIndex?'activeTabs':'tabss'}}" style="margin-right: 50rpx;" bindtap="tab" data-index="{{index}}" data-item="{{item.userId}}">
 						<view>
 						{{item.name}}
 						</view>
-						<view class="underline">
+						<view class="underline" wx:if="{{index==tabIndex}}">
 						</view>
 					</view>
 				</block>
@@ -139,9 +139,125 @@
 		</view>
 	</view>
 	<!--渠道收入-->
-	
+		<view class="threadData">
+			<view class="threadData_1">
+				<view class="threadData_2">
+					渠道收入
+				</view>
+				</view>
+				</view>
 	<!--套餐统计-->
+	<view class="threadData">
+		<view class="threadData_1">
+			<view class="threadData_2">
+				套餐统计
+			</view>
+			</view>
+			</view>
 	<!--意向占比-->
+	<view class="threadData">
+		<view class="threadData_1">
+			<view class="threadData_2">
+				意向占比
+			</view>
+			</view>
+			</view>
 	<!--员工对比-->
+	<view class="threadData">
+		<view class="threadData_1">
+			<view class="threadData_2">
+				员工对比
+			</view>
+			<view class="threadTab">
+				<view class="problemtitle1">
+					<view wx:for="{{timeTabList}}" wx:key="index" class="{{timeTabIndex==index?'timeTabActive':'problemtitle2'}}" bindtap="timeTab" data-index="{{index}}" data-month="{{item.month}}">
+						{{item.name}}
+					</view>
+				</view>
+				<view class="functionTab">
+					<view wx:for="{{tabs}}" wx:key="index" bindtap="tabs" data-index="{{index}}" class="{{tabsIndex==index?'functionTab_1':'functionTab_2'}}">
+						{{item}}
+					</view>
+				</view>
+				<view class="dateSel">
+					<picker bindchange="bindMoonChange" mode="selector" range-key="{{'title'}}"
+           value="{{moonIndex}}" range="{{mooonList}}">
+           <view class="picker">
+            <view class="pickerTitle">
+							历史
+						</view>
+            <image
+            src="http://cdn.xiaodingdang1.com/2024/09/04/02355be628434f89a391294d986a8e98.png" style="width: 22rpx;height: 18rpx;">
+           </image>
+           </view>
+           </picker>
+				</view>
+			</view>
+			</view>
+			<view class="timeSel">
+				<view class="dateSel1">
+					<picker mode="date"  value="{{date1}}" bindchange="bindDateChanges" class="date2">
+						<view class="picker">
+							<view class="pickerTitle">
+								{{date1?date1:'请选择时间'}}
+							</view>
+							<image
+							src="http://cdn.xiaodingdang1.com/2024/09/04/02355be628434f89a391294d986a8e98.png" style="width: 22rpx;height: 18rpx;">
+						 </image>
+						 </view>
+					</picker>
+				</view>
+				<view class="zjx">
+					---
+				</view>
+				<view class="dateSel1">
+					<picker mode="date"  value="{{date2}}" bindchange="bindDateChanges1" class="date2">
+					  <view class="picker">
+							<view class="pickerTitle">
+								{{date2?date2:'请选择时间'}}
+							</view>
+							<image
+							src="http://cdn.xiaodingdang1.com/2024/09/04/02355be628434f89a391294d986a8e98.png" style="width: 22rpx;height: 18rpx;">
+						 </image>
+						 </view>
+					</picker>
+				</view>
+				<view class="sel">
+					查询
+				</view>
+			</view>
+			<view class="table" wx:if="{{tabsIndex==0}}">
+				<view class="table-row">
+					<view class="table-cell" id="table-cell">员工名字</view>
+					<view class="table-cell" id="table-cell">客资人数</view>
+					<view class="table-cell" id="table-cell">到店人数</view>
+					<view class="table-cell" id="table-cell">成交人数</view>
+					<view class="table-cell" id="table-cell">金额(万/元)</view>
+					<view class="table-cell" id="table-cell">到店率(%)</view>
+					<view class="table-cell" id="table-cell">签单率(%)</view>
+				</view>
+				<view class="table-row">
+					<view class="table-cell">销售A</view>
+					<view class="table-cell">28</view>
+					<view class="table-cell">10</view>
+					<view class="table-cell">28</view>
+					<view class="table-cell">1000</view>
+					<view class="table-cell">28%</view>
+					<view class="table-cell">10%</view>
+				</view>
+				<view class="table-row">
+					<view class="table-cell">销售A</view>
+					<view class="table-cell">28</view>
+					<view class="table-cell">10</view>
+					<view class="table-cell">28</view>
+					<view class="table-cell">1000</view>
+					<view class="table-cell">28%</view>
+					<view class="table-cell">10%</view>
+				</view>
+			</view>
+			<view class="container">
+				<ec-canvas id="mychart-dom-bars3"  canvas-id="mychart-bar" ec="{{ tc }}"></ec-canvas>
+			</view>
+			</view>
 </view>
 </view>

@@ -1,18 +1,21 @@
 <view class="main">
 	<view class="page">
 		<!-- 导航条.tab太多的时候需要使用scrollview -->
-		<view class="navBar">
+		<!-- <view class="navBar">
 			<block wx:for="{{tabs}}" wx:key="item">
 				<view id="{{index}}" class="navItem {{tabIndex == index ? 'active' : '' }}" bindtap="onTabClick" data-isallocation="{{item.isAllocation}}">
 					<view class="navItemTitle">{{item.name}}({{item.num}})</view>
 				</view>
 			</block>
-		</view>
+		</view> -->
 				<!-- 内容区域 -->
    <view class="content_wrapper">
 		<view class="screen">
+			<view class="screenInp">
+				<input type="text" placeholder="请输入客户姓名或手机号" bindinput='bindInput'/>
+			</view>
 			<view class="screen1">
-				<view class="section">
+				<!-- <view class="section">
 						<view class="section__title">意向度:</view>
 					<view class="section1">
 					<picker bindchange="bindPickerChange" value="{{indexSel2}}" range="{{intentionalityList}}">
@@ -22,7 +25,7 @@
 					</picker>
 					<image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
 				</view>
-				 </view>
+				 </view> -->
 			 <view class="section">
 				<view class="section__title">筛选:</view>
 				<view class="section1">
@@ -34,23 +37,23 @@
 					<image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
 				</view>
 					</view>
-			</view>
-			<view class="section2">
-				<view class="section__title1">筛选:</view>
-				<view class="section1_1">
-				<picker mode="date" fields="month" value="{{date}}" bindchange="bindDateChange">
-						<view class="picker1">
-							{{date?date:'请选择时间'}}
-						</view>
-				</picker>
-				<view class="picker2">
-					<view class="picker3">
-						<image src="http://cdn.xiaodingdang1.com/2024/12/18/97049940beff4dab867a6d2e38ac31a0.png" mode="" style="width: 30rpx;height: 30rpx;" bindtap="deleteDate"/>
+					<view class="section2">
+						<view class="section1_1">
+						<picker mode="date" fields="month" value="{{date}}" bindchange="bindDateChange">
+								<view class="picker1">
+									{{date?date:'请选择时间'}}
+								</view>
+						</picker>
+						<view class="picker2">
+							<view class="picker3">
+								<image src="http://cdn.xiaodingdang1.com/2024/12/18/97049940beff4dab867a6d2e38ac31a0.png" mode="" style="width: 30rpx;height: 30rpx;" bindtap="deleteDate"/>
+									</view>
+						<image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
 							</view>
-				<image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
 					</view>
+				</view>
 			</view>
-		</view>
+
 		</view>
 		 <view>
 		 </view>
