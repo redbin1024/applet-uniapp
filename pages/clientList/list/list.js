@@ -434,7 +434,8 @@ Page({
   bindInput(e){
     let value=e.detail.value
     this.setData({
-      selName:value
+      selName:value,
+      pageNum:1
     })
     this.getList()
   }

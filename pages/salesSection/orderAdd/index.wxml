@@ -265,7 +265,7 @@
                 <view class="form_label">备注</view>
             </view>
             <view class="form_input">
-                <textarea  name="contractNotes"  placeholder="请输入签约备注"  value="{{contractNotes}}" />
+                <textarea maxlength="1000" name="contractNotes"  placeholder="请输入签约备注"  value="{{contractNotes}}" />
             </view>
         </view>
         <view class="btn-area">

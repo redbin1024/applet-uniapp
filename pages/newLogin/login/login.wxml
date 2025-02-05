@@ -38,7 +38,7 @@
 	</view>
 </view>
 <view class="popup-box" wx:if="{{showIndex=='1'}}" bindtap="closePopup"></view> 
-<view class="info-center" style="top:{{height*0.4}}px;"
+<view class="info-center" style="top:{{height*0.4}}px;"         
 wx:if="{{showIndex=='1'}}">
   <view>
     <view class="row-info">

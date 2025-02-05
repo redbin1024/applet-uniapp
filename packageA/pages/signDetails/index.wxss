@@ -1,0 +1,33 @@
+.main{
+		background: linear-gradient(to top, #F3F3F3, #3F8EF5);
+	padding: 180rpx 24rpx 0 24rpx;
+}
+.basicInformation{
+	background: #fff;
+	border-radius: 18rpx;
+	padding: 24rpx 28rpx;
+	margin-bottom: 20rpx;
+}
+.title{
+	color: #333333;
+	font-size: 32rpx;
+	font-weight: bold;
+	margin-bottom: 26rpx;
+}
+.fgx{
+	background: #EBEBEB;
+	height: 1rpx;
+}
+.list{
+	display: flex;
+	justify-content: space-between;
+	font-size: 28rpx;
+	font-weight: bold;
+	margin: 26rpx 0;
+}
+.list_1{
+	color: #828282;
+}
+.list_2{
+color: #333333;
+}

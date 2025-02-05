@@ -216,7 +216,8 @@
     "pages/backstage/index",
     "packageA/pages/salesSection/index",
     "pages/install/index",
-    "pages/newGuestCapital/newRoom/fullScreen/index"
+    "pages/newGuestCapital/newRoom/fullScreen/index",
+    "packageA/pages/signDetails/index"
   ],
   "subPackages": [
     {

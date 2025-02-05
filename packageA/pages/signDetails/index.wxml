@@ -1,0 +1,159 @@
+<navigation background="{{bgColor}}"  color="{{wzColor}}" title='签约详情' isSowArrow="{{true}}"></navigation>
+<view class="main">
+	<view class="basicInformation">
+		<view class="title">
+			基础信息
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				姓名
+			</view>
+			<view class="list_2">
+				小李子
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				宝妈生日
+			</view>
+			<view class="list_2">
+				1994-02-10
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				联系方式
+			</view>
+			<view class="list_2">
+				13233217684
+			</view>
+		</view>
+	</view>
+	<view class="basicInformation">
+		<view class="title">
+			详细信息
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				线索来源
+			</view>
+			<view class="list_2">
+				小李子
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				是否到店
+			</view>
+			<view class="list_2">
+				1994-02-10
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				已购套餐
+			</view>
+			<view class="list_2">
+				13233217684
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				套餐价格
+			</view>
+			<view class="list_2">
+				小李子
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				收款方式
+			</view>
+			<view class="list_2">
+				1994-02-10
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				实收
+			</view>
+			<view class="list_2">
+				13233217684
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				未收
+			</view>
+			<view class="list_2">
+				13233217684
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				其他收费
+			</view>
+			<view class="list_2">
+				13233217684
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				入住房号
+			</view>
+			<view class="list_2">
+				13233217684
+			</view>
+		</view>
+	</view>
+	<view class="basicInformation">
+		<view class="title">
+			签约详情
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				服务开始时间
+			</view>
+			<view class="list_2">
+				小李子
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				服务结束时间
+			</view>
+			<view class="list_2">
+				1994-02-10
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				签约时间
+			</view>
+			<view class="list_2">
+				13233217684
+			</view>
+		</view>
+	</view>
+	<view class="basicInformation">
+		<view class="title">
+			签约备注
+		</view>
+		<textarea value="" maxlength="1000" placeholder="这是一条签约备注" style="padding:24rpx 24rpx;background: #EEF1F6;border-radius: 20rpx;width: 94%;"/>
+	</view>
+</view>

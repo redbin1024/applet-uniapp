@@ -91,6 +91,7 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    this.getDateSixMonthsBefore()
     this.echartsComponnet = this.selectComponent('#mychart-dom-bars1');
     this.echartsComponnets = this.selectComponent('#mychart-dom-bars');
     this.echartsComponnets1 = this.selectComponent('#mychart-dom-bars2');
@@ -108,47 +109,47 @@ Page({
     this.getStoreDay()//渠道分析
     this.getSourceDar()//渠道对比
     // this.getCustomerSourceList()
-    const dateOptions1 = [
-      {
-        month:-1,
-        name:'本月',
-      },
-      {
-        month:-3,
-        name:'当天',
-      },
-    ];
-    const dateOptions = [
-      {
-        month:-1,
-        name:'本月',
-      },
-    ];
-    for (let i = 5; i >= 0; i--) {
-      const date = new Date();
-      date.setMonth((date.getMonth()+1) -6, 1);
-      const year = date.getFullYear();
-      const month = (date.getMonth() +i).toString().padStart(2, '0');
-      let time=`${year}-${month}`
-      let times={
-        name:time,
-        year:year,
-        month:month
-      }
-      dateOptions.push(times);
-      dateOptions1.push(times)
-    }
-    dateOptions.push( {
-      month:-2,
-      name:'历史',
-    },);
-    dateOptions1.push( {
-      month:-2,
-      name:'历史',
-    },);
-    this.setData({ cloeList:dateOptions,
-      cloeList1:dateOptions1,
-     });
+    // const dateOptions1 = [
+    //   {
+    //     month:-1,
+    //     name:'本月',
+    //   },
+    //   {
+    //     month:-3,
+    //     name:'当天',
+    //   },
+    // ];
+    // const dateOptions = [
+    //   {
+    //     month:-1,
+    //     name:'本月',
+    //   },
+    // ];
+    // for (let i = 5; i >= 0; i--) {
+    //   const date = new Date();
+    //   date.setMonth((date.getMonth()+1) -6, 1);
+    //   const year = date.getFullYear();
+    //   const month = (date.getMonth() +i).toString().padStart(2, '0');
+    //   let time=`${year}-${month}`
+    //   let times={
+    //     name:time,
+    //     year:year,
+    //     month:month
+    //   }
+    //   dateOptions.push(times);
+    //   dateOptions1.push(times)
+    // }
+    // dateOptions.push( {
+    //   month:-2,
+    //   name:'历史',
+    // },);
+    // dateOptions1.push( {
+    //   month:-2,
+    //   name:'历史',
+    // },);
+    // this.setData({ cloeList:dateOptions,
+    //   cloeList1:dateOptions1,
+    //  });
   },
 
   /**
@@ -1185,5 +1186,58 @@ initChart() {
       wx.navigateTo({
         url: '/pages/newGuestCapital/ddList/ddList?newMonth='+this.data.month1+'&year='+this.data.year1+'&source='+this.data.source,
       })
-    }
+    },
+    getDateSixMonthsBefore() {
+      // 初始化日期选项，推移六个月的日期
+      const dateOptions1 = [
+        {
+          month:-1,
+          name:'本月',
+        },
+        {
+          month:-3,
+          name:'当天',
+        },
+      ];
+      const dateOptions = [
+        {
+          month:-1,
+          name:'本月',
+        },
+      ];
+         //创建现在的时间
+       var data = new Date();
+       //获取年
+       var year = data.getFullYear();
+       //获取月
+       var mon = data.getMonth() + 1;
+       for (var i = 0; i < 6; i++) {
+         if (mon <= 0) {
+           year = year - 1;
+           mon = mon + 12;
+         }
+         if (mon < 10) {
+           mon = "0" + mon;
+         }
+         let time= year + "-" + mon;
+         let times={
+           name:time,
+           year:year,
+           month:mon
+         }
+         dateOptions.push(times);
+         dateOptions1.push(times)
+         mon = mon - 1;
+     }
+     dateOptions.push( {
+       month:-2,
+       name:'历史',
+     },);
+     dateOptions1.push( {
+       month:-2,
+       name:'历史',
+     },);
+     this.setData({ cloeList:dateOptions ,
+       cloeList1:dateOptions1 });
+   }
 })
