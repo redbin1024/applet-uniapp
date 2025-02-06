@@ -235,7 +235,8 @@
         "guestCapital/guestCapital",
         "dataMessageS/dataMessage",
         "newDataAnalysis/newDataAnalysis",
-        "employeeAnalysis/index"
+        "employeeAnalysis/index",
+        "channelAnalys/index"
       ]
     }
   ],
@@ -300,6 +301,7 @@
     "van-icon": "@vant/weapp/icon/index",
     "van-grid-item": "@vant/weapp/grid-item/index",
     "van-steps": "@vant/weapp/steps/index",
-    "van-picker": "@vant/weapp/picker/index"
+    "van-picker": "@vant/weapp/picker/index",
+    "van-progress": "@vant/weapp/progress/index"
   }
 }
