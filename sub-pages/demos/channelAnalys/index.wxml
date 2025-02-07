@@ -2,6 +2,19 @@
 <navigation background="{{bgColor}}"  color="{{wzColor}}" title='渠道分析' isSowArrow="{{true}}"></navigation>
 <view class="main">
 	<view class="mains">
+		<scroll-view class="tab-bar-container" scroll-x="true" style="width: 100%;height: 100rpx;">
+			<view class="tab-bar">
+				<block wx:for="{{tabList}}" wx:key="index">
+					<view class="{{index==tabIndex?'activeTabs':'tabss'}}" style="margin-right: 50rpx;" bindtap="tab" data-index="{{index}}" data-item="{{item.userId}}">
+						<view>
+						{{item}}
+						</view>
+						<view class="underline" wx:if="{{index==tabIndex}}">
+						</view>
+					</view>
+				</block>
+			</view>
+		</scroll-view>
 	<view class="headImg">
 		<image src="http://cdn.xiaodingdang1.com/2025/01/10/6ac95815461e495cbaa8e35118b0c144.png" mode=""/>
 	</view>
@@ -18,11 +31,10 @@
 					</view>
 				</view>
 				<view class="dateSel">
-					<picker bindchange="bindMoonChange" mode="selector" range-key="{{'title'}}"
-           value="{{moonIndex}}" range="{{mooonList}}">
+					<picker bindchange="bindPickerChange1" mode="selector" mode:value="{{indexSel}}" range="{{cloeList1}}" range-key="name" data-type="1">
            <view class="picker">
             <view class="pickerTitle">
-							历史
+							{{choicename1}}
 						</view>
             <image
             src="http://cdn.xiaodingdang1.com/2024/09/04/02355be628434f89a391294d986a8e98.png" style="width: 22rpx;height: 18rpx;">
@@ -39,7 +51,7 @@
 				</view>
 				<view class="threadData1_4">
 					<view class="threadData1_2">
-						68
+						{{customerStats.leads}}
 					</view>
 					<view class="threadData1_1">
 						<view class="threadData1_3">
@@ -57,7 +69,7 @@
 				</view>
 				<view class="threadData1_4">
 					<view class="threadData1_2">
-						68
+						{{customerStats.validLeads}}
 					</view>
 					<view class="threadData1_1">
 						<view class="threadData1_3">
@@ -75,7 +87,7 @@
 				</view>
 				<view class="threadData1_4">
 					<view class="threadData1_2">
-						68
+						{{customerStats.arrivals}}
 					</view>
 					<view class="threadData1_1">
 						<view class="threadData1_3">
@@ -93,7 +105,7 @@
 				</view>
 				<view class="threadData1_4">
 					<view class="threadData1_2">
-						68
+						{{customerStats.deals}}
 					</view>
 					<view class="threadData1_1">
 						<view class="threadData1_3">
@@ -111,7 +123,7 @@
 				</view>
 				<view class="threadData1_4">
 					<view class="threadData1_2">
-						68
+						{{customerStats.amount}}
 					</view>
 					<view class="threadData1_1">
 						<view class="threadData1_3">
@@ -130,9 +142,9 @@
 			<view class="threadData_2">
 				渠道收入
 			</view>
-			<!-- <view class="container">
+			<view class="container">
 				<ec-canvas id="mychart-dom-bars2"  canvas-id="mychart-bar" ec="{{ ec3 }}"></ec-canvas>
-			</view> -->
+			</view>
 			<view class="legend">
 				<view wx:for="{{customerStatsIncome}}" wx:key="index" class="legend_1" style="color: {{item.itemStyle.color}};">
 					 <view style="width: 10rpx;height: 10rpx;border-radius: 100rpx;background: {{item.itemStyle.color}};">
@@ -152,10 +164,10 @@
 			标签分类
 		</view>
 		<view class="tag" wx:if="{{!showTag}}">
-			<view wx:for="{{tagList}}" wx:key="index" class="tag1" wx:if="{{index<=4}}">
-				 {{item.name}}
+			<view wx:for="{{tagGroup}}" wx:key="index" class="tag1" wx:if="{{index<=4}}">
+				{{item.tagName}}{{item.num}}
 			</view>
-			<view class="tag3" bindtap="unfold" wx:if="{{tagList.length>4}}">
+			<view class="tag3" bindtap="unfold" wx:if="{{tagGroup.length>4}}">
 				<view class="tag2">
 					展开
 				</view>
@@ -163,8 +175,8 @@
 			</view>
 		</view>
 		<view class="tag" wx:if="{{showTag}}">
-			<view wx:for="{{tagList}}" wx:key="index" class="tag1" >
-				 {{item.name}}
+			<view wx:for="{{tagGroup}}" wx:key="index" class="tag1" >
+				{{item.tagName}}{{item.num}}
 			</view>
 			<view class="tag3" bindtap="unfold">
 				<view class="tag2">
@@ -181,17 +193,11 @@
 					意向占比
 				</view>
 				<view class="threadTab">
-					<view class="problemtitle1">
-						<view wx:for="{{timeTabList}}" wx:key="index" class="{{timeTabIndex==index?'timeTabActive':'problemtitle2'}}" bindtap="timeTab" data-index="{{index}}" data-month="{{item.month}}">
-							{{item.name}}
-						</view>
-					</view>
 					<view class="dateSel">
-						<picker bindchange="bindMoonChange" mode="selector" range-key="{{'title'}}"
-						 value="{{moonIndex}}" range="{{mooonList}}">
+						<picker  bindchange="bindPickerChange" mode="selector" mode:value="{{indexSel}}" range="{{cloeList}}" range-key="name" data-type="2">
 						 <view class="picker">
 							<view class="pickerTitle">
-								历史
+									{{choicename}}
 							</view>
 							<image
 							src="http://cdn.xiaodingdang1.com/2024/09/04/02355be628434f89a391294d986a8e98.png" style="width: 22rpx;height: 18rpx;">
@@ -202,10 +208,10 @@
 				</view>
 			</view>
 			<view class="container">
-				<ec-canvas id="mychart-dom-bars2"  canvas-id="mychart-bar" ec="{{ ec3 }}"></ec-canvas>
+				<ec-canvas id="mychart-dom-bars4"  canvas-id="mychart-bar" ec="{{ ec4 }}"></ec-canvas>
 			</view>
 			<view class="legend">
-				<view wx:for="{{customerStatsIncome}}" wx:key="index" class="legend_1" style="color: {{item.itemStyle.color}};">
+				<view wx:for="{{customerStatsInterest}}" wx:key="index" class="legend_1" style="color: {{item.itemStyle.color}};">
 					 <view style="width: 10rpx;height: 10rpx;border-radius: 100rpx;background: {{item.itemStyle.color}};">
 					 </view>
 					 <view style="margin-left: 10rpx;">
@@ -242,7 +248,7 @@
 						150
 					</view>
 				</view>
-				<van-progress percentage="100"  pivot-text="{{ss}}" stroke-width="8" color="#ee0a24"/>
+				<van-progress percentage=""  pivot-text="{{ss}}" stroke-width="8" color="#ee0a24"/>
 			</view>
 		</view>
 				<!--渠道对比-->
@@ -263,11 +269,10 @@
 								</view>
 							</view>
 							<view class="dateSel">
-								<picker bindchange="bindMoonChange" mode="selector" range-key="{{'title'}}"
-								 value="{{moonIndex}}" range="{{mooonList}}">
+								<picker bindchange="bindPickerChange" mode="selector" mode:value="{{indexSel}}" range="{{cloeList}}" range-key="name" data-type="4">
 								 <view class="picker">
 									<view class="pickerTitle">
-										历史
+										{{choicename3}}
 									</view>
 									<image
 									src="http://cdn.xiaodingdang1.com/2024/09/04/02355be628434f89a391294d986a8e98.png" style="width: 22rpx;height: 18rpx;">
@@ -337,6 +342,15 @@
 							<view class="table-cell">28%</view>
 							<view class="table-cell">10%</view>
 						</view>
+					</view>
+					<view wx:if="{{tabsIndex==1}}">
+						<view class="container">
+							<ec-canvas id="mychart-dom-bars7"  canvas-id="mychart-bar" ec="{{ ec7 }}"></ec-canvas>
+						</view>
+						<view class="container">
+							<ec-canvas  id="mychart-dom-bars6" canvas-id="mychart-bar"
+									ec="{{ ec6 }}"></ec-canvas>
+							</view>
 					</view>
 					</view>
 	</view>

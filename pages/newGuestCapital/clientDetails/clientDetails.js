@@ -85,4 +85,9 @@ this.getCustomerDetail(options.customerId)
           }
     })
   },
+  update(){
+    wx.navigateTo({
+      url: '/pages/salesSection/editCustom/index?id='+this.data.customerDetail.customerId,
+    })
+  }
 })

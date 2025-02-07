@@ -3669,6 +3669,20 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newGuestCapital/clientDetails/clientDetails",
+          "query": "customerId=1879821158950375425",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packageA/pages/salesSection/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

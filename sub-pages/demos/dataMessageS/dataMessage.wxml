@@ -206,11 +206,11 @@
 	</view>
 	<view class="container_canvas">
 		<ec-canvas  id="mychart-dom-bars5" canvas-id="mychart-bar"
-				ec="{{ ec5}}"></ec-canvas>
+				ec="{{ ec5 }}"></ec-canvas>
 		</view>
 		<view class="container_canvas">
 			<ec-canvas  id="mychart-dom-bars6" canvas-id="mychart-bar"
-					ec="{{ ec6}}"></ec-canvas>
+					ec="{{ ec6 }}"></ec-canvas>
 			</view>
  </view>
  <view class="inform">

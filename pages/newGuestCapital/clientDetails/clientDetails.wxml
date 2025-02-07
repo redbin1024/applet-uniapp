@@ -111,4 +111,12 @@
 	</view>
 	<view class="black">
 	</view>
+	<view class="btn">
+		<view class="btn1">
+			删除
+		</view>
+		<view class="btn2" bindtap="update">
+			修改
+		</view>
+	</view>
 </view>

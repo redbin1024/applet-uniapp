@@ -49,6 +49,30 @@
 	background: #F9F9F9;
 	min-height: 200rpx;
 }
+.btn{
+	display: flex;
+	justify-content: space-between;
+}
+.btn1{
+	width: 45%;
+	height: 80rpx;
+	background: #E8EEFF;
+	border-radius: 100rpx;
+	color: #3F6FFF;
+	font-size: 28rpx;
+	text-align: center;
+	line-height: 80rpx;
+}
+.btn2{
+	width: 45%;
+	height: 80rpx;
+	background: #3F6FFF;
+	border-radius: 100rpx;
+	color: #ffffff;
+	font-size: 28rpx;
+	text-align: center;
+	line-height: 80rpx;
+}
 .black{
 	height: 50rpx;
 }

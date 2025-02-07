@@ -223,7 +223,7 @@
 .list1_3{
 	display: flex;
 	align-items: center;
-	margin-bottom: 10rpx;
+	margin-top: 10rpx;
 }
 .list1_4{
 	margin-left: 10rpx;
@@ -247,4 +247,35 @@
 	height: 66rpx;
 	text-align: center;
 	line-height: 66rpx;
+}
+
+.tag_4 {
+	display: flex;
+	align-items: center;
+}
+
+.tag_1 {
+	width: 40rpx;
+	height: 40rpx;
+	text-align: center;
+	line-height: 40rpx;
+	color: #ffffff;
+	font-size: 24rpx;
+	background: #F84343;
+	border-radius: 4rpx;
+}
+
+.tag_2 {
+	margin: 0 12rpx;
+}
+
+.tag_3 {
+	width: 40rpx;
+	height: 40rpx;
+	text-align: center;
+	line-height: 40rpx;
+	color: #ffffff;
+	font-size: 24rpx;
+	background: #3F6FFF;
+	border-radius: 4rpx;
 }
