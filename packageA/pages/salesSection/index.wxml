@@ -167,7 +167,7 @@
 		<view class="threadData">
         <view class="intentionTab">
 					 <view wx:for="{{tabList}}" wx:key="index" bindtap="titleClick"  data-index="{{index}}"  data-intentleve="{{item.name}}" style="color: {{item.activeColor}};">
-						 <view class="intentionTab_1">
+						 <view class="{{currentIndex==index?'intentionTabActive_1':'intentionTab_1'}}">
 							{{item.name}}
 						 </view>
 						 <view class="intentionTab_2">

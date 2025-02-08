@@ -225,6 +225,12 @@
 	align-items: center;
 	margin-top: 10rpx;
 }
+.intentionTabActive_1{
+	font-size: 32rpx;
+}
+.intentionTab_1{
+	font-size: 28rpx;
+}
 .list1_4{
 	margin-left: 10rpx;
 	color: #646A73;

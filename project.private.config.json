@@ -3683,6 +3683,20 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "sub-pages/demos/employeeAnalysis/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "sub-pages/demos/dataMessage/dataMessage",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }
