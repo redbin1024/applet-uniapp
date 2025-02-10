@@ -282,6 +282,8 @@ module.exports = {
     diaryMomUpdate: baseUrl + "mp/diary_mom/update", //修改优质宝妈信息
     diaryMomDelete: baseUrl + "mp/diary_mom/delete", //删除宝妈
     diaryMomIsShow: baseUrl + "mp/diary_mom/isShow", //是否推荐
+
+    getCustomerSalesTable: baseUrl + "mp/customer_track/getCustomerSalesTable", //查询每个销售员的客户统计-表格
 };
 
 

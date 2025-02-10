@@ -8,6 +8,11 @@ Page({
    * 页面的初始数据
    */
   data: {
+    tableList:[],
+    date1:'',
+    date2:'',
+    bgColor:'',
+    customerList:[],
     sourceList:[],
     amountLists:[],
     dispatched:[],
@@ -105,6 +110,8 @@ Page({
     this.getTagGroup()//标签分类
     this.getCustomerStatsInterest()//意向占比
     this.getSourceDar()
+    this.getCustomerStatsPackage()
+    this.getCustomerSalesTable()
   },
 
   /**
@@ -154,6 +161,17 @@ Page({
    */
   onShareAppMessage() {
 
+  },
+  onPageScroll:function(e) {
+    if(e.scrollTop>0){
+      this.setData({
+        bgColor:'#ffffff',
+      })
+    }else if(e.scrollTop<2){
+      this.setData({
+        bgColor:'',
+      })
+    }
   },
   unfold(){
     this.setData({
@@ -512,7 +530,7 @@ getOptions() {
       this.getCustomerStatsInterest()
       // this.getStoreDay()
       this.getSourceDar()
-      // this.getCustomerStatsPackage()
+      this.getCustomerStatsPackage()
       this.getcustomerStatsIncome()
   },
   tabs(e){
@@ -727,6 +745,10 @@ getTagGroup(){//标签分类统计
   })
 },
 bindPickerChange: function(e) {//下拉框
+  this.setData({
+    date1:'',
+    date2:'',
+  })
   let type=e.currentTarget.dataset.type//1线索搜索 2意向占比 3渠道分析 4渠道对比
   let value=e.detail.value
   let cloeList=this.data.cloeList
@@ -756,6 +778,7 @@ this.getStoreDay()
     choicename3:choicename,
   })
   this.getSourceDar()
+  this.getCustomerSalesTable()
   // this.getStoreDay()
 }
 },
@@ -820,6 +843,11 @@ getSourceDar(){//每个渠道的客户统计
   let left=this
   let data={
   }
+  if(left.data.date1&&left.data.date2){
+    data.queryPeriod=5
+    data.startDate=left.data.date1
+    data.endDate=left.data.date2
+  }else{
   if(left.data.month==-1){
     data.queryPeriod=0
   }
@@ -836,6 +864,7 @@ getSourceDar(){//每个渠道的客户统计
       data.year=left.data.year
     }
   }
+}
     if(left.data.source){
      data.source=left.data.source
     }
@@ -871,4 +900,82 @@ getSourceDar(){//每个渠道的客户统计
         }
   })
 },
+getCustomerStatsPackage(){//套餐收入统计
+  let left=this
+  let data={
+  }
+  if(left.data.source){
+    data.source=left.data.source
+  }
+  axios.get(api.customerStatsPackage,data).then(res => {
+    if(res.data.code==200){
+      let data=res.data.data
+      let packageName=[]
+      let num=[]
+      let customerList=[]
+      data.forEach(item=>{
+        packageName.push(item.packageName)
+        num.push(item.num)
+        customerList.push({
+          packageName:item.packageName,
+          num:item.num
+        })
+      })
+        left.setData({
+          packageName:packageName,
+          num:num,
+          customerList:customerList
+        })
+        }else{
+          wx.showToast({
+            title:  res.data.msg,
+            icon: 'none',
+            duration: 2000//持续的时间
+          })
+        }
+  })
+},
+bindDateChanges(e){
+  let date=e.detail.value
+  this.setData({
+    date1:date
+  })
+},
+bindDateChanges1(e){
+ let date=e.detail.value
+ this.setData({
+   date2:date
+ })
+},
+getCustomerSalesTable(){
+ //查询每个销售员的客户统计-表格
+ let left=this
+ let data={
+ }
+ if (left.data.date1&&left.data.date2) {
+   data.startDate=left.data.date1,
+   data.endDate=left.data.date2,
+   data.queryPeriod=5
+ }else{
+   data.queryPeriod=0
+ }
+ axios.get(api.getCustomerSalesTable,data).then(res => {
+   if(res.data.code==200){
+     let data=res.data.data
+        left.setData({
+          tableList:data
+        })
+       }else{
+         wx.showToast({
+           title:  res.data.msg,
+           icon: 'none',
+           duration: 2000//持续的时间
+         })
+       }
+ })
+},
+sel(){
+ this.getCustomerSalesTable()
+ this.getSourceDar()
+}
 })

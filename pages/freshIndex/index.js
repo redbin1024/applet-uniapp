@@ -187,8 +187,11 @@ Page({
         });
       },
       guestCapital(){//客资跟踪
+        // wx.navigateTo({
+        //   url: '/sub-pages/demos/guestCapital/guestCapital',
+        // })
         wx.navigateTo({
-          url: '/sub-pages/demos/guestCapital/guestCapital',
+          url: '/packageA/pages/salesSection/index',
         })
       },
       room(){//房态管理

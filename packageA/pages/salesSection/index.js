@@ -1,6 +1,7 @@
 // packageA/pages/salesSection/index.js
 const axios = require('../../../utils/request.js').default;
 const api = require('../../../config/api.js');
+let scrolling = false
 Page({
 
   /**
@@ -154,7 +155,26 @@ Page({
   onPullDownRefresh() {
 
   },
-
+  onPageScroll:function(e) {
+    if (scrolling) return; // 如果正在执行，则返回，不再执行
+    scrolling = true; // 设置正在执行标志
+    // 执行你需要的操作
+    // 100ms后重置执行标志，允许下一次执行
+    setTimeout(() => {
+      scrolling = false;
+          if(e.scrollTop>0){
+      this.setData({
+        bgColor:'#ffffff',
+        wzColor:'black'
+      })
+    }else if(e.scrollTop<2){
+      this.setData({
+        bgColor:'',
+        wzColor:''
+      })
+    }
+    }, 300);
+  },
   /**
    * 页面上拉触底事件的处理函数
    */

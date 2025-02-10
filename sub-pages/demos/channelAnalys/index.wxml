@@ -228,27 +228,16 @@
 			<view class="threadData_2">
 				套餐统计
 			</view>
-			<view class="statistics">
+			<view class="statistics" wx:for="{{customerList}}" wx:index="index">
 				<view class="tcstatistics">
 					<view>
-						精致豪华标间
+						{{item.packageName}}
 					</view>
 					<view>
-						150
+						{{item.num}}
 					</view>
 				</view>
-				<van-progress :percentage="150" stroke-width="8" />
-			</view>
-			<view class="statistics">
-				<view class="tcstatistics">
-					<view>
-						豪华vip套房
-					</view>
-					<view>
-						150
-					</view>
-				</view>
-				<van-progress percentage=""  pivot-text="{{ss}}" stroke-width="8" color="#ee0a24"/>
+				<progress percent="{{item.num}}" color="{{index==0?'#FF715B':index==1?'#34D1BF':index==2?'#3F6FFF':index==3?'#6665DD':index==4?'#F96A75':''}}" stroke-width="10" active/>
 			</view>
 		</view>
 				<!--渠道对比-->
@@ -258,11 +247,11 @@
 							渠道对比
 						</view>
 						<view class="threadTab">
-				<view class="functionTab">
+				<!-- <view class="functionTab">
 					<view wx:for="{{tabs}}" wx:key="index" bindtap="tabs" data-index="{{index}}" class="{{tabsIndex==index?'functionTab_1':'functionTab_2'}}">
 						{{item}}
 					</view>
-				</view>
+				</view> -->
 							<view class="problemtitle1">
 								<view wx:for="{{timeTabList}}" wx:key="index" class="{{timeTabIndex==index?'timeTabActive':'problemtitle2'}}" bindtap="timeTab" data-index="{{index}}" data-month="{{item.month}}">
 									{{item.name}}
@@ -310,11 +299,11 @@
 								 </view>
 							</picker>
 						</view>
-						<view class="sel">
+						<view class="sel" bindtap="sel">
 							查询
 						</view>
 					</view>
-					<view class="table" wx:if="{{tabsIndex==0}}">
+					<view class="table">
 						<view class="table-row">
 							<view class="table-cell" id="table-cell">员工名字</view>
 							<view class="table-cell" id="table-cell">客资人数</view>
@@ -324,26 +313,17 @@
 							<view class="table-cell" id="table-cell">到店率(%)</view>
 							<view class="table-cell" id="table-cell">签单率(%)</view>
 						</view>
-						<view class="table-row">
-							<view class="table-cell">销售A</view>
-							<view class="table-cell">28</view>
-							<view class="table-cell">10</view>
-							<view class="table-cell">28</view>
-							<view class="table-cell">1000</view>
-							<view class="table-cell">28%</view>
-							<view class="table-cell">10%</view>
-						</view>
-						<view class="table-row">
-							<view class="table-cell">销售A</view>
-							<view class="table-cell">28</view>
-							<view class="table-cell">10</view>
-							<view class="table-cell">28</view>
-							<view class="table-cell">1000</view>
-							<view class="table-cell">28%</view>
-							<view class="table-cell">10%</view>
+						<view class="table-row" wx:for="{{tableList}}" wx:key="index">
+							<view class="table-cell">{{item.salesperson}}</view>
+							<view class="table-cell">{{item.dispatched}}</view>
+							<view class="table-cell">{{item.arrived}}</view>
+							<view class="table-cell">{{item.completed}}</view>
+							<view class="table-cell">{{item.transactionAmount}}</view>
+							<view class="table-cell">{{item.storeRate}}</view>
+							<view class="table-cell">{{item.orderRate}}</view>
 						</view>
 					</view>
-					<view wx:if="{{tabsIndex==1}}">
+					<view >
 						<view class="container">
 							<ec-canvas id="mychart-dom-bars7"  canvas-id="mychart-bar" ec="{{ ec7 }}"></ec-canvas>
 						</view>

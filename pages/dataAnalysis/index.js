@@ -65,17 +65,24 @@ Page({
   },
   dataMessage(){//员工分析
     wx.navigateTo({
-      url: '/sub-pages/demos/dataMessage/dataMessage',
+      url: '/sub-pages/demos/employeeAnalysis/index',
     })
+    // wx.navigateTo({
+    //   url: '/sub-pages/demos/dataMessage/dataMessage',
+    // })
     // wx.navigateTo({
     //   url: '/pages/newGuestCapital/employee/employee',
     // })
   },
   channelAnalysis(){//渠道分析
+    
     wx.navigateTo({
-      url: '/sub-pages/demos/channelAnalysis/channelAnalysis',
-      
+      url: '/sub-pages/demos/channelAnalys/index',
     })
+    // wx.navigateTo({
+    //   url: '/sub-pages/demos/channelAnalysis/channelAnalysis',
+      
+    // })
     // wx.navigateTo({
     //   url: '/pages/newGuestCapital/channel/channel',
     // })
