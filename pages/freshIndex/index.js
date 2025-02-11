@@ -209,9 +209,13 @@ Page({
         })
       },
        capital(){//签约管理
-            wx.navigateTo({
-              url: '/pages/newGuestCapital/signContract/signContract',
-            })
+        //     wx.navigateTo({
+        //       url: '/pages/newGuestCapital/signContract/signContract',
+        //     })
+        wx.navigateTo({
+                      url: "/pages/management/newDataAnalysis/newDataAnalysis",
+                    });
+          
           },
         clientList(){
           //客户列表

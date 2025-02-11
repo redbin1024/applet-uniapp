@@ -152,7 +152,8 @@ Page({
   log(e){//查看
     let id=e.currentTarget.dataset.id
     wx.navigateTo({
-      url: '/pages/newGuestCapital/messageNotification/messageNotification?id='+id,
+      // url: '/pages/newGuestCapital/messageNotification/messageNotification?id='+id,
+      url: '/packageA/pages/signDetails/index?id='+id,
     })
   },
   phoneCall(e){

@@ -43,7 +43,7 @@
 			</view>
 		</view>
 		<view class="threadData1_5">
-			<view class="threadData1">
+			<view class="threadData1" bindtap="mkList">
 				<view>
 					<image src="http://cdn.xiaodingdang1.com/2025/01/13/354d3aa08f9a4e299a025e76e19c5645.png" mode="" style="width: 64rpx;height: 64rpx;"/>
 				</view>
@@ -61,7 +61,7 @@
 					</view>
 				</view>
 			</view>
-			<view class="threadData1">
+			<view class="threadData1" bindtap="effective">
 				<view>
 					<image src="http://cdn.xiaodingdang1.com/2025/01/13/d72dbd32921a4c539fca2ede53098bd2.png" mode="" style="width: 64rpx;height: 64rpx;"/>
 				</view>
@@ -79,7 +79,7 @@
 					</view>
 				</view>
 			</view>
-			<view class="threadData1">
+			<view class="threadData1" bindtap="reachtheStore">
 				<view>
 					<image src="http://cdn.xiaodingdang1.com/2025/01/13/f260b13aabe7487bba7077cfacecae1c.png" mode="" style="width: 64rpx;height: 64rpx;"/>
 				</view>
@@ -97,7 +97,7 @@
 					</view>
 				</view>
 			</view>
-			<view class="threadData1">
+			<view class="threadData1" bindtap="transaction">
 				<view>
 					<image src="http://cdn.xiaodingdang1.com/2025/01/13/1b514d21af2c47778734b9f4fffa1bf3.png" mode="" style="width: 64rpx;height: 64rpx;"/>
 				</view>
@@ -135,6 +135,32 @@
 			</view>
 		</view>
 	</view>
+	<view class="highSeasBtn">
+			<!--客户公海-->
+		<view class="highSeas" 	bindtap="highSeas">
+			<image src="http://cdn.xiaodingdang1.com/2025/02/11/23512d4dfa4b4ceea05dc2d4107ec374.png" mode="" style="width: 68rpx;height: 68rpx;"/>
+			<view>
+				<view class="highTitle">
+					客户公海
+				</view>
+				<view class="highTitle1">
+					智能化分配客户
+				</view>
+			</view>
+		</view>
+			<!--订单查看-->
+			<view class="highSeas" bindtap="highSeas1">
+				<image src="http://cdn.xiaodingdang1.com/2025/02/11/18191d0ba5854e9683f0e9f5ccf067f0.png" mode="" style="width: 68rpx;height: 68rpx;"/>
+				<view>
+					<view class="highTitle">
+						订单查看
+					</view>
+					<view class="highTitle1">
+						快速查询订单
+					</view>
+				</view>
+			</view>
+	</view>
 	<!--标签分类-->
 	<view class="threadData">
 		<view class="threadData_2">
@@ -166,7 +192,7 @@
 		<!--意向度-->
 		<view class="threadData">
         <view class="intentionTab">
-					 <view wx:for="{{tabList}}" wx:key="index" bindtap="titleClick"  data-index="{{index}}"  data-intentleve="{{item.name}}" style="color: {{item.activeColor}};">
+					 <view wx:for="{{tabList}}" wx:key="index" bindtap="titleClick"  data-index="{{index}}"  data-intentleve="{{item.name}}" style="font-weight: bold; color: {{item.activeColor}};">
 						 <view class="{{currentIndex==index?'intentionTabActive_1':'intentionTab_1'}}">
 							{{item.name}}
 						 </view>

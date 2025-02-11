@@ -283,7 +283,9 @@ module.exports = {
     diaryMomDelete: baseUrl + "mp/diary_mom/delete", //删除宝妈
     diaryMomIsShow: baseUrl + "mp/diary_mom/isShow", //是否推荐
 
-    getCustomerSalesTable: baseUrl + "mp/customer_track/getCustomerSalesTable", //查询每个销售员的客户统计-表格
+    getCustomerSalesTable: baseUrl + "mp/customer_track/getCustomerSalesTable", //查询每个销售员的客户统计-表格\
+    getCustomerSourceTable: baseUrl + "mp/customer_track/getCustomerSourceTable", //查询每个销售员的客户统计-表格
+    customerTrackDelete: baseUrl + "mp/customer_track/delete", //删除客户
 };
 
 

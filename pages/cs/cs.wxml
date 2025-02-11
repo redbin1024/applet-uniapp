@@ -1,2 +1,0 @@
-<button bindtap="uploadVideo">上传视频</button>
-<video class='box-w block' id="video" src="{{video}}"></video>

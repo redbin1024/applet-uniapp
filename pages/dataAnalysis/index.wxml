@@ -22,9 +22,9 @@
 		</view> -->
 	</view>
 	<view class="img">
-		<view class="img1">
+		<!-- <view class="img1">
 			<image src="http://cdn.xiaodingdang1.com/2024/12/27/a5f55a664d3841b493031d89052dd37f.png" mode="" bindtap="customer"/>
-		</view>
+		</view> -->
 		<view class="img1">
 			<image src="http://cdn.xiaodingdang1.com/2024/12/27/6722133a428c4a3f9b4fe045135a5922.png" mode="" bindtap="dataMessage"/>
 		</view>

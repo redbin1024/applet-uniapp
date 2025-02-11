@@ -5,7 +5,7 @@
 		<scroll-view class="tab-bar-container" scroll-x="true" style="width: 100%;height: 100rpx;">
 			<view class="tab-bar">
 				<block wx:for="{{tabList}}" wx:key="index">
-					<view class="{{index==tabIndex?'activeTabs':'tabss'}}" style="margin-right: 50rpx;" bindtap="tab" data-index="{{index}}" data-item="{{item.userId}}">
+					<view class="{{index==tabIndex?'activeTabs':'tabss'}}" style="margin-right: 50rpx;" bindtap="tab" data-index="{{index}}" data-item="{{item}}">
 						<view>
 						{{item}}
 						</view>
@@ -45,7 +45,7 @@
 			</view>
 		</view>
 		<view class="threadData1_5">
-			<view class="threadData1">
+			<view class="threadData1" bindtap="mkList">
 				<view>
 					<image src="http://cdn.xiaodingdang1.com/2025/01/13/354d3aa08f9a4e299a025e76e19c5645.png" mode="" style="width: 64rpx;height: 64rpx;"/>
 				</view>
@@ -63,7 +63,7 @@
 					</view>
 				</view>
 			</view>
-			<view class="threadData1">
+			<view class="threadData1" bindtap="effective">
 				<view>
 					<image src="http://cdn.xiaodingdang1.com/2025/01/13/d72dbd32921a4c539fca2ede53098bd2.png" mode="" style="width: 64rpx;height: 64rpx;"/>
 				</view>
@@ -81,7 +81,7 @@
 					</view>
 				</view>
 			</view>
-			<view class="threadData1">
+			<view class="threadData1" bindtap="reachtheStore">
 				<view>
 					<image src="http://cdn.xiaodingdang1.com/2025/01/13/f260b13aabe7487bba7077cfacecae1c.png" mode="" style="width: 64rpx;height: 64rpx;"/>
 				</view>
@@ -99,7 +99,7 @@
 					</view>
 				</view>
 			</view>
-			<view class="threadData1">
+			<view class="threadData1" bindtap="transaction">
 				<view>
 					<image src="http://cdn.xiaodingdang1.com/2025/01/13/1b514d21af2c47778734b9f4fffa1bf3.png" mode="" style="width: 64rpx;height: 64rpx;"/>
 				</view>
@@ -142,7 +142,7 @@
 			<view class="threadData_2">
 				渠道收入
 			</view>
-			<view class="container">
+			<view class="container" style="margin-top: 20rpx;">
 				<ec-canvas id="mychart-dom-bars2"  canvas-id="mychart-bar" ec="{{ ec3 }}"></ec-canvas>
 			</view>
 			<view class="legend">
@@ -207,7 +207,7 @@
 					</view>
 				</view>
 			</view>
-			<view class="container">
+			<view class="container" style="margin-top: 20rpx;">
 				<ec-canvas id="mychart-dom-bars4"  canvas-id="mychart-bar" ec="{{ ec4 }}"></ec-canvas>
 			</view>
 			<view class="legend">
@@ -305,15 +305,15 @@
 					</view>
 					<view class="table">
 						<view class="table-row">
-							<view class="table-cell" id="table-cell">员工名字</view>
+							<view class="table-cell" id="table-cell">渠道</view>
 							<view class="table-cell" id="table-cell">客资人数</view>
 							<view class="table-cell" id="table-cell">到店人数</view>
 							<view class="table-cell" id="table-cell">成交人数</view>
-							<view class="table-cell" id="table-cell">金额(万/元)</view>
+							<view class="table-cell" id="table-cell">金额(元)</view>
 							<view class="table-cell" id="table-cell">到店率(%)</view>
 							<view class="table-cell" id="table-cell">签单率(%)</view>
 						</view>
-						<view class="table-row" wx:for="{{tableList}}" wx:key="index">
+						<view class="table-row" wx:for="{{tableList}}" wx:key="index" wx:if="{{index<=4}}">
 							<view class="table-cell">{{item.salesperson}}</view>
 							<view class="table-cell">{{item.dispatched}}</view>
 							<view class="table-cell">{{item.arrived}}</view>

@@ -1,6 +1,6 @@
 // pages/newGuestCapital/messageNotification/messageNotification.js
 const axios = require('../../../utils/request.js').default;
-const api = require('../../../config/api.js');
+const api = require('../../../config/api.js'); 
 Page({
 
   /**

@@ -1078,15 +1078,15 @@ page {
 }
 
 .cell-date {
-	font-size: 12rpx;
+	font-size: 10rpx;
 }
 
 .cell-name {
-	font-size: 14rpx;
+	font-size: 10rpx;
 	flex: 1;
 	text-align: center;
 	margin: 0 10rpx;
-	padding: 0 10rpx;
+	padding: 0 5rpx;
 	border-left: 2rpx solid rgba(255, 255, 255, 0.8);
 	border-right: 2rpx solid rgba(255, 255, 255, 0.8);
 	white-space: nowrap;

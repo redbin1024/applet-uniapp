@@ -285,3 +285,27 @@
 	background: #3F6FFF;
 	border-radius: 4rpx;
 }
+
+.highSeasBtn{
+	display: flex;
+	justify-content: space-between;
+	width: 100%;
+}
+.highSeas{
+	background: #ffffff;
+	padding: 30rpx 40rpx;
+	border-radius: 32rpx;
+	display: flex;
+	align-items: center;
+	justify-content: space-around;
+	width: 37%;
+}
+.highTitle{
+	color: #414D55;
+	font-size: 32rpx;
+	font-weight: bold;
+}
+.highTitle1{
+	color: #696D6E;
+	font-size: 24rpx;
+}

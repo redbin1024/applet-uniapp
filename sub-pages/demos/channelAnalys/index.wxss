@@ -285,10 +285,11 @@
 }
  
 .table-cell {
-  flex: 1; /* 使单元格等宽 */
+  width: 14%;
   text-align: center; /* 文本居中 */
 	border-right: 1px solid #DCDEDF; /* 添加列分隔线 */
 	padding: 20rpx 0;
+	word-wrap: break-word; /* 或者使用 overflow-wrap: break-word; */
 }
 .table-cell:last-child {
   border-right: none; /* 移除最后一个单元格的右边框 */

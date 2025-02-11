@@ -117,8 +117,8 @@ Page({
      this.getnewLeadStats()
      this.tagGroup()
      this.getuserPage()
-     this.getList()
-     this.getmyStats()
+    //  this.getList()
+    //  this.getmyStats()
   },
 
   /**
@@ -132,7 +132,11 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-
+    this.setData({
+      pageNum:1
+    })
+    this.getList()
+    this.getmyStats()
   },
 
   /**
@@ -424,7 +428,6 @@ data.timeCycle=left.data.timeCycle
      types:types,
      toLoad:false
          })
-         console.log(this.data.myPageList);
        }else{
          wx.showToast({
            title:  res.data.msg,
@@ -487,4 +490,36 @@ getmyStats(){//我的客户统计
         url: '/pages/newGuestCapital/clientDetails/clientDetails?customerId='+customerId,
       })
     },
+    mkList(){//毛客列表
+      wx.navigateTo({
+        url: '/pages/newGuestCapital/mkList/mkList?newMonth='+this.data.newMonth+'&year='+this.data.year,
+      })
+   },
+   effective(){//有效
+    wx.navigateTo({
+      url: '/pages/newGuestCapital/effective/effective?newMonth='+this.data.newMonth+'&year='+this.data.year,
+    })
+      },
+      reachtheStore(){//到店
+        wx.navigateTo({
+          url: '/pages/newGuestCapital/ddList/ddList?newMonth='+this.data.newMonth+'&year='+this.data.year,
+        })
+      },
+      transaction(){//成交
+        wx.navigateTo({
+           url: '/pages/newGuestCapital/transaction/transaction?newMonth='+this.data.newMonth+'&year='+this.data.year,
+        })
+            },
+            highSeas(){
+              //客户公海
+              wx.navigateTo({
+                url: '/pages/clientList/list/list',
+              })
+            },
+            highSeas1(){
+              //订单查看
+              wx.navigateTo({
+                url: '/pages/newGuestCapital/signContract/signContract',
+              })
+            }
 })

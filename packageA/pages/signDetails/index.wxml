@@ -10,7 +10,7 @@
 				姓名
 			</view>
 			<view class="list_2">
-				小李子
+				{{contractDetail.customerName}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -19,7 +19,7 @@
 				宝妈生日
 			</view>
 			<view class="list_2">
-				1994-02-10
+				{{contractDetail.momBirthday}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -28,7 +28,7 @@
 				联系方式
 			</view>
 			<view class="list_2">
-				13233217684
+				{{contractDetail.tel}}
 			</view>
 		</view>
 	</view>
@@ -42,7 +42,7 @@
 				线索来源
 			</view>
 			<view class="list_2">
-				小李子
+				{{contractDetail.source}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -51,7 +51,7 @@
 				是否到店
 			</view>
 			<view class="list_2">
-				1994-02-10
+				{{contractDetail.isArrivedAtStore?'是':'否'}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -60,7 +60,7 @@
 				已购套餐
 			</view>
 			<view class="list_2">
-				13233217684
+				{{contractDetail.packageName}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -69,7 +69,7 @@
 				套餐价格
 			</view>
 			<view class="list_2">
-				小李子
+				{{contractDetail.mealPrice}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -78,7 +78,7 @@
 				收款方式
 			</view>
 			<view class="list_2">
-				1994-02-10
+				<!-- {{contractDetail.}} -->
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -87,7 +87,7 @@
 				实收
 			</view>
 			<view class="list_2">
-				13233217684
+				{{contractDetail.paymentAmount}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -96,7 +96,7 @@
 				未收
 			</view>
 			<view class="list_2">
-				13233217684
+				{{contractDetail.unpaidAmount}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -105,7 +105,7 @@
 				其他收费
 			</view>
 			<view class="list_2">
-				13233217684
+				{{contractDetail.otherAmount}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -114,7 +114,7 @@
 				入住房号
 			</view>
 			<view class="list_2">
-				13233217684
+				{{contractDetail.roomNumber}}
 			</view>
 		</view>
 	</view>
@@ -128,7 +128,7 @@
 				服务开始时间
 			</view>
 			<view class="list_2">
-				小李子
+				{{contractDetail.serviceStartDate}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -137,7 +137,7 @@
 				服务结束时间
 			</view>
 			<view class="list_2">
-				1994-02-10
+				{{contractDetail.serviceEndDate}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -146,7 +146,7 @@
 				签约时间
 			</view>
 			<view class="list_2">
-				13233217684
+				{{contractDetail.contractSignDate}}
 			</view>
 		</view>
 	</view>
@@ -154,6 +154,11 @@
 		<view class="title">
 			签约备注
 		</view>
-		<textarea value="" maxlength="1000" placeholder="这是一条签约备注" style="padding:24rpx 24rpx;background: #EEF1F6;border-radius: 20rpx;width: 94%;"/>
+		<textarea value="{{contractDetail.contractNotes}}" maxlength="1000" placeholder="这是一条签约备注" style="padding:24rpx 24rpx;background: #EEF1F6;border-radius: 20rpx;width: 94%;"/>
 	</view>
+	<view class="blank">
+	</view>
+</view>
+<view class="btn" bindtap="cancel" data-id="{{contractDetail.id}}" wx:if="{{showBtn}}">
+	取消订单
 </view>

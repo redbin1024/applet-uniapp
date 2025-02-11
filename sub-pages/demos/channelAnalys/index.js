@@ -97,21 +97,13 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    this.getDateSixMonthsBefore()
+    this.getCustomerSourceList()//线索来源tab
     this.echartsComponnets5 = this.selectComponent('#mychart-dom-bars6');
     this.echartsComponnets1 = this.selectComponent('#mychart-dom-bars2');
     this.echartsComponnets2 = this.selectComponent('#mychart-dom-bars3');
     this.echartsComponnets3 = this.selectComponent('#mychart-dom-bars4');
     this.echartsComponnets7 = this.selectComponent('#mychart-dom-bars7');
-    this.getcustomerStatsIncome()
-    // this.getStoreDay()
-    this.getCustomerSourceList()//线索来源tab
-    this.getcustomerStatsLead()//线索数据
-    this.getTagGroup()//标签分类
-    this.getCustomerStatsInterest()//意向占比
-    this.getSourceDar()
-    this.getCustomerStatsPackage()
-    this.getCustomerSalesTable()
+
   },
 
   /**
@@ -516,7 +508,6 @@ getOptions() {
   tab(e){
     let index=e.currentTarget.dataset.index
     let source=e.currentTarget.dataset.item
-    console.log(source);
     this.setData({
       tabIndex:index,
       source:source,
@@ -601,8 +592,18 @@ getOptions() {
       if(res.data.code==200){
         let data=res.data.data
             left.setData({
-              tabList:data
+              tabList:data,
+              source:data[0]
             })
+            console.log(data[0]);
+            left.getDateSixMonthsBefore()
+            left.getcustomerStatsIncome()
+            left.getcustomerStatsLead()//线索数据
+            left.getTagGroup()//标签分类
+            left.getCustomerStatsInterest()//意向占比
+            left.getSourceDar()
+            left.getCustomerStatsPackage()
+            left.getCustomerSalesTable()
           }else{
             wx.showToast({
               title:  res.data.msg,
@@ -952,14 +953,32 @@ getCustomerSalesTable(){
  let left=this
  let data={
  }
- if (left.data.date1&&left.data.date2) {
-   data.startDate=left.data.date1,
-   data.endDate=left.data.date2,
-   data.queryPeriod=5
- }else{
-   data.queryPeriod=0
- }
- axios.get(api.getCustomerSalesTable,data).then(res => {
+ if(left.data.date1&&left.data.date2){
+  data.queryPeriod=5
+  data.startDate=left.data.date1
+  data.endDate=left.data.date2
+}else{
+if(left.data.month==-1){
+  data.queryPeriod=0
+}
+if(left.data.month==-2){
+  data.queryPeriod=1
+}
+if(left.data.month!=-2&&left.data.month!=-1&&left.data.month!=-3){
+  data.queryPeriod=1
+  if(left.data.month==1){
+    data.month=12
+    data.year=left.data.year-1
+  }else{
+    data.month=left.data.month-1
+    data.year=left.data.year
+  }
+}
+}
+  if(left.data.source){
+   data.source=left.data.source
+  }
+ axios.get(api.getCustomerSourceTable,data).then(res => {
    if(res.data.code==200){
      let data=res.data.data
         left.setData({
@@ -977,5 +996,25 @@ getCustomerSalesTable(){
 sel(){
  this.getCustomerSalesTable()
  this.getSourceDar()
-}
+},
+mkList(){//毛客列表
+         wx.navigateTo({
+           url: '/pages/newGuestCapital/mkList/mkList?newMonth='+this.data.month1+'&year='+this.data.year1+'&source='+this.data.source,
+         })
+      },
+      effective(){//有效
+    wx.navigateTo({
+      url: '/pages/newGuestCapital/effective/effective?newMonth='+this.data.month1+'&year='+this.data.year1+'&source='+this.data.source,
+    })
+      },
+      transaction(){//成交
+  wx.navigateTo({
+    url: '/pages/newGuestCapital/transaction/transaction?newMonth='+this.data.month1+'&year='+this.data.year1+'&source='+this.data.source,
+  })
+      },
+  reachtheStore(){
+    wx.navigateTo({
+      url: '/pages/newGuestCapital/ddList/ddList?newMonth='+this.data.month1+'&year='+this.data.year1+'&source='+this.data.source,
+    })
+  },
 })

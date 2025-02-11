@@ -1,8 +1,0 @@
-<view>
-	<view class="empty">
-		<image src="http://cdn.xiaodingdang1.com/2024/08/08/848221c2174543a68f2e141aa376eb34.png" mode="" class="popImage"/>
-		<view class="popupOnline">
-			即将上线，敬请期待
-		</view>
-	</view>
-</view>

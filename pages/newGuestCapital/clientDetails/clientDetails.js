@@ -89,5 +89,50 @@ this.getCustomerDetail(options.customerId)
     wx.navigateTo({
       url: '/pages/salesSection/editCustom/index?id='+this.data.customerDetail.customerId,
     })
-  }
+  },
+  delete(){
+    let left=this
+    wx.showModal({
+      title: '提示',
+      content: '确定删除这个客户吗？',
+      success: function (res) {
+        if (res.confirm) {
+          // 用户点击确定后的逻辑处理
+          left.getCustomerDelete(left.data.customerDetail.customerId)
+        } else if (res.cancel) {
+          console.log('用户点击取消');
+          // 用户点击取消后的逻辑处理
+        }
+      },
+      fail: function (err) {
+        console.error('弹窗失败', err);
+        // 弹窗失败的错误处理
+      }
+    });
+    
+  },
+  getCustomerDelete(customerId){
+    let left=this
+    let data={
+      customerId:customerId
+    }
+    axios.get(api.customerTrackDelete,data).then(res => {
+      if(res.data.code==200){
+        wx.showToast({
+          title:  '删除成功',
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+        wx.navigateBack({
+          delta: 1  // 返回的页面数，如果 delta 大于现有页面数，则返回到首页。
+        });
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
 })
