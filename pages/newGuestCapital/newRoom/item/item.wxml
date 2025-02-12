@@ -1,7 +1,7 @@
 <!-- <scroll-view style="height:{{swiperHeight}}px" scroll-y>
 	
 </scroll-view> -->
-<view class="day-box" style="height:{{swiperHeight}}px">
+<view class="day-box" style="height:{{swiperHeight}}px;overflow-y: auto;">
 	<view class="rooms">
 		<view class="room" wx:for="{{item.data}}" wx:key="sss">
 			<view class="roomList3_1" wx:if="{{item.status==0}}">

@@ -1187,3 +1187,6 @@ page {
 	height: 0;
 	color: transparent;
 }
+.roomBlick{
+	height: 100rpx;
+}

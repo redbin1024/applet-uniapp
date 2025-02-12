@@ -246,6 +246,7 @@
 					swiperDuration="{{swiperDuration}}" list="{{list}}" current="{{current}}" total="{{total}}"
 					bindchange="swiperChange">
 				</swiper-limited-load>
+				<view class="roomBlick"></view>
 			</view>
     </view>
   </view>
