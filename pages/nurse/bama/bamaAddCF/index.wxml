@@ -1,0 +1,161 @@
+<view class="main">
+
+	<view class="content">
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				宝妈姓名
+			</view>
+			<view class="list_2">
+				<input type="text" placeholder="请输入体温"/>
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				*记录时间
+			</view>
+			<view class="list_2">
+				<input type="text" placeholder="请输入体重"/>
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				入住房号
+			</view>
+			<view class="list_2">
+				<input type="text" placeholder="请输入收缩压"/>
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				分娩天数(天)
+			</view>
+			<view class="list_2">
+				<input type="text" placeholder="请输入舒张压"/>
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				生产方式
+			</view>
+			<view class="list_2">
+				<input type="text" placeholder="请输入生产方式"/>
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				乳房状况
+			</view>
+			<view class="list_2">
+				<input type="text" placeholder="请输入乳房状况"/>
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				入住体重
+			</view>
+			<view class="list_2">
+				<input type="text" placeholder="请输入入住体重"/>
+			</view>
+		</view>
+		<view class="fgx"></view>
+    <view class="list">
+			<view class="list_1">
+				睡眠情况
+			</view>
+			<view class="list_2">
+				<radio-group bindchange="checkboxChange" class="checkboxGroup">
+          <label class="weui-cell weui-check__label" id="weui-cell" wx:for="{{items}}" wx:key="{{item.value}}">
+            <view class="weui-cell__hd">
+              <radio  value="{{item.value}}" checked="{{item.checked}}"/>
+            </view>
+            <view class="weui-cell__bd">{{item.name}}</view>
+          </label>
+        </radio-group>
+			</view>
+		</view>
+		<view class="fgx"></view>
+    <view class="list">
+			<view class="list_1">
+				饮食情况
+			</view>
+			<view class="list_2">
+				<radio-group bindchange="checkboxChange" class="checkboxGroup">
+          <label class="weui-cell weui-check__label" id="weui-cell" wx:for="{{items1}}" wx:key="{{item.value}}">
+            <view class="weui-cell__hd">
+              <radio  value="{{item.value}}" checked="{{item.checked}}"/>
+            </view>
+            <view class="weui-cell__bd">{{item.name}}</view>
+          </label>
+        </radio-group>
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				食欲
+			</view>
+			<view class="list_2">
+				<radio-group bindchange="checkboxChange" class="checkboxGroup">
+          <label class="weui-cell weui-check__label" id="weui-cell" wx:for="{{items1}}" wx:key="{{item.value}}">
+            <view class="weui-cell__hd">
+              <radio  value="{{item.value}}" checked="{{item.checked}}"/>
+            </view>
+            <view class="weui-cell__bd">{{item.name}}</view>
+          </label>
+        </radio-group>
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				消化系统(排便)
+			</view>
+			<view class="list_2">
+				<input type="text" placeholder="请输入性状"/>
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				体感状况(冷热)
+			</view>
+			<view class="list_2">
+				<input type="text" placeholder="请输入冷热"/>
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				腰骶情况(痛症)
+			</view>
+			<view class="list_2">
+				<input type="text" placeholder="请输入痛症"/>
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="title">
+			备注信息
+		</view>
+		<textarea value="请输入备注信息" class="textarea"/>
+		<view class="title">
+			添加照片
+		</view>
+    <view class="chooseImg">
+			 <image src="http://cdn.xiaodingdang1.com/2025/02/13/b13771880a464b9bb8737fbd96e18076.png" mode="" class="chooseImg1"/>
+		</view>
+	</view>
+</view>
+<view style="height: 150rpx;">
+</view>
+<view class="btns">
+	<view class="btns1" bindtap="add">
+		提交
+	</view>
+</view>

@@ -1,0 +1,37 @@
+<view class="main">
+	<view class="list" wx:for="{{[1,2,3,4,5]}}" wx:key="index">
+		<view class="title">
+			操作人员：张三
+		</view>
+		<view class="fgx"></view>
+		<view class="list_1">
+			<view>
+				<text class="list_2"> 宝妈名称：</text><text class="list_3">宝妈A</text>
+			</view>
+			<view>
+				<text class="list_2">入住时间：</text><text class="list_3">2025-02-08</text>
+			</view>
+		</view>
+		<view class="list_1">
+			<view>
+				<text class="list_2"> 创建时间：</text><text class="list_3">2025-1-9 18:40:50</text>
+			</view>
+		</view>
+		<view class="btn">
+			<view class="delete" id="update">
+				删除
+			</view>
+			<view class="delete" id="update1">
+				编辑
+			</view>
+		</view>
+	</view>
+</view>
+<view style="height: 150rpx;">
+	
+</view>
+<view class="btns">
+	<view class="btns1" bindtap="add">
+		新增
+	</view>
+</view>

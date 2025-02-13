@@ -1,0 +1,392 @@
+<view class="main">
+	<view class="content">
+		<view class="title">
+			基础信息
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				宝妈姓名
+			</view>
+			<view class="list_2">
+				宝妈A
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				宝妈年龄
+			</view>
+			<view class="list_2">
+				宝妈A
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				入住房间
+			</view>
+			<view class="list_2">
+				宝妈A
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				生产方式
+			</view>
+			<view class="list_2">
+				宝妈A
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				生产日期
+			</view>
+			<view class="list_2">
+				宝妈A
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				入住日期
+			</view>
+			<view class="list_2">
+				宝妈A
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				生产医院
+			</view>
+			<view class="list_2">
+				宝妈A
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				胎次
+			</view>
+			<view class="list_2">
+				宝妈A
+			</view>
+		</view>
+	</view>
+
+	<view class="content">
+		<view class="title">
+			评估表
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				入住体温
+			</view>
+			<view class="list_2">
+				<input type="text" placeholder="请输入体温"/>
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				入住体重
+			</view>
+			<view class="list_2">
+				<input type="text" placeholder="请输入体重"/>
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				收缩压
+			</view>
+			<view class="list_2">
+				<input type="text" placeholder="请输入收缩压"/>
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				舒张压
+			</view>
+			<view class="list_2">
+				<input type="text" placeholder="请输入舒张压"/>
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				血糖
+			</view>
+			<view class="list_2">
+				<input type="text" placeholder="请输入血糖"/>
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				血压
+			</view>
+			<view class="list_2">
+				<input type="text" placeholder="请输入血压"/>
+			</view>
+		</view>
+		<view class="fgx"></view>
+    <view class="list">
+			<view class="list_1">
+				睡眠情况
+			</view>
+			<view class="list_2">
+				<radio-group bindchange="checkboxChange" class="checkboxGroup">
+          <label class="weui-cell weui-check__label" id="weui-cell" wx:for="{{items}}" wx:key="{{item.value}}">
+            <view class="weui-cell__hd">
+              <radio  value="{{item.value}}" checked="{{item.checked}}"/>
+            </view>
+            <view class="weui-cell__bd">{{item.name}}</view>
+          </label>
+        </radio-group>
+			</view>
+		</view>
+		<view class="fgx"></view>
+    <view class="list">
+			<view class="list_1">
+				饮食情况
+			</view>
+			<view class="list_2">
+				<radio-group bindchange="checkboxChange" class="checkboxGroup">
+          <label class="weui-cell weui-check__label" id="weui-cell" wx:for="{{items1}}" wx:key="{{item.value}}">
+            <view class="weui-cell__hd">
+              <radio  value="{{item.value}}" checked="{{item.checked}}"/>
+            </view>
+            <view class="weui-cell__bd">{{item.name}}</view>
+          </label>
+        </radio-group>
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				食欲
+			</view>
+			<view class="list_2">
+				<radio-group bindchange="checkboxChange" class="checkboxGroup">
+          <label class="weui-cell weui-check__label" id="weui-cell" wx:for="{{items1}}" wx:key="{{item.value}}">
+            <view class="weui-cell__hd">
+              <radio  value="{{item.value}}" checked="{{item.checked}}"/>
+            </view>
+            <view class="weui-cell__bd">{{item.name}}</view>
+          </label>
+        </radio-group>
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				乳房
+			</view>
+			<view class="list_2">
+				<checkbox-group bindchange="checkboxChange" class="checkboxGroup">
+          <label class="weui-cell weui-check__label" id="weui-cell" wx:for="{{items1}}" wx:key="{{item.value}}">
+            <view class="weui-cell__hd">
+              <checkbox  value="{{item.value}}" checked="{{item.checked}}"/>
+            </view>
+            <view class="weui-cell__bd">{{item.name}}</view>
+          </label>
+        </checkbox-group>
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				乳汁
+			</view>
+			<view class="list_2">
+				<radio-group bindchange="checkboxChange" class="checkboxGroup">
+          <label class="weui-cell weui-check__label" id="weui-cell" wx:for="{{items1}}" wx:key="{{item.value}}">
+            <view class="weui-cell__hd">
+              <radio  value="{{item.value}}" checked="{{item.checked}}"/>
+            </view>
+            <view class="weui-cell__bd">{{item.name}}</view>
+          </label>
+        </radio-group>
+			</view>
+		</view>
+		<view class="fgx"></view>
+    <view class="list">
+			<view class="list_1">
+				乳头
+			</view>
+			<view class="list_2">
+				<checkbox-group bindchange="checkboxChange" class="checkboxGroup">
+          <label class="weui-cell weui-check__label" wx:for="{{items}}" wx:key="{{item.value}}">
+            <view class="weui-cell__hd">
+              <checkbox value="{{item.value}}" checked="{{item.checked}}"/>
+            </view>
+            <view class="weui-cell__bd">{{item.name}}</view>
+          </label>
+        </checkbox-group>
+			</view>
+		</view>
+		<view class="fgx"></view>
+    <view class="list">
+			<view class="list_1">
+				情绪情况
+			</view>
+			<view class="list_2">
+				<radio-group bindchange="checkboxChange" class="checkboxGroup">
+          <label class="weui-cell weui-check__label" wx:for="{{items}}" wx:key="{{item.value}}">
+            <view class="weui-cell__hd">
+              <radio value="{{item.value}}" checked="{{item.checked}}"/>
+            </view>
+            <view class="weui-cell__bd">{{item.name}}</view>
+          </label>
+        </radio-group>
+			</view>
+		</view>
+		<view class="fgx"></view>
+    <view class="list">
+			<view class="list_1">
+				工体
+			</view>
+			<view class="list_2">
+				<radio-group bindchange="checkboxChange" class="checkboxGroup">
+          <label class="weui-cell weui-check__label" wx:for="{{items}}" wx:key="{{item.value}}">
+            <view class="weui-cell__hd">
+              <radio value="{{item.value}}" checked="{{item.checked}}"/>
+            </view>
+            <view class="weui-cell__bd">{{item.name}}</view>
+          </label>
+        </radio-group>
+			</view>
+		</view>
+		<view class="fgx"></view>
+    <view class="list">
+			<view class="list_1">
+				恶露
+			</view>
+			<view class="list_2">
+				<radio-group bindchange="checkboxChange" class="checkboxGroup">
+          <label class="weui-cell weui-check__label" wx:for="{{items}}" wx:key="{{item.value}}">
+            <view class="weui-cell__hd">
+              <radio value="{{item.value}}" checked="{{item.checked}}"/>
+            </view>
+            <view class="weui-cell__bd">{{item.name}}</view>
+          </label>
+        </radio-group>
+			</view>
+		</view>
+		<view class="fgx"></view>
+    <view class="list">
+			<view class="list_1">
+				颜色
+			</view>
+			<view class="list_2">
+				<radio-group bindchange="checkboxChange" class="checkboxGroup">
+          <label class="weui-cell weui-check__label" wx:for="{{items}}" wx:key="{{item.value}}">
+            <view class="weui-cell__hd">
+              <radio value="{{item.value}}" checked="{{item.checked}}"/>
+            </view>
+            <view class="weui-cell__bd">{{item.name}}</view>
+          </label>
+        </radio-group>
+			</view>
+		</view>
+		<view class="fgx"></view>
+    <view class="list">
+			<view class="list_1">
+				腹直肌分离
+			</view>
+			<view class="list_2">
+				<radio-group bindchange="checkboxChange" class="checkboxGroup">
+          <label class="weui-cell weui-check__label" wx:for="{{items}}" wx:key="{{item.value}}">
+            <view class="weui-cell__hd">
+              <radio value="{{item.value}}" checked="{{item.checked}}"/>
+            </view>
+            <view class="weui-cell__bd">{{item.name}}</view>
+          </label>
+        </radio-group>
+			</view>
+		</view>
+		<view class="fgx"></view>
+    <view class="list">
+			<view class="list_1">
+				伤口(顺/剖)
+			</view>
+			<view class="list_2">
+				<checkbox-group bindchange="checkboxChange" class="checkboxGroup">
+          <label class="weui-cell weui-check__label" wx:for="{{items}}" wx:key="{{item.value}}">
+            <view class="weui-cell__hd">
+              <checkbox value="{{item.value}}" checked="{{item.checked}}"/>
+            </view>
+            <view class="weui-cell__bd">{{item.name}}</view>
+          </label>
+        </checkbox-group>
+			</view>
+		</view>
+		<view class="fgx"></view>
+    <view class="list">
+			<view class="list_1">
+				痔疮
+			</view>
+			<view class="list_2">
+				<radio-group bindchange="checkboxChange" class="checkboxGroup">
+          <label class="weui-cell weui-check__label" wx:for="{{items}}" wx:key="{{item.value}}">
+            <view class="weui-cell__hd">
+              <radio value="{{item.value}}" checked="{{item.checked}}"/>
+            </view>
+            <view class="weui-cell__bd">{{item.name}}</view>
+          </label>
+        </radio-group>
+			</view>
+		</view>
+		<view class="fgx"></view>
+    <view class="list">
+			<view class="list_1">
+				下肢水肿
+			</view>
+			<view class="list_2">
+				<radio-group bindchange="checkboxChange" class="checkboxGroup">
+          <label class="weui-cell weui-check__label" wx:for="{{items}}" wx:key="{{item.value}}">
+            <view class="weui-cell__hd">
+              <radio value="{{item.value}}" checked="{{item.checked}}"/>
+            </view>
+            <view class="weui-cell__bd">{{item.name}}</view>
+          </label>
+        </radio-group>
+			</view>
+		</view>
+
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				用药
+			</view>
+			<view class="list_2">
+				<input type="text" placeholder="请输入药名"/>
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="title">
+			备注信息
+		</view>
+		<textarea value="请输入备注信息" class="textarea"/>
+		<view class="title">
+			添加照片
+		</view>
+    <view class="chooseImg">
+			 <image src="http://cdn.xiaodingdang1.com/2025/02/13/b13771880a464b9bb8737fbd96e18076.png" mode="" class="chooseImg1"/>
+		</view>
+	</view>
+</view>
+<view style="height: 150rpx;">
+	
+</view>
+<view class="btns">
+	<view class="btns1" bindtap="add">
+		提交
+	</view>
+</view>

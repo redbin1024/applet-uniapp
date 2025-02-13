@@ -1,0 +1,119 @@
+// pages/nurse/formConfiguration/index.js
+Page({
+
+  /**
+   * 页面的初始数据
+   */
+  data: {
+    items: [
+      {value: 'USA', name: '美国美国美国'},
+      {value: 'CHN', name: '中国美国', checked: 'true'},
+      {value: 'BRA', name: '巴西美国'},
+    ],
+    tabIndexs:0,
+    tabs: ['宝宝护理', '宝妈护理'],
+    tabIndex: 0,
+    tabList:[
+      {
+        name:"宝宝护理"
+      },
+      {
+        name:"宝宝护理1"
+      },
+      {
+        name:"宝宝护理2"
+      },
+      {
+        name:"宝宝护理3"
+      },
+      {
+        name:"宝宝护理4"
+      },
+      {
+        name:"宝宝护理5"
+      },
+      {
+        name:"宝宝护理6"
+      },
+      {
+        name:"宝宝护理6"
+      },
+      {
+        name:"宝宝护理6"
+      },
+      {
+        name:"宝宝护理6"
+      }
+    ]
+  },
+
+  /**
+   * 生命周期函数--监听页面加载
+   */
+  onLoad(options) {
+
+  },
+
+  /**
+   * 生命周期函数--监听页面初次渲染完成
+   */
+  onReady() {
+
+  },
+
+  /**
+   * 生命周期函数--监听页面显示
+   */
+  onShow() {
+
+  },
+
+  /**
+   * 生命周期函数--监听页面隐藏
+   */
+  onHide() {
+
+  },
+
+  /**
+   * 生命周期函数--监听页面卸载
+   */
+  onUnload() {
+
+  },
+
+  /**
+   * 页面相关事件处理函数--监听用户下拉动作
+   */
+  onPullDownRefresh() {
+
+  },
+
+  /**
+   * 页面上拉触底事件的处理函数
+   */
+  onReachBottom() {
+
+  },
+
+  /**
+   * 用户点击右上角分享
+   */
+  onShareAppMessage() {
+
+  },
+   // 处理点击tab
+   onTabClick(e) {
+    let id = e.currentTarget.id;
+    this.setData({
+      tabIndex: id,
+    })
+  },
+     // 处理点击tab
+     tab(e){
+      let index=e.currentTarget.dataset.index
+      this.setData({
+        tabIndexs:index,
+      })
+    }
+})

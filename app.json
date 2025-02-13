@@ -215,7 +215,16 @@
     "packageA/pages/salesSection/index",
     "pages/install/index",
     "pages/newGuestCapital/newRoom/fullScreen/index",
-    "packageA/pages/signDetails/index"
+    "packageA/pages/signDetails/index",
+    "pages/nurse/index/index",
+    "pages/nurse/baby/babyList/index",
+    "pages/nurse/baby/babyAdd/index",
+    "pages/nurse/baby/babyMessage/index",
+    "pages/nurse/bama/bamaList/index",
+    "pages/nurse/bama/bamaAdd/index",
+    "pages/nurse/bama/bamaRecord/index",
+    "pages/nurse/bama/bamaAddCF/index",
+    "pages/nurse/formConfiguration/index"
   ],
   "subPackages": [
     {
@@ -300,6 +309,9 @@
     "van-grid-item": "@vant/weapp/grid-item/index",
     "van-steps": "@vant/weapp/steps/index",
     "van-picker": "@vant/weapp/picker/index",
-    "van-progress": "@vant/weapp/progress/index"
+    "van-progress": "@vant/weapp/progress/index",
+    "van-checkbox": "@vant/weapp/checkbox/index",
+    "van-checkbox-group": "@vant/weapp/checkbox-group/index",
+    "van-switch": "@vant/weapp/switch/index"
   }
 }

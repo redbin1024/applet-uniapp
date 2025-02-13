@@ -1,0 +1,83 @@
+.main{
+background: #F4F6FA;
+}
+.head{
+	padding: 110rpx 0 30rpx 0;
+	text-align: center;
+	background: #2F6CF4;
+	position: fixed;
+	top: 0;
+	width: 100%;
+}
+.title{
+	font-size: 30rpx;
+	font-weight: bold;
+	color: #fff;
+	margin-bottom: 40rpx;
+}
+.inp{
+	background: #fff;
+	width: 92%;
+	border-radius: 60rpx;
+	display: flex;
+	align-items: center;
+	margin: 0 auto;
+}
+.icon{
+	width: 10%;
+}
+.inp input{
+	text-align: left;
+	width: 90%;
+	padding: 14rpx 0;
+	color: #979797;
+}
+
+.container {
+	margin-top: 300rpx;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 每行三个等宽列 */
+	gap: 10px; /* 行与列之间的间隔 */
+	padding: 24rpx 24rpx;
+}
+.list-item{
+	border: 1rpx solid #D2D2D0;
+	border-radius: 6rpx;
+}
+.list-mark{
+	background: #6BC77A;
+	color: #fff;
+	width: 100%;
+	text-align: center;
+	padding: 8rpx 0;
+	font-size: 32rpx;
+}
+.list-name{
+	color: #333333;
+	font-size: 24rpx;
+	font-weight: bold;
+}
+.list-matter{
+	padding: 18rpx 12rpx;
+}
+.list-icon{
+	margin: 18rpx 0;
+	display: flex;
+	align-items: center;
+}
+.list-date{
+	color: #979797;
+	font-size: 20rpx;
+	text-align: center;
+}
+
+
+.bed{
+	width: 40%;
+	height: 150rpx;
+	background: red;
+	border-top-left-radius: 200rpx;
+	border-top-right-radius: 200rpx;
+	text-align: center;
+	padding-top:80rpx;
+}
