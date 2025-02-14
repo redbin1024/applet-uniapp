@@ -1,0 +1,269 @@
+<view class="main">
+	<view class="content">
+		<view class="title">
+			基础信息
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				宝妈姓名
+			</view>
+			<view class="list_2">
+				宝妈A
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				宝宝姓名
+			</view>
+			<view class="list_2">
+				宝妈A
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				宝宝性别
+			</view>
+			<view class="list_2">
+				宝妈A
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				入住房间
+			</view>
+			<view class="list_2">
+				宝妈A
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				出身体重
+			</view>
+			<view class="list_2">
+				宝妈A
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				出身身高
+			</view>
+			<view class="list_2">
+				宝妈A
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				出身日期
+			</view>
+			<view class="list_2">
+				宝妈A
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				入住日期
+			</view>
+			<view class="list_2">
+				宝妈A
+			</view>
+		</view>
+	</view>
+
+	<view class="content">
+		<view class="title">
+			评估表
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				入住体温
+			</view>
+			<view class="list_2">
+			111
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				入住体重
+			</view>
+			<view class="list_2">
+			222
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				入住身高
+			</view>
+			<view class="list_2">
+				333
+			</view>
+		</view>
+		<view class="fgx"></view>
+    <view class="list">
+			<view class="list_1">
+				头部
+			</view>
+			<view class="list_2">
+         444
+			</view>
+		</view>
+		<view class="fgx"></view>
+    <view class="list">
+			<view class="list_1">
+				前囟门
+			</view>
+			<view class="list_2">
+				前囟门
+			</view>
+		</view>
+		<view class="fgx"></view>
+    <view class="list">
+			<view class="list_1">
+				眼部
+			</view>
+			<view class="list_2">
+				眼部
+			</view>
+		</view>
+		<view class="fgx"></view>
+    <view class="list">
+			<view class="list_1">
+				鼻部
+			</view>
+			<view class="list_2">
+				鼻部
+			</view>
+		</view>
+		<view class="fgx"></view>
+    <view class="list">
+			<view class="list_1">
+				口腔
+			</view>
+			<view class="list_2">
+				口腔
+			</view>
+		</view>
+		<view class="fgx"></view>
+    <view class="list">
+			<view class="list_1">
+				面部
+			</view>
+			<view class="list_2">
+				面部
+			</view>
+		</view>
+		<view class="fgx"></view>
+    <view class="list">
+			<view class="list_1">
+				颈部
+			</view>
+			<view class="list_2">
+				颈部
+			</view>
+		</view>
+		<view class="fgx"></view>
+    <view class="list">
+			<view class="list_1">
+				腹部
+			</view>
+			<view class="list_2">
+				腹部
+			</view>
+		</view>
+		<view class="fgx"></view>
+    <view class="list">
+			<view class="list_1">
+				脐部
+			</view>
+			<view class="list_2">
+				脐部
+			</view>
+		</view>
+		<view class="fgx"></view>
+    <view class="list">
+			<view class="list_1">
+				生殖器
+			</view>
+			<view class="list_2">
+				生殖器
+			</view>
+		</view>
+		<view class="fgx"></view>
+    <view class="list">
+			<view class="list_1">
+				四肢
+			</view>
+			<view class="list_2">
+				四肢
+			</view>
+		</view>
+		<view class="fgx"></view>
+    <view class="list">
+			<view class="list_1">
+				肌张力
+			</view>
+			<view class="list_2">
+				肌张力
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				黄疸值mg/dl
+			</view>
+			<view class="list_2">
+				黄疸值mg/dl
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				红疹部位
+			</view>
+			<view class="list_2">
+				红疹部位
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				血管瘤部位
+			</view>
+			<view class="list_2">
+				血管瘤部位
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				蒙古斑部位
+			</view>
+			<view class="list_2">
+				蒙古斑部位
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="title">
+			备注信息
+		</view>
+		<textarea value="备注信息" class="textarea" disabled="true"/>
+		<view class="title">
+			照片
+		</view>
+		<view  class="chooseImg2">
+    <view class="chooseImg" wx:for="{{[1,2,3,4,5]}}" wx:key="index">
+			 <image src="http://cdn.xiaodingdang1.com/2025/02/14/a4d9304dd32c476e9cc26435bbf81543.png" mode="" class="chooseImg1"/>
+		</view>
+	</view>
+	</view>
+</view>

@@ -72,12 +72,4 @@ background: #F4F6FA;
 }
 
 
-.bed{
-	width: 40%;
-	height: 150rpx;
-	background: red;
-	border-top-left-radius: 200rpx;
-	border-top-right-radius: 200rpx;
-	text-align: center;
-	padding-top:80rpx;
-}
+
