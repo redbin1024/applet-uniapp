@@ -1,0 +1,252 @@
+<view class="main">
+	<view class="content">
+		<view class="list">
+			<view class="list_1">
+			<text style="color: #FF0000;">*</text>宝宝姓名
+			</view>
+			<view class="list_2">
+				<picker bindchange="bindPickerChange3" mode="selector" mode:value="{{indexSel}}" range="{{nameList}}" range-key="name">
+					<view class="picker">
+					 <view class="pickerTitle">
+						 {{babyname}}
+					 </view>
+					 <image
+					 src="http://cdn.xiaodingdang1.com/2025/02/14/efeadb3b0f6f49abb8b3473bcf0fe8eb.png" style="width: 30rpx;height: 30rpx;">
+					</image>
+					</view>
+					</picker>
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				<text style="color: #FF0000;">*</text>记录时间
+			</view>
+			<view class="list_2">
+				<picker bindchange="bindPickerChange3" mode="selector" mode:value="{{indexSel}}" range="{{nameList}}" range-key="name">
+					<view class="picker">
+					 <view class="pickerTitle">
+						 {{babyname}}
+					 </view>
+					 <image
+					 src="http://cdn.xiaodingdang1.com/2025/02/14/efeadb3b0f6f49abb8b3473bcf0fe8eb.png" style="width: 30rpx;height: 30rpx;">
+					</image>
+					</view>
+					</picker>
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				母婴同房送去时问
+			</view>
+			<view class="list_2">
+				<picker bindchange="bindPickerChange3" mode="selector" mode:value="{{indexSel}}" range="{{nameList}}" range-key="name">
+					<view class="picker">
+					 <view class="pickerTitle">
+						 {{babyname}}
+					 </view>
+					 <image
+					 src="http://cdn.xiaodingdang1.com/2025/02/14/efeadb3b0f6f49abb8b3473bcf0fe8eb.png" style="width: 30rpx;height: 30rpx;">
+					</image>
+					</view>
+					</picker>
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				母婴同房接回时间
+			</view>
+			<view class="list_2">
+				<picker bindchange="bindPickerChange3" mode="selector" mode:value="{{indexSel}}" range="{{nameList}}" range-key="name">
+					<view class="picker">
+					 <view class="pickerTitle">
+						 {{babyname}}
+					 </view>
+					 <image
+					 src="http://cdn.xiaodingdang1.com/2025/02/14/efeadb3b0f6f49abb8b3473bcf0fe8eb.png" style="width: 30rpx;height: 30rpx;">
+					</image>
+					</view>
+					</picker>
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				宝宝体温(°C)
+			</view>
+			<view class="list_2">
+				<input type="text" placeholder="请输入体温"/>
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				宝宝身高(cm)
+			</view>
+			<view class="list_2">
+				<input type="text" placeholder="请输入身高"/>
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				宝宝体重(kg)
+			</view>
+			<view class="list_2">
+				<input type="text" placeholder="请输入体重"/>
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				宝宝头围(cm)
+			</view>
+			<view class="list_2">
+				<input type="text" placeholder="请输入头围"/>
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				宝宝胸围(cm)
+			</view>
+			<view class="list_2">
+				<input type="text" placeholder="请输入胸围"/>
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				宝宝黄疸(mg/dl)
+			</view>
+			<view class="list_2">
+				<input type="text" placeholder="请输入黄疸值"/>
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				宝宝心跳(次/分)
+			</view>
+			<view class="list_2">
+				<input type="text" placeholder="请输入心跳"/>
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				呼吸频率(次/分)
+			</view>
+			<view class="list_2">
+				<input type="text" placeholder="请输入频率"/>
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				宝宝声音
+			</view>
+			<view class="list_2">
+				<picker bindchange="bindPickerChange3" mode="selector" mode:value="{{indexSel}}" range="{{nameList}}" range-key="name">
+					<view class="picker">
+					 <view class="pickerTitle">
+						 {{babyname}}
+					 </view>
+					 <image
+					 src="http://cdn.xiaodingdang1.com/2025/02/14/efeadb3b0f6f49abb8b3473bcf0fe8eb.png" style="width: 30rpx;height: 30rpx;">
+					</image>
+					</view>
+					</picker>
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				宝宝肤色
+			</view>
+			<view class="list_2">
+				<picker bindchange="bindPickerChange3" mode="selector" mode:value="{{indexSel}}" range="{{nameList}}" range-key="name">
+					<view class="picker">
+					 <view class="pickerTitle">
+						 {{babyname}}
+					 </view>
+					 <image
+					 src="http://cdn.xiaodingdang1.com/2025/02/14/efeadb3b0f6f49abb8b3473bcf0fe8eb.png" style="width: 30rpx;height: 30rpx;">
+					</image>
+					</view>
+					</picker>
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				过敏史
+			</view>
+			<view class="list_2">
+				<input type="text" placeholder="请输入过敏史"/>
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				睡眠时长(小时)
+			</view>
+			<view class="list_2">
+				<input type="text" placeholder="请输入睡眠时长"/>
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				班次
+			</view>
+			<view class="list_2">
+				<picker bindchange="bindPickerChange3" mode="selector" mode:value="{{indexSel}}" range="{{nameList}}" range-key="name">
+					<view class="picker">
+					 <view class="pickerTitle">
+						 {{babyname}}
+					 </view>
+					 <image
+					 src="http://cdn.xiaodingdang1.com/2025/02/14/efeadb3b0f6f49abb8b3473bcf0fe8eb.png" style="width: 30rpx;height: 30rpx;">
+					</image>
+					</view>
+					</picker>
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				异常情况
+			</view>
+			<view class="list_2">
+				<picker bindchange="bindPickerChange3" mode="selector" mode:value="{{indexSel}}" range="{{nameList}}" range-key="name">
+					<view class="picker">
+					 <view class="pickerTitle">
+						 {{babyname}}
+					 </view>
+					 <image
+					 src="http://cdn.xiaodingdang1.com/2025/02/14/efeadb3b0f6f49abb8b3473bcf0fe8eb.png" style="width: 30rpx;height: 30rpx;">
+					</image>
+					</view>
+					</picker>
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="title">
+			添加照片
+		</view>
+    <view class="chooseImg">
+			 <image src="http://cdn.xiaodingdang1.com/2025/02/13/b13771880a464b9bb8737fbd96e18076.png" mode="" class="chooseImg1"/>
+		</view>
+	</view>
+</view>
+<view style="height: 150rpx;">
+	
+</view>
+<view class="btns">
+	<view class="btns1" bindtap="add">
+		提交
+	</view>
+</view>

@@ -224,7 +224,12 @@
     "pages/nurse/bama/bamaAdd/index",
     "pages/nurse/bama/bamaRecord/index",
     "pages/nurse/bama/bamaAddCF/index",
-    "pages/nurse/formConfiguration/index"
+    "pages/nurse/formConfiguration/index",
+    "pages/nurse/baby/babyRecordAdd/index",
+    "pages/nurse/baby/babyBabhAdd/index",
+    "pages/nurse/baby/babyRecord/index",
+    "pages/nurse/baby/babyPharmacyAdd/index",
+    "pages/nurse/baby/babyChangeDiapers/index"
   ],
   "subPackages": [
     {

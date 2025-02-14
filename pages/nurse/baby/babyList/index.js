@@ -65,7 +65,7 @@ Page({
   },
   add(){
     wx.navigateTo({
-      url: '/pages/nurse/babyAdd/index',
+      url: '/pages/nurse/baby/babyAdd/index',
     })
   }
 })
