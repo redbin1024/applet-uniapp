@@ -3858,6 +3858,20 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/babyInvitation/babyInvitation",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/baoMaCommunity/baoMaCommunity",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

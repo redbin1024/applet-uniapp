@@ -111,7 +111,7 @@ Page({
             duration: 2000//持续的时间
           })
           wx.redirectTo({
-            url: '/pages/newGuestCapital/index/index',
+            url: '/pages/freshIndex/index',
           })
         }else{
           wx.showToast({

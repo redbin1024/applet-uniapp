@@ -123,7 +123,7 @@ App({
 				view.onShareAppMessage = function () {
 					return {
 						title: '宝妈小叮当管理版',
-						path: `pages/newGuestCapital/index/index`
+						path: `pages/freshIndex/index`
 					};
 				}
 				return;

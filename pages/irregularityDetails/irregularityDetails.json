@@ -1,7 +1,0 @@
-{
-  "usingComponents": {
-    "bottom":"../../components/bottom/bottom"
-  },
-  "navigationBarTitleText": "膳食"
-
-}
