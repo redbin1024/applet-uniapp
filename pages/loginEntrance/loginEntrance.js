@@ -107,7 +107,7 @@ Page({
           wx.setStorageSync('token', res.data.data.access_token)
           wx.showToast({
             title:'登录成功',
-            icon: 'none',
+            icon: 'none', 
             duration: 2000//持续的时间
           })
           wx.redirectTo({

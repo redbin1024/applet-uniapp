@@ -223,7 +223,8 @@
         "dataMessageS/dataMessage",
         "newDataAnalysis/newDataAnalysis",
         "employeeAnalysis/index",
-        "channelAnalys/index"
+        "channelAnalys/index",
+        "dataLogging/index"
       ]
     }
   ],

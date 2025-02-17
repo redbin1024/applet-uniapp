@@ -3872,6 +3872,13 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "sub-pages/demos/dataLogging/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

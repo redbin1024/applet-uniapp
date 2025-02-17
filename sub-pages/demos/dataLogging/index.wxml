@@ -1,0 +1,89 @@
+<view class="main">
+	<view class="content">
+		<view class="title">
+			基础信息
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				宝妈姓名
+			</view>
+			<view class="list_2">
+				宝妈A
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				宝宝姓名
+			</view>
+			<view class="list_2">
+				宝妈A
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				宝宝性别
+			</view>
+			<view class="list_2">
+				宝妈A
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				出生身高
+			</view>
+			<view class="list_2">
+				宝妈A
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				出生体重
+			</view>
+			<view class="list_2">
+				宝妈A
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				出生日期
+			</view>
+			<view class="list_2">
+				宝妈A
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				日龄
+			</view>
+			<view class="list_2">
+				宝妈A
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				分娩医院
+			</view>
+			<view class="list_2">
+				宝妈A
+			</view>
+		</view>
+		</view>
+		<view class="content">
+			<view class="title1">
+				选择日期
+			</view>
+		</view>
+		<view class="content">
+			<view class="title">
+				宝宝体重(kg)
+			</view>
+		</view>
+		</view>
