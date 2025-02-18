@@ -1,0 +1,19 @@
+.menu-container {
+  position: relative;
+  width: 200px; /* 菜单容器宽度 */
+  height: 200px; /* 菜单容器高度 */
+  border-radius: 50%; /* 使容器成为圆形 */
+  overflow: hidden; /* 隐藏超出部分 */
+}
+ 
+.menu-item {
+  position: absolute;
+  top: 0;
+  left: 50%; /* 初始位置在中心 */
+  width: 100%; /* 扇形宽度 */
+  height: 100%; /* 扇形高度 */
+  transform-origin: right center; /* 旋转原点在右侧中心 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

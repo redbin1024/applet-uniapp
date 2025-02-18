@@ -1,0 +1,13 @@
+<div class="menu mvcenter">
+	<input checked="checked" class="menu-btn mvcenter" id="menubtn" type="checkbox">
+	<label for="menubtn">
+			<i class="iconfont icon-caidan">开</i>
+			<i class="iconfont icon-quxiaoguanbi1">收</i>
+	</label>
+	<ul class="menu-list">
+		<li class="mvcenter menu-item"><a class="iconfont icon-lianxi">你</a></li>
+		<li class="mvcenter menu-item"><a class="iconfont icon-dizhi">好</a></li>
+		<li class="mvcenter menu-item"><a class="iconfont icon-fankui">啊</a></li>
+		<li class="mvcenter menu-item"><a class="iconfont icon-fankui">啊</a></li>
+	</ul>
+</div>

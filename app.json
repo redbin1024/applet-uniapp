@@ -204,7 +204,8 @@
     "pages/nurse/baby/babyRecord/index",
     "pages/nurse/baby/babyPharmacyAdd/index",
     "pages/nurse/baby/babyChangeDiapers/index",
-    "pages/nurse/baby/babyNurseDetails/index"
+    "pages/nurse/baby/babyNurseDetails/index",
+    "pages/cs/cs"
   ],
   "subPackages": [
     {

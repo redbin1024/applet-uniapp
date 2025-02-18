@@ -80,10 +80,47 @@
 			<view class="title1">
 				选择日期
 			</view>
+			<view class="time"> 
+				<picker mode="date" header-text="选择时间" fields="month" value="{{selectedYearMonth}}"
+				bindchange="onDateChange" class="date4">
+				<view class="picker">
+					{{selectedYearMonth?selectedYearMonth:'请选择时间'}}
+				</view>
+			</picker>
+			<image src="http://cdn.xiaodingdang1.com/2025/02/18/960b1a3c26dd4c1796d950d30cabded9.png"
+			mode="" style="width: 26rpx;height: 26rpx;" />
+			</view>
 		</view>
 		<view class="content">
 			<view class="title">
 				宝宝体重(kg)
+			</view>
+			<view class="container">
+				<ec-canvas id="mychart-dom-bars7"  canvas-id="mychart-bar" ec="{{ ec7 }}"></ec-canvas>
+			</view>
+		</view>
+		<view class="content">
+			<view class="title">
+				宝宝身高(cm)
+			</view>
+			<view class="container">
+				<ec-canvas id="mychart-dom-bars7"  canvas-id="mychart-bar" ec="{{ ec7 }}"></ec-canvas>
+			</view>
+		</view>
+		<view class="content">
+			<view class="title">
+				宝宝体温(°C)
+			</view>
+			<view class="container">
+				<ec-canvas id="mychart-dom-bars7"  canvas-id="mychart-bar" ec="{{ ec7 }}"></ec-canvas>
+			</view>
+		</view>
+		<view class="content">
+			<view class="title">
+				宝宝黄疸(md/dl)
+			</view>
+			<view class="container">
+				<ec-canvas id="mychart-dom-bars7"  canvas-id="mychart-bar" ec="{{ ec7 }}"></ec-canvas>
 			</view>
 		</view>
 		</view>
