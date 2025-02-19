@@ -1073,8 +1073,8 @@ page {
 /* 单元格内容布局 */
 .cell-content {
 	display: flex;
-	justify-content: space-between;
 	width: 100%;
+	justify-content: center
 }
 
 .cell-date {
@@ -1083,9 +1083,9 @@ page {
 
 .cell-name {
 	font-size: 10rpx;
-	flex: 1;
+	/* flex: 1; */
 	text-align: center;
-	margin: 0 10rpx;
+	margin: 0 5px;
 	padding: 0 5rpx;
 	border-left: 2rpx solid rgba(255, 255, 255, 0.8);
 	border-right: 2rpx solid rgba(255, 255, 255, 0.8);

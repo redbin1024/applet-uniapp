@@ -1,10 +1,13 @@
 // pages/nurse/formConfiguration/index.js
+const axios = require('../../../utils/request.js').default;
+const api = require('../../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
+    fieldList:[],
     items: [
       {value: 'USA', name: '美国美国美国'},
       {value: 'CHN', name: '中国美国', checked: 'true'},
@@ -51,7 +54,7 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+    this.getField()
   },
 
   /**
@@ -115,5 +118,25 @@ Page({
       this.setData({
         tabIndexs:index,
       })
-    }
+    },
+    getField(){//通过表明获取所有列
+      let left=this
+      let data={
+        tableName:'biz_baby_info'
+      }
+            axios.get(api.getField,data).then(res => {
+                if(res.data.code==200){
+                  let data=res.data.data
+                      left.setData({
+                        fieldList:data,
+                      })
+                }else{
+                  wx.showToast({
+                    title:  res.data.msg,
+                    icon: 'none',
+                    duration: 2000//持续的时间
+                  })
+                }
+            })
+    },
 })

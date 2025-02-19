@@ -1,13 +1,25 @@
-<div class="menu mvcenter">
-	<input checked="checked" class="menu-btn mvcenter" id="menubtn" type="checkbox">
-	<label for="menubtn">
-			<i class="iconfont icon-caidan">开</i>
-			<i class="iconfont icon-quxiaoguanbi1">收</i>
-	</label>
-	<ul class="menu-list">
-		<li class="mvcenter menu-item"><a class="iconfont icon-lianxi">你</a></li>
-		<li class="mvcenter menu-item"><a class="iconfont icon-dizhi">好</a></li>
-		<li class="mvcenter menu-item"><a class="iconfont icon-fankui">啊</a></li>
-		<li class="mvcenter menu-item"><a class="iconfont icon-fankui">啊</a></li>
-	</ul>
-</div>
+<view class="fan-menu">
+	<view class="fan-menu1">
+		<view class="menu-item" id="item1">
+			<image src="http://cdn.xiaodingdang1.com/2025/02/19/9087cb754a12428bbad6ca51f4f275bb.png" mode="" style="width:124rpx;	height: 124rpx;"/>
+		</view>
+		<view class="menu-item" id="item2">
+			<image src="http://cdn.xiaodingdang1.com/2025/02/19/da53fd0a3238468d9d5a44ea81df9ffe.png" mode="" style="width:124rpx;	height: 124rpx;"/>
+		</view>
+		<view class="menu-item" id="item3">
+			<image src="http://cdn.xiaodingdang1.com/2025/02/19/6be47c1f106d41a8a92e59dff53abddd.png" mode="" style="width:124rpx;	height: 124rpx;"/>
+		</view>
+		<view class="menu-item" id="item4">
+			<image src="http://cdn.xiaodingdang1.com/2025/02/19/64c4dea566d34fb5af93de9501a754ee.png" mode="" style="width:124rpx;	height: 124rpx;"/>
+		</view>
+		<view class="menu-item" id="item5">
+			<image src="http://cdn.xiaodingdang1.com/2025/02/19/4b6ba75e756f4fe98e41878962cc5ad2.png" mode="" style="width:124rpx;	height: 124rpx;"/>
+		</view>
+		<view class="menu-item" id="item6">
+			<image src="http://cdn.xiaodingdang1.com/2025/02/19/f47aea3372814b2c989e68909009a6e8.png" mode="" style="width:124rpx;	height: 124rpx;"/>
+		</view>
+	</view>
+	<view class="menu-item1" id="item7">
+			<image src="http://cdn.xiaodingdang1.com/2025/02/19/8523612efb6a4d789b76bfcc85a1a5d2.png" mode="" style="width:420rpx;	height: 220rpx;"/>
+	</view>
+</view>

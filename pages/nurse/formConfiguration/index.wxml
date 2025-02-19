@@ -24,18 +24,19 @@
     <!-- 第一个tab -->
     <view wx:if="{{tabIndex == 0}}">
 			<view class="coment">
-				<view class="list">
+				<view class="list" wx:for="{{fieldList}}" wx:key="index">
 					<view class="title">
 						宝妈姓名
 					</view>
-					<view class="title1">
+					<view class="title1" >
 						宝妈A
 					</view>
 					<view class="title2">
 						<van-switch v-model="checked" active-color="#2F6CF4" inactive-color="#2F6CF4" size="24px" />
 					</view>
 				</view>
-				<view class="list">
+
+				<!-- <view class="list">
 					<view class="title">
 						<text style="color: #FF0000;">*</text>宝宝胞胎数
 					</view>
@@ -168,7 +169,7 @@
 				</view>
 				<view class="chooseImg">
 					 <image src="http://cdn.xiaodingdang1.com/2025/02/13/b13771880a464b9bb8737fbd96e18076.png" mode="" class="chooseImg1"/>
-				</view>
+				</view> -->
 			</view>
 		</view>
 

@@ -1,19 +1,44 @@
-.menu-container {
-  position: relative;
-  width: 200px; /* 菜单容器宽度 */
-  height: 200px; /* 菜单容器高度 */
-  border-radius: 50%; /* 使容器成为圆形 */
-  overflow: hidden; /* 隐藏超出部分 */
+.fan-menu {
+	position: absolute;
+	width: 100%;
+	height: 180px;
+	bottom: 0;
+	background: #333333;
 }
- 
+.fan-menu1{
+}
 .menu-item {
-  position: absolute;
-  top: 0;
-  left: 50%; /* 初始位置在中心 */
-  width: 100%; /* 扇形宽度 */
-  height: 100%; /* 扇形高度 */
-  transform-origin: right center; /* 旋转原点在右侧中心 */
-  display: flex;
-  justify-content: center;
-  align-items: center;
+	position: absolute;
+	bottom: 0;
+	left: 41%;
+	width:124rpx;	
+	height: 124rpx;
+	text-align: center;
+	color: white;
+	border-radius: 10px 10px 0 0;
+	transition: all 0.5s;
+	border-radius: 100rpx;
 }
+.menu-item1{
+	position: absolute;
+	bottom: 40rpx;
+	left: 21%;
+	text-align: center;
+	display: flex;
+}
+
+.menu-item1_2{
+	width: 50%;
+	border: 1rpx solid red;
+}
+#item1 { transform: rotate(10deg) translateX(-165px); }
+#item2 { transform: rotate(40deg) translateX(-165px); }
+#item3 { transform: rotate(70deg) translateX(-165px); }
+#item4 { transform: rotate(110deg) translateX(-165px); }
+#item5 { transform: rotate(140deg) translateX(-165px); }
+#item6 { transform: rotate(170deg) translateX(-165px); }
+@keyframes rotateAndReset {
+	0% { transform: rotate(45deg); }
+	100% { transform: rotate(0deg); }
+}
+

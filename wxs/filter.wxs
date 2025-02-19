@@ -1,3 +1,36 @@
+// 宝宝护理标题
+function nameTitle(val) {
+  switch (val) {
+    case 'babyId':
+      return '宝宝姓名'
+      case 'customerId':
+      return '管理员'
+    case 'fetusNumber':
+      return '护理'
+    case 'gender':
+      return '产康'
+    case 'deliveryHospital':
+      return '厨师'
+    case 'birthDate':
+      return '月嫂'
+      case 'birthWeight':
+        return '销售'
+        case 'birthHeight':
+      return '月嫂'
+      case 'headCircumference':
+      return '月嫂'
+      case 'deliveryMethod':
+      return '月嫂'
+      case 'vaccinationRecords':
+      return '月嫂'
+      case 'remarks':
+      return '月嫂'
+      case 'photoPath':
+      return '月嫂'
+    default:
+      return ''
+  }
+}
 // 角色
 function roleCode(val) {
   switch (val) {
@@ -84,5 +117,6 @@ module.exports = {
   rolePermission:rolePermission,
   operationType:operationType,
   roleCode:roleCode,
-  toHide:toHide
+  toHide:toHide,
+  nameTitle:nameTitle
 }

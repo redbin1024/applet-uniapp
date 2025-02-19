@@ -286,6 +286,10 @@ module.exports = {
     getCustomerSalesTable: baseUrl + "mp/customer_track/getCustomerSalesTable", //查询每个销售员的客户统计-表格\
     getCustomerSourceTable: baseUrl + "mp/customer_track/getCustomerSourceTable", //查询每个销售员的客户统计-表格
     customerTrackDelete: baseUrl + "mp/customer_track/delete", //删除客户
+
+
+    //护理
+    getField: baseUrl + "mp/field/config/getField", //通过表明获取所有列
 };
 
 
