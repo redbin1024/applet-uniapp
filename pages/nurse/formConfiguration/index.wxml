@@ -1,3 +1,4 @@
+<wxs src="../../../wxs/filter.wxs" module="filter"></wxs>
 <view class="page">
   <!-- 导航条.tab太多的时候需要使用scrollview -->
   <view class="navBar">
@@ -11,7 +12,7 @@
   <scroll-view class="tab-bar-container" scroll-x="true" style="width: 100%;height: 100rpx;">
 		<view class="tab-bar">
 			<block wx:for="{{tabList}}" wx:key="index">
-				<view class="{{index==tabIndexs?'activeTabs':'tabss'}}" style="margin-right: 50rpx;" bindtap="tab" data-index="{{index}}" data-item="{{item.userId}}">
+				<view class="{{index==tabIndexs?'activeTabs':'tabss'}}" style="margin-right: 50rpx;" bindtap="tab" data-index="{{index}}" data-id="{{item.id}}">
 					<view>
 					{{item.name}}
 					</view>
@@ -26,13 +27,15 @@
 			<view class="coment">
 				<view class="list" wx:for="{{fieldList}}" wx:key="index">
 					<view class="title">
-						宝妈姓名
+						{{filter.nameTitle(item.fieldName)}}
 					</view>
-					<view class="title1" >
+					<!-- <view class="title1" >
 						宝妈A
-					</view>
+					</view> -->
 					<view class="title2">
-						<van-switch v-model="checked" active-color="#2F6CF4" inactive-color="#2F6CF4" size="24px" />
+						<view class="body-view">
+							<switch checked="{{item.isEnabled}}" bindchange="switch1Change" data-index="{{index}}" data-id="{{item.configId}}"/>
+					</view>
 					</view>
 				</view>
 
@@ -328,9 +331,9 @@
 </view>
 <view style="height: 170rpx;">
 </view>
-<view class="btns">
+<!-- <view class="btns">
 	<view class="btns1" bindtap="add">
 		提交
 	</view>
-</view>
+</view> -->
 

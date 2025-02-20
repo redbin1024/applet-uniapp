@@ -1,5 +1,5 @@
 <view class="main">
-	<view class="list" wx:for="{{[1,2,3,4,5]}}" wx:key="index">
+	<view class="list" wx:for="{{list}}" wx:key="index">
 		<view class="title">
 			操作人员：张三
 		</view>

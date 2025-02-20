@@ -1,132 +1,185 @@
 <view class="main">
 	<view class="content">
-		<view class="list">
-			<view class="list_1">
-				宝妈姓名
+		<view wx:if="{{fieldList[0].isEnabled}}">
+			<view class="list" >
+				<view class="list_1">
+					宝妈姓名
+				</view>
+				<view class="list_2">
+					{{customerName}}
+				</view>
 			</view>
-			<view class="list_2">
-				宝妈A
-			</view>
+			<view class="fgx"></view>
 		</view>
-		<view class="fgx"></view>
-		<view class="list">
-			<view class="list_1">
-				*宝宝胞胎数
+		<view wx:if="{{fieldList[1].isEnabled}}">
+			<view class="list">
+				<view class="list_1">
+					宝宝胞胎数
+				</view>
+				<view class="list_2">
+					<picker bindchange="bindPickerChanges1" mode="selector" mode:value="{{charIndex}}" range="{{fetusNumberList}}" range-key="name">
+						<view class="pickers">
+							<view class="picker">
+								{{from.fetusNumber==''?'请选择宝宝胞胎数':from.fetusNumber}}
+							</view>
+							<image src="http://cdn.xiaodingdang1.com/2024/10/09/ce85f4a71f134db089186576c7946706.png" mode="" style="width: 18rpx;height: 12rpx;margin-left: 10rpx;"/>
+						</view>
+					</picker>
+				</view>
 			</view>
-			<view class="list_2">
-				<input type="text" placeholder="请输入体温"/>
-			</view>
+			<view class="fgx"></view>
 		</view>
-		<view class="fgx"></view>
-		<view class="list">
-			<view class="list_1">
-				*宝宝姓名
+		<view wx:if="{{fieldList[2].isEnabled}}">
+			<view class="list">
+				<view class="list_1">
+					宝宝姓名
+				</view>
+				<view class="list_2">
+					<input type="text" placeholder="请输入宝宝姓名" bindInput="bindInput" data-name="from.babyName"/>
+				</view>
 			</view>
-			<view class="list_2">
-				<input type="text" placeholder="请输入宝宝姓名"/>
-			</view>
+			<view class="fgx"></view>
 		</view>
-		<view class="fgx"></view>
-		<view class="list">
-			<view class="list_1">
-				*宝宝性别
-			</view>
-			<view class="list_2">
-				<input type="text" placeholder="请输入宝宝性别"/>
-			</view>
+     <view wx:if="{{fieldList[3].isEnabled}}">
+	<view class="list">
+		<view class="list_1">
+			宝宝性别
 		</view>
-		<view class="fgx"></view>
-		<view class="list">
-			<view class="list_1">
-				分娩医院
-			</view>
-			<view class="list_2">
-				<input type="text" placeholder="请输入分娩医院"/>
-			</view>
+		<view class="list_2">
+			<picker bindchange="bindPickerChanges2" mode="selector" mode:value="{{charIndex}}" range="{{genderList}}" range-key="name">
+				<view class="pickers">
+					<view class="picker">
+						{{from.gender==''?'请选择宝宝性别':from.gender}}
+					</view>
+					<image src="http://cdn.xiaodingdang1.com/2024/10/09/ce85f4a71f134db089186576c7946706.png" mode="" style="width: 18rpx;height: 12rpx;margin-left: 10rpx;"/>
+				</view>
+			</picker>
 		</view>
-		<view class="fgx"></view>
-		<view class="list">
-			<view class="list_1">
-				*出生日期
+	</view>
+	<view class="fgx"></view>
+    </view>
+	   <view wx:if="{{fieldList[4].isEnabled}}">
+			<view class="list">
+				<view class="list_1">
+					分娩医院
+				</view>
+				<view class="list_2">
+					<input type="text" placeholder="请输入分娩医院" bindInput="bindInput" data-name="from.deliveryHospital"/>
+				</view>
 			</view>
-			<view class="list_2">
-				<input type="text" placeholder="请输入出生日期"/>
+			<view class="fgx"></view>
+		 </view>
+		<view wx:if="{{fieldList[5].isEnabled}}">
+			<view class="list">
+				<view class="list_1">
+					出生日期
+				</view>
+				<view class="list_2">
+					<picker mode="date" fields="month" value="{{from.birthDate}}" bindchange="bindDateChange" class="date1">
+						<view class="pickers">
+							<view class="picker">
+								{{from.birthDate==''?'请选择出生日期':from.birthDate}}
+							</view>
+							<image src="http://cdn.xiaodingdang1.com/2024/10/09/ce85f4a71f134db089186576c7946706.png" mode="" style="width: 18rpx;height: 12rpx;margin-left: 10rpx;"/>
+						</view>
+					</picker>
+				</view>
 			</view>
+			<view class="fgx"></view>
 		</view>
-		<view class="fgx"></view>
+	 <view wx:if="{{fieldList[6].isEnabled}}">
 		<view class="list">
 			<view class="list_1">
 				出生体重
 			</view>
 			<view class="list_2">
-				<input type="text" placeholder="请输入分娩医院"/>
+				<input type="text" placeholder="请输入出生体重" bindInput="bindInput" data-name="from.birthWeight"/>
 			</view>
 		</view>
 		<view class="fgx"></view>
+	 </view>
+	 <view  wx:if="{{fieldList[7].isEnabled}}">
 		<view class="list">
 			<view class="list_1">
 				出生身高
 			</view>
 			<view class="list_2">
-				<input type="text" placeholder="请输入出生身高"/>
+				<input type="text" placeholder="请输入出生身高" bindInput="bindInput" data-name="from.birthHeight"/>
 			</view>
 		</view>
 		<view class="fgx"></view>
-		<view class="list">
-			<view class="list_1">
-				头围
+	 </view>
+	  <view wx:if="{{fieldList[8].isEnabled}}">
+			<view class="list">
+				<view class="list_1">
+					头围
+				</view>
+				<view class="list_2">
+					<input type="text" placeholder="请输入头围" bindInput="bindInput" data-name="from.headCircumference"/>
+				</view>
 			</view>
-			<view class="list_2">
-				<input type="text" placeholder="请输入头围"/>
+			<view class="fgx"></view>
+		</view>
+		<view wx:if="{{fieldList[9].isEnabled}}">
+			<view class="list">
+				<view class="list_1">
+					出生方式
+				</view>
+				<view class="list_2">
+					<radio-group bindchange="checkboxChange" class="checkboxGroup">
+						<label class="weui-cell weui-check__label" wx:for="{{items}}" wx:key="{{item.value}}">
+							<view class="weui-cell__hd">
+								<radio  value="{{item.value}}" checked="{{item.checked}}"/>
+							</view>
+							<view class="weui-cell__bd">{{item.name}}</view>
+						</label>
+					</radio-group>
+				</view>
 			</view>
+			<view class="fgx"></view>
 		</view>
-		<view class="fgx"></view>
-    <view class="list">
-			<view class="list_1">
-				出生方式
+    <view wx:if="{{fieldList[10].isEnabled}}">
+			<view class="list">
+				<view class="list_1">
+					接种疫苗
+				</view>
+				<view class="list_2">
+					<radio-group bindchange="checkboxChange1" class="checkboxGroup1">
+						<label class="weui-cell weui-check__label" style="margin-bottom: 20rpx;" wx:for="{{items1}}" wx:key="{{item.value}}">
+							<view class="weui-cell__hd">
+								<radio  value="{{item.value}}" checked="{{item.checked}}"/>
+							</view>
+							<view class="weui-cell__bd">{{item.name}}</view>
+						</label>
+					</radio-group>
+				</view>
 			</view>
-			<view class="list_2">
-				<radio-group bindchange="checkboxChange" class="checkboxGroup">
-          <label class="weui-cell weui-check__label" wx:for="{{items}}" wx:key="{{item.value}}">
-            <view class="weui-cell__hd">
-              <radio  value="{{item.value}}" checked="{{item.checked}}"/>
-            </view>
-            <view class="weui-cell__bd">{{item.name}}</view>
-          </label>
-        </radio-group>
+			<view class="fgx"></view>
+		</view>
+		<view wx:if="{{fieldList[11].isEnabled}}">
+			<view class="title">
+				备注信息
 			</view>
+			<textarea placeholder="请输入备注信息" class="textarea" bindInput="bindInput" data-name="from.remarks"/>
 		</view>
-		<view class="fgx"></view>
-		<view class="list">
-			<view class="list_1">
-				接种疫苗
+     <view  wx:if="{{fieldList[12].isEnabled}}">
+			<view class="title">
+				添加照片
 			</view>
-			<view class="list_2">
-				<radio-group bindchange="checkboxChange" class="checkboxGroup1">
-          <label class="weui-cell weui-check__label" style="margin-bottom: 20rpx;" wx:for="{{items1}}" wx:key="{{item.value}}">
-            <view class="weui-cell__hd">
-              <radio  value="{{item.value}}" checked="{{item.checked}}"/>
-            </view>
-            <view class="weui-cell__bd">{{item.name}}</view>
-          </label>
-        </radio-group>
+			<view class="chooseImg2">
+				<view class="chooseImg" bindtap="chooseImg">
+					<image src="http://cdn.xiaodingdang1.com/2025/02/13/b13771880a464b9bb8737fbd96e18076.png" mode="" class="chooseImg1"/>
+			 </view>
+			 <view wx:for="{{from.photoPath}}" wx:key="index" style="margin-top: 20rpx;position: relative;">
+				 <image src="http://cdn.xiaodingdang1.com/2025/02/20/4e3b181db4e54c1ca28ce3c6b45546f9.png" mode="" class="del" catchtap="del" data-index="{{index}}"/>
+				 <image src="{{item}}" mode="" style="width: 200rpx;height: 200rpx;border-radius: 8rpx;" bindtap="previewImage"
+				 data-url="{{from.photoPath}}" data-src="{{item}}"/>
+			 </view>
 			</view>
-		</view>
-		<view class="fgx"></view>
-		<view class="title">
-			备注信息
-		</view>
-		<textarea value="请输入备注信息" class="textarea"/>
-		<view class="title">
-			添加照片
-		</view>
-    <view class="chooseImg">
-			 <image src="http://cdn.xiaodingdang1.com/2025/02/13/b13771880a464b9bb8737fbd96e18076.png" mode="" class="chooseImg1"/>
-		</view>
+		 </view>
 	</view>
 </view>
 <view style="height: 150rpx;">
-	
 </view>
 <view class="btns">
 	<view class="btns1" bindtap="add">

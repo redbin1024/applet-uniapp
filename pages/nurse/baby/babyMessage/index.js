@@ -1,27 +1,70 @@
-// pages/nurse/babyAdd/index.js
+const axios = require('../../../../utils/request.js').default;
+const api = require('../../../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
+    fieldList:[],
     items: [
-      {value: 'USA', name: '美国'},
-      {value: 'CHN', name: '中国', checked: 'true'},
-      {value: 'BRA', name: '巴西'},
+      {value: '顺产', name: '顺产'},
+      {value: '剖宫产', name: '剖宫产'},
+      {value: '小产', name: '小产'},
     ],
     items1: [
-      {value: 'USA', name: '乙型肝炎疫苗'},
-      {value: 'CHN', name: '卡介苗', checked: 'true'},
-      {value: 'BRA', name: '乙型肝炎免疫球蛋白'},
-    ]
+      {value: '乙型肝炎疫苗', name: '乙型肝炎疫苗'},
+      {value: '卡介苗', name: '卡介苗'},
+      {value: '乙型肝炎免疫球蛋白', name: '乙型肝炎免疫球蛋白'},
+    ],
+    customerName:'',
+    fetusNumberList:[
+      {
+        name:'单胎'
+      },
+      {
+        name:'双胎'
+      },
+      {
+        name:'三胎'
+      }
+    ],
+    genderList:[
+      {
+        name:'男'
+      },
+      {
+        name:'女'
+      },
+    ],
+    from:{
+      fetusNumber:'',
+      gender:'',
+      babyName:'',
+      deliveryHospital:'',
+      birthWeight:'',
+      birthHeight:'',
+      headCircumference:'',
+      deliveryMethod:'',
+      vaccinationRecords:"",
+      remarks:'',
+      photoPath:[],
+      birthDate:'',
+    customerId:'',
+    },
+    imgUrl:[]
+ 
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+    this.setData({
+      customerName:options.customerName,
+      'from.customerId':options.customerId
+    })
+  this.getField()
   },
 
   /**
@@ -74,28 +117,21 @@ Page({
   },
   checkboxChange(e) {
     console.log('checkbox发生change事件，携带value值为：', e.detail.value)
-
-    const items = this.data.items
-    const values = e.detail.value
-    for (let i = 0, lenI = items.length; i < lenI; ++i) {
-      items[i].checked = false
-
-      for (let j = 0, lenJ = values.length; j < lenJ; ++j) {
-        if (items[i].value === values[j]) {
-          items[i].checked = true
-          break
-        }
-      }
-    }
     this.setData({
-      items
+      'from.deliveryMethod':e.detail.value
+    })
+  },
+  checkboxChange1(e) {
+    console.log('checkbox发生change事件，携带value值为：', e.detail.value)
+    this.setData({
+      'from.vaccinationRecords':e.detail.value
     })
   },
    // 上传图片
  chooseImg: function (e) { 
   var that = this;
-  var contentPhotos = this.data.contentPhotos;
-  if (contentPhotos.length >= 6) {
+  var photoPath = this.data.from.photoPath;
+  if (photoPath.length >= 6) {
     wx.showToast({
       icon: 'none',
       title: '最多上传6张图片',
@@ -108,21 +144,13 @@ Page({
     sourceType: ['album', 'camera'], // 可以指定来源是相册还是相机，默认二者都有
     success: function (res) {
       var tempFilePaths = res.tempFilePaths;
-      var contentPhotos = that.data.contentPhotos;
-      let picNum = tempFilePaths.length
         wx.showLoading({
           title: '图片上传中',
         })
-      for (var i = 0; i < tempFilePaths.length; i++) {
-        if (contentPhotos.length >= 6) {
-          that.setData({
-            contentPhotos: contentPhotos
-          });
-          return false;
-        } else {
-          contentPhotos.push(tempFilePaths[i]);
+        console.log(res);
+          photoPath.push(tempFilePaths[0]);
           wx.uploadFile({
-            filePath: tempFilePaths[i],
+            filePath: tempFilePaths[0],
             name: 'file',
             url: api.uploadOSS,
             formData: {
@@ -140,7 +168,7 @@ Page({
                 let datas = that.data.imgUrl
                 datas.push(data.data.url)
                 that.setData({
-                  imgUrl: datas,
+                  'imgUrl': datas,
                 })
               }else{
                 wx.showToast({
@@ -148,19 +176,97 @@ Page({
                   title: data.msg,
                 })
               }
-         
-           
             }
           })
-        }
-      }
       // 返回选定照片的本地文件路径列表，tempFilePath可以作为img标签的src属性显示图片
       that.setData({
-        contentPhotos: contentPhotos,
+        'from.photoPath': photoPath,
         videosShow:false
       });
     
     }
   });
 },
+getField(){//通过表明获取所有列
+  let left=this
+  let data={
+    tableName:'biz_baby_info'
+  }
+        axios.get(api.getField,data).then(res => {
+            if(res.data.code==200){
+              let data=res.data.data
+                  left.setData({
+                    fieldList:data,
+                  })
+            }else{
+              wx.showToast({
+                title:  res.data.msg,
+                icon: 'none',
+                duration: 2000//持续的时间
+              })
+            }
+        })
+},
+bindInput(e){//输入框
+  let name=e.currentTarget.dataset.name
+  let value=e.detail.value
+  this.setData({
+    [`${name}`]:value
+  })
+},
+bindDateChange(e){
+  //出生日期
+  let birthDate=e.detail.value
+  this.setData({
+    birthDate:birthDate
+  })
+},
+bindPickerChanges1(e){
+   //宝宝胞胎数
+   let fetusNumberList=this.data.fetusNumberList
+   let fetusNumber=fetusNumberList[e.detail.value].name
+   this.setData({
+    'from.fetusNumber':fetusNumber
+   })
+},
+bindPickerChanges2(e){
+  //宝宝性别
+  let genderList=this.data.genderList
+  let gender=genderList[e.detail.value].name
+  this.setData({
+    'from.gender':gender
+  })
+},
+add(){
+  //提交
+  let left=this
+        axios.post(api.createInfo,left.data.from).then(res => {
+            if(res.data.code==200){
+             
+            }else{
+              wx.showToast({
+                title:  res.data.msg,
+                icon: 'none',
+                duration: 2000//持续的时间
+              })
+            }
+        })
+},
+previewImage: function(e) {
+  var current = e.currentTarget.dataset.src;
+  var url = e.currentTarget.dataset.url;
+  wx.previewImage({
+    current: current, // 当前显示图片的http链接
+    urls: url// 需要预览的图片http链接列表
+  })
+  },
+  del(e){
+    console.log(e);
+    var index = e.currentTarget.dataset.index
+    let photoPath=this.data.from.photoPath
+    photoPath.splice(index,1)
+    this.setData({
+      'from.photoPath':photoPath
+    })
+  }
 })

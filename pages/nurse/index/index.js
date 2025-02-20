@@ -1,18 +1,20 @@
-// pages/nurse/index/index.js
+const axios = require('../../../utils/request.js').default;
+const api = require('../../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
-
+    nurseList:[],
+    showBtn:true
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+   this.getNurseList()
   },
 
   /**
@@ -62,5 +64,39 @@ Page({
    */
   onShareAppMessage() {
 
+  },
+  getNurseList(){//查询宝妈护理列表
+    let left=this
+          axios.get(api.getNurseList).then(res => {
+              if(res.data.code==200){
+                left.setData({
+                  nurseList:res.data.data,
+                })
+              }else{
+                wx.showToast({
+                  title:  res.data.msg,
+                  icon: 'none',
+                  duration: 2000//持续的时间
+                })
+              }
+          })
+  },
+  bindInput(e){
+    let value=e.detail.value
+    this.setData({
+      name:value
+    })
+  },
+  babyList(e){
+    let babyTypt=e.currentTarget.dataset.type
+    wx.navigateTo({
+      url: '/pages/nurse/baby/babyList/index',
+    })
+  },
+  addClick(e){
+    let item=e.currentTarget.dataset.item
+    wx.navigateTo({
+      url: '/pages/nurse/baby/babyMessage/index?customerId='+item.customerId+'&customerName='+item.customerName, 
+    })
   }
 })

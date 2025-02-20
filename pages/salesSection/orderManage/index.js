@@ -7,7 +7,7 @@ Page({
    * 页面的初始数据
    */
   data: {
-    toLoad:false,
+    toLoad:false, 
     date:'',
     pageSize: 10,
     pageNum: 1,

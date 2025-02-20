@@ -41,7 +41,7 @@
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: space-between;
-	align-items: c;
+	align-items: center;
 }
 .weui-cell{
   display: flex;
@@ -68,6 +68,12 @@
 	width: 50rpx;
 	height: 40rpx;
 }
+.chooseImg2{
+	display: grid;
+	grid-template-columns: repeat(3, 1fr); /* 每行三个等宽列 */
+	align-items: center;
+	gap: 10px; /* 行与列之间的间隔 */
+}
 
 .btns{
 	background: #ffffff;
@@ -85,4 +91,17 @@
 	border-radius: 100rpx;
 	text-align: center;
 	line-height: 80rpx;
+}
+.pickers{
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	color: #9C9C9C;
+}
+.del{
+	position: absolute;
+	top: 10rpx;
+	right: 10rpx;
+	width: 40rpx;
+	height: 40rpx;
 }

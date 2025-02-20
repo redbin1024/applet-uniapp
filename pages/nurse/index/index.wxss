@@ -74,3 +74,53 @@ background: #F4F6FA;
 
 
 
+
+
+
+.fan-menu {
+	position: fixed;
+	width: 100%;
+	height: 100vh;
+	bottom: 0;
+	background: #000000;
+	opacity: 0.8;
+	z-index: 9;
+}
+.fan-menu1{
+	z-index: 999;
+}
+.menu-item {
+	position: absolute;
+	bottom: 0;
+	left: 41%;
+	width:124rpx;	
+	height: 124rpx;
+	text-align: center;
+	color: white;
+	border-radius: 10px 10px 0 0;
+	transition: all 0.5s;
+	border-radius: 100rpx;
+}
+.menu-item1{
+	position: absolute;
+	bottom: 40rpx;
+	left: 21%;
+	text-align: center;
+	display: flex;
+}
+
+.menu-item1_2{
+	width: 50%;
+	border: 1rpx solid red;
+}
+#item1 { transform: rotate(10deg) translateX(-165px); }
+#item2 { transform: rotate(40deg) translateX(-165px); }
+#item3 { transform: rotate(70deg) translateX(-165px); }
+#item4 { transform: rotate(110deg) translateX(-165px); }
+#item5 { transform: rotate(140deg) translateX(-165px); }
+#item6 { transform: rotate(170deg) translateX(-165px); }
+@keyframes rotateAndReset {
+	0% { transform: rotate(45deg); }
+	100% { transform: rotate(0deg); }
+}
+

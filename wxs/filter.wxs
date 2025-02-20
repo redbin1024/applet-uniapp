@@ -2,31 +2,135 @@
 function nameTitle(val) {
   switch (val) {
     case 'babyId':
-      return '宝宝姓名'
+      return '宝妈姓名'
       case 'customerId':
-      return '管理员'
+      return '宝宝胞胎数'
     case 'fetusNumber':
-      return '护理'
+      return '宝宝姓名'
     case 'gender':
-      return '产康'
+      return '宝宝性别'
     case 'deliveryHospital':
-      return '厨师'
+      return '分娩医院'
     case 'birthDate':
-      return '月嫂'
+      return '出生日期'
       case 'birthWeight':
-        return '销售'
+        return '出生体重'
         case 'birthHeight':
-      return '月嫂'
+      return '出生身高'
       case 'headCircumference':
-      return '月嫂'
+      return '头围'
       case 'deliveryMethod':
-      return '月嫂'
+      return '出生方式'
       case 'vaccinationRecords':
-      return '月嫂'
+      return '接种疫苗'
       case 'remarks':
-      return '月嫂'
+      return '备注信息'
       case 'photoPath':
-      return '月嫂'
+      return '添加照片'
+      case 'recordTime':
+      return '记录时间'
+      case 'stoolColor':
+      return '大便颜色'
+      case 'stoolConsistency':
+      return '大便性状'
+      case 'stoolAmount':
+      return '大便量'
+      case 'diaperChangeCount':
+      return '换尿不湿次数'
+      case 'urine':
+      return '小便情况'
+      case 'urineCount':
+      return '小便次数'
+      case 'abnormalCondition':
+      return '异常情况'
+      case 'notes':
+        return '备注信息'
+        case 'photoList':
+        return '照片'
+        case 'medicineName':
+          return '药名'
+          case 'dosage':
+            return '用量'
+            case 'administrationMethod':
+              return '用药方法'
+              case 'waterVolume':
+                return '用水冲服'
+                case 'feedingMethod':
+                  return '进食方式'
+                  case 'feedingDuration':
+                    return '进食时长'
+                    case 'milkAmount':
+                      return '喂奶量'
+                      case 'waterAmount':
+                        return '喂水量'
+                        case 'roomTemperature':
+                          return '房间温度'
+                          case 'roomHumidity':
+                          return '房间湿度'
+                          case 'bathDuration':
+                            return '洗澡时长'
+                            case 'bodyTemperature':
+                              return '体温'
+                              case 'motherBabySendTime':
+                                return '母婴同房送去时间'
+                                case 'motherBabyReceiveTime':
+                                return '母婴同房接回时间'
+                                case 'temperature':
+                                  return '体温'
+                                  case 'height':
+                                  return '身高'
+                                  case 'weight':
+                                  return '重量'
+                                  case 'chestCircumference':
+                                  return '胸围'
+                                  case 'jaundiceValue':
+                                    return '黄疸值'
+                                    case 'heartRate':
+                                    return '心跳'
+                                    case 'respiratoryRate':
+                                      return '呼吸频率'
+                                      case 'sound':
+                                        return '声音'
+                                        case 'skinColor':
+                                          return '肤色'
+                                          case 'allergyHistory':
+                                            return '过敏史'
+                                            case 'sleepDuration':
+                                            return '睡眠时长'
+                                            case 'shift':
+                                              return '班次'
+                                              case 'head':
+                                                return '头部情况'
+                                                case 'fontanelle':
+                                                  return '囟门情况'
+                                                  case 'eyes':
+                                                  return '眼部情况'
+                                                  case 'nose':
+                                                  return '鼻部情况'
+                                                  case 'mouth':
+                                                  return '口腔情况'
+                                                  case 'face':
+                                                    return '面部情况'
+                                                    case 'neck':
+                                                    return '颈部情况'
+                                                    case 'abdomen':
+                                                      return '腹部情况'
+                                                      case 'umbilicus':
+                                                        return '脐部情况'
+                                                        case 'genitals':
+                                                        return '生殖器情况'
+                                                        case 'limbs':
+                                                          return '四肢情况'
+                                                          case 'muscleTone':
+                                                            return '肌张力'
+                                                            case 'rashLocation':
+                                                            return '红疹部位'
+                                                            case 'hemangiomaLocation':
+                                                            return '血管瘤部位'
+                                                            case 'mongolianSpotLocation':
+                                                            return '蒙古斑部位'
+                                                            case 'imageInfo':
+                                                              return '图片信息'
     default:
       return ''
   }

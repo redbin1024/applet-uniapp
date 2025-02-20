@@ -290,6 +290,10 @@ module.exports = {
 
     //护理
     getField: baseUrl + "mp/field/config/getField", //通过表明获取所有列
+    enabledField: baseUrl + "mp/field/config/enabledField", //更新单个列开启关闭状态
+    getNurseList: baseUrl + "mp/field/config/getNurseList", //查询宝妈护理列表
+    createInfo: baseUrl + "mp/baby/info/createInfo", //创建宝宝信息
+    babyCareList: baseUrl + "mp/baby/care/list", //创建宝宝信息
 };
 
 
