@@ -27,11 +27,11 @@
 }
 .list_1{
 	color: #828282;
-	width: 30%;
+	width: 25%;
 }
 .list_2{
 	color: #333333;
-	width: 70%;
+	width: 75%;
 	text-align: right
 }
 .list_2 input{
@@ -40,12 +40,19 @@
 .checkboxGroup{
 	display: flex;
 	flex-wrap: wrap;
+	width: 100%;
 }
 .weui-cell{
-  display: grid;
-  grid-template-columns: repeat(3, 1fr); /* 每行三个等宽列 */
-	gap: 10px; /* 行与列之间的间隔 */
+	display: flex;
+	width: 50%;
 	margin-bottom: 15rpx;
+}
+.weui-cell__hd{
+	width: 30%;
+}
+.weui-cell__bd{
+	width: 70%;
+	text-align: left;
 }
 .textarea{
 	background: #F7F7F7;
@@ -69,6 +76,19 @@
 	width: 50rpx;
 	height: 40rpx;
 }
+.chooseImg2{
+	display: grid;
+	grid-template-columns: repeat(3, 1fr); /* 每行三个等宽列 */
+	align-items: center;
+	gap: 10px; /* 行与列之间的间隔 */
+}
+.del{
+	position: absolute;
+	top: 10rpx;
+	right: 10rpx;
+	width: 40rpx;
+	height: 40rpx;
+}
 
 .btns{
 	background: #ffffff;
@@ -86,4 +106,9 @@
 	border-radius: 100rpx;
 	text-align: center;
 	line-height: 80rpx;
+}
+.picker{
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
 }

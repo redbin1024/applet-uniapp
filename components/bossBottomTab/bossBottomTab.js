@@ -40,7 +40,7 @@ Component({
   },
   methods: {
     nav(e){
-      const data = e.currentTarget.dataset
+      const data = rentTarget.dataset
       const url = data.path
       if (url){
         wx.redirectTo({

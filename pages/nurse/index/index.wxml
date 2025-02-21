@@ -11,7 +11,7 @@
 		</view>
 	</view>
 	<view class="container">
-		<view class="list-item" wx:for="{{nurseList}}" wx:key="index">
+		<view class="list-item" wx:for="{{nurseList}}" wx:key="index" bindtap="next" data-id="{{item.customerId}}">
       <view class="list-mark">
 				{{item.roomNumber}}
 			</view>
@@ -43,7 +43,7 @@
 		<view class="menu-item" id="item1" bindtap="babyList" data-type="1">
 			<image src="http://cdn.xiaodingdang1.com/2025/02/19/9087cb754a12428bbad6ca51f4f275bb.png" mode="" style="width:124rpx;	height: 124rpx;"/>
 		</view>
-		<view class="menu-item" id="item2">
+		<view class="menu-item" id="item2" bindtap="babyList" data-type="2">
 			<image src="http://cdn.xiaodingdang1.com/2025/02/19/da53fd0a3238468d9d5a44ea81df9ffe.png" mode="" style="width:124rpx;	height: 124rpx;"/>
 		</view>
 		<view class="menu-item" id="item3">

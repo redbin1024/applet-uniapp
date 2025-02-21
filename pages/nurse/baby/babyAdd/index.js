@@ -1,25 +1,130 @@
-// pages/nurse/babyAdd/index.js
+const axios = require('../../../../utils/request.js').default;
+const api = require('../../../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
+    fieldList:[],
     items: [
-      {value: 'USA', name: '美国'},
-      {value: 'CHN', name: '中国', checked: 'true'},
-      {value: 'BRA', name: '巴西'},
-      {value: 'JPN', name: '日本'},
-      {value: 'ENG', name: '英国'},
-      {value: 'FRA', name: '法国'}
-    ]
+      {value: '正常', name: '正常'},
+      {value: '产瘤', name: '产瘤',},
+      {value: '头皮血肿', name: '头皮血肿'},
+      {value: '破皮', name: '破皮'},
+      {value: '其他', name: '其他'},
+    ],
+    items1: [
+      {value: '正常', name: '正常'},
+      {value: '膨出', name: '膨出',},
+      {value: '凹陷', name: '凹陷'},
+      {value: '闭合', name: '闭合'},
+      {value: '其他', name: '其他'},
+    ],
+    items2: [
+      {value: '正常', name: '正常'},
+      {value: '有分泌物左', name: '有分泌物左',},
+      {value: '有分泌物右', name: '有分泌物右'},
+      {value: '出血点左', name: '出血点左'},
+      {value: '出血点右', name: '出血点右'},
+      {value: '其他', name: '其他'},
+    ],
+    items3: [
+      {value: '正常', name: '正常'},
+      {value: '有分泌物左', name: '有分泌物左',},
+      {value: '有分泌物右', name: '有分泌物右'},
+      {value: '耳前痿管左', name: '耳前痿管左'},
+      {value: '耳前痿管右', name: '耳前痿管右'},
+      {value: '耳前息肉左', name: '耳前息肉左'},
+      {value: '耳前息肉右', name: '耳前息肉右'},
+      {value: '外伤', name: '外伤'},
+      {value: '其他', name: '其他'},
+    ],
+    items4: [
+      {value: '正常', name: '正常'},
+      {value: '鹅口疮', name: '鹅口疮',},
+      {value: '唇裂', name: '唇裂'},
+      {value: '颚裂', name: '颚裂'},
+      {value: '舌系带过短', name: '舌系带过短'},
+      {value: '珍珠囊肿', name: '珍珠囊肿'},
+      {value: '其他', name: '其他'},
+    ],
+    items5: [
+      {value: '正常', name: '正常'},
+      {value: '青紫', name: '青紫',},
+      {value: '苍白', name: '苍白'},
+      {value: '黄染', name: '黄染'},
+      {value: '其他', name: '其他'},
+    ],
+    items6: [
+      {value: '正常', name: '正常'},
+      {value: '硬块', name: '硬块',},
+      {value: '斜颈', name: '斜颈'},
+      {value: '锁骨骨折', name: '锁骨骨折'},
+      {value: '其他', name: '其他'},
+    ],
+    items7: [
+      {value: '正常', name: '正常'},
+      {value: '胀气', name: '胀气',},
+      {value: '肝脾肿块', name: '肝脾肿块'},
+      {value: '其他', name: '其他'},
+    ],
+    items8: [
+      {value: '脱落', name: '脱落'},
+      {value: '未脱落', name: '未脱落',},
+      {value: '有分泌物', name: '有分泌物'},
+      {value: '脐肉芽', name: '脐肉芽'},
+      {value: '其他', name: '其他'},
+    ],
+    items9: [
+      {value: '正常', name: '正常'},
+      {value: '睾丸未降', name: '睾丸未降',},
+      {value: '阴囊水肿', name: '阴囊水肿'},
+      {value: '其他', name: '其他'},
+    ],
+    items10: [
+      {value: '正常', name: '正常'},
+      {value: '手断掌左', name: '手断掌左',},
+      {value: '手断掌右', name: '手断掌右'},
+      {value: '其他', name: '其他'},
+    ],
+    items11: [
+      {value: '正常', name: '正常'},
+      {value: '异常', name: '异常'},
+    ],
+    from:{
+    babyId:'',
+    temperature:'',
+    jaundiceValue:'',
+    height:'',
+    weight:'',
+    rashLocation:'',
+    hemangiomaLocation:'',
+    mongolianSpotLocation:'',
+    notes:'',
+    imageInfo:[],
+    head:'',
+    fontanelle:'',
+    eyes:'',
+    nose:'',
+    mouth:'',
+    face:'',
+    neck:'',
+    abdomen:'',
+    umbilicus:'',
+    genitals:'',
+    limbs:'',
+    muscleTone:'',
+    },
+    indexSel:''
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+    this.getDetailByCustomerId(options.customerId)
+    this.getField()
   },
 
   /**
@@ -70,14 +175,18 @@ Page({
   onShareAppMessage() {
 
   },
+  checkboxChange1(e){
+    const values = e.detail.value
+    this.setData({
+      'from.muscleTone':values
+    })
+  },
   checkboxChange(e) {
-    console.log('checkbox发生change事件，携带value值为：', e.detail.value)
-
+    let type=e.currentTarget.dataset.type
     const items = this.data.items
     const values = e.detail.value
     for (let i = 0, lenI = items.length; i < lenI; ++i) {
       items[i].checked = false
-
       for (let j = 0, lenJ = values.length; j < lenJ; ++j) {
         if (items[i].value === values[j]) {
           items[i].checked = true
@@ -85,15 +194,82 @@ Page({
         }
       }
     }
+    let head= values.join(',')//头部
+    let fontanelle= values.join(',')//囟门情况
+    let eyes= values.join(',')//眼部情况
+    let nose= values.join(',')//鼻部情况
+    let mouth= values.join(',')//口腔情况
+    let face= values.join(',')//面部情况
+    let neck= values.join(',')//颈部情况
+    let abdomen= values.join(',')//腹部情况
+    let umbilicus= values.join(',')//脐部情况
+    let genitals= values.join(',')//生殖器情况
+    let limbs= values.join(',')//四肢情况
+    if (type==1) {
+      this.setData({
+        'from.head':head
+      })
+    }else if (type==2) {
+      this.setData({
+        'from.fontanelle':fontanelle
+      })
+    }else if (type==3) {
+      this.setData({
+        'from.eyes':eyes
+      })
+    }
+    else if (type==4) {
+      this.setData({
+        'from.nose':nose
+      })
+    }
+    else if (type==5) {
+      this.setData({
+        'from.mouth':mouth
+      })
+    }
+    else if (type==6) {
+      this.setData({
+        'from.face':face
+      })
+    }
+    else if (type==7) {
+      this.setData({
+        'from.neck':neck
+      })
+    }
+    else if (type==8) {
+      this.setData({
+        'from.abdomen':abdomen
+      })
+    }
+    else if (type==9) {
+      this.setData({
+        'from.umbilicus':umbilicus
+      })
+    }
+    else if (type==10) {
+      this.setData({
+        'from.genitals':genitals
+      })
+    } else if (type==11) {
+      this.setData({
+        'from.limbs':limbs
+      })
+    }
+  },
+  bindInput(e){//输入框
+    let name=e.currentTarget.dataset.name
+    let value=e.detail.value
     this.setData({
-      items
+      [`${name}`]:value
     })
   },
-   // 上传图片
+  // 上传图片
  chooseImg: function (e) { 
   var that = this;
-  var contentPhotos = this.data.contentPhotos;
-  if (contentPhotos.length >= 6) {
+  var imageInfo = this.data.from.imageInfo;
+  if (imageInfo.length >= 6) {
     wx.showToast({
       icon: 'none',
       title: '最多上传6张图片',
@@ -106,21 +282,13 @@ Page({
     sourceType: ['album', 'camera'], // 可以指定来源是相册还是相机，默认二者都有
     success: function (res) {
       var tempFilePaths = res.tempFilePaths;
-      var contentPhotos = that.data.contentPhotos;
-      let picNum = tempFilePaths.length
         wx.showLoading({
           title: '图片上传中',
         })
-      for (var i = 0; i < tempFilePaths.length; i++) {
-        if (contentPhotos.length >= 6) {
-          that.setData({
-            contentPhotos: contentPhotos
-          });
-          return false;
-        } else {
-          contentPhotos.push(tempFilePaths[i]);
+        console.log(res);
+        imageInfo.push(tempFilePaths[0]);
           wx.uploadFile({
-            filePath: tempFilePaths[i],
+            filePath: tempFilePaths[0],
             name: 'file',
             url: api.uploadOSS,
             formData: {
@@ -138,7 +306,7 @@ Page({
                 let datas = that.data.imgUrl
                 datas.push(data.data.url)
                 that.setData({
-                  imgUrl: datas,
+                  'imgUrl': datas,
                 })
               }else{
                 wx.showToast({
@@ -146,19 +314,103 @@ Page({
                   title: data.msg,
                 })
               }
-         
-           
             }
           })
-        }
-      }
       // 返回选定照片的本地文件路径列表，tempFilePath可以作为img标签的src属性显示图片
       that.setData({
-        contentPhotos: contentPhotos,
+        'from.imageInfo': imageInfo,
         videosShow:false
       });
     
     }
   });
+},
+previewImage: function(e) {
+  var current = e.currentTarget.dataset.src;
+  var url = e.currentTarget.dataset.url;
+  wx.previewImage({
+    current: current, // 当前显示图片的http链接
+    urls: url// 需要预览的图片http链接列表
+  })
+  },
+  del(e){
+    console.log(e);
+    var index = e.currentTarget.dataset.index
+    let imageInfo=this.data.from.imageInfo
+    imageInfo.splice(index,1)
+    this.setData({
+      'from.imageInfo':imageInfo
+    })
+  },
+  add(){
+    //提交
+    let left=this
+          axios.post(left.data.id?api.babyCareUpdate:api.babyCareInsert,left.data.from).then(res => {
+              if(res.data.code==200){
+                wx.showToast({
+                  title:  '提交成功',
+                  icon: 'none',
+                  duration: 2000//持续的时间
+                })
+                setTimeout(()=>{
+                  wx.navigateBack({
+                    delta: 1  // 返回的页面数，如果 delta 大于现有页面数，则返回到首页。
+                  });
+                },2000)
+              }else{
+                wx.showToast({
+                  title:  res.data.msg,
+                  icon: 'none',
+                  duration: 2000//持续的时间
+                })
+              }
+          })
+  },
+getDetailByCustomerId(customerId){
+  let left=this
+  let data={
+    customerId:customerId
+  }
+  axios.get(api.getDetailByCustomerId,data).then(res => {
+      if(res.data.code==200){
+        left.setData({
+          nameList:res.data.data,
+        })
+      }else{
+        wx.showToast({
+          title:  res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+      }
+  })
+},
+bindPickerChange(e){//宝宝姓名
+  let value=e.detail.value
+  this.setData({
+    babyName:this.data.nameList[value].babyName,
+    'from.babyId':this.data.nameList[value].babyId,
+    indexSel:value
+  })
+},
+getField(){//通过表明获取所有列
+  let left=this
+  let data={
+    tableName:'biz_baby_care'
+  }
+        axios.get(api.getField,data).then(res => {
+            if(res.data.code==200){
+              let data=res.data.data
+                  left.setData({
+                    fieldList:data,
+                  })
+            }else{
+              wx.showToast({
+                title:  res.data.msg,
+                icon: 'none',
+                duration: 2000//持续的时间
+              })
+            }
+        })
 },
 })

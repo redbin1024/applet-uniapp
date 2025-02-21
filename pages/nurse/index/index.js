@@ -7,7 +7,8 @@ Page({
    */
   data: {
     nurseList:[],
-    showBtn:true
+    showBtn:false,
+    customerId:""
   },
 
   /**
@@ -88,15 +89,22 @@ Page({
     })
   },
   babyList(e){
-    let babyTypt=e.currentTarget.dataset.type
+    let babyType=e.currentTarget.dataset.type
     wx.navigateTo({
-      url: '/pages/nurse/baby/babyList/index',
+      url: '/pages/nurse/baby/babyList/index?customerId='+this.data.customerId+'&babyType='+babyType,
     })
   },
   addClick(e){
     let item=e.currentTarget.dataset.item
     wx.navigateTo({
       url: '/pages/nurse/baby/babyMessage/index?customerId='+item.customerId+'&customerName='+item.customerName, 
+    })
+  },
+  next(e){
+    let customerId=e.currentTarget.dataset.id
+    this.setData({
+      showBtn:!this.data.showBtn,
+      customerId:customerId
     })
   }
 })

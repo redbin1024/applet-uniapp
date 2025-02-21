@@ -35,7 +35,7 @@
 					宝宝姓名
 				</view>
 				<view class="list_2">
-					<input type="text" placeholder="请输入宝宝姓名" bindInput="bindInput" data-name="from.babyName"/>
+					<input type="text" placeholder="请输入宝宝姓名" bindinput="bindInput" data-name="from.babyName"/>
 				</view>
 			</view>
 			<view class="fgx"></view>
@@ -75,7 +75,7 @@
 					出生日期
 				</view>
 				<view class="list_2">
-					<picker mode="date" fields="month" value="{{from.birthDate}}" bindchange="bindDateChange" class="date1">
+					<picker mode="date" value="{{from.birthDate}}" bindchange="bindDateChange" class="date1">
 						<view class="pickers">
 							<view class="picker">
 								{{from.birthDate==''?'请选择出生日期':from.birthDate}}
@@ -93,7 +93,7 @@
 				出生体重
 			</view>
 			<view class="list_2">
-				<input type="text" placeholder="请输入出生体重" bindInput="bindInput" data-name="from.birthWeight"/>
+				<input type="text" placeholder="请输入出生体重" bindinput="bindInput" data-name="from.birthWeight"/>
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -104,7 +104,7 @@
 				出生身高
 			</view>
 			<view class="list_2">
-				<input type="text" placeholder="请输入出生身高" bindInput="bindInput" data-name="from.birthHeight"/>
+				<input type="text" placeholder="请输入出生身高" bindinput="bindInput" data-name="from.birthHeight"/>
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -115,7 +115,7 @@
 					头围
 				</view>
 				<view class="list_2">
-					<input type="text" placeholder="请输入头围" bindInput="bindInput" data-name="from.headCircumference"/>
+					<input type="text" placeholder="请输入头围" bindinput="bindInput" data-name="from.headCircumference"/>
 				</view>
 			</view>
 			<view class="fgx"></view>
@@ -160,7 +160,7 @@
 			<view class="title">
 				备注信息
 			</view>
-			<textarea placeholder="请输入备注信息" class="textarea" bindInput="bindInput" data-name="from.remarks"/>
+			<textarea placeholder="请输入备注信息" class="textarea" bindinput="bindInput" data-name="from.remarks"/>
 		</view>
      <view  wx:if="{{fieldList[12].isEnabled}}">
 			<view class="title">

@@ -9,14 +9,20 @@ Page({
     pageSize: 10,
     pageNum: 1,
     types:'',
-    list:[]
+    list:[],
+    customerId:'',
+    babyType:''
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    this.getList()
+    
+    this.setData({
+      customerId:options.customerId,
+      babyType:options.babyType
+    })
   },
 
   /**
@@ -30,7 +36,8 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-
+    this.getList(this.data.customerId)
+  
   },
 
   /**
@@ -73,17 +80,64 @@ Page({
 
   },
   add(){
-    wx.navigateTo({
-      url: '/pages/nurse/baby/babyAdd/index',
-    })
+    if(this.data.babyType==1){//喂奶记录
+      wx.navigateTo({
+        url: '/pages/nurse/baby/babyRecordAdd/index?customerId='+this.data.customerId,
+      })
+    }else if(this.data.babyType==2){//宝宝护理
+      wx.navigateTo({
+        url: '/pages/nurse/baby/babyAdd/index?customerId='+this.data.customerId,
+      })
+    }
+    
   },
-  getList(){
+  babyFeedingDelete(e){
+    let id=e.currentTarget.dataset.id
+    let left=this
+    wx.showModal({
+      title: '提示',
+      content: '确定删除该记录吗?',
+      success: function (res) {
+        if (res.confirm) {
+          let param = {
+            id:id,
+          };
+          axios
+            .get(left.data.babyType==1?api.babyFeedingDelete:left.data.babyType==2?api.babyCareDelete:'', param)
+            .then((res) => {
+              if (res.data.code == 200) {
+                wx.showToast({
+                  title:  '删除成功',
+                  icon: 'none',
+                  duration: 2000//持续的时间
+                })
+                left.getList(left.data.customerId)
+              }else{
+                wx.showToast({
+                  title:  res.data.msg,
+                  icon: 'none',
+                  duration: 2000//持续的时间
+                })
+              }
+            });
+        } else if (res.cancel) {
+          
+        }
+      },
+      fail: function (err) {
+        console.error('弹窗失败', err);
+        // 弹窗失败的错误处理
+      }
+    });
+    
+  },
+  getList(customerId){
     let left=this
     let param = {
-      babyId:'1856625934851948545',
+      customerId:customerId,
     };
     axios
-      .get(api.babyCareList, param)
+      .get(left.data.babyType==1?api.babyFeedingList:left.data.babyType==2?api.babyCareList:'', param)
       .then((res) => {
         if (res.data.code == 200) {
           left.setData({
@@ -103,5 +157,11 @@ Page({
           //     })
         }
       });
+  },
+  next(e){
+    let id=e.currentTarget.dataset.id
+    wx.navigateTo({
+      url: '/pages/nurse/baby/babyRecordAdd/index?id='+id+'&customerId='+this.data.customerId,
+    })
   }
 })

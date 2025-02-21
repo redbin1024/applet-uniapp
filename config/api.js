@@ -293,7 +293,19 @@ module.exports = {
     enabledField: baseUrl + "mp/field/config/enabledField", //更新单个列开启关闭状态
     getNurseList: baseUrl + "mp/field/config/getNurseList", //查询宝妈护理列表
     createInfo: baseUrl + "mp/baby/info/createInfo", //创建宝宝信息
-    babyCareList: baseUrl + "mp/baby/care/list", //创建宝宝信息
+    getDetailByCustomerId: baseUrl + "mp/baby/info/getDetailByCustomerId", //获取宝宝信息
+
+    //喂奶
+    babyFeedingInsert: baseUrl + "mp/baby/feeding/insert", //新增宝宝喂奶记录
+    babyFeedingList: baseUrl + "mp/baby/feeding/list", //喂奶记录列表
+    babyFeedingDelete: baseUrl + "mp/baby/feeding/delete", //喂奶删除记录
+    babyFeedingGetDetail: baseUrl + "mp/baby/feeding/getDetail", //获取记录详情 （宝宝喂奶）
+    babyFeedingUpdate: baseUrl + "mp/baby/feeding/update", //修改宝宝喂奶记录
+    //护理
+    babyCareList: baseUrl + "mp/baby/care/list", //护理记录列表
+    babyCareInsert: baseUrl + "mp/baby/care/insert", //新增宝宝护理记录
+    babyCareUpdate: baseUrl + "mp/baby/care/update", //修改宝宝护理记录
+    babyCareDelete: baseUrl + "mp/baby/care/delete", //删除宝宝护理记录
 };
 
 

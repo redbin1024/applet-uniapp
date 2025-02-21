@@ -218,7 +218,7 @@ bindDateChange(e){
   //出生日期
   let birthDate=e.detail.value
   this.setData({
-    birthDate:birthDate
+    'from.birthDate':birthDate
   })
 },
 bindPickerChanges1(e){
@@ -242,7 +242,16 @@ add(){
   let left=this
         axios.post(api.createInfo,left.data.from).then(res => {
             if(res.data.code==200){
-             
+              wx.showToast({
+                title:  '提交成功',
+                icon: 'none',
+                duration: 2000//持续的时间
+              })
+              setTimeout(()=>{
+                wx.navigateBack({
+                  delta: 1  // 返回的页面数，如果 delta 大于现有页面数，则返回到首页。
+                });
+              },2000)
             }else{
               wx.showToast({
                 title:  res.data.msg,
