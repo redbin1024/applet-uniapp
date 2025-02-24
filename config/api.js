@@ -306,6 +306,34 @@ module.exports = {
     babyCareInsert: baseUrl + "mp/baby/care/insert", //新增宝宝护理记录
     babyCareUpdate: baseUrl + "mp/baby/care/update", //修改宝宝护理记录
     babyCareDelete: baseUrl + "mp/baby/care/delete", //删除宝宝护理记录
+    babyCareDetail: baseUrl + "mp/baby/care/getDetail", //获取记录详情 （宝宝护理）
+    //用药
+    babyMedicationList: baseUrl + "mp/baby/medication/list", //用药记录列表
+    babyMedicationinsert: baseUrl + "mp/baby/medication/insert", //新增宝宝用药记录
+    babyMedicationUpdate: baseUrl + "mp/baby/medication/update", //修改宝宝用药记录
+    babyMedicationDelete: baseUrl + "mp/baby/medication/delete", //删除宝宝用药记录
+    babyMedicationGetDetail: baseUrl + "mp/baby/medication/getDetail", //获取记录详情 （宝宝用药）
+
+    //跟换尿不湿
+    babyDiaperList: baseUrl + "mp/baby/diaper/list", //尿布记录列表
+    babyDiaperinsert: baseUrl + "mp/baby/diaper/insert", //新增宝宝尿布记录
+    babyDiaperUpdate: baseUrl + "mp/baby/diaper/update", //修改宝宝尿布记录
+    babyDiaperDelete: baseUrl + "mp/baby/diaper/delete", //删除宝宝尿布记录
+    babyDiaperDetail: baseUrl + "mp/baby/diaper/getDetail", //获取记录详情 （宝宝尿布）
+
+    //宝宝洗澡
+    babyBathList: baseUrl + "mp/baby/bath/list", //洗澡记录列表
+    babyBathinsert: baseUrl + "mp/baby/bath/insert", //新增宝宝洗澡记录
+    babyBathUpdate: baseUrl + "mp/baby/bath/update", //修改宝宝洗澡记录
+    babybathDelete: baseUrl + "mp/baby/bath/delete", //删除宝宝洗澡记录
+    babyBathDetail: baseUrl + "mp/baby/bath/getDetail", //获取记录详情 （宝宝洗澡）
+
+      //宝宝常规记录
+      babyRoutineList: baseUrl + "mp/baby/routine/list", //规记录列表
+      babyRoutineinsert: baseUrl + "mp/baby/routine/insert", //新增宝宝常规记录
+      babyRoutineUpdate: baseUrl + "mp/baby/routine/update", //修改宝宝常规记录
+      babyRoutineDelete: baseUrl + "mp/baby/routine/delete", //删除记录
+      babyRoutineDetail: baseUrl + "mp/baby/routine/getDetail", //获取记录详情 （宝宝规）
 };
 
 

@@ -27,11 +27,11 @@
 }
 .list_1{
 	color: #828282;
-	width: 40%;
+	width: 30%;
 }
 .list_2{
 	color: #333333;
-	width: 60%;
+	width: 70%;
 	text-align: right
 }
 .list_2 input{
@@ -65,10 +65,22 @@
 	margin-top: 20rpx;
 }
 .chooseImg1{
-	width: 45rpx;
+	width: 50rpx;
 	height: 40rpx;
 }
-
+.chooseImg2{
+	display: grid;
+	grid-template-columns: repeat(3, 1fr); /* 每行三个等宽列 */
+	align-items: center;
+	gap: 10px; /* 行与列之间的间隔 */
+}
+.del{
+	position: absolute;
+	top: 10rpx;
+	right: 10rpx;
+	width: 40rpx;
+	height: 40rpx;
+}
 .btns{
 	background: #ffffff;
 	padding:20rpx 24rpx 70rpx 24rpx;

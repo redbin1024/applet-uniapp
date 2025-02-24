@@ -97,7 +97,7 @@
 					入住体温
 				</view>
 				<view class="list_2">
-					<input type="text" placeholder="请输入体温" bindinput="bindInput" data-name="from.temperature"/>
+					<input type="text" value="{{from.temperature}}" placeholder="请输入体温" bindinput="bindInput" data-name="from.temperature"/>
 				</view>
 			</view>
 		</view>
@@ -108,7 +108,7 @@
 				黄疸值mg/dl
 			</view>
 			<view class="list_2">
-				<input type="text" placeholder="请输入黄疸值" bindinput="bindInput" data-name="from.jaundiceValue"/>
+				<input type="text" value="{{from.jaundiceValue}}" placeholder="请输入黄疸值" bindinput="bindInput" data-name="from.jaundiceValue"/>
 			</view>
 		</view>
 		</view>
@@ -119,7 +119,7 @@
 					入住身高
 				</view>
 				<view class="list_2">
-					<input type="text" placeholder="请输入身高" bindinput="bindInput" data-name="from.height"/>
+					<input type="text" value="{{from.height}}" placeholder="请输入身高" bindinput="bindInput" data-name="from.height"/>
 				</view>
 			</view>
 		</view>
@@ -130,7 +130,7 @@
 					入住体重
 				</view>
 				<view class="list_2">
-					<input type="text" placeholder="请输入体重" bindinput="bindInput" data-name="from.weight"/>
+					<input type="text" value="{{from.weight}}" placeholder="请输入体重" bindinput="bindInput" data-name="from.weight"/>
 				</view>
 			</view>
 		</view>
@@ -358,7 +358,7 @@
 				红疹部位
 			</view>
 			<view class="list_2">
-				<input type="text" placeholder="请输入红疹部位" bindinput="bindInput" data-name="from.rashLocation"/>
+				<input type="text" value="{{from.rashLocation}}" placeholder="请输入红疹部位" bindinput="bindInput" data-name="from.rashLocation"/>
 			</view>
 		</view>
 		</view>
@@ -369,7 +369,7 @@
 				血管瘤部位
 			</view>
 			<view class="list_2">
-				<input type="text" placeholder="请输入血管瘤部位" bindinput="bindInput" data-name="from.hemangiomaLocation"/>
+				<input type="text" value="{{from.hemangiomaLocation}}" placeholder="请输入血管瘤部位" bindinput="bindInput" data-name="from.hemangiomaLocation"/>
 			</view>
 		</view>
 		</view>
@@ -380,7 +380,7 @@
 				蒙古斑部位
 			</view>
 			<view class="list_2">
-				<input type="text" placeholder="请输入蒙古斑部位" bindinput="bindInput" data-name="from.mongolianSpotLocation"/>
+				<input type="text" value="{{from.mongolianSpotLocation}}" placeholder="请输入蒙古斑部位" bindinput="bindInput" data-name="from.mongolianSpotLocation"/>
 			</view>
 		</view>
 		</view>
@@ -389,7 +389,7 @@
 		<view class="title">
 			备注信息
 		</view>
-		<textarea value="" placeholder="请输入备注信息" class="textarea" bindinput="bindInput" data-name="from.notes"/>
+		<textarea value="{{from.notes}}" placeholder="请输入备注信息" class="textarea" bindinput="bindInput" data-name="from.notes"/>
 		</view>
 		<view wx:if="{{fieldList[21].isEnabled}}">
 		<view class="title">

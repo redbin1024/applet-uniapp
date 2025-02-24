@@ -92,6 +92,7 @@ Page({
       {value: '正常', name: '正常'},
       {value: '异常', name: '异常'},
     ],
+    items12:['手断掌左','其他'],
     from:{
     babyId:'',
     temperature:'',
@@ -125,6 +126,13 @@ Page({
   onLoad(options) {
     this.getDetailByCustomerId(options.customerId)
     this.getField()
+    if(options.id){
+      this.babyCareDetail(options.id)
+      this.setData({
+        id:options.id
+      })
+     }
+   
   },
 
   /**
@@ -174,6 +182,92 @@ Page({
    */
   onShareAppMessage() {
 
+  },
+  babyCareDetail(id){
+    let left=this
+    let data={
+      id:id
+    }
+    axios.get(api.babyCareDetail,data).then(res => {
+        if(res.data.code==200){
+          let data=res.data.data
+          let head= data.head.split(',')//头部
+          let fontanelle= data.fontanelle.split(',')//囟门情况
+          let eyes= data.eyes.split(',')//眼部情况
+          let nose= data.nose.split(',')//鼻部情况
+          let mouth= data.mouth.split(',')//口腔情况
+          let face= data.face.split(',')//面部情况
+          let neck= data.neck.split(',')//颈部情况
+          let abdomen= data.abdomen.split(',')//腹部情况
+          let umbilicus= data.umbilicus.split(',')//脐部情况
+          let genitals= data.genitals.split(',')//生殖器情况
+          let limbs= data.limbs.split(',')//四肢情况
+          let muscleTone= data.muscleTone.split(',')//肌张力    
+          left.setData({
+            from:res.data.data,
+            babyName:res.data.data.babyName,
+          })
+          left.setData({
+            items: left.data.items.map(item => {
+            item.checked =head.includes(item.value); // 根据条件设置checked属性
+            return item;
+            }),
+            items1: left.data.items1.map(item => {
+              item.checked =fontanelle.includes(item.value); // 根据条件设置checked属性
+              return item;
+              }),
+              items2: left.data.items2.map(item => {
+                item.checked =eyes.includes(item.value); // 根据条件设置checked属性
+                return item;
+                })
+                ,
+              items3: left.data.items3.map(item => {
+                item.checked =nose.includes(item.value); // 根据条件设置checked属性
+                return item;
+                })
+                ,
+                items4: left.data.items4.map(item => {
+                  item.checked =mouth.includes(item.value); // 根据条件设置checked属性
+                  return item;
+                  }),
+                  items5: left.data.items5.map(item => {
+                    item.checked =face.includes(item.value); // 根据条件设置checked属性
+                    return item;
+                    }),
+                    items6: left.data.items6.map(item => {
+                      item.checked =neck.includes(item.value); // 根据条件设置checked属性
+                      return item;
+                      })
+                      ,
+                    items7: left.data.items7.map(item => {
+                      item.checked =abdomen.includes(item.value); // 根据条件设置checked属性
+                      return item;
+                      }) ,
+                      items8: left.data.items8.map(item => {
+                        item.checked =umbilicus.includes(item.value); // 根据条件设置checked属性
+                        return item;
+                        }),
+                        items9: left.data.items9.map(item => {
+                          item.checked =genitals.includes(item.value); // 根据条件设置checked属性
+                          return item;
+                          }),
+                          items10: left.data.items10.map(item => {
+                            item.checked =limbs.includes(item.value); // 根据条件设置checked属性
+                            return item;
+                            }),
+                            items11: left.data.items11.map(item => {
+                              item.checked =muscleTone.includes(item.value); // 根据条件设置checked属性
+                              return item;
+                              })
+    });
+        }else{
+          wx.showToast({
+            title:  res.data.msg,
+            icon: 'none',
+            duration: 2000//持续的时间
+          })
+        }
+    })
   },
   checkboxChange1(e){
     const values = e.detail.value

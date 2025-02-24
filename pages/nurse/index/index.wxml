@@ -46,16 +46,16 @@
 		<view class="menu-item" id="item2" bindtap="babyList" data-type="2">
 			<image src="http://cdn.xiaodingdang1.com/2025/02/19/da53fd0a3238468d9d5a44ea81df9ffe.png" mode="" style="width:124rpx;	height: 124rpx;"/>
 		</view>
-		<view class="menu-item" id="item3">
+		<view class="menu-item" id="item3" bindtap="babyList" data-type="3">
 			<image src="http://cdn.xiaodingdang1.com/2025/02/19/6be47c1f106d41a8a92e59dff53abddd.png" mode="" style="width:124rpx;	height: 124rpx;"/>
 		</view>
-		<view class="menu-item" id="item4">
+		<view class="menu-item" id="item4" bindtap="babyList" data-type="4">
 			<image src="http://cdn.xiaodingdang1.com/2025/02/19/64c4dea566d34fb5af93de9501a754ee.png" mode="" style="width:124rpx;	height: 124rpx;"/>
 		</view>
-		<view class="menu-item" id="item5">
+		<view class="menu-item" id="item5" bindtap="babyList" data-type="5">
 			<image src="http://cdn.xiaodingdang1.com/2025/02/19/4b6ba75e756f4fe98e41878962cc5ad2.png" mode="" style="width:124rpx;	height: 124rpx;"/>
 		</view>
-		<view class="menu-item" id="item6">
+		<view class="menu-item" id="item6" bindtap="babyList" data-type="6">
 			<image src="http://cdn.xiaodingdang1.com/2025/02/19/f47aea3372814b2c989e68909009a6e8.png" mode="" style="width:124rpx;	height: 124rpx;"/>
 		</view>
 	</view>

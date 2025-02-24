@@ -1,87 +1,102 @@
 <view class="main">
 	<view class="content">
-		<view class="list">
-			<view class="list_1">
-			<text style="color: #FF0000;">*</text>宝宝姓名
+		<view wx:if="{{fieldList[0].isEnabled}}">
+			<view class="list">
+				<view class="list_1">
+				<text style="color: #FF0000;">*</text>宝宝姓名
+				</view>
+				<view class="list_2">
+					<picker bindchange="bindPickerChange" mode="selector" mode:value="{{indexSel}}" range="{{nameList}}" range-key="babyName">
+						<view class="picker">
+						 <view class="pickerTitle">
+							 {{babyName?babyName:'请选择宝宝姓名'}}
+						 </view>
+						 <image
+						 src="http://cdn.xiaodingdang1.com/2025/02/14/efeadb3b0f6f49abb8b3473bcf0fe8eb.png" style="width: 30rpx;height: 30rpx;">
+						</image>
+						</view>
+						</picker>
+				</view>
 			</view>
-			<view class="list_2">
-				<picker bindchange="bindPickerChange3" mode="selector" mode:value="{{indexSel}}" range="{{nameList}}" range-key="name">
-					<view class="picker">
-					 <view class="pickerTitle">
-						 {{babyname}}
-					 </view>
-					 <image
-					 src="http://cdn.xiaodingdang1.com/2025/02/14/efeadb3b0f6f49abb8b3473bcf0fe8eb.png" style="width: 30rpx;height: 30rpx;">
-					</image>
-					</view>
-					</picker>
-			</view>
+			<view class="fgx"></view>
 		</view>
-		<view class="fgx"></view>
-		<view class="list">
-			<view class="list_1">
-				<text style="color: #FF0000;">*</text>记录时间
+		<view wx:if="{{fieldList[1].isEnabled}}">
+			<view class="list">
+				<view class="list_1">
+					<text style="color: #FF0000;">*</text>记录时间
+				</view>
+				<view class="list_2" bind:tap="openPicker">
+					{{from.recordTime?from.recordTime:"请选择记录时间"}}
+				</view>
 			</view>
-			<view class="list_2">
-				<picker bindchange="bindPickerChange3" mode="selector" mode:value="{{indexSel}}" range="{{nameList}}" range-key="name">
-					<view class="picker">
-					 <view class="pickerTitle">
-						 {{babyname}}
-					 </view>
-					 <image
-					 src="http://cdn.xiaodingdang1.com/2025/02/14/efeadb3b0f6f49abb8b3473bcf0fe8eb.png" style="width: 30rpx;height: 30rpx;">
-					</image>
-					</view>
-					</picker>
-			</view>
+			<view class="fgx"></view>
 		</view>
-		<view class="fgx"></view>
+	<view  wx:if="{{fieldList[2].isEnabled}}">
 		<view class="list">
 			<view class="list_1">
 				房间温度
 			</view>
 			<view class="list_2">
-				<input type="text" placeholder="请输入房间问温度"/>
+				<input type="text" value="{{from.roomTemperature}}" placeholder="请输入房间温度" bindinput="bindInput" data-name="from.roomTemperature"/>
 			</view>
 		</view>
 		<view class="fgx"></view>
-		<view class="list">
-			<view class="list_1">
-				房间湿度
+	</view>
+		<view wx:if="{{fieldList[3].isEnabled}}">
+			<view class="list">
+				<view class="list_1">
+					房间湿度
+				</view>
+				<view class="list_2">
+					<input type="text" value="{{from.roomHumidity}}" placeholder="请输入房间湿度"  bindinput="bindInput" data-name="from.roomHumidity"/>
+				</view>
 			</view>
-			<view class="list_2">
-				<input type="text" placeholder="请输入房间问湿度"/>
-			</view>
+			<view class="fgx"></view>
 		</view>
-		<view class="fgx"></view>
+	<view wx:if="{{fieldList[4].isEnabled}}">
 		<view class="list">
 			<view class="list_1">
 				洗澡时长
 			</view>
 			<view class="list_2">
-				<input type="text" placeholder="请输入洗澡时长"/>
+				<input type="text" value="{{from.bathDuration}}" placeholder="请输入洗澡时长"  bindinput="bindInput" data-name="from.bathDuration"/>
 			</view>
 		</view>
 		<view class="fgx"></view>
+	</view>
+	<view wx:if="{{fieldList[5].isEnabled}}">
 		<view class="list">
 			<view class="list_1">
 				体温
 			</view>
 			<view class="list_2">
-				<input type="text" placeholder="请输入体温"/>
+				<input type="text" value="{{from.bodyTemperature}}" placeholder="请输入体温"  bindinput="bindInput" data-name="from.bodyTemperature"/>
 			</view>
 		</view>
 		<view class="fgx"></view>
+	</view>
+	<view wx:if="{{fieldList[6].isEnabled}}">
 		<view class="title">
 			备注信息
 		</view>
-		<textarea value="请输入备注信息" class="textarea"/>
+		<textarea value="{{from.notes}}"  placeholder="请输入备注信息" class="textarea" bindinput="bindInput" data-name="from.notes"/>
+	</view>
+<view wx:if="{{fieldList[7].isEnabled}}">
 		<view class="title">
 			添加照片
 		</view>
-    <view class="chooseImg">
-			 <image src="http://cdn.xiaodingdang1.com/2025/02/13/b13771880a464b9bb8737fbd96e18076.png" mode="" class="chooseImg1"/>
+		<view class="chooseImg2">
+			<view class="chooseImg" bindtap="chooseImg">
+				<image src="http://cdn.xiaodingdang1.com/2025/02/13/b13771880a464b9bb8737fbd96e18076.png" mode="" class="chooseImg1"/>
+		 </view>
+		 <view wx:for="{{from.photoList}}" wx:key="index" style="margin-top: 20rpx;position: relative;">
+			 <image src="http://cdn.xiaodingdang1.com/2025/02/20/4e3b181db4e54c1ca28ce3c6b45546f9.png" mode="" class="del" catchtap="del" data-index="{{index}}"/>
+			 <image src="{{item}}" mode="" style="width: 200rpx;height: 200rpx;border-radius: 8rpx;" bindtap="previewImage"
+			 data-url="{{from.photoList}}" data-src="{{item}}"/>
+		 </view>
 		</view>
+</view>
+	
 	</view>
 </view>
 <view style="height: 150rpx;">
@@ -92,3 +107,8 @@
 		提交
 	</view>
 </view>
+<van-action-sheet show="{{ show }}" bind:close="onClose" bind:getuserinfo="onGetUserInfo">
+	<van-datetime-picker type="datetime" value="{{ currentDate }}" min-date="{{ minDate }}" max-date="{{ maxDate }}" bind:cancel="onCancel"
+		bind:confirm="onConfirm"  bind:change="onChange" />
+</van-action-sheet>
+

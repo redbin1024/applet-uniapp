@@ -1,158 +1,156 @@
 <view class="main">
 	<view class="content">
-		<view class="list">
-			<view class="list_1">
-			<text style="color: #FF0000;">*</text>宝宝姓名
+		<view wx:if="{{fieldList[0].isEnabled}}">
+			<view class="list">
+				<view class="list_1">
+				<text style="color: #FF0000;">*</text>宝宝姓名
+				</view>
+				<view class="list_2">
+					<picker bindchange="bindPickerChange" mode="selector" mode:value="{{indexSel}}" range="{{nameList}}" range-key="babyName">
+						<view class="picker">
+						 <view class="pickerTitle">
+							 {{babyName?babyName:'请选择宝宝姓名'}}
+						 </view>
+						 <image
+						 src="http://cdn.xiaodingdang1.com/2025/02/14/efeadb3b0f6f49abb8b3473bcf0fe8eb.png" style="width: 30rpx;height: 30rpx;">
+						</image>
+						</view>
+						</picker>
+				</view>
 			</view>
-			<view class="list_2">
-				<picker bindchange="bindPickerChange3" mode="selector" mode:value="{{indexSel}}" range="{{nameList}}" range-key="name">
-					<view class="picker">
-					 <view class="pickerTitle">
-						 {{babyname}}
-					 </view>
-					 <image
-					 src="http://cdn.xiaodingdang1.com/2025/02/14/efeadb3b0f6f49abb8b3473bcf0fe8eb.png" style="width: 30rpx;height: 30rpx;">
-					</image>
-					</view>
-					</picker>
-			</view>
+			<view class="fgx"></view>
 		</view>
-		<view class="fgx"></view>
-		<view class="list">
-			<view class="list_1">
-				<text style="color: #FF0000;">*</text>记录时间
+		<view wx:if="{{fieldList[1].isEnabled}}">
+			<view class="list">
+				<view class="list_1">
+					<text style="color: #FF0000;">*</text>记录时间
+				</view>
+				<view class="list_2" bind:tap="openPicker" data-iftype="1">
+					{{from.recordTime?from.recordTime:"请选择记录时间"}}
+				</view>
 			</view>
-			<view class="list_2">
-				<picker bindchange="bindPickerChange3" mode="selector" mode:value="{{indexSel}}" range="{{nameList}}" range-key="name">
-					<view class="picker">
-					 <view class="pickerTitle">
-						 {{babyname}}
-					 </view>
-					 <image
-					 src="http://cdn.xiaodingdang1.com/2025/02/14/efeadb3b0f6f49abb8b3473bcf0fe8eb.png" style="width: 30rpx;height: 30rpx;">
-					</image>
-					</view>
-					</picker>
-			</view>
+			<view class="fgx"></view>
 		</view>
-		<view class="fgx"></view>
+	<view wx:if="{{fieldList[2].isEnabled}}">
 		<view class="list">
 			<view class="list_1">
 				母婴同房送去时问
 			</view>
-			<view class="list_2">
-				<picker bindchange="bindPickerChange3" mode="selector" mode:value="{{indexSel}}" range="{{nameList}}" range-key="name">
-					<view class="picker">
-					 <view class="pickerTitle">
-						 {{babyname}}
-					 </view>
-					 <image
-					 src="http://cdn.xiaodingdang1.com/2025/02/14/efeadb3b0f6f49abb8b3473bcf0fe8eb.png" style="width: 30rpx;height: 30rpx;">
-					</image>
-					</view>
-					</picker>
+			<view class="list_2" bind:tap="openPicker" data-iftype="2">
+				{{from.motherBabySendTime?from.motherBabySendTime:"请选择"}}
 			</view>
 		</view>
 		<view class="fgx"></view>
+	</view>
+	<view  wx:if="{{fieldList[3].isEnabled}}">
 		<view class="list">
 			<view class="list_1">
 				母婴同房接回时间
 			</view>
-			<view class="list_2">
-				<picker bindchange="bindPickerChange3" mode="selector" mode:value="{{indexSel}}" range="{{nameList}}" range-key="name">
-					<view class="picker">
-					 <view class="pickerTitle">
-						 {{babyname}}
-					 </view>
-					 <image
-					 src="http://cdn.xiaodingdang1.com/2025/02/14/efeadb3b0f6f49abb8b3473bcf0fe8eb.png" style="width: 30rpx;height: 30rpx;">
-					</image>
-					</view>
-					</picker>
+			<view class="list_2" bind:tap="openPicker" data-iftype="3">
+				{{from.motherBabyReceiveTime?from.motherBabyReceiveTime:"请选择"}}
 			</view>
 		</view>
 		<view class="fgx"></view>
-		<view class="list">
-			<view class="list_1">
-				宝宝体温(°C)
+	</view>
+		<view wx:if="{{fieldList[4].isEnabled}}">
+			<view class="list">
+				<view class="list_1">
+					宝宝体温(°C)
+				</view>
+				<view class="list_2">
+					<input type="text" value="{{from.temperature}}" placeholder="请输入体温"  bindinput="bindInput" data-name="from.temperature"/>
+				</view>
 			</view>
-			<view class="list_2">
-				<input type="text" placeholder="请输入体温"/>
-			</view>
+			<view class="fgx"></view>
 		</view>
-		<view class="fgx"></view>
+	<view wx:if="{{fieldList[5].isEnabled}}">
 		<view class="list">
 			<view class="list_1">
 				宝宝身高(cm)
 			</view>
 			<view class="list_2">
-				<input type="text" placeholder="请输入身高"/>
+				<input type="text" value="{{from.height}}" placeholder="请输入身高"  bindinput="bindInput" data-name="from.height"/>
 			</view>
 		</view>
 		<view class="fgx"></view>
+	</view>
+	<view wx:if="{{fieldList[6].isEnabled}}">
 		<view class="list">
 			<view class="list_1">
 				宝宝体重(kg)
 			</view>
 			<view class="list_2">
-				<input type="text" placeholder="请输入体重"/>
+				<input type="text" value="{{from.weight}}" placeholder="请输入体重"  bindinput="bindInput" data-name="from.weight"/>
 			</view>
 		</view>
 		<view class="fgx"></view>
+	</view>
+	<view wx:if="{{fieldList[7].isEnabled}}">
 		<view class="list">
 			<view class="list_1">
 				宝宝头围(cm)
 			</view>
 			<view class="list_2">
-				<input type="text" placeholder="请输入头围"/>
+				<input type="text" value="{{from.headCircumference}}" placeholder="请输入头围"  bindinput="bindInput" data-name="from.headCircumference"/>
 			</view>
 		</view>
 		<view class="fgx"></view>
+	</view>
+	<view wx:if="{{fieldList[8].isEnabled}}">
 		<view class="list">
 			<view class="list_1">
 				宝宝胸围(cm)
 			</view>
 			<view class="list_2">
-				<input type="text" placeholder="请输入胸围"/>
+				<input type="text" value="{{from.chestCircumference}}" placeholder="请输入胸围"  bindinput="bindInput" data-name="from.chestCircumference"/>
 			</view>
 		</view>
 		<view class="fgx"></view>
+	</view>
+	<view wx:if="{{fieldList[9].isEnabled}}">
 		<view class="list">
 			<view class="list_1">
 				宝宝黄疸(mg/dl)
 			</view>
 			<view class="list_2">
-				<input type="text" placeholder="请输入黄疸值"/>
+				<input type="text" value="{{from.jaundiceValue}}" placeholder="请输入黄疸值"  bindinput="bindInput" data-name="from.jaundiceValue"/>
 			</view>
 		</view>
 		<view class="fgx"></view>
+	</view>
+	<view wx:if="{{fieldList[10].isEnabled}}">
 		<view class="list">
 			<view class="list_1">
 				宝宝心跳(次/分)
 			</view>
 			<view class="list_2">
-				<input type="text" placeholder="请输入心跳"/>
+				<input type="text" value="{{from.heartRate}}" placeholder="请输入心跳"  bindinput="bindInput" data-name="from.heartRate"/>
 			</view>
 		</view>
 		<view class="fgx"></view>
+	</view>
+	<view wx:if="{{fieldList[11].isEnabled}}">
 		<view class="list">
 			<view class="list_1">
 				呼吸频率(次/分)
 			</view>
 			<view class="list_2">
-				<input type="text" placeholder="请输入频率"/>
+				<input type="text" value="{{from.respiratoryRate}}" placeholder="请输入频率"  bindinput="bindInput" data-name="from.respiratoryRate"/>
 			</view>
 		</view>
 		<view class="fgx"></view>
+	</view>
+	<view wx:if="{{fieldList[12].isEnabled}}">
 		<view class="list">
 			<view class="list_1">
 				宝宝声音
 			</view>
 			<view class="list_2">
-				<picker bindchange="bindPickerChange3" mode="selector" mode:value="{{indexSel}}" range="{{nameList}}" range-key="name">
+				<picker bindchange="bindPickerChange1" mode="selector" mode:value="{{indexSel}}" range="{{soundList}}" range-key="name">
 					<view class="picker">
 					 <view class="pickerTitle">
-						 {{babyname}}
+						 {{from.sound?from.sound:'请选择宝宝声音'}}
 					 </view>
 					 <image
 					 src="http://cdn.xiaodingdang1.com/2025/02/14/efeadb3b0f6f49abb8b3473bcf0fe8eb.png" style="width: 30rpx;height: 30rpx;">
@@ -162,15 +160,17 @@
 			</view>
 		</view>
 		<view class="fgx"></view>
+	</view>
+	<view wx:if="{{fieldList[13].isEnabled}}">
 		<view class="list">
 			<view class="list_1">
 				宝宝肤色
 			</view>
 			<view class="list_2">
-				<picker bindchange="bindPickerChange3" mode="selector" mode:value="{{indexSel}}" range="{{nameList}}" range-key="name">
+				<picker bindchange="bindPickerChange2" mode="selector" mode:value="{{indexSel}}" range="{{skinColorList}}" range-key="name">
 					<view class="picker">
 					 <view class="pickerTitle">
-						 {{babyname}}
+						 {{from.skinColor?from.skinColor:'请选择宝宝肤色'}}
 					 </view>
 					 <image
 					 src="http://cdn.xiaodingdang1.com/2025/02/14/efeadb3b0f6f49abb8b3473bcf0fe8eb.png" style="width: 30rpx;height: 30rpx;">
@@ -180,33 +180,39 @@
 			</view>
 		</view>
 		<view class="fgx"></view>
+	</view>
+	<view wx:if="{{fieldList[14].isEnabled}}">
 		<view class="list">
 			<view class="list_1">
 				过敏史
 			</view>
 			<view class="list_2">
-				<input type="text" placeholder="请输入过敏史"/>
+				<input type="text" value="{{from.allergyHistory}}" placeholder="请输入过敏史"  bindinput="bindInput" data-name="from.allergyHistory"/>
 			</view>
 		</view>
 		<view class="fgx"></view>
+	</view>
+	<view wx:if="{{fieldList[15].isEnabled}}">
 		<view class="list">
 			<view class="list_1">
 				睡眠时长(小时)
 			</view>
 			<view class="list_2">
-				<input type="text" placeholder="请输入睡眠时长"/>
+				<input type="text" value="{{from.sleepDuration}}" placeholder="请输入睡眠时长"  bindinput="bindInput" data-name="from.sleepDuration"/>
 			</view>
 		</view>
 		<view class="fgx"></view>
+	</view>
+	<view wx:if="{{fieldList[16].isEnabled}}">
 		<view class="list">
 			<view class="list_1">
 				班次
 			</view>
 			<view class="list_2">
-				<picker bindchange="bindPickerChange3" mode="selector" mode:value="{{indexSel}}" range="{{nameList}}" range-key="name">
+				<picker bindchange="bindPickerChange3" mode="selector" mode:value="{{indexSel}}" range="{{shiftList}}" range-key="name">
 					<view class="picker">
 					 <view class="pickerTitle">
-						 {{babyname}}
+						 {{from.shift?from.shift:'请选择班次'}}
 					 </view>
 					 <image
 					 src="http://cdn.xiaodingdang1.com/2025/02/14/efeadb3b0f6f49abb8b3473bcf0fe8eb.png" style="width: 30rpx;height: 30rpx;">
@@ -216,15 +222,17 @@
 			</view>
 		</view>
 		<view class="fgx"></view>
+	</view>
+	<view wx:if="{{fieldList[17].isEnabled}}">
 		<view class="list">
 			<view class="list_1">
 				异常情况
 			</view>
 			<view class="list_2">
-				<picker bindchange="bindPickerChange3" mode="selector" mode:value="{{indexSel}}" range="{{nameList}}" range-key="name">
+				<picker bindchange="bindPickerChange4" mode="selector" mode:value="{{indexSel}}" range="{{abnormalConditionList}}" range-key="name">
 					<view class="picker">
 					 <view class="pickerTitle">
-						 {{babyname}}
+						 {{from.abnormalCondition?from.abnormalCondition:'请选择异常情况'}}
 					 </view>
 					 <image
 					 src="http://cdn.xiaodingdang1.com/2025/02/14/efeadb3b0f6f49abb8b3473bcf0fe8eb.png" style="width: 30rpx;height: 30rpx;">
@@ -234,12 +242,23 @@
 			</view>
 		</view>
 		<view class="fgx"></view>
+	</view>
+<view wx:if="{{fieldList[18].isEnabled}}">
 		<view class="title">
 			添加照片
 		</view>
-    <view class="chooseImg">
-			 <image src="http://cdn.xiaodingdang1.com/2025/02/13/b13771880a464b9bb8737fbd96e18076.png" mode="" class="chooseImg1"/>
+		<view class="chooseImg2">
+			<view class="chooseImg" bindtap="chooseImg">
+				<image src="http://cdn.xiaodingdang1.com/2025/02/13/b13771880a464b9bb8737fbd96e18076.png" mode="" class="chooseImg1"/>
+		 </view>
+		 <view wx:for="{{from.photoList}}" wx:key="index" style="margin-top: 20rpx;position: relative;">
+			 <image src="http://cdn.xiaodingdang1.com/2025/02/20/4e3b181db4e54c1ca28ce3c6b45546f9.png" mode="" class="del" catchtap="del" data-index="{{index}}"/>
+			 <image src="{{item}}" mode="" style="width: 200rpx;height: 200rpx;border-radius: 8rpx;" bindtap="previewImage"
+			 data-url="{{from.photoList}}" data-src="{{item}}"/>
+		 </view>
 		</view>
+</view>
+	
 	</view>
 </view>
 <view style="height: 150rpx;">
@@ -250,3 +269,8 @@
 		提交
 	</view>
 </view>
+<van-action-sheet show="{{ show }}" bind:close="onClose" bind:getuserinfo="onGetUserInfo">
+	<van-datetime-picker type="datetime" value="{{ currentDate }}" min-date="{{ minDate }}" max-date="{{ maxDate }}" bind:cancel="onCancel"
+		bind:confirm="onConfirm"  bind:change="onChange" />
+</van-action-sheet>
+

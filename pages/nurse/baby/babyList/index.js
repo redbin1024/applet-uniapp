@@ -88,7 +88,25 @@ Page({
       wx.navigateTo({
         url: '/pages/nurse/baby/babyAdd/index?customerId='+this.data.customerId,
       })
+    }else if(this.data.babyType==3){//宝宝用药
+      wx.navigateTo({
+        url: '/pages/nurse/baby/babyPharmacyAdd/index?customerId='+this.data.customerId,
+      })
+    }else if(this.data.babyType==4){//宝宝尿布
+      wx.navigateTo({
+        url: '/pages/nurse/baby/babyChangeDiapers/index?customerId='+this.data.customerId,
+      })
+    }else if(this.data.babyType==5){//宝宝记录
+      wx.navigateTo({
+        url: '/pages/nurse/baby/babyRecord/index?customerId='+this.data.customerId,
+      })
     }
+    else if(this.data.babyType==6){//宝宝洗澡
+      wx.navigateTo({
+        url: '/pages/nurse/baby/babyBabhAdd/index?customerId='+this.data.customerId,
+      })
+    }
+    
     
   },
   babyFeedingDelete(e){
@@ -103,7 +121,7 @@ Page({
             id:id,
           };
           axios
-            .get(left.data.babyType==1?api.babyFeedingDelete:left.data.babyType==2?api.babyCareDelete:'', param)
+            .get(left.data.babyType==1?api.babyFeedingDelete:left.data.babyType==2?api.babyCareDelete:left.data.babyType==3?api.babyMedicationDelete:left.data.babyType==4?api.babyDiaperDelete:left.data.babyType==5?api.babyRoutineDelete:left.data.babyType==6?api.babybathDelete:'', param)
             .then((res) => {
               if (res.data.code == 200) {
                 wx.showToast({
@@ -137,7 +155,7 @@ Page({
       customerId:customerId,
     };
     axios
-      .get(left.data.babyType==1?api.babyFeedingList:left.data.babyType==2?api.babyCareList:'', param)
+      .get(left.data.babyType==1?api.babyFeedingList:left.data.babyType==2?api.babyCareList:left.data.babyType==3?api.babyMedicationList:left.data.babyType==4?api.babyDiaperList:left.data.babyType==5?api.babyRoutineList:left.data.babyType==6?api.babyBathList:'', param)
       .then((res) => {
         if (res.data.code == 200) {
           left.setData({
@@ -160,8 +178,32 @@ Page({
   },
   next(e){
     let id=e.currentTarget.dataset.id
-    wx.navigateTo({
-      url: '/pages/nurse/baby/babyRecordAdd/index?id='+id+'&customerId='+this.data.customerId,
-    })
+    if(this.data.babyType==1){//喂奶记录
+      wx.navigateTo({
+        url: '/pages/nurse/baby/babyRecordAdd/index?id='+id+'&customerId='+this.data.customerId,
+      })
+    }else if(this.data.babyType==2){//宝宝护理
+      wx.navigateTo({
+        url: '/pages/nurse/baby/babyAdd/index?id='+id+'&customerId='+this.data.customerId,
+      })
+    }else if(this.data.babyType==3){//宝宝用药
+      wx.navigateTo({
+        url: '/pages/nurse/baby/babyPharmacyAdd/index?id='+id+'&customerId='+this.data.customerId,
+      })
+    }else if(this.data.babyType==4){//宝宝尿布
+      wx.navigateTo({
+        url: '/pages/nurse/baby/babyChangeDiapers/index?id='+id+'&customerId='+this.data.customerId,
+      })
+    }else if(this.data.babyType==5){//宝宝记录
+      wx.navigateTo({
+        url: '/pages/nurse/baby/babyRecord/index?id='+id+'&customerId='+this.data.customerId,
+      })
+    }
+    else if(this.data.babyType==6){//宝宝洗澡
+      wx.navigateTo({
+        url: '/pages/nurse/baby/babyBabhAdd/index?id='+id+'&customerId='+this.data.customerId,
+      })
+    }
+    
   }
 })
