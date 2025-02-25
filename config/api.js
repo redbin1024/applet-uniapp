@@ -307,6 +307,7 @@ module.exports = {
     babyCareUpdate: baseUrl + "mp/baby/care/update", //修改宝宝护理记录
     babyCareDelete: baseUrl + "mp/baby/care/delete", //删除宝宝护理记录
     babyCareDetail: baseUrl + "mp/baby/care/getDetail", //获取记录详情 （宝宝护理）
+    babyInfoDetail: baseUrl + "mp/baby/info/getDetail", //获取记录详情 （宝宝护理）
     //用药
     babyMedicationList: baseUrl + "mp/baby/medication/list", //用药记录列表
     babyMedicationinsert: baseUrl + "mp/baby/medication/insert", //新增宝宝用药记录

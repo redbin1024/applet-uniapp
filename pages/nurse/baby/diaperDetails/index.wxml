@@ -1,0 +1,96 @@
+<view class="main">
+	<view class="content">
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				宝宝姓名
+			</view>
+			<view class="list_2">
+				{{detailsList.babyName}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				记录时间
+			</view>
+			<view class="list_2">
+				{{detailsList.recordTime}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				大便颜色
+			</view>
+			<view class="list_2">
+				{{detailsList.stoolColor}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				大便性状
+			</view>
+			<view class="list_2">
+				{{detailsList.stoolConsistency}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				大便量
+			</view>
+			<view class="list_2">
+				{{detailsList.stoolAmount}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				换尿不湿(次)
+			</view>
+			<view class="list_2">
+				{{detailsList.diaperChangeCount}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				小便
+			</view>
+			<view class="list_2">
+				{{detailsList.urine}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				小便次数(次)
+			</view>
+			<view class="list_2">
+				{{detailsList.urineCount}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				异常情况
+			</view>
+			<view class="list_2">
+				{{detailsList.abnormalCondition}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<textarea value="{{detailsList.notes}}" class="textarea" disabled="true"/>
+		<view class="title">
+			照片
+		</view>
+		<view  class="chooseImg2">
+    <view class="chooseImg" wx:for="{{detailsList.photoList}}" wx:key="index">
+			 <image src="{{item}}" mode="" class="chooseImg1" bindtap="previewImage"
+			 data-url="{{detailsList.photoList}}" data-src="{{item}}"/>
+		</view>
+	</view>
+	</view>
+</view>

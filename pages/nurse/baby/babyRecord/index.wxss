@@ -27,11 +27,11 @@
 }
 .list_1{
 	color: #828282;
-	width: 30%;
+	width: 40%;
 }
 .list_2{
 	color: #333333;
-	width: 70%;
+	width: 60%;
 	text-align: right
 }
 .list_2 input{
@@ -88,6 +88,7 @@
 	position: fixed;
 	bottom: 0;
 	width: 100%;
+	z-index: 999;
 }
 .btns1{
 	width: 93%;

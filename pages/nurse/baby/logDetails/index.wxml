@@ -1,0 +1,169 @@
+<view class="main">
+	<view class="content">
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				宝宝姓名
+			</view>
+			<view class="list_2">
+				{{detailsList.babyName}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				记录时间
+			</view>
+			<view class="list_2">
+				{{detailsList.recordTime}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				母婴同房送去时间
+			</view>
+			<view class="list_2">
+				{{detailsList.motherBabySendTime}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				母婴同房接回时间
+			</view>
+			<view class="list_2">
+				{{detailsList.motherBabyReceiveTime}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				宝宝体温(°C)
+			</view>
+			<view class="list_2">
+				{{detailsList.temperature}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				宝宝身高(cm)
+			</view>
+			<view class="list_2">
+				{{detailsList.height}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				宝宝体重(kg)
+			</view>
+			<view class="list_2">
+				{{detailsList.weight}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				宝宝头围(cm)
+			</view>
+			<view class="list_2">
+				{{detailsList.headCircumference}}
+			</view>
+		</view>	<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				宝宝胸围(cm)
+			</view>
+			<view class="list_2">
+				{{detailsList.chestCircumference}}
+			</view>
+		</view>	<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				宝宝黄疸(mg/dl)
+			</view>
+			<view class="list_2">
+				{{detailsList.jaundiceValue}}
+			</view>
+		</view>	<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				宝宝心跳(次/分)
+			</view>
+			<view class="list_2">
+				{{detailsList.heartRate}}
+			</view>
+		</view>	<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				呼吸频率(次/分)
+			</view>
+			<view class="list_2">
+				{{detailsList.respiratoryRate}}
+			</view>
+		</view>	<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				宝宝声音
+			</view>
+			<view class="list_2">
+				{{detailsList.sound}}
+			</view>
+		</view>	<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				宝宝肤色
+			</view>
+			<view class="list_2">
+				{{detailsList.skinColor}}
+			</view>
+		</view>	<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				过敏史
+			</view>
+			<view class="list_2">
+				{{detailsList.allergyHistory}}
+			</view>
+		</view>	
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				睡眠时长(小时)
+			</view>
+			<view class="list_2">
+				{{detailsList.sleepDuration}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				班次
+			</view>
+			<view class="list_2">
+				{{detailsList.shift}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				异常情况
+			</view>
+			<view class="list_2">
+				{{detailsList.abnormalCondition}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="title">
+			照片
+		</view>
+		<view  class="chooseImg2">
+    <view class="chooseImg" wx:for="{{detailsList.photoList}}" wx:key="index">
+			 <image src="{{item}}" mode="" class="chooseImg1" bindtap="previewImage"
+			 data-url="{{detailsList.photoList}}" data-src="{{item}}"/>
+		</view>
+	</view>
+	</view>
+</view>

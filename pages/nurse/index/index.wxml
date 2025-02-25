@@ -38,7 +38,7 @@
 <view>
 
 </view>
-<view class="fan-menu" wx:if="{{showBtn}}">
+<view class="fan-menu" wx:if="{{showBtn}}" bindtap="showFalse">
 	<view class="fan-menu1">
 		<view class="menu-item" id="item1" bindtap="babyList" data-type="1">
 			<image src="http://cdn.xiaodingdang1.com/2025/02/19/9087cb754a12428bbad6ca51f4f275bb.png" mode="" style="width:124rpx;	height: 124rpx;"/>

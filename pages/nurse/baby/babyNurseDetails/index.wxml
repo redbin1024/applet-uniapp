@@ -9,7 +9,7 @@
 				宝妈姓名
 			</view>
 			<view class="list_2">
-				宝妈A
+				{{babyInfoList.momName}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -18,7 +18,7 @@
 				宝宝姓名
 			</view>
 			<view class="list_2">
-				宝妈A
+				{{babyInfoList.babyName}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -27,7 +27,7 @@
 				宝宝性别
 			</view>
 			<view class="list_2">
-				宝妈A
+				{{babyInfoList.gender}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -36,7 +36,7 @@
 				入住房间
 			</view>
 			<view class="list_2">
-				宝妈A
+				{{babyInfoList.roomNumber}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -45,7 +45,7 @@
 				出身体重
 			</view>
 			<view class="list_2">
-				宝妈A
+				{{babyInfoList.birthWeight}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -54,7 +54,7 @@
 				出身身高
 			</view>
 			<view class="list_2">
-				宝妈A
+				{{babyInfoList.birthHeight}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -63,7 +63,7 @@
 				出身日期
 			</view>
 			<view class="list_2">
-				宝妈A
+				{{babyInfoList.birthDate}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -72,7 +72,7 @@
 				入住日期
 			</view>
 			<view class="list_2">
-				宝妈A
+				--
 			</view>
 		</view>
 	</view>
@@ -87,7 +87,7 @@
 				入住体温
 			</view>
 			<view class="list_2">
-			111
+			{{detailsList.temperature}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -96,7 +96,7 @@
 				入住体重
 			</view>
 			<view class="list_2">
-			222
+				{{detailsList.weight}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -105,7 +105,7 @@
 				入住身高
 			</view>
 			<view class="list_2">
-				333
+				{{detailsList.height}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -114,7 +114,7 @@
 				头部
 			</view>
 			<view class="list_2">
-         444
+				{{detailsList.head}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -123,7 +123,7 @@
 				前囟门
 			</view>
 			<view class="list_2">
-				前囟门
+				{{detailsList.fontanelle}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -132,7 +132,7 @@
 				眼部
 			</view>
 			<view class="list_2">
-				眼部
+				{{detailsList.eyes}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -141,7 +141,7 @@
 				鼻部
 			</view>
 			<view class="list_2">
-				鼻部
+				{{detailsList.nose}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -150,7 +150,7 @@
 				口腔
 			</view>
 			<view class="list_2">
-				口腔
+				{{detailsList.mouth}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -159,7 +159,7 @@
 				面部
 			</view>
 			<view class="list_2">
-				面部
+				{{detailsList.face}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -168,7 +168,7 @@
 				颈部
 			</view>
 			<view class="list_2">
-				颈部
+				{{detailsList.neck}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -177,7 +177,7 @@
 				腹部
 			</view>
 			<view class="list_2">
-				腹部
+				{{detailsList.abdomen}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -186,7 +186,7 @@
 				脐部
 			</view>
 			<view class="list_2">
-				脐部
+				{{detailsList.umbilicus}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -195,7 +195,7 @@
 				生殖器
 			</view>
 			<view class="list_2">
-				生殖器
+				{{detailsList.genitals}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -204,7 +204,7 @@
 				四肢
 			</view>
 			<view class="list_2">
-				四肢
+				{{detailsList.limbs}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -213,7 +213,7 @@
 				肌张力
 			</view>
 			<view class="list_2">
-				肌张力
+				{{detailsList.muscleTone}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -222,7 +222,7 @@
 				黄疸值mg/dl
 			</view>
 			<view class="list_2">
-				黄疸值mg/dl
+				{{detailsList.jaundiceValue}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -231,7 +231,7 @@
 				红疹部位
 			</view>
 			<view class="list_2">
-				红疹部位
+				{{detailsList.rashLocation}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -240,7 +240,7 @@
 				血管瘤部位
 			</view>
 			<view class="list_2">
-				血管瘤部位
+				{{detailsList.hemangiomaLocation}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -249,20 +249,20 @@
 				蒙古斑部位
 			</view>
 			<view class="list_2">
-				蒙古斑部位
+				{{detailsList.mongolianSpotLocation}}
 			</view>
 		</view>
 		<view class="fgx"></view>
 		<view class="title">
 			备注信息
 		</view>
-		<textarea value="备注信息" class="textarea" disabled="true"/>
+		<textarea value="{{detailsList.notes}}" class="textarea" disabled="true"/>
 		<view class="title">
 			照片
 		</view>
 		<view  class="chooseImg2">
-    <view class="chooseImg" wx:for="{{[1,2,3,4,5]}}" wx:key="index">
-			 <image src="http://cdn.xiaodingdang1.com/2025/02/14/a4d9304dd32c476e9cc26435bbf81543.png" mode="" class="chooseImg1"/>
+    <view class="chooseImg" wx:for="	{{detailsList.imageInfo}}" wx:key="index">
+			 <image src="{{item}}" mode="" class="chooseImg1"/>
 		</view>
 	</view>
 	</view>

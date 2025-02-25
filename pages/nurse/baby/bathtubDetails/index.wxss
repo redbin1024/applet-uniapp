@@ -1,0 +1,90 @@
+.main{
+	background: #EFF2F5;
+	padding: 24rpx 24rpx;
+}
+.content{
+	background: #fff;
+	border-radius: 18rpx;
+	padding: 24rpx 28rpx;
+	margin-bottom: 24rpx;
+}
+.title{
+	color: #333333;
+	font-size: 32rpx;
+	font-weight: bold;
+}
+.fgx{
+	background: #EBEBEB;
+	height: 1rpx;
+	width: 100%;
+	margin: 26rpx 0;
+}
+.list{
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	font-size: 28rpx;
+}
+.list_1{
+	color: #828282;
+	width: 30%;
+}
+.list_2{
+	color: #333333;
+	width: 70%;
+	text-align: right
+}
+.list_2 input{
+	text-align: right
+}
+.checkboxGroup{
+	display: flex;
+	flex-wrap: wrap;
+}
+.weui-cell{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 每行三个等宽列 */
+	gap: 10px; /* 行与列之间的间隔 */
+	margin-bottom: 15rpx;
+}
+.textarea{
+	background: #F7F7F7;
+	width: 94%;
+	padding: 24rpx 24rpx;
+	color: #9C9C9C;
+	border-radius: 30rpx;
+	margin: 20rpx 0;
+}
+.chooseImg2{
+	display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 每行三个等宽列 */
+	gap: 10px; /* 行与列之间的间隔 */
+	flex-wrap: wrap;
+}
+.chooseImg{
+	width: 200rpx;
+	height: 200rpx;
+	margin-top: 20rpx;
+}
+.chooseImg1{
+	width: 100%;
+	height: 100%;
+	border-radius: 15rpx;
+}
+.btns{
+	background: #ffffff;
+	padding:20rpx 24rpx 70rpx 24rpx;
+	background: #ffffff;
+	position: fixed;
+	bottom: 0;
+	width: 100%;
+}
+.btns1{
+	width: 93%;
+	background: #3F6FFF;
+	height: 80rpx;
+	color: #ffffff;
+	border-radius: 100rpx;
+	text-align: center;
+	line-height: 80rpx;
+}

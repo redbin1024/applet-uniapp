@@ -140,9 +140,9 @@ Page({
     });
   },
   clientEnd() {
-    wx.navigateTo({
-      url: "/pages/clientEnd/dynamic/dynamic",
-    });
+    // wx.navigateTo({
+    //   url: "/pages/clientEnd/dynamic/dynamic",
+    // });
   },
   serverSide() {
     wx.navigateTo({

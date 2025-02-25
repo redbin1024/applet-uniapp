@@ -9,7 +9,7 @@
 				宝妈姓名
 			</view>
 			<view class="list_2">
-				--
+				{{babyInfoList.momName?babyInfoList.momName:'--'}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -36,7 +36,7 @@
 				宝宝性别
 			</view>
 			<view class="list_2">
-				{{nameList[indexSel].gender?nameList[indexSel].gender:'--'}}
+				{{babyInfoList.gender?babyInfoList.gender:'--'}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -45,7 +45,7 @@
 				入住房间
 			</view>
 			<view class="list_2">
-				--
+				{{babyInfoList.roomNumber?babyInfoList.roomNumber:'--'}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -54,7 +54,7 @@
 				出身体重
 			</view>
 			<view class="list_2">
-				{{nameList[indexSel].birthWeight?nameList[indexSel].birthWeight:'--'}}
+				{{babyInfoList.birthWeight?babyInfoList.birthWeight:'--'}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -63,7 +63,7 @@
 				出身身高
 			</view>
 			<view class="list_2">
-				{{nameList[indexSel].birthHeight?nameList[indexSel].birthHeight:'--'}}
+				{{babyInfoList.birthHeight?babyInfoList.birthHeight:'--'}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -72,7 +72,7 @@
 				出身日期
 			</view>
 			<view class="list_2">
-				{{nameList[indexSel].birthDate?nameList[indexSel].birthDate:'--'}}
+				{{babyInfoList.birthDate?babyInfoList.birthDate:'--'}}
 			</view>
 		</view>
 		<view class="fgx"></view>

@@ -1,0 +1,72 @@
+<view class="main">
+	<view class="content">
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				宝宝姓名
+			</view>
+			<view class="list_2">
+				{{detailsList.babyName}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				记录时间
+			</view>
+			<view class="list_2">
+				{{detailsList.recordTime}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				进食方式
+			</view>
+			<view class="list_2">
+				{{detailsList.feedingMethod}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				进食时长(分钟)
+			</view>
+			<view class="list_2">
+				{{detailsList.feedingDuration}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				奶量(ml)
+			</view>
+			<view class="list_2">
+				{{detailsList.milkAmount}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				喂水量(ml)
+			</view>
+			<view class="list_2">
+				{{detailsList.waterAmount}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="title">
+			备注信息
+		</view>
+		<textarea value="{{detailsList.notes}}" class="textarea" disabled="true"/>
+		<view class="title">
+			照片
+		</view>
+		<view  class="chooseImg2">
+    <view class="chooseImg" wx:for="{{detailsList.photoList}}" wx:key="index" >
+			 <image src="{{item}}" mode="" class="chooseImg1" bindtap="previewImage"
+			 data-url="{{detailsList.photoList}}" data-src="{{item}}"/>
+		</view>
+	</view>
+	</view>
+</view>

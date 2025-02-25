@@ -13,20 +13,20 @@ Page({
     color: "#777777",
     selectedColor: "#7E6DFC",
     backgroundColor: "#ffffff",
-    list: [
-      {
-        pagePath: "/pages/clientEnd/dynamic/dynamic",
-        iconPath: "http://cdn.xiaodingdang1.com/Frame%20722%403x%20%2812%29.png",
-        selectedIconPath: "http://cdn.xiaodingdang1.com/Frame%20722%403x%20%2814%29.png",
-        text: "动态"
-      },
-      {
-        pagePath: "/pages/clientEnd/my/my",
-        iconPath: "http://cdn.xiaodingdang1.com/Frame%20722%403x%20%2813%29.png",
-        selectedIconPath: "http://cdn.xiaodingdang1.com/Frame%20722%403x%20%2815%29.png",
-        text: "我的"
-      },
-    ],
+    // list: [
+    //   {
+    //     pagePath: "/pages/clientEnd/dynamic/dynamic",
+    //     iconPath: "http://cdn.xiaodingdang1.com/Frame%20722%403x%20%2812%29.png",
+    //     selectedIconPath: "http://cdn.xiaodingdang1.com/Frame%20722%403x%20%2814%29.png",
+    //     text: "动态"
+    //   },
+    //   {
+    //     pagePath: "/pages/clientEnd/my/my",
+    //     iconPath: "http://cdn.xiaodingdang1.com/Frame%20722%403x%20%2813%29.png",
+    //     selectedIconPath: "http://cdn.xiaodingdang1.com/Frame%20722%403x%20%2815%29.png",
+    //     text: "我的"
+    //   },
+    // ],
   },
 
   /**

@@ -79,6 +79,36 @@ Page({
   onShareAppMessage() {
 
   },
+  details(e){//详情 
+    let id=e.currentTarget.dataset.id
+    let babyId=e.currentTarget.dataset.babyid
+    if(this.data.babyType==1){//喂奶记录
+      wx.navigateTo({
+        url: '/pages/nurse/baby/nurseDetails/index?id='+id,
+      })
+    }else if(this.data.babyType==2){//宝宝护理
+      wx.navigateTo({
+        url: '/pages/nurse/baby/babyNurseDetails/index?id='+id+'&babyId='+babyId,
+      })
+    }else if(this.data.babyType==3){//宝宝用药
+      wx.navigateTo({
+        url: '/pages/nurse/baby/pharmacyDetails/index?id='+id,
+      })
+    }else if(this.data.babyType==4){//宝宝尿布
+      wx.navigateTo({
+        url: '/pages/nurse/baby/diaperDetails/index?id='+id,
+      })
+    }else if(this.data.babyType==5){//宝宝记录
+      wx.navigateTo({
+        url: '/pages/nurse/baby/logDetails/index?id='+id,
+      })
+    }
+    else if(this.data.babyType==6){//宝宝洗澡
+      wx.navigateTo({
+        url: '/pages/nurse/baby/bathtubDetails/index?id='+id,
+      })
+    }
+  },
   add(){
     if(this.data.babyType==1){//喂奶记录
       wx.navigateTo({
@@ -178,13 +208,14 @@ Page({
   },
   next(e){
     let id=e.currentTarget.dataset.id
+    let babyId=e.currentTarget.dataset.babyid
     if(this.data.babyType==1){//喂奶记录
       wx.navigateTo({
         url: '/pages/nurse/baby/babyRecordAdd/index?id='+id+'&customerId='+this.data.customerId,
       })
     }else if(this.data.babyType==2){//宝宝护理
       wx.navigateTo({
-        url: '/pages/nurse/baby/babyAdd/index?id='+id+'&customerId='+this.data.customerId,
+        url: '/pages/nurse/baby/babyAdd/index?id='+id+'&customerId='+this.data.customerId+'&babyId='+babyId,
       })
     }else if(this.data.babyType==3){//宝宝用药
       wx.navigateTo({

@@ -1,0 +1,77 @@
+<view class="main">
+	<view class="content">
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				宝宝姓名
+			</view>
+			<view class="list_2">
+				{{detailsList.babyName}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				记录时间
+			</view>
+			<view class="list_2">
+				{{detailsList.recordTime}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				药名
+			</view>
+			<view class="list_2">
+				{{detailsList.medicineName}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				用量
+			</view>
+			<view class="list_2">
+				{{detailsList.dosage}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				用水冲服(mI)
+			</view>
+			<view class="list_2">
+				{{detailsList.waterVolume}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				用药方法
+			</view>
+			<view class="list_2">
+				{{detailsList.administrationMethod}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				异常情况
+			</view>
+			<view class="list_2">
+				{{detailsList.abnormalCondition}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="title">
+			照片
+		</view>
+		<view  class="chooseImg2">
+    <view class="chooseImg" wx:for="{{detailsList.photoList}}" wx:key="index">
+			 <image src="{{item}}" mode="" class="chooseImg1" bindtap="previewImage"
+			 data-url="{{detailsList.photoList}}" data-src="{{item}}"/>
+		</view>
+	</view>
+	</view>
+</view>

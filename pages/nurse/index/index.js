@@ -106,5 +106,10 @@ Page({
       showBtn:!this.data.showBtn,
       customerId:customerId
     })
+  },
+  showFalse(){
+    this.setData({
+      showBtn:!this.data.showBtn,
+    })
   }
 })

@@ -1,5 +1,6 @@
 <view class="main">
 	<view class="list" wx:for="{{list}}" wx:key="index">
+		<view bindtap="details" data-id="{{item.id}}" data-babyid="{{item.babyId}}">
 		<view class="title">
 			操作人员：{{item.authorName}}
 		</view>
@@ -17,11 +18,12 @@
 				<text class="list_2"> 创建时间：</text><text class="list_3">{{item.createTime}}</text>
 			</view>
 		</view>
+	</view>
 		<view class="btn">
 			<view class="delete" id="update" bindtap="babyFeedingDelete" data-id="{{item.id}}">
 				删除
 			</view>
-			<view class="delete" id="update1" bindtap="next" data-id="{{item.id}}">
+			<view class="delete" id="update1" bindtap="next" data-id="{{item.id}}" data-babyid="{{item.babyId}}">
 				编辑
 			</view>
 		</view>

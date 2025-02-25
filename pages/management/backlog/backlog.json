@@ -1,6 +1,0 @@
-{
-  "usingComponents": {
-    "tab":"../../../components/custom-tab-bar/index"
-  },
-  "navigationBarTitleText": "投诉管理"
-}

@@ -1,18 +1,21 @@
-// pages/nurse/baby/babyNurseDetails/index.js
+const axios = require('../../../../utils/request.js').default;
+const api = require('../../../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
-
+    babyInfoList:'',
+    detailsList:''
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+  this.babyCareDetail(options.id)
+  this.babyInfoDetail(options.babyId)
   },
 
   /**
@@ -62,5 +65,45 @@ Page({
    */
   onShareAppMessage() {
 
-  }
+  },
+  babyCareDetail(id){
+    let left=this
+    let data={
+      id:id
+    }
+    axios.get(api.babyCareDetail,data).then(res => {
+        if(res.data.code==200){
+          let data=res.data.data
+          left.setData({
+            detailsList:data
+          })
+        }else{
+          wx.showToast({
+            title:  res.data.msg,
+            icon: 'none',
+            duration: 2000//持续的时间
+          })
+        }
+    })
+  },
+  babyInfoDetail(babyId){//获取宝宝信息
+    let left=this
+    let data={
+      babyId:babyId
+    }
+          axios.get(api.babyInfoDetail,data).then(res => {
+              if(res.data.code==200){
+                let data=res.data.data
+                    left.setData({
+                      babyInfoList:data
+                    })
+              }else{
+                wx.showToast({
+                  title:  res.data.msg,
+                  icon: 'none',
+                  duration: 2000//持续的时间
+                })
+              }
+          })
+  },
 })

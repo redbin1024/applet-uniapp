@@ -1,8 +1,0 @@
-{
-  "usingComponents": {
-    "bottom":"../../components/bottom/bottom",
-    "navigation": "/components/navigation/navigation"
-  },
-  "navigationBarTitleText": "话题详情",
-  "navigationStyle": "custom"
-}

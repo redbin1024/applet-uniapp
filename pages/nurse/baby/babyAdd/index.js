@@ -6,6 +6,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    babyInfoList:'',
     fieldList:[],
     items: [
       {value: '正常', name: '正常'},
@@ -128,6 +129,7 @@ Page({
     this.getField()
     if(options.id){
       this.babyCareDetail(options.id)
+      this.babyInfoDetail(options.babyId)
       this.setData({
         id:options.id
       })
@@ -486,6 +488,27 @@ bindPickerChange(e){//宝宝姓名
     'from.babyId':this.data.nameList[value].babyId,
     indexSel:value
   })
+  this.babyInfoDetail(this.data.nameList[value].babyId)
+},
+babyInfoDetail(babyId){//获取宝宝信息
+  let left=this
+  let data={
+    babyId:babyId
+  }
+        axios.get(api.babyInfoDetail,data).then(res => {
+            if(res.data.code==200){
+              let data=res.data.data
+                  left.setData({
+                    babyInfoList:data
+                  })
+            }else{
+              wx.showToast({
+                title:  res.data.msg,
+                icon: 'none',
+                duration: 2000//持续的时间
+              })
+            }
+        })
 },
 getField(){//通过表明获取所有列
   let left=this

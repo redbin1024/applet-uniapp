@@ -291,6 +291,22 @@ previewImage: function(e) {
   },
   add(){
     //提交
+    if(this.data.from.babyId==''){
+      wx.showToast({
+        title:  '请选择宝宝姓名',
+        icon: 'none',
+        duration: 2000//持续的时间
+      })
+      return
+    }
+    if(this.data.from.recordTime==''){
+      wx.showToast({
+        title:  '请选择记录时间',
+        icon: 'none',
+        duration: 2000//持续的时间
+      })
+      return
+    }
     let left=this
           axios.post(left.data.id?api.babyFeedingUpdate:api.babyFeedingInsert,left.data.from).then(res => {
               if(res.data.code==200){
