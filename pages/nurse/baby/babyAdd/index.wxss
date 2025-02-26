@@ -65,8 +65,8 @@
 .chooseImg{
 	border: 1rpx dashed #A8A8A8;
 	background: #F7F7F7;
-	width: 200rpx;
-	height: 200rpx;
+	width: 198rpx;
+	height: 198rpx;
 	border-radius: 8rpx;
 	text-align: center;
 	line-height: 200rpx;

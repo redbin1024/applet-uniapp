@@ -8,10 +8,21 @@
       </view>
     </block>
 	</view>
-<view class="main">
-  <scroll-view class="tab-bar-container" scroll-x="true" style="width: 100%;height: 100rpx;">
+<view class="main" >
+  <scroll-view class="tab-bar-container" scroll-x="true" style="width: 100%;height: 100rpx;" wx:if="{{tabIndex==0}}">
 		<view class="tab-bar">
 			<block wx:for="{{tabList}}" wx:key="index">
+				<view class="{{index==tabIndexs?'activeTabs':'tabss'}}" style="margin-right: 50rpx;" bindtap="tab" data-index="{{index}}" data-id="{{item.id}}">
+					<view>
+					{{item.name}}
+					</view>
+				</view>
+			</block>
+		</view>
+	</scroll-view>
+	<scroll-view class="tab-bar-container" scroll-x="true" style="width: 100%;height: 100rpx;" wx:if="{{tabIndex==1}}">
+		<view class="tab-bar">
+			<block wx:for="{{tabList1}}" wx:key="index">
 				<view class="{{index==tabIndexs?'activeTabs':'tabss'}}" style="margin-right: 50rpx;" bindtap="tab" data-index="{{index}}" data-id="{{item.id}}">
 					<view>
 					{{item.name}}
@@ -179,7 +190,20 @@
     <!-- 第二个tab -->
 		<view wx:if="{{tabIndex == 1}}">
 			<view class="coment">
-				<view class="list">
+				<view class="list" wx:for="{{fieldList}}" wx:key="index">
+					<view class="title">
+						{{filter.nameTitle(item.fieldName)}}
+					</view>
+					<!-- <view class="title1" >
+						宝妈A
+					</view> -->
+					<view class="title2">
+						<view class="body-view">
+							<switch checked="{{item.isEnabled}}" bindchange="switch1Change" data-index="{{index}}" data-id="{{item.configId}}"/>
+					</view>
+					</view>
+				</view>
+				<!-- <view class="list">
 					<view class="title">
 						宝妈姓名
 					</view>
@@ -323,7 +347,7 @@
 				</view>
 				<view class="chooseImg">
 					 <image src="http://cdn.xiaodingdang1.com/2025/02/13/b13771880a464b9bb8737fbd96e18076.png" mode="" class="chooseImg1"/>
-				</view>
+				</view> -->
 			</view>
 		</view>
   </view>

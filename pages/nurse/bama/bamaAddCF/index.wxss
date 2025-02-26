@@ -46,6 +46,7 @@
 .weui-cell{
 display: flex;
 width: 48%;
+margin-bottom: 10rpx;
 }
 .textarea{
 	background: #F7F7F7;
@@ -58,8 +59,8 @@ width: 48%;
 .chooseImg{
 	border: 1rpx dashed #A8A8A8;
 	background: #F7F7F7;
-	width: 200rpx;
-	height: 200rpx;
+	width: 198rpx;
+	height: 198rpx;
 	border-radius: 8rpx;
 	text-align: center;
 	line-height: 200rpx;
@@ -67,6 +68,19 @@ width: 48%;
 }
 .chooseImg1{
 	width: 50rpx;
+	height: 40rpx;
+}
+.chooseImg2{
+	display: grid;
+	grid-template-columns: repeat(3, 1fr); /* 每行三个等宽列 */
+	align-items: center;
+	gap: 10px; /* 行与列之间的间隔 */
+}
+.del{
+	position: absolute;
+	top: 10rpx;
+	right: 10rpx;
+	width: 40rpx;
 	height: 40rpx;
 }
 
@@ -77,6 +91,7 @@ width: 48%;
 	position: fixed;
 	bottom: 0;
 	width: 100%;
+	z-index: 999;
 }
 .btns1{
 	width: 93%;
@@ -86,4 +101,12 @@ width: 48%;
 	border-radius: 100rpx;
 	text-align: center;
 	line-height: 80rpx;
+}
+.picker{
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+}
+.pickerTitle{
+	margin-right: 10rpx;
 }

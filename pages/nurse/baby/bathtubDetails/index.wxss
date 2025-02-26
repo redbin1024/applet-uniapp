@@ -62,8 +62,8 @@
 	flex-wrap: wrap;
 }
 .chooseImg{
-	width: 200rpx;
-	height: 200rpx;
+	width: 198rpx;
+	height: 198rpx;
 	margin-top: 20rpx;
 }
 .chooseImg1{

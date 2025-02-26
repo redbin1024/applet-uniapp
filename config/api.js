@@ -335,6 +335,19 @@ module.exports = {
       babyRoutineUpdate: baseUrl + "mp/baby/routine/update", //修改宝宝常规记录
       babyRoutineDelete: baseUrl + "mp/baby/routine/delete", //删除记录
       babyRoutineDetail: baseUrl + "mp/baby/routine/getDetail", //获取记录详情 （宝宝规）
+         //宝妈护理
+         bamaCareList: baseUrl + "mp/mother/care/list", //护理记录列表
+         bamaCareinsert: baseUrl + "mp/mother/care/insert", //新增宝妈护理记录
+         bamaCareUpdate: baseUrl + "mp/mother/care/update", //修改宝妈护理记录
+         bamaCareDelete: baseUrl + "mp/mother/care/delete", //删除记录
+         bamaCareDetail: baseUrl + "mp/mother/care/getDetail", //获取记录详情 （宝妈护理）
+         bamaCareGetMomInfo: baseUrl + "mp/mother/care/getMomInfo", //获取记录详情 （宝妈护理）
+           //宝妈查房
+           bamaRoundsList: baseUrl + "mp/mother/rounds/list", //查房记录列表
+           bamaRoundsinsert: baseUrl + "mp/mother/rounds/insert", //新增宝妈查房记录
+           bamaRoundsUpdate: baseUrl + "mp/mother/rounds/update", //修改宝妈查房记录
+           bamaRoundsDelete: baseUrl + "mp/mother/rounds/delete", //删除记录
+           bamaRoundsDetail: baseUrl + "mp/mother/rounds/getDetail", //获取记录详情 （宝妈查房）
 };
 
 

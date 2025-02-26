@@ -19,8 +19,6 @@
     "pages/management/index/index",
     "pages/management/complaint/complaint",
     "pages/management/my/my",
-    "pages/clientEnd/dynamics/dynamics",
-    "pages/clientEnd/my/my",
     "pages/serverSide/dynamic/dynamic",
     "pages/serverSide/my/my",
     "pages/serverSide/dynamics/dynamics",
@@ -29,9 +27,6 @@
     "pages/evaluate/evaluate",
     "pages/evaluates/evaluates",
     "pages/management/myMessage/myMessage",
-    "pages/clientEnd/like/like",
-    "pages/clientEnd/comment/comment",
-    "pages/clientEnd/club/club",
     "pages/management/dynamic/dynamic",
     "pages/management/dynamics/dynamics",
     "pages/coupon/coupon",
@@ -45,7 +40,6 @@
     "pages/newClubhouseFacilities/newClubhouseFacilities",
     "pages/newMobileMatron/newMobileMatron",
     "components/base/base",
-    "pages/clientEnd/evaluate/evaluate",
     "pages/newPackageDetails/newPackageDetails",
     "pages/newMobileMatronList/newMobileMatronList",
     "components/newBottom/newBottom",
@@ -201,7 +195,9 @@
     "pages/nurse/baby/pharmacyDetails/index",
     "pages/nurse/baby/diaperDetails/index",
     "pages/nurse/baby/logDetails/index",
-    "pages/nurse/baby/bathtubDetails/index"
+    "pages/nurse/baby/bathtubDetails/index",
+    "pages/nurse/bama/roundsDetails/index",
+    "pages/nurse/bama/careDetails/index"
   ],
   "subPackages": [
     {

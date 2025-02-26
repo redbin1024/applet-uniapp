@@ -119,6 +119,9 @@ background: #F4F6FA;
 #item4 { transform: rotate(110deg) translateX(-165px); }
 #item5 { transform: rotate(140deg) translateX(-165px); }
 #item6 { transform: rotate(170deg) translateX(-165px); }
+#item8 { transform: rotate(50deg) translateX(-165px); }
+#item9 { transform: rotate(90deg) translateX(-165px); }
+#item10 { transform: rotate(130deg) translateX(-165px); }
 @keyframes rotateAndReset {
 	0% { transform: rotate(45deg); }
 	100% { transform: rotate(0deg); }

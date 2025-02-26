@@ -4215,6 +4215,104 @@
           "query": "id=1893910105157087234",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurse/index/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurse/baby/babyList/index",
+          "query": "customerId=1856625934851948545&babyType=8",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurse/bama/bamaList/index",
+          "query": "customerId=1856625934851948545&babyType=8",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurse/bama/bamaAdd/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurse/bama/bamaAdd/index",
+          "query": "customerId=1856625934851948545",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurse/bama/bamaAdd/index",
+          "query": "customerId=1856625934851948545&id=1894660902736179201",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurse/bama/bamaRecord/index",
+          "query": "customerId=1856625934851948545&babyType=9",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurse/bama/bamaAddCF/index",
+          "query": "customerId=1856625934851948545",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurse/bama/roundsDetails/index",
+          "query": "id=1894685555679137794",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurse/bama/bamaList/index",
+          "query": "customerId=1856625934851948545&babyType=8",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurse/bama/careDetails/index",
+          "query": "id=1894670105194344449",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurse/bama/bamaAdd/index",
+          "query": "customerId=1856625934851948545&id=1894670105194344449",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurse/bama/bamaAdd/index",
+          "query": "customerId=1856625934851948545&id=1894670105194344449",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurse/formConfiguration/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

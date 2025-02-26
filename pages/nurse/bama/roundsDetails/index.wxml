@@ -1,0 +1,140 @@
+<view class="main">
+	<view class="content">
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				宝妈姓名
+			</view>
+			<view class="list_2">
+				{{detailsList.momName}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				记录时间
+			</view>
+			<view class="list_2">
+				{{detailsList.recordTime}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				入住房号
+			</view>
+			<view class="list_2">
+				{{detailsList.roomNumber}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				分娩天数(天)
+			</view>
+			<view class="list_2">
+				{{detailsList.deliveryDays}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				生产方式
+			</view>
+			<view class="list_2">
+				{{detailsList.deliveryMethod}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				乳房状况
+			</view>
+			<view class="list_2">
+				{{detailsList.breastCondition}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				入住体重
+			</view>
+			<view class="list_2">
+				{{detailsList.checkinWeight}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				饮食情况
+			</view>
+			<view class="list_2">
+				{{detailsList.dietCondition}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				恶露
+			</view>
+			<view class="list_2">
+				{{detailsList.lochiaColor}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				颜色
+			</view>
+			<view class="list_2">
+				{{detailsList.lochiaColor}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				消化系统(排便)
+			</view>
+			<view class="list_2">
+				{{detailsList.digestiveSystem}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				体感状况(冷热)
+			</view>
+			<view class="list_2">
+				{{detailsList.bodyFeeling}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				腰骶情况(痛症)
+			</view>
+			<view class="list_2">
+				{{detailsList.lumbarSacralCondition}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				备注信息
+			</view>
+			<view class="list_2">
+				{{detailsList.notes}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="title">
+			照片
+		</view>
+		<view  class="chooseImg2">
+    <view class="chooseImg" wx:for="{{detailsList.photoList}}" wx:key="index">
+			 <image src="{{item}}" mode="" class="chooseImg1" bindtap="previewImage"
+			 data-url="{{detailsList.photoList}}" data-src="{{item}}"/>
+		</view>
+	</view>
+	</view>
+</view>

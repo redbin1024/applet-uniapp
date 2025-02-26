@@ -45,6 +45,17 @@ Page({
         name:"宝宝洗澡",
         id:"biz_baby_bath"
       },
+    ],
+    tabList1:[
+      {
+        name:"宝妈护理",
+        id:'biz_mother_care'
+      },
+      {
+        name:"宝妈查房",
+        id:"biz_mother_rounds"
+      },
+     
     ]
   },
 
@@ -106,6 +117,18 @@ Page({
    // 处理点击tab
    onTabClick(e) {
     let id = e.currentTarget.id;
+    if(id==0){
+      this.setData({
+        tableName:this.data.tabList[0].id
+      })
+       this.getField()
+    }
+    if(id==1){
+      this.setData({
+        tableName:this.data.tabList1[0].id
+      })
+      this.getField()
+   }
     this.setData({
       tabIndex: id,
     })

@@ -131,6 +131,58 @@ function nameTitle(val) {
                                                             return '蒙古斑部位'
                                                             case 'imageInfo':
                                                               return '图片信息'
+                                                              case 'checkinTemperature':
+                                                              return '入住体温'
+                                                              case 'checkinWeight':
+                                                                return '入住重量'
+                                                                case 'systolicPressure':
+                                                                return '收缩压'
+                                                                case 'diastolicPressure':
+                                                                return '舒张压'
+                                                                case 'bloodSugar':
+                                                                  return '血糖'
+                                                                  case 'bloodPressure':
+                                                                    return '血压'
+                                                                    case 'sleepCondition':
+                                                                    return '睡眠情况'
+                                                                    case 'dietCondition':
+                                                                      return '饮食情况'
+                                                                      case 'appetite':
+                                                                      return '食欲'
+                                                                      case 'breastCondition':
+                                                                      return '乳房情况'
+                                                                      case 'milkCondition':
+                                                                        return '乳汁情况'
+                                                                        case 'nippleCondition':
+                                                                        return '乳头情况'
+                                                                        case 'moodCondition':
+                                                                        return '情绪情况'
+                                                                        case 'uterineCondition':
+                                                                        return '宫体情况'
+                                                                        case 'lochiaCondition':
+                                                                          return '恶露情况'
+                                                                          case 'lochiaColor':
+                                                                            return '恶露颜色'
+                                                                            case 'diastasisRecti':
+                                                                              return '腹直肌分离'
+                                                                              case 'woundCondition':
+                                                                              return '伤口情况'
+                                                                              case 'hemorrhoids':
+                                                                              return '痔疮情况'
+                                                                              case 'lowerLimbEdema':
+                                                                              return '下肢水肿情况'
+                                                                              case 'medication':
+                                                                              return '用药情况'
+                                                                              case 'roomNumber':
+                                                                                return '入住房号'
+                                                                                case 'deliveryDays':
+                                                                                  return '分娩天数'
+                                                                                  case 'digestiveSystem':
+                                                                                    return '消化系统'
+                                                                                    case 'bodyFeeling':
+                                                                                    return '体感状况'
+                                                                                    case 'lumbarSacralCondition':
+                                                                                    return '腰骶情况'
     default:
       return ''
   }

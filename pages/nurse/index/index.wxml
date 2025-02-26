@@ -39,7 +39,7 @@
 
 </view>
 <view class="fan-menu" wx:if="{{showBtn}}" bindtap="showFalse">
-	<view class="fan-menu1">
+	<!-- <view class="fan-menu1">
 		<view class="menu-item" id="item1" bindtap="babyList" data-type="1">
 			<image src="http://cdn.xiaodingdang1.com/2025/02/19/9087cb754a12428bbad6ca51f4f275bb.png" mode="" style="width:124rpx;	height: 124rpx;"/>
 		</view>
@@ -57,6 +57,17 @@
 		</view>
 		<view class="menu-item" id="item6" bindtap="babyList" data-type="6">
 			<image src="http://cdn.xiaodingdang1.com/2025/02/19/f47aea3372814b2c989e68909009a6e8.png" mode="" style="width:124rpx;	height: 124rpx;"/>
+		</view>
+	</view> -->
+	<view class="fan-menu1">
+		<view class="menu-item" id="item8" bindtap="bamaList" data-type="7">
+			<image src="http://cdn.xiaodingdang1.com/2025/02/19/da53fd0a3238468d9d5a44ea81df9ffe.png" mode="" style="width:124rpx;	height: 124rpx;"/>
+		</view>
+		<view class="menu-item" id="item9" bindtap="bamaList" data-type="8">
+			<image src="http://cdn.xiaodingdang1.com/2025/02/19/6be47c1f106d41a8a92e59dff53abddd.png" mode="" style="width:124rpx;	height: 124rpx;"/>
+		</view>
+		<view class="menu-item" id="item10" bindtap="bamaList" data-type="9">
+			<image src="http://cdn.xiaodingdang1.com/2025/02/19/64c4dea566d34fb5af93de9501a754ee.png" mode="" style="width:124rpx;	height: 124rpx;"/>
 		</view>
 	</view>
 	<view class="menu-item1" id="item7">

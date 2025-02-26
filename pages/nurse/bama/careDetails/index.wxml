@@ -1,0 +1,266 @@
+<view class="main">
+	<view class="content">
+		<view class="title">
+			基础信息
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				宝妈姓名
+			</view>
+			<view class="list_2">
+				{{detailsList.momName}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				宝妈年龄
+			</view>
+			<view class="list_2">
+				{{detailsList.momName}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				记录时间
+			</view>
+			<view class="list_2">
+				{{detailsList.recordTime}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				入住房号
+			</view>
+			<view class="list_2">
+				{{detailsList.roomNumber}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				入住日期
+			</view>
+			<view class="list_2">
+				{{detailsList.deliveryDays}}
+			</view>
+		</view>
+		
+	</view>
+	<view class="content">
+		<view class="title">
+			评估表
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				入住体温
+			</view>
+			<view class="list_2">
+				{{detailsList.checkinTemperature}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				入住体重
+			</view>
+			<view class="list_2">
+				{{detailsList.checkinWeight}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				收缩压
+			</view>
+			<view class="list_2">
+				{{detailsList.systolicPressure}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				舒张压
+			</view>
+			<view class="list_2">
+				{{detailsList.diastolicPressure}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				血糖
+			</view>
+			<view class="list_2">
+				{{detailsList.bloodSugar}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				血压
+			</view>
+			<view class="list_2">
+				{{detailsList.bloodPressure}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				睡眠情况
+			</view>
+			<view class="list_2">
+				{{detailsList.sleepCondition}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				饮食情况
+			</view>
+			<view class="list_2">
+				{{detailsList.dietCondition}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				食欲
+			</view>
+			<view class="list_2">
+				{{detailsList.appetite}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				乳房
+			</view>
+			<view class="list_2">
+				{{detailsList.breastCondition}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				乳汁
+			</view>
+			<view class="list_2">
+				{{detailsList.milkCondition}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				乳头
+			</view>
+			<view class="list_2">
+				{{detailsList.nippleCondition}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				情绪情况
+			</view>
+			<view class="list_2">
+				{{detailsList.moodCondition}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				工体
+			</view>
+			<view class="list_2">
+				{{detailsList.uterineCondition}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				恶露
+			</view>
+			<view class="list_2">
+				{{detailsList.uterineCondition}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				颜色
+			</view>
+			<view class="list_2">
+				{{detailsList.lochiaColor}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				腹直肌分离
+			</view>
+			<view class="list_2">
+				{{detailsList.diastasisRecti}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				伤口(顺/剖)
+			</view>
+			<view class="list_2">
+				{{detailsList.woundCondition}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				痔疮
+			</view>
+			<view class="list_2">
+				{{detailsList.hemorrhoids}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				下肢水肿
+			</view>
+			<view class="list_2">
+				{{detailsList.lowerLimbEdema}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				用药
+			</view>
+			<view class="list_2">
+				{{detailsList.medication}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				备注信息
+			</view>
+			<view class="list_2">
+				{{detailsList.notes}}
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="title">
+			照片
+		</view>
+		<view  class="chooseImg2">
+    <view class="chooseImg" wx:for="{{detailsList.photoList}}" wx:key="index">
+			 <image src="{{item}}" mode="" class="chooseImg1" bindtap="previewImage"
+			 data-url="{{detailsList.photoList}}" data-src="{{item}}"/>
+		</view>
+	</view>
+	</view>
+</view>
