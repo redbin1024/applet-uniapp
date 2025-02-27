@@ -8,7 +8,9 @@ Page({
   data: {
     nurseList:[],
     showBtn:false,
-    customerId:""
+    customerId:"",
+    tabIndex:0,
+    name:''
   },
 
   /**
@@ -96,7 +98,11 @@ Page({
   },
   bamaList(e){//宝妈
     let babyType=e.currentTarget.dataset.type
-    if(babyType==8){
+    if (babyType==7) {
+      wx.navigateTo({
+        url: '/sub-pages/demos/dataLogging/index',
+      })
+    }else if(babyType==8){
       wx.navigateTo({
         url: '/pages/nurse/bama/bamaList/index?customerId='+this.data.customerId+'&babyType='+babyType,
       })
@@ -115,14 +121,26 @@ Page({
   },
   next(e){
     let customerId=e.currentTarget.dataset.id
+    let name=e.currentTarget.dataset.name
     this.setData({
       showBtn:!this.data.showBtn,
-      customerId:customerId
+      customerId:customerId,
+      name:name
     })
   },
   showFalse(){
     this.setData({
-      showBtn:!this.data.showBtn,
+      // showBtn:!this.data.showBtn,
+    })
+  },
+  bama(){
+    this.setData({
+      tabIndex:1
+    })
+  },
+  baby(){
+    this.setData({
+      tabIndex:0
     })
   }
 })

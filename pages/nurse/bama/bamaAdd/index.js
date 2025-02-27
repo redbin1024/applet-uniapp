@@ -34,6 +34,7 @@ Page({
       customerId:'',
       recordTime:''
     },
+    imgUrl:[],
     items: [
       {value: '正常', name: '正常'},
       {value: '一般', name: '一般',},
@@ -223,13 +224,13 @@ let recordTime=new Date().toJSON().substring(0, 10) + ' ' + new Date().toTimeStr
  chooseImg: function (e) { 
   var that = this;
   var photoList = this.data.from.photoList;
-  if (photoList.length >= 6) {
-    wx.showToast({
-      icon: 'none',
-      title: '最多上传6张图片',
-    })
-    return false;
-  }
+  // if (photoList.length >= 6) {
+  //   wx.showToast({
+  //     icon: 'none',
+  //     title: '最多上传6张图片',
+  //   })
+  //   return false;
+  // }
   wx.chooseImage({
     // count: 1, // 默认9
     sizeType: ['compressed'], // 可以指定是原图还是压缩图，默认二者都有
@@ -260,7 +261,7 @@ let recordTime=new Date().toJSON().substring(0, 10) + ' ' + new Date().toTimeStr
                 let datas = that.data.imgUrl
                 datas.push(data.data.url)
                 that.setData({
-                  'imgUrl': datas,
+                  imgUrl: datas,
                 })
               }else{
                 wx.showToast({
@@ -271,10 +272,10 @@ let recordTime=new Date().toJSON().substring(0, 10) + ' ' + new Date().toTimeStr
             }
           })
       // 返回选定照片的本地文件路径列表，tempFilePath可以作为img标签的src属性显示图片
-      that.setData({
-        'from.photoList': photoList,
-        videosShow:false
-      });
+      // that.setData({
+      //   'from.photoList': photoList,
+      //   videosShow:false
+      // });
     
     }
   });
@@ -297,15 +298,18 @@ previewImage: function(e) {
   del(e){
     console.log(e);
     var index = e.currentTarget.dataset.index
-    let photoList=this.data.from.photoList
-    photoList.splice(index,1)
+    let imgUrl=this.data.imgUrl
+    imgUrl.splice(index,1)
     this.setData({
-      'from.photoList':photoList
+      imgUrl:imgUrl
     })
   },
   add(){
     //提交
     let left=this
+    left.setData({
+      'from.photoList':left.data.imgUrl
+    })
           axios.post(left.data.id?api.bamaCareUpdate:api.bamaCareinsert,left.data.from).then(res => {
               if(res.data.code==200){
                 wx.showToast({
@@ -372,6 +376,7 @@ previewImage: function(e) {
 
                     left.setData({
                       from:data,
+                      imgUrl:res.data.data.photoList,
                       items13: left.data.items13.map(item => {
                         item.checked =lowerLimbEdema.includes(item.value); // 根据条件设置checked属性
                         return item;

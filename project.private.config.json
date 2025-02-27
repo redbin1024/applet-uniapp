@@ -4313,6 +4313,20 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurse/index/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurse/baby/babyRecordAdd/index",
+          "query": "id=1856625934851948545&customerId=1856625934851948545",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

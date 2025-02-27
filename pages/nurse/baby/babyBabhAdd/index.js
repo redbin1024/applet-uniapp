@@ -26,6 +26,7 @@ Page({
       notes:'',
       photoList:[],
     },
+    imgUrl:[]
   },
 
   /**
@@ -100,7 +101,8 @@ Page({
           let data=res.data.data
           left.setData({
             from:res.data.data,
-            babyName:res.data.data.babyName
+            babyName:res.data.data.babyName,
+            imgUrl:res.data.data.photoList
           })
         }else{
           wx.showToast({
@@ -199,13 +201,13 @@ Page({
  chooseImg: function (e) { 
   var that = this;
   var photoList = this.data.from.photoList;
-  if (photoList.length >= 6) {
-    wx.showToast({
-      icon: 'none',
-      title: '最多上传6张图片',
-    })
-    return false;
-  }
+  // if (photoList.length >= 6) {
+  //   wx.showToast({
+  //     icon: 'none',
+  //     title: '最多上传6张图片',
+  //   })
+  //   return false;
+  // }
   wx.chooseImage({
     // count: 1, // 默认9
     sizeType: ['compressed'], // 可以指定是原图还是压缩图，默认二者都有
@@ -236,7 +238,7 @@ Page({
                 let datas = that.data.imgUrl
                 datas.push(data.data.url)
                 that.setData({
-                  'imgUrl': datas,
+                  imgUrl: datas,
                 })
               }else{
                 wx.showToast({
@@ -247,10 +249,10 @@ Page({
             }
           })
       // 返回选定照片的本地文件路径列表，tempFilePath可以作为img标签的src属性显示图片
-      that.setData({
-        'from.photoList': photoList,
-        videosShow:false
-      });
+      // that.setData({
+      //   'from.photoList': photoList,
+      //   videosShow:false
+      // });
     
     }
   });
@@ -266,15 +268,18 @@ previewImage: function(e) {
   del(e){
     console.log(e);
     var index = e.currentTarget.dataset.index
-    let photoList=this.data.from.photoList
-    photoList.splice(index,1)
+    let imgUrl=this.data.imgUrl
+    imgUrl.splice(index,1)
     this.setData({
-      'from.photoList':photoList
+      imgUrl:imgUrl
     })
   },
   add(){
     //提交
     let left=this
+    left.setData({
+      'from.photoList':left.data.imgUrl
+    })
           axios.post(left.data.id?api.babyBathUpdate:api.babyBathinsert,left.data.from).then(res => {
               if(res.data.code==200){
                 wx.showToast({
