@@ -261,7 +261,7 @@
 			照片
 		</view>
 		<view  class="chooseImg2">
-    <view class="chooseImg" wx:for="	{{detailsList.imageInfo}}" wx:key="index">
+    <view class="chooseImg" wx:for="{{detailsList.imageInfo}}" wx:key="index">
 			 <image src="{{item}}" mode="" class="chooseImg1"/>
 		</view>
 	</view>

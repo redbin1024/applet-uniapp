@@ -8,23 +8,50 @@ Page({
    * 页面的初始数据
    */
   data: {
+    babyAnalysisList:'',
     selectedYearMonth:'',
     sourceList:[],
     amountLists:[],
-    dispatched:[],
-    arrived:[],
-    completed:[],
+    sourceList1:[],
+    amountLists1:[],
+    sourceList2:[],
+    amountLists2:[],
+    sourceList3:[],
+    amountLists3:[],
     ec7: {
       lazyLoad: true //开启懒加载
     },
+    ec8: {
+      lazyLoad: true //开启懒加载
+    },
+    ec9: {
+      lazyLoad: true //开启懒加载
+    },
+    ec6: {
+      lazyLoad: true //开启懒加载
+    },
+    babyList:[],
+    time:'',
+    babyId:''
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    this.getSourceDar()
+    const date = new Date();
+    let currentYear=date.getFullYear()
+    let currentMonth=date.getMonth() + 1
+    let time=currentYear+'-'+currentMonth
+    this.setData({
+      time:time
+    })
+    this.getDetailByCustomerId(options.customerId)
     this.echartsComponnets7 = this.selectComponent('#mychart-dom-bars7');
+    this.echartsComponnets8 = this.selectComponent('#mychart-dom-bars8');
+    this.echartsComponnets9 = this.selectComponent('#mychart-dom-bars9');
+    this.echartsComponnets6 = this.selectComponent('#mychart-dom-bars6');
+
   },
 
   /**
@@ -75,6 +102,12 @@ Page({
   onShareAppMessage() {
 
   },
+  onDateChange(e){
+this.setData({
+  time:e.detail.value
+})
+this.getBabyAnalysis(this.data.babyId)
+  },
       //初始化echarts图表
       initCharts2() {
         //如果是二次赋值，就需要先清空，避免bug
@@ -102,7 +135,7 @@ Page({
           yAxis: [
             {
               type: 'value',
-              name: '单位:kg/日龄',
+              name: '(md/dl)/日龄',
               axisLabel: {
                 formatter: '{value}',
                 interval:0,//这个参数：0代表下面的所有文本都显示，1就是隔一个显示。。。
@@ -116,40 +149,240 @@ Page({
               type: 'line',
               areaStyle: {},
               itemStyle: {
-                color: '#b1c0ec'  // 设置面积图颜色为红色
+                color: '#3F6FFF'  // 设置面积图颜色为红色
             }
             }
           ]
       };
         return option;
       },
-      getSourceDar(){//每个渠道的客户统计
+     
+
+      //初始化echarts图表
+      initCharts3() {
+        //如果是二次赋值，就需要先清空，避免bug
+        if(this.chart){
+          chart.clear(); 
+        }
+        this.echartsComponnets8.init((canvas, width, height,dpr) => {
+          // 初始化图表
+          chart = echarts.init(canvas, null, {
+            width: width,
+            height: height,
+            devicePixelRatio: dpr //清晰度 使canvas的图表更加清晰
+          });
+          chart.setOption(this.getOptions3())
+          return chart;
+        });
+      },
+      getOptions3(){
+        var option = {
+          xAxis: {
+            type: 'category',
+            boundaryGap: false,
+            data:this.data.sourceList1
+          },
+          yAxis: [
+            {
+              type: 'value',
+              name: 'kg/日龄',
+              axisLabel: {
+                formatter: '{value}',
+                interval:0,//这个参数：0代表下面的所有文本都显示，1就是隔一个显示。。。
+                rotate:-30//数字可以根据自己需要的来写，负数是指往右倾斜，正数就是往左倾斜
+              }
+            }
+          ],
+          series: [
+            {
+              data: this.data.amountLists1,
+              type: 'line',
+              areaStyle: {},
+              itemStyle: {
+                color: '#3F6FFF'  // 设置面积图颜色为红色
+            }
+            }
+          ]
+      };
+        return option;
+      },
+      //初始化echarts图表
+      initCharts4() {
+        //如果是二次赋值，就需要先清空，避免bug
+        if(this.chart){
+          chart.clear(); 
+        }
+        this.echartsComponnets9.init((canvas, width, height,dpr) => {
+          // 初始化图表
+          chart = echarts.init(canvas, null, {
+            width: width,
+            height: height,
+            devicePixelRatio: dpr //清晰度 使canvas的图表更加清晰
+          });
+          chart.setOption(this.getOptions4())
+          return chart;
+        });
+      },
+      getOptions4(){
+        var option = {
+          xAxis: {
+            type: 'category',
+            boundaryGap: false,
+            data:this.data.sourceList2
+          },
+          yAxis: [
+            {
+              type: 'value',
+              name: 'cm/日龄',
+              axisLabel: {
+                formatter: '{value}',
+                interval:0,//这个参数：0代表下面的所有文本都显示，1就是隔一个显示。。。
+                rotate:-30//数字可以根据自己需要的来写，负数是指往右倾斜，正数就是往左倾斜
+              }
+            }
+          ],
+          series: [
+            {
+              data: this.data.amountLists2,
+              type: 'line',
+              areaStyle: {},
+              itemStyle: {
+                color: '#3F6FFF'  // 设置面积图颜色为红色
+            }
+            }
+          ]
+      };
+        return option;
+      },
+        //初始化echarts图表
+        initCharts5() {
+          //如果是二次赋值，就需要先清空，避免bug
+          if(this.chart){
+            chart.clear(); 
+          }
+          this.echartsComponnets6.init((canvas, width, height,dpr) => {
+            // 初始化图表
+            chart = echarts.init(canvas, null, {
+              width: width,
+              height: height,
+              devicePixelRatio: dpr //清晰度 使canvas的图表更加清晰
+            });
+            chart.setOption(this.getOptions5())
+            return chart;
+          });
+        },
+        getOptions5(){
+          var option = {
+            xAxis: {
+              type: 'category',
+              boundaryGap: false,
+              data:this.data.sourceList3
+            },
+            yAxis: [
+              {
+                type: 'value',
+                name: '°C/日龄',
+                axisLabel: {
+                  formatter: '{value}',
+                  interval:0,//这个参数：0代表下面的所有文本都显示，1就是隔一个显示。。。
+                  rotate:-30//数字可以根据自己需要的来写，负数是指往右倾斜，正数就是往左倾斜
+                }
+              }
+            ],
+            series: [
+              {
+                data: this.data.amountLists3,
+                type: 'line',
+                areaStyle: {},
+                itemStyle: {
+                  color: '#3F6FFF'  // 设置面积图颜色为红色
+              }
+              }
+            ]
+        };
+          return option;
+        },
+      getDetailByCustomerId(customerId){//获取宝宝信息
         let left=this
         let data={
+          customerId:customerId
         }
-          data.queryPeriod=1
-        axios.get(api.sourceDar,data).then(res => {
+        axios.get(api.getDetailByCustomerId,data).then(res => {
+          if(res.data.code==200){
+              left.getBabyAnalysis(res.data.data[0].babyId)
+              left.babyInfoDetail(res.data.data[0].babyId)
+              left.setData({
+                babyId:res.data.data[0].babyId
+              })
+              }else{
+                wx.showToast({
+                  title:  res.data.msg,
+                  icon: 'none',
+                  duration: 2000//持续的时间
+                })
+              }
+        })
+      },
+      getBabyAnalysis(babyId){//获取宝宝数据分析
+        let left=this
+        let data={
+          babyId:babyId,
+          time:left.data.time
+        }
+        axios.get(api.getBabyAnalysis,data).then(res => {
           if(res.data.code==200){
             let sourceList=[]
             let amountLists=[]
-            let dispatched=[]
-            let arrived=[]
-            let completed=[]
+            let sourceList1=[]
+            let amountLists1=[]
+            let sourceList2=[]
+            let amountLists2=[]
+            let sourceList3=[]
+            let amountLists3=[]
             res.data.data.forEach(item=>{
-              sourceList.push(item.source)
-              amountLists.push(item.transactionAmount/10000)
-              dispatched.push(item.dispatched)
-              arrived.push(item.arrived)
-              completed.push(item.completed)
+              sourceList.push(item.createTime)
+              amountLists.push(item.jaundiceValue)
+              sourceList1.push(item.createTime)
+              amountLists1.push(item.weight)
+              sourceList2.push(item.createTime)
+              amountLists2.push(item.height)
+              sourceList3.push(item.createTime)
+              amountLists3.push(item.temperature)
             })
                 left.setData({
                   sourceList:sourceList,
                   amountLists:amountLists,
-                  dispatched:dispatched,
-                  arrived:arrived,
-                  completed:completed
+                  sourceList1:sourceList1,
+                  amountLists1:amountLists1,
+                  sourceList2:sourceList2,
+                  amountLists2:amountLists2,
+                  sourceList3:sourceList3,
+                  amountLists3:amountLists3,
+              babyAnalysisList:res.data.data
                 })
                 left.initCharts2()
+                left.initCharts3()
+                left.initCharts4()
+                left.initCharts5()
+              }else{
+                wx.showToast({
+                  title:  res.data.msg,
+                  icon: 'none',
+                  duration: 2000//持续的时间
+                })
+              }
+        })
+      },
+      babyInfoDetail(babyId){//获取宝宝信息
+        let left=this
+        let data={
+          babyId:babyId,
+        }
+        axios.get(api.babyInfoDetail,data).then(res => {
+          if(res.data.code==200){
+             left.setData({
+              babyList:res.data.data
+             })
               }else{
                 wx.showToast({
                   title:  res.data.msg,

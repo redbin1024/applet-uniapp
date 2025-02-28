@@ -131,13 +131,13 @@ Page({
  chooseImg: function (e) { 
   var that = this;
   var photoPath = this.data.from.photoPath;
-  if (photoPath.length >= 6) {
-    wx.showToast({
-      icon: 'none',
-      title: '最多上传6张图片',
-    })
-    return false;
-  }
+  // if (photoPath.length >= 6) {
+  //   wx.showToast({
+  //     icon: 'none',
+  //     title: '最多上传6张图片',
+  //   })
+  //   return false;
+  // }
   wx.chooseImage({
     // count: 1, // 默认9
     sizeType: ['compressed'], // 可以指定是原图还是压缩图，默认二者都有
@@ -147,8 +147,8 @@ Page({
         wx.showLoading({
           title: '图片上传中',
         })
-        console.log(res);
-          photoPath.push(tempFilePaths[0]);
+        // console.log(res);
+        //   photoPath.push(tempFilePaths[0]);
           wx.uploadFile({
             filePath: tempFilePaths[0],
             name: 'file',
@@ -168,7 +168,7 @@ Page({
                 let datas = that.data.imgUrl
                 datas.push(data.data.url)
                 that.setData({
-                  'imgUrl': datas,
+                  imgUrl: datas,
                 })
               }else{
                 wx.showToast({
@@ -179,10 +179,10 @@ Page({
             }
           })
       // 返回选定照片的本地文件路径列表，tempFilePath可以作为img标签的src属性显示图片
-      that.setData({
-        'from.photoPath': photoPath,
-        videosShow:false
-      });
+      // that.setData({
+      //   'from.photoPath': photoPath,
+      //   videosShow:false
+      // });
     
     }
   });
@@ -240,6 +240,9 @@ bindPickerChanges2(e){
 add(){
   //提交
   let left=this
+  left.setData({
+    'from.photoPath':left.data.imgUrl
+  })
         axios.post(api.createInfo,left.data.from).then(res => {
             if(res.data.code==200){
               wx.showToast({
@@ -272,10 +275,10 @@ previewImage: function(e) {
   del(e){
     console.log(e);
     var index = e.currentTarget.dataset.index
-    let photoPath=this.data.from.photoPath
-    photoPath.splice(index,1)
+    let imgUrl=this.data.imgUrl
+    imgUrl.splice(index,1)
     this.setData({
-      'from.photoPath':photoPath
+      imgUrl:imgUrl
     })
   }
 })

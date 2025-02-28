@@ -231,8 +231,8 @@ Page({
         wx.showLoading({
           title: '图片上传中',
         })
-        console.log(res);
-        photoList.push(tempFilePaths[0]);
+        // console.log(res);
+        // photoList.push(tempFilePaths[0]);
           wx.uploadFile({
             filePath: tempFilePaths[0],
             name: 'file',
@@ -282,7 +282,7 @@ previewImage: function(e) {
   del(e){
     console.log(e);
     var index = e.currentTarget.dataset.index
-    let imgUrl=this.data.from.imgUrl
+    let imgUrl=this.data.imgUrl
     imgUrl.splice(index,1)
     this.setData({
       imgUrl:imgUrl

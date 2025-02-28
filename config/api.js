@@ -348,6 +348,8 @@ module.exports = {
            bamaRoundsUpdate: baseUrl + "mp/mother/rounds/update", //修改宝妈查房记录
            bamaRoundsDelete: baseUrl + "mp/mother/rounds/delete", //删除记录
            bamaRoundsDetail: baseUrl + "mp/mother/rounds/getDetail", //获取记录详情 （宝妈查房）
+
+           getBabyAnalysis: baseUrl + "mp/baby/info/getBabyAnalysis", //获取宝宝数据分析
 };
 
 

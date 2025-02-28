@@ -294,8 +294,8 @@ Page({
         wx.showLoading({
           title: '图片上传中',
         })
-        console.log(res);
-        photoList.push(tempFilePaths[0]);
+        // console.log(res);
+        // photoList.push(tempFilePaths[0]);
           wx.uploadFile({
             filePath: tempFilePaths[0],
             name: 'file',

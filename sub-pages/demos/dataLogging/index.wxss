@@ -55,7 +55,25 @@
 	padding: 0 0;
 	z-index: 9;
 }
+picker{
+	width: 100%;
+}
 #mychart-dom-bars7{
+	width: 100%;
+	height: 200px;
+	z-index: 9;
+}
+#mychart-dom-bars8{
+	width: 100%;
+	height: 200px;
+	z-index: 9;
+}
+#mychart-dom-bars9{
+	width: 100%;
+	height: 200px;
+	z-index: 9;
+}
+#mychart-dom-bars6{
 	width: 100%;
 	height: 200px;
 	z-index: 9;

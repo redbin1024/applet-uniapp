@@ -9,7 +9,7 @@
 				宝妈姓名
 			</view>
 			<view class="list_2">
-				宝妈A
+				{{babyList.momName?babyList.momName:'--'}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -18,7 +18,7 @@
 				宝宝姓名
 			</view>
 			<view class="list_2">
-				宝妈A
+				{{babyList.babyName?babyList.babyName:'--'}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -27,7 +27,7 @@
 				宝宝性别
 			</view>
 			<view class="list_2">
-				宝妈A
+				{{babyList.gender?babyList.gender:'--'}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -36,7 +36,7 @@
 				出生身高
 			</view>
 			<view class="list_2">
-				宝妈A
+				{{babyList.birthHeight?babyList.birthHeight:'--'}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -45,7 +45,7 @@
 				出生体重
 			</view>
 			<view class="list_2">
-				宝妈A
+				{{babyList.birthWeight?babyList.birthWeight:'--'}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -54,7 +54,7 @@
 				出生日期
 			</view>
 			<view class="list_2">
-				宝妈A
+				{{babyList.birthDate?babyList.birthDate:'--'}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -63,7 +63,7 @@
 				日龄
 			</view>
 			<view class="list_2">
-				宝妈A
+				{{babyList.age?babyList.age:'--'}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -72,7 +72,7 @@
 				分娩医院
 			</view>
 			<view class="list_2">
-				宝妈A
+				{{babyList.deliveryHospital?babyList.deliveryHospital:'--'}}
 			</view>
 		</view>
 		</view>
@@ -81,10 +81,10 @@
 				选择日期
 			</view>
 			<view class="time"> 
-				<picker mode="date" header-text="选择时间" fields="month" value="{{selectedYearMonth}}"
+				<picker mode="date" header-text="选择时间" fields="month" value="{{time}}"
 				bindchange="onDateChange" class="date4">
 				<view class="picker">
-					{{selectedYearMonth?selectedYearMonth:'请选择时间'}}
+					{{time?time:'请选择时间'}}
 				</view>
 			</picker>
 			<image src="http://cdn.xiaodingdang1.com/2025/02/18/960b1a3c26dd4c1796d950d30cabded9.png"
@@ -96,7 +96,7 @@
 				宝宝体重(kg)
 			</view>
 			<view class="container">
-				<ec-canvas id="mychart-dom-bars7"  canvas-id="mychart-bar" ec="{{ ec7 }}"></ec-canvas>
+				<ec-canvas id="mychart-dom-bars8"  canvas-id="mychart-bar" ec="{{ ec8 }}"></ec-canvas>
 			</view>
 		</view>
 		<view class="content">
@@ -104,7 +104,7 @@
 				宝宝身高(cm)
 			</view>
 			<view class="container">
-				<ec-canvas id="mychart-dom-bars7"  canvas-id="mychart-bar" ec="{{ ec7 }}"></ec-canvas>
+				<ec-canvas id="mychart-dom-bars9"  canvas-id="mychart-bar" ec="{{ ec9 }}"></ec-canvas>
 			</view>
 		</view>
 		<view class="content">
@@ -112,7 +112,7 @@
 				宝宝体温(°C)
 			</view>
 			<view class="container">
-				<ec-canvas id="mychart-dom-bars7"  canvas-id="mychart-bar" ec="{{ ec7 }}"></ec-canvas>
+				<ec-canvas id="mychart-dom-bars6"  canvas-id="mychart-bar" ec="{{ ec6 }}"></ec-canvas>
 			</view>
 		</view>
 		<view class="content">
