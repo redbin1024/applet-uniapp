@@ -147,9 +147,17 @@ this.getBabyAnalysis(this.data.babyId)
             {
               data: this.data.amountLists,
               type: 'line',
-              areaStyle: {},
+              areaStyle: {
+                color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
+                  offset: 0,
+                  color: '#D2ECFF' // 红色开始
+              }, {
+                  offset: 1,
+                  color: '#ffffff' // 绿色结束
+              }])
+              },
               itemStyle: {
-                color: '#3F6FFF'  // 设置面积图颜色为红色
+                color: "#3F6FFF",
             }
             }
           ]
@@ -197,9 +205,17 @@ this.getBabyAnalysis(this.data.babyId)
             {
               data: this.data.amountLists1,
               type: 'line',
-              areaStyle: {},
+              areaStyle: {
+                color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
+                  offset: 0,
+                  color: '#D2ECFF' // 红色开始
+              }, {
+                  offset: 1,
+                  color: '#ffffff' // 绿色结束
+              }])
+              },
               itemStyle: {
-                color: '#3F6FFF'  // 设置面积图颜色为红色
+                color: "#3F6FFF",
             }
             }
           ]
@@ -245,9 +261,17 @@ this.getBabyAnalysis(this.data.babyId)
             {
               data: this.data.amountLists2,
               type: 'line',
-              areaStyle: {},
+              areaStyle: {
+                color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
+                  offset: 0,
+                  color: '#D2ECFF' // 红色开始
+              }, {
+                  offset: 1,
+                  color: '#ffffff' // 绿色结束
+              }])
+              },
               itemStyle: {
-                color: '#3F6FFF'  // 设置面积图颜色为红色
+                color: "#3F6FFF",
             }
             }
           ]
@@ -293,9 +317,17 @@ this.getBabyAnalysis(this.data.babyId)
               {
                 data: this.data.amountLists3,
                 type: 'line',
-                areaStyle: {},
+                areaStyle: {
+                  color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
+                    offset: 0,
+                    color: '#D2ECFF' // 红色开始
+                }, {
+                    offset: 1,
+                    color: '#ffffff' // 绿色结束
+                }])
+                },
                 itemStyle: {
-                  color: '#3F6FFF'  // 设置面积图颜色为红色
+                  color: "#3F6FFF",
               }
               }
             ]
@@ -340,13 +372,14 @@ this.getBabyAnalysis(this.data.babyId)
             let sourceList3=[]
             let amountLists3=[]
             res.data.data.forEach(item=>{
-              sourceList.push(item.createTime)
+              let createTime=item.createTime.substring(0,9)
+              sourceList.push(createTime)
               amountLists.push(item.jaundiceValue)
-              sourceList1.push(item.createTime)
+              sourceList1.push(createTime)
               amountLists1.push(item.weight)
-              sourceList2.push(item.createTime)
+              sourceList2.push(createTime)
               amountLists2.push(item.height)
-              sourceList3.push(item.createTime)
+              sourceList3.push(createTime)
               amountLists3.push(item.temperature)
             })
                 left.setData({

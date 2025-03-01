@@ -54,6 +54,7 @@
 		<view class="title">
 			评估表
 		</view>
+		<view wx:if="{{fieldList[2].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
@@ -63,6 +64,8 @@
 				{{detailsList.checkinTemperature}}
 			</view>
 		</view>
+	</view>
+	<view wx:if="{{fieldList[3].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
@@ -72,6 +75,8 @@
 				{{detailsList.checkinWeight}}
 			</view>
 		</view>
+	</view>
+	<view wx:if="{{fieldList[4].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
@@ -81,6 +86,8 @@
 				{{detailsList.systolicPressure}}
 			</view>
 		</view>
+	</view>
+	<view wx:if="{{fieldList[5].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
@@ -90,6 +97,8 @@
 				{{detailsList.diastolicPressure}}
 			</view>
 		</view>
+	</view>
+	<view wx:if="{{fieldList[6].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
@@ -99,6 +108,8 @@
 				{{detailsList.bloodSugar}}
 			</view>
 		</view>
+	</view>
+	<view wx:if="{{fieldList[7].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
@@ -108,6 +119,8 @@
 				{{detailsList.bloodPressure}}
 			</view>
 		</view>
+	</view>
+	<view wx:if="{{fieldList[8].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
@@ -117,6 +130,8 @@
 				{{detailsList.sleepCondition}}
 			</view>
 		</view>
+	</view>
+	<view wx:if="{{fieldList[9].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
@@ -126,6 +141,8 @@
 				{{detailsList.dietCondition}}
 			</view>
 		</view>
+	</view>
+	<view wx:if="{{fieldList[10].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
@@ -135,6 +152,8 @@
 				{{detailsList.appetite}}
 			</view>
 		</view>
+	</view>
+	<view wx:if="{{fieldList[11].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
@@ -144,6 +163,8 @@
 				{{detailsList.breastCondition}}
 			</view>
 		</view>
+	</view>
+	<view wx:if="{{fieldList[12].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
@@ -153,6 +174,8 @@
 				{{detailsList.milkCondition}}
 			</view>
 		</view>
+	</view>
+	<view wx:if="{{fieldList[13].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
@@ -162,6 +185,8 @@
 				{{detailsList.nippleCondition}}
 			</view>
 		</view>
+	</view>
+	<view wx:if="{{fieldList[14].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
@@ -171,6 +196,8 @@
 				{{detailsList.moodCondition}}
 			</view>
 		</view>
+	</view>
+	<view wx:if="{{fieldList[15].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
@@ -180,6 +207,8 @@
 				{{detailsList.uterineCondition}}
 			</view>
 		</view>
+	</view>
+	<view wx:if="{{fieldList[16].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
@@ -189,6 +218,8 @@
 				{{detailsList.uterineCondition}}
 			</view>
 		</view>
+	</view>
+	<view wx:if="{{fieldList[17].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
@@ -198,6 +229,8 @@
 				{{detailsList.lochiaColor}}
 			</view>
 		</view>
+	</view>
+	<view wx:if="{{fieldList[18].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
@@ -207,6 +240,8 @@
 				{{detailsList.diastasisRecti}}
 			</view>
 		</view>
+	</view>
+	<view wx:if="{{fieldList[19].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
@@ -216,6 +251,8 @@
 				{{detailsList.woundCondition}}
 			</view>
 		</view>
+	</view>
+	<view wx:if="{{fieldList[20].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
@@ -225,6 +262,8 @@
 				{{detailsList.hemorrhoids}}
 			</view>
 		</view>
+	</view>
+	<view wx:if="{{fieldList[21].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
@@ -234,6 +273,8 @@
 				{{detailsList.lowerLimbEdema}}
 			</view>
 		</view>
+	</view>
+	<view wx:if="{{fieldList[22].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
@@ -243,6 +284,8 @@
 				{{detailsList.medication}}
 			</view>
 		</view>
+	</view>
+	<view wx:if="{{fieldList[23].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
@@ -252,6 +295,8 @@
 				{{detailsList.notes}}
 			</view>
 		</view>
+	</view>
+	<view wx:if="{{fieldList[24].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="title">
 			照片
@@ -261,6 +306,7 @@
 			 <image src="{{item}}" mode="" class="chooseImg1" bindtap="previewImage"
 			 data-url="{{detailsList.photoList}}" data-src="{{item}}"/>
 		</view>
+	</view>
 	</view>
 	</view>
 </view>

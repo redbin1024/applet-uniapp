@@ -6,7 +6,8 @@ Page({
    * 页面的初始数据
    */
   data: {
-    detailsList:''
+    detailsList:'',
+    fieldList:[]
   },
 
   /**
@@ -14,6 +15,7 @@ Page({
    */
   onLoad(options) {
   this.bamaCareDetail(options.id)
+  this.getField()
   },
 
   /**
@@ -91,5 +93,25 @@ Page({
       current: current, // 当前显示图片的http链接
       urls: url// 需要预览的图片http链接列表
     })
+    },
+    getField(){//通过表明获取所有列
+      let left=this
+      let data={
+        tableName:'biz_mother_care'
+      }
+            axios.get(api.getField,data).then(res => {
+                if(res.data.code==200){
+                  let data=res.data.data
+                      left.setData({
+                        fieldList:data,
+                      })
+                }else{
+                  wx.showToast({
+                    title:  res.data.msg,
+                    icon: 'none',
+                    duration: 2000//持续的时间
+                  })
+                }
+            })
     },
 })

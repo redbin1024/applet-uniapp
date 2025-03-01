@@ -41,6 +41,7 @@ font-weight: bold;
 .img2{
 	display: flex;
 	margin-top: 20rpx;
+	justify-content: space-between;
 }
 .img2_1{
 	width: 50%;
@@ -51,16 +52,16 @@ font-weight: bold;
 	height: 286rpx;
 }
 .img2_3{
-	width: 33%;
-	height: 286rpx;
+	width: 31%;
+	height: 250rpx;
 }
 .img2_4{
-	width: 33%;
-	height: 286rpx;
+	width: 31%;
+	height: 250rpx;
 }
 .img2_5{
-	width: 33%;
-	height: 286rpx;
+	width: 31%;
+	height: 250rpx;
 }
 
 

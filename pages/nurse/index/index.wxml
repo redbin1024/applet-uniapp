@@ -71,10 +71,10 @@
 		</view>
 	</view>
 	<view class="menu-item1" id="item7">
-		<view class="menu-item1_1" bindtap="bama">
+		<view class="menu-item1_1" catchtap="bama">
 			<image src="http://cdn.xiaodingdang1.com/2025/02/27/213e17f88f224f08ad69cac059449647.png" mode=""/>
 		</view>
-		<view class="menu-item1_2" bindtap="baby">
+		<view class="menu-item1_2" catchtap="baby">
 			<image src="http://cdn.xiaodingdang1.com/2025/02/27/a936f8b8569e48e4936f6ba544140e58.png" mode=""/>
 		</view>
 	</view>

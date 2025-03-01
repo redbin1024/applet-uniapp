@@ -131,6 +131,7 @@ Page({
    }
     this.setData({
       tabIndex: id,
+      tabIndexs:0,
     })
   },
      // 处理点击tab

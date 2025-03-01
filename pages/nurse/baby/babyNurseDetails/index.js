@@ -7,7 +7,8 @@ Page({
    */
   data: {
     babyInfoList:'',
-    detailsList:''
+    detailsList:'',
+    fieldList:[]
   },
 
   /**
@@ -16,6 +17,7 @@ Page({
   onLoad(options) {
   this.babyCareDetail(options.id)
   this.babyInfoDetail(options.babyId)
+  this.getField()
   },
 
   /**
@@ -96,6 +98,26 @@ Page({
                 let data=res.data.data
                     left.setData({
                       babyInfoList:data
+                    })
+              }else{
+                wx.showToast({
+                  title:  res.data.msg,
+                  icon: 'none',
+                  duration: 2000//持续的时间
+                })
+              }
+          })
+  },
+  getField(){//通过表明获取所有列
+    let left=this
+    let data={
+      tableName:'biz_baby_care'
+    }
+          axios.get(api.getField,data).then(res => {
+              if(res.data.code==200){
+                let data=res.data.data
+                    left.setData({
+                      fieldList:data,
                     })
               }else{
                 wx.showToast({

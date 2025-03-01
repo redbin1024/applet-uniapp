@@ -242,5 +242,11 @@ Page({
           wx.navigateTo({
             url: '/pages/install/index',
           })
+          },
+          nursing(){
+            //护理管理
+            wx.navigateTo({
+              url: '/pages/nurse/index/index',
+            })
           }
 })

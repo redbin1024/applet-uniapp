@@ -6,6 +6,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    fieldList:[],
     momInfo:'',
     from:{
       checkinTemperature:'',

@@ -1,5 +1,6 @@
 <view class="main">
 	<view class="content">
+		<view wx:if="{{fieldList[0].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
@@ -9,6 +10,8 @@
 				{{detailsList.babyName}}
 			</view>
 		</view>
+		</view>
+		<view wx:if="{{fieldList[1].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
@@ -18,6 +21,8 @@
 				{{detailsList.recordTime}}
 			</view>
 		</view>
+		</view>
+		<view wx:if="{{fieldList[2].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
@@ -27,6 +32,8 @@
 				{{detailsList.motherBabySendTime}}
 			</view>
 		</view>
+		</view>
+		<view wx:if="{{fieldList[3].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
@@ -36,6 +43,8 @@
 				{{detailsList.motherBabyReceiveTime}}
 			</view>
 		</view>
+		</view>
+		<view wx:if="{{fieldList[4].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
@@ -45,6 +54,8 @@
 				{{detailsList.temperature}}
 			</view>
 		</view>
+		</view>
+		<view wx:if="{{fieldList[5].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
@@ -54,6 +65,8 @@
 				{{detailsList.height}}
 			</view>
 		</view>
+		</view>
+		<view wx:if="{{fieldList[6].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
@@ -63,6 +76,8 @@
 				{{detailsList.weight}}
 			</view>
 		</view>
+		</view>
+		<view wx:if="{{fieldList[7].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
@@ -71,7 +86,10 @@
 			<view class="list_2">
 				{{detailsList.headCircumference}}
 			</view>
-		</view>	<view class="fgx"></view>
+		</view>	
+		</view>
+		<view wx:if="{{fieldList[8].isEnabled}}">
+		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
 				宝宝胸围(cm)
@@ -79,7 +97,10 @@
 			<view class="list_2">
 				{{detailsList.chestCircumference}}
 			</view>
-		</view>	<view class="fgx"></view>
+		</view>	
+		</view>
+		<view wx:if="{{fieldList[9].isEnabled}}">
+		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
 				宝宝黄疸(mg/dl)
@@ -87,7 +108,10 @@
 			<view class="list_2">
 				{{detailsList.jaundiceValue}}
 			</view>
-		</view>	<view class="fgx"></view>
+		</view>	
+		</view>
+		<view wx:if="{{fieldList[10].isEnabled}}">
+		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
 				宝宝心跳(次/分)
@@ -95,7 +119,10 @@
 			<view class="list_2">
 				{{detailsList.heartRate}}
 			</view>
-		</view>	<view class="fgx"></view>
+		</view>	
+		</view>
+		<view wx:if="{{fieldList[11].isEnabled}}">
+		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
 				呼吸频率(次/分)
@@ -103,7 +130,10 @@
 			<view class="list_2">
 				{{detailsList.respiratoryRate}}
 			</view>
-		</view>	<view class="fgx"></view>
+		</view>
+		</view>
+		<view wx:if="{{fieldList[12].isEnabled}}">
+			<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
 				宝宝声音
@@ -111,7 +141,10 @@
 			<view class="list_2">
 				{{detailsList.sound}}
 			</view>
-		</view>	<view class="fgx"></view>
+		</view>	
+		</view>
+		<view wx:if="{{fieldList[13].isEnabled}}">
+		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
 				宝宝肤色
@@ -119,7 +152,10 @@
 			<view class="list_2">
 				{{detailsList.skinColor}}
 			</view>
-		</view>	<view class="fgx"></view>
+		</view>	
+		</view>
+		<view wx:if="{{fieldList[14].isEnabled}}">
+		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
 				过敏史
@@ -128,6 +164,8 @@
 				{{detailsList.allergyHistory}}
 			</view>
 		</view>	
+		</view>
+		<view wx:if="{{fieldList[15].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
@@ -137,6 +175,8 @@
 				{{detailsList.sleepDuration}}
 			</view>
 		</view>
+		</view>
+		<view wx:if="{{fieldList[16].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
@@ -146,6 +186,8 @@
 				{{detailsList.shift}}
 			</view>
 		</view>
+		</view>
+		<view wx:if="{{fieldList[17].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
@@ -155,6 +197,8 @@
 				{{detailsList.abnormalCondition}}
 			</view>
 		</view>
+		</view>
+		<view wx:if="{{fieldList[18].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="title">
 			照片
@@ -164,6 +208,7 @@
 			 <image src="{{item}}" mode="" class="chooseImg1" bindtap="previewImage"
 			 data-url="{{detailsList.photoList}}" data-src="{{item}}"/>
 		</view>
+	</view>
 	</view>
 	</view>
 </view>

@@ -30,19 +30,19 @@
 					<image src="http://cdn.xiaodingdang1.com/2024/12/27/5693b46a40da49af970e83b0fd5f7fdb.png" mode="" class="img6"/>
 			</view>
 		</view>
-		<view class="headLayout">
+		<!-- <view class="headLayout">
 			<view class="headLayout_1"  bindtap="channel">
 				<image src="http://cdn.xiaodingdang1.com/2025/01/22/32dfae7200f640de8e92d69ae15ad24f.png" mode="" class="img6"/>
 			</view>
 			<view class="headLayout_2" bindtap="tagConfiguration">
 					<image src="http://cdn.xiaodingdang1.com/2025/01/22/e7abf96b626847f6902eaa8f76bea2f9.png" mode="" class="img6"/>
 			</view>
-		</view>
-		<!-- <view class="img2">
-			<image src="http://cdn.xiaodingdang1.com/2024/12/27/662f3894027741c8877e1f5d88c1b5ca.png" mode="" class="img2_3" bindtap="channel"/>
-			<image src="http://cdn.xiaodingdang1.com/2024/12/27/9bd801d82dcb49d08c5e6fefcbdafb99.png" mode="" class="img2_4" bindtap="clientTab"/>
-			<image src="http://cdn.xiaodingdang1.com/2024/12/27/ae1f13bf09754ca2aea3b1ca8335310b.png" mode="" class="img2_5" bindtap="tagConfiguration"/>
 		</view> -->
+		<view class="img2">
+			<image src="http://cdn.xiaodingdang1.com/2025/03/01/fce75e8136814678adbdb55f847eb5c1.png" mode="" class="img2_3" bindtap="nursing"/>
+			<image src="http://cdn.xiaodingdang1.com/2025/03/01/49acdddd3e4e4ae6b89e8a193bb7db72.png" mode="" class="img2_4" bindtap="tagConfiguration"/>
+			<image src="http://cdn.xiaodingdang1.com/2025/03/01/a5371fcc4b674b2eaaf59aa1080042fd.png" mode="" class="img2_5" bindtap="channel"/>
+		</view>
 	</view>
 	</view>
 </view>

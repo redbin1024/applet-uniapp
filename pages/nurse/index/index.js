@@ -10,14 +10,15 @@ Page({
     showBtn:false,
     customerId:"",
     tabIndex:0,
-    name:''
+    name:'',
+    momName:""
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-   this.getNurseList()
+  
   },
 
   /**
@@ -31,7 +32,7 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-
+    this.getNurseList()
   },
 
   /**
@@ -70,7 +71,10 @@ Page({
   },
   getNurseList(){//查询宝妈护理列表
     let left=this
-          axios.get(api.getNurseList).then(res => {
+    let data={
+      momName:left.data.momName
+    }
+          axios.get(api.getNurseList,data).then(res => {
               if(res.data.code==200){
                 left.setData({
                   nurseList:res.data.data,
@@ -87,8 +91,9 @@ Page({
   bindInput(e){
     let value=e.detail.value
     this.setData({
-      name:value
+          momName:value
     })
+    this.getNurseList()
   },
   babyList(e){//宝宝
     let babyType=e.currentTarget.dataset.type
@@ -130,7 +135,7 @@ Page({
   },
   showFalse(){
     this.setData({
-      // showBtn:!this.data.showBtn,
+      showBtn:!this.data.showBtn,
     })
   },
   bama(){

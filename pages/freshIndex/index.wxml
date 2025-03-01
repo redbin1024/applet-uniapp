@@ -23,17 +23,17 @@
 			<view class="headLayout_1"  bindtap="guestCapital">
 				<image src="http://cdn.xiaodingdang1.com/2024/12/26/4664047c72ff4938965288d005436cbb.png" mode="" class="img6"/>
 			</view>
-			<view class="headLayout_1" bindtap="room">
+			<!-- <view class="headLayout_1" bindtap="room">
 				<image src="http://cdn.xiaodingdang1.com/2025/02/11/d5e3841022184538af50104cb4354e61.png" mode="" class="img6"/>
-			</view>
-			<!-- <view class="headLayout_2">
+			</view> -->
+			<view class="headLayout_2">
 				<view bindtap="room">
 					<image src="http://cdn.xiaodingdang1.com/2024/12/26/2bd663fbfc134aa5936bc6b85ef0f012.png" mode="" class="img5"/>
 				</view>
-				<view bindtap="dataMessage">
-					<image src="http://cdn.xiaodingdang1.com/2024/12/26/270f2d0406cb4db3855194ffa64e4c49.png" mode="" class="img3"/>
+				<view bindtap="capital">
+					<image src="http://cdn.xiaodingdang1.com/2025/03/01/d60ed6f1a87043f0b115e20ded094a11.png" mode="" class="img3"/>
 				</view>
-			</view> -->
+			</view>
 		</view>
 		<!-- <view class="img2">
 			<image src="http://cdn.xiaodingdang1.com/2025/01/02/302f30b70b02450f8aa222764c01ac69.png" mode="" class="img2_3" bindtap="capital"/>
@@ -41,7 +41,7 @@
 			<image src="http://cdn.xiaodingdang1.com/2025/01/02/4773f6490f1b4e829c0c9d1a4a77319b.png" mode="" class="img2_5" bindtap="employeeManagement"/>
 		</view> -->
 		<view class="img2">
-			<image src="http://cdn.xiaodingdang1.com/2025/02/11/30d957fcbe8b4e8bb41fe5396812f589.png" mode="" class="img2_3" bindtap="capital"/>
+			<image src="http://cdn.xiaodingdang1.com/2025/03/01/81018295d621453ea48701e996a413b0.png" mode="" class="img2_3" bindtap="nursing"/>
 			<image src="http://cdn.xiaodingdang1.com/2025/02/11/97402d15f69c49b98e4d3f010025a2f7.png" mode="" class="img2_4"  bindtap="dataMessage"/>
 			<image src="http://cdn.xiaodingdang1.com/2025/01/02/4773f6490f1b4e829c0c9d1a4a77319b.png" mode="" class="img2_5" bindtap="employeeManagement"/>
 		</view>

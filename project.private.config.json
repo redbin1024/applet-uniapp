@@ -4348,6 +4348,76 @@
           "query": "customerId=1856625934851948545",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurse/index/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/HTconfiguration/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurse/baby/babyNurseDetails/index",
+          "query": "id=1895404070233018370&babyId=1892787901811994625",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurse/baby/pharmacyDetails/index",
+          "query": "id=1895746775147991041",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurse/baby/diaperDetails/index",
+          "query": "id=1895747557624762369",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurse/baby/logDetails/index",
+          "query": "id=1895748856042868738",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurse/baby/bathtubDetails/index",
+          "query": "id=1895310016304484354",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurse/bama/careDetails/index",
+          "query": "id=1895303182656548865",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurse/bama/roundsDetails/index",
+          "query": "id=1895314177057738754",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "sub-pages/demos/dataLogging/index",
+          "query": "customerId=1856625934851948545",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

@@ -81,6 +81,7 @@
 		<view class="title">
 			评估表
 		</view>
+		<view wx:if="{{fieldList[1].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
@@ -90,6 +91,8 @@
 			{{detailsList.temperature}}
 			</view>
 		</view>
+		</view>
+		<view wx:if="{{fieldList[2].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
@@ -99,6 +102,8 @@
 				{{detailsList.weight}}
 			</view>
 		</view>
+		</view>
+		<view wx:if="{{fieldList[3].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
@@ -108,6 +113,8 @@
 				{{detailsList.height}}
 			</view>
 		</view>
+		</view>
+		<view wx:if="{{fieldList[4].isEnabled}}">
 		<view class="fgx"></view>
     <view class="list">
 			<view class="list_1">
@@ -117,6 +124,8 @@
 				{{detailsList.head}}
 			</view>
 		</view>
+		</view>
+		<view wx:if="{{fieldList[5].isEnabled}}">
 		<view class="fgx"></view>
     <view class="list">
 			<view class="list_1">
@@ -126,6 +135,8 @@
 				{{detailsList.fontanelle}}
 			</view>
 		</view>
+		</view>
+		<view wx:if="{{fieldList[6].isEnabled}}">
 		<view class="fgx"></view>
     <view class="list">
 			<view class="list_1">
@@ -135,6 +146,8 @@
 				{{detailsList.eyes}}
 			</view>
 		</view>
+		</view>
+		<view wx:if="{{fieldList[7].isEnabled}}">
 		<view class="fgx"></view>
     <view class="list">
 			<view class="list_1">
@@ -144,6 +157,8 @@
 				{{detailsList.nose}}
 			</view>
 		</view>
+		</view>
+		<view wx:if="{{fieldList[8].isEnabled}}">
 		<view class="fgx"></view>
     <view class="list">
 			<view class="list_1">
@@ -153,6 +168,8 @@
 				{{detailsList.mouth}}
 			</view>
 		</view>
+		</view>
+		<view wx:if="{{fieldList[9].isEnabled}}">
 		<view class="fgx"></view>
     <view class="list">
 			<view class="list_1">
@@ -162,6 +179,8 @@
 				{{detailsList.face}}
 			</view>
 		</view>
+		</view>
+		<view wx:if="{{fieldList[10].isEnabled}}">
 		<view class="fgx"></view>
     <view class="list">
 			<view class="list_1">
@@ -171,6 +190,8 @@
 				{{detailsList.neck}}
 			</view>
 		</view>
+		</view>
+		<view wx:if="{{fieldList[11].isEnabled}}">
 		<view class="fgx"></view>
     <view class="list">
 			<view class="list_1">
@@ -180,6 +201,8 @@
 				{{detailsList.abdomen}}
 			</view>
 		</view>
+		</view>
+		<view wx:if="{{fieldList[12].isEnabled}}">
 		<view class="fgx"></view>
     <view class="list">
 			<view class="list_1">
@@ -189,6 +212,8 @@
 				{{detailsList.umbilicus}}
 			</view>
 		</view>
+		</view>
+		<view wx:if="{{fieldList[13].isEnabled}}">
 		<view class="fgx"></view>
     <view class="list">
 			<view class="list_1">
@@ -198,6 +223,8 @@
 				{{detailsList.genitals}}
 			</view>
 		</view>
+		</view>
+		<view wx:if="{{fieldList[14].isEnabled}}">
 		<view class="fgx"></view>
     <view class="list">
 			<view class="list_1">
@@ -207,6 +234,8 @@
 				{{detailsList.limbs}}
 			</view>
 		</view>
+		</view>
+		<view wx:if="{{fieldList[15].isEnabled}}">
 		<view class="fgx"></view>
     <view class="list">
 			<view class="list_1">
@@ -216,6 +245,8 @@
 				{{detailsList.muscleTone}}
 			</view>
 		</view>
+		</view>
+		<view wx:if="{{fieldList[16].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
@@ -225,6 +256,8 @@
 				{{detailsList.jaundiceValue}}
 			</view>
 		</view>
+		</view>
+		<view wx:if="{{fieldList[17].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
@@ -234,6 +267,8 @@
 				{{detailsList.rashLocation}}
 			</view>
 		</view>
+		</view>
+		<view wx:if="{{fieldList[18].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
@@ -243,6 +278,8 @@
 				{{detailsList.hemangiomaLocation}}
 			</view>
 		</view>
+		</view>
+		<view wx:if="{{fieldList[19].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
@@ -252,11 +289,15 @@
 				{{detailsList.mongolianSpotLocation}}
 			</view>
 		</view>
+		</view>
+		<view wx:if="{{fieldList[20].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="title">
 			备注信息
 		</view>
 		<textarea value="{{detailsList.notes}}" class="textarea" disabled="true"/>
+		</view>
+		<view wx:if="{{fieldList[21].isEnabled}}">
 		<view class="title">
 			照片
 		</view>
@@ -264,6 +305,7 @@
     <view class="chooseImg" wx:for="{{detailsList.imageInfo}}" wx:key="index">
 			 <image src="{{item}}" mode="" class="chooseImg1"/>
 		</view>
+	</view>
 	</view>
 	</view>
 </view>

@@ -100,4 +100,9 @@ Page({
       url: '/pages/tagConfiguration/tagList/tagList',
     })
   },
+  nursing(){
+    wx.navigateTo({
+      url: '/pages/nurse/formConfiguration/index',
+    })
+  }
 })
