@@ -260,6 +260,9 @@
                             </view> -->
                         </view>
                     </view>
+                    <view class="inputif">
+                        <input type="text" placeholder="请输入" bindinput="onInput"/>
+                    </view>
                     <view class="screen">
                         <view class="left">
                             <!-- <span>本月</span>

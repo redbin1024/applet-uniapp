@@ -15,6 +15,9 @@
             <i class="tab_icon" wx:if="{{activeTab==index}}"></i>
         </view>
     </view>
+    <view class="selTime">
+       <input type="text" placeholder="请输入" bindinput="onInput"/>
+      </view>
       <view class="selTime">
         <picker bindchange="bindPickerChange" mode="date" fields="month" value="{{date}}">
         <view class="picker">

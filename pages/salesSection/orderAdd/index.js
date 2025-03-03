@@ -161,20 +161,23 @@ Page({
   inputPrice(e) {
     let number1 = parseFloat(e.detail.value);
     let number2 = parseFloat(this.data.pageList[this.data.mealId].packagePrice);
-    if (number1 < number2) {
-      this.setData({
-        paymentAmount: e.detail.value,
-      });
-    } else {
-      wx.showToast({
-        title: `实收金额不能比套餐价格高`,
-        icon: "none",
-        duration: 2000,
-      });
-      this.setData({
-        paymentAmount: "",
-      });
-    }
+    this.setData({
+      paymentAmount: e.detail.value,
+    });
+    // if (number1 < number2) {
+    //   this.setData({
+    //     paymentAmount: e.detail.value,
+    //   });
+    // } else {
+    //   wx.showToast({
+    //     title: `实收金额不能比套餐价格高`,
+    //     icon: "none",
+    //     duration: 2000,
+    //   });
+    //   this.setData({
+    //     paymentAmount: "",
+    //   });
+    // }
   },
   bindEndChange(e) {
     this.setData({

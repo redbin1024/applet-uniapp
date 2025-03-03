@@ -6,6 +6,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    keyword:'',
     toLoad:false,
     newMonth:-1,
     timeTabIndex:1, 
@@ -155,6 +156,11 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
+    this.setData({
+      pageNum:1,
+      types:'',
+      clueList:[]
+    })
     this.getPageList();
     this.getMyStats(false);
     this.getNotification();
@@ -341,7 +347,7 @@ Page({
     });
 
     this.getMyStats(false);
-    this.getPageList();
+    this.getPageList(); 
   },
   onJumpChexk(e) {
     let data = e.currentTarget.dataset;
@@ -402,6 +408,9 @@ Page({
       // orderByType: _this.data.orderByType,
       intentLeve: leve,
     };
+    if (_this.data.keyword) {
+      data.keyword=_this.data.keyword
+    }
     if(this.data.moonIndex==0){
       data.timeCycle=this.data.mooonList[this.data.moonIndex].value
     }
@@ -658,5 +667,13 @@ Page({
         name:'历史',
       },);
       this.setData({ cloeList:dateOptions });
+  },
+  onInput(e){
+    let value=e.detail.value
+    this.setData({
+      keyword:value
+    })
+    this.getMyStats(false);
+    this.getPageList();
   }
 });

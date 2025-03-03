@@ -141,6 +141,7 @@ Page({
               icon: 'none',
               duration: 2000//持续的时间
             })
+      
             left.loginDetail()
          
           } else {
@@ -211,9 +212,9 @@ Page({
            wx.setStorageSync('userId', res.data.data.userId)
            wx.setStorageSync('companyName', res.data.data.companyName)
            wx.setStorageSync('roleCode', res.data.data.roleCode)
-           wx.redirectTo({
-            url: '/pages/freshIndex/index',
-          })
+            wx.redirectTo({
+              url: '/pages/freshIndex/index',
+            })
         }else{
           wx.redirectTo({
             url: '/pages/newLogin/login/login',

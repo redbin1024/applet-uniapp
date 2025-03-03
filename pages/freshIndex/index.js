@@ -10,16 +10,20 @@ Page({
    */
   data: {
     bgColor:'',
-    roleCode:''
+    roleCode:'',
+    nurseList:[],
+    showBtn:false,
+    customerId:"",
+    tabIndex:0,
+    name:'',
+    momName:""
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    this.setData({
-      roleCode:wx.getStorageSync('roleCode')
-     })
+    
     // if(token){
     //   this.loginDetail()
     // }
@@ -43,6 +47,10 @@ Page({
 		// 		url: '/pages/newLogin/login/login',
 		// 	})
     // }
+    this.setData({
+      roleCode:wx.getStorageSync('roleCode')
+     })
+    this.getNurseList()
   },
 
   /**
@@ -247,6 +255,85 @@ Page({
             //护理管理
             wx.navigateTo({
               url: '/pages/nurse/index/index',
+            })
+          },
+          getNurseList(){//查询宝妈护理列表
+            let left=this
+            let data={
+              momName:left.data.momName
+            }
+                  axios.get(api.getNurseList,data).then(res => {
+                      if(res.data.code==200){
+                        left.setData({
+                          nurseList:res.data.data,
+                        })
+                      }else{
+                        wx.showToast({
+                          title:  res.data.msg,
+                          icon: 'none',
+                          duration: 2000//持续的时间
+                        })
+                      }
+                  })
+          },
+          bindInput(e){
+            let value=e.detail.value
+            this.setData({
+                  momName:value
+            })
+            this.getNurseList()
+          },
+          babyList(e){//宝宝
+            let babyType=e.currentTarget.dataset.type
+            wx.navigateTo({
+              url: '/pages/nurse/baby/babyList/index?customerId='+this.data.customerId+'&babyType='+babyType,
+            })
+          },
+          bamaList(e){//宝妈
+            let babyType=e.currentTarget.dataset.type
+            if (babyType==7) {
+              wx.navigateTo({
+                url: '/sub-pages/demos/dataLogging/index?customerId='+this.data.customerId,
+              })
+            }else if(babyType==8){
+              wx.navigateTo({
+                url: '/pages/nurse/bama/bamaList/index?customerId='+this.data.customerId+'&babyType='+babyType,
+              })
+            }else if(babyType==9){
+              wx.navigateTo({
+                url: '/pages/nurse/bama/bamaRecord/index?customerId='+this.data.customerId+'&babyType='+babyType,
+              })
+            }
+           
+          },
+          addClick(e){
+            let item=e.currentTarget.dataset.item
+            wx.navigateTo({
+              url: '/pages/nurse/baby/babyMessage/index?customerId='+item.customerId+'&customerName='+item.customerName, 
+            })
+          },
+          next(e){
+            let customerId=e.currentTarget.dataset.id
+            let name=e.currentTarget.dataset.name
+            this.setData({
+              showBtn:!this.data.showBtn,
+              customerId:customerId,
+              name:name
+            })
+          },
+          showFalse(){
+            this.setData({
+              showBtn:!this.data.showBtn,
+            })
+          },
+          bama(){
+            this.setData({
+              tabIndex:1
+            })
+          },
+          baby(){
+            this.setData({
+              tabIndex:0
             })
           }
 })

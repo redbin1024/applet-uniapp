@@ -19,7 +19,7 @@
 		<!-- <view class="title" wx:if="{{currentIndex==2}}">
 			审核列表
 		</view> -->
-		<view class="headInput" wx:if="{{currentIndex!=0}}">
+		<view class="headInput" wx:if="{{currentIndex!=4}}">
 			<view class="headInput1">
 			<image src="http://cdn.xiaodingdang1.com/2024/10/15/f4577159d7ac4ae8b58bc1cb267bf955.png" mode="" style="width: 30rpx;height: 32rpx;"/>
 			</view>
@@ -31,7 +31,7 @@
 		<include src="../../../utils/no-data.wxml" wx:if="{{hasData}}"/>
 		<view wx:else>
 		<!--员工列表-->
-		<view class="list" wx:for="{{myPageList}}" wx:key="index" wx:if="{{currentIndex!=0}}">
+		<view class="list" wx:for="{{myPageList}}" wx:key="index" wx:if="{{currentIndex!==4}}">
 			<view class="list1">
 				<view class="list3">
 					<view>
@@ -69,7 +69,7 @@
 			</view>
 		</view>
 			<!--审核管理-->
-			<view class="list" wx:for="{{myPageList}}" wx:key="index" wx:if="{{currentIndex==0}}">
+			<view class="list" wx:for="{{myPageList}}" wx:key="index" wx:if="{{currentIndex==4}}">
 				<view class="list1" >
 					<view class="list3">
 						<view>
@@ -106,9 +106,9 @@
 		</view> -->
 				
 	</view>
-	<view class="black" wx:if="{{currentIndex!=0}}">
+	<view class="black" wx:if="{{currentIndex!=4}}">
 	</view>
-<view class="bootBtn" wx:if="{{currentIndex!=0}}">
+<view class="bootBtn" wx:if="{{currentIndex!=4}}">
 	<view  class="bootBtn1" bindtap="addEmployee" data-type="2"  >
 		新增
 	</view>

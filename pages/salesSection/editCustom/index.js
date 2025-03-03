@@ -167,7 +167,7 @@ Page({
           : "",
           isToStore: this.data.isArrivedIndex == 0 ? true : false,
       customerId: this.data.customerId,
-      source:this.data.source,
+      source:this.data.source?this.data.source:this.data.deatil.source ,
       arrivedAtStoreNumber:this.data.arrivedAtStoreNumber,
       intentLeve:this.data.intentLeve
     };
@@ -195,6 +195,7 @@ Page({
     });
   },
   getDetail(data) {
+    let left=this
     axios.get(api.customerDetail, data).then((res) => {
       if (res.data.code == 200) {
         this.setData({

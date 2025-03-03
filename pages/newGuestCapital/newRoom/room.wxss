@@ -881,7 +881,7 @@ page {
 	-webkit-overflow-scrolling: touch;
   /* margin-left: 200rpx; */
   position: relative;
-  height: calc(100vh - 450rpx);
+  height: calc(100vh - 300rpx);
   padding-bottom: 80rpx;
 }
 
@@ -962,7 +962,7 @@ page {
 .table-container {
 	position: relative;
   width: 100%;
-  height: calc(100vh - 450rpx);
+  height: calc(100vh 0);
 	/* overflow: hidden; */
 }
 

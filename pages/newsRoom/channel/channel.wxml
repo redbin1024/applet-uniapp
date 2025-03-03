@@ -3,7 +3,7 @@
 		<view>
 		<text class="title">渠道名称：</text><text>{{item.channelName}}</text>
 		</view>
-		<view class="btn" wx:if="{{index>2}}">
+		<view class="btn" >
 			<view class="btn1" bindtap="update" data-type="1" data-item="{{item}}">
 				修改
 			</view>

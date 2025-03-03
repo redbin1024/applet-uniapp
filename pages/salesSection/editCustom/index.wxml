@@ -10,7 +10,7 @@
                 <input class="weui-input" name="name" value="{{deatil.name}}" placeholder="请输入姓名" />
             </view>
         </view>
-        <view class="form_group" wx:if="{{deatil.tel}}">
+        <view class="form_group" >
             <view class="form_con">
                 
                 <view class="form_label">联系方式</view>

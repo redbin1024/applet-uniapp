@@ -77,6 +77,23 @@
         <view class="form_group">
             <view class="form_con">
                 <span class="icon">*</span>
+                <view class="form_label">签约房号</view>
+            </view>
+            <view class="form_input">
+                <picker bindchange="bindSuiteChange" mode="selector" value="{{ detail.suiteIndex }}"
+                    range-key="{{ 'roomNumber' }}" mode="selector" range="{{ suitesList }}">
+                    <view class="picker">
+                        {{ suitesList[detail.suiteIndex].roomNumber || "请选择" }}
+                        <image class="right-icon"
+                            src="http://cdn.xiaodingdang1.com/2024/09/04/3969c8df6655434ca8abbd5d5ebcdac1.png" />
+                    </view>
+                </picker>
+            </view>
+        </view>
+        <view class="spice"> </view>
+        <view class="form_group">
+            <view class="form_con">
+                <span class="icon">*</span>
                 <view class="form_label">服务开始时间</view>
             </view>
             <view class="form_input">
@@ -112,33 +129,7 @@
                 </picker>
             </view>
         </view>
-        <view class="spice"> </view>
-        <view class="form_group">
-            <view class="form_con">
-                <span class="icon">*</span>
-                <view class="form_label">签约房号</view>
-            </view>
-            <view class="form_input">
-                <picker bindchange="bindSuiteChange" mode="selector" value="{{ detail.suiteIndex }}"
-                    range-key="{{ 'roomNumber' }}" mode="selector" range="{{ suitesList }}">
-                    <view class="picker">
-                        {{ suitesList[detail.suiteIndex].roomNumber || "请选择" }}
-                        <image class="right-icon"
-                            src="http://cdn.xiaodingdang1.com/2024/09/04/3969c8df6655434ca8abbd5d5ebcdac1.png" />
-                    </view>
-                </picker>
-            </view>
-        </view>
-        <view class="spice"> </view>
-        <view class="form_group" style="flex-wrap: wrap">
-            <view class="form_con" style="padding: 26rpx 0">
-                <view class="form_label">签约备注</view>
-            </view>
-            <view class="form_input text_input">
-                <textarea maxlength="150" name="contractNotes" value="{{ detail.contractNotes }}" style="height: 200rpx"
-                    placeholder="请填写..." />
-            </view>
-        </view>
+     
         <view class="spice" style="margin-top: 24rpx;"> </view>
         <view class="form_group">
             <view class="form_con">
@@ -156,6 +147,17 @@
                 </picker>
             </view>
         </view>
+        <view class="spice"> </view>
+        <view class="form_group" style="flex-wrap: wrap">
+            <view class="form_con" style="padding: 26rpx 0">
+                <view class="form_label">签约备注</view>
+            </view>
+            <view class="form_input text_input">
+                <textarea maxlength="150" name="contractNotes" value="{{ detail.contractNotes }}" style="height: 200rpx"
+                    placeholder="请填写..." />
+            </view>
+        </view>
+     
         <view class="spice" style="margin-top: 24rpx;"> </view>
         <view class="form_group">
             <view class="form_con">

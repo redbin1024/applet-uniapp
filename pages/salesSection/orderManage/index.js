@@ -7,6 +7,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    keyword:'',
     toLoad:false, 
     date:'',
     pageSize: 10,
@@ -125,6 +126,9 @@ Page({
         pageSize:left.data.pageSize,
         pageNum:left.data.pageNum,
     };
+    if(left.data.keyword){
+      param.keyword=left.data.keyword
+    }
     if(left.data.date){
     let time=left.data.date.split('-')
     // if(time[1]==1){
@@ -263,6 +267,14 @@ Page({
   onClick(){
     this.setData({
       date:''
+    })
+    this.getList()
+  },
+  onInput(e){
+    let value=e.detail.value
+    this.setData({
+      keyword:value,
+      pageNum:1
     })
     this.getList()
   }

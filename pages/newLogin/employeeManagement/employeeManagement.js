@@ -7,6 +7,20 @@ Page({
    * 页面的初始数据
    */
   data: {
+    hintUrl:[
+      {
+        img:'http://cdn.xiaodingdang1.com/2025/03/03/6b4d7d3d9ffc45cfbd88ebfc485360e2.png'
+      },
+      {
+        img:'http://cdn.xiaodingdang1.com/2025/03/03/62edf38651f142e89b9f29360e39a094.png'
+      },
+      {
+        img:'http://cdn.xiaodingdang1.com/2025/03/03/931b8d0fcf544a18a7dfdb5e828ce71b.png'
+      },
+      {
+        img:'http://cdn.xiaodingdang1.com/2025/03/03/73170f12428f4916a8174651d8132633.png'
+      }
+    ],
     hasData: false,
     roleCode:'',
     employeeId:'',
@@ -47,9 +61,6 @@ Page({
     currentIndex:0,
     tabList:[
       {
-        name:'员工审核',
-      },
-      {
         name:'管理员录入',
         type:'ADMIN'
       },
@@ -66,9 +77,12 @@ Page({
         type:'POSTPARTUM'
       },
       {
-        name:'厨师录入',
-        type:'CHEF'
+        name:'员工审核',
       },
+      // {
+      //   name:'厨师录入',
+      //   type:'CHEF'
+      // },
       // {
       //   name:'月嫂录入',
       //   type:'MATERNITY_NANNY'
@@ -173,10 +187,10 @@ Page({
         if(left.data.name){
           data.keyword = left.data.name
         }
-        if(left.data.currentIndex==0){
+        if(left.data.currentIndex==4){
           data.auditStatus = 0
         }
-        if(left.data.roleCode&&left.data.currentIndex!=0){
+        if(left.data.roleCode&&left.data.currentIndex!=4){
           data.roleCode=left.data.roleCode
         }
         axios.get(api.employeePage,data).then(res => {

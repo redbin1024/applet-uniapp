@@ -7,6 +7,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    single:'',
     seasTotal:'',
     customerIds:[],
     indexSel2:'',
@@ -174,7 +175,8 @@ Page({
     this.getList()
   },
   checkbox(){
-    //分配客户 取消分配
+    //分配客户 取消分
+    console.log('11111111');
     this.setData({
       checkboxShow:!this.data.checkboxShow
     })
@@ -190,7 +192,8 @@ Page({
       return
     }
     this.setData({
-      showIndex:0
+      showIndex:0,
+      single:2
     })
     wx.setPageStyle({
       style: {
@@ -290,7 +293,8 @@ Page({
       showIndex:null,
        staffName:'',
        userId:'',
-       indexSel4:''
+       indexSel4:'',
+       single:''
     })
     wx.setPageStyle({
       style: {
@@ -306,6 +310,7 @@ Page({
     this.setData({
       showIndex:0,
       customerIds:customerId,
+      single:1
     })
     wx.setPageStyle({
       style: {
@@ -325,7 +330,6 @@ Page({
     }
     this.setData({
       showIndex:null,
-    
     })
     wx.setPageStyle({
       style: {
@@ -382,13 +386,16 @@ Page({
           icon: 'none',
           duration: 2000//持续的时间
         })
+        console.log('222222222',left.data.single);
         left.setData({
           showIndex:null,
           staffName:'',
           userId:'',
           indexSel4:'',
           customerIds:[],
-          checkboxShow:!left.data.checkboxShow
+          checkboxShow:left.data.single==1?false:!left.data.checkboxShow,
+          single:''
+
         })
         wx.setPageStyle({
           style: {
