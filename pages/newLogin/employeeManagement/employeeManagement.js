@@ -7,20 +7,11 @@ Page({
    * 页面的初始数据
    */
   data: {
-    hintUrl:[
-      {
-        img:'http://cdn.xiaodingdang1.com/2025/03/03/6b4d7d3d9ffc45cfbd88ebfc485360e2.png'
-      },
-      {
-        img:'http://cdn.xiaodingdang1.com/2025/03/03/62edf38651f142e89b9f29360e39a094.png'
-      },
-      {
-        img:'http://cdn.xiaodingdang1.com/2025/03/03/931b8d0fcf544a18a7dfdb5e828ce71b.png'
-      },
-      {
-        img:'http://cdn.xiaodingdang1.com/2025/03/03/73170f12428f4916a8174651d8132633.png'
-      }
-    ],
+    duration: 500,
+    hintShow:true,
+    hintList:['http://cdn.xiaodingdang1.com/2025/03/04/324373cd0ed4415ca9fabe2e9192e9c3.png','http://cdn.xiaodingdang1.com/2025/03/04/137f9b04b164489fa762d2119783c509.png'
+    ,'http://cdn.xiaodingdang1.com/2025/03/04/0e0ae9401b584876ad9d68227740f5cf.png','http://cdn.xiaodingdang1.com/2025/03/04/0eb82bbb452740d6a19dcbf627c7b928.png'
+      ],
     hasData: false,
     roleCode:'',
     employeeId:'',
@@ -94,7 +85,7 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-   
+     this.getRecord()
   },
 
   /**
@@ -574,5 +565,29 @@ wx.navigateTo({
             })
           }
     })
-  }
+  },
+  hintClick(){
+    this.setData({
+      hintShow:false
+    })
+  },
+  getRecord(){//指引记录判断
+    let left=this
+    let data={
+      module:'员工管理'
+    }
+    axios.get(api.getRecord,data).then(res => {
+      if(res.data.code==200){
+           left.setData({
+            hintShow:res.data.data
+           })
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
 })

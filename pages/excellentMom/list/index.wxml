@@ -1,4 +1,10 @@
 <wxs src="../../../wxs/filter.wxs" module="filter"></wxs>
+<view class="hint">
+	<image src="http://cdn.xiaodingdang1.com/2025/03/04/30d25a2928224bc7991a28e1d43cbc3e.png" mode="" style="width: 24rpx;height: 20rpx;"/>
+	<view class="hintTitle">
+		创建宝妈为客户清服务笔记中，被服务的宝妈信息录入
+	</view>
+</view>
 <include src="../../../utils/no-data.wxml" wx:if="{{hasData}}"/>
 <view class="main" wx:else>
 	<view class="mains">
@@ -47,4 +53,19 @@
 	<view  class="bootBtn1" bindtap="add" >
 		新增
 	</view>
+</view>
+<view class="hintImg" wx:if="{{hintShow}}">
+	<swiper
+  indicator-dots="{{indicatorDots}}"
+  autoplay="{{autoplay}}"
+  interval="{{interval}}"
+  duration="{{duration}}"
+  circular="{{circular}}"
+	bindchange="swiperChange"
+	class="swiper2"
+>
+  <swiper-item wx:for="{{hintList}}" wx:key="unique" class="swiper3" bindtap="hintClick">
+    <image src="{{item}}" class="slide-image"/>
+  </swiper-item>
+</swiper>
 </view>

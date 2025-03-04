@@ -1,6 +1,6 @@
 <view class="main">
 	<view class="list">
-			<view class="list1"  wx:for="{{myPageList}}" wx:key="index">
+			<view class="list1"  wx:for="{{myPageList}}" wx:key="index" bindtap="popUpShow"  data-customerid="{{item.customerId}}">
 				<view class="list1_1">
 					<view class="list1_5">
 						<view class="list1_2">{{item.name}}</view>
@@ -80,7 +80,7 @@
 					</view>
 				</view>
 				<view class="list5">
-					<view class="list5_1" bindtap="popUpShow" data-item="{{item}}">
+					<view class="list5_1" >
 						查看客户备注
 					</view>
 				</view>

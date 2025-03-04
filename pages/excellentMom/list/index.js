@@ -6,6 +6,10 @@ Page({
    * 页面的初始数据
    */
   data: {
+    duration: 500,
+    hintShow:true,
+    hintList:['http://cdn.xiaodingdang1.com/2025/03/04/d93daa00d63e4ea3b920ed4ed7cc1f68.png','http://cdn.xiaodingdang1.com/2025/03/04/62b2ca26ae204ee99d6bc5b6f7585fb0.png'
+      ],
     pageSize: 10,
     pageNum: 1,
     types:'',
@@ -17,7 +21,7 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+    this.getRecord()
   },
 
   /**
@@ -201,5 +205,29 @@ Page({
           })
         }
       });
-  }
+  },
+  getRecord(){//指引记录判断
+    let left=this
+    let data={
+      module:'优质宝妈'
+    }
+    axios.get(api.getRecord,data).then(res => {
+      if(res.data.code==200){
+           left.setData({
+            hintShow:res.data.data
+           })
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
+  hintClick(){
+    this.setData({
+      hintShow:false
+    })
+  },
 })

@@ -11,8 +11,22 @@
 			</view>
 		</scroll-view>
 	</view>
+	<view class="hint" wx:if="{{currentIndex==0}}">
+		<image src="http://cdn.xiaodingdang1.com/2025/03/04/30d25a2928224bc7991a28e1d43cbc3e.png" mode="" style="width: 24rpx;height: 20rpx;"/>
+		<view class="hintTitle">
+			管理员创建完成后都可以进行创建角色与房间
+		</view>
+	</view>
+	<view class="hint" wx:if="{{currentIndex==1}}">
+		<image src="http://cdn.xiaodingdang1.com/2025/03/04/30d25a2928224bc7991a28e1d43cbc3e.png" mode="" style="width: 24rpx;height: 20rpx;"/>
+		<view class="hintTitle">
+			销售录入完成后可以登录系统录入订单
+		</view>
+	</view>
 </view>
 <view class="main">
+	<view class="kb1" wx:if="{{currentIndex==0||currentIndex==1}}">
+	</view>
 	<view class="kb">
 	</view>
 	<view class="contentList" >
@@ -199,4 +213,19 @@ wx:if="{{showIndexs=='2'}}">
       <view class="right-btn" bindtap="resetPassword">确认</view>
     </view>
   </view>
+</view>
+<view class="hintImg" wx:if="{{hintShow}}">
+	<swiper
+  indicator-dots="{{indicatorDots}}"
+  autoplay="{{autoplay}}"
+  interval="{{interval}}"
+  duration="{{duration}}"
+  circular="{{circular}}"
+	bindchange="swiperChange"
+	class="swiper2"
+>
+  <swiper-item wx:for="{{hintList}}" wx:key="unique" class="swiper3" bindtap="hintClick">
+    <image src="{{item}}" class="slide-image"/>
+  </swiper-item>
+</swiper>
 </view>

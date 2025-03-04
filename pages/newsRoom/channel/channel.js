@@ -7,6 +7,10 @@ Page({
    * 页面的初始数据
    */
   data: {
+    duration: 500,
+    hintShow:true,
+    hintList:['http://cdn.xiaodingdang1.com/2025/03/04/a6bb5a5157f84e4a966a6bb4841d7d3b.png','http://cdn.xiaodingdang1.com/2025/03/04/457468f3b7aa4b6e8aae8b0b190a2a91.png'
+      ],
   showIndexs:null,
   pageSize:10,
   pageNum:1,
@@ -22,6 +26,7 @@ Page({
    */
   onLoad(options) {
     this.getList()
+    this.getRecord()
   },
 
   /**
@@ -269,5 +274,29 @@ Page({
     this.setData({
       channelName:value
     })
-  }
+  },
+  getRecord(){//指引记录判断
+    let left=this
+    let data={
+      module:'渠道录入'
+    }
+    axios.get(api.getRecord,data).then(res => {
+      if(res.data.code==200){
+           left.setData({
+            hintShow:res.data.data
+           })
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
+  hintClick(){
+    this.setData({
+      hintShow:false
+    })
+  },
 })

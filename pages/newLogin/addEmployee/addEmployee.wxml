@@ -129,6 +129,12 @@
 					<input type="text" value="{{from.password}}" placeholder="请输入请输入密码" bindinput='bindInput' data-name="from.password"/>
 				</view>
 			</view> -->
+			<view class="hint">
+				<image src="http://cdn.xiaodingdang1.com/2025/03/04/30d25a2928224bc7991a28e1d43cbc3e.png" mode="" style="width: 24rpx;height: 20rpx;"/>
+				<view class="hintTitle">
+					手机号码为登录账号，默认登录密码为123456
+				</view>
+			</view>
 			<view class="logBtn" bindtap="add">
 				保存
 			</view>

@@ -1,3 +1,9 @@
+<view class="hint">
+	<image src="http://cdn.xiaodingdang1.com/2025/03/04/30d25a2928224bc7991a28e1d43cbc3e.png" mode="" style="width: 24rpx;height: 20rpx;"/>
+	<view class="hintTitle">
+		渠道录入为录入客资或订单时选择的客户来源
+	</view>
+</view>
 <view class="main">
 	<view class="list" wx:for="{{myPageList}}" wx:key="index">
 		<view>
@@ -45,4 +51,19 @@ wx:if="{{showIndexs=='1'}}">
       <view class="left-btn" bindtap="closePopup">取消</view>
     </view>
   </view>
+</view>
+<view class="hintImg" wx:if="{{hintShow}}">
+	<swiper
+  indicator-dots="{{indicatorDots}}"
+  autoplay="{{autoplay}}"
+  interval="{{interval}}"
+  duration="{{duration}}"
+  circular="{{circular}}"
+	bindchange="swiperChange"
+	class="swiper2"
+>
+  <swiper-item wx:for="{{hintList}}" wx:key="unique" class="swiper3" bindtap="hintClick">
+    <image src="{{item}}" class="slide-image"/>
+  </swiper-item>
+</swiper>
 </view>

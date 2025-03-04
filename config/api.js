@@ -350,6 +350,7 @@ module.exports = {
            bamaRoundsDetail: baseUrl + "mp/mother/rounds/getDetail", //获取记录详情 （宝妈查房）
 
            getBabyAnalysis: baseUrl + "mp/baby/info/getBabyAnalysis", //获取宝宝数据分析
+           getRecord: baseUrl + "mp/userGuide/record/getRecord", //指引记录判断
 };
 
 

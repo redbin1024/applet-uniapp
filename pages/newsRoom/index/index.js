@@ -7,6 +7,12 @@ Page({
    * 页面的初始数据
    */
   data: {
+    duration: 500,
+    hintShow:true,
+    hintList:['http://cdn.xiaodingdang1.com/2025/03/04/0ac5f9de70db4b2d9d37a05efcb698d1.png','http://cdn.xiaodingdang1.com/2025/03/04/1971094d9e0a4f5f839a687d9168ad04.png'
+    ,'http://cdn.xiaodingdang1.com/2025/03/04/a300ad9ad8ac452f84b2b803c9ccd489.png','http://cdn.xiaodingdang1.com/2025/03/04/7533de6ee1f54e3da0984a5f4c066b0c.png'
+    ,'http://cdn.xiaodingdang1.com/2025/03/04/83ed9aaeeff848ccb39ee596fb1c7fa5.png','http://cdn.xiaodingdang1.com/2025/03/04/098a99de00bc44c0868cc4b3fd8c5b5a.png'
+      ],
     typeIf:'',
     label:'',
     label1:'',
@@ -59,6 +65,7 @@ Page({
    */
   onLoad(options) {
     this.getsuiteMpList()
+    this.getRecord()
   },
 
   /**
@@ -581,6 +588,30 @@ Page({
                             })
                           }
                     }) 
+                  },
+                  getRecord(){//指引记录判断
+                    let left=this
+                    let data={
+                      module:'房间管理'
+                    }
+                    axios.get(api.getRecord,data).then(res => {
+                      if(res.data.code==200){
+                           left.setData({
+                            hintShow:res.data.data
+                           })
+                          }else{
+                            wx.showToast({
+                              title:  res.data.msg,
+                              icon: 'none',
+                              duration: 2000//持续的时间
+                            })
+                          }
+                    })
+                  },
+                  hintClick(){
+                    this.setData({
+                      hintShow:false
+                    })
                   },
                   
 })

@@ -14,6 +14,12 @@
 			</view>
 		</view>
 	</view>
+	<view class="hint">
+		<image src="http://cdn.xiaodingdang1.com/2025/03/04/30d25a2928224bc7991a28e1d43cbc3e.png" mode="" style="width: 24rpx;height: 20rpx;"/>
+		<view class="hintTitle">
+			房间搭建按照:房间号录入-房间搭建-套餐录入的流程搭建
+		</view>
+	</view>
 	</view>
 	<view class="kb">
 	</view>
@@ -181,6 +187,21 @@ wx:if="{{showIndex2=='2'}}">
     </view>
   </view>
 </view>
+</view>
+<view class="hintImg" wx:if="{{hintShow}}">
+	<swiper
+  indicator-dots="{{indicatorDots}}"
+  autoplay="{{autoplay}}"
+  interval="{{interval}}"
+  duration="{{duration}}"
+  circular="{{circular}}"
+	bindchange="swiperChange"
+	class="swiper2"
+>
+  <swiper-item wx:for="{{hintList}}" wx:key="unique" class="swiper3" bindtap="hintClick">
+    <image src="{{item}}" class="slide-image"/>
+  </swiper-item>
+</swiper>
 </view>
 
 

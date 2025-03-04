@@ -157,4 +157,10 @@ Page({
           }
     })
   },
+  popUpShow(e){
+    const customerId = e.currentTarget.dataset.customerid
+    wx.navigateTo({
+      url: '/pages/newGuestCapital/clientDetails/clientDetails?customerId='+customerId,
+    })
+  }
 })

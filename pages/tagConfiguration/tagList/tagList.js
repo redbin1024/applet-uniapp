@@ -7,7 +7,10 @@ Page({
    * 页面的初始数据
    */
   data: {
- 
+    duration: 500,
+    hintShow:true,
+    hintList:['http://cdn.xiaodingdang1.com/2025/03/04/59871a004b9e4361b60debc4928cc200.png','http://cdn.xiaodingdang1.com/2025/03/04/8c62dc825ad44374b455d01ff56ac647.png'
+      ],
     typeIf:'',
     label:'',
     label1:'',
@@ -65,6 +68,7 @@ Page({
    */
   onLoad(options) {
     this.getTabList(this.data.from.nurseRole)
+    this.getRecord()
   },
 
   /**
@@ -333,6 +337,30 @@ Page({
                       'from.nurseType':nurseTypeList[value].type,
                      'from.nurseName':nurseTypeList[value].name,
                      })
-                  }
+                  },
+                  getRecord(){//指引记录判断
+                    let left=this
+                    let data={
+                      module:'标签管理'
+                    }
+                    axios.get(api.getRecord,data).then(res => {
+                      if(res.data.code==200){
+                           left.setData({
+                            hintShow:res.data.data
+                           })
+                          }else{
+                            wx.showToast({
+                              title:  res.data.msg,
+                              icon: 'none',
+                              duration: 2000//持续的时间
+                            })
+                          }
+                    })
+                  },
+                  hintClick(){
+                    this.setData({
+                      hintShow:false
+                    })
+                  },
                   
 })

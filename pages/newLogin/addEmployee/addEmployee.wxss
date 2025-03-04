@@ -195,3 +195,17 @@ button{
 .content2_3{
 	width: 10%;
 }
+
+.hint{
+	display: flex;
+	align-items: center;
+	background: #FFF1F2;
+	color: #F84343;
+	font-size: 24rpx;
+	padding: 10rpx 0;
+	justify-content: center;
+	margin-top: 10rpx;
+}
+.hintTitle{
+	margin-left: 10rpx;
+}
