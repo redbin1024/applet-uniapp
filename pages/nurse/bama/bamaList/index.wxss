@@ -1,6 +1,8 @@
 .main{
 	background: #EFF2F5;
 	padding: 24rpx 24rpx;
+	height: 90vh;
+	overflow-y: auto;
 }
 .list{
 	padding: 24rpx 24rpx;

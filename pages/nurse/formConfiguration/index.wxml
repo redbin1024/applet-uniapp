@@ -353,8 +353,8 @@
   </view>
 </view>
 </view>
-<view style="height: 170rpx;">
-</view>
+<!-- <view style="height: 170rpx;">
+</view> -->
 <!-- <view class="btns">
 	<view class="btns1" bindtap="add">
 		提交

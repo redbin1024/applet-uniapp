@@ -9,7 +9,7 @@
 				宝妈姓名
 			</view>
 			<view class="list_2">
-				{{detailsList.momName}}
+				{{detailsList.momName?detailsList.momName:'--'}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -18,7 +18,7 @@
 				宝妈年龄
 			</view>
 			<view class="list_2">
-				{{detailsList.momName}}
+				{{detailsList.age?detailsList.age:'--'}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -27,7 +27,7 @@
 				记录时间
 			</view>
 			<view class="list_2">
-				{{detailsList.recordTime}}
+				{{detailsList.recordTime?detailsList.recordTime:'--'}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -36,7 +36,7 @@
 				入住房号
 			</view>
 			<view class="list_2">
-				{{detailsList.roomNumber}}
+				{{detailsList.roomNumber?detailsList.roomNumber:"--"}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -45,7 +45,7 @@
 				入住日期
 			</view>
 			<view class="list_2">
-				{{detailsList.deliveryDays}}
+				{{detailsList.deliveryDays?detailsList.deliveryDays:'--'}}
 			</view>
 		</view>
 		
@@ -61,7 +61,7 @@
 				入住体温
 			</view>
 			<view class="list_2">
-				{{detailsList.checkinTemperature}}
+				{{detailsList.checkinTemperature?detailsList.checkinTemperature:'--'}}
 			</view>
 		</view>
 	</view>
@@ -72,7 +72,7 @@
 				入住体重
 			</view>
 			<view class="list_2">
-				{{detailsList.checkinWeight}}
+				{{detailsList.checkinWeight?detailsList.checkinWeight:'--'}}
 			</view>
 		</view>
 	</view>
@@ -83,7 +83,7 @@
 				收缩压
 			</view>
 			<view class="list_2">
-				{{detailsList.systolicPressure}}
+				{{detailsList.systolicPressure?detailsList.systolicPressure:'--'}}
 			</view>
 		</view>
 	</view>
@@ -94,7 +94,7 @@
 				舒张压
 			</view>
 			<view class="list_2">
-				{{detailsList.diastolicPressure}}
+				{{detailsList.diastolicPressure?detailsList.diastolicPressure:'--'}}
 			</view>
 		</view>
 	</view>
@@ -105,7 +105,7 @@
 				血糖
 			</view>
 			<view class="list_2">
-				{{detailsList.bloodSugar}}
+				{{detailsList.bloodSugar?detailsList.bloodSugar:'--'}}
 			</view>
 		</view>
 	</view>
@@ -116,7 +116,7 @@
 				血压
 			</view>
 			<view class="list_2">
-				{{detailsList.bloodPressure}}
+				{{detailsList.bloodPressure?detailsList.bloodPressure:'--'}}
 			</view>
 		</view>
 	</view>
@@ -127,7 +127,7 @@
 				睡眠情况
 			</view>
 			<view class="list_2">
-				{{detailsList.sleepCondition}}
+				{{detailsList.sleepCondition?detailsList.sleepCondition:'--'}}
 			</view>
 		</view>
 	</view>
@@ -138,7 +138,7 @@
 				饮食情况
 			</view>
 			<view class="list_2">
-				{{detailsList.dietCondition}}
+				{{detailsList.dietCondition?detailsList.dietCondition:'--'}}
 			</view>
 		</view>
 	</view>
@@ -149,7 +149,7 @@
 				食欲
 			</view>
 			<view class="list_2">
-				{{detailsList.appetite}}
+				{{detailsList.appetite?detailsList.appetite:'--'}}
 			</view>
 		</view>
 	</view>
@@ -160,7 +160,7 @@
 				乳房
 			</view>
 			<view class="list_2">
-				{{detailsList.breastCondition}}
+				{{detailsList.breastCondition?detailsList.breastCondition:'--'}}
 			</view>
 		</view>
 	</view>
@@ -171,7 +171,7 @@
 				乳汁
 			</view>
 			<view class="list_2">
-				{{detailsList.milkCondition}}
+				{{detailsList.milkCondition?detailsList.milkCondition:'--'}}
 			</view>
 		</view>
 	</view>
@@ -182,7 +182,7 @@
 				乳头
 			</view>
 			<view class="list_2">
-				{{detailsList.nippleCondition}}
+				{{detailsList.nippleCondition?detailsList.nippleCondition:'--'}}
 			</view>
 		</view>
 	</view>
@@ -193,7 +193,7 @@
 				情绪情况
 			</view>
 			<view class="list_2">
-				{{detailsList.moodCondition}}
+				{{detailsList.moodCondition?detailsList.moodCondition:'--'}}
 			</view>
 		</view>
 	</view>
@@ -204,7 +204,7 @@
 				工体
 			</view>
 			<view class="list_2">
-				{{detailsList.uterineCondition}}
+				{{detailsList.uterineCondition?detailsList.uterineCondition:'--'}}
 			</view>
 		</view>
 	</view>
@@ -215,7 +215,7 @@
 				恶露
 			</view>
 			<view class="list_2">
-				{{detailsList.uterineCondition}}
+				{{detailsList.lochiaCondition?detailsList.lochiaCondition:'--'}}
 			</view>
 		</view>
 	</view>
@@ -226,7 +226,7 @@
 				颜色
 			</view>
 			<view class="list_2">
-				{{detailsList.lochiaColor}}
+				{{detailsList.lochiaColor?detailsList.lochiaColor:'--'}}
 			</view>
 		</view>
 	</view>
@@ -237,7 +237,7 @@
 				腹直肌分离
 			</view>
 			<view class="list_2">
-				{{detailsList.diastasisRecti}}
+				{{detailsList.diastasisRecti?detailsList.diastasisRecti:'--'}}
 			</view>
 		</view>
 	</view>
@@ -248,7 +248,7 @@
 				伤口(顺/剖)
 			</view>
 			<view class="list_2">
-				{{detailsList.woundCondition}}
+				{{detailsList.woundCondition?detailsList.woundCondition:'--'}}
 			</view>
 		</view>
 	</view>
@@ -259,7 +259,7 @@
 				痔疮
 			</view>
 			<view class="list_2">
-				{{detailsList.hemorrhoids}}
+				{{detailsList.hemorrhoids?detailsList.hemorrhoids:'--'}}
 			</view>
 		</view>
 	</view>
@@ -270,7 +270,7 @@
 				下肢水肿
 			</view>
 			<view class="list_2">
-				{{detailsList.lowerLimbEdema}}
+				{{detailsList.lowerLimbEdema?detailsList.lowerLimbEdema:'--'}}
 			</view>
 		</view>
 	</view>
@@ -281,7 +281,7 @@
 				用药
 			</view>
 			<view class="list_2">
-				{{detailsList.medication}}
+				{{detailsList.medication?detailsList.medication:'--'}}
 			</view>
 		</view>
 	</view>
@@ -292,7 +292,7 @@
 				备注信息
 			</view>
 			<view class="list_2">
-				{{detailsList.notes}}
+				{{detailsList.notes?detailsList.notes:'--'}}
 			</view>
 		</view>
 	</view>

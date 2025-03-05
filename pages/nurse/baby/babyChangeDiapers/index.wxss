@@ -65,8 +65,8 @@
 	margin-top: 20rpx;
 }
 .chooseImg1{
-	width: 50rpx;
-	height: 40rpx;
+	width: 46rpx;
+	height: 46rpx;
 }
 .chooseImg2{
 	display: grid;

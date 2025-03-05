@@ -243,7 +243,14 @@
 		</view>
 		<view class="fgx"></view>
 	</view>
-<view wx:if="{{fieldList[18].isEnabled}}">
+	<view wx:if="{{fieldList[18].isEnabled}}">
+		<view class="fgx"></view>
+		<view class="title">
+			备注信息
+		</view>
+		<textarea value="{{from.notes}}"  placeholder="请输入备注信息" class="textarea" bindinput="bindInput" data-name="from.notes"/>
+	</view>
+<view wx:if="{{fieldList[19].isEnabled}}">
 		<view class="title">
 			添加照片
 		</view>

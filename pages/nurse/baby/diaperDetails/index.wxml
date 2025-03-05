@@ -7,7 +7,7 @@
 				宝宝姓名
 			</view>
 			<view class="list_2">
-				{{detailsList.babyName}}
+				{{detailsList.babyName?detailsList.babyName:'--'}}
 			</view>
 		</view>
 		</view>
@@ -18,7 +18,7 @@
 				记录时间
 			</view>
 			<view class="list_2">
-				{{detailsList.recordTime}}
+				{{detailsList.recordTime?detailsList.recordTime:'--'}}
 			</view>
 		</view>
 		</view>
@@ -29,7 +29,7 @@
 				大便颜色
 			</view>
 			<view class="list_2">
-				{{detailsList.stoolColor}}
+				{{detailsList.stoolColor?detailsList.stoolColor:'--'}}
 			</view>
 		</view>
 		</view>
@@ -40,7 +40,7 @@
 				大便性状
 			</view>
 			<view class="list_2">
-				{{detailsList.stoolConsistency}}
+				{{detailsList.stoolConsistency?detailsList.stoolConsistency:'--'}}
 			</view>
 		</view>
 		</view>
@@ -51,7 +51,7 @@
 				大便量
 			</view>
 			<view class="list_2">
-				{{detailsList.stoolAmount}}
+				{{detailsList.stoolAmount?detailsList.stoolAmount:'--'}}
 			</view>
 		</view>
 		</view>
@@ -62,7 +62,7 @@
 				换尿不湿(次)
 			</view>
 			<view class="list_2">
-				{{detailsList.diaperChangeCount}}
+				{{detailsList.diaperChangeCount?detailsList.diaperChangeCount:"--"}}
 			</view>
 		</view>
 		</view>
@@ -73,7 +73,7 @@
 				小便
 			</view>
 			<view class="list_2">
-				{{detailsList.urine}}
+				{{detailsList.urine?detailsList.urine:'--'}}
 			</view>
 		</view>
 		</view>
@@ -84,7 +84,7 @@
 				小便次数(次)
 			</view>
 			<view class="list_2">
-				{{detailsList.urineCount}}
+				{{detailsList.urineCount?detailsList.urineCount:'--'}}
 			</view>
 		</view>
 		</view>
@@ -95,15 +95,21 @@
 				异常情况
 			</view>
 			<view class="list_2">
-				{{detailsList.abnormalCondition}}
+				{{detailsList.abnormalCondition?detailsList.abnormalCondition:'--'}}
 			</view>
 		</view>
 		</view>
-		<view wx:if="{{fieldList[9].isEnabled}}">
+		<!-- <view wx:if="{{fieldList[9].isEnabled}}">
 		<view class="fgx"></view>
 		<textarea value="{{detailsList.notes}}" class="textarea" disabled="true"/>
-		</view>
+		</view> -->
 		<view wx:if="{{fieldList[10].isEnabled}}">
+			<view class="title">
+				备注信息
+			</view>
+			<textarea value="{{detailsList.notes}}"  placeholder="请输入备注信息" class="textarea" disabled="true"/>
+		</view>
+		<view wx:if="{{fieldList[11].isEnabled}}">
 		<view class="title">
 			照片
 		</view>

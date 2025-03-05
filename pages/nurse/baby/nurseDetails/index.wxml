@@ -7,7 +7,7 @@
 				宝宝姓名
 			</view>
 			<view class="list_2">
-				{{detailsList.babyName}}
+				{{detailsList.babyName?detailsList.babyName:'--'}}
 			</view>
 		</view>
 	</view>
@@ -18,7 +18,7 @@
 				记录时间
 			</view>
 			<view class="list_2">
-				{{detailsList.recordTime}}
+				{{detailsList.recordTime?detailsList.recordTime:'--'}}
 			</view>
 		</view>
 	</view>
@@ -29,7 +29,7 @@
 				进食方式
 			</view>
 			<view class="list_2">
-				{{detailsList.feedingMethod}}
+				{{detailsList.feedingMethod?detailsList.feedingMethod:'--'}}
 			</view>
 		</view>
 	</view>
@@ -40,7 +40,7 @@
 				进食时长(分钟)
 			</view>
 			<view class="list_2">
-				{{detailsList.feedingDuration}}
+				{{detailsList.feedingDuration?detailsList.feedingDuration:'--'}}
 			</view>
 		</view>
 	</view>
@@ -51,7 +51,7 @@
 				奶量(ml)
 			</view>
 			<view class="list_2">
-				{{detailsList.milkAmount}}
+				{{detailsList.milkAmount?detailsList.milkAmount:'--'}}
 			</view>
 		</view>
 	</view>
@@ -62,7 +62,7 @@
 				喂水量(ml)
 			</view>
 			<view class="list_2">
-				{{detailsList.waterAmount}}
+				{{detailsList.waterAmount?detailsList.waterAmount:'--'}}
 			</view>
 		</view>
 	</view>

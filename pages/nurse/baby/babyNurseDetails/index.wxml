@@ -9,7 +9,7 @@
 				宝妈姓名
 			</view>
 			<view class="list_2">
-				{{babyInfoList.momName}}
+				{{babyInfoList.momName?babyInfoList.momName:'--'}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -18,7 +18,7 @@
 				宝宝姓名
 			</view>
 			<view class="list_2">
-				{{babyInfoList.babyName}}
+				{{babyInfoList.babyName?babyInfoList.babyName:'--'}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -27,7 +27,7 @@
 				宝宝性别
 			</view>
 			<view class="list_2">
-				{{babyInfoList.gender}}
+				{{babyInfoList.gender?babyInfoList.gender:'--'}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -36,34 +36,34 @@
 				入住房间
 			</view>
 			<view class="list_2">
-				{{babyInfoList.roomNumber}}
+				{{babyInfoList.roomNumber?babyInfoList.roomNumber:'--'}}
 			</view>
 		</view>
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
-				出身体重
+				出生体重
 			</view>
 			<view class="list_2">
-				{{babyInfoList.birthWeight}}
+				{{babyInfoList.birthWeight?babyInfoList.birthWeight:'--'}}
 			</view>
 		</view>
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
-				出身身高
+				出生身高
 			</view>
 			<view class="list_2">
-				{{babyInfoList.birthHeight}}
+				{{babyInfoList.birthHeight?babyInfoList.birthHeight:'--'}}
 			</view>
 		</view>
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
-				出身日期
+				出生日期
 			</view>
 			<view class="list_2">
-				{{babyInfoList.birthDate}}
+				{{babyInfoList.birthDate?babyInfoList.birthDate:'--'}}
 			</view>
 		</view>
 		<view class="fgx"></view>
@@ -88,7 +88,7 @@
 				入住体温
 			</view>
 			<view class="list_2">
-			{{detailsList.temperature}}
+			{{detailsList.temperature?detailsList.temperature:'--'}}
 			</view>
 		</view>
 		</view>
@@ -99,7 +99,7 @@
 				入住体重
 			</view>
 			<view class="list_2">
-				{{detailsList.weight}}
+				{{detailsList.weight?detailsList.weight:'--'}}
 			</view>
 		</view>
 		</view>
@@ -110,7 +110,7 @@
 				入住身高
 			</view>
 			<view class="list_2">
-				{{detailsList.height}}
+				{{detailsList.height?detailsList.height:'--'}}
 			</view>
 		</view>
 		</view>
@@ -121,7 +121,7 @@
 				头部
 			</view>
 			<view class="list_2">
-				{{detailsList.head}}
+				{{detailsList.head?detailsList.head:'--'}}
 			</view>
 		</view>
 		</view>
@@ -132,7 +132,7 @@
 				前囟门
 			</view>
 			<view class="list_2">
-				{{detailsList.fontanelle}}
+				{{detailsList.fontanelle?detailsList.fontanelle:'--'}}
 			</view>
 		</view>
 		</view>
@@ -143,7 +143,7 @@
 				眼部
 			</view>
 			<view class="list_2">
-				{{detailsList.eyes}}
+				{{detailsList.eyes?detailsList.eyes:'--'}}
 			</view>
 		</view>
 		</view>
@@ -154,7 +154,7 @@
 				鼻部
 			</view>
 			<view class="list_2">
-				{{detailsList.nose}}
+				{{detailsList.nose?detailsList.nose:'--'}}
 			</view>
 		</view>
 		</view>
@@ -165,7 +165,7 @@
 				口腔
 			</view>
 			<view class="list_2">
-				{{detailsList.mouth}}
+				{{detailsList.mouth?detailsList.mouth:'--'}}
 			</view>
 		</view>
 		</view>
@@ -176,7 +176,7 @@
 				面部
 			</view>
 			<view class="list_2">
-				{{detailsList.face}}
+				{{detailsList.face?detailsList.face:'--'}}
 			</view>
 		</view>
 		</view>
@@ -187,7 +187,7 @@
 				颈部
 			</view>
 			<view class="list_2">
-				{{detailsList.neck}}
+				{{detailsList.neck?detailsList.neck:'--'}}
 			</view>
 		</view>
 		</view>
@@ -198,7 +198,7 @@
 				腹部
 			</view>
 			<view class="list_2">
-				{{detailsList.abdomen}}
+				{{detailsList.abdomen?detailsList.abdomen:'--'}}
 			</view>
 		</view>
 		</view>
@@ -209,7 +209,7 @@
 				脐部
 			</view>
 			<view class="list_2">
-				{{detailsList.umbilicus}}
+				{{detailsList.umbilicus?detailsList.umbilicus:'--'}}
 			</view>
 		</view>
 		</view>
@@ -220,7 +220,7 @@
 				生殖器
 			</view>
 			<view class="list_2">
-				{{detailsList.genitals}}
+				{{detailsList.genitals?detailsList.genitals:'--'}}
 			</view>
 		</view>
 		</view>
@@ -231,7 +231,7 @@
 				四肢
 			</view>
 			<view class="list_2">
-				{{detailsList.limbs}}
+				{{detailsList.limbs?detailsList.limbs:'--'}}
 			</view>
 		</view>
 		</view>
@@ -242,7 +242,7 @@
 				肌张力
 			</view>
 			<view class="list_2">
-				{{detailsList.muscleTone}}
+				{{detailsList.muscleTone?detailsList.muscleTone:'--'}}
 			</view>
 		</view>
 		</view>
@@ -253,7 +253,7 @@
 				黄疸值mg/dl
 			</view>
 			<view class="list_2">
-				{{detailsList.jaundiceValue}}
+				{{detailsList.jaundiceValue?detailsList.jaundiceValue:'--'}}
 			</view>
 		</view>
 		</view>
@@ -264,7 +264,7 @@
 				红疹部位
 			</view>
 			<view class="list_2">
-				{{detailsList.rashLocation}}
+				{{detailsList.rashLocation?detailsList.rashLocation:'--'}}
 			</view>
 		</view>
 		</view>
@@ -275,7 +275,7 @@
 				血管瘤部位
 			</view>
 			<view class="list_2">
-				{{detailsList.hemangiomaLocation}}
+				{{detailsList.hemangiomaLocation?detailsList.hemangiomaLocation:'--'}}
 			</view>
 		</view>
 		</view>
@@ -286,7 +286,7 @@
 				蒙古斑部位
 			</view>
 			<view class="list_2">
-				{{detailsList.mongolianSpotLocation}}
+				{{detailsList.mongolianSpotLocation?detailsList.mongolianSpotLocation:'--'}}
 			</view>
 		</view>
 		</view>

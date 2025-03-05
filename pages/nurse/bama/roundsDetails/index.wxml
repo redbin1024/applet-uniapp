@@ -7,7 +7,7 @@
 				宝妈姓名
 			</view>
 			<view class="list_2">
-				{{detailsList.momName}}
+				{{detailsList.momName?detailsList.momName:'--'}}
 			</view>
 		</view>
 		</view>
@@ -18,7 +18,7 @@
 				记录时间
 			</view>
 			<view class="list_2">
-				{{detailsList.recordTime}}
+				{{detailsList.recordTime?detailsList.recordTime:'--'}}
 			</view>
 		</view>
 		</view>
@@ -29,7 +29,7 @@
 				入住房号
 			</view>
 			<view class="list_2">
-				{{detailsList.roomNumber}}
+				{{detailsList.roomNumber?detailsList.roomNumber:'--'}}
 			</view>
 		</view>
 		</view>
@@ -40,7 +40,7 @@
 				分娩天数(天)
 			</view>
 			<view class="list_2">
-				{{detailsList.deliveryDays}}
+				{{detailsList.deliveryDays?detailsList.deliveryDays:'--'}}
 			</view>
 		</view>
 		</view>
@@ -51,7 +51,7 @@
 				生产方式
 			</view>
 			<view class="list_2">
-				{{detailsList.deliveryMethod}}
+				{{detailsList.deliveryMethod?detailsList.deliveryMethod:'--'}}
 			</view>
 		</view>
 		</view>
@@ -62,7 +62,7 @@
 				乳房状况
 			</view>
 			<view class="list_2">
-				{{detailsList.breastCondition}}
+				{{detailsList.breastCondition?detailsList.breastCondition:'--'}}
 			</view>
 		</view>
 		</view>
@@ -73,7 +73,7 @@
 				入住体重
 			</view>
 			<view class="list_2">
-				{{detailsList.checkinWeight}}
+				{{detailsList.checkinWeight?detailsList.checkinWeight:'--'}}
 			</view>
 		</view>
 		</view>
@@ -84,7 +84,7 @@
 				饮食情况
 			</view>
 			<view class="list_2">
-				{{detailsList.dietCondition}}
+				{{detailsList.dietCondition?detailsList.dietCondition:'--'}}
 			</view>
 		</view>
 		</view>
@@ -95,7 +95,7 @@
 				恶露
 			</view>
 			<view class="list_2">
-				{{detailsList.lochiaColor}}
+				{{detailsList.lochiaCondition?detailsList.lochiaCondition:'--'}}
 			</view>
 		</view>
 		</view>
@@ -106,7 +106,7 @@
 				颜色
 			</view>
 			<view class="list_2">
-				{{detailsList.lochiaColor}}
+				{{detailsList.lochiaColor?detailsList.lochiaColor:'--'}}
 			</view>
 		</view>
 		</view>
@@ -117,7 +117,7 @@
 				消化系统(排便)
 			</view>
 			<view class="list_2">
-				{{detailsList.digestiveSystem}}
+				{{detailsList.digestiveSystem?detailsList.digestiveSystem:'--'}}
 			</view>
 		</view>
 		</view>
@@ -128,7 +128,7 @@
 				体感状况(冷热)
 			</view>
 			<view class="list_2">
-				{{detailsList.bodyFeeling}}
+				{{detailsList.bodyFeeling?detailsList.bodyFeeling:'--'}}
 			</view>
 		</view>
 		</view>
@@ -139,7 +139,7 @@
 				腰骶情况(痛症)
 			</view>
 			<view class="list_2">
-				{{detailsList.lumbarSacralCondition}}
+				{{detailsList.lumbarSacralCondition?detailsList.lumbarSacralCondition:'--'}}
 			</view>
 		</view>
 		</view>
@@ -150,7 +150,7 @@
 				备注信息
 			</view>
 			<view class="list_2">
-				{{detailsList.notes}}
+				{{detailsList.notes?detailsList.notes:'--'}}
 			</view>
 		</view>
 		</view>

@@ -4509,6 +4509,90 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurse/index/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurse/index/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurse/formConfiguration/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurse/bama/bamaAddCF/index",
+          "query": "customerId=1856625934851948545",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurse/baby/babyRecordAdd/index",
+          "query": "customerId=1856625934851948545",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "sub-pages/demos/dataLogging/index",
+          "query": "customerId=1856625934851948545",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurse/baby/babyPharmacyAdd/index",
+          "query": "customerId=1856625934851948545",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurse/baby/babyRecord/index",
+          "query": "customerId=1856625934851948545",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "sub-pages/demos/dataLogging/index",
+          "query": "customerId=1856625934851948545",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "sub-pages/demos/dataLogging/index",
+          "query": "customerId=1891821303150776322",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "sub-pages/demos/dataLogging/index",
+          "query": "customerId=1891821699525087233",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurse/baby/babyPharmacyAdd/index",
+          "query": "customerId=1856625934851948545",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

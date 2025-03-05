@@ -7,7 +7,7 @@
 				宝宝姓名
 			</view>
 			<view class="list_2">
-				{{detailsList.babyName}}
+				{{detailsList.babyName?detailsList.babyName:'--'}}
 			</view>
 		</view>
 	</view>
@@ -18,7 +18,7 @@
 				记录时间
 			</view>
 			<view class="list_2">
-				{{detailsList.recordTime}}
+				{{detailsList.recordTime?detailsList.recordTime:'--'}}
 			</view>
 		</view>
 	</view>
@@ -29,7 +29,7 @@
 				房间温度
 			</view>
 			<view class="list_2">
-				{{detailsList.roomTemperature}}
+				{{detailsList.roomTemperature?detailsList.roomTemperature:'--'}}
 			</view>
 		</view>
 	</view>
@@ -40,7 +40,7 @@
 				房间湿度
 			</view>
 			<view class="list_2">
-				{{detailsList.roomHumidity}}
+				{{detailsList.roomHumidity?detailsList.roomHumidity:'--'}}
 			</view>
 		</view>
 	</view>
@@ -51,7 +51,7 @@
 				洗澡时长
 			</view>
 			<view class="list_2">
-				{{detailsList.bathDuration}}
+				{{detailsList.bathDuration?detailsList.bathDuration:'--'}}
 			</view>
 		</view>
 	</view>
@@ -62,7 +62,7 @@
 				体温
 			</view>
 			<view class="list_2">
-				{{detailsList.bodyTemperature}}
+				{{detailsList.bodyTemperature?detailsList.bodyTemperature:"--"}}
 			</view>
 		</view>
 	</view>

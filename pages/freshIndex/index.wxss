@@ -285,7 +285,7 @@ font-weight: bold;
 		left: 20%;
 	}
 	.menu-item1_1{
-		width: 50%;
+		width: 49%;
 	}
 	.menu-item1_1 image{
 		width: 100%;
@@ -296,7 +296,10 @@ font-weight: bold;
 		height: 230rpx;
 	}
 	.menu-item1_2{
-		width: 50%;
+		width: 49%;
+	}
+	.menu-item1_3{
+		width: 2%;
 	}
 	.menu-item2{
 		position: absolute;

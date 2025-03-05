@@ -23,6 +23,10 @@ Page({
       customerId:options.customerId,
       babyType:options.babyType
     })
+    let title = options.babyType==1?'喂奶记录':options.babyType==2?'宝宝护理':options.babyType==3?'宝宝用药':options.babyType==4?'更换尿布':options.babyType==5?'宝宝记录':options.babyType==6?'宝宝洗澡':''; // 例如，从 URL 参数获取标题
+    wx.setNavigationBarTitle({
+      title: title // 新标题
+    });
   },
 
   /**

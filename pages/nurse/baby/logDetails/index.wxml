@@ -7,7 +7,7 @@
 				宝宝姓名
 			</view>
 			<view class="list_2">
-				{{detailsList.babyName}}
+				{{detailsList.babyName?detailsList.babyName:'--'}}
 			</view>
 		</view>
 		</view>
@@ -18,7 +18,7 @@
 				记录时间
 			</view>
 			<view class="list_2">
-				{{detailsList.recordTime}}
+				{{detailsList.recordTime?detailsList.recordTime:'--'}}
 			</view>
 		</view>
 		</view>
@@ -29,7 +29,7 @@
 				母婴同房送去时间
 			</view>
 			<view class="list_2">
-				{{detailsList.motherBabySendTime}}
+				{{detailsList.motherBabySendTime?detailsList.motherBabySendTime:'--'}}
 			</view>
 		</view>
 		</view>
@@ -40,7 +40,7 @@
 				母婴同房接回时间
 			</view>
 			<view class="list_2">
-				{{detailsList.motherBabyReceiveTime}}
+				{{detailsList.motherBabyReceiveTime?detailsList.motherBabyReceiveTime:'--'}}
 			</view>
 		</view>
 		</view>
@@ -51,7 +51,7 @@
 				宝宝体温(°C)
 			</view>
 			<view class="list_2">
-				{{detailsList.temperature}}
+				{{detailsList.temperature?detailsList.temperature:'--'}}
 			</view>
 		</view>
 		</view>
@@ -62,7 +62,7 @@
 				宝宝身高(cm)
 			</view>
 			<view class="list_2">
-				{{detailsList.height}}
+				{{detailsList.height?detailsList.height:'--'}}
 			</view>
 		</view>
 		</view>
@@ -73,7 +73,7 @@
 				宝宝体重(kg)
 			</view>
 			<view class="list_2">
-				{{detailsList.weight}}
+				{{detailsList.weight?detailsList.weight:'--'}}
 			</view>
 		</view>
 		</view>
@@ -84,7 +84,7 @@
 				宝宝头围(cm)
 			</view>
 			<view class="list_2">
-				{{detailsList.headCircumference}}
+				{{detailsList.headCircumference?detailsList.headCircumference:'--'}}
 			</view>
 		</view>	
 		</view>
@@ -95,7 +95,7 @@
 				宝宝胸围(cm)
 			</view>
 			<view class="list_2">
-				{{detailsList.chestCircumference}}
+				{{detailsList.chestCircumference?detailsList.chestCircumference:'--'}}
 			</view>
 		</view>	
 		</view>
@@ -106,7 +106,7 @@
 				宝宝黄疸(mg/dl)
 			</view>
 			<view class="list_2">
-				{{detailsList.jaundiceValue}}
+				{{detailsList.jaundiceValue?detailsList.jaundiceValue:'--'}}
 			</view>
 		</view>	
 		</view>
@@ -117,7 +117,7 @@
 				宝宝心跳(次/分)
 			</view>
 			<view class="list_2">
-				{{detailsList.heartRate}}
+				{{detailsList.heartRate?detailsList.heartRate:'--'}}
 			</view>
 		</view>	
 		</view>
@@ -128,7 +128,7 @@
 				呼吸频率(次/分)
 			</view>
 			<view class="list_2">
-				{{detailsList.respiratoryRate}}
+				{{detailsList.respiratoryRate?detailsList.respiratoryRate:'--'}}
 			</view>
 		</view>
 		</view>
@@ -139,7 +139,7 @@
 				宝宝声音
 			</view>
 			<view class="list_2">
-				{{detailsList.sound}}
+				{{detailsList.sound?detailsList.sound:'--'}}
 			</view>
 		</view>	
 		</view>
@@ -150,7 +150,7 @@
 				宝宝肤色
 			</view>
 			<view class="list_2">
-				{{detailsList.skinColor}}
+				{{detailsList.skinColor?detailsList.skinColor:'--'}}
 			</view>
 		</view>	
 		</view>
@@ -161,7 +161,7 @@
 				过敏史
 			</view>
 			<view class="list_2">
-				{{detailsList.allergyHistory}}
+				{{detailsList.allergyHistory?detailsList.allergyHistory:'--'}}
 			</view>
 		</view>	
 		</view>
@@ -172,7 +172,7 @@
 				睡眠时长(小时)
 			</view>
 			<view class="list_2">
-				{{detailsList.sleepDuration}}
+				{{detailsList.sleepDuration?detailsList.sleepDuration:'--'}}
 			</view>
 		</view>
 		</view>
@@ -183,7 +183,7 @@
 				班次
 			</view>
 			<view class="list_2">
-				{{detailsList.shift}}
+				{{detailsList.shift?detailsList.shift:'--'}}
 			</view>
 		</view>
 		</view>
@@ -194,11 +194,18 @@
 				异常情况
 			</view>
 			<view class="list_2">
-				{{detailsList.abnormalCondition}}
+				{{detailsList.abnormalCondition?detailsList.abnormalCondition:'--'}}
 			</view>
 		</view>
 		</view>
 		<view wx:if="{{fieldList[18].isEnabled}}">
+			<view class="fgx"></view>
+			<view class="title">
+				备注信息
+			</view>
+			<textarea value="{{detailsList.notes}}"  placeholder="请输入备注信息" class="textarea" disabled="true"/>
+		</view>
+		<view wx:if="{{fieldList[19].isEnabled}}">
 		<view class="fgx"></view>
 		<view class="title">
 			照片

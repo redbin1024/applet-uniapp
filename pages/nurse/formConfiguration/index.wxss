@@ -1,6 +1,8 @@
 .main{
 	background: #EFF2F5;
 	padding: 24rpx 24rpx;
+	height: 100vh;
+	overflow-y: auto;
 }
 .navBar {
   display: flex;
@@ -34,6 +36,7 @@
   white-space: nowrap;
   width: 100%;
 	overflow-x: auto;
+	margin-top: 20rpx;
 }
  
 .tab-bar {

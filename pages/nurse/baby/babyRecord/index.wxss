@@ -65,8 +65,8 @@
 	margin-top: 20rpx;
 }
 .chooseImg1{
-	width: 50rpx;
-	height: 40rpx;
+	width: 46rpx;
+	height: 46rpx;
 }
 .chooseImg2{
 	display: grid;
@@ -88,7 +88,7 @@
 	position: fixed;
 	bottom: 0;
 	width: 100%;
-	z-index: 999;
+	z-index: 99;
 }
 .btns1{
 	width: 93%;

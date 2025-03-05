@@ -8,6 +8,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    babyXXList:[],
     babyAnalysisList:'',
     selectedYearMonth:'',
     sourceList:[],
@@ -135,7 +136,7 @@ this.getBabyAnalysis(this.data.babyId)
           yAxis: [
             {
               type: 'value',
-              name: '(md/dl)/日龄',
+              name: '(md/dl)',
               axisLabel: {
                 formatter: '{value}',
                 interval:0,//这个参数：0代表下面的所有文本都显示，1就是隔一个显示。。。
@@ -193,7 +194,7 @@ this.getBabyAnalysis(this.data.babyId)
           yAxis: [
             {
               type: 'value',
-              name: 'kg/日龄',
+              name: 'kg',
               axisLabel: {
                 formatter: '{value}',
                 interval:0,//这个参数：0代表下面的所有文本都显示，1就是隔一个显示。。。
@@ -249,7 +250,7 @@ this.getBabyAnalysis(this.data.babyId)
           yAxis: [
             {
               type: 'value',
-              name: 'cm/日龄',
+              name: 'cm',
               axisLabel: {
                 formatter: '{value}',
                 interval:0,//这个参数：0代表下面的所有文本都显示，1就是隔一个显示。。。
@@ -305,7 +306,7 @@ this.getBabyAnalysis(this.data.babyId)
             yAxis: [
               {
                 type: 'value',
-                name: '°C/日龄',
+                name: '°C',
                 axisLabel: {
                   formatter: '{value}',
                   interval:0,//这个参数：0代表下面的所有文本都显示，1就是隔一个显示。。。
@@ -344,7 +345,8 @@ this.getBabyAnalysis(this.data.babyId)
               left.getBabyAnalysis(res.data.data[0].babyId)
               left.babyInfoDetail(res.data.data[0].babyId)
               left.setData({
-                babyId:res.data.data[0].babyId
+                babyId:res.data.data[0].babyId,
+                babyXXList:res.data.data
               })
               }else{
                 wx.showToast({
@@ -372,7 +374,7 @@ this.getBabyAnalysis(this.data.babyId)
             let sourceList3=[]
             let amountLists3=[]
             res.data.data.forEach(item=>{
-              let createTime=item.createTime.substring(0,9)
+              let createTime=item.createTime.substring(0,10)
               sourceList.push(createTime)
               amountLists.push(item.jaundiceValue)
               sourceList1.push(createTime)
@@ -424,5 +426,10 @@ this.getBabyAnalysis(this.data.babyId)
                 })
               }
         })
+      },
+      bindPickerChange(e){//宝宝姓名
+        let value=e.detail.value
+        this.getBabyAnalysis(this.data.babyXXList[value].babyId)
+        this.babyInfoDetail(this.data.babyXXList[value].babyId)
       },
 })

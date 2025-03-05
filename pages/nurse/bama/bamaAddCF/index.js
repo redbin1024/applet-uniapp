@@ -301,6 +301,7 @@ bamaCareGetMomInfo(customerId){//获取宝妈基础信息
               let data=res.data.data
                   left.setData({
                     momInfo:data,
+                    'from.roomNumber':data.roomNumber
                   })
             }else{
               wx.showToast({

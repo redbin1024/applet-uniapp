@@ -17,7 +17,7 @@
 				入住房号
 			</view>
 			<view class="list_2">
-				<input type="text" placeholder="请输入入住房号" value="{{from.roomNumber}}" bindinput="bindInput" data-name="from.roomNumber"/>
+				<input type="text" disabled="true" placeholder="请输入入住房号" value="{{from.roomNumber}}" bindinput="bindInput" data-name="from.roomNumber"/>
 			</view>
 		</view>
 		</view>

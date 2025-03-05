@@ -25,6 +25,7 @@ Page({
       administrationMethod:'',
       abnormalCondition:'',
       photoList:[],
+      notes:''
     },
     feedingMethodList:[
       {
@@ -291,6 +292,22 @@ previewImage: function(e) {
   add(){
     //提交
     let left=this
+    if(left.data.from.babyId==''){
+      wx.showToast({
+        title:  '请选择宝宝姓名',
+        icon: 'none',
+        duration: 2000//持续的时间
+      })
+      return
+    }
+    if(left.data.from.recordTime==''){
+      wx.showToast({
+        title:  '请选择记录时间',
+        icon: 'none',
+        duration: 2000//持续的时间
+      })
+      return
+    }
     left.setData({
       'from.photoList':left.data.imgUrl
     })

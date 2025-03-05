@@ -51,7 +51,7 @@
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
-				出身体重
+				出生体重
 			</view>
 			<view class="list_2">
 				{{babyInfoList.birthWeight?babyInfoList.birthWeight:'--'}}
@@ -60,7 +60,7 @@
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
-				出身身高
+				出生身高
 			</view>
 			<view class="list_2">
 				{{babyInfoList.birthHeight?babyInfoList.birthHeight:'--'}}
@@ -69,7 +69,7 @@
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
-				出身日期
+				出生日期
 			</view>
 			<view class="list_2">
 				{{babyInfoList.birthDate?babyInfoList.birthDate:'--'}}
