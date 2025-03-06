@@ -195,7 +195,8 @@
     "pages/nurse/baby/logDetails/index",
     "pages/nurse/baby/bathtubDetails/index",
     "pages/nurse/bama/roundsDetails/index",
-    "pages/nurse/bama/careDetails/index"
+    "pages/nurse/bama/careDetails/index",
+    "pages/newSalesSection/index"
   ],
   "subPackages": [
     {
@@ -215,7 +216,8 @@
         "newDataAnalysis/newDataAnalysis",
         "employeeAnalysis/index",
         "channelAnalys/index",
-        "dataLogging/index"
+        "dataLogging/index",
+        "dataAnalysis/index"
       ]
     }
   ],

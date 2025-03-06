@@ -4593,6 +4593,27 @@
           "query": "customerId=1856625934851948545",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newSalesSection/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "sub-pages/demos/dataAnalysis/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurse/baby/babyAdd/index",
+          "query": "customerId=1856625934851948545",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

@@ -173,7 +173,9 @@ Page({
         let url = "";
         switch (index) {
           case '0':
-            url = "/sub-pages/demos/salesSection/salesSection";
+            // url = "/sub-pages/demos/salesSection/salesSection";
+            url = "/pages/newSalesSection/index";
+            
             break;
           case '1':
             // url = "/pages/newGuestCapital/room/room?tab=sale";
@@ -184,7 +186,8 @@ Page({
             break;
           case '3':
             // url = "/sub-pages/demos/analysis/index";
-            url = "/sub-pages/demos/dataMessageS/dataMessage";
+            // url = "/sub-pages/demos/dataMessageS/dataMessage";
+            url = "/sub-pages/demos/dataAnalysis/index";
             break;
             case '4':
               // url = "/pages/excellentMom/list/index";

@@ -292,6 +292,7 @@ Page({
         }
       }
     }
+    console.log(values);
     let head= values.join(',')//头部
     let fontanelle= values.join(',')//囟门情况
     let eyes= values.join(',')//眼部情况
