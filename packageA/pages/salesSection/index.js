@@ -7,7 +7,7 @@ Page({
   /**
    * 页面的初始数据
    */
-  data: {
+  data: { 
     currentIndex:0,
     intentLeve:'高意向',
     downList:[{
@@ -521,5 +521,10 @@ getmyStats(){//我的客户统计
               wx.navigateTo({
                 url: '/pages/newGuestCapital/signContract/signContract',
               })
-            }
+            },
+            inform(){//消息通知
+              wx.navigateTo({
+                url: '/pages/newGuestCapital/inform/inform',
+              })
+            },
 })

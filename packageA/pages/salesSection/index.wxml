@@ -5,7 +5,7 @@
 	<view class="headImg">
 		<image src="http://cdn.xiaodingdang1.com/2025/01/10/6ac95815461e495cbaa8e35118b0c144.png" mode=""/>
 	</view>
-	<view class="remind" wx:for="{{getMyReminders}}" wx:key="index" wx:if="{{index<1}}">
+	<view class="remind" wx:for="{{getMyReminders}}" wx:key="index" wx:if="{{index<1}}" bindtap="inform">
 		<view class="remind_1">
 			<image src="http://cdn.xiaodingdang1.com/2025/01/13/8f9275de8ce54d6e9d20634df7625165.png" mode="" style="width: 50rpx;height: 50rpx;border-radius: 100rpx;"/>
 			<view class="remind_2">

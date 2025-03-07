@@ -56,7 +56,8 @@
 			</view>
 		</view>
 		<view class="img2">
-			<image src="http://cdn.xiaodingdang1.com/2025/01/02/85169f79fdc24ac9b938128d2aa35d37.png" mode="" class="img2_3" bindtap="onClick" data-index="2"/>
+			<image src="http://cdn.xiaodingdang1.com/2025/03/07/ee730ee95509429c970f677708190b6a.png" mode="" class="img2_3" bindtap="capital"/>
+			<!-- <image src="http://cdn.xiaodingdang1.com/2025/01/02/85169f79fdc24ac9b938128d2aa35d37.png" mode="" class="img2_3" bindtap="onClick" data-index="2"/> -->
 			<image src="http://cdn.xiaodingdang1.com/2025/01/02/b1692ca2c0ab4a1094d5356b6ff9d1f7.png" mode="" class="img2_4" bindtap="onClick" data-index="3"/>
 			<image src="http://cdn.xiaodingdang1.com/2025/01/07/42cefbb20ca5465d867f98f45a1d7996.png" mode="" class="img2_5" bindtap="onClick" data-index="4"/>
 		</view>

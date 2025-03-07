@@ -8,6 +8,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    keyword:'',
     remindList: ["全部", "已开启", "未开启"],
     remindIndex: 0,
     currentIndex:0,
@@ -417,7 +418,9 @@ getList(){
    pageNum:left.data.pageNum,
    reminderStatus: type,
  }
-
+ if(left.data.keyword){
+   data.name=left.data.keyword
+ }
  if(left.data.timeCycle){
 data.timeCycle=left.data.timeCycle
  }
@@ -528,15 +531,15 @@ getmyStats(){//我的客户统计
         })
             },
             highSeas(){
-              //客户公海
+              //客资录入
               wx.navigateTo({
-                url: '/pages/clientList/list/list',
+                url: '/pages/salesSection/addCustom/index',
               })
             },
             highSeas1(){
-              //订单查看
+              //订单管理
               wx.navigateTo({
-                url: '/pages/newGuestCapital/signContract/signContract',
+                url: '/pages/salesSection/orderManage/index',
               })
             },
             bindPickerChange: function (e) {
@@ -612,5 +615,18 @@ getmyStats(){//我的客户统计
                   url: "/pages/salesSection/viewDetail/index?id=" + data.id,
                 });
               }
+            },
+            bindInput(e){
+              let value=e.detail.value
+              console.log(value);
+              this.setData({
+                keyword:value
+              })
+              this.getList()
+            },
+            inform(){//消息通知
+              wx.navigateTo({
+                url: '/pages/newGuestCapital/inform/inform',
+              })
             },
 })

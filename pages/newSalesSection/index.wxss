@@ -385,3 +385,17 @@
 .red {
   color: #f84343;
 }
+.not-followed-up {
+  background: rgba(248, 67, 67, 0.1);
+  border-radius: 6rpx 6rpx 6rpx 6rpx;
+	color: #f84343;
+	font-size: 22rpx;
+	padding: 4rpx 20rpx;
+}
+.follow-up{
+	background: #3F6FFF;
+	padding: 4rpx 20rpx;
+	border-radius: 6rpx;
+	color: #ffffff;
+	font-size: 28rpx;
+}

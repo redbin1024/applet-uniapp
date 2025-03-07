@@ -91,7 +91,7 @@ margin-bottom: 10rpx;
 	position: fixed;
 	bottom: 0;
 	width: 100%;
-	z-index: 999;
+	z-index: 9;
 }
 .btns1{
 	width: 93%;

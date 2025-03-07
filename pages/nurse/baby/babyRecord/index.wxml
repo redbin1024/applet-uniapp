@@ -34,7 +34,7 @@
 	<view wx:if="{{fieldList[2].isEnabled}}">
 		<view class="list">
 			<view class="list_1">
-				母婴同房送去时问
+				母婴同房送去时间
 			</view>
 			<view class="list_2" bind:tap="openPicker" data-iftype="2">
 				{{from.motherBabySendTime?from.motherBabySendTime:"请选择"}}
@@ -241,7 +241,6 @@
 					</picker>
 			</view>
 		</view>
-		<view class="fgx"></view>
 	</view>
 	<view wx:if="{{fieldList[18].isEnabled}}">
 		<view class="fgx"></view>

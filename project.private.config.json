@@ -4614,6 +4614,48 @@
           "query": "customerId=1856625934851948545",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurse/baby/babyChangeDiapers/index",
+          "query": "customerId=1856625934851948545",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurse/baby/babyRecord/index",
+          "query": "customerId=1856625934851948545",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurse/bama/bamaAddCF/index",
+          "query": "customerId=1856625934851948545",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurse/baby/babyChangeDiapers/index",
+          "query": "customerId=1856625934851948545",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newSalesSection/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newSalesSection/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

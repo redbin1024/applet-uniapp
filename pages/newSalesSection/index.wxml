@@ -5,7 +5,7 @@
 	<view class="headImg">
 		<image src="http://cdn.xiaodingdang1.com/2025/01/10/6ac95815461e495cbaa8e35118b0c144.png" mode=""/>
 	</view>
-	<view class="remind" wx:for="{{getMyReminders}}" wx:key="index" wx:if="{{index<1}}">
+	<view class="remind" wx:for="{{getMyReminders}}" wx:key="index" wx:if="{{index<1}}" bindtap="inform">
 		<view class="remind_1">
 			<image src="http://cdn.xiaodingdang1.com/2025/01/13/8f9275de8ce54d6e9d20634df7625165.png" mode="" style="width: 50rpx;height: 50rpx;border-radius: 100rpx;"/>
 			<view class="remind_2">
@@ -135,32 +135,32 @@
 			</view>
 		</view>
 	</view>
-	<!-- <view class="highSeasBtn">
-			客户公海
+	<view class="highSeasBtn">
+		<!--客资录入-->
 		<view class="highSeas" 	bindtap="highSeas">
 			<image src="http://cdn.xiaodingdang1.com/2025/02/11/23512d4dfa4b4ceea05dc2d4107ec374.png" mode="" style="width: 68rpx;height: 68rpx;"/>
 			<view>
 				<view class="highTitle">
-					客户公海
+					客资录入
 				</view>
 				<view class="highTitle1">
-					智能化分配客户
+					智能化帮您录入
 				</view>
 			</view>
 		</view>
-			订单查看
+			<!--订单管理-->
 			<view class="highSeas" bindtap="highSeas1">
 				<image src="http://cdn.xiaodingdang1.com/2025/02/11/18191d0ba5854e9683f0e9f5ccf067f0.png" mode="" style="width: 68rpx;height: 68rpx;"/>
 				<view>
 					<view class="highTitle">
-						订单查看
+						订单管理
 					</view>
 					<view class="highTitle1">
-						快速查询订单
+						智能化帮您管理
 					</view>
 				</view>
 			</view>
-	</view> -->
+	</view>
 	<!--标签分类-->
 	<!-- <view class="threadData">
 		<view class="threadData_2">
@@ -202,7 +202,7 @@
 					 </view>
 				</view>
 				<view class="inputName">
-					<input type="text" placeholder="请输入客户姓名"/>
+					<input type="text" placeholder="请输入客户姓名" bindinput="bindInput"/>
 				</view>
 				<view class="selIf">
 					<view class="selIf_1">
@@ -240,14 +240,14 @@
 			<!--意向度数据-->
 			<view class="threadData" wx:for="{{myPageList}}" wx:key="index" bindtap="onJumpClue"  data-id="{{item.customerId}}">
 				<view class="threadData2">
-					<view class="threadData2_1">
-						未跟进
+					<view class="{{item.leadStatus=='FOLLOWED_UP'?'follow-up':'not-followed-up'}}">
+						{{item.leadStatus=='FOLLOWED_UP'?'已跟进':'未跟进'}}
 					</view>
 					<view class="threadData2_2">
-						陆川云
+						{{item.name}}
 					</view>
 					<view class="threadData2_3">
-						18631412548
+						{{filter.toHide(item.tel)}}
 					</view>
 				</view>
          <!-- <view class="list1">
