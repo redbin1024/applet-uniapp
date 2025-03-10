@@ -442,10 +442,13 @@ this.getAdd()
     let index=this.data.nameIndex
     this.setData({
       [`medicList[${index}].name`]:item.name,
-      [`medicList[${index}].employeeIds`]:item.employeeId,
+      [`medicList[${index}].employeeId`]:item.employeeId,
       showIndex:null,
       choiceIndex:-1
     })
+    console.log(item.employeeId);
+    console.log(index);
+    console.log(this.data.medicList);
     wx.setPageStyle({
       style: {
         overflow: 'auto'

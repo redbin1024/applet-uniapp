@@ -4656,6 +4656,34 @@
           "query": "",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newLogin/addEmployee/addEmployee",
+          "query": "type=2&employeeId=undefined&roleCode=POSTPARTUM&currentindex=3",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newLogin/employeeManagement/employeeManagement",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurse/index/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/excellentMom/update/index",
+          "query": "id=1879464624027439106",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

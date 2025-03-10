@@ -58,7 +58,7 @@
 					</view>
 				</view>
 			</view> -->
-					<view class="content2" wx:if="{{roleCode=='NURSE'}}">
+					<!-- <view class="content2" wx:if="{{roleCode=='NURSE'}}">
 				<view class="content1_1">
 					房间号
 				</view>
@@ -72,8 +72,8 @@
 						</view>
 					</picker>
 				</view>
-			</view>
-			<view class="content2" wx:if="{{roleCode=='POSTPARTUM'}}">
+			</view> -->
+			<view class="content2" wx:if="{{roleCode=='POSTPARTUM'||roleCode=='NURSE'}}">
 				<view class="content1_1">
 					房间号
 				</view>
