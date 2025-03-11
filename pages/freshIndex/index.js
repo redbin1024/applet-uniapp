@@ -289,22 +289,22 @@ Page({
           babyList(e){//宝宝
             let babyType=e.currentTarget.dataset.type
             wx.navigateTo({
-              url: '/pages/nurse/baby/babyList/index?customerId='+this.data.customerId+'&babyType='+babyType,
+              url: '/pages/nurse/baby/babyList/index?customerId='+this.data.customerId+'&babyType='+babyType+'&sourceType=1',
             })
           },
           bamaList(e){//宝妈
             let babyType=e.currentTarget.dataset.type
             if (babyType==7) {
               wx.navigateTo({
-                url: '/sub-pages/demos/dataLogging/index?customerId='+this.data.customerId,
+                url: '/sub-pages/demos/dataLogging/index?customerId='+this.data.customerId+'&sourceType=1',
               })
             }else if(babyType==8){
               wx.navigateTo({
-                url: '/pages/nurse/bama/bamaList/index?customerId='+this.data.customerId+'&babyType='+babyType,
+                url: '/pages/nurse/bama/bamaList/index?customerId='+this.data.customerId+'&babyType='+babyType+'&sourceType=1',
               })
             }else if(babyType==9){
               wx.navigateTo({
-                url: '/pages/nurse/bama/bamaRecord/index?customerId='+this.data.customerId+'&babyType='+babyType,
+                url: '/pages/nurse/bama/bamaRecord/index?customerId='+this.data.customerId+'&babyType='+babyType+'&sourceType=1',
               })
             }
            

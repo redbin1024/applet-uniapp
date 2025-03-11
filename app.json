@@ -192,7 +192,8 @@
     "pages/nurse/baby/bathtubDetails/index",
     "pages/nurse/bama/roundsDetails/index",
     "pages/nurse/bama/careDetails/index",
-    "pages/newSalesSection/index"
+    "pages/newSalesSection/index",
+    "pages/clientFollowup/index"
   ],
   "subPackages": [
     {

@@ -96,6 +96,7 @@
 </view>
 </view>
 <view wx:if="{{roleCode=='NURSE'}}">
+	<view class="mainssss">
 	<view class="mainsss">
 		<view class="head">
 			<view class="titles">
@@ -113,14 +114,38 @@
 				<view class="list-mark">
 					{{item.roomNumber}}
 				</view>
+				<view class="list-icon">
+					<view>
+						<image src="http://cdn.xiaodingdang1.com/2025/03/10/2175d34f5e6642a3b35eaf93bfc29f88.png" mode="" style="width: 54rpx;height: 54rpx;"/>
+						<image src="http://cdn.xiaodingdang1.com/2025/03/10/2a6b038fa446456d9b8138a6d6b3158f.png" mode="" style="width: 54rpx;height: 54rpx;margin-left: 15rpx;" wx:if="{{item.babyCount>0}}"/>
+					</view>
+				<view>
+					<image src="http://cdn.xiaodingdang1.com/2025/02/18/43ee339dcccc4e4e97a5b13a54ec5edc.png" mode="" style="width: 44rpx;height: 44rpx;" catchtap="addClick" data-item="{{item}}"/>
+				</view>
+				</view>
+				<view class="list-matter">
+					<view class="list-name">
+						{{item.customerName}}
+					</view>
+					<view class="list-date">
+						11-14~12-11
+					</view>
+				</view>
+			</view>
+		</view>
+		<!-- <view class="container">
+			<view class="list-item" wx:for="{{nurseList}}" wx:key="index" bindtap="next" data-id="{{item.customerId}}" data-name="{{item.customerName}}">
+				<view class="list-mark">
+					{{item.roomNumber}}
+				</view>
 				<view class="list-matter">
 					<view class="list-name">
 						{{item.customerName}}
 					</view>
 					<view class="list-icon">
 						<view>
-							<image src="http://cdn.xiaodingdang1.com/2025/02/13/fa771cef54df4b2da0cedd83e3a97d41.png" mode="" style="width: 52rpx;height: 54rpx;"/>
-							<image src="http://cdn.xiaodingdang1.com/2025/02/13/2db1501c1fce4cb789901c5d560730dd.png" mode="" style="width: 44rpx;height: 44rpx;margin-left: 15rpx;" wx:if="{{item.babyCount>0}}"/>
+							<image src="http://cdn.xiaodingdang1.com/2025/03/10/2175d34f5e6642a3b35eaf93bfc29f88.png" mode="" style="width: 54rpx;height: 54rpx;"/>
+							<image src="http://cdn.xiaodingdang1.com/2025/03/10/2a6b038fa446456d9b8138a6d6b3158f.png" mode="" style="width: 54rpx;height: 54rpx;margin-left: 15rpx;" wx:if="{{item.babyCount>0}}"/>
 						</view>
 					<view>
 						<image src="http://cdn.xiaodingdang1.com/2025/02/18/43ee339dcccc4e4e97a5b13a54ec5edc.png" mode="" style="width: 44rpx;height: 44rpx;" catchtap="addClick" data-item="{{item}}"/>
@@ -131,7 +156,8 @@
 					</view>
 				</view>
 			</view>
-		</view>
+		</view> -->
+	</view>
 	</view>
 	<view>
 	
@@ -139,43 +165,45 @@
 	<view class="fan-menu" wx:if="{{showBtn}}" bindtap="showFalse">
 		<view class="fan-menu1" wx:if="{{tabIndex==0}}">
 			<view class="menu-item" id="item1" catchtap="babyList" data-type="1">
-				<image src="http://cdn.xiaodingdang1.com/2025/03/05/25c45ae9dc9b4b43b1522816a66b6a24.png" mode="" style="width:124rpx;	height: 124rpx;"/>
+				<image src="http://cdn.xiaodingdang1.com/2025/03/11/3be1b292f8c9460d9f6fbe7509338efc.png" mode="" style="width:124rpx;	height: 124rpx;"/>
 			</view>
 			<view class="menu-item" id="item2" catchtap="babyList" data-type="2">
-				<image src="http://cdn.xiaodingdang1.com/2025/03/05/0d15c0efbf3447fdbe379bcf92e5a7b8.png" mode="" style="width:124rpx;	height: 124rpx;"/>
+				<image src="http://cdn.xiaodingdang1.com/2025/03/11/73a56a4176274920be9057f197f21b76.png" mode="" style="width:124rpx;	height: 124rpx;"/>
 			</view>
 			<view class="menu-item" id="item3" catchtap="babyList" data-type="3">
-				<image src="http://cdn.xiaodingdang1.com/2025/03/05/56f7dd586f9e4351bd0b41a87c19ce3d.png" mode="" style="width:124rpx;	height: 124rpx;"/>
+				<image src="http://cdn.xiaodingdang1.com/2025/03/11/69c89a5665ae4002a70c6e8f7a9b67f1.png" mode="" style="width:124rpx;	height: 124rpx;"/>
 			</view>
 			<view class="menu-item" id="item4" catchtap="babyList" data-type="4">
-				<image src="http://cdn.xiaodingdang1.com/2025/03/05/bff2c9b27ad74060a5e0443485aa9aa0.png" mode="" style="width:124rpx;	height: 124rpx;"/>
+				<image src="http://cdn.xiaodingdang1.com/2025/03/11/4773622e65f74800907a2c73971e6f04.png" mode="" style="width:124rpx;	height: 124rpx;"/>
 			</view>
 			<view class="menu-item" id="item5" catchtap="babyList" data-type="5">
-				<image src="http://cdn.xiaodingdang1.com/2025/03/05/5b5049608cc94def90d7d5c4ee049888.png" mode="" style="width:124rpx;	height: 124rpx;"/>
+				<image src="http://cdn.xiaodingdang1.com/2025/03/11/306971d8f8d440ebb47f8a1274a319e0.png" mode="" style="width:124rpx;	height: 124rpx;"/>
 			</view>
 			<view class="menu-item" id="item6" catchtap="babyList" data-type="6">
-				<image src="http://cdn.xiaodingdang1.com/2025/03/05/d2ceb26dcc4647cebcf012f2183f3536.png" mode="" style="width:124rpx;	height: 124rpx;"/>
+				<image src="http://cdn.xiaodingdang1.com/2025/03/11/56d53a8a1ca34e009e1ab9327b4def33.png" mode="" style="width:124rpx;	height: 124rpx;"/>
 			</view>
 		</view>
 		<view class="fan-menu1" wx:if="{{tabIndex==1}}">
 			<view class="menu-item" id="item8" catchtap="bamaList" data-type="7">
-				<image src="http://cdn.xiaodingdang1.com/2025/02/27/82e9383fd2284037919dc77d62092c50.png" mode="" style="width:124rpx;	height: 124rpx;"/>
+				<image src="http://cdn.xiaodingdang1.com/2025/03/11/7383efdba4a942e2a1bb1340751bf036.png" mode="" style="width:124rpx;	height: 124rpx;"/>
 			</view>
 			<view class="menu-item" id="item9" catchtap="bamaList" data-type="8">
-				<image src="http://cdn.xiaodingdang1.com/2025/02/27/8fec6cddb50f4d80816ac0828aad1cf5.png" mode="" style="width:124rpx;	height: 124rpx;"/>
+				<image src="http://cdn.xiaodingdang1.com/2025/03/11/7a989779d5f4490896a49b4ba3fc14d2.png" mode="" style="width:124rpx;	height: 124rpx;"/>
 			</view>
 			<view class="menu-item" id="item10" catchtap="bamaList" data-type="9">
-				<image src="http://cdn.xiaodingdang1.com/2025/02/27/d7f98997f1d24f7aaee146cb8453ff33.png" mode="" style="width:124rpx;	height: 124rpx;"/>
+				<image src="http://cdn.xiaodingdang1.com/2025/03/11/c4febcb0b71542d2b97685385f29fda8.png" mode="" style="width:124rpx;	height: 124rpx;"/>
 			</view>
 		</view>
 		<view class="menu-item1" id="item7">
 			<view class="menu-item1_1" catchtap="bama">
-				<image src="http://cdn.xiaodingdang1.com/2025/02/27/213e17f88f224f08ad69cac059449647.png" mode=""/>
+				<image src="http://cdn.xiaodingdang1.com/2025/02/27/213e17f88f224f08ad69cac059449647.png" mode="" wx:if="{{tabIndex==0}}"/>
+				<image src="http://cdn.xiaodingdang1.com/2025/03/11/fce8a79cc9f147ae96a8abd5faf6b108.png" mode="" wx:if="{{tabIndex==1}}"/>
 			</view>
 			<view class="menu-item1_3">
 			</view>
 			<view class="menu-item1_2" catchtap="baby">
-				<image src="http://cdn.xiaodingdang1.com/2025/02/27/a936f8b8569e48e4936f6ba544140e58.png" mode=""/>
+				<image src="http://cdn.xiaodingdang1.com/2025/02/27/a936f8b8569e48e4936f6ba544140e58.png" mode="" wx:if="{{tabIndex==1}}"/>
+				<image src="http://cdn.xiaodingdang1.com/2025/03/11/decdcb432bcc486faf3ce3d79debdf49.png" mode="" wx:if="{{tabIndex==0}}"/>
 			</view>
 		</view>
 		<view class="menu-item2">

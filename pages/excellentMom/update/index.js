@@ -397,7 +397,6 @@ this.getAdd()
       },
       // 打开弹窗
   openPopup(e){
-    console.log(e);
     let code=e.currentTarget.dataset.code
     let index=e.currentTarget.dataset.index
     let name=e.currentTarget.dataset.name

@@ -7,7 +7,8 @@ Page({
    */
   data: {
     list:[],
-    customerId:''
+    customerId:'',
+    sourceType:''
   },
 
   /**
@@ -15,7 +16,8 @@ Page({
    */
   onLoad(options) {
    this.setData({
-    customerId:options.customerId
+    customerId:options.customerId,
+    sourceType:options.sourceType
    })
   },
 

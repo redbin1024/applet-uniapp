@@ -1,18 +1,34 @@
 .main{
 	background: #EFF2F5;
 	padding: 24rpx 24rpx;
-	height: 90vh;
+	height: 100vh;
 	overflow-y: auto;
 }
 .list{
-	padding: 24rpx 24rpx;
 	background: #FFFFFF;
 	border-radius: 20rpx;
 	margin-bottom: 20rpx;
 }
+.list1{
+	padding: 24rpx 24rpx;
+}
 .title{
-	color: #9C9C9C;
-	font-size: 24rpx;
+	height: 56rpx;
+	color: #3F6FFF;
+	font-size: 26rpx;
+	background: #E0E9FF;
+	border-top-left-radius: 20rpx;
+	border-top-right-radius: 20rpx;
+	font-weight: bold;
+	line-height: 56rpx;
+	display: flex;
+	align-items: center;
+}
+.title_1{
+	margin-left: 20rpx;
+}
+.title_2{
+	margin-left: 10rpx;
 }
 .fgx{
 	background: #F4F4F4;
@@ -41,13 +57,13 @@
 	border-radius: 10rpx;
 }
 #update{
-	background: #E8EEFF;
-	color: #3F6FFF;
+	background: #FFE8E8;
+	color: #FF3F3F;
 	margin-right: 20rpx;
 }
 #update1{
-	background: #3F6FFF;
-	color: #ffffff;
+	background:#E8EEFF;
+	color: #3F6FFF;
 }
 .btn{
 	display: flex;

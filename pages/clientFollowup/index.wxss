@@ -1,0 +1,92 @@
+.main{
+	background: #F8F9F9;
+	height: 100vh;
+}
+/* pages/swiper/swipr.wxss */
+
+.navBar {
+  display: flex;
+  justify-content: space-around;
+  height: 100rpx;
+  position: relative;
+  background: #fff;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes barAnimate{
+  from{
+    background: blue
+  }
+  to{
+    background: rgba(0, 0, 255, .1)
+  }
+}
+
+.navbar-slider{
+  position: absolute;
+  bottom: 0;
+  height: 4rpx;
+  background: blue;
+  animation: barAnimate linear 1s infinite alternate-reverse;
+}
+
+.active {
+  color: blue;
+}
+
+.content_wrapper{
+  flex: 1;
+}
+
+.content_page{
+  font-size: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.coment{
+  padding: 24rpx 24rpx;
+}
+.tab{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 每行三个等宽列 */
+	gap: 10px; /* 行与列之间的间隔 */
+}
+.tab1{
+  background: #FFFFFF;
+  height: 63rpx;
+  text-align: center;
+  line-height: 63rpx;
+  color: #333333;
+  font-size: 28rpx;
+  border-radius: 8rpx;
+}
+.tabActive{
+  background: #3F6FFF;
+  height: 63rpx;
+  text-align: center;
+  line-height: 63rpx;
+  color: #ffffff;
+  font-size: 28rpx;
+  border-radius: 8rpx;
+}
+.dates{
+  display: flex;
+  justify-content: space-between;
+  margin-top: 28rpx;
+  width: 100%;
+}
+.date{
+  background: #fff;
+  width: 47%;
+  height: 72rpx;
+  border-radius: 12rpx;
+  line-height: 72rpx;
+}

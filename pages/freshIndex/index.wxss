@@ -171,14 +171,17 @@ font-weight: bold;
 
 
 
-
+.mainssss{
+	height: 100vh;
+	background:#F1F2F3;
+	overflow-y: auto;
+}
 .mainsss{
-	background: #F4F6FA;
 	}
 	.head{
 		padding: 110rpx 0 30rpx 0;
 		text-align: center;
-		background: #2F6CF4;
+		background: #ffff;
 		position: fixed;
 		top: 0;
 		width: 100%;
@@ -186,11 +189,11 @@ font-weight: bold;
 	.titles{
 		font-size: 30rpx;
 		font-weight: bold;
-		color: #fff;
+		color: #333333;
 		margin-bottom: 40rpx;
 	}
 	.inp{
-		background: #fff;
+		background: #F7F7F7;
 		width: 92%;
 		border-radius: 60rpx;
 		display: flex;
@@ -215,11 +218,12 @@ font-weight: bold;
 		padding: 24rpx 24rpx;
 	}
 	.list-item{
-		border: 1rpx solid #D2D2D0;
-		border-radius: 6rpx;
+		border: 1rpx solid #4C8CF0;
+		border-radius: 8rpx;
+		background: radial-gradient(circle, #DFE8FF, #ffffff);
 	}
 	.list-mark{
-		background: #6BC77A;
+		background: #4C8CF0;
 		color: #fff;
 		width: 100%;
 		text-align: center;
@@ -227,23 +231,23 @@ font-weight: bold;
 		font-size: 32rpx;
 	}
 	.list-name{
-		color: #333333;
-		font-size: 24rpx;
+		color: #4C8CF0;
+		font-size: 28rpx;
 		font-weight: bold;
 	}
 	.list-matter{
-		padding: 18rpx 12rpx;
+		padding: 0rpx 18rpx;
 	}
 	.list-icon{
-		margin: 18rpx 0;
+		margin: 18rpx 18rpx;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 	}
 	.list-date{
-		color: #979797;
+		color: #4C8CF0;
 		font-size: 20rpx;
-		text-align: center;
+		margin: 6rpx 0 20rpx 0;
 	}
 	
 	
@@ -304,9 +308,9 @@ font-weight: bold;
 	.menu-item2{
 		position: absolute;
 		bottom: 40rpx;
-		width: 24%;
-		left: 38%;
-		height: 100rpx;
+		width: 26%;
+		left: 37%;
+		height: 105rpx;
 		background: #fff;
 		border-top-left-radius: 100rpx;
 		border-top-right-radius: 100rpx;
@@ -314,7 +318,7 @@ font-weight: bold;
 		line-height: 100rpx;
 	}
 	.menu-item2_1{
-		font-size: 22rpx;
+		font-size: 28rpx;
 		font-weight: bold;
 		color: #333333;
 	}

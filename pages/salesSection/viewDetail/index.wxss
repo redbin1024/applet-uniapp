@@ -87,6 +87,18 @@
 	width: 48%;
 	text-align: center;
 }
+.bottomBtn_3{
+	background: #3f6fff;
+	border-radius: 10rpx 10rpx 10rpx 10rpx;
+	font-family: PingFang SC, PingFang SC;
+	font-weight: 400;
+	font-size: 28rpx;
+	color: #ffffff;
+	padding-top: 20rpx;
+	padding-bottom: 20rpx;
+	width: 96%;
+	text-align: center;
+}
 
 .bottomBtn_1 {
 	border-radius: 10rpx 10rpx 10rpx 10rpx;

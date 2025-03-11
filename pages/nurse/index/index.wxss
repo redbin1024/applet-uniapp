@@ -13,6 +13,14 @@
 	top: 0;
 	width: 100%;
 }
+.headNav{
+	display: flex;
+}
+.navicon{
+	width: 38%;
+	text-align: left;
+	margin-left: 30rpx;
+}
 .title{
 	font-size: 30rpx;
 	font-weight: bold;
@@ -46,7 +54,7 @@
 }
 .list-item{
 	border: 1rpx solid #4C8CF0;
-	border-radius: 6rpx;
+	border-radius: 8rpx;
 	background: radial-gradient(circle, #DFE8FF, #ffffff);
 }
 .list-mark{
@@ -73,9 +81,8 @@
 	justify-content: space-between;
 }
 .list-date{
-	color: #979797;
+	color: #4C8CF0;
 	font-size: 20rpx;
-	text-align: center;
 }
 
 
@@ -117,7 +124,7 @@
 	left: 20%;
 }
 .menu-item1_1{
-	width: 47%;
+	width: 48%;
 }
 .menu-item1_1 image{
 	width: 100%;
@@ -128,17 +135,17 @@
 	height: 230rpx;
 }
 .menu-item1_2{
-	width: 47%;
+	width: 48%;
 }
 .menu-item1_3{
-	width: 6%;
+	width: 4%;
 }
 .menu-item2{
 	position: absolute;
 	bottom: 40rpx;
-	width: 24%;
-	left: 38%;
-	height: 100rpx;
+	width: 26%;
+	left: 37%;
+	height: 105rpx;
 	background: #fff;
 	border-top-left-radius: 100rpx;
 	border-top-right-radius: 100rpx;
@@ -146,7 +153,7 @@
 	line-height: 100rpx;
 }
 .menu-item2_1{
-	font-size: 22rpx;
+	font-size: 28rpx;
 	font-weight: bold;
 	color: #333333;
 }

@@ -98,22 +98,22 @@ Page({
   babyList(e){//宝宝
     let babyType=e.currentTarget.dataset.type
     wx.navigateTo({
-      url: '/pages/nurse/baby/babyList/index?customerId='+this.data.customerId+'&babyType='+babyType,
+      url: '/pages/nurse/baby/babyList/index?customerId='+this.data.customerId+'&babyType='+babyType+'&sourceType=2',
     })
   },
   bamaList(e){//宝妈
     let babyType=e.currentTarget.dataset.type
     if (babyType==7) {
       wx.navigateTo({
-        url: '/sub-pages/demos/dataLogging/index?customerId='+this.data.customerId,
+        url: '/sub-pages/demos/dataLogging/index?customerId='+this.data.customerId+'&sourceType=2',
       })
     }else if(babyType==8){
       wx.navigateTo({
-        url: '/pages/nurse/bama/bamaList/index?customerId='+this.data.customerId+'&babyType='+babyType,
+        url: '/pages/nurse/bama/bamaList/index?customerId='+this.data.customerId+'&babyType='+babyType+'&sourceType=2',
       })
     }else if(babyType==9){
       wx.navigateTo({
-        url: '/pages/nurse/bama/bamaRecord/index?customerId='+this.data.customerId+'&babyType='+babyType,
+        url: '/pages/nurse/bama/bamaRecord/index?customerId='+this.data.customerId+'&babyType='+babyType+'&sourceType=2',
       })
     }
    
@@ -147,5 +147,10 @@ Page({
     this.setData({
       tabIndex:0
     })
+  },
+  getBack(){
+    wx.navigateBack({
+      delta: 1  // 返回的页面数，如果 delta 大于现有页面数，则返回到首页。
+    });
   }
 })

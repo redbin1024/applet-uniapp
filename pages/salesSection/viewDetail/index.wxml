@@ -222,10 +222,10 @@
 	<view class="blank">
 	</view>
 	<view class="bottomBtn">
-		<view class="bottomBtn_1" bindtap="onJump" data-index="1" data-id="{{deatil.customerId}}">
+		<view class="bottomBtn_1" bindtap="onJump" data-index="1" data-id="{{deatil.customerId}}" wx:if="{{!deatil.isContract}}">
 			签约
 		</view>
-		<view class="bottomBtn_2" bindtap="onJump" data-index="2" data-id="{{deatil.customerId}}">
+		<view class="{{deatil.isContract?'bottomBtn_3':'bottomBtn_2'}}" bindtap="onJump" data-index="2" data-id="{{deatil.customerId}}">
 			修改
 		</view>
 	</view>

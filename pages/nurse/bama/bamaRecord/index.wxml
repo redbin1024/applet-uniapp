@@ -1,10 +1,15 @@
 <view class="main">
 	<view class="list" wx:for="{{list}}" wx:key="index">
-		<view bindtap="nextDetails" data-id="{{item.id}}">
-		<view class="title">
+		<view class="title"> 
+			<view class="title_1">
+       <image src="http://cdn.xiaodingdang1.com/2025/03/11/86325466daeb471188ed18bf55fb2027.png" mode="" style="width: 24rpx;height: 24rpx;"/>
+			</view>
+			<view class="title_2">
 			操作人员：{{item.authorName}}
+			</view>
 		</view>
-		<view class="fgx"></view>
+		<view class="list1"> 
+		<view bindtap="nextDetails" data-id="{{item.id}}">
 		<view class="list_1">
 			<view>
 				<text class="list_2"> 宝妈名称：</text><text class="list_3">{{item.momName}}</text>
@@ -19,7 +24,8 @@
 			</view>
 		</view>
 	</view>
-		<view class="btn">
+	<view class="fgx" wx:if="{{sourceType==1}}"></view>
+		<view class="btn" wx:if="{{sourceType==1}}">
 			<view class="delete" id="update" bindtap="bamaCareDelete" data-id="{{item.id}}">
 				删除
 			</view>
@@ -27,12 +33,13 @@
 				编辑
 			</view>
 		</view>
+		</view>
 	</view>
 </view>
-<view style="height: 150rpx;">
+<view style="height: 150rpx;" wx:if="{{sourceType==1}}">
 	
 </view>
-<view class="btns">
+<view class="btns" wx:if="{{sourceType==1}}">
 	<view class="btns1" bindtap="add">
 		新增
 	</view>

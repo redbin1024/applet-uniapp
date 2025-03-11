@@ -1,0 +1,46 @@
+<view class="main">
+	<view class="page">
+		<!-- 导航条 -->
+		<view class="navBar">
+			<block wx:for="{{tabs}}" wx:key="item">
+				<view id="{{index}}" class="navItem {{tabIndex == index ? 'active' : '' }}" bindtap="onTabClick">
+					<view class="navItemTitle">{{item}}</view>
+				</view>
+			</block>
+			<!-- 样式1：短条 -->
+			<view class="navbar-slider" style="left: {{sliderLeft}}px; width:32px; transform: translateX({{sliderOffset}}px); -webkit-transform: translateX({{sliderOffset}}px); transition:all linear .5s;"></view>
+			<!-- 样式2：长条 -->
+			<!-- <view class="navbar-slider" style="left: 0; width:{{itemWidth}}px; transform: translateX({{sliderOffset}}px); -webkit-transform: translateX({{sliderOffset}}px); transition:all linear .5s;"></view> -->
+		</view>
+		<view class="coment">
+	 <view class="tab">
+		 <view wx:for="{{tabList}}" wx:key="index" bindtap="tab" data-index="{{index}}" class="{{tabIndexs==index?'tabActive':'tab1'}}">
+			  {{item}}
+		 </view>
+	 </view>
+	 <view class="dates">
+		 <view class="date">
+			<picker mode="date" value="{{date}}" start="2015-09-01" end="2017-09-01" bindchange="bindDateChange">
+				<view class="picker">
+					 {{date?date:'跟进开始时间'}}
+				</view>
+			</picker>
+		 </view>
+		 <view class="date">
+			<picker mode="date" value="{{date}}" start="2015-09-01" end="2017-09-01" bindchange="bindDateChange">
+				<view class="picker">
+					 {{date?date:'跟进结束时间'}}
+				</view>
+			</picker>
+		 </view>
+	 </view>
+	 		<!-- 内容区域 -->
+			 <swiper class="content_wrapper" duration='300' bindtransition="swiperTran" bindanimationfinish="animationfinish" current="{{tabIndex}}" bindchange='swiperChange' data-index='{{tabIndex}}'>
+				<swiper-item class="content_page" style="background:#bfa;">{{tabIndex}}新闻页面</swiper-item>
+				<swiper-item class="content_page" style="background:skyblue;">{{tabIndex}}活动页面</swiper-item>
+				<swiper-item class="content_page" style="background:orange;">{{tabIndex}}附近页面</swiper-item>
+				<swiper-item class="content_page" style="background:red;">{{tabIndex}}视频页面</swiper-item>
+		</swiper>
+	</view>
+	</view>
+</view>
