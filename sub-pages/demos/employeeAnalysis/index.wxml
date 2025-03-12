@@ -1,6 +1,6 @@
 <wxs src="../../../wxs/filter.wxs" module="filter"></wxs>
 <navigation background="{{bgColor}}"  color="{{wzColor}}" title='员工分析' isSowArrow="{{true}}"></navigation>
-<view class="main">
+<view class="main"> 
 	<view class="mains">
 		<scroll-view class="tab-bar-container" scroll-x="true" style="width: 100%;height: 100rpx;">
 			<view class="tab-bar">

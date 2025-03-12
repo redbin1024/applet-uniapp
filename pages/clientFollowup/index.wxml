@@ -1,46 +1,81 @@
 <view class="main">
 	<view class="page">
 		<!-- 导航条 -->
-		<view class="navBar">
-			<block wx:for="{{tabs}}" wx:key="item">
-				<view id="{{index}}" class="navItem {{tabIndex == index ? 'active' : '' }}" bindtap="onTabClick">
-					<view class="navItemTitle">{{item}}</view>
+		<view class="head">
+			<scroll-view class="tab-bar-container" scroll-x="true" style="width: 100%;height: 100rpx;">
+				<view class="tab-bar">
+					<block wx:for="{{tabs}}" wx:key="index">
+						<view class="{{index==tabIndex?'activeTabs':'tabss'}}" style="margin-right: 50rpx;" bindtap="onTabClick" data-index="{{index}}" data-id="{{item.userId}}">
+							<view>
+							{{item.name}}({{item.upNumber}})
+							</view>
+							<view class="underline" wx:if="{{index==tabIndex}}">
+							</view>
+						</view>
+					</block>
 				</view>
-			</block>
-			<!-- 样式1：短条 -->
-			<view class="navbar-slider" style="left: {{sliderLeft}}px; width:32px; transform: translateX({{sliderOffset}}px); -webkit-transform: translateX({{sliderOffset}}px); transition:all linear .5s;"></view>
-			<!-- 样式2：长条 -->
-			<!-- <view class="navbar-slider" style="left: 0; width:{{itemWidth}}px; transform: translateX({{sliderOffset}}px); -webkit-transform: translateX({{sliderOffset}}px); transition:all linear .5s;"></view> -->
+			</scroll-view>
+		<view class="dates">
+			<view class="date">
+			 <picker mode="date" value="{{startTime}}" bindchange="bindDateChange">
+				 <view class="pickers">
+					 <view class="picker">
+						 {{startTime?startTime:'跟进开始时间'}}
+					</view>
+					 <view class="pickerImg">
+						 <image src="http://cdn.xiaodingdang1.com/2025/03/12/f9e5280fd39147738dce3622ff759270.png" mode="" style="width: 20rpx;height: 20rpx;"/>
+					 </view>
+				 </view>
+			 </picker>
+			</view>
+			<view class="date">
+			 <picker mode="date" value="{{endTime}}"  bindchange="bindDateChange1">
+				 <view class="pickers">
+					 <view class="picker">
+						 {{endTime?endTime:'跟进结束时间'}}
+					</view>
+					 <view class="pickerImg">
+						 <image src="http://cdn.xiaodingdang1.com/2025/03/12/f9e5280fd39147738dce3622ff759270.png" mode="" style="width: 20rpx;height: 20rpx;"/>
+					 </view>
+				 </view>
+			 </picker>
+			</view>
 		</view>
+	</view>
+	 <view class="black"></view>
 		<view class="coment">
-	 <view class="tab">
-		 <view wx:for="{{tabList}}" wx:key="index" bindtap="tab" data-index="{{index}}" class="{{tabIndexs==index?'tabActive':'tab1'}}">
-			  {{item}}
-		 </view>
-	 </view>
-	 <view class="dates">
-		 <view class="date">
-			<picker mode="date" value="{{date}}" start="2015-09-01" end="2017-09-01" bindchange="bindDateChange">
-				<view class="picker">
-					 {{date?date:'跟进开始时间'}}
-				</view>
-			</picker>
-		 </view>
-		 <view class="date">
-			<picker mode="date" value="{{date}}" start="2015-09-01" end="2017-09-01" bindchange="bindDateChange">
-				<view class="picker">
-					 {{date?date:'跟进结束时间'}}
-				</view>
-			</picker>
-		 </view>
-	 </view>
-	 		<!-- 内容区域 -->
-			 <swiper class="content_wrapper" duration='300' bindtransition="swiperTran" bindanimationfinish="animationfinish" current="{{tabIndex}}" bindchange='swiperChange' data-index='{{tabIndex}}'>
-				<swiper-item class="content_page" style="background:#bfa;">{{tabIndex}}新闻页面</swiper-item>
-				<swiper-item class="content_page" style="background:skyblue;">{{tabIndex}}活动页面</swiper-item>
-				<swiper-item class="content_page" style="background:orange;">{{tabIndex}}附近页面</swiper-item>
-				<swiper-item class="content_page" style="background:red;">{{tabIndex}}视频页面</swiper-item>
-		</swiper>
+          <view class="content1" wx:for="{{listData}}" wx:key="index">
+						<view class="title1">
+							<view class="title">
+								<text>{{item.customerName?item.customerName:'--'}}</text><text>{{item.tel?item.tel:'--'}}</text>
+							</view>
+							<view class="titleStatue">
+								{{item.intentLeve?item.intentLeve:'--'}}
+							</view>
+						</view>
+						<view class="fgx"></view>
+						 <view class="title2">
+							 <view>
+								 <image src="http://cdn.xiaodingdang1.com/2025/03/12/1f398ee548bc4fc291bbfaa95f37c62d.png" mode="" style="width: 30rpx;height: 30rpx;"/>
+							 </view>
+							 <view class="title2_1">
+								<text class="title2_2">业务负责人 :</text><text class="title2_3">{{item.nickname?item.nickname:'--'}}</text>
+							 </view>
+						 </view>
+						 <view class="title2">
+							<view>
+								<image src="http://cdn.xiaodingdang1.com/2025/03/12/6975a52666f84116b20c2cab8765ea5d.png" mode="" style="width: 30rpx;height: 30rpx;"/>
+							</view>
+							<view class="title2_1">
+							 <text class="title2_2">创建时间：</text><text class="title2_3">{{item.followUpDate}}</text>
+							</view>
+						</view>
+						<view class="remarks">
+							<view class="remark" bindtap="remark" data-id="{{item.customerId}}">
+								查看客户备注
+							</view>
+						</view>
+					</view>
 	</view>
 	</view>
 </view>

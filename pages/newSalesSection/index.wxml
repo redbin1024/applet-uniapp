@@ -61,6 +61,24 @@
 					</view>
 				</view>
 			</view>
+			<view class="threadData1" bindtap="followup">
+				<view>
+					<image src="http://cdn.xiaodingdang1.com/2025/03/12/8b3c6698415744cdb6010b6b7496d89f.png" mode="" style="width: 64rpx;height: 64rpx;"/>
+				</view>
+				<view class="threadData1_4">
+					<view class="threadData1_2">
+						{{leadStats.followUp}}
+					</view>
+					<view class="threadData1_1">
+						<view class="threadData1_3">
+							跟进
+						</view>
+						<view class="threadData1_4">
+							<image src="http://cdn.xiaodingdang1.com/2025/01/13/d2c389aa792047a08ae99d21d5e73312.png" mode="" style="width: 23rpx;height: 23rpx;"/>
+						</view>
+					</view>
+				</view>
+			</view>
 			<view class="threadData1" bindtap="effective">
 				<view>
 					<image src="http://cdn.xiaodingdang1.com/2025/01/13/d72dbd32921a4c539fca2ede53098bd2.png" mode="" style="width: 64rpx;height: 64rpx;"/>

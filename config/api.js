@@ -351,6 +351,9 @@ module.exports = {
 
            getBabyAnalysis: baseUrl + "mp/baby/info/getBabyAnalysis", //获取宝宝数据分析
            getRecord: baseUrl + "mp/userGuide/record/getRecord", //指引记录判断
+
+           followedLogsNumber: baseUrl + "mp/customer_track/followed_logs_number", //分页跟进记录数量
+           followedLogs: baseUrl + "mp/customer_track/followed_logs", //分页查询跟进记录列表
 };
 
 

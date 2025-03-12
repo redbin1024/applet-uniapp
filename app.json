@@ -193,7 +193,8 @@
     "pages/nurse/bama/roundsDetails/index",
     "pages/nurse/bama/careDetails/index",
     "pages/newSalesSection/index",
-    "pages/clientFollowup/index"
+    "pages/clientFollowup/index",
+    "pages/clientFollowups/index"
   ],
   "subPackages": [
     {

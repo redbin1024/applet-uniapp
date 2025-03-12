@@ -1,26 +1,36 @@
-// pages/clientFollowup/index.js
+const axios = require('../../utils/request.js').default;
+const api = require('../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
-    date:'',
-    tabIndexs:0,
-    tabList:['全部','今日','本月'],
-    tabs: ['全部(10)', '销售A(11)', '销售B(11)', '销售C(11)'],
+    customerId:'',
+    listNumber:[],
     itemWidth: 0,
     windowWidth: 0,
     tabIndex: 0,
     sliderLeft: 0,
     sliderOffset: 0,
     sliderOffsets: [],
+    startTime:'',
+    endTime:'',
+    tabIndexs:0,
+    tabList:['全部','今日','本月'],
+    tabs: [],
+    pageSize:10,
+    pageNum:1,
+    types:'',
+    listData:[]
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    this.getList()
+    this.followedLogsNumber()
     let that = this;
     // 计算
     wx.getSystemInfo({
@@ -57,7 +67,6 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-
   },
 
   /**
@@ -85,7 +94,12 @@ Page({
    * 页面上拉触底事件的处理函数
    */
   onReachBottom() {
-
+    if(this.data.types==1){
+      this.setData({
+        pageNum: this.data.pageNum + 1,
+      })
+      this.getList()
+      }
   },
 
   /**
@@ -96,13 +110,15 @@ Page({
   },
    // 处理点击tab
    onTabClick(e) {
-    let id = e.currentTarget.id;
-    // 取新的偏移，完成transition和transform的参数
-    let newOffset = this.data.sliderOffsets[id];
+    let index=e.currentTarget.dataset.index
+    let customerId=e.currentTarget.dataset.id
     this.setData({
-      tabIndex: id,
-      sliderOffset: newOffset
+      tabIndex: index,
+      customerId:customerId,
+      pageNum:1,
+      listData:[]
     })
+    this.getList()
   },
 
   // 处理swiper改变
@@ -131,7 +147,102 @@ Page({
   bindDateChange(e){
     let value=e.detail.value
     this.setData({
-      date:value
+      startTime:value
+    })
+    if(this.data.startTime&&this.data.endTime){
+      this.setData({
+        pageNum:1,
+        listData:[]
+      })
+      this.getList()
+    }
+  },
+  bindDateChange1(e){
+    let value=e.detail.value
+    this.setData({
+      endTime:value
+    })
+    if(this.data.startTime&&this.data.endTime){
+      this.setData({
+        pageNum:1,
+        listData:[]
+      })
+      this.getList()
+    }
+  },
+  getList(){//列表
+    let left=this
+    let data={
+      pageSize:left.data.pageSize,
+      pageNum:left.data.pageNum,
+    }
+    if(left.data.startTime&&left.data.endTime){
+      data.startTime=left.data.startTime
+      data.endTime=left.data.endTime
+    }
+    if (left.data.customerId) {
+      data.followId=left.data.customerId
+    }
+    axios.get(api.followedLogs,data).then(res => {
+      if(res.data.code==200){
+        let data=res.data.rows
+        let types =data.length == 10 ? 1 : 2;
+        let dtnow;
+        if (left.data.pageNum == 1) {
+        dtnow = []
+        } else {
+        dtnow = left.data.listData
+        }
+         data.forEach(item => {
+           item.check=false
+         });
+            left.setData({
+              listData:dtnow.concat(data),
+              types:types
+            })
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
+  followedLogsNumber(){//列表
+    let left=this
+    axios.get(api.followedLogsNumber).then(res => {
+      if(res.data.code==200){
+        let data=res.data.data
+        let sum=0
+        let list=[
+          {
+            name: "全部",
+            upNumber: '',
+            userId: ""
+          }
+        ]
+        data.forEach(item=>{
+          sum += item.upNumber;
+          list.push(item)
+        })
+        list[0].upNumber=sum
+            left.setData({
+              tabs:list,
+            })
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+    })
+  },
+  remark(e){
+    const customerId = e.currentTarget.dataset.id
+    wx.navigateTo({
+      url: '/pages/newGuestCapital/clientDetails/clientDetails?customerId='+customerId,
     })
   }
 })

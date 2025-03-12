@@ -527,4 +527,9 @@ getmyStats(){//我的客户统计
                 url: '/pages/newGuestCapital/inform/inform',
               })
             },
+            followup(){
+              wx.navigateTo({
+                url: '/pages/clientFollowup/index',
+              })
+            }
 })
