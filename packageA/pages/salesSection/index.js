@@ -137,6 +137,7 @@ Page({
     })
     this.getList()
     this.getmyStats()
+    this.getnewLeadStats()
   },
 
   /**
