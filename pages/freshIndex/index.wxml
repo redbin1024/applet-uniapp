@@ -128,7 +128,7 @@
 						{{item.customerName}}
 					</view>
 					<view class="list-date">
-						11-14~12-11
+						<!-- 11-14~12-11 -->
 					</view>
 				</view>
 			</view>
