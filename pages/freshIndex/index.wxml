@@ -6,9 +6,14 @@
 			<view>
 			<image src="http://cdn.xiaodingdang1.com/2024/09/23/e1ad5bb682cd4b2bbfc9c9a6ddb6af3c.png" mode="" style="width: 120rpx;height: 120rpx;"/>
 			</view>
-			<view class="install" bindtap="install">
-			<!-- <image src="http://cdn.xiaodingdang1.com/2024/12/19/4c18e5ec07244b7a9e291727e41f97fe.png" mode="" style="width: 64rpx;height: 64rpx;"/> -->
-			设置
+			<view>
+				<view class="install" bindtap="install">
+					<!-- <image src="http://cdn.xiaodingdang1.com/2024/12/19/4c18e5ec07244b7a9e291727e41f97fe.png" mode="" style="width: 64rpx;height: 64rpx;"/> -->
+					设置
+					</view>
+					<view class="install1" bindtap="quit">
+						<image src="http://cdn.xiaodingdang1.com/2024/12/19/4c18e5ec07244b7a9e291727e41f97fe.png" mode="" style="width: 64rpx;height: 64rpx;"/>
+						</view>
 			</view>
 		</view>
 		<view class="title">
@@ -206,7 +211,7 @@
 				<image src="http://cdn.xiaodingdang1.com/2025/03/11/decdcb432bcc486faf3ce3d79debdf49.png" mode="" wx:if="{{tabIndex==0}}"/>
 			</view>
 		</view>
-		<view class="menu-item2">
+		<view class="menu-item2" catchtap="bamaList" data-type="7">
 			<view class="menu-item2_1">
 				{{name}}
 			</view>

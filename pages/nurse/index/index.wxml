@@ -28,7 +28,7 @@
 						<image src="http://cdn.xiaodingdang1.com/2025/03/10/2a6b038fa446456d9b8138a6d6b3158f.png" mode="" style="width: 54rpx;height: 54rpx;margin-left: 15rpx;" wx:if="{{item.babyCount>0}}"/>
 					</view>
 				<view>
-					<image src="http://cdn.xiaodingdang1.com/2025/02/18/43ee339dcccc4e4e97a5b13a54ec5edc.png" mode="" style="width: 44rpx;height: 44rpx;" catchtap="addClick" data-item="{{item}}"/>
+					<!-- <image src="http://cdn.xiaodingdang1.com/2025/02/18/43ee339dcccc4e4e97a5b13a54ec5edc.png" mode="" style="width: 44rpx;height: 44rpx;" catchtap="addClick" data-item="{{item}}"/> -->
 				</view>
 				</view>
 				<view class="list-name">
@@ -89,7 +89,7 @@
 			<image src="http://cdn.xiaodingdang1.com/2025/03/11/decdcb432bcc486faf3ce3d79debdf49.png" mode="" wx:if="{{tabIndex==0}}"/>
 		</view>
 	</view>
-	<view class="menu-item2">
+	<view class="menu-item2" catchtap="bamaList" data-type="7">
 		<view class="menu-item2_1">
 			{{name}}
 		</view>

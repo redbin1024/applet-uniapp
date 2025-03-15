@@ -120,7 +120,7 @@ Page({
      this.getnewLeadStats()
      this.tagGroup()
      this.getuserPage()
-    //  this.getList()
+     this.getList()
     //  this.getmyStats()
   },
 
@@ -135,10 +135,10 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-    this.setData({
-      pageNum:1
-    })
-    this.getList()
+    // this.setData({
+    //   pageNum:1
+    // })
+    // this.getList()
     this.getmyStats()
     this.getnewLeadStats()
   },

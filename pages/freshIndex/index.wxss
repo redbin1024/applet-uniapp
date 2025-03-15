@@ -168,6 +168,13 @@ font-weight: bold;
 	text-align: center;
 	line-height: 60rpx;
 }
+.install1{
+	border-radius: 50rpx;
+	font-size: 28rpx;
+	text-align: center;
+	line-height: 60rpx;
+	margin-top: 10rpx;
+}
 
 
 

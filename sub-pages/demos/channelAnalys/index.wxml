@@ -313,7 +313,7 @@
 							<view class="table-cell" id="table-cell">到店率(%)</view>
 							<view class="table-cell" id="table-cell">签单率(%)</view>
 						</view>
-						<view class="table-row" wx:for="{{tableList}}" wx:key="index" wx:if="{{index<=4}}">
+						<view class="table-row" wx:for="{{tableList}}" wx:key="index">
 							<view class="table-cell">{{item.salesperson}}</view>
 							<view class="table-cell">{{item.dispatched}}</view>
 							<view class="table-cell">{{item.arrived}}</view>
