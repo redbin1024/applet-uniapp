@@ -69,13 +69,12 @@
 	color: #4C8CF0;
 	font-size: 28rpx;
 	font-weight: bold;
-	margin: 18rpx 0;
-
 }
 .list-matter{
-	padding: 18rpx 12rpx;
+	padding: 18rpx 18rpx;
 }
 .list-icon{
+	margin: 18rpx 0rpx;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -83,8 +82,8 @@
 .list-date{
 	color: #4C8CF0;
 	font-size: 20rpx;
+	margin: 6rpx 0 20rpx 0;
 }
-
 
 
 

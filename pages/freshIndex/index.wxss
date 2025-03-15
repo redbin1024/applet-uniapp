@@ -243,7 +243,7 @@ font-weight: bold;
 		font-weight: bold;
 	}
 	.list-matter{
-		padding: 0rpx 18rpx;
+		padding: 18rpx 18rpx;
 	}
 	.list-icon{
 		margin: 18rpx 18rpx;
