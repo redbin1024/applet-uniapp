@@ -246,7 +246,7 @@ font-weight: bold;
 		padding: 18rpx 18rpx;
 	}
 	.list-icon{
-		margin: 18rpx 18rpx;
+		margin: 18rpx 18rpx 0rpx 18rpx;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
@@ -322,16 +322,16 @@ font-weight: bold;
 		border-top-left-radius: 100rpx;
 		border-top-right-radius: 100rpx;
 		text-align: center;
-		line-height: 100rpx;
 	}
 	.menu-item2_1{
 		font-size: 28rpx;
 		font-weight: bold;
 		color: #333333;
+		margin-top: 20rpx;
 	}
 	.menu-item2_2{
-		font-size: 14rpx;
-		color: #333333;
+		font-size: 20rpx;
+		color: #000000;
 	}
 	#item1 { transform: rotate(22deg) translateX(-165px); }
 	#item2 { transform: rotate(50deg) translateX(-165px); }

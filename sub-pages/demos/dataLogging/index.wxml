@@ -66,7 +66,7 @@
 				{{babyList.birthDate?babyList.birthDate:'--'}}
 			</view>
 		</view>
-		<view class="fgx"></view>
+		<!-- <view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
 				日龄
@@ -74,7 +74,7 @@
 			<view class="list_2">
 				{{babyList.age?babyList.age:'--'}}
 			</view>
-		</view>
+		</view> -->
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">

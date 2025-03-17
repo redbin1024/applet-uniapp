@@ -4803,6 +4803,27 @@
           "query": "customerId=1895757995292872705&sourceType=2",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurse/index/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/nurse/index/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "sub-pages/demos/dataLogging/index",
+          "query": "customerId=1856625934851948545&sourceType=2",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

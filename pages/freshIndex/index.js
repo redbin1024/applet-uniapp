@@ -16,7 +16,9 @@ Page({
     customerId:"",
     tabIndex:0,
     name:'',
-    momName:""
+    momName:"",
+    startDate:'',
+    endDate:''
   },
 
   /**
@@ -318,10 +320,14 @@ Page({
           next(e){
             let customerId=e.currentTarget.dataset.id
             let name=e.currentTarget.dataset.name
+            let startDate=e.currentTarget.dataset.start
+            let endDate=e.currentTarget.dataset.end
             this.setData({
               showBtn:!this.data.showBtn,
               customerId:customerId,
-              name:name
+              name:name,
+              endDate:endDate,
+              startDate:startDate
             })
           },
           showFalse(){
