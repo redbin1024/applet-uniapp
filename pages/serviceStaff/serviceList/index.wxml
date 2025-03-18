@@ -1,0 +1,78 @@
+<wxs src="../../../wxs/filter.wxs" module="filter"></wxs>
+<!-- <view class="headTab">
+	<view class="tabs-container">
+		<scroll-view scroll-x class="tabs">
+			<view class="{{currentIndex==index?'selectTab':'tab'}}" wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick" data-intentleve="{{item.name}}" data-type="{{item.type}}">
+			<view>
+				{{item.name}}
+			</view>	
+			<view class="line-style" wx:if="{{currentIndex==index}}">
+			</view>
+			</view>
+		</scroll-view>
+	</view>
+	<view class="hint" wx:if="{{currentIndex==0}}">
+		<image src="http://cdn.xiaodingdang1.com/2025/03/04/30d25a2928224bc7991a28e1d43cbc3e.png" mode="" style="width: 24rpx;height: 20rpx;"/>
+		<view class="hintTitle">
+			管理员创建完成后都可以进行创建角色与房间
+		</view>
+	</view>
+	<view class="hint" wx:if="{{currentIndex==1}}">
+		<image src="http://cdn.xiaodingdang1.com/2025/03/04/30d25a2928224bc7991a28e1d43cbc3e.png" mode="" style="width: 24rpx;height: 20rpx;"/>
+		<view class="hintTitle">
+			销售录入完成后可以登录系统录入订单
+		</view>
+	</view>
+</view> -->
+<view class="main">
+	<view class="contentList" >
+		<!-- <view class="title" wx:if="{{currentIndex==2}}">
+			审核列表
+		</view> -->
+		<!-- <view class="headInput" wx:if="{{currentIndex!=4}}">
+			<view class="headInput1">
+			<image src="http://cdn.xiaodingdang1.com/2024/10/15/f4577159d7ac4ae8b58bc1cb267bf955.png" mode="" style="width: 30rpx;height: 32rpx;"/>
+			</view>
+			<input type="text" placeholder="请输入员工姓名" class="headInput2" bindinput='bindInput1' />
+			<view class="headInputBtn" bindtap="headInputBtn">
+				搜索
+			</view>
+		</view> -->
+		<include src="../../../utils/no-data.wxml" wx:if="{{hasData}}"/>
+		<view wx:else>
+		<!--员工列表-->
+		<view class="list" wx:for="{{myPageList}}" wx:key="index" wx:if="{{currentIndex!==4}}">
+			<view class="list1">
+				<view class="list3">
+					<view>
+						<text class="list1_1">{{item.name}}</text><text class="list1_2">{{item.phone}}</text>
+					</view>
+					<view class="list2">
+						<text class="list1_3">角色:</text><text class="list1_4">	{{filter.roleCode(item.roleCode)}}</text>
+					</view>
+					<view>
+						<text class="list1_3">联系方式:</text><text class="list1_4">{{item.phone}}</text>
+					</view>
+				</view>
+				<view >
+					<view class="ygBtn">
+						<view class="listBtn" bindtap="updateEmployee"  data-id="{{item.employeeId}}">
+							修改
+						</view>
+						<view class="log" bindtap="employeeDel" data-disable="{{item.disable}}" data-id="{{item.employeeId}}">
+							{{item.disable?'禁用':'启用'}}
+						</view>
+					</view>
+				</view>
+			</view>
+		</view>
+	</view>
+	</view>
+	<view class="black">
+	</view>
+<view class="bootBtn" >
+	<view  class="bootBtn1" bindtap="addEmployee" >
+		新增
+	</view>
+</view>
+</view>

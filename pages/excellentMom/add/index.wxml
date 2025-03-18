@@ -59,9 +59,20 @@
 	</view>
 </view>
 <view class="message">
-	<view class="title">
-		医护团队
+	<view class="serviceStaff1">
+		<view class="title">
+			医护团队
+		</view>
+		<view class="serviceStaff" bindtap="serviceStaff">
+			<view>
+				<image src="http://cdn.xiaodingdang1.com/2025/03/18/85a3e17f61f64da1afb4c6011482de0a.png" mode="" style="width: 24rpx;height: 24rpx;"/>
+			</view>
+			<view class="serviceTitle">
+				服务人员创建
+			</view>
+		</view>
 	</view>
+
 	<view wx:for="{{medicList}}" wx:key="index" class="addList">
 		<view class="list">
 			<view class="listTitle">

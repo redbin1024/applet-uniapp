@@ -169,3 +169,21 @@ button{
 .choice{
 	color: #3F6FFF;
 }
+
+.serviceStaff1{
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+.serviceTitle{
+	margin-left: 15rpx;
+}
+.serviceStaff{
+	background: #3F6FFF;
+	border-radius: 44rpx;
+	padding: 20rpx 24rpx;
+	color: #ffffff;
+	font-size: 28rpx;
+	display: flex;
+	align-items: center;
+}

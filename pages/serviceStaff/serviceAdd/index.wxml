@@ -1,0 +1,135 @@
+<navigation background="{{bgColor}}"  color="{{wzColor}}" nextIcon="{{nextIcon}}" title='服务人员' isSowArrow="{{true}}"></navigation>
+<view class="main">
+	<view class="blacks">
+	</view>
+	<view class="contentImg">
+		<view class="contents">
+			<view class="headimg">
+				<view class="contentImg1"  bindtap="chooseImg" wx:if="{{!from.photos}}">
+					<image src="http://cdn.xiaodingdang1.com/2025/03/18/42edb68fed65491aa987c04884573b06.png" mode="" class="contentImg1_1"/>
+					<image src="http://cdn.xiaodingdang1.com/2025/03/18/ec8f435dabba4ec59a30783958ac57a6.png" mode="" class="contentImg1_2"/>
+				</view>
+				<view class="contentImg1"  bindtap="chooseImg" else>
+					<image src="{{from.photos}}" mode="" class="contentImg1_1"/>
+				</view>
+				<view>
+					<image src="http://cdn.xiaodingdang1.com/2025/03/18/5de159a654ee428e95ceee35e2f47d26.png" mode="" class="contentImg1_3"/>
+				</view>
+			</view>
+			<view class="basics">
+		<view class="basics_1">
+			<view class="basicsTitle">
+				姓名
+			</view>
+			<view class="basicsInp">
+				<input type="text" placeholder="请输入姓名" value="{{from.name}}" bindinput='bindInput' data-name="from.name"/>
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="basics_1">
+			<view class="basicsTitle">
+				手机
+			</view>
+			<view class="basicsInp">
+				<input type="text" placeholder="请输入手机" value="{{from.phone}}" bindinput='bindInput' data-name="from.phone"/>
+			</view>
+		</view>
+		<view class="fgx"></view>
+		<view class="basics_2">
+			 <view class="basics_2_1">
+				<view class="basicsTitle1_1">
+					角色
+				</view>
+				<view class="basicsInp1_1">
+					<picker  bindchange="bindPickerChanges" mode="selector" mode:value="{{charIndex}}" range="{{charList}}" range-key="name">
+						<view class="picker">
+						 <view class="pickerTitle2">
+							{{roleName==''?'请选择':roleName}}
+						 </view>
+						 <image
+						 src="http://cdn.xiaodingdang1.com/2024/09/04/02355be628434f89a391294d986a8e98.png" style="width: 22rpx;height: 18rpx;">
+						</image>
+						</view>
+						</picker>
+				</view>
+			 </view>
+			 <view class="basics_2_1">
+				<view class="basicsTitle1_1">
+					职业
+				</view>
+				<view class="basicsInp1_1">
+					<picker  bindchange="bindPickerChange" mode="selector" mode:value="{{selectedIndex}}" range="{{staffPostList}}" range-key="name">
+						<view class="picker">
+						 <view class="pickerTitle2">
+							{{from.staffPost==''?'请选择':from.staffPost}}
+						 </view>
+						 <image
+						 src="http://cdn.xiaodingdang1.com/2024/09/04/02355be628434f89a391294d986a8e98.png" style="width: 22rpx;height: 18rpx;">
+						</image>
+						</view>
+						</picker>
+				</view>
+			 </view>
+		</view>
+		<view class="fgx"></view>
+		<view class="basics_2">
+			 <view class="basics_2_1">
+				<view class="basicsTitle1">
+					从业年数
+				</view>
+				<view class="basicsInp1">
+					<input type="text" placeholder="请输入" value="{{from.yearsEmployment}}" bindinput='bindInput' data-name="from.yearsEmployment"/>
+				</view>
+			 </view>
+			 <view class="basics_2_1">
+				<view class="basicsTitle1">
+					服务人数
+				</view>
+				<view class="basicsInp1">
+					<input type="text" placeholder="请输入" value="{{from.serviceNum}}" bindinput='bindInput' data-name="from.serviceNum"/>
+				</view>
+			 </view>
+		</view>
+			</view>
+			<view class="basics">
+				<view class="basicsTitle2">
+					<view class="basicsTitle2_1">标签</view>
+					<view class="basicsTitle2_2">宝妈小叮当客户端服务人员标签</view>
+				</view>
+				<view class="tagAbbs">
+					<view wx:for="{{tagList}}" wx:key="index" class="tag">
+						<view class="tags">
+						<view>
+							{{item}}
+						</view>
+						<view bindtap="del" data-index="{{index}}">
+						<image src="http://cdn.xiaodingdang1.com/2025/03/18/7494940a2de04eaf879ff03ca723bef8.png" mode="" class="delimg"/>
+						</view>
+						</view>
+					</view>
+					<view class="tagAbbInp" wx:if="{{tagAbbShow}}">
+						<input type="text" placeholder="请输入" bindinput='bindInput1'/>
+					</view>
+					<view class="tagAbb" bindtap="tagAbb" wx:if="{{!tagAbbShow}}">
+						+ 添加标签
+					</view>
+					<view class="tagAbb" bindtap="confirm" wx:if="{{tagAbbShow}}">
+						确定添加
+					</view>
+				</view>
+				<view class="basicsTitle2_3">
+					个人简介
+				</view>
+				<textarea value="{{from.staffDesc}}" bindinput='bindInput' data-name="from.staffDesc" placeholder="请输入个人简介信息" class="textarea"/>
+			</view>
+			<view style="height: 1rpx;"></view>
+		</view>
+	</view>
+	<view class="black">
+	</view>
+	<view class="bootBtn" >
+		<view  class="bootBtn1" bindtap="add" >
+			保存
+		</view>
+	</view>
+</view>

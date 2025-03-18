@@ -15,7 +15,7 @@
     <view class="nav-bar" style="height: {{navBarHeight}}px"></view>
     <view class="flex-box"> 
       <view class="left" bindtap="handleGoToBack" >
-        <image src="http://cdn.xiaodingdang1.com/2024/10/26/455ca26ea37542baafbe94d3842e670e.png" alt="" class="img_nav" wx:if="{{isSowArrow}}"></image>
+        <image src="{{nextIcon?'http://cdn.xiaodingdang1.com/2024/10/26/455ca26ea37542baafbe94d3842e670e.png':'http://cdn.xiaodingdang1.com/2025/03/18/a2103567db0b4ed995f1b1d79d109b9c.png'}}" alt="" class="img_nav" wx:if="{{isSowArrow}}"></image>
       </view>
       <view class="middle" >
         <view class="title" style="color:{{color}}" >{{title}}</view>

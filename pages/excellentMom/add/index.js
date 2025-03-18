@@ -394,5 +394,11 @@ this.getAdd()
     }
   });
 },
+serviceStaff(){
+  //服务人员创建
+  wx.navigateTo({
+    url: '/pages/serviceStaff/serviceList/index',
+  })
+}
     
 })

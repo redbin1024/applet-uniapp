@@ -32,6 +32,10 @@ Component({
     isFixed:{
       type: Boolean,
       value: true
+    },
+    nextIcon:{
+      type: Boolean,
+      value: true
     }
   },
   data:{

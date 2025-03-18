@@ -1,6 +1,6 @@
 {
   "usingComponents": {
-    "tab":"../../../components/custom-tab-bar/index"
+    "navigation": "/components/navigation/navigation"
   },
   "navigationStyle": "custom"
 }

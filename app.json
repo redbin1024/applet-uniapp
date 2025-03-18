@@ -13,13 +13,8 @@
     "packageA/pages/dynamic/dynamic",
     "pages/management/index/index",
     "pages/management/complaint/complaint",
-    "pages/management/my/my",
     "pages/management/suiteDetails/suiteDetails",
     "pages/evaluate/evaluate",
-    "pages/evaluates/evaluates",
-    "pages/management/myMessage/myMessage",
-    "pages/management/dynamic/dynamic",
-    "pages/management/dynamics/dynamics",
     "pages/coupon/coupon",
     "pages/introduction/introduction",
     "packageA/pages/login/login",
@@ -189,7 +184,9 @@
     "pages/nurse/bama/careDetails/index",
     "pages/newSalesSection/index",
     "pages/clientFollowup/index",
-    "pages/clientFollowups/index"
+    "pages/clientFollowups/index",
+    "pages/serviceStaff/serviceList/index",
+    "pages/serviceStaff/serviceAdd/index"
   ],
   "subPackages": [
     {

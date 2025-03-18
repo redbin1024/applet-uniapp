@@ -1,0 +1,199 @@
+.main{
+		background: linear-gradient(to bottom, #3F6FFF, #D8E2FF);
+}
+.blacks{
+	height: 180rpx;
+}
+.contentImg{
+		background-image: url('http://cdn.xiaodingdang1.com/2025/03/18/0129acd739994c2a9cdf08d92d5c5e22.png');
+		background-size: cover; /* 或者使用 100% 100% */
+		background-repeat: no-repeat; /* 防止图片重复 */
+		width: 93%; /* 确保元素宽度为100% */
+		margin: 0 auto;
+}
+.contents{
+	padding: 20rpx 20rpx 0rpx 20rpx;
+}
+.headimg{
+	display: flex;
+	justify-content: space-between;
+	padding: 80rpx 40rpx 0 40rpx;
+}
+.contentImg1{
+	position: relative;
+	width: 30%;
+}
+.contentImg1_1{
+	width: 170rpx;
+	height: 170rpx;
+	border-radius: 100rpx;
+}
+.contentImg1_2{
+	height: 56rpx;
+	width: 56rpx;
+	position: absolute;
+	right: -10rpx;
+	bottom: 40rpx;
+
+}
+.contentImg1_3{
+	width: 290rpx;
+	height: 200rpx;
+}
+.basics{
+	background: #ffffff;
+	padding: 20rpx 20rpx;
+	border-radius: 20rpx;
+	margin-bottom: 30rpx;
+}
+.basics_1{
+	height: 80rpx;
+	display: flex;
+	align-items: center;
+}
+.basicsTitle{
+	color: #333333;
+	font-size: 30rpx;
+	font-weight: bold;
+	height: 50rpx;
+}
+.basicsInp{
+	margin-left: 40rpx;
+	height: 50rpx;
+}
+.basics_2{
+	display: flex;
+	align-items: center;
+	height: 80rpx;
+	width: 100%;
+}
+.basics_2_1{
+	display: flex;
+	align-items: center;
+	width: 50%;
+}
+.basicsTitle1{
+	color: #333333;
+	font-size: 30rpx;
+	font-weight: bold;
+	width: 75%;
+	height: 50rpx;
+	line-height: 50rpx;
+}
+.basicsTitle1_1{
+	color: #333333;
+	font-size: 30rpx;
+	font-weight: bold;
+	width: 42%;
+	height: 50rpx;
+	line-height: 50rpx;
+}
+.basicsInp1 input{
+	height: 50rpx;
+}
+
+.fgx{
+	background: #F5F5F5;
+	height: 1rpx;
+}
+.basicsTitle2{
+	height: 80rpx;
+	color: #333333;
+	display: flex;
+	align-items: center;
+}
+.basicsTitle2_1{
+	font-size: 30rpx;
+	font-weight: bold;
+}
+.basicsTitle2_2{
+	font-size: 20rpx;
+	margin-left: 20rpx;
+}
+.tagAbb{
+ padding: 14rpx 20rpx;
+	background: #EEF2FF;
+	color: #3F6FFF;
+	font-size: 22rpx;
+	border-radius: 8rpx;
+	margin-bottom: 40rpx;
+	margin-left: 10rpx;
+}
+.basicsTitle2_3{
+	font-size: 30rpx;
+	color: #333333;
+	font-weight: bold;
+}
+.textarea{
+	background: #F9F9F9;
+	border-radius: 20rpx;
+	width: 92%;
+	padding: 20rpx 20rpx;
+	margin-top: 40rpx;
+}
+.picker{
+	display: flex;
+	align-items: center;
+	width: 100%;
+	justify-content: space-between;
+}
+.basicsInp1_1{
+	width: 50%;
+}
+.tagAbbInp input{
+	width: 200rpx;
+	border: 1rpx solid #cccccc;
+	height: 53rpx;
+	border-radius: 8rpx;
+	padding: 0 10rpx;
+}
+.tagAbbs{
+	display: flex;
+	flex-wrap: wrap;
+}
+.tag{
+   position: relative;
+}
+.tags{
+	padding: 12rpx 20rpx 8rpx 20rpx;
+	border: 1rpx solid #3F6FFF;
+	font-size: 22rpx;
+	margin-right: 10rpx;
+	background: #EEF2FF;
+	border-radius: 8rpx;
+	color: #3F6FFF;
+	font-size: 22rpx;
+	display: flex;
+	margin-bottom: 10rpx;
+}
+.delimg{
+	width: 30rpx;
+	height: 30rpx;
+	margin-left: 15rpx;
+}
+
+
+
+
+
+.bootBtn{
+	width: 100%;
+	padding: 20rpx 0 62rpx 0;
+	background: #ffffff;
+	position: fixed;
+	bottom: 0;
+}
+.bootBtn1{
+	width: 90%;
+	height: 90rpx;
+	background: #3F6FFF;
+	border-radius: 108rpx;
+	color: #ffffff;
+	font-size: 30rpx;
+	text-align: center;
+	line-height: 90rpx;
+	margin-left: 5%;
+}
+.black{
+	height: 200rpx;
+}
