@@ -1017,4 +1017,13 @@ mkList(){//毛客列表
       url: '/pages/newGuestCapital/ddList/ddList?newMonth='+this.data.month1+'&year='+this.data.year1+'&source='+this.data.source,
     })
   },
+  tag(e){
+    //标签分类
+    let name=e.currentTarget.dataset.name
+    let num=e.currentTarget.dataset.num
+    let id=e.currentTarget.dataset.id
+    wx.navigateTo({
+      url: '/pages/classifyTag/index?name='+name+'&num='+num+'&id='+id,
+    })
+  }
 })

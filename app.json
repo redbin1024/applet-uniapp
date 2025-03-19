@@ -186,7 +186,8 @@
     "pages/clientFollowup/index",
     "pages/clientFollowups/index",
     "pages/serviceStaff/serviceList/index",
-    "pages/serviceStaff/serviceAdd/index"
+    "pages/serviceStaff/serviceAdd/index",
+    "pages/classifyTag/index"
   ],
   "subPackages": [
     {

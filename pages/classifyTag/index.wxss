@@ -1,0 +1,135 @@
+.main{
+	background: #EFF2F5;
+}
+.mains{
+	background: url(http://cdn.xiaodingdang1.com/2025/01/10/3f975bc0383448a9908c76c3caa2f2a7.png)
+    no-repeat;
+	background-size: 100% auto;
+	padding: 180rpx 24rpx 0 24rpx;
+}
+.threadData{
+	padding: 50rpx 38rpx;
+	background: #ffffff;
+	border-radius: 32rpx;
+	margin: 28rpx 0;
+}
+.list1{
+	display: flex;
+  justify-content: space-between;
+}
+.list1_1{
+	color: #333333;
+	font-size: 30rpx;
+}
+.list1_1 text{
+	margin-right: 10rpx;
+}
+.status{
+	background: #F4F8FF;
+	 font-size: 24rpx;
+	 border-radius: 10rpx;
+	 padding: 8rpx 18rpx;
+}
+.log{
+	background: #F2F5F8;
+	padding: 16rpx 20rpx;
+	margin-top: 20rpx;
+}
+.log3{
+	display: flex;
+	color: #5D5D5D;
+	font-size: 24rpx;
+	width: 100%;
+	margin-bottom: 5rpx;
+}
+.log1{
+	width: 40%;
+}
+.log2{
+	width: 60%;
+}
+.list1_2{
+	display: flex;
+	align-items: center;
+	margin: 24rpx 0;
+}
+.list1_3{
+	display: flex;
+	align-items: center;
+	margin-top: 10rpx;
+}
+.intentionTabActive_1{
+	font-size: 32rpx;
+}
+.intentionTab_1{
+	font-size: 28rpx;
+}
+.list1_4{
+	margin-left: 10rpx;
+	color: #646A73;
+	font-size: 28rpx;
+}
+.list1_5{
+	color: #1456F0;
+}
+.logRemark{
+	display: flex;
+	justify-content: flex-end;
+	margin-top: 40rpx;
+}
+.remark{
+	background: #3F6FFF;
+	border-radius: 14rpx;
+	color: #ffffff;
+	font-size: 24rpx;
+	width: 184rpx;
+	height: 66rpx;
+	text-align: center;
+	line-height: 66rpx;
+}
+
+.tag_4 {
+	display: flex;
+	align-items: center;
+}
+
+.tag_1 {
+	width: 40rpx;
+	height: 40rpx;
+	text-align: center;
+	line-height: 40rpx;
+	color: #ffffff;
+	font-size: 24rpx;
+	background: #F84343;
+	border-radius: 4rpx;
+}
+
+.tag_2 {
+	margin: 0 12rpx;
+}
+
+.tag_3 {
+	width: 40rpx;
+	height: 40rpx;
+	text-align: center;
+	line-height: 40rpx;
+	color: #ffffff;
+	font-size: 24rpx;
+	background: #3F6FFF;
+	border-radius: 4rpx;
+}
+.logRemark{
+	display: flex;
+	justify-content: flex-end;
+	margin-top: 40rpx;
+}
+.remark{
+	background: #3F6FFF;
+	border-radius: 14rpx;
+	color: #ffffff;
+	font-size: 24rpx;
+	width: 184rpx;
+	height: 66rpx;
+	text-align: center;
+	line-height: 66rpx;
+}

@@ -164,7 +164,7 @@
 			标签分类
 		</view>
 		<view class="tag" wx:if="{{!showTag}}">
-			<view wx:for="{{tagGroup}}" wx:key="index" class="tag1" wx:if="{{index<=4}}">
+			<view wx:for="{{tagGroup}}" wx:key="index" class="tag1" wx:if="{{index<=4}}" bindtap="tag" data-name="{{item.tagName}}" data-num="{{item.num}}" data-id="{{item.customerTagId}}">
 				{{item.tagName}}{{item.num}}
 			</view>
 			<view class="tag3" bindtap="unfold" wx:if="{{tagGroup.length>4}}">
@@ -175,7 +175,7 @@
 			</view>
 		</view>
 		<view class="tag" wx:if="{{showTag}}">
-			<view wx:for="{{tagGroup}}" wx:key="index" class="tag1" >
+			<view wx:for="{{tagGroup}}" wx:key="index" class="tag1"  bindtap="tag" data-name="{{item.tagName}}" data-num="{{item.num}}" data-id="{{item.customerTagId}}">
 				{{item.tagName}}{{item.num}}
 			</view>
 			<view class="tag3" bindtap="unfold">
