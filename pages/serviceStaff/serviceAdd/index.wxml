@@ -41,7 +41,7 @@
 					角色
 				</view>
 				<view class="basicsInp1_1">
-					<picker  bindchange="bindPickerChanges" mode="selector" mode:value="{{charIndex}}" range="{{charList}}" range-key="name">
+					<picker  bindchange="bindPickerChanges"  mode="selector" mode:value="{{charIndex}}" range="{{charList}}" range-key="name">
 						<view class="picker">
 						 <view class="pickerTitle2">
 							{{roleName==''?'请选择':roleName}}
@@ -75,10 +75,19 @@
 		<view class="basics_2">
 			 <view class="basics_2_1">
 				<view class="basicsTitle1">
-					从业年数
+					从业时间
 				</view>
 				<view class="basicsInp1">
-					<input type="text" placeholder="请输入" value="{{from.yearsEmployment}}" bindinput='bindInput' data-name="from.yearsEmployment"/>
+					<picker  mode="date" fields="year" value="{{from.practiceTime}}"  bindchange="bindDateChange">
+						<view class="picker">
+						 <view class="pickerTitle2">
+							{{from.practiceTime==''?'请选择':from.practiceTime}}
+						 </view>
+						 <image
+						 src="http://cdn.xiaodingdang1.com/2024/09/04/02355be628434f89a391294d986a8e98.png" style="width: 22rpx;height: 18rpx;">
+						</image>
+						</view>
+						</picker>
 				</view>
 			 </view>
 			 <view class="basics_2_1">
@@ -95,6 +104,7 @@
 				<view class="basicsTitle2">
 					<view class="basicsTitle2_1">标签</view>
 					<view class="basicsTitle2_2">宝妈小叮当客户端服务人员标签</view>
+					<view class="basicsTitle2_2" style="color: red;">例如:十年经验、科学护理</view>
 				</view>
 				<view class="tagAbbs">
 					<view wx:for="{{tagList}}" wx:key="index" class="tag">
@@ -120,7 +130,7 @@
 				<view class="basicsTitle2_3">
 					个人简介
 				</view>
-				<textarea value="{{from.staffDesc}}" bindinput='bindInput' data-name="from.staffDesc" placeholder="请输入个人简介信息" class="textarea"/>
+				<textarea value="{{from.description}}" bindinput='bindInput' data-name="from.description" placeholder="请输入个人简介信息" class="textarea"/>
 			</view>
 			<view style="height: 1rpx;"></view>
 		</view>

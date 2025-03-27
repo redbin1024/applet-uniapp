@@ -76,7 +76,7 @@
 	color: #333333;
 	font-size: 30rpx;
 	font-weight: bold;
-	width: 75%;
+	width: 50%;
 	height: 50rpx;
 	line-height: 50rpx;
 }
@@ -88,8 +88,12 @@
 	height: 50rpx;
 	line-height: 50rpx;
 }
+.basicsInp1{
+	width: 50%;
+}
 .basicsInp1 input{
 	height: 50rpx;
+	width: 100%;
 }
 
 .fgx{
@@ -134,7 +138,7 @@
 .picker{
 	display: flex;
 	align-items: center;
-	width: 100%;
+	width: 90%;
 	justify-content: space-between;
 }
 .basicsInp1_1{

@@ -49,16 +49,28 @@ Page({
     selectedIndex: '', // 默认选中第一个对象
     chargeList:[],
     charIndex:'',
-    charList:[],
+    charList:[
+      {
+        name:'护理',
+        code:'NURSE'
+      },
+      {
+        name:'产康',
+        code:'POSTPARTUM'
+      },
+      {
+        name:'厨师',
+        code:'CHEF'
+      }
+    ],
     from:{
       name:'',
       phone:'',
       roleCode:'',
       staffPost:'',
-      staffDesc:'',
-      yearsEmployment:'',
+      description:'',
+      practiceTime:'',
       serviceNum:'',
-      staffDesc:'',
       tag:[],
       photos:''
     },
@@ -71,7 +83,7 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-   this.getroleList()
+  //  this.getroleList()
    if(options.id){
     this.getcurrentDetail(options.id)
     this.setData({
@@ -199,7 +211,7 @@ Page({
     })
     return
    }
-   if(from.yearsEmployment==''){
+   if(from.practiceTime==''){
     wx.showToast({
       title: '请填写从业年限',
       icon: 'none',
@@ -219,8 +231,10 @@ Page({
   },
   getadd(){//新增员工
     let left=this
+    let practiceTime=left.data.from.practiceTime+'-01-01'
     left.setData({
-      'from.tag':left.data.tagList
+      'from.tag':left.data.tagList,
+      'from.practiceTime':practiceTime
     })
     axios.post(left.data.ifid?api.employeeUpdate:api.employeeCreate,this.data.from).then(res => {
       if(res.data.code==200){
@@ -275,13 +289,14 @@ Page({
               'from.phone':data.phone,
               'from.roleCode':data.roleCode,
               roleName:data.roleName,
-              'from.yearsEmployment':data.yearsEmployment,
+              'from.practiceTime':data.practiceTime.substring(0,4),
               'from.serviceNum':data.serviceNum,
               'from.tag':data.tag?[]:data.tag,
-              'from.staffDesc':data.staffDesc,
+              'from.description':data.description,
               'from.employeeId':data.employeeId,
-              tagList:data.tag?[]:data.tag,
-              'from.photos':data.photos
+              tagList:data.tag.length>0?data.tag:[],
+              'from.photos':data.photos,
+              'from.staffPost':data.staffPost
             })
           }else{
             wx.showToast({
@@ -380,6 +395,11 @@ del(e){
   tagList.splice(index,1)
   this.setData({
     tagList:tagList
+  })
+},
+bindDateChange(e){
+  this.setData({
+    'from.practiceTime':e.detail.value
   })
 }
 })
