@@ -1,4 +1,6 @@
 {
-  "usingComponents": {},
+  "usingComponents": {
+    "empty":"/components/empty/empty"
+  },
   "navigationBarTitleText": "宝宝护理"
 }

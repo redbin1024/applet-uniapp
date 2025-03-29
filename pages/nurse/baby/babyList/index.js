@@ -12,7 +12,8 @@ Page({
     list:[],
     customerId:'',
     babyType:'',
-    sourceType:''
+    sourceType:'',
+    listShow:false
   },
 
   /**
@@ -195,7 +196,8 @@ Page({
       .then((res) => {
         if (res.data.code == 200) {
           left.setData({
-                  list:res.data.data
+                  list:res.data.data,
+                  listShow:res.data.data.length>0?false:true
                 })
           // let data=res.data.rows
           // let types =data.length == 10 ? 1 : 2;

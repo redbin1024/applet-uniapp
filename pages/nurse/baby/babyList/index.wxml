@@ -1,5 +1,6 @@
 <view class="main">
-	<view class="list" wx:for="{{list}}" wx:key="index">
+	<empty wx:if="{{listShow}}"></empty>
+	<view class="list" wx:for="{{list}}" wx:key="index" wx:if="{{!listShow}}">
 		<view class="title"> 
 			<view class="title_1">
        <image src="http://cdn.xiaodingdang1.com/2025/03/11/86325466daeb471188ed18bf55fb2027.png" mode="" style="width: 24rpx;height: 24rpx;"/>

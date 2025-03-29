@@ -1,0 +1,20 @@
+.empty {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+}
+
+.empty image {
+	height: 456rpx;
+	width: 426rpx;
+}
+
+.text {
+	font-weight: 500;
+	font-size: 32rpx;
+	color: #AFAFAF;
+	text-align: center;
+	position: relative;
+	bottom: 200rpx;
+}
