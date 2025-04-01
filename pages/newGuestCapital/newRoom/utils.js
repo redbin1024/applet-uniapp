@@ -103,7 +103,6 @@ var getInitPageList = function (currentIndex, size, currentPage, total) {
 // 计算指定索引对应的时间
 var calculateDateForIndex = function (knownIndex, knownDateStr, targetIndex) {
   const currentDate = new Date(knownDateStr + '-01');
-
   if (isNaN(currentDate)) {
     throw new Error("当前时间格式错误，应为 yyyy-MM");
   }

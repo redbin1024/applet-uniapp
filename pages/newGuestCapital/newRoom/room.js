@@ -78,7 +78,6 @@ Page({
     var y = currentDate.getFullYear()
     var m = (currentDate.getMonth() + 1).toString().padStart(2, '0');
     let lastMonth = y + '-' + m
-    console.log(lastMonth);
     let lastMonths = this.gethqDate()
 
     let total = Utils.TOTAL;
@@ -620,7 +619,6 @@ Page({
       currentIndex: currentIndex,
       currentPage: currentPage,
     })
-
     let { pageSize, total } = that.data
     // 不确定我们需要请求几个列表，可能是1个，也可能是2个
     // 比如一页10条，我们上次答题答到了第10题，正好在这个临界点上，我们还需要第11道题的数据
@@ -697,12 +695,11 @@ Page({
 
     const selectedYear = parseInt(year, 10);
     const selectedMonth = parseInt(month, 10);
-
     this.setData({
       currentYear: selectedYear,
-      currentMonth: selectedMonth,
+      currentMonth: selectedMonth -1,
       selectedYearMonth: selectedDate,
-      knownDateStr: `${selectedYear}-${selectedMonth.toString().padStart(2, '0')}`
+      knownDateStr: `${selectedYear}-${selectedMonth.toString().padStart(2, '0')}`,
     }, () => {
       this.reset();
     });
@@ -711,7 +708,6 @@ Page({
     let that = this;
     let newMonth = that.data.currentMonth + direction;
     let newYear = that.data.currentYear;
-
     if (newMonth > 11) {
       newYear += 1;
       newMonth = 0;
@@ -744,9 +740,8 @@ Page({
     if (that.data.currentIndex + 1 > that.data.total - 1) {
       return
     }
-
     that.setData({
-      current: that.data.currentIndex + 1
+      current: that.data.currentIndex + 1,
     })
   },
   reset(index = Utils.KNOWN_INDEX) {
