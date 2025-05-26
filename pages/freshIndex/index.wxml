@@ -7,10 +7,16 @@
 			<image src="http://cdn.xiaodingdang1.com/2024/09/23/e1ad5bb682cd4b2bbfc9c9a6ddb6af3c.png" mode="" style="width: 120rpx;height: 120rpx;"/>
 			</view>
 			<view>
-				<view class="install" bindtap="install">
-					<!-- <image src="http://cdn.xiaodingdang1.com/2024/12/19/4c18e5ec07244b7a9e291727e41f97fe.png" mode="" style="width: 64rpx;height: 64rpx;"/> -->
-					设置
+				<view class="complaint1">
+					<view class="complaint" bindtap="complaint" wx:if="{{codeType!=3}}">
+						投诉提醒
 					</view>
+					<view class="install" bindtap="install">
+						<!-- <image src="http://cdn.xiaodingdang1.com/2024/12/19/4c18e5ec07244b7a9e291727e41f97fe.png" mode="" style="width: 64rpx;height: 64rpx;"/> -->
+						设置
+						</view>
+				</view>
+		
 					<view class="install1" bindtap="quit">
 						<image src="http://cdn.xiaodingdang1.com/2024/12/19/4c18e5ec07244b7a9e291727e41f97fe.png" mode="" style="width: 64rpx;height: 64rpx;"/>
 						</view>

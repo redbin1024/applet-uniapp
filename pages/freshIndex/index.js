@@ -18,7 +18,8 @@ Page({
     name:'',
     momName:"",
     startDate:'',
-    endDate:''
+    endDate:'',
+    codeType:''
   },
 
   /**
@@ -49,9 +50,13 @@ Page({
 		// 		url: '/pages/newLogin/login/login',
 		// 	})
     // }
+    let roleCode=wx.getStorageSync('roleCode')
+    let codeType=roleCode=='ADMIN'||roleCode=='APP_SUPER_ADMIN'||roleCode=='BOSS'?1:roleCode=='SALES'||roleCode=='SALES_MANAGER'?2:3
     this.setData({
-      roleCode:wx.getStorageSync('roleCode')
+      roleCode:roleCode,
+      codeType:codeType
      })
+
     this.getNurseList()
   },
 
@@ -88,6 +93,11 @@ Page({
    */
   onShareAppMessage() {
 
+  },
+  complaint(){
+    wx.navigateTo({
+      url: '/pages/complaint/complaintList/complaint?ifType='+this.data.codeType,
+    })
   },
   login(){
 		wx.redirectTo({

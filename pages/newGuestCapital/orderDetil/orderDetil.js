@@ -223,10 +223,13 @@ Page({
   },
   getSuitesList() {
     let left=this
+    let data={
+    }
+    if(this.data.suitesId){
+      data.suitesId=this.data.suitesId
+    }
     axios
-      .get(api.suitesList, {
-        suitesId:this.data.suitesId,
-      })
+      .get(api.suitesList, data)
       .then((res) => {
         if (res.data.code == 200) {
           let data = res.data.data;
@@ -261,14 +264,22 @@ Page({
         let index=data.findIndex(
           (item) => item.packageId == left.data.mealId
         )
-        this.setData({
-          packageIndex: data.findIndex(
-            (item) => item.packageId == left.data.mealId
-          ),
-          pageList: data,
-          packageName:data[index].packageName,
-          packagePrice:data[index].packagePrice,
-        });
+        console.log(index);
+        if(index==-1){
+          this.setData({
+            pageList: data,
+          });
+        }else{
+          this.setData({
+            packageIndex: data.findIndex(
+              (item) => item.packageId == left.data.mealId
+            ),
+            pageList: data,
+            packageName:data[index].packageName,
+            packagePrice:data[index].packagePrice,
+          });
+        }
+      
       }
     });
   },

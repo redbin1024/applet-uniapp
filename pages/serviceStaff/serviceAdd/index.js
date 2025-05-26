@@ -289,7 +289,7 @@ Page({
               'from.phone':data.phone,
               'from.roleCode':data.roleCode,
               roleName:data.roleName,
-              'from.practiceTime':data.practiceTime.substring(0,4),
+              'from.practiceTime':data.practiceTime?data.practiceTime.substring(0,4):'',
               'from.serviceNum':data.serviceNum,
               'from.tag':data.tag?[]:data.tag,
               'from.description':data.description,

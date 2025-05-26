@@ -19,9 +19,8 @@ Page({
    */
   onLoad(options) {
     this.setData({
-      ifType:options.type
+      ifType:options.ifType
     })
-  
   },
 
   /**

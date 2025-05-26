@@ -222,7 +222,7 @@ module.exports = {
     //套餐管理
     mpList: baseUrl + "mp/package/mpList", //查询房型列表
     packageSave: baseUrl + "mp/package/save", //新增修改套餐
-    packageRemove: baseUrl + "/mp/package/remove", //删除套餐 
+    packageRemove: baseUrl + "mp/package/remove", //删除套餐 
 
     //渠道分析
     customerStatsLead: baseUrl + "mp/customer_stats/lead", //客户线索统计 

@@ -77,7 +77,7 @@ Page({
     let data={
       complaintId:complaintId
     }
-    axios.get(api.complaintDetail,data).then(res => {
+    axios.get(api.comptaskNodelaintDetail,data).then(res => {
       if(res.data.code==200){
             left.setData({
               complaintDetail:res.data.data

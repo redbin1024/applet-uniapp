@@ -171,7 +171,7 @@ font-weight: bold;
 .install1{
 	border-radius: 50rpx;
 	font-size: 28rpx;
-	text-align: center;
+	text-align: right;
 	line-height: 60rpx;
 	margin-top: 10rpx;
 }
@@ -346,6 +346,19 @@ font-weight: bold;
 	@keyframes rotateAndReset {
 		0% { transform: rotate(45deg); }
 		100% { transform: rotate(0deg); }
+	}
+	.complaint1{
+		display: flex;
+	}
+	.complaint{
+		height: 60rpx;
+		line-height: 60rpx;
+		padding: 0rpx 28rpx;
+		border-radius: 50rpx;
+		background: #fff;
+		color: #1D2435;
+		font-size: 28rpx;
+		margin-right: 20rpx;
 	}
 
 	

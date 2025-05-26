@@ -5,6 +5,10 @@
 		</view>
 		<view class="fgx"></view>
 		<view class="listComent">
+			<text class="listComent1">入住房间：</text>
+			<text class="listComent2">{{item.roomNumber?item.roomNumber:'--'}}</text>
+		</view>
+		<view class="listComent">
 			<text class="listComent1">投诉理由：</text>
 			<text class="listComent2">{{item.content}}</text>
 		</view>
