@@ -202,9 +202,9 @@
 	background: #F84343;
 	border-radius: 4rpx;
 }
-swiper {
+/* swiper {
 	height: 100vh;
-}
+} */
 
 .rooms {
 	display: flex;

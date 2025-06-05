@@ -4880,6 +4880,41 @@
           "query": "name=%E6%83%B3%E8%AF%B7%E6%9C%88%E5%AB%82&num=17&id=1849027853673304065",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newGuestCapital/newRoom/room",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "sub-pages/demos/employeeAnalysis/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "sub-pages/demos/channelAnalys/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "sub-pages/demos/dataAnalysis/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "sub-pages/demos/dataAnalysis/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }

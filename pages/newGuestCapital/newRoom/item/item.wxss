@@ -3,7 +3,6 @@
   flex-wrap: wrap;
   padding: 0 30rpx;
 }
-
 .room {
   margin-top: 20rpx;
 }

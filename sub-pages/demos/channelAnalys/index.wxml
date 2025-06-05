@@ -247,11 +247,11 @@
 							渠道对比
 						</view>
 						<view class="threadTab">
-				<!-- <view class="functionTab">
+				<view class="functionTab">
 					<view wx:for="{{tabs}}" wx:key="index" bindtap="tabs" data-index="{{index}}" class="{{tabsIndex==index?'functionTab_1':'functionTab_2'}}">
 						{{item}}
 					</view>
-				</view> -->
+				</view>
 							<view class="problemtitle1">
 								<view wx:for="{{timeTabList}}" wx:key="index" class="{{timeTabIndex==index?'timeTabActive':'problemtitle2'}}" bindtap="timeTab" data-index="{{index}}" data-month="{{item.month}}">
 									{{item.name}}
@@ -303,7 +303,7 @@
 							查询
 						</view>
 					</view>
-					<view class="table">
+					<view class="table" wx:if="{{tabsIndex==0}}">
 						<view class="table-row">
 							<view class="table-cell" id="table-cell">渠道</view>
 							<view class="table-cell" id="table-cell">客资人数</view>
@@ -323,7 +323,7 @@
 							<view class="table-cell">{{item.orderRate}}</view>
 						</view>
 					</view>
-					<view >
+					<view wx:if="{{tabsIndex==1}}">
 						<view class="container">
 							<ec-canvas id="mychart-dom-bars7"  canvas-id="mychart-bar" ec="{{ ec7 }}"></ec-canvas>
 						</view>

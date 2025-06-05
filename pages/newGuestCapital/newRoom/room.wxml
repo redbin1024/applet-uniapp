@@ -242,7 +242,7 @@
 				</view>
 			</view>
 			<view class="containers" wx:if="{{list.length>0}}">
-				<swiper-limited-load id="swiper" generic:item-view="item-view" swiperHeight="{{swiperHeight}}"
+				<swiper-limited-load  id="swiper" generic:item-view="item-view" swiperHeight="{{swiperHeight-250}}"
 					swiperDuration="{{swiperDuration}}" list="{{list}}" current="{{current}}" total="{{total}}"
 					bindchange="swiperChange">
 				</swiper-limited-load>

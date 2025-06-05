@@ -42,7 +42,7 @@ Page({
     completeds:[],
     tabIndex: 0,
     tabs:['表格','统计图'],
-    tabsIndex:1,
+    tabsIndex:0,
     ss:90,
     customerStatsIncome:[],
     ec3: {
@@ -99,11 +99,9 @@ Page({
    */
   onLoad(options) {
     // this.getCustomerSourceList()//线索来源tab
-    this.echartsComponnets5 = this.selectComponent('#mychart-dom-bars6');
     this.echartsComponnets1 = this.selectComponent('#mychart-dom-bars2');
     this.echartsComponnets2 = this.selectComponent('#mychart-dom-bars3');
-    this.echartsComponnets3 = this.selectComponent('#mychart-dom-bars4');
-    this.echartsComponnets7 = this.selectComponent('#mychart-dom-bars7');
+    // this.echartsComponnets3 = this.selectComponent('#mychart-dom-bars4');
     this.getDateSixMonthsBefore()
     this.getcustomerStatsIncome()
     this.getcustomerStatsLead()//线索数据
@@ -541,6 +539,9 @@ getOptions() {
     })
     if(index==1){
       this.getSourceDar()
+      this.echartsComponnets7 = this.selectComponent('#mychart-dom-bars7');
+      this.getStoreDay()
+      this.echartsComponnets5 = this.selectComponent('#mychart-dom-bars6');
     }
   },
   getStoreDay(){//每日客户统计
@@ -587,7 +588,9 @@ getOptions() {
               arriveds:arriveds,
               completeds:completeds
             })
+            if (left.data.tabsIndex==1) {
             left.initCharts()
+            }
           }else{
             wx.showToast({
               title:  res.data.msg,
@@ -839,7 +842,7 @@ getCustomerStatsInterest(){//意向度统计
           left.setData({
             customerStatsInterest:data
           })
-          left.initCharts3()
+          // left.initCharts3()
       }
         }else{
           wx.showToast({
@@ -900,8 +903,10 @@ getSourceDar(){//每个渠道的客户统计
             arrived:arrived,
             completed:completed
           })
+          if (left.data.tabsIndex==1) {
           left.initCharts2()
           left.initCharts()
+          }
         }else{
           wx.showToast({
             title:  res.data.msg,
