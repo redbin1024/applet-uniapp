@@ -100,7 +100,7 @@ Page({
     this.getCustomerSourceList()//线索来源tab
     this.echartsComponnets1 = this.selectComponent('#mychart-dom-bars2');
     this.echartsComponnets2 = this.selectComponent('#mychart-dom-bars3');
-    this.echartsComponnets3 = this.selectComponent('#mychart-dom-bars4');
+    // this.echartsComponnets3 = this.selectComponent('#mychart-dom-bars4');
 
 
   },
@@ -170,7 +170,7 @@ Page({
     })
   },
              //初始化echarts图表
-initCharts3() {
+initCharts3() { 
   //如果是二次赋值，就需要先清空，避免bug
   if(this.chart){
     chart.clear(); 
@@ -836,7 +836,7 @@ getCustomerStatsInterest(){//意向度统计
           left.setData({
             customerStatsInterest:data
           })
-          left.initCharts3()
+          // left.initCharts3()
       }
         }else{
           wx.showToast({

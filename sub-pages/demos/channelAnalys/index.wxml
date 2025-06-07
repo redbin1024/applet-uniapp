@@ -187,7 +187,7 @@
 		</view>
 	</view>
 		<!--意向占比-->
-		<view class="threadData">
+		<!-- <view class="threadData">
 			<view class="threadData_1">
 				<view class="threadData_2">
 					意向占比
@@ -222,7 +222,7 @@
 					 </view>
 				</view>
 			</view>
-			</view>
+			</view> -->
 				<!--套餐统计-->
 		<view class="threadData">
 			<view class="threadData_2">

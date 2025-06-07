@@ -125,7 +125,9 @@
 					enhanced="true"
 					show-scrollbar="false" 
           fast-deceleration="true"
-          using-sticky="true">
+					using-sticky="true"
+					scroll-left="230"
+					>
           <view>
 					<view class="grid-container" style="width: {{totalWidth + 200}}rpx">
             <view class="fixed-header">房型</view>
