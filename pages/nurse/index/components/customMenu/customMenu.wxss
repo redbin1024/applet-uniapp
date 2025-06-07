@@ -159,19 +159,19 @@
 .menu-item {
   position: absolute;
   left: 0;
-  transform-origin: 50vw 182rpx;
+  transform-origin: 50vw 176rpx;
   width: 120rpx;
   height: 120rpx;
   z-index: 101;
   /* 移除CSS初始状态，让动画完全控制 */
   transition: 0.5s;
   transition-delay: calc(0.1s * var(--i));
-  transform: rotate(0deg) translateX(50vw) translateY(224px);
+  transform: rotate(0deg) translateX(50vw) translateY(415rpx);
 }
 
 .show {
   /* 移除CSS初始状态，让动画完全控制 */
-  transform: translateX(0) translateY(120px)
+  transform: translateX(0) translateY(240rpx)
     rotate(calc(var(--i) * 25deg + 10deg)) !important;
 }
 
@@ -181,7 +181,7 @@
 
 .mama-show {
   /* 移除CSS初始状态，让动画完全控制 */
-  transform: translateX(0) translateY(120px)
+  transform: translateX(0) translateY(240rpx)
     rotate(calc(var(--i) * 25deg + 45deg)) !important;
 }
 
