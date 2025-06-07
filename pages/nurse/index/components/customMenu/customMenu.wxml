@@ -1,0 +1,55 @@
+<view class="circle-menu-container" wx:if="{{ show }}">
+    <view class="center-control-container">
+        <view class="center-control">
+            {{ customerInfo.customerName }}
+
+            <view class="center-half left-half {{ activeTab === 'mama' ? 'half-active' : '' }}" bindtap="switchTab"
+                data-tab="mama">
+                <image wx:if="{{ activeTab === 'mama' }}" class="half-bg" src="/images/menus/menu_item_active.png"
+                    mode="aspectFit"></image>
+                <image wx:else class="half-bg" src="/images/menus/menu_item.png" mode="aspectFit"></image>
+                <view class="half-content">
+                    <image wx:if="{{ activeTab === 'mama' }}" class="half-icon" src="/images/menus/mom_active.png"
+                        mode="aspectFit"></image>
+                    <image wx:else class="half-icon" src="/images/menus/mom.png" mode="aspectFit"></image>
+                    <text class="half-text">宝妈</text>
+                </view>
+            </view>
+            <view class="center-half right-half {{  activeTab === 'baby' ? 'half-active' : ''  }}" bindtap="switchTab"
+                data-tab="baby">
+                <image wx:if="{{ activeTab === 'baby' }}" class="half-bg" src="/images/menus/menu_item_active.png"
+                    mode="aspectFit"></image>
+                <image wx:else class="half-bg" src="/images/menus/menu_item.png" mode="aspectFit"></image>
+                <view class="half-content">
+                    <image wx:if="{{ activeTab === 'baby' }}" class="half-icon" src="/images/menus/baby_active.png"
+                        mode="aspectFit"></image>
+                    <image wx:else class="half-icon" src="/images/menus/baby.png" mode="aspectFit"></image>
+                    <text class="half-text">宝宝</text>
+                </view>
+            </view>
+        </view>
+
+        <image class="outer-ring" src="/images/menus/outer_ring.png" mode="aspectFit"></image>
+        <block wx:if="{{ activeTab === 'mama' }}">
+            <view wx:for="{{ mamaMenuItems }}" wx:key="id" wx:for-index="index"
+                class="menu-item {{ playAnimation[0] ? 'show' : '' }}" style="--i: {{ index }};">
+                <view class="menu-item-container {{ item.bgClass }}" style="--i: {{ index }};" bindtap="handleItemClick" data-id="{{ item.id }}">
+                    <image class="menu-item-icon {{ item.iconClass }}" src="{{ item.icon }}" mode="aspectFit"></image>
+                    <text class="menu-item-text">{{ item.text }}</text>
+                </view>
+            </view>
+        </block>
+
+        <block wx:if="{{ activeTab === 'baby' }}">
+            <view wx:for="{{ babyMenuItems }}" wx:key="id" wx:for-index="index"
+                class="menu-item {{ playAnimation[1] ? 'mama-show' : '' }}" style="--i: {{  index }};">
+                <view class="menu-item-container {{ item.bgClass }}" style="--i: {{ index }};" bindtap="handleItemClick" data-id="{{ item.id }}">
+                    <image class="menu-item-icon {{ item.iconClass }}" src="{{ item.icon }}" mode="aspectFit"></image>
+                    <text class="menu-item-text">{{ item.text }}</text>
+                </view>
+            </view>
+        </block>
+    </view>
+
+    <view class="menu-mask" bindtap="toggleShow"></view>
+</view>

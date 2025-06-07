@@ -12,7 +12,10 @@ Page({
     tabIndex:0,
     name:'',
     momName:"",
-    endDate:''
+    endDate:'',
+    // 新增customMenu相关状态
+    showCustomMenu: false,
+    selectedCustomer: {}
   },
 
   /**
@@ -133,7 +136,14 @@ Page({
       showBtn:!this.data.showBtn,
       customerId:customerId,
       name:name,
-      endDate:endDate
+      endDate:endDate,
+      // 显示customMenu并传递客户信息
+      showCustomMenu: true,
+      selectedCustomer: {
+        customerId: customerId,
+        customerName: name,
+        endDate: endDate
+      }
     })
   },
   showFalse(){
@@ -155,5 +165,12 @@ Page({
     wx.navigateBack({
       delta: 1  // 返回的页面数，如果 delta 大于现有页面数，则返回到首页。
     });
+  },
+  // 隐藏customMenu
+  hideCustomMenu(){
+    this.setData({
+      showCustomMenu: false,
+      selectedCustomer: {}
+    })
   }
 })
