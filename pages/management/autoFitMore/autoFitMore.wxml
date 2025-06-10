@@ -28,7 +28,7 @@
       <text class="sitem">{{item.ipLocation?item.ipLocation:'--'}}</text><text class="phone1">{{item.tel?item.tel:'--'}}</text>
     </view>
     <view class="list3_1">
-      <text class="sitem">{{ifType==2?'最近访问：':'访问次数：'}}</text><text class="phone" wx:if="{{ifType==2}}">{{item.viewTimeStr}}</text><text class="phone" wx:if="{{ifType==3}}">{{item.viewNum}}</text>
+      <text class="sitem">{{ifType==2?'最近访问：':'访问次数：'}}</text><text class="phone" wx:if="{{ifType==2}}">{{item.lastLoginTime}}</text><text class="phone" wx:if="{{ifType==3}}">{{item.viewNum}}</text>
     </view>
   </view>
   </view>

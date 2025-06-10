@@ -19,7 +19,9 @@ Page({
     momName:"",
     startDate:'',
     endDate:'',
-    codeType:''
+    codeType:'',
+    showCustomMenu: false,
+    selectedCustomer: {}
   },
 
   /**
@@ -337,7 +339,13 @@ Page({
               customerId:customerId,
               name:name,
               endDate:endDate,
-              startDate:startDate
+              startDate:startDate,
+              showCustomMenu: true,
+              selectedCustomer: {
+                customerId: customerId,
+                customerName: name,
+                endDate: endDate
+              }
             })
           },
           showFalse(){
@@ -354,5 +362,12 @@ Page({
             this.setData({
               tabIndex:0
             })
-          }
+          },
+            // 隐藏customMenu
+  hideCustomMenu(){
+    this.setData({
+      showCustomMenu: false,
+      selectedCustomer: {}
+    })
+  }
 })

@@ -278,6 +278,11 @@ trajectoryTop(){//客户轨迹分析-头部信息
           name:res.data.data.FWPLCS[4].title+res.data.data.FWPLCS[4].number+'次',
           itemStyle: {color: '#F56A75'}
         },
+        {
+          value:res.data.data.FWPLCS[6].number,
+          name:res.data.data.FWPLCS[6].title+res.data.data.FWPLCS[6].number+'次',
+          itemStyle: {color: '#D93FFF'}
+        },
       ]
   
     let data1=[
@@ -305,6 +310,11 @@ trajectoryTop(){//客户轨迹分析-头部信息
         value:res.data.data.FWPLSJ[4].duration,
         name:res.data.data.FWPLSJ[4].title+res.data.data.FWPLSJ[3].duration+'分钟',
         itemStyle: {color: '#F56A75'}
+      },
+      {
+        value:res.data.data.FWPLSJ[6].duration,
+        name:res.data.data.FWPLSJ[6].title+res.data.data.FWPLSJ[6].duration+'分钟',
+        itemStyle: {color: '#D93FFF'}
       },
     ]
     let ZHFWDTDynamics=res.data.data.ZHFWDTDynamics

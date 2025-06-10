@@ -81,7 +81,7 @@
 				入住日期
 			</view>
 			<view class="list_2">
-				--
+			{{babyInfoList.startTime?babyInfoList.startTime:'--'}}
 			</view>
 		</view>
 	</view>

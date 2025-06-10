@@ -201,7 +201,7 @@
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
-				工体
+				宫体
 			</view>
 			<view class="list_2">
 				{{detailsList.uterineCondition?detailsList.uterineCondition:'--'}}

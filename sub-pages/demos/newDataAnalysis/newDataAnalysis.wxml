@@ -147,6 +147,45 @@
 				<view class="fgx">
 				</view>
 				<view class="contrent1Detile_2">
+					服务笔记
+				</view>
+			</view>
+			<view class="contrent2Detile" >
+				<view class="black">
+				</view>
+				<view>
+					<view class="analyseTitle">
+						访问次数
+					</view>
+					<view class="analyse1" wx:for="{{trajectoryTop.BJNumber}}" wx:key="index">
+						<view class="analyse1_1">
+							{{item.title}}
+						</view>
+						<view class="analyse1_2">
+							{{item.number}}次
+						</view>
+					</view>
+				</view>
+				<view>
+					<view class="analyseTitle">
+						访问时长
+					</view>
+					<view class="analyse1" wx:for="{{trajectoryTop.BJTime}}" wx:key="index">
+						<view class="analyse1_1">
+							{{item.title}}
+						</view>
+						<view class="analyse1_2">
+							{{item.durationStr}}
+						</view>
+					</view>
+				</view>
+			</view>
+		</view>
+		<view class="contrent1Detile">
+			<view class="contrent1Detile_1">
+				<view class="fgx">
+				</view>
+				<view class="contrent1Detile_2">
 					社区分析
 				</view>
 			</view>
