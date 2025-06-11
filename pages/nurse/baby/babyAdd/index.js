@@ -475,9 +475,14 @@ getDetailByCustomerId(customerId){
   }
   axios.get(api.getDetailByCustomerId,data).then(res => {
       if(res.data.code==200){
-        left.setData({
-          nameList:res.data.data,
-        })
+        if (res.data.data.length>0) {
+          left.setData({
+            nameList:res.data.data,
+            babyName:res.data.data[0].babyName,
+            'from.babyId':res.data.data[0].babyId,
+          })
+        left.babyInfoDetail(res.data.data[0].babyId)
+        }
       }else{
         wx.showToast({
           title:  res.data.msg,

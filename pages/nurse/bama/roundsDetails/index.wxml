@@ -81,7 +81,7 @@
 		<view class="fgx"></view>
 		<view class="list">
 			<view class="list_1">
-				饮食情况
+				宫体
 			</view>
 			<view class="list_2">
 				{{detailsList.dietCondition?detailsList.dietCondition:'--'}}

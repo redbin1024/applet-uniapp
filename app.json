@@ -1,14 +1,11 @@
 {
   "pages": [
     "pages/freshIndex/index",
-    "pages/newGuestCapital/index/index",
     "pages/internalRhyme/internalRhyme",
     "pages/newGuestCapital/indexs/indexs",
     "packageA/pages/index/index",
     "pages/index/index",
     "pages/logs/logs",
-    "packageA/pages/user/user",
-    "packageA/pages/evaluate/evaluate",
     "components/bottom/bottom",
     "packageA/pages/dynamic/dynamic",
     "pages/management/index/index",
@@ -16,17 +13,8 @@
     "pages/management/suiteDetails/suiteDetails",
     "pages/evaluate/evaluate",
     "pages/coupon/coupon",
-    "pages/introduction/introduction",
     "packageA/pages/login/login",
-    "pages/postpartum/postpartum",
-    "pages/postpartumDetails/postpartumDetails",
-    "pages/newMonthlyDiet/newMonthlyDiet",
-    "pages/newMonthlyDietDetails/newMonthlyDietDetails",
-    "pages/newClubhouseFacilities/newClubhouseFacilities",
-    "pages/newMobileMatron/newMobileMatron",
     "components/base/base",
-    "pages/newPackageDetails/newPackageDetails",
-    "pages/newMobileMatronList/newMobileMatronList",
     "components/newBottom/newBottom",
     "components/movableArea/movableArea",
     "pages/management/dataAnalysis/dataAnalysis",
@@ -140,7 +128,6 @@
     "pages/tagConfiguration/tagList/tagList",
     "pages/clientele/list/list",
     "pages/newGuestCapital/newRoom/room",
-    "pages/roomCS/cs",
     "pages/newGuestCapital/newOrderDetil/orderDetil",
     "pages/clientTab/tagList/tagList",
     "pages/clientList/list/list",
@@ -242,12 +229,6 @@
         "iconPath": "images/tabbar/Frame 722@3x (1).png",
         "text": "会所动态",
         "selectedIconPath": "images/tabbar/Frame 722@3x-1.png"
-      },
-      {
-        "pagePath": "packageA/pages/user/user",
-        "text": "我的",
-        "iconPath": "images/tabbar/Frame 722@3x (2).png",
-        "selectedIconPath": "images/tabbar/Frame 722@3x-2.png"
       }
     ]
   },

@@ -92,9 +92,7 @@ Page({
   },
   postpartumNext(e){
     let projectId=e.currentTarget.dataset.projectid
-    wx.navigateTo({
-      url: '/pages/postpartumDetails/postpartumDetails?projectId='+projectId,
-    })
+  
   },
   postpartumRecoveryPage(){//查询优惠套餐列表
     let left=this

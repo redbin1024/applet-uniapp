@@ -4929,6 +4929,132 @@
           "query": "userId=1856637465660538882&item={\"tenantId\":null,\"userId\":\"1856637465660538882\",\"username\":null,\"age\":null,\"unionid\":null,\"openid\":null,\"utype\":null,\"tel\":\"15111129199\",\"nickname\":\"李拓方\",\"sex\":null,\"avatar\":\"http://cdn.xiaodingdang1.com/2025/02/08/b9a5d510e9694b30b9f849748625d93e.jpeg\",\"city\":null,\"address\":null,\"lastLoginTime\":\"11-14 16:56:54\",\"lastLoginIp\":\"223.104.134.65\",\"ipLocation\":\"湖南省\",\"rolePermission\":null,\"dueDate\":null,\"birthDate\":null,\"suiteName\":\"\",\"roomNumber\":\"\",\"staffPost\":\"\",\"clubName\":\"澜悦湾月子会所\",\"hasBindPhone\":false,\"status\":null,\"appid\":null,\"followUpNum\":null,\"createTime\":null,\"customerName\":null,\"customerId\":null,\"source\":null,\"roles\":[],\"roomIds\":null,\"roleId\":null,\"viewTime\":null,\"viewTimeStr\":null,\"viewNum\":null,\"checkInTime\":null}",
           "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/roomCS/cs",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newGuestCapital/index/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newGuestCapital/indexs/indexs",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packageA/pages/evaluate/evaluate",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "packageA/pages/user/user",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/logs/logs",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/introduction/introduction",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/coupon/coupon",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/postpartum/postpartum",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/postpartumDetails/postpartumDetails",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/management/suiteDetails/suiteDetails",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newMonthlyDiet/newMonthlyDiet",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newMonthlyDietDetails/newMonthlyDietDetails",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newClubhouseFacilities/newClubhouseFacilities",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newMobileMatron/newMobileMatron",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newPackageDetails/newPackageDetails",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/newMobileMatronList/newMobileMatronList",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/management/dataAnalysis/dataAnalysis",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         }
       ]
     }
