@@ -10,6 +10,10 @@ Component({
       type: Object,
       value: {},
     },
+    portType: {
+      type: String,
+      value: '',
+    },
   },
 
   observers: {
@@ -118,6 +122,7 @@ Component({
     handleItemClick(e) {
       const id = e.currentTarget.dataset.id;
       const customerId = this.properties.customerInfo.customerId;
+      console.log(this.properties.portType);
 
       // 根据ID执行相应功能导航
       console.log('点击了菜单项:', id, '客户ID:', customerId);
@@ -129,8 +134,8 @@ Component({
         });
         return;
       }
-
-      // 根据菜单项ID进行导航
+      if (this.properties.portType==0) {
+         // 根据菜单项ID进行导航
       switch (parseInt(id)) {
         case 1: // 宝宝护理
         case 2: // 宝宝记录
@@ -160,6 +165,39 @@ Component({
         default:
           console.log('未知的菜单项ID:', id);
       }
+      }else if(this.properties.portType==1){
+         // 根据菜单项ID进行导航
+      switch (parseInt(id)) {
+        case 1: // 宝宝护理
+        case 2: // 宝宝记录
+        case 3: // 宝宝洗澡
+        case 4: // 宝宝用药
+        case 5: // 更换尿布
+        case 6: // 喂哺记录
+          wx.navigateTo({
+            url: `/pages/nurse/baby/babyList/index?customerId=${customerId}&babyType=${id}&sourceType=1`,
+          });
+          break;
+        case 7: // 宝妈护理
+          wx.navigateTo({
+            url: `/sub-pages/demos/dataLogging/index?customerId=${customerId}&sourceType=1`,
+          });
+          break;
+        case 8: // 宝妈记录
+          wx.navigateTo({
+            url: `/pages/nurse/bama/bamaList/index?customerId=${customerId}&babyType=8&sourceType=1`,
+          });
+          break;
+        case 9: // 数据记录
+          wx.navigateTo({
+            url: `/pages/nurse/bama/bamaRecord/index?customerId=${customerId}&babyType=9&sourceType=1`,
+          });
+          break;
+        default:
+          console.log('未知的菜单项ID:', id);
+      }
+      }
+     
 
       // 触发关闭事件通知父组件
       this.toggleShow();

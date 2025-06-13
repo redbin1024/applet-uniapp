@@ -173,12 +173,13 @@
 	<view>
 	
 	</view>
-	<!-- <custom-menu
+	<custom-menu
   show="{{showCustomMenu}}"
-  customer-info="{{selectedCustomer}}"
+	customer-info="{{selectedCustomer}}"
+	port-type="1"
   bind:close="hideCustomMenu">
-</custom-menu> -->
-	<view class="fan-menu" wx:if="{{showBtn}}" bindtap="showFalse">
+</custom-menu>
+	<!-- <view class="fan-menu" wx:if="{{showBtn}}" bindtap="showFalse">
 		<view class="fan-menu1" wx:if="{{tabIndex==0}}">
 			<view class="menu-item" id="item1" catchtap="babyList" data-type="1">
 				<image src="http://cdn.xiaodingdang1.com/2025/03/11/3be1b292f8c9460d9f6fbe7509338efc.png" mode="" style="width:124rpx;	height: 124rpx;"/>
@@ -230,5 +231,5 @@
 				{{endDate}}
 			</view>
 		</view>
-	</view>
+	</view> -->
 	</view>

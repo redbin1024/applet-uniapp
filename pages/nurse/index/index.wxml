@@ -47,7 +47,8 @@
 </view>
 <custom-menu
   show="{{showCustomMenu}}"
-  customer-info="{{selectedCustomer}}"
+	customer-info="{{selectedCustomer}}"
+	port-type="0"
   bind:close="hideCustomMenu">
 </custom-menu>
 

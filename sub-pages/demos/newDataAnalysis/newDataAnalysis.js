@@ -279,8 +279,8 @@ trajectoryTop(){//客户轨迹分析-头部信息
           itemStyle: {color: '#F56A75'}
         },
         {
-          value:res.data.data.FWPLCS[6].number,
-          name:res.data.data.FWPLCS[6].title+res.data.data.FWPLCS[6].number+'次',
+          value:res.data.data.FWPLCS[5].number,
+          name:res.data.data.FWPLCS[5].title+res.data.data.FWPLCS[5].number+'次',
           itemStyle: {color: '#D93FFF'}
         },
       ]
@@ -312,8 +312,8 @@ trajectoryTop(){//客户轨迹分析-头部信息
         itemStyle: {color: '#F56A75'}
       },
       {
-        value:res.data.data.FWPLSJ[6].duration,
-        name:res.data.data.FWPLSJ[6].title+res.data.data.FWPLSJ[6].duration+'分钟',
+        value:res.data.data.FWPLSJ[5].duration,
+        name:res.data.data.FWPLSJ[5].title+res.data.data.FWPLSJ[5].duration+'分钟',
         itemStyle: {color: '#D93FFF'}
       },
     ]

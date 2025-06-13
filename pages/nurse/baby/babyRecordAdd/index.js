@@ -133,6 +133,8 @@ Page({
         if(res.data.code==200){
           left.setData({
             nameList:res.data.data,
+            babyName:res.data.data[0].babyName,
+            'from.babyId':res.data.data[0].babyId,
           })
         }else{
           wx.showToast({
