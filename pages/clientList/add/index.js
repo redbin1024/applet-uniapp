@@ -8,9 +8,11 @@ Page({
   data: {
     tagsList:[],
     from:{
+      notes:'',
       idCard:'',
      name:'',
      tel:'',
+     wechat:'',
      source:'',
      isValid:'',
      isToStore:'',
@@ -270,14 +272,14 @@ confirm(){
   //确定
   let data=this.data.from
   console.log(data.tel);
-  if(data.tel==''){
-    wx.showToast({
-      title:  '请填写联系方式',
-      icon: 'none',
-      duration: 2000//持续的时间
-    })
-    return
-  }
+//   if(data.tel==''){
+//     wx.showToast({
+//       title:  '请填写联系方式',
+//       icon: 'none',
+//       duration: 2000//持续的时间
+//     })
+//     return
+//   }
   if(data.source==''){
     wx.showToast({
       title:  '请选择线索来源',

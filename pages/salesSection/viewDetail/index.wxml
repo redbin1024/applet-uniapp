@@ -219,6 +219,24 @@
 	</view>
 	<view class="fgx">
 	</view>
+	<view class="list">
+		<view class="list_1">
+			<view class="list_2">
+				备注
+			</view>
+		</view>
+		<view class="list_2">
+		</view>
+	</view>
+	<view class="list">
+		<view class="list_1">
+			<view class="list_2">
+				{{deatil.notes}}
+			</view>
+		</view>
+		<view class="list_2">
+		</view>
+	</view>
 	<view class="blank">
 	</view>
 	<view class="bottomBtn">

@@ -315,11 +315,7 @@ Page({
     });
     // break;
     // }
-    // console.log(id);
-    // 跳转详情页
-    // wx.navigateTo({
-    // 	url: '/pages/invitationMake/Alice/Alice?src=' + src,
-    // })
+
   },
   onJumpClue(e) {
     let id = e.currentTarget.dataset.id;

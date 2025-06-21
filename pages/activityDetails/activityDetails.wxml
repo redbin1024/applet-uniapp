@@ -1,6 +1,0 @@
-<view wx:for="{{clubActivities.photos}}" wx:key="index">
-	<image src="{{item}}" mode="widthFix" class="detailsImg"/>
-</view>
-<view wx:for="{{clubActivities.videos}}" wx:key="index">
-	<video src="{{item}}" mode="widthFix" class="detailsImg"></video>
-</view>

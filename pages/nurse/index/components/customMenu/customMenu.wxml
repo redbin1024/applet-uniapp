@@ -5,7 +5,7 @@
 
             <view class="center-half left-half {{ activeTab === 'mama' ? 'half-active' : '' }}" bindtap="switchTab"
                 data-tab="mama">
-                <image wx:if="{{ activeTab === 'mama' }}" class="half-bg" src="/images/menus/menu_item_active.png"
+                <image wx:if="{{ activeTab === 'mama' }}" class="half-bg" src="http://cdn.xiaodingdang1.com/2025/06/21/6523137f34a948bb89c2d80425aeacd8.png"
                     mode="aspectFit"></image>
                 <image wx:else class="half-bg" src="/images/menus/menu_item.png" mode="aspectFit"></image>
                 <view class="half-content">
@@ -17,19 +17,19 @@
             </view>
             <view class="center-half right-half {{  activeTab === 'baby' ? 'half-active' : ''  }}" bindtap="switchTab"
                 data-tab="baby">
-                <image wx:if="{{ activeTab === 'baby' }}" class="half-bg" src="/images/menus/menu_item_active.png"
+                <image wx:if="{{ activeTab === 'baby' }}" class="half-bg" src="http://cdn.xiaodingdang1.com/2025/06/21/6523137f34a948bb89c2d80425aeacd8.png"
                     mode="aspectFit"></image>
                 <image wx:else class="half-bg" src="/images/menus/menu_item.png" mode="aspectFit"></image>
                 <view class="half-content">
                     <image wx:if="{{ activeTab === 'baby' }}" class="half-icon" src="/images/menus/baby_active.png"
                         mode="aspectFit"></image>
-                    <image wx:else class="half-icon" src="/images/menus/baby.png" mode="aspectFit"></image>
+                    <image wx:else class="half-icon" src="http://cdn.xiaodingdang1.com/2025/06/21/021fc9d25c6045089214e03b0b0b1a95.png" mode="aspectFit"></image>
                     <text class="half-text">宝宝</text>
                 </view>
             </view>
         </view>
 
-        <image class="outer-ring" src="/images/menus/outer_ring.png" mode="aspectFit"></image>
+        <image class="outer-ring" src="http://cdn.xiaodingdang1.com/2025/06/21/826ee7760d174cb4b13e91a0d5d745c2.png" mode="aspectFit"></image>
         <block wx:if="{{ activeTab === 'mama' }}">
             <view wx:for="{{ babyMenuItems }}" wx:key="id" wx:for-index="index"
                 class="menu-item {{ playAnimation[0] ? 'mama-show' : '' }}" style="--i: {{ index }};">

@@ -1,5 +1,0 @@
-/* pages/activityDetails/activityDetails.wxss */
-.detailsImg{
-	width: 100%;
-	margin-bottom: 20rpx;
-}

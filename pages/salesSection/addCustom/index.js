@@ -77,7 +77,8 @@ Page({
     capsuleTop: "", //胶囊距离屏幕顶部的距离
     capsuleHeight: "", //胶囊高度
     navbarHeight: "", //导航栏高度
-    addTag:false
+    addTag:false,
+    notes:''
   },
 
   /**
@@ -235,6 +236,7 @@ Page({
       age: dataForm.age,
       idCard: dataForm.idCard,
       wechat: dataForm.wechat,
+      notes:dataForm.notes,
       customerOperateBO: {
         followUpLog: dataForm.followUpLog,
         customerTagId: this.data.activeLabel,
@@ -299,6 +301,7 @@ Page({
       age: "",
       idCard:"",
       wechat: "",
+      notes:''
     });
   },
   bindPickerDateChange: function (e) {

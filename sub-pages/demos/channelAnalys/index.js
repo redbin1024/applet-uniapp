@@ -239,11 +239,19 @@ initCharts1() {
           },
           getOptions2(){
             var option = {
-              xAxis: {
-                type: 'category',
-                boundaryGap: false,
-                data:this.data.sourceList
-              },
+				xAxis: [
+					{
+					  type: 'category',
+					  data: this.data.sourceList,
+					  axisPointer: {
+						type: 'shadow'
+					  },
+					  axisLabel: {
+						interval:0,//这个参数：0代表下面的所有文本都显示，1就是隔一个显示。。。
+						rotate:-15//数字可以根据自己需要的来写，负数是指往右倾斜，正数就是往左倾斜
+					},
+					}
+				  ],
               yAxis: [
                 {
                   type: 'value',

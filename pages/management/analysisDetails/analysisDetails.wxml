@@ -32,7 +32,7 @@
       <text class="sitem">{{item.ipLocation?item.ipLocation:'--'}}</text><text class="phone1">{{item.tel?item.tel:'--'}}</text>
     </view>
     <view class="list3_1">
-      <text class="sitem">最近访问:</text><text class="phone">{{item.lastLoginTime?item.lastLoginTime:'--'}}</text>
+      <text class="sitem">访问时长:</text><text class="phone">{{item.viewTimeStr?item.viewTimeStr:'--'}}</text>
     </view>
   </view>
   </view>

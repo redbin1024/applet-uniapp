@@ -33,6 +33,15 @@
         </view>
         <view class="form_group">
             <view class="form_con">
+                <!-- <span class="icon">*</span> -->
+                <view class="form_label">客户微信</view>
+            </view>
+            <view class="form_input">
+                <input class="weui-input" name="wechat" value="{{wechat}}" placeholder="请输入微信号" />
+            </view>
+        </view>
+        <view class="form_group">
+            <view class="form_con">
                 <span class="icon">*</span>
                 <view class="form_label">线索来源</view>
             </view>
@@ -204,6 +213,15 @@
             </view>
 
         </view>
+        <view class="form_group">
+            <view class="form_label">备注</view>
+            <view class="form_input" style="padding: 26rpx 0;background: transparent;">
+                <textarea maxlength="550" style="height: 200rpx;" value="{{notes}}" name="notes"
+                    placeholder="请填写备注..." />
+            </view>
+
+        </view>
+   
 
         <!-- <view class="form_group">
             <view class="form_con">

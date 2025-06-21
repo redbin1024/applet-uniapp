@@ -104,3 +104,10 @@ input {
 	width: 10.78rpx;
 	height: 21.69rpx;
 }
+.notes{
+	border: 1rpx solid #cccccc;
+	width: 94%;
+	margin-top: 20rpx;
+	border-radius: 10rpx;
+	padding: 24rpx 24rpx;
+}

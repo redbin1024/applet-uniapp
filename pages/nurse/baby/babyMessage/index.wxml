@@ -64,7 +64,7 @@
 					分娩医院
 				</view>
 				<view class="list_2">
-					<input type="text" placeholder="请输入分娩医院" bindInput="bindInput" data-name="from.deliveryHospital"/>
+					<input type="text" placeholder="请输入分娩医院" bindinput="bindInput" data-name="from.deliveryHospital"/>
 				</view>
 			</view>
 			<view class="fgx"></view>

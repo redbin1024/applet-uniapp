@@ -211,6 +211,12 @@
                 {{deatil.createTime || ''}}
             </view>
         </view>
+        <view>
+            <view class="form_con">
+                <view class="form_label" style="margin-top: 20rpx;">备注</view>
+            </view>
+            <textarea name="notes" value="{{deatil.notes}}" placeholder="请输入备注" class="notes"/>
+        </view>
         <view class="btn-area">
             <button class="btn_class" formType="submit">确定</button>
         </view>

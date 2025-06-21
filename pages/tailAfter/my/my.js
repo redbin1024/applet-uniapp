@@ -1,21 +1,18 @@
-// pages/management/my/my.js
-const axios = require('../../../utils/request.js').default;
-const api = require('../../../config/api.js');
+// pages/tailAfter/my/my.js
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
-    userList:'',
-    workResult:'',
-    myReminders:[]
+
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+
   },
 
   /**
@@ -29,9 +26,7 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-    this.getWorkResult()
-    this.userInfo()
-    this.getMyReminders()
+
   },
 
   /**
@@ -67,68 +62,5 @@ Page({
    */
   onShareAppMessage() {
 
-  },
-  getWorkResult(){//获取个人工作成果
-    let left=this
-   axios.get(api.getWorkResult).then(res => {
-     if(res.data.code==200){
-       left.setData({
-        workResult:res.data.data
-       })
-     }else{
-       wx.showToast({
-         title: res.data.msg,
-         icon: 'none',
-         duration: 2000//持续的时间
-       })
-     }
- })
- },
- getMyReminders(){//获取我的提醒事项
-  let left=this
- axios.get(api.getMyReminders).then(res => {
-   if(res.data.code==200){
-     left.setData({
-      myReminders:res.data.data
-     })
-   }else{
-     wx.showToast({
-       title: res.data.msg,
-       icon: 'none',
-       duration: 2000//持续的时间
-     })
-   }
-})
-},
- userInfo(){//获取登录用户信息
-  let left=this
-  axios.get(api.userInfo).then(res => {
-    if(res.data.code==200){
-      wx.showToast({
-        title: res.data.msg,
-        icon: 'none',
-        duration: 2000//持续的时间
-      })
-      left.setData({
-        userList:res.data.data
-      })
-    }else{
-      wx.showToast({
-        title: res.data.msg,
-        icon: 'none',
-        duration: 2000//持续的时间
-      })
-    }
-})
-},
-myMessage(){
-  wx.navigateTo({
-    url: '/pages/tailAfter/remindList/remindList',
-  })
-}
-// login(){
-//   wx.navigateTo({
-//     url: '/packageA/pages/login/login?identification=4' ,
-//   })
-// }
+  }
 })

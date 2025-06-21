@@ -24,12 +24,6 @@ Component({
         selectedIconPath: "http://cdn.xiaodingdang1.com/2024/08/15/2283a52c5078459d813eff524bd30d63.png",
         text: "房间管理"
       },
-      {
-        pagePath: "/pages/newTailAfter/my/my",
-        iconPath: "http://cdn.xiaodingdang1.com/2024/08/15/74422d31eb434d6bba7978b868e72563.png",
-        selectedIconPath: "http://cdn.xiaodingdang1.com/2024/08/15/713cf3c8b9024f8fa3934eb06aa9c7fe.png",
-        text: "我的"
-      }
     ],
   },
   methods: {

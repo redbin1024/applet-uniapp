@@ -12,6 +12,12 @@
 		<input type="number" value="{{from.tel}}" placeholder="请输入手机号" bindinput='bindInput' data-name="from.tel"/>
 	</view>
 	<view class="title">
+		<text>*</text>微信号
+	</view>
+	<view class="inp">
+		<input type="number" value="{{from.wechat}}" placeholder="请输入微信号" bindinput='bindInput' data-name="from.wechat"/>
+	</view>
+	<view class="title">
 		<text>*</text>线索来源
 	</view>
 	<view class="inp">
@@ -143,6 +149,12 @@
 	<view class="inp">
 		<input type="text" value="{{from.address}}" placeholder="请输入地址" bindinput='bindInput' data-name="from.address"/>
 	</view>
+	<view class="title">
+		备注
+		</view>
+		<view class="inp">
+			<textarea value="{{from.notes}}" placeholder="请填写备注" bindinput='bindInput' data-name="from.notes"/>
+		</view>
 </view>
 <view class="black">
 </view>
