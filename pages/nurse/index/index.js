@@ -6,6 +6,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+	topList:'',
     nurseList:[],
     showBtn:false,
     customerId:"",
@@ -36,7 +37,8 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-    this.getNurseList()
+	this.getNurseList()
+	this.getCareTopInfo()
   },
 
   /**
@@ -172,5 +174,21 @@ Page({
       showCustomMenu: false,
       selectedCustomer: {}
     })
-  }
+  },
+  getCareTopInfo(){//护理端-获取头部统计信息
+    let left=this
+          axios.get(api.getCareTopInfo).then(res => {
+              if(res.data.code==200){
+                left.setData({
+                  topList:res.data.data,
+                })
+              }else{
+                wx.showToast({
+                  title:  res.data.msg,
+                  icon: 'none',
+                  duration: 2000//持续的时间
+                })
+              }
+          })
+  },
 })

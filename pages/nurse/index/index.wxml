@@ -16,30 +16,56 @@
 			<input type="text" placeholder="请输入客户姓名" bindinput='bindInput'/>
 		</view>
 	</view>
+
+		<view class="container1">
+			<view class="numShow">
+			  <view>
+				  <image src="http://cdn.xiaodingdang1.com/2025/06/23/454e8c53feed4b84a38a5639efb04408.png" mode="" style="width:64rpx;height: 64rpx;"/>
+				  <view class="numName">宝妈人数</view>
+				  <view class="num">{{topList.momNumber}}</view>
+			  </view>
+			  <view>
+				<image src="http://cdn.xiaodingdang1.com/2025/06/23/6c6479dd405448818d10a0549f7ea262.png" mode="" style="width:64rpx;height: 64rpx;"/>
+				<view class="numName">宝宝人数</view>
+				<view class="num">{{topList.babyNumber}}</view>
+			</view>
+			<view>
+				<image src="http://cdn.xiaodingdang1.com/2025/06/23/ceaa09c459884bc6871319d99e21cafd.png" mode="" style="width:64rpx;height: 64rpx;"/>
+				<view class="numName">异常</view>
+				<view class="num">{{topList.exceptionNumber}}</view>
+			</view>
+			<view>
+				<image src="http://cdn.xiaodingdang1.com/2025/06/23/8085e59777324fe9ae22b488f1352bb8.png" mode="" style="width:64rpx;height: 64rpx;"/>
+				<view class="numName">正常</view>
+				<view class="num">{{topList.normalNumber}}</view>
+			</view>
+			</view>
 	<view class="container">
-		<view class="list-item" wx:for="{{nurseList}}" wx:key="index" bindtap="next" data-id="{{item.customerId}}" data-name="{{item.customerName}}" data-end="{{item.endDate}}"> 
+		<view class="{{index % 2 === 0 ? 'even-bg' : 'odd-bg'}}" wx:for="{{nurseList}}" wx:key="index" bindtap="next" data-id="{{item.customerId}}" data-name="{{item.customerName}}" data-end="{{item.endDate}}"> 
       <view class="list-mark">
 				{{item.roomNumber}}
 			</view>
 			<view class="list-matter">
+				<view class="list-name">
+					入住: {{item.customerName}}
+				</view>
+				<view class="list-date">
+					{{item.startDate}}~{{item.endDate}}
+				</view>
 				<view class="list-icon">
 					<view>
-						<image src="http://cdn.xiaodingdang1.com/2025/03/10/2175d34f5e6642a3b35eaf93bfc29f88.png" mode="" style="width: 54rpx;height: 54rpx;"/>
+						<image src="http://cdn.xiaodingdang1.com/2025/06/23/a75df4c06fb34ea0ada2826e85143c9d.png" mode="" style="width: 54rpx;height: 54rpx;"/>
 						<image src="http://cdn.xiaodingdang1.com/2025/03/10/2a6b038fa446456d9b8138a6d6b3158f.png" mode="" style="width: 54rpx;height: 54rpx;margin-left: 15rpx;" wx:if="{{item.babyCount>0}}"/>
 					</view>
 				<view>
 					<!-- <image src="http://cdn.xiaodingdang1.com/2025/02/18/43ee339dcccc4e4e97a5b13a54ec5edc.png" mode="" style="width: 44rpx;height: 44rpx;" catchtap="addClick" data-item="{{item}}"/> -->
 				</view>
 				</view>
-				<view class="list-name">
-					{{item.customerName}}
-				</view>
-				<view class="list-date">
-					{{item.startDate}}~{{item.endDate}}
-				</view>
+				
 			</view>
 		</view>
 	</view>
+</view>
 </view>
 <view>
 

@@ -353,7 +353,9 @@ module.exports = {
            getRecord: baseUrl + "mp/userGuide/record/getRecord", //指引记录判断
 
            followedLogsNumber: baseUrl + "mp/customer_track/followed_logs_number", //分页跟进记录数量
-           followedLogs: baseUrl + "mp/customer_track/followed_logs", //分页查询跟进记录列表
+		   followedLogs: baseUrl + "mp/customer_track/followed_logs", //分页查询跟进记录列表
+		   
+		   getCareTopInfo: baseUrl + "mp/baby/info/getCareTopInfo", //护理端-获取头部统计信息
 };
 
 
