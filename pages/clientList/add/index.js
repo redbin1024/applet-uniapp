@@ -296,6 +296,14 @@ confirm(){
     })
     return
   }
+  if(this.data.intentionality==''){
+    wx.showToast({
+      title:  '请选择意向度',
+      icon: 'none',
+      duration: 2000//持续的时间
+    })
+    return
+  }
   if(data.isToStore==''){
     wx.showToast({
       title:  '请选择是否到店',

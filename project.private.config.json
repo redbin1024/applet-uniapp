@@ -10,11 +10,18 @@
     "miniprogram": {
       "list": [
         {
-          "name": "pages/nurse/index/index",
-          "pathName": "pages/nurse/index/index",
+          "name": "pages/newGuestCapital/newRoom/room",
+          "pathName": "pages/newGuestCapital/newRoom/room",
           "query": "",
           "scene": null,
           "launchMode": "default"
+        },
+        {
+          "name": "pages/nurse/index/index",
+          "pathName": "pages/nurse/index/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         },
         {
           "name": "pages/newGuestCapital/newRoom/room",

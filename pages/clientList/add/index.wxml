@@ -15,7 +15,7 @@
 		<text>*</text>微信号
 	</view>
 	<view class="inp">
-		<input type="number" value="{{from.wechat}}" placeholder="请输入微信号" bindinput='bindInput' data-name="from.wechat"/>
+		<input type="text" value="{{from.wechat}}" placeholder="请输入微信号" bindinput='bindInput' data-name="from.wechat"/>
 	</view>
 	<view class="title">
 		<text>*</text>线索来源
@@ -56,7 +56,7 @@
 							</picker>
 	</view>
 	<view class="title">
-		意向度
+		<text>*</text>意向度
 	</view>
 	<view class="inp">
 		<picker bindchange="bindPickerChange2" range="{{ intentionalityList }}" 

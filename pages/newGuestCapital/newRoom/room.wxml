@@ -104,7 +104,7 @@
 					</view>
 				</view>
 				<view class="status" bindtap="fullScreen">
-					<image src="http://cdn.xiaodingdang1.com/2025/01/15/a53bf792ade94dfb814fa9b5b1648bfb.png" mode="" style="width: 44rpx;height: 44rpx;"/>
+					<image src="http://cdn.xiaodingdang1.com/2025/06/24/351c81d57cd54109be6484c51c81d9a7.png" mode="" style="width: 44rpx;height: 44rpx;"/>
 				<view class="status2">
 					横屏
 				</view>

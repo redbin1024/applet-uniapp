@@ -1,5 +1,6 @@
 .main {
-	background: url(	http://cdn.xiaodingdang1.com/2024/09/19/0cca984030ab4859acf3f11cdd8f1330.png) no-repeat;
+	/* background: url(	http://cdn.xiaodingdang1.com/2024/09/19/0cca984030ab4859acf3f11cdd8f1330.png) no-repeat; */
+	background: linear-gradient(to bottom, #2369ff, #73C0FF);
 	background-size: 100% auto;
 height: 100vh;
 }
