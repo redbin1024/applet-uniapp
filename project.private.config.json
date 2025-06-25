@@ -10,11 +10,46 @@
     "miniprogram": {
       "list": [
         {
-          "name": "pages/newGuestCapital/newRoom/room",
-          "pathName": "pages/newGuestCapital/newRoom/room",
+          "name": "packageA/pages/customerMenu/add/index",
+          "pathName": "packageA/pages/customerMenu/add/index",
           "query": "",
           "scene": null,
           "launchMode": "default"
+        },
+        {
+          "name": "packageA/pages/customerMenu/save/index",
+          "pathName": "packageA/pages/customerMenu/save/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packageA/pages/customerMenu/list/index",
+          "pathName": "packageA/pages/customerMenu/list/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packageA/pages/customerMenu/add/index",
+          "pathName": "pages/freshIndex/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packageA/pages/customerMenu/add/index",
+          "pathName": "packageA/pages/customerMenu/add/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/newGuestCapital/newRoom/room",
+          "pathName": "pages/newGuestCapital/newRoom/room",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         },
         {
           "name": "pages/nurse/index/index",

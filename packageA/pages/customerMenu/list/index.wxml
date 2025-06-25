@@ -1,0 +1,72 @@
+<view class="main">
+	<view class="head">
+		<view class="head-tab">
+		   <view wx:for="{{listTab}}" wx:key="index" class="{{index==tabIndex?'activeTab':'head-tab1'}}" bindtap="listTab" data-index="{{index}}">{{item}}</view>
+		</view>
+		<view class="head-time">
+		 <view class="head-time1" bindtap="prevMonth">
+			 <image src="http://cdn.xiaodingdang1.com/2025/06/25/75e64c7243c247c9b1edcb23a495f381.png" mode="" style="width: 20rpx;height: 28rpx;"/>
+		 </view>
+		 <view class="head-time2">
+			<text>{{currentYear}}年{{currentMonth}}月</text>
+		 </view>
+		 <view class="head-time1" bindtap="nextMonth">
+			<image src="http://cdn.xiaodingdang1.com/2025/06/25/7acef938a5c74e81b7cc4e4c5efa8cfd.png" mode="" style="width: 30rpx;height: 30rpx;"/>
+		</view>
+		</view>
+	</view>
+
+	<view class="calendar-container">
+		<!-- 月份切换区 -->
+		<!-- <view class="header">
+		  <button bindtap="prevMonth">◀</button>
+		  <text>{{currentYear}}年{{currentMonth}}月</text>
+		  <button bindtap="nextMonth">▶</button>
+		</view> -->
+	  
+		<!-- 星期标题 -->
+		<view class="week-header">
+		  <view wx:for="{{['日','一','二','三','四','五','六']}}" wx:key="*this">{{item}}</view>
+		</view>
+	  
+		<!-- 日期网格 -->
+		<view class="days-grid">
+		  <view 
+			wx:for="{{daysArray}}" 
+			wx:key="date"
+			class="day-cell {{item.isCurrentMonth?'':'other-month'}} {{item.isToday?'today':''}}"
+			bindtap="handleDayTap"
+			data-date="{{item.fullDate}}">
+			{{item.day}}
+			<view wx:if="{{item.hasEvent}}" class="event-mark"></view>
+		  </view>
+		</view>
+	  </view>
+	<view class="customer-list">
+	         <view class="customer-list1">
+				 <view class="hue2">
+					 <view class="hue"></view>
+					 <view class="huetitle">定制餐单</view>
+				 </view>
+				 <view class="hue2">
+					<view class="hue1"></view>
+					<view class="huetitle">会所餐单</view>
+				</view>
+			 </view>
+			 <view class="customer-list3" >
+				<view class="customer-list2" wx:for="{{[1,2,3,4,5,6,7,8,9]}}" wx:key="index">
+					<view class="num">1001</view>
+					<view class="customer-list4">
+                       <view>
+						   <image src="http://cdn.xiaodingdang1.com/2025/06/25/0391acdf5bee4da4b6f015deb7a9c952.png" mode="" style="width: 40rpx;height: 40rpx;"/>
+						   <image src="http://cdn.xiaodingdang1.com/2025/06/25/34f069f409ba4c2e844afb4a70df70b6.png" mode=""  style="width: 40rpx;height: 40rpx;margin-left: 11rpx;"/>
+					   </view>
+					   <view class="customer-list4-1">周婷婷</view>
+					   <view class="customer-list4-2">2025-06-25</view>
+					</view>
+				 </view>
+
+			 </view>
+		
+	</view>
+	</view>
