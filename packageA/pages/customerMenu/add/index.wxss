@@ -94,6 +94,7 @@ padding: 32rpx 24rpx;
 	padding: 20rpx 24rpx 70rpx 24rpx;
 	position: fixed;
 	bottom: 0;
+	z-index: 99;
 }
 .save{
 	background: #3F6FFF;
@@ -169,7 +170,7 @@ padding: 32rpx 24rpx;
 	width: 10rpx;
 	height: 10rpx;
 	border-radius: 50%;
-	background: #f44;
+	/* background: #f44; */
   }
   
 
@@ -209,13 +210,16 @@ padding: 32rpx 24rpx;
 }
 .customer-list3{
 	display: grid;
-	grid-template-columns: repeat(4, 1fr); /* 每行三个等宽列 */
+	grid-template-columns: repeat(3, 1fr); /* 每行三个等宽列 */
 	  gap: 10px; /* 行与列之间的间隔 */
 	  margin-top: 24rpx;
 }
 .customer-list2
 {
-	border: 1rpx solid #3F6FFF;
+	
+	border-radius: 10rpx;
+}
+.customer-list2-1{
 	border-radius: 10rpx;
 }
 .num{
@@ -224,9 +228,23 @@ padding: 32rpx 24rpx;
 	background: #2F6CF4;
 	color: #fff;
 }
+.num-1{
+	padding:4rpx 0;
+	text-align: center;
+	background: #5ACD74;
+	color: #fff;
+}
 .customer-list4{
 	padding: 15rpx 15rpx;
-	background: #F4F9FF;
+	background: #fff;
+	border: 1rpx solid #3F6FFF;
+	border-top: none;
+}
+.customer-list5{
+	padding: 15rpx 15rpx;
+	background: #fff;
+	border: 1rpx solid #5ACD74;
+	border-top: none;
 }
 .customer-list4-1{
 	color: #3F6FFF;
@@ -236,5 +254,15 @@ padding: 32rpx 24rpx;
 }
 .customer-list4-2{
 	color: #AFC3FF;
+	font-size: 20rpx;
+}
+.customer-list4-1-1{
+	color: #5ACD74;
+	font-weight: bold;
+	font-size: 22rpx;
+	padding: 10rpx 0;
+}
+.customer-list4-2-2{
+	color: #9EE4AE;
 	font-size: 20rpx;
 }

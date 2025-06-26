@@ -6,7 +6,7 @@
 		<view class="fgx"></view>
 			<view class="form-item">
 			  <label class="label">客户信息</label>
-			  <text class="value">客户信息</text>
+			  <text class="value">{{customerMenu.customerName?customerMenu.customerName:'--'}}</text>
 			  <!-- <picker mode="selector" range="{{customerNames}}" bindchange="handleCustomerChange" >
 				  <view class="picker">
 					<view class="picker-view">
@@ -20,17 +20,17 @@
 			<view class="fgx"></view>
 			<view class="form-item">
 			  <label class="label">入住房号</label>
-			  <text class="value">客户信息</text>
+			  <text class="value">{{roomNumber}}</text>
 			</view>
 			<view class="fgx"></view>
 			<view class="form-item">
 			  <label class="label">联系电话</label>
-			  <text class="value">客户信息</text>
+			  <text class="value">{{customerMenu.phone?customerMenu.phone:'--'}}</text>
 			</view>
 			<view class="fgx"></view>
 			<view class="form-item">
 			  <label class="label">用餐日期</label>
-			  <text class="value">客户信息</text>
+			  <text class="value">{{date}}</text>
 			  <!-- <picker mode="date" value="{{date}}" start="2015-09-01" end="2017-09-01" bindchange="bindDateChange">
 				<view class="picker">
 				  <view class="picker-view">
@@ -51,7 +51,7 @@
 		  <view class="mealType-2">早餐</view>
 	  </view>
 	  <view class="mealType-3">
-		  <textarea placeholder="请输入菜品名" class="textarea"></textarea>
+		  <textarea placeholder="请输入菜品名" class="textarea" value="{{form.breakfast}}"  bindinput ="searchInput" data-name="form.breakfast"></textarea>
 	  </view>
 	</view>
 	<view class="mealType">
@@ -62,7 +62,7 @@
 			<view class="mealType-2">午餐</view>
 		</view>
 		<view class="mealType-3">
-			<textarea placeholder="请输入菜品名" class="textarea"></textarea>
+			<textarea placeholder="请输入菜品名" class="textarea" value="{{form.lunch}}"  bindinput ="searchInput" data-name="form.lunch"></textarea>
 		</view>
 	  </view>
 	  <view class="mealType">
@@ -73,7 +73,7 @@
 			<view class="mealType-2">下午茶</view>
 		</view>
 		<view class="mealType-3">
-			<textarea placeholder="请输入菜品名" class="textarea"></textarea>
+			<textarea placeholder="请输入菜品名" class="textarea" value="{{form.afternoonTea}}"  bindinput ="searchInput" data-name="form.afternoonTea"></textarea>
 		</view>
 	  </view>
 	  <view class="mealType">
@@ -84,7 +84,7 @@
 			<view class="mealType-2">晚餐</view>
 		</view>
 		<view class="mealType-3">
-			<textarea placeholder="请输入菜品名" class="textarea"></textarea>
+			<textarea placeholder="请输入菜品名" class="textarea" value="{{form.dinner}}"  bindinput ="searchInput" data-name="form.dinner"></textarea>
 		</view>
 	  </view>
 	  <view class="mealType">
@@ -95,13 +95,13 @@
 			<view class="mealType-2">夜宵</view>
 		</view>
 		<view class="mealType-3">
-			<textarea placeholder="请输入菜品名" class="textarea"></textarea>
+			<textarea placeholder="请输入菜品名" class="textarea" value="{{form.nightSnack}}"  bindinput ="searchInput" data-name="form.nightSnack"></textarea>
 		</view>
 	  </view>
 	  <view class="black"></view>
 	</view>
 	<view class="bottomSave">
-		<view class="save">
+		<view class="save" bindtap="save">
 			保存
 		</view>
 	  </view>

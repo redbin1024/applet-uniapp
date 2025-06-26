@@ -1,4 +1,5 @@
-// packageA/pages/customerMenu/add/index.js
+const axios = require('../../../../utils/request.js').default;
+const api = require('../../../../config/api.js');
 Page({
 
   /**
@@ -9,7 +10,19 @@ Page({
 	tabIndex:0,
 	currentYear: 2025,
     currentMonth: 6,
-    daysArray: []
+	daysArray: [],
+	myMenuData:'',
+	form:{
+		breakfast:'',
+		lunch:'',
+		afternoonTea:'',
+		dinner:'',
+		nightSnack:'',
+		menuDate:'',
+		isStandard:true
+	},
+	date:'',
+	roomList:[]
   },
 
   /**
@@ -17,6 +30,8 @@ Page({
    */
   onLoad(options) {
 	this.generateCalendarData();
+	this.getStandardMenu(this.data.date)
+	// this.getRoomCustomer(this.data.date)
   },
 
   /**
@@ -67,11 +82,113 @@ Page({
   onShareAppMessage() {
 
   },
+  getRoomCustomer(date){//获取入住宝妈列表
+	let left=this
+	let data={
+		date:date
+	}
+	axios.get(api.getRoomCustomer,data).then(res => {
+		if(res.data.code==200){
+           left.setData({
+			roomList:res.data.data
+		   })
+		}else{
+		  wx.showToast({
+			title:  res.data.msg,
+			icon: 'none',
+			duration: 2000//持续的时间
+		  })
+		}
+	})
+ 
+},
+  getStandardMenu(date){//查询餐单
+	let left=this
+	let data={
+		date:date
+	}
+	axios.get(api.getStandardMenu,data).then(res => {
+		if(res.data.code==200){
+           left.setData({
+			myMenuData:res.data.data
+		   })
+		}else{
+		  wx.showToast({
+			title:  res.data.msg,
+			icon: 'none',
+			duration: 2000//持续的时间
+		  })
+		}
+	})
+ 
+},
+getmenuCreate(){//创建餐单
+	let left=this
+	axios.post(api.menuCreate,this.data.form).then(res => {
+		if(res.data.code==200){
+			wx.showToast({
+				title:  '新增成功',
+				icon: 'none',
+				duration: 2000//持续的时间
+			  })
+		}else{
+		  wx.showToast({
+			title:  res.data.msg,
+			icon: 'none',
+			duration: 2000//持续的时间
+		  })
+		}
+	})
+ 
+},
+getmenuUpdate(){//修改餐单
+	let left=this
+	this.setData({
+		'form.id':this.data.myMenuData.id
+	})
+	axios.post(api.menuUpdate,this.data.form).then(res => {
+		if(res.data.code==200){
+			wx.showToast({
+				title:  '修改成功',
+				icon: 'none',
+				duration: 2000//持续的时间
+			  })
+		}else{
+		  wx.showToast({
+			title:  res.data.msg,
+			icon: 'none',
+			duration: 2000//持续的时间
+		  })
+		}
+	})
+ 
+},
+save(){
+	if(this.data.myMenuData.id){
+		this.getmenuUpdate()//修改餐单
+	}else{
+		this.getmenuCreate()//新增餐单
+	}
+},
+searchInput(e) {
+    let name = e.currentTarget.dataset.name
+    let value = e.detail.value
+    this.setData({
+      [`${name}`]: value
+    })
+  },
   listTab(e){
 	  let index=e.currentTarget.dataset.index
 	  this.setData({
 		tabIndex:index
 	  })
+	  this.generateCalendarData();
+	  if(index==0){
+		this.getStandardMenu(this.data.date)
+	  }
+	  if(index==1){
+		this.getRoomCustomer(this.data.date)
+	  }
   },
    // 生成日历数据
   generateCalendarData() {
@@ -81,8 +198,12 @@ Page({
     const lastDay = new Date(currentYear, currentMonth, 0);
     const startWeekDay = firstDay.getDay();
     const totalDays = lastDay.getDate();
-    const today = new Date();
-
+	const today = new Date();
+	const dateStr = `${today.getFullYear()}-${(today.getMonth()+1).toString().padStart(2,'0')}-${today.getDate().toString().padStart(2,'0')}`
+	 this.setData({
+		date:dateStr,
+		'form.menuDate':dateStr
+	 })
     // 添加上月残余日期
     const prevMonthDays = new Date(currentYear, currentMonth - 1, 0).getDate();
     for (let i = startWeekDay - 1; i >= 0; i--) {
@@ -117,7 +238,6 @@ Page({
         currentMonth + 1
       ));
     }
-
     this.setData({ daysArray: days });
   },
 
@@ -158,15 +278,65 @@ Page({
   // 日期点击事件
   handleDayTap(e) {
 	const index = e.currentTarget.dataset.index
+	const date = e.currentTarget.dataset.date
     const daysArray = this.data.daysArray.map((day, i) => ({
       ...day,
       isToday: i === index && day.isCurrentMonth
     }))
-    this.setData({ daysArray })
+	this.setData({ daysArray,	date:date,
+		'form.menuDate':date })
+		if(this.data.tabIndex==0){
+			this.getStandardMenu(date)
+		}
+		if(this.data.tabIndex==1){
+			this.getRoomCustomer(date)
+		}
   },
-  nextadd(){
+  nextadd(e){
+	  let id=e.currentTarget.dataset.id
+	  let roomNumber=e.currentTarget.dataset.number
 	  wx.navigateTo({
-		url: '/packageA/pages/customerMenu/save/index',
+		url: '/packageA/pages/customerMenu/save/index?customerId='+id+'&date='+this.data.date+'&roomNumber='+roomNumber,
 	  })
+  },
+  roomDelete(e){//删除餐单
+	let customerId=e.currentTarget.dataset.id
+	let left=this
+	wx.showModal({
+		title: '提示',
+		content: '确定删除该餐单吗?',
+		success: function (res) {
+		  if (res.confirm) {
+			let data={
+				customerId:customerId,
+				date:left.data.date
+			}
+		  axios.get(api.getCustomerMenuClean,data).then(res => {
+			  if(res.data.code==200){
+				  wx.showToast({
+					  title:  '删除成功',
+					  icon: 'none',
+					  duration: 2000//持续的时间
+					})
+					left.getRoomCustomer(left.data.date)
+			  }else{
+				wx.showToast({
+				  title:  res.data.msg,
+				  icon: 'none',
+				  duration: 2000//持续的时间
+				})
+			  }
+		  })
+		  } else if (res.cancel) {
+			// 用户点击取消后的逻辑处理
+		  }
+		},
+		fail: function (err) {
+		  console.error('弹窗失败', err);
+		  // 弹窗失败的错误处理
+		}
+	  });
+
+ 
   }
 })

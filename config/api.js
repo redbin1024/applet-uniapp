@@ -356,6 +356,16 @@ module.exports = {
 		   followedLogs: baseUrl + "mp/customer_track/followed_logs", //分页查询跟进记录列表
 		   
 		   getCareTopInfo: baseUrl + "mp/baby/info/getCareTopInfo", //护理端-获取头部统计信息
+
+
+		   menuUpdate: baseUrl + "mp/daily/menu/update", //更新餐单
+		   menuCreate: baseUrl + "mp/daily/menu/create", //创建餐单
+		   getMyMenu: baseUrl + "mp/daily/menu/getMyMenu", //获取当前登录客户的餐单
+		   menuList: baseUrl + "mp/daily/menu/list", //获取当前登录客户的餐单
+		   getStandardMenu: baseUrl + "mp/daily/menu/getStandardMenu", //获取指定日期的标准餐单
+		   getRoomCustomer: baseUrl + "mp/daily/menu/getRoomCustomer", //获取入住宝妈列表
+		   getCustomerMenu: baseUrl + "mp/daily/menu/getCustomerMenu", //获取客户个性化餐单
+		   getCustomerMenuClean: baseUrl + "mp/daily/menu/getCustomerMenuClean", //清除客户个性化餐单
 };
 
 
