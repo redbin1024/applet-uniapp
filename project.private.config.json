@@ -10,22 +10,106 @@
     "miniprogram": {
       "list": [
         {
-          "name": "packageA/pages/customerMenu/add/index",
-          "pathName": "packageA/pages/customerMenu/add/index",
+          "name": "packageA/pages/dynamic/dynamic",
+          "pathName": "packageA/pages/dynamic/dynamic",
           "query": "",
           "scene": null,
           "launchMode": "default"
         },
         {
-          "name": "packageA/pages/customerMenu/save/index",
-          "pathName": "packageA/pages/customerMenu/save/index",
+          "name": "packageA/pages/momCommunity/momCommunity",
+          "pathName": "packageA/pages/momCommunity/momCommunity",
           "query": "",
           "launchMode": "default",
           "scene": null
         },
         {
-          "name": "packageA/pages/customerMenu/list/index",
-          "pathName": "packageA/pages/customerMenu/list/index",
+          "name": "packageA/pages/signDetails/index",
+          "pathName": "packageA/pages/signDetails/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packageA/pages/login/login",
+          "pathName": "packageA/pages/login/login",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/logs/logs",
+          "pathName": "pages/logs/logs",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packageA/pages/index/index",
+          "pathName": "packageA/pages/index/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/newGuestCapital/indexs/indexs",
+          "pathName": "pages/newGuestCapital/indexs/indexs",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/internalRhyme/internalRhyme",
+          "pathName": "pages/internalRhyme/internalRhyme",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/excellentMom/update/index",
+          "pathName": "pages/excellentMom/update/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/backstage/index",
+          "pathName": "pages/backstage/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packageA/pages/salesSection/index",
+          "pathName": "packageA/pages/salesSection/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/newGuestCapital/newRoom/fullScreen/index",
+          "pathName": "pages/newGuestCapital/newRoom/fullScreen/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/nurse/index/index",
+          "pathName": "pages/nurse/index/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packageA/pages/customerMenu/add/index",
+          "pathName": "packageA/pages/customerMenu/add/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packageA/pages/customerMenu/save/index",
+          "pathName": "packageA/pages/customerMenu/save/index",
           "query": "",
           "launchMode": "default",
           "scene": null
@@ -123,14 +207,7 @@
         },
         {
           "name": "",
-          "pathName": "packageA/pages/dynamic/dynamic",
-          "query": "",
-          "launchMode": "default",
-          "scene": null
-        },
-        {
-          "name": "",
-          "pathName": "packageA/pages/dynamic/dynamic",
+          "pathName": "",
           "query": "",
           "launchMode": "default",
           "scene": null
@@ -839,13 +916,6 @@
           "name": "",
           "pathName": "pages/healthDetails/healthDetails",
           "query": "nurseId=1777246095972401154",
-          "launchMode": "default",
-          "scene": null
-        },
-        {
-          "name": "",
-          "pathName": "packageA/pages/dynamic/dynamic",
-          "query": "",
           "launchMode": "default",
           "scene": null
         },

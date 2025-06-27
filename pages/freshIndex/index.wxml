@@ -198,6 +198,7 @@
 	<view>
 	
 	</view>
+
 	<custom-menu
   show="{{showCustomMenu}}"
 	customer-info="{{selectedCustomer}}"
@@ -258,3 +259,16 @@
 		</view>
 	</view> -->
 	</view>
+	<view wx:if="{{roleCode=='CHEF'}}">
+		<view class="mainssss">
+		<view class="mainsss">
+			<view class="menuhead">
+				<view class="menutitles">
+					客户餐单
+				</view>
+			</view>
+			</view>
+			<view style="height: 170rpx;"></view>
+              <customerMenu class="menu1"></customerMenu>
+			</view>
+			</view>

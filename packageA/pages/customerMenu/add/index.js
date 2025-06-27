@@ -29,8 +29,7 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-	this.generateCalendarData();
-	this.getStandardMenu(this.data.date)
+
 	// this.getRoomCustomer(this.data.date)
   },
 
@@ -45,7 +44,8 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-
+	this.generateCalendarData();
+	this.getStandardMenu(this.data.date)
   },
 
   /**
@@ -164,7 +164,7 @@ getmenuUpdate(){//修改餐单
  
 },
 save(){
-	if(this.data.myMenuData.id){
+	if(this.data.myMenuData){
 		this.getmenuUpdate()//修改餐单
 	}else{
 		this.getmenuCreate()//新增餐单

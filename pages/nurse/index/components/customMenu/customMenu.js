@@ -69,19 +69,19 @@ Component({
       {
         id: 7,
         text: '数据记录',
-        icon: '/images/menus/data.png',
+        icon: 'http://cdn.xiaodingdang1.com/2025/06/27/469a845d97d54b3489e30cf004994085.png',
         bgClass: 'menu-bg-1',
       },
       {
         id: 8,
         text: '宝妈护理',
-        icon: '/images/menus/mom_btn.png',
+        icon: 'http://cdn.xiaodingdang1.com/2025/06/27/b2a08d075d2a437ba43d44afac21f49c.png',
         bgClass: 'menu-bg-2',
       },
       {
         id: 9,
         text: '宝妈记录',
-        icon: '/images/menus/record.png',
+        icon: 'http://cdn.xiaodingdang1.com/2025/06/27/9551b666b7554cff97ac88a661659565.png',
         bgClass: 'menu-bg-3',
       },
     ],

@@ -1,5 +1,5 @@
-<view class="main">
-<view class="head">
+<view class="mainss">
+<view class="headss">
 	<view class="head-tab">
        <view wx:for="{{listTab}}" wx:key="index" class="{{index==tabIndex?'activeTab':'head-tab1'}}" bindtap="listTab" data-index="{{index}}">{{item}}</view>
 	</view>
@@ -114,7 +114,7 @@
 	</view>
 	<view class="customer-list3" >
 	   <view class="{{item.status==1?'customer-list2':'customer-list2-1'}}" wx:for="{{roomList}}" wx:key="index" bindtap="nextadd" data-id="{{item.customerId}}" data-number="{{item.roomNumber}}">
-		   <view class="{{item.status==1?'num':'num-1'}}">{{item.roomNumber}}</view>
+		   <view class="{{item.status==1?'numss':'numss-1'}}">{{item.roomNumber}}</view>
 		   <view class="{{item.status==1?'customer-list4':'customer-list5'}}">
 			  <view wx:if="{{item.status==1}}">
 				  <image src="http://cdn.xiaodingdang1.com/2025/06/26/847b5a77f8d448a5a51dd32da1012772.png" mode="" style="width: 60rpx;height: 60rpx;" wx:if="{{item.status==1}}" catchtap="roomDelete" data-id="{{item.customerId}}"/>

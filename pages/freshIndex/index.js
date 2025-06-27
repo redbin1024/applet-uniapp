@@ -22,7 +22,8 @@ Page({
     endDate:'',
     codeType:'',
     showCustomMenu: false,
-    selectedCustomer: {}
+	selectedCustomer: {},
+	scrollViewHeight:0
   },
 
   /**
@@ -32,7 +33,8 @@ Page({
     
     // if(token){
     //   this.loginDetail()
-    // }
+	// }
+
 
   },
 
@@ -40,7 +42,29 @@ Page({
    * 生命周期函数--监听页面初次渲染完成
    */
   onReady() {
-
+	let left=this
+	wx.getSystemInfo({
+		success: function (res) {
+			const query = wx.createSelectorQuery()
+query.select('#scrollView').boundingClientRect()
+query.selectViewport().scrollOffset()
+query.exec(function(res){
+	console.log(res);
+  res[0].top       // #the-id节点的上边界坐标
+  res[1].scrollTop // 显示区域的竖直滚动位置
+  console.log(res[0].top ,res[1].scrollTop);
+})
+		//   const query = wx.createSelectorQuery().select('#scrollView').in(left);
+		//   query
+		// 	.boundingClientRect((data) => {
+		// 		console.log(data);
+		// 		left.setData({
+		// 			scrollViewHeight: res.windowHeight - data.top
+		// 		})
+		// 	})
+		// 	.exec();
+		},
+	  });
   },
 
   /**

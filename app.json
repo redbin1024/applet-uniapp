@@ -2,18 +2,14 @@
   "pages": [
     "pages/freshIndex/index",
     "pages/internalRhyme/internalRhyme",
-    "pages/newGuestCapital/indexs/indexs",
-    "packageA/pages/index/index",
     "pages/index/index",
     "pages/logs/logs",
     "components/bottom/bottom",
-    "packageA/pages/dynamic/dynamic",
     "pages/management/index/index",
     "pages/management/complaint/complaint",
     "pages/management/suiteDetails/suiteDetails",
     "pages/evaluate/evaluate",
     "pages/coupon/coupon",
-    "packageA/pages/login/login",
     "components/base/base",
     "components/newBottom/newBottom",
     "components/movableArea/movableArea",
@@ -22,7 +18,6 @@
     "components/popUpWindows/popUpWindows",
     "components/preview/preview",
     "pages/newMomDetails/newMomDetails",
-    "packageA/pages/momCommunity/momCommunity",
     "pages/newPostpartum/newPostpartum",
     "pages/management/newDataAnalysis/newDataAnalysis",
     "pages/management/autoFitMore/autoFitMore",
@@ -170,10 +165,9 @@
     "pages/clientFollowups/index",
     "pages/serviceStaff/serviceList/index",
     "pages/serviceStaff/serviceAdd/index",
-    "pages/classifyTag/index",
-    "packageA/pages/customerMenu/add/index",
-    "packageA/pages/customerMenu/list/index",
-    "packageA/pages/customerMenu/save/index"
+	"pages/classifyTag/index",
+	"packageA/pages/customerMenu/add/index",
+	"packageA/pages/customerMenu/save/index"
   ],
   "subPackages": [
     {
@@ -212,20 +206,6 @@
       "sdkVersionBegin": "3.0.0",
       "sdkVersionEnd": "15.255.255"
     }
-  },
-  "tabBar": {
-    "selectedColor": "#FE5B86",
-    "color": "#b8b8b8",
-    "list": [
-      {
-        "pagePath": "packageA/pages/index/index",
-        "text": "主页"
-      },
-      {
-        "pagePath": "packageA/pages/dynamic/dynamic",
-        "text": "会所动态"
-      }
-    ]
   },
   "componentFramework": "glass-easel",
   "sitemapLocation": "sitemap.json",

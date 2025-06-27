@@ -1,7 +1,0 @@
-{
-  "usingComponents": {
-    "popUp":"../../../components/popUp/popUp"
-  },
-  "navigationStyle": "custom",
-  "navigationBarTitleText": "宝妈社区"
-}

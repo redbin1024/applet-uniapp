@@ -1,9 +1,9 @@
-.main{
+.mainss{
 	background: linear-gradient(to bottom, #E0F1FF, #FFF6EB);
 	background-size: 100% auto;
 padding: 32rpx 24rpx;
 }
-.head{
+.headss{
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
@@ -222,13 +222,13 @@ padding: 32rpx 24rpx;
 .customer-list2-1{
 	border-radius: 10rpx;
 }
-.num{
+.numss{
 	padding:4rpx 0;
 	text-align: center;
 	background: #2F6CF4;
 	color: #fff;
 }
-.num-1{
+.numss-1{
 	padding:4rpx 0;
 	text-align: center;
 	background: #5ACD74;

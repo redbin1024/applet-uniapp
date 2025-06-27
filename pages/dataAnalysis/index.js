@@ -93,5 +93,5 @@ Page({
             url: "/pages/management/newDataAnalysis/newDataAnalysis",
           });
       
-  }
+  },
 })

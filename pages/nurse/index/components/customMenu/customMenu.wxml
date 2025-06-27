@@ -9,9 +9,9 @@
                     mode="aspectFit"></image>
                 <image wx:else class="half-bg" src="http://cdn.xiaodingdang1.com/2025/06/23/ff19450137d346039ebcf66944a00e2e.png" mode="aspectFit"></image>
                 <view class="half-content">
-                    <image wx:if="{{ activeTab === 'mama' }}" class="half-icon" src="/images/menus/mom_active.png"
+                    <image wx:if="{{ activeTab === 'mama' }}" class="half-icon" src="http://cdn.xiaodingdang1.com/2025/06/27/944558772c59476c8d8590ea83739e85.png"
                         mode="aspectFit"></image>
-                    <image wx:else class="half-icon" src="/images/menus/mom.png" mode="aspectFit"></image>
+                    <image wx:else class="half-icon" src="http://cdn.xiaodingdang1.com/2025/06/27/1b54ed813b844fabb2c6a0acd8ddf42b.png" mode="aspectFit"></image>
                     <text class="half-text">宝妈</text>
                 </view>
             </view>
@@ -21,7 +21,7 @@
                     mode="aspectFit"></image>
                 <image wx:else class="half-bg" src="http://cdn.xiaodingdang1.com/2025/06/23/ff19450137d346039ebcf66944a00e2e.png" mode="aspectFit"></image>
                 <view class="half-content">
-                    <image wx:if="{{ activeTab === 'baby' }}" class="half-icon" src="/images/menus/baby_active.png"
+                    <image wx:if="{{ activeTab === 'baby' }}" class="half-icon" src="http://cdn.xiaodingdang1.com/2025/06/27/14c44c22c05843d79cb8839e4bb6b333.png"
                         mode="aspectFit"></image>
                     <image wx:else class="half-icon" src="http://cdn.xiaodingdang1.com/2025/06/21/021fc9d25c6045089214e03b0b0b1a95.png" mode="aspectFit"></image>
                     <text class="half-text">宝宝</text>
