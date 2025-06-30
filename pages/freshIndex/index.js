@@ -43,17 +43,17 @@ Page({
    */
   onReady() {
 	let left=this
-	wx.getSystemInfo({
-		success: function (res) {
-			const query = wx.createSelectorQuery()
-query.select('#scrollView').boundingClientRect()
-query.selectViewport().scrollOffset()
-query.exec(function(res){
-	console.log(res);
-  res[0].top       // #the-id节点的上边界坐标
-  res[1].scrollTop // 显示区域的竖直滚动位置
-  console.log(res[0].top ,res[1].scrollTop);
-})
+// 	wx.getSystemInfo({
+// 		success: function (res) {
+// 			const query = wx.createSelectorQuery()
+// query.select('#scrollView').boundingClientRect()
+// query.selectViewport().scrollOffset()
+// query.exec(function(res){
+// 	console.log(res);
+//   res[0].top       // #the-id节点的上边界坐标
+//   res[1].scrollTop // 显示区域的竖直滚动位置
+//   console.log(res[0].top ,res[1].scrollTop);
+// })
 		//   const query = wx.createSelectorQuery().select('#scrollView').in(left);
 		//   query
 		// 	.boundingClientRect((data) => {
@@ -63,8 +63,8 @@ query.exec(function(res){
 		// 		})
 		// 	})
 		// 	.exec();
-		},
-	  });
+	// 	},
+	//   });
   },
 
   /**

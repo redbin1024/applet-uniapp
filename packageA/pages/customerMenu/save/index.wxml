@@ -51,7 +51,7 @@
 		  <view class="mealType-2">早餐</view>
 	  </view>
 	  <view class="mealType-3">
-		  <textarea placeholder="请输入菜品名" class="textarea" value="{{form.breakfast}}"  bindinput ="searchInput" data-name="form.breakfast"></textarea>
+		  <textarea placeholder="请输入菜品名" auto-height="{{true}}"  class="textarea" value="{{form.breakfast}}"  bindinput ="searchInput" data-name="form.breakfast"></textarea>
 	  </view>
 	</view>
 	<view class="mealType">
@@ -62,7 +62,7 @@
 			<view class="mealType-2">午餐</view>
 		</view>
 		<view class="mealType-3">
-			<textarea placeholder="请输入菜品名" class="textarea" value="{{form.lunch}}"  bindinput ="searchInput" data-name="form.lunch"></textarea>
+			<textarea placeholder="请输入菜品名" auto-height="{{true}}" class="textarea" value="{{form.lunch}}"  bindinput ="searchInput" data-name="form.lunch"></textarea>
 		</view>
 	  </view>
 	  <view class="mealType">
@@ -73,7 +73,7 @@
 			<view class="mealType-2">下午茶</view>
 		</view>
 		<view class="mealType-3">
-			<textarea placeholder="请输入菜品名" class="textarea" value="{{form.afternoonTea}}"  bindinput ="searchInput" data-name="form.afternoonTea"></textarea>
+			<textarea placeholder="请输入菜品名"  auto-height="{{true}}" class="textarea" value="{{form.afternoonTea}}"  bindinput ="searchInput" data-name="form.afternoonTea"></textarea>
 		</view>
 	  </view>
 	  <view class="mealType">
@@ -84,7 +84,7 @@
 			<view class="mealType-2">晚餐</view>
 		</view>
 		<view class="mealType-3">
-			<textarea placeholder="请输入菜品名" class="textarea" value="{{form.dinner}}"  bindinput ="searchInput" data-name="form.dinner"></textarea>
+			<textarea placeholder="请输入菜品名" auto-height="{{true}}" class="textarea" value="{{form.dinner}}"  bindinput ="searchInput" data-name="form.dinner"></textarea>
 		</view>
 	  </view>
 	  <view class="mealType">
@@ -95,7 +95,7 @@
 			<view class="mealType-2">夜宵</view>
 		</view>
 		<view class="mealType-3">
-			<textarea placeholder="请输入菜品名" class="textarea" value="{{form.nightSnack}}"  bindinput ="searchInput" data-name="form.nightSnack"></textarea>
+			<textarea placeholder="请输入菜品名" auto-height="{{true}}" class="textarea" value="{{form.nightSnack}}"  bindinput ="searchInput" data-name="form.nightSnack"></textarea>
 		</view>
 	  </view>
 	  <view class="black"></view>

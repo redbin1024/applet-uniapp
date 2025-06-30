@@ -34,7 +34,7 @@ padding: 32rpx 24rpx;
 	margin-top: 18rpx;
 }
 .textarea{
-	height: 100rpx;
+	/* height: 100rpx; */
 	width: 100%;
 }
 .black{
@@ -45,7 +45,8 @@ padding: 32rpx 24rpx;
 	background: #FFFFFF;
 	padding: 20rpx 24rpx 70rpx 24rpx;
 	position: fixed;
-	bottom: 0;
+	bottom: 0; 
+	z-index: 999;
 }
 .save{
 	background: #3F6FFF;
