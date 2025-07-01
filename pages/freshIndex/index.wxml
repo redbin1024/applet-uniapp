@@ -29,14 +29,16 @@
 			<text class="title1">助力宝妈</text><text class="title2">轻松安居，</text><text class="title1">打造贴心</text><text class="title2">服务</text>
 		</view>
 	</view>
-	<view class="img" wx:if="{{roleCode=='BOSS'||roleCode=='SALES_MANAGER'||roleCode=='ADMIN'}}">
-	  <view class="headLayout">
+	<view style="height: 20rpx;"></view>
+	<TenantMenu></TenantMenu>
+	<!-- <view class="img" wx:if="{{roleCode=='BOSS'||roleCode=='SALES_MANAGER'||roleCode=='ADMIN'}}"> -->
+	  <!-- <view class="headLayout">
 			<view class="headLayout_1"  bindtap="guestCapital">
 				<image src="http://cdn.xiaodingdang1.com/2024/12/26/4664047c72ff4938965288d005436cbb.png" mode="" class="img6"/>
 			</view>
-			<!-- <view class="headLayout_1" bindtap="room">
+			<view class="headLayout_1" bindtap="room">1
 				<image src="http://cdn.xiaodingdang1.com/2025/02/11/d5e3841022184538af50104cb4354e61.png" mode="" class="img6"/>
-			</view> -->
+			</view>
 			<view class="headLayout_2">
 				<view bindtap="room">
 					<image src="http://cdn.xiaodingdang1.com/2024/12/26/2bd663fbfc134aa5936bc6b85ef0f012.png" mode="" class="img5"/>
@@ -46,18 +48,18 @@
 				</view>
 			</view>
 		</view>
-		<!-- <view class="img2">
+		<view class="img2">2
 			<image src="http://cdn.xiaodingdang1.com/2025/01/02/302f30b70b02450f8aa222764c01ac69.png" mode="" class="img2_3" bindtap="capital"/>
 			<image src="http://cdn.xiaodingdang1.com/2025/01/02/b327feaceed34b30a7593724a898bf82.png" mode="" class="img2_4" bindtap="clientList"/>
 			<image src="http://cdn.xiaodingdang1.com/2025/01/02/4773f6490f1b4e829c0c9d1a4a77319b.png" mode="" class="img2_5" bindtap="employeeManagement"/>
-		</view> -->
+		</view>
 		<view class="img2">
 			<image src="http://cdn.xiaodingdang1.com/2025/03/01/81018295d621453ea48701e996a413b0.png" mode="" class="img2_3" bindtap="nursing"/>
 			<image src="http://cdn.xiaodingdang1.com/2025/02/11/97402d15f69c49b98e4d3f010025a2f7.png" mode="" class="img2_4"  bindtap="dataMessage"/>
 			<image src="http://cdn.xiaodingdang1.com/2025/01/02/4773f6490f1b4e829c0c9d1a4a77319b.png" mode="" class="img2_5" bindtap="employeeManagement"/>
-		</view>
-	</view>
-	<view class="img" wx:if="{{roleCode=='SALES'}}">
+		</view> -->
+	<!-- </view> -->
+	<!-- <view class="img" wx:if="{{roleCode=='SALES'}}">
 	  <view class="headLayout1">
 			<view class="headLayout1_1" bindtap="onClick" data-index="0">
 				<image src="http://cdn.xiaodingdang1.com/2024/12/26/f9743601546146b095747c11f0384f15.png" mode="" class="img4"/>
@@ -68,10 +70,10 @@
 		</view>
 		<view class="img2">
 			<image src="http://cdn.xiaodingdang1.com/2025/03/07/ee730ee95509429c970f677708190b6a.png" mode="" class="img2_3" bindtap="capital"/>
-			<!-- <image src="http://cdn.xiaodingdang1.com/2025/01/02/85169f79fdc24ac9b938128d2aa35d37.png" mode="" class="img2_3" bindtap="onClick" data-index="2"/> -->
+			<image src="http://cdn.xiaodingdang1.com/2025/01/02/85169f79fdc24ac9b938128d2aa35d37.png" mode="" class="img2_3" bindtap="onClick" data-index="2"/>1
 			<image src="http://cdn.xiaodingdang1.com/2025/01/02/b1692ca2c0ab4a1094d5356b6ff9d1f7.png" mode="" class="img2_4" bindtap="onClick" data-index="3"/>
 			<image src="http://cdn.xiaodingdang1.com/2025/01/07/42cefbb20ca5465d867f98f45a1d7996.png" mode="" class="img2_5" bindtap="onClick" data-index="4"/>
-		</view>
+		</view> -->
 		<!-- <view class="headLayout2">
 			<view class="headLayout1_1" bindtap="onClick" data-index="2">
 				<image src="http://cdn.xiaodingdang1.com/2024/12/26/541dafcb9a3c451f9960ed607a5d37d9.png" mode="" class="img4"/>
@@ -80,7 +82,7 @@
 			<image src="http://cdn.xiaodingdang1.com/2024/12/26/507e15ed304b4161a6565e5bc05e7bdf.png " mode="" class="img4"/>
 			</view>
 		</view> -->
-	</view>
+	<!-- </view> -->
 	</view>
 	<view class="hints">
 		<view class="hint">

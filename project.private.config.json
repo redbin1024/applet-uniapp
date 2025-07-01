@@ -10,11 +10,32 @@
     "miniprogram": {
       "list": [
         {
-          "name": "packageA/pages/dynamic/dynamic",
-          "pathName": "packageA/pages/dynamic/dynamic",
+          "name": "components/svg-icon/indexLeft",
+          "pathName": "components/svg-icon/indexLeft",
           "query": "",
           "scene": null,
           "launchMode": "default"
+        },
+        {
+          "name": "pages/freshIndex/index",
+          "pathName": "pages/freshIndex/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packageA/pages/TenantMenu/index",
+          "pathName": "packageA/pages/TenantMenu/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packageA/pages/dynamic/dynamic",
+          "pathName": "packageA/pages/dynamic/dynamic",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         },
         {
           "name": "packageA/pages/momCommunity/momCommunity",

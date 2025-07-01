@@ -15,8 +15,8 @@ Component({
   data: {
 	listTab:['全部','客户餐单'],
 	tabIndex:0,
-	currentYear: 2025,
-    currentMonth: 6,
+	currentYear: '',
+    currentMonth: '',
 	daysArray: [],
 	myMenuData:'',
 	form:{
@@ -33,6 +33,7 @@ Component({
   },
   lifetimes:{
   attached:function (params) {
+	this.getDate()
 	this.generateCalendarData();
 	this.getStandardMenu(this.data.date)
   }
@@ -41,6 +42,15 @@ Component({
    * 组件的方法列表
    */
   methods: {
+	  getDate(){
+		const d = new Date();
+		const year = d.getFullYear(); // 2025
+		const month = d.getMonth() + 1; // 7 (注意月份从0开始)
+		this.setData({
+			currentYear:year,
+			currentMonth:month
+		})
+	  },
 	getRoomCustomer(date){//获取入住宝妈列表
 		let left=this
 		let data={

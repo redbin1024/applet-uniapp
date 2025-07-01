@@ -165,9 +165,10 @@
     "pages/clientFollowups/index",
     "pages/serviceStaff/serviceList/index",
     "pages/serviceStaff/serviceAdd/index",
-	"pages/classifyTag/index",
-	"packageA/pages/customerMenu/add/index",
-	"packageA/pages/customerMenu/save/index"
+    "pages/classifyTag/index",
+    "packageA/pages/customerMenu/add/index",
+    "packageA/pages/customerMenu/save/index",
+    "packageA/pages/TenantMenu/index"
   ],
   "subPackages": [
     {

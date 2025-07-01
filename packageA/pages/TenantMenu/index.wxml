@@ -1,0 +1,100 @@
+<view >
+	<!--roleCode=='BOSS'||roleCode=='SALES_MANAGER'||roleCode=='ADMIN'-->
+	<view wx:if="{{roleCode=='BOSS'||roleCode=='SALES_MANAGER'||roleCode=='ADMIN'}}">
+	<view class="containerIndex">
+			<view class="containerRight" bindtap="guestCapital">
+				<image src="/components/svg-icon/indexLeft.svg" class="containerRightImg"></image>
+				<!-- 其它内容 -->
+				<view class="containerRight1">
+				<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/aba9e8a676ef4fda85b901d517ebef32.png"></image>
+				<view class="containerRight-title">客资管理</view>
+				<view class="card-desc">智能化帮您更快成交</view>
+				</view>
+			  </view>
+		<view class="containerLeft">
+			<view class="containerLeftTop" bindtap="room">
+				<image src="/components/svg-icon/indexRightTop.svg" class="containerLeftTopImg"></image>
+				<view class="containerLeftTop1">
+					<view class="containerLeftTopimg">
+					  <image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/8ccfa63f42e44005964388651b95d19a.png"></image>
+					</view>
+				  <view class="containerLeftTopContent">
+					  <view class="card-title">房态管理</view>
+					  <view class="card-desc">智能化排房</view>
+				  </view>
+				</view>
+			</view>
+			<view class="containerLeftTop" bindtap="capital">
+				<image src="/components/svg-icon/indexRightBottom.svg" class="containerLeftTopImg"></image>
+				<view class="containerLeftTop1">
+					<view class="containerLeftTopimg">
+					  <image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/892256ab47c241208d8de58e40df0ab6.png"></image>
+					</view>
+				  <view class="containerLeftTopContent">
+					  <view class="card-title">客户轨迹</view>
+					  <view class="card-desc">分析客户轨迹</view>
+				  </view>
+				</view>
+			</view>
+		</view>
+	  </view>
+	  <view class="containerBottom">
+		<view class="containerBottom1" bindtap="nursing">
+		  <image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/ff2742a1aedc4d1eafef433bdf9e77db.png"></image>
+		  <view class="card-title">护理管理</view>
+		  <view class="card-desc">查看护理服务信息</view>
+		</view>
+		<view class="containerBottom2" bindtap="dataMessage">
+		  <image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/7f4f556fc8c343c2bb8b8a043bbb984a.png"></image>
+		  <view class="card-title">数据分析</view>
+		  <view class="card-desc">智能化更快分析</view>
+		</view>
+		<view class="containerBottom3" bindtap="employeeManagement">
+		  <image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/d2a3a844131f4f60b030f78c03114781.png"></image>
+		  <view class="card-title">后台配置</view>
+		  <view class="card-desc">录入房间搭建</view>
+		</view>
+	</view>
+</view>
+<!--roleCode=='SALES'-->
+<view wx:if="{{roleCode=='SALES'}}">
+	<view class="containerIndex">
+		<view class="containerRight" bindtap="onClick" data-index="0">
+			<image src="/components/svg-icon/indexLeft.svg" class="containerRightImg"></image>
+			<!-- 其它内容 -->
+			<view class="containerRight1">
+			<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/aba9e8a676ef4fda85b901d517ebef32.png"></image>
+			<view class="containerRight-title">客资管理</view>
+			<view class="card-desc">智能化帮您更快成交</view>
+			</view>
+		  </view>
+		  <view class="containerRight" bindtap="onClick" data-index="1">
+			<image src="/components/svg-icon/indexLeft1.svg" class="containerRightImg1"></image>
+			<!-- 其它内容 -->
+			<view class="containerRight1">
+			<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/8ccfa63f42e44005964388651b95d19a.png"></image>
+			<view class="containerRight-title">房态管理</view>
+			<view class="card-desc">智能化帮您更快排房</view>
+			</view>
+		  </view>
+  </view>
+	  <view class="containerBottom">
+		  <view class="containerBottom1" bindtap="capital">
+			<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/892256ab47c241208d8de58e40df0ab6.png"></image>
+			<view class="card-title">客户轨迹</view>
+			<view class="card-desc">分析客户轨迹</view>
+		  </view>
+		  <view class="containerBottom2" bindtap="onClick" data-index="3">
+			<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/7f4f556fc8c343c2bb8b8a043bbb984a.png"></image>
+			<view class="card-title">数据分析</view>
+			<view class="card-desc">智能化更快分析</view>
+		  </view>
+		  <view class="containerBottom3" bindtap="onClick" data-index="4">
+			<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/d2a3a844131f4f60b030f78c03114781.png"></image>
+			<view class="card-title">后台配置</view>
+			<view class="card-desc">录入房间搭建</view>
+		  </view>
+	  </view>
+</view>
+	  
+</view>
