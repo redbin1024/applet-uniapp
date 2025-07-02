@@ -9,6 +9,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+	suiteStatusList:[],
     currentTime: "",
     nowYear: "",
     nowMonth: "",
@@ -685,6 +686,29 @@ Page({
     });
     this.selectComponent("#swiper").init(currentIndex);
   },
+//   getRoomType() {//查询全部房型
+//     let left = this
+//     let data = {
+//       year:left.data.roomYear,
+//       month:left.data.roomMonth
+//     }
+//     if (left.data.suiteId) {
+//       data.suitesId = left.data.suiteId
+//     }
+//     axios.get(api.suiteStatus, data).then(res => {
+//       if (res.data.code == 200) {
+//          left.setData({
+//           suiteStatusList:res.data.data
+//          })
+//       } else {
+//         wx.showToast({
+//           title: res.data.msg,
+//           icon: 'none',
+//           duration: 2000//持续的时间
+//         })
+//       }
+//     })
+//   },
   /**
    * 时间选择事件回调
    * @param {事件} e 

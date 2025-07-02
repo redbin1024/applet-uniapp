@@ -1192,3 +1192,28 @@ page {
 .roomBlick{
 	height: 100rpx;
 }
+
+
+.tab-scroll1{
+	margin-right: 60rpx;
+}
+.tab-scroll{
+	white-space: nowrap;
+	width: 100%;
+	padding:40rpx 32rpx;
+	background: #fff;
+}
+.roomScroll1{
+	display:flex;
+}
+.roomScroll{
+	display: flex;
+	align-items: center;
+	margin-right: 50rpx;
+}
+.roomScrollTitle{
+	color: #646464;
+	font-size: 28rpx;
+	margin-left: 10rpx;
+	font-weight: bold;
+}

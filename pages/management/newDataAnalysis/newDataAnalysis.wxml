@@ -21,21 +21,21 @@
     </view>
   </view>
   <view class="content">
-    <view class="content1">
+    <!-- <view class="content1">
       <view class="content1_1" bindtap="analysisDetails" data-name="月子套房" data-module="room">
         <image src="http://cdn.xiaodingdang1.com/2024/11/23/787eacdc44604034bd2edf88da39369c.png" mode="" style="width:100%;height:248rpx"/>
       </view>
       <view class="content1_1" bindtap="analysisDetails" data-name="宝妈社区" data-module="community">
         <image src="http://cdn.xiaodingdang1.com/2024/11/23/b40ab11de0a24a8ab9d006775509ac9b.png" mode="" style="width:100%;height:248rpx"/>
       </view>
-      <!-- <view class="content1_2">
+      <view class="content1_2">1
         <view bindtap="analysisDetails" data-name="月子膳食" data-module="meal">
         <image src="http://cdn.xiaodingdang1.com/2024/07/12/c382e4b46a7d495695df0775a2d0c038.png" mode="" style="width: 312rpx;height: 116rpx;"/>
         </view>
         <view bindtap="analysisDetails" data-name="护理团队" data-module="staff">
         <image src="http://cdn.xiaodingdang1.com/2024/07/12/d1591292371945338ce007e286770a2e.png" mode="" style="width: 326rpx;height: 116rpx;"/>
         </view>
-      </view> -->
+      </view>
     </view>
     <view class="content2">
       <view bindtap="analysisDetails" data-name="产后康复" data-module="recovery" class="content2_1">
@@ -47,7 +47,44 @@
       <view bindtap="analysisDetails" data-name="护理团队" data-module="staff" class="content2_1">
         <image src="http://cdn.xiaodingdang1.com/2024/11/23/f9daefe6a7024432a5d771f04e0144af.png" mode=""style="width:100%;height: 220rpx;"/>
       </view>
-    </view>
+	</view> -->
+	<view class="containerIndex">
+			<view class="containerRight" bindtap="analysisDetails" data-name="月子套房" data-module="room">
+				<image src="/components/svg-icon/indexLeft.svg" class="containerRightImg"></image>
+				<!-- 其它内容 -->
+				<view class="containerRight1">
+				<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/02/0e40f68fd67141c1a0f326348671381d.png"></image>
+				<view class="containerRight-title">月子套房</view>
+				<view class="card-desc">月子套房数据</view>
+				</view>
+			  </view>
+			  <view class="containerRight" bindtap="analysisDetails" data-name="宝妈社区" data-module="community">
+				<image src="/components/svg-icon/indexLeft1.svg" class="containerRightImg1"></image>
+				<!-- 其它内容 -->
+				<view class="containerRight1">
+				<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/02/fc9a4a26a4104a3f8879573aa2e63705.png"></image>
+				<view class="containerRight-title">宝妈社区</view>
+				<view class="card-desc">宝妈社区数据</view>
+				</view>
+			  </view>
+	  </view>
+		  <view class="containerBottom">
+			  <view class="containerBottom1" bindtap="analysisDetails" data-name="产后康复" data-module="recovery">
+				<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/02/c331325052c448b6a771ef6ce854f5b1.png"></image>
+				<view class="card-title">产后康复</view>
+				<view class="card-desc">产后康复数据</view>
+			  </view>
+			  <view class="containerBottom2" bindtap="analysisDetails" data-name="月子膳食" data-module="meal">
+				<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/02/c63a449637e44e85bb0a8c93828957af.png"></image>
+				<view class="card-title">月子膳食</view>
+				<view class="card-desc">月子膳食数据</view>
+			  </view>
+			  <view class="containerBottom3" bindtap="analysisDetails" data-name="护理团队" data-module="staff">
+				<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/02/00b1def511f842e4b5fae98990254e48.png"></image>
+				<view class="card-title">护理团队</view>
+				<view class="card-desc">护理团队数据</view>
+			  </view>
+		  </view>
   </view>
   <view class="autoFit">
     <view class="autoFitTitle">

@@ -22,15 +22,37 @@
 		</view> -->
 	</view>
 	<view class="img">
-		<view class="img1">
+		<!-- <view class="img1">
 			<image src="http://cdn.xiaodingdang1.com/2025/03/07/d7f99852f3bf456fa04e17e9c9300b80.png" mode="" bindtap="onClick" data-index="0"/>
 		</view>
 		<view class="img1">
 			<image src="http://cdn.xiaodingdang1.com/2025/03/07/916c227f70124ed39d838d78051be160.png" mode="" bindtap="onClick" data-index="1"/>
-		</view>
+		</view> -->
 		<!-- <view class="img1">
 			<image src="http://cdn.xiaodingdang1.com/2025/01/07/83ef2bbe1e554fc2b3623ab2f9857052.png" mode="" bindtap="onClick" data-index="2"/>
 		</view> -->
+		<view class="employeeAnalysis" bindtap="onClick" data-index="0">
+			<view class="employeeAnalysis1">
+				<image src="http://cdn.xiaodingdang1.com/2025/07/02/d943b9f80c3b4031bea4cc81b00ea397.png" mode=""/>
+			</view>
+			<view class="employeeAnalysis2">
+				<view class="employeeAnalysis2_1">标签配置</view>
+				<view class="employeeAnalysis2_2">
+					宝妈小叮当客户端服务内容标签配置
+				</view>
+			</view>
+		 </view>
+		 <view class="employeeAnalysis" bindtap="onClick" data-index="1">
+			 <view class="employeeAnalysis1">
+				 <image src="http://cdn.xiaodingdang1.com/2025/07/02/269f7f5d6e424d50877b12024be1b663.png" mode=""/>
+			 </view>
+			 <view class="employeeAnalysis2">
+				 <view class="employeeAnalysis2_1">宝妈创建</view>
+				 <view class="employeeAnalysis2_2">
+					宝妈小叮当客户端服务笔记宝妈创建
+				 </view>
+			 </view>
+		  </view>
 	</view>
 	</view>
 

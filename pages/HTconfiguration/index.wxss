@@ -158,3 +158,141 @@ font-weight: bold;
 	width: 100%;
 	height: 286rpx;
 }
+
+
+
+.containerIndex {
+	display: flex;
+	justify-content: space-between;
+	width: 100%;
+}
+
+.header {
+	text-align: center;
+	margin-bottom: 20px;
+}
+.containerRight {
+	position: relative;
+}
+.containerRightImg{
+	width: 350rpx;
+	height: 286rpx;
+}
+.containerRightImg1{
+	width: 350rpx;
+	height: 286rpx;
+	transform: rotate(180deg);
+}
+.containerRight1{
+	width: 100%;
+	position: absolute;
+	top: 40rpx;
+	text-align: center;
+}
+.containerRight-title {
+	font-size: 32rpx;
+	margin-top: 36rpx;
+	margin-bottom: 3px;
+	font-weight: bold;
+	color: #1C2438;
+}
+
+.containerLeft {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	row-gap: 12rpx;
+	width: 45%;
+}
+.containerLeftTop{
+	position: relative;
+}
+.containerLeftTopimg {
+	width: 50%;
+	text-align: center;
+}
+
+.containerLeftTopImg{
+	width: 350rpx;
+	height: 130rpx;
+}
+.containerLeftTop1{
+	width: 100%;
+	position: absolute;
+	top: 22rpx;
+	display: flex;
+}
+
+.containerLeftBottom {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	background: linear-gradient(to bottom, #FEF7EB, #FFFFFF);
+	width: 90%;
+	height: 110rpx;
+	padding: 20rpx 30rpx;
+	filter: drop-shadow(0px 0px 6px rgba(178, 178, 178, .25));
+	border-radius: 24rpx;
+	clip-path: path('M300 1.5C314.083 1.5 325.5 12.9167 325.5 27V109C325.5 123.083 314.083 134.5 300 134.5H27.917C13.063 134.5 1.35294 121.854 2.49219 107.044L8.7998 25.0439C9.82189 11.7587 20.9001 1.50007 34.2246 1.5H300Z');
+}
+
+.card {
+	background: linear-gradient(to bottom, #E9F6FE, #FFFFFF);
+	border-radius: 5px;
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+	padding: 20px;
+	/* width: calc(50% - 10px); */
+	text-align: center;
+}
+
+.icon {
+	width: 90rpx;
+	height: 90rpx;
+}
+
+.card-title {
+	font-size: 32rpx;
+	margin-bottom: 3px;
+	font-weight: bold;
+	color: #1C2438;
+}
+
+.card-desc {
+	font-size: 24rpx;
+	color: #A5B0BB;
+}
+
+
+.containerBottom {
+	display: flex;
+	justify-content: space-between;
+	margin-top: 15rpx;
+	padding: 0 5rpx;
+}
+
+.containerBottom1 {
+	width: 30%;
+	background: linear-gradient(to bottom, #E9FAFE, #FFFFFF);
+	border: 2rpx solid #FFFFFF;
+	text-align: center;
+	border-radius: 24rpx;
+	padding: 29rpx 0;
+}
+
+.containerBottom2 {
+	width: 30%;
+	background: linear-gradient(to bottom, #FEEDEF, #FFFFFF);
+	border: 2rpx solid #FFFFFF;
+	text-align: center;
+	border-radius: 24rpx;
+	padding: 29rpx 0;
+}
+
+.containerBottom3 {
+	width: 30%;
+	background: linear-gradient(to bottom, #F4F5FF, #FFFFFF);
+	border: 2rpx solid #FFFFFF;
+	text-align: center;
+	border-radius: 24rpx;
+	padding: 29rpx 0;
+}

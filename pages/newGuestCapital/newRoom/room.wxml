@@ -250,6 +250,18 @@
 				</swiper-limited-load>
 				<view class="roomBlick"></view>
 			</view>
+			<!-- <view class="tab-scroll1">
+				<scroll-view scroll-x class="tab-scroll">
+					<view class="roomScroll1">
+						<view class="roomScroll" wx:for="{{suiteStatusList}}" wx:key="index">
+						 <image src="http://cdn.xiaodingdang1.com/2025/06/13/89941783d7394530b972e7961d45a7c5.png" mode="" style="width: 20rpx;height: 20rpx;"/>
+						 <view class="roomScrollTitle">
+							{{item.roomName?item.roomName:'--'}}({{item.occupiedTotal?item.occupiedTotal:0}}/{{item.sumTotal?item.sumTotal:0}})
+						 </view>
+						</view>
+					</view>
+			</scroll-view>
+			</view> -->
     </view>
   </view>
 	</scroll-view>

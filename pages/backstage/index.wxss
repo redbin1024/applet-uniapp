@@ -118,3 +118,32 @@ font-weight: bold;
 	left: 20%;
 	bottom: 200rpx;
 }
+
+
+
+.employeeAnalysis{
+	display: flex;
+	align-items: center;
+	background: linear-gradient(to bottom, #E9F6FE, #FFFFFF);
+	padding: 60rpx 60rpx;
+	border-radius: 24rpx;
+	border: 3rpx solid #fff;
+	margin-bottom: 30rpx;
+}
+.employeeAnalysis1{
+	width:24%;
+}
+.employeeAnalysis1 image{
+	width: 100rpx;
+	height: 100rpx;
+}
+.employeeAnalysis2_1{
+	font-size: 36rpx;
+	color: #333333;
+	font-weight: bold;
+	margin-bottom: 10rpx;
+}
+.employeeAnalysis2_2{
+	font-size: 26rpx;
+	color: #cccccc;
+}

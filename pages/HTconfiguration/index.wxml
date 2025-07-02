@@ -22,14 +22,14 @@
 		</view>
 	</view>
 	<view class="img">
-	  <view class="headLayout">
+	  <!-- <view class="headLayout">
 			<view class="headLayout_1"  bindtap="channelAnalysis">
 				<image src="http://cdn.xiaodingdang1.com/2024/12/27/3661650392344c8dab11de1c2be8b883.png" mode="" class="img6"/>
 			</view>
 			<view class="headLayout_2" bindtap="dataMessage">
 					<image src="http://cdn.xiaodingdang1.com/2024/12/27/5693b46a40da49af970e83b0fd5f7fdb.png" mode="" class="img6"/>
 			</view>
-		</view>
+		</view> -->
 		<!-- <view class="headLayout">
 			<view class="headLayout_1"  bindtap="channel">
 				<image src="http://cdn.xiaodingdang1.com/2025/01/22/32dfae7200f640de8e92d69ae15ad24f.png" mode="" class="img6"/>
@@ -38,12 +38,51 @@
 					<image src="http://cdn.xiaodingdang1.com/2025/01/22/e7abf96b626847f6902eaa8f76bea2f9.png" mode="" class="img6"/>
 			</view>
 		</view> -->
-		<view class="img2">
+		<!-- <view class="img2">
 			<image src="http://cdn.xiaodingdang1.com/2025/03/01/fce75e8136814678adbdb55f847eb5c1.png" mode="" class="img2_3" bindtap="nursing"/>
 			<image src="http://cdn.xiaodingdang1.com/2025/03/01/49acdddd3e4e4ae6b89e8a193bb7db72.png" mode="" class="img2_4" bindtap="tagConfiguration"/>
 			<image src="http://cdn.xiaodingdang1.com/2025/03/01/a5371fcc4b674b2eaaf59aa1080042fd.png" mode="" class="img2_5" bindtap="channel"/>
 		</view>
 	</view>
-	</view>
+	</view> -->
+		<view class="containerIndex">
+			<view class="containerRight" bindtap="channelAnalysis">
+				<image src="/components/svg-icon/indexLeft.svg" class="containerRightImg"></image>
+				<!-- 其它内容 -->
+				<view class="containerRight1">
+				<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/aba9e8a676ef4fda85b901d517ebef32.png"></image>
+				<view class="containerRight-title">员工配置</view>
+				<view class="card-desc">录入企业员工</view>
+				</view>
+			  </view>
+			  <view class="containerRight" bindtap="dataMessage">
+				<image src="/components/svg-icon/indexLeft1.svg" class="containerRightImg1"></image>
+				<!-- 其它内容 -->
+				<view class="containerRight1">
+				<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/8ccfa63f42e44005964388651b95d19a.png"></image>
+				<view class="containerRight-title">房间管理</view>
+				<view class="card-desc">智能化帮您更快排房</view>
+				</view>
+			  </view>
+	  </view>
+		  <view class="containerBottom">
+			  <view class="containerBottom1" bindtap="nursing">
+				<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/02/aa99c4fa092845eca21e597da52c54ca.png"></image>
+				<view class="card-title">护理配置</view>
+				<view class="card-desc">自定义护理配置</view>
+			  </view>
+			  <view class="containerBottom2" bindtap="tagConfiguration">
+				<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/7f4f556fc8c343c2bb8b8a043bbb984a.png"></image>
+				<view class="card-title">客户标签</view>
+				<view class="card-desc">员工跟进客户标签</view>
+			  </view>
+			  <view class="containerBottom3" bindtap="channel">
+				<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/02/4638259e00bf49f099f2cb0987c73e55.png"></image>
+				<view class="card-title">渠道录入</view>
+				<view class="card-desc">自定义创建渠道</view>
+			  </view>
+		  </view>
+		  </view>
+</view>
 </view>
 </view>

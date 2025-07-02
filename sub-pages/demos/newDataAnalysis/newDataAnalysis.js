@@ -308,7 +308,7 @@ trajectoryTop(){//客户轨迹分析-头部信息
       },
       {
         value:res.data.data.FWPLSJ[4].duration,
-        name:res.data.data.FWPLSJ[4].title+res.data.data.FWPLSJ[3].duration+'分钟',
+        name:res.data.data.FWPLSJ[4].title+res.data.data.FWPLSJ[4].duration+'分钟',
         itemStyle: {color: '#F56A75'}
       },
       {
@@ -320,10 +320,11 @@ trajectoryTop(){//客户轨迹分析-头部信息
     let ZHFWDTDynamics=res.data.data.ZHFWDTDynamics
     if(res.data.data.ZHFWDTDynamics.length>0){
       ZHFWDTDynamics.forEach(item=>{
-        let lastTime=item.lastTime.slice(0, 10);
+        let lastTime=item.lastTime.slice(0, 10);  
         item.lastTime=lastTime
       })
-    }
+	}
+	console.log(data1);
      left.setData({
       trajectoryTop:res.data.data,
       fwplcs:data,
@@ -413,6 +414,7 @@ trajectoryTop(){//客户轨迹分析-头部信息
                     color: '#fff', // 设置文本颜色为红色
                     position: 'inside', // 在饼图内部显示标签
                     formatter: function (params) {
+						console.log(params);
                       // 当数据为0时不显示任何内容
                       if (params.value === 0) {
                           return '';

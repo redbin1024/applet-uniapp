@@ -13,11 +13,11 @@
 	position: relative;
 }
 .containerRightImg{
-	width: 350rpx;
+	width: 335rpx;
 	height: 286rpx;
 }
 .containerRightImg1{
-	width: 350rpx;
+	width: 325rpx;
 	height: 286rpx;
 	transform: rotate(180deg);
 }
@@ -51,7 +51,7 @@
 }
 
 .containerLeftTopImg{
-	width: 350rpx;
+	width: 320rpx;
 	height: 130rpx;
 }
 .containerLeftTop1{

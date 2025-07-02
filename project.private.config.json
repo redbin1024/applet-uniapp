@@ -10,11 +10,39 @@
     "miniprogram": {
       "list": [
         {
-          "name": "components/svg-icon/indexLeft",
-          "pathName": "components/svg-icon/indexLeft",
+          "name": "pages/newGuestCapital/newRoom/room",
+          "pathName": "pages/newGuestCapital/newRoom/room",
           "query": "",
           "scene": null,
           "launchMode": "default"
+        },
+        {
+          "name": "pages/management/newDataAnalysis/newDataAnalysis",
+          "pathName": "pages/management/newDataAnalysis/newDataAnalysis",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/backstage/index",
+          "pathName": "pages/backstage/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/dataAnalysis/index",
+          "pathName": "pages/dataAnalysis/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "components/svg-icon/indexLeft",
+          "pathName": "components/svg-icon/indexLeft",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         },
         {
           "name": "pages/freshIndex/index",
