@@ -17,6 +17,20 @@
           "launchMode": "default"
         },
         {
+          "name": "pages/newGuestCapital/newRoom/room",
+          "pathName": "pages/newGuestCapital/newRoom/room",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/newGuestCapital/newRoom/room",
+          "pathName": "pages/newGuestCapital/newRoom/room",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
           "name": "pages/management/newDataAnalysis/newDataAnalysis",
           "pathName": "pages/management/newDataAnalysis/newDataAnalysis",
           "query": "",

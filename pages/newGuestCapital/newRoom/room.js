@@ -96,14 +96,15 @@ Page({
       cachePageDataMap: new Map(),
       selectedYearMonth: `${this.data.currentYear}-${this.data.currentMonth + 1 < 10 ? '0' : ''}${this.data.currentMonth + 1}`,
     });
-
+     console.log(this.data.selectedYearMonth);
     this.refresh(Utils.KNOWN_INDEX);
   },
   onShow() {
     let refreshIf=wx.getStorageSync('refreshIf')
     if(refreshIf){
       this.reset(this.data.currentIndex)
-    }
+	}
+	this.getRoomType()
   },
   tab(e) {
     let index = e.currentTarget.dataset.index;
@@ -168,8 +169,10 @@ Page({
     this.setData({
       cluEpullDownShow: !this.data.cluEpullDownShow,
       typeName: "选择房型",
-      suiteId: '',
-    });
+	  suiteId: '',
+	  choiceIndex: -1,
+	});
+	this.getRoomType()
     this.reset();
     wx.setPageStyle({
       style: {
@@ -182,10 +185,11 @@ Page({
       cluEpullDownShow: !this.data.cluEpullDownShow,
     });
     if (this.data.dateType == 1) {
-      this.reset();
+	  this.reset();
+	  this.getRoomType()
     }
     if (this.data.dateType == 2) {
-      this.occupationRange()
+	  this.occupationRange()
     }
     wx.setPageStyle({
       style: {
@@ -510,7 +514,8 @@ Page({
     }
     if (current != NO_PREV_PAGE && current != NO_NEXT_PAGE && current < that.data.currentIndex) {
       this.updateDate(-1);
-    }
+	}
+	this.getRoomType()
     that.setData({
       currentIndex: current
     })
@@ -686,29 +691,29 @@ Page({
     });
     this.selectComponent("#swiper").init(currentIndex);
   },
-//   getRoomType() {//查询全部房型
-//     let left = this
-//     let data = {
-//       year:left.data.roomYear,
-//       month:left.data.roomMonth
-//     }
-//     if (left.data.suiteId) {
-//       data.suitesId = left.data.suiteId
-//     }
-//     axios.get(api.suiteStatus, data).then(res => {
-//       if (res.data.code == 200) {
-//          left.setData({
-//           suiteStatusList:res.data.data
-//          })
-//       } else {
-//         wx.showToast({
-//           title: res.data.msg,
-//           icon: 'none',
-//           duration: 2000//持续的时间
-//         })
-//       }
-//     })
-//   },
+  getRoomType() {//查询全部房型
+    let left = this
+    let data = {
+      year:left.data.currentYear,
+      month:left.data.currentMonth
+    }
+    if (left.data.suiteId) {
+      data.suitesId = left.data.suiteId
+    }
+    axios.get(api.suiteStatus, data).then(res => {
+      if (res.data.code == 200) {
+         left.setData({
+          suiteStatusList:res.data.data
+         })
+      } else {
+        wx.showToast({
+          title: res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+      }
+    })
+  },
   /**
    * 时间选择事件回调
    * @param {事件} e 
@@ -725,6 +730,7 @@ Page({
       selectedYearMonth: selectedDate,
       knownDateStr: `${selectedYear}-${selectedMonth.toString().padStart(2, '0')}`,
     }, () => {
+		this.getRoomType()
       this.reset();
     });
   },
@@ -754,19 +760,21 @@ Page({
     let that = this
     if (that.data.currentIndex - 1 < 0) {
       return
-    }
+	}
+	this.getRoomType()
     that.setData({
       current: that.data.currentIndex - 1
-    })
+	})
   },
   onClickNext: function (e) {
     let that = this
     if (that.data.currentIndex + 1 > that.data.total - 1) {
       return
-    }
+	}
+	this.getRoomType()
     that.setData({
       current: that.data.currentIndex + 1,
-    })
+	})
   },
   reset(index = Utils.KNOWN_INDEX) {
     this.data.cachePageDataMap.clear();

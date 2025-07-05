@@ -366,6 +366,7 @@ module.exports = {
 		   getRoomCustomer: baseUrl + "mp/daily/menu/getRoomCustomer", //获取入住宝妈列表
 		   getCustomerMenu: baseUrl + "mp/daily/menu/getCustomerMenu", //获取客户个性化餐单
 		   getCustomerMenuClean: baseUrl + "mp/daily/menu/getCustomerMenuClean", //清除客户个性化餐单
+		   suiteStatus: baseUrl + "mp/room/suiteStatus", //查询套餐占用状态
 };
 
 

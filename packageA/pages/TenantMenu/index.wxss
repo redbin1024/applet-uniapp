@@ -11,9 +11,10 @@
 }
 .containerRight {
 	position: relative;
+	width: 50%;
 }
 .containerRightImg{
-	width: 335rpx;
+	width: 350rpx;
 	height: 286rpx;
 }
 .containerRightImg1{
@@ -40,7 +41,7 @@
 	flex-direction: column;
 	align-items: flex-end;
 	row-gap: 12rpx;
-	width: 45%;
+	width: 50%;
 }
 .containerLeftTop{
 	position: relative;
@@ -51,8 +52,8 @@
 }
 
 .containerLeftTopImg{
-	width: 320rpx;
-	height: 130rpx;
+	width: 350rpx;
+	height: 133rpx;
 }
 .containerLeftTop1{
 	width: 100%;
@@ -105,10 +106,11 @@
 	display: flex;
 	justify-content: space-between;
 	margin-top: 15rpx;
+	padding: 0 20rpx;
 }
 
 .containerBottom1 {
-	width: 30%;
+	width: 31%;
 	background: linear-gradient(to bottom, #E9FAFE, #FFFFFF);
 	border: 2rpx solid #FFFFFF;
 	text-align: center;
@@ -117,7 +119,7 @@
 }
 
 .containerBottom2 {
-	width: 30%;
+	width: 31%;
 	background: linear-gradient(to bottom, #FEEDEF, #FFFFFF);
 	border: 2rpx solid #FFFFFF;
 	text-align: center;
@@ -126,8 +128,16 @@
 }
 
 .containerBottom3 {
-	width: 30%;
+	width: 31%;
 	background: linear-gradient(to bottom, #F4F5FF, #FFFFFF);
+	border: 2rpx solid #FFFFFF;
+	text-align: center;
+	border-radius: 24rpx;
+	padding: 29rpx 0;
+}
+.containerBottom4{
+	width: 31%;
+	background: linear-gradient(to bottom, #FEF7EB, #FFFFFF);
 	border: 2rpx solid #FFFFFF;
 	text-align: center;
 	border-radius: 24rpx;

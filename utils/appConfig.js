@@ -30,8 +30,8 @@ const clientConfig ={
 //测试环境配置
 const test = {
     //链接配置
-    // baseUrl: 'https://test-api.xiaodingdang1.com/', 
-    baseUrl: 'https://admin-api.xiaodingdang1.com/',
+    baseUrl: 'https://test-api.xiaodingdang1.com/', 
+    // baseUrl: 'https://admin-api.xiaodingdang1.com/',
     // baseUrl: 'http://192.168.0.13:8080/',
     BaseUrl: 'https://testsss.xlvren.com/',
     base_Url: 'https://testsss.xlvren.com/',

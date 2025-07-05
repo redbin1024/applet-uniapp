@@ -79,7 +79,7 @@
 		  </view>
   </view>
 	  <view class="containerBottom">
-		  <view class="containerBottom1" bindtap="capital">
+		  <view class="containerBottom4" bindtap="capital">
 			<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/892256ab47c241208d8de58e40df0ab6.png"></image>
 			<view class="card-title">客户轨迹</view>
 			<view class="card-desc">分析客户轨迹</view>

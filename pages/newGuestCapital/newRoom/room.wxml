@@ -244,13 +244,13 @@
 				</view>
 			</view>
 			<view class="containers" wx:if="{{list.length>0}}">
-				<swiper-limited-load  id="swiper" generic:item-view="item-view" swiperHeight="{{swiperHeight-250}}"
+				<swiper-limited-load  id="swiper" generic:item-view="item-view" swiperHeight="{{swiperHeight-270}}"
 					swiperDuration="{{swiperDuration}}" list="{{list}}" current="{{current}}" total="{{total}}"
 					bindchange="swiperChange">
 				</swiper-limited-load>
-				<view class="roomBlick"></view>
+				<!-- <view class="roomBlick"></view> -->
 			</view>
-			<!-- <view class="tab-scroll1">
+			<view class="tab-scroll1">
 				<scroll-view scroll-x class="tab-scroll">
 					<view class="roomScroll1">
 						<view class="roomScroll" wx:for="{{suiteStatusList}}" wx:key="index">
@@ -261,7 +261,7 @@
 						</view>
 					</view>
 			</scroll-view>
-			</view> -->
+			</view>
     </view>
   </view>
 	</scroll-view>
