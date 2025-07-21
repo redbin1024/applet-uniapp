@@ -79,6 +79,26 @@ Page({
   onShareAppMessage() {
 
   },
+  viewTerms(){
+   this.setData({
+	showIndex:2
+   })
+   wx.setPageStyle({
+	style: {
+	  overflow: 'hidden'
+	}
+  })
+  },
+  viewPrivacy(){
+	this.setData({
+		showIndex:3
+	   }) 
+	   wx.setPageStyle({
+		style: {
+		  overflow: 'hidden'
+		}
+	  })
+  },
   bindInput(e) {//输入框
     let name = e.currentTarget.dataset.name
     let value = e.detail.value
@@ -87,15 +107,15 @@ Page({
     })
   },
   onPageScroll: function (e) {
-    if (e.scrollTop > 0) {
-      this.setData({
-        bgColor: '#ffffff'
-      })
-    } else if (e.scrollTop < 2) {
-      this.setData({
-        bgColor: ''
-      })
-    }
+    // if (e.scrollTop > 0) {
+    //   this.setData({
+    //     bgColor: '#ffffff'
+    //   })
+    // } else if (e.scrollTop < 2) {
+    //   this.setData({
+    //     bgColor: ''
+    //   })
+    // }
   },
   register() {
     wx.navigateTo({
@@ -103,6 +123,14 @@ Page({
     })
   },
   log() {
+	  if(!this.data.checkedShow){
+		wx.showToast({
+			title: '请阅读协议并确认勾选',
+			icon: 'none',
+			duration: 2000//持续的时间
+		  })
+		  return 
+	  }
     if (this.data.userName == '') {
       wx.showToast({
         title: '请填写账号',
@@ -201,7 +229,12 @@ Page({
   closePopup() {
     this.setData({
       showIndex: null
-    })
+	})
+	wx.setPageStyle({
+		style: {
+		  overflow: 'auto'
+		}
+	  })
   },
   loginDetail(){//登录
     let left=this

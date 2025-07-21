@@ -24,6 +24,13 @@
 					记住账号密码
 				</view>
 			</view> -->
+			<view class="agreement">
+				<radio checked="{{checkedShow}}" bindtap="radio"/>
+				<text class="agreement-text">我已阅读并同意</text>
+				<text class="link" bindtap="viewTerms">《用户服务协议》</text>
+				<text class="agreement-text">及</text>
+				<text class="link" bindtap="viewPrivacy">《隐私条款》</text>
+			  </view>
 		</view>
 		<view class="logBtn" bindtap="log">
 			登录
@@ -44,5 +51,39 @@ wx:if="{{showIndex=='1'}}">
     <view class="row-info">
 			{{msg}}
     </view>
+  </view>
+</view>
+
+<!-- 底部弹窗 -->
+<view class="popup-box" wx:if="{{showIndex=='2'}}" bindtap="closePopup"></view> 
+<view class="info-bottom" wx:if="{{showIndex=='2'}}">
+  <view class="row-info">
+		<view class="pop-title"> 用户服务协议 </view>
+		<view class="pop-content">
+		  微信小程序是一种基于微信平台的轻应用，为用户提供便捷、高效、安全的服务。
+		  微信小程序用户服务协议和隐私政策是用户使用微信小程序所必须遵守的规定。<br />
+		  微信小程序用户服务协议主要包括以下内容：<br />
+		  1.服务内容：微信小程序提供各种服务，包括但不限于线上购物、社交、娱乐、教育等。同时，微信平台也尊重和保护用户的个人信息和隐私权。<br />
+		  2.使用规范：用户在使用微信小程序时，需要遵守相关规定，包括但不限于不得进行恶意攻击、发布不良信息、侵犯他人权益等行为。同时，用户也需要按照平台要求填写真实有效的个人信息。<br />
+		  3.用户权利：作为微信小程序的用户，您享有以下权利：获取优质服务、自由表达观点和意见、保护自身隐私权和个人信息等。<br />
+		  4.用户义务：在享受权利的同时，您需要承担以下义务：保证填写的个人信息真实有效、遵守平台规定、不进行任何违规行为等。
+		</view>
+  </view>
+  <view class="row-btns">
+    <view class="right-confirm-btn"  bindtap="closePopup">确认</view>
+  </view>
+</view>
+<!-- 底部弹窗 -->
+<view class="popup-box" wx:if="{{showIndex=='3'}}" bindtap="closePopup"></view> 
+<view class="info-bottom" wx:if="{{showIndex=='3'}}">
+  <view class="row-info">
+		<view class="pop-title"> 用户服务协议 </view>
+		<view class="pop-content">
+			1.微信小程序平台将采取各种措施保护用户的个人信息和隐私权，包括但不限于数据加密、权限管理、内部监管等。<br />
+			2.微信小程序平台将严格控制个人信息的使用范围，只有在必要的情况下才会将个人信息提供给第三方。同时，平台将确保第三方遵守同样的隐私保护标准。
+		</view>
+  </view>
+  <view class="row-btns">
+    <view class="right-confirm-btn"  bindtap="closePopup">确认</view>
   </view>
 </view>
