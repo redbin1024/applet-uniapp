@@ -168,7 +168,9 @@
     "pages/classifyTag/index",
     "packageA/pages/customerMenu/add/index",
     "packageA/pages/customerMenu/save/index",
-    "packageA/pages/TenantMenu/index"
+    "packageA/pages/TenantMenu/index",
+    "packageA/pages/sign/index",
+    "packageA/pages/signatureDetails/index"
   ],
   "subPackages": [
     {

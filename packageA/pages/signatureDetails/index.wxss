@@ -1,0 +1,23 @@
+.sign{
+	padding: 32rpx 24rpx;
+	background: #FAFAFA;
+	height: 95vh;
+}
+  .title{
+	  color: #333333;
+	  font-size: 28rpx;
+	  font-weight: bold;
+  }
+  canvas {
+	border: 1px dashed #97B1FF;
+	border-radius: 20rpx;
+	margin-top: 20rpx;
+  }
+  .buttons{
+	  display:flex;
+	  position: fixed;
+	  bottom: 50rpx;
+  }
+  .buttons button {
+	margin: 10rpx;
+  }

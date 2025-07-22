@@ -10,11 +10,60 @@
     "miniprogram": {
       "list": [
         {
+          "name": "pages/nurse/baby/babyList/index",
+          "pathName": "pages/nurse/baby/babyList/index",
+          "query": "customerId=1907414627615031297&babyType=1&sourceType=1",
+          "scene": null,
+          "launchMode": "default"
+        },
+        {
+          "name": "packageA/pages/sign/index",
+          "pathName": "packageA/pages/sign/index",
+          "query": "Interface=babyFeedingInsert&from=%257B%2522babyId%2522%253A%25221933426107656765442%2522%252C%2522recordTime%2522%253A%25222025-07-22%252014%253A57%2522%252C%2522feedingMethod%2522%253A%2522%2522%252C%2522feedingDuration%2522%253A%2522%2522%252C%2522milkAmount%2522%253A%2522%2522%252C%2522waterAmount%2522%253A%2522%2522%252C%2522notes%2522%253A%2522%2522%252C%2522photoList%2522%253A%255B%255D%257D",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packageA/pages/sign/index",
+          "pathName": "packageA/pages/sign/index",
+          "query": "Interface=babyFeedingInsert&from=%7B%22babyId%22%3A%221933426107656765442%22%2C%22recordTime%22%3A%222025-07-22%2014%3A57%22%2C%22feedingMethod%22%3A%22%22%2C%22feedingDuration%22%3A%22%22%2C%22milkAmount%22%3A%22%22%2C%22waterAmount%22%3A%22%22%2C%22notes%22%3A%22%22%2C%22photoList%22%3A%5B%5D%7D",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packageA/pages/sign/index",
+          "pathName": "packageA/pages/sign/index",
+          "query": "Interface=api.babyFeedingInsert&from={\"babyId\":\"1933426107656765442\",\"recordTime\":\"2025-07-22 14:57\",\"feedingMethod\":\"\",\"feedingDuration\":\"\",\"milkAmount\":\"\",\"waterAmount\":\"\",\"notes\":\"\",\"photoList\":[]}",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packageA/pages/sign/index",
+          "pathName": "packageA/pages/sign/index",
+          "query": "Interface=babyFeedingInsert&from=%7B%22babyId%22%3A%221933426107656765442%22%2C%22recordTime%22%3A%222025-07-22%2014%3A57%22%2C%22feedingMethod%22%3A%22%22%2C%22feedingDuration%22%3A%22%22%2C%22milkAmount%22%3A%22%22%2C%22waterAmount%22%3A%22%22%2C%22notes%22%3A%22%22%2C%22photoList%22%3A%5B%5D%7D",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/nurse/baby/babyList/index",
+          "pathName": "pages/nurse/baby/babyList/index",
+          "query": "customerId=1907414627615031297&babyType=1&sourceType=1",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packageA/pages/sign/index",
+          "pathName": "packageA/pages/sign/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
           "name": "pages/newGuestCapital/newRoom/room",
           "pathName": "pages/newGuestCapital/newRoom/room",
           "query": "",
-          "scene": null,
-          "launchMode": "default"
+          "launchMode": "default",
+          "scene": null
         },
         {
           "name": "pages/newGuestCapital/newRoom/room",

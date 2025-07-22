@@ -244,5 +244,12 @@ Page({
       })
     }
     
+  },
+  signNext(e){
+	let id=e.currentTarget.dataset.id
+	let Interface=this.data.babyType==1?'babyFeedingGetDetail':this.data.babyType==2?'babyCareDetail':''
+	wx.navigateTo({
+        url: '/packageA/pages/signatureDetails/index?id='+id+'&Interface='+Interface,
+      })
   }
 })
