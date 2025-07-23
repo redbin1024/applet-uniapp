@@ -170,7 +170,9 @@
     "packageA/pages/customerMenu/save/index",
     "packageA/pages/TenantMenu/index",
     "packageA/pages/sign/index",
-    "packageA/pages/signatureDetails/index"
+    "packageA/pages/signatureDetails/index",
+    "packageA/pages/customerArchive/index",
+    "packageA/pages/customerArchiveDetails/index"
   ],
   "subPackages": [
     {

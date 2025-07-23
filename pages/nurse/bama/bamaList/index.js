@@ -155,4 +155,11 @@ Page({
         }
       });
   },
+  signNext(e){
+	let id=e.currentTarget.dataset.id
+	let Interface='bamaCareDetail'
+	wx.navigateTo({
+        url: '/packageA/pages/signatureDetails/index?id='+id+'&Interface='+Interface,
+      })
+  }
 })

@@ -312,26 +312,63 @@ previewImage: function(e) {
     }
     left.setData({
       'from.photoList':left.data.imgUrl
-    })
-          axios.post(left.data.id?api.babyMedicationUpdate:api.babyMedicationinsert,left.data.from).then(res => {
-              if(res.data.code==200){
-                wx.showToast({
-                  title:  '提交成功',
-                  icon: 'none',
-                  duration: 2000//持续的时间
-                })
-                setTimeout(()=>{
-                  wx.navigateBack({
-                    delta: 1  // 返回的页面数，如果 delta 大于现有页面数，则返回到首页。
-                  });
-                },2000)
-              }else{
-                wx.showToast({
-                  title:  res.data.msg,
-                  icon: 'none',
-                  duration: 2000//持续的时间
-                })
-              }
-          })
+	})
+	if (left.data.id) {
+		axios.post(api.babyMedicationUpdate,left.data.from).then(res => {
+			if(res.data.code==200){
+			  wx.showToast({
+				title:  '提交成功',
+				icon: 'none',
+				duration: 2000//持续的时间
+			  })
+			  setTimeout(()=>{
+				wx.navigateBack({
+				  delta: 1  // 返回的页面数，如果 delta 大于现有页面数，则返回到首页。
+				});
+			  },2000)
+			}else{
+			  wx.showToast({
+				title:  res.data.msg,
+				icon: 'none',
+				duration: 2000//持续的时间
+			  })
+			}
+		})
+	}else{
+		wx.showModal({
+			title: '提示',
+			content: '提交成功，是否去签字',
+			success(res) {
+			 if (res.confirm) {
+			  wx.navigateTo({
+				url: '/packageA/pages/sign/index?Interface=babyMedicationinsert'+'&from='+JSON.stringify(left.data.from),
+			  })
+			 } else if (res.cancel) {
+				axios.post(api.babyMedicationinsert,left.data.from).then(res => {
+					if(res.data.code==200){
+					  wx.showToast({
+						title:  '提交成功',
+						icon: 'none',
+						duration: 2000//持续的时间
+					  })
+					  setTimeout(()=>{
+						wx.navigateBack({
+						  delta: 1  // 返回的页面数，如果 delta 大于现有页面数，则返回到首页。
+						});
+					  },2000)
+					}else{
+					  wx.showToast({
+						title:  res.data.msg,
+						icon: 'none',
+						duration: 2000//持续的时间
+					  })
+					}
+				})
+			 }
+			}
+		})
+	}
+	
+         
   },
 })

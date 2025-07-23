@@ -153,5 +153,12 @@ Page({
     wx.navigateTo({
       url: '/pages/nurse/bama/roundsDetails/index?id='+id,
     })
+  },
+  signNext(e){
+	let id=e.currentTarget.dataset.id
+	let Interface='bamaRoundsDetail'
+	wx.navigateTo({
+        url: '/packageA/pages/signatureDetails/index?id='+id+'&Interface='+Interface,
+      })
   }
 })

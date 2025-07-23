@@ -83,11 +83,12 @@ Page({
   
 	// 保存签名
 	saveSignature() {
+		let left=this
 	  wx.canvasToTempFilePath({
 		canvasId: 'signatureCanvas',
 		success: (res) => {
-		  this.setData({ 'from.signature': res.tempFilePath,signatureImage:res.tempFilePath });
-		  this.uploadSignature()
+			left.setData({ 'from.signature': res.tempFilePath,signatureImage:res.tempFilePath });
+			left.uploadSignature()
 		  wx.showToast({ title: '签名保存成功' });
 		},
 		fail: (err) => {
@@ -98,7 +99,7 @@ Page({
 	getAdd(){
 		let left=this
 		let Interface=left.data.Interface
-		let siteApi=Interface=='babyFeedingInsert'?api.babyFeedingInsert:Interface=='babyCareInsert'?api.babyCareInsert:''
+		let siteApi=Interface=='babyFeedingInsert'?api.babyFeedingInsert:Interface=='babyCareInsert'?api.babyCareInsert:Interface=='babyMedicationinsert'?api.babyMedicationinsert:Interface=='babyDiaperinsert'?api.babyDiaperinsert:Interface=='babyRoutineinsert'?api.babyRoutineinsert:Interface=='babyBathinsert'?api.babyBathinsert:Interface=='bamaCareinsert'?api.bamaCareinsert:Interface=='bamaRoundsinsert'?api.bamaRoundsinsert:''  
 		console.log(siteApi);
 		axios.post(siteApi,left.data.from).then(res => {
 			if(res.data.code==200){
@@ -109,7 +110,7 @@ Page({
 			  })
 			  setTimeout(()=>{
 				wx.navigateBack({
-				  delta: 1  // 返回的页面数，如果 delta 大于现有页面数，则返回到首页。
+				  delta: 2  // 返回的页面数，如果 delta 大于现有页面数，则返回到首页。
 				});
 			  },2000)
 			}else{

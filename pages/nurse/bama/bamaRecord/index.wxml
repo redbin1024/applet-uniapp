@@ -32,6 +32,9 @@
 			<view class="delete" id="update1" bindtap="next" data-id="{{item.id}}">
 				编辑
 			</view>
+			<view class="signatureDetails"  bindtap="signNext" data-id="{{item.id}}" data-babyid="{{item.babyId}}">
+				签字
+			</view>
 		</view>
 		</view>
 	</view>

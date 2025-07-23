@@ -10,11 +10,25 @@
     "miniprogram": {
       "list": [
         {
+          "name": "packageA/pages/customerArchiveDetails/index",
+          "pathName": "packageA/pages/customerArchiveDetails/index",
+          "query": "",
+          "scene": null,
+          "launchMode": "default"
+        },
+        {
+          "name": "packageA/pages/customerArchive/index",
+          "pathName": "packageA/pages/customerArchive/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
           "name": "pages/nurse/baby/babyList/index",
           "pathName": "pages/nurse/baby/babyList/index",
           "query": "customerId=1907414627615031297&babyType=1&sourceType=1",
-          "scene": null,
-          "launchMode": "default"
+          "launchMode": "default",
+          "scene": null
         },
         {
           "name": "packageA/pages/sign/index",

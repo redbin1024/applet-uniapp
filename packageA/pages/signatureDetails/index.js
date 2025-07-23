@@ -23,8 +23,8 @@ Page({
 		let data={
 		  id:id
 		}
-		let Interface=this.data.Interface
-		let siteApi=Interface=='babyFeedingGetDetail'?api.babyFeedingGetDetail:Interface=='babyCareDetail'?api.babyCareDetail:''
+		let Interface=this.data.Interface     
+		let siteApi=Interface=='babyFeedingGetDetail'?api.babyFeedingGetDetail:Interface=='babyCareDetail'?api.babyCareDetail:Interface=='babyMedicationGetDetail'?api.babyMedicationGetDetail:Interface=='babyDiaperDetail'?api.babyDiaperDetail:Interface=='babyRoutineDetail'?api.babyRoutineDetail:Interface=='babyBathDetail'?api.babyBathDetail:Interface=='bamaCareDetail'?api.bamaCareDetail:Interface=='bamaRoundsDetail'?api.bamaRoundsDetail:''
 		axios.get(siteApi,data).then(res => {
 			if(res.data.code==200){
 			  let data=res.data.data
@@ -149,7 +149,7 @@ Page({
 	getAdd(){
 		let left=this
 		let Interface=left.data.Interface
-		let siteApi=Interface=='babyFeedingGetDetail'?api.babyFeedingUpdate:Interface=='babyCareDetail'?api.babyCareUpdate:''
+		let siteApi=Interface=='babyFeedingGetDetail'?api.babyFeedingUpdate:Interface=='babyCareDetail'?api.babyCareUpdate:Interface=='babyMedicationGetDetail'?api.babyMedicationUpdate:Interface=='babyDiaperDetail'?api.babyDiaperUpdate:Interface=='babyRoutineDetail'?api.babyRoutineUpdate:Interface=='babyBathDetail'?api.babyBathUpdate:Interface=='bamaCareDetail'?api.bamaCareUpdate:Interface=='bamaRoundsDetail'?api.bamaRoundsUpdate:''   
 		console.log(siteApi);
 		axios.post(siteApi,left.data.from).then(res => {
 			if(res.data.code==200){

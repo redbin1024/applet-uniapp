@@ -86,3 +86,14 @@
 	text-align: center;
 	line-height: 80rpx;
 }
+.signatureDetails{
+	width: 136rpx;
+	height: 60rpx;
+	text-align: center;
+	line-height: 60rpx;
+	font-size: 28rpx;
+	border-radius: 10rpx;
+	background: #3F6FFF;
+	color: #FFFFFF;
+	margin-left: 20rpx;
+}
