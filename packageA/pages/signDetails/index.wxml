@@ -159,6 +159,6 @@
 	<view class="blank">
 	</view>
 </view>
-<view class="btn" bindtap="cancel" data-id="{{contractDetail.id}}" wx:if="{{showBtn}}">
+<view class="btn" bindtap="cancel" data-id="{{contractDetail.id}}" wx:if="{{showBtn&&justsee==0}}">
 	取消订单
 </view>

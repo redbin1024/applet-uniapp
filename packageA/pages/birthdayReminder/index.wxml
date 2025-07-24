@@ -1,0 +1,62 @@
+<!-- <navigation background="{{ '#fff' }}" title="事项提醒" isSowArrow="{{ true }}"></navigation> -->
+<view class="main">
+	<view class="mains">
+		<view class="form_group">
+            <view class="form_con">
+                <view class="form_label">目标客户</view>
+            </view>
+            <view class="form_input" id="form_input">
+				所有存档客户
+            </view>
+        </view>
+        <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">日期选择</view>
+            </view>
+            <view class="form_input">
+                <picker mode="date" bindchange="bindDateChange" name="date" value="{{ deatil.date }}">
+                    <view class="picker">
+                        {{ deatil.date || "选择日期" }}
+                        <image class="right-icon"
+                            src="http://cdn.xiaodingdang1.com/2024/09/05/4e71de9a60cb4872b420cac243700ff3.png" />
+                    </view>
+                </picker>
+            </view>
+        </view>
+        <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">时间选择</view>
+            </view>
+            <view class="form_input">
+                <picker mode="time" value="{{ time }}" name="time" start="00:00" end="23:59" bindchange="onConfirmDate"
+                    range="{{ dateTimeArray }}">
+                    <view class="picker">
+                        {{time || "选择时间" }}
+                        <image class="right-icon"
+                            src="http://cdn.xiaodingdang1.com/2024/09/05/4e71de9a60cb4872b420cac243700ff3.png" />
+                    </view>
+                </picker>
+            </view>
+		</view>
+		<view class="form_group">
+            <view class="form_con">
+                <view class="form_label">是否推送</view>
+            </view>
+            <view class="form_input">
+				<switch checked="{{switch1Checked}}" bindchange="switch1Change" class="scaled-switch"/>
+            </view>
+        </view>
+        <view class="form_group" style="flex-wrap: wrap">
+			<view class="form_label">发送内容</view>
+            <view class="form_input text_input">
+                <textarea maxlength="150" style="height: 200rpx" name="description" value="{{ deatil.description }}"
+                    placeholder="我们发布了一条新笔记，欢迎查看。" />
+            </view>
+        </view>
+       
+</view>
+
+</view>
+<view class="btn-area">
+	<view class="btn_class">保存</view>
+  </view>

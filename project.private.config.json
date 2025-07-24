@@ -10,11 +10,18 @@
     "miniprogram": {
       "list": [
         {
-          "name": "packageA/pages/customerArchiveDetails/index",
-          "pathName": "packageA/pages/customerArchiveDetails/index",
+          "name": "packageA/pages/birthdayReminder/index",
+          "pathName": "packageA/pages/birthdayReminder/index",
           "query": "",
           "scene": null,
           "launchMode": "default"
+        },
+        {
+          "name": "packageA/pages/customerArchiveDetails/index",
+          "pathName": "packageA/pages/customerArchiveDetails/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         },
         {
           "name": "packageA/pages/customerArchive/index",

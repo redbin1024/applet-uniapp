@@ -7,7 +7,8 @@ Page({
    * 页面的初始数据
    */
   data: {
-    customerDetail:''
+	customerDetail:'',
+	justsee:0
   },
 
   /**
@@ -15,6 +16,11 @@ Page({
    */
   onLoad(options) {
 this.getCustomerDetail(options.customerId)
+if (options.justsee) {
+	this.setData({
+		justsee:options.justsee
+	})
+}
   },
 
   /**

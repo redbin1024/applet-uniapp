@@ -10,7 +10,8 @@ Page({
     bgColor:"",
     wzColor:'#ffffff',
     contractDetail:'',
-    showBtn:false
+	showBtn:false,
+	justsee:0
   },
 
   /**
@@ -18,6 +19,11 @@ Page({
    */
   onLoad(options) {
    this.getcontractDetail(options.id)
+   if(options.justsee){
+	   this.setData({
+		justsee:options.justsee
+	   })
+   }
   },
 
   /**
