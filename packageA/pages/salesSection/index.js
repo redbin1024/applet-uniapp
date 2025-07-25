@@ -541,5 +541,10 @@ getmyStats(){//我的客户统计
               wx.navigateTo({
                 url: '/pages/classifyTag/index?name='+name+'&num='+num+'&id='+id,
               })
-            }
+			},
+			archived(){
+				wx.navigateTo({
+				  url: '/packageA/pages/customerArchive/index',
+				})
+			}
 })

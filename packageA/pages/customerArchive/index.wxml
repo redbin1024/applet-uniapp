@@ -58,11 +58,8 @@
 		 <view>
 		 </view>
    <view class="list" wx:for="{{myPageList}}" wx:key="index">
-		 <view bindtap="next" data-id="{{item.customerId}}">
+		 <view bindtap="next" data-id="{{item.archiveId}}">
 		 <view class="list1">
-			 <view class="checkbox" wx:if="{{checkboxShow}}">
-				<checkbox checked="{{item.check}}" catchtap="check" data-id="{{item.customerId}}" data-index="{{index}}"/>
-			 </view>
 			 <view class="listName">
 				{{item.name?item.name:'--'}}
 			 </view>
@@ -72,18 +69,18 @@
 		 </view>
 		 <view class="list2">
 			 <view class="list2_1">
-				 <text class="list2_2">渠道：</text>
+				 <text class="list2_2">线索来源：</text>
 				 <text id="list2_3">{{item.source?item.source:'--'}}</text>
 			 </view>
 			 <view class="list2_4">
-				<text class="list2_2">客户归属：</text>
+				<text class="list2_2">创建人：</text>
 				<text class="list2_3">{{item.followerName?item.followerName:'--'}}</text>
 			</view>
 		 </view>
 		 <view id="list2">
 		 <view>
 			 <text class="list2_2">创建日期：</text>
-			 <text class="list2_3">{{item.createTime?item.createTime:'--'}}</text>
+			 <text class="list2_3">{{item.archiveTime?item.archiveTime:'--'}}</text>
 		 </view>
 		</view>
 	</view>

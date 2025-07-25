@@ -1,24 +1,24 @@
 <view class="main">
 <view class="details">
  <view class="details1">
-	 <view>张三</view>
-	 <view class="phone">13024093456</view>
+	 <view>{{archiveGetDetail.name?archiveGetDetail.name:'--'}}</view>
+	 <view class="phone">{{archiveGetDetail.tel?archiveGetDetail.tel:'--'}}</view>
  </view>
  <view class="fgx"></view>
  <view class="details2">
 	 <view>
 		 <text class="details2_1">线索来源：</text>
-		 <text class="details2_2">小红书</text>
+		 <text class="details2_2">{{archiveGetDetail.source?archiveGetDetail.source:'--'}}</text>
 		 </view>
 		 <view>
 			<text class="details2_1">创建人：</text>
-			<text class="details2_3">李梅</text>
+			<text class="details2_3">{{archiveGetDetail.name}}</text>
 		 </view>
 	 
  </view>
  <view class="details3">
 	<text class="details2_1">创建日期：</text>
-	<text class="details2_3">2024-01-03</text>
+	<text class="details2_3">{{archiveGetDetail.archiveTime?archiveGetDetail.archiveTime:'--'}}</text>
  </view>
 </view>
 <view class="details">

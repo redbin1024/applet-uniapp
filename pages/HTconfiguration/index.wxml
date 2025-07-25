@@ -55,15 +55,40 @@
 				<view class="card-desc">录入企业员工</view>
 				</view>
 			  </view>
-			  <view class="containerRight" bindtap="dataMessage">
+			  <!-- <view class="containerRight" bindtap="dataMessage">
 				<image src="/components/svg-icon/indexLeft1.svg" class="containerRightImg1"></image>
-				<!-- 其它内容 -->
 				<view class="containerRight1">
 				<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/8ccfa63f42e44005964388651b95d19a.png"></image>
 				<view class="containerRight-title">房间管理</view>
 				<view class="card-desc">智能化帮您更快排房</view>
 				</view>
-			  </view>
+			  </view> -->
+			  <view class="containerLeft">
+				<view class="containerLeftTop" bindtap="dataMessage">
+					<image src="/components/svg-icon/indexRightTop.svg" class="containerLeftTopImg"></image>
+					<view class="containerLeftTop1">
+						<view class="containerLeftTopimg">
+						  <image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/8ccfa63f42e44005964388651b95d19a.png"></image>
+						</view>
+					  <view class="containerLeftTopContent">
+						  <view class="card-title">房间管理</view>
+						  <view class="card-desc">智能化排房</view>
+					  </view>
+					</view>
+				</view>
+				<view class="containerLeftTop" bindtap="remind">
+					<image src="/components/svg-icon/indexRightBottom.svg" class="containerLeftTopImg"></image>
+					<view class="containerLeftTop1">
+						<view class="containerLeftTopimg">
+						  <image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/25/7b962ad91ab747d4a491adcc74149015.png"></image>
+						</view>
+					  <view class="containerLeftTopContent">
+						  <view class="card-title">生日提醒</view>
+						  <view class="card-desc">宝妈生日提醒</view>
+					  </view>
+					</view>
+				</view>
+			</view>
 	  </view>
 		  <view class="containerBottom">
 			  <view class="containerBottom1" bindtap="nursing">

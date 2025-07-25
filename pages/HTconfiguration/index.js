@@ -104,5 +104,11 @@ Page({
     wx.navigateTo({
       url: '/pages/nurse/formConfiguration/index',
     })
+  },
+  remind(){
+	  //生日提醒
+	  wx.navigateTo({
+		url: '/packageA/pages/birthdayReminder/index',
+	  })
   }
 })

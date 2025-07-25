@@ -161,9 +161,9 @@
 				<view class="highTitle">
 					客户公海
 				</view>
-				<view class="highTitle1">
+				<!-- <view class="highTitle1">
 					智能化分配客户
-				</view>
+				</view> -->
 			</view>
 		</view>
 			<!--订单查看-->
@@ -173,11 +173,23 @@
 					<view class="highTitle">
 						订单查看
 					</view>
-					<view class="highTitle1">
+					<!-- <view class="highTitle1">
 						快速查询订单
-					</view>
+					</view> -->
 				</view>
 			</view>
+				<!--客户存档-->
+				<view class="highSeas" bindtap="archived">
+					<image src="http://cdn.xiaodingdang1.com/2025/07/25/e8e683e954c9452894132eb71ae4b31a.png" mode="" style="width: 68rpx;height: 68rpx;"/>
+					<view>
+						<view class="highTitle">
+							客户存档
+						</view>
+						<!-- <view class="highTitle1">
+							快速查询订单
+						</view> -->
+					</view>
+				</view>
 	</view>
 	<!--标签分类-->
 	<view class="threadData">

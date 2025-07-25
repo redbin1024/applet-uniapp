@@ -295,10 +295,8 @@
 	background: #ffffff;
 	padding: 30rpx 40rpx;
 	border-radius: 32rpx;
-	display: flex;
-	align-items: center;
-	justify-content: space-around;
-	width: 37%;
+	width: 20%;
+	text-align: center;
 }
 .highTitle{
 	color: #414D55;

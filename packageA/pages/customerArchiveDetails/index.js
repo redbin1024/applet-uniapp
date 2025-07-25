@@ -1,4 +1,5 @@
-// packageA/pages/customerArchiveDetails/index.js
+const axios = require('../../../utils/request.js').default;
+const api = require('../../../config/api.js');
 Page({
 
   /**
@@ -12,14 +13,15 @@ Page({
 		{ content: '签约成功', timestamp: '2025-07-21 16:03:31' },
 		{ content: '签约成功', timestamp: '2025-07-21 16:03:31' }
 	  ],
-	  unreadCount: 2 // 假设未读消息数量为2
+	  unreadCount: 2, // 假设未读消息数量为2
+	  archiveGetDetail:''
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+    this.archiveGetDetail(options.archiveId)
   },
 
   /**
@@ -75,47 +77,67 @@ Page({
 	  let url = "";
 	  switch (key) {
 		case '1':
-			url = "/pages/newGuestCapital/clientDetails/clientDetails?customerId=1941378279991267329"+'&justsee=1';
+			url = "/pages/newGuestCapital/clientDetails/clientDetails?justsee=1"+'&customerId='+this.data.archiveGetDetail.customerId;
 			break;
 		  case '2':
 			url = "/packageA/pages/signDetails/index?id=4298"+'&justsee=1';
 			break;
 		  case '3':
-			url = "/pages/nurse/bama/careDetails/index?id=1947907791925096450";
+			url = "/pages/nurse/bama/bamaList/index?babyType=8&sourceType=2"+'&customerId='+this.data.archiveGetDetail.customerId;
 			break;
 		  case '4':
-			url = "/pages/nurse/bama/roundsDetails/index?id=1947907889518161922";
+			url = "/pages/nurse/bama/bamaRecord/index?babyType=9&sourceType=2"+'&customerId='+this.data.archiveGetDetail.customerId;
 			break;
 			case '5':
-			  url = "/pages/backstage/index"
+			  url = "/packageA/pages/babyDetails/index?customerId="+this.data.archiveGetDetail.customerId+'&name='+this.data.archiveGetDetail.name
 			  break;
 			  case '6':
-			  url = "/pages/nurse/baby/babyNurseDetails/index?id=1947609052706582530&babyId=1933426107656765442"
+			  url = "/pages/nurse/baby/babyList/index?babyType=2&sourceType=2"+'&customerId='+this.data.archiveGetDetail.customerId
 			  break;
 			  case '7':
-			  url = "/pages/nurse/baby/logDetails/index?id=1936337795221618689"
+			  url = "/pages/nurse/baby/babyList/index?babyType=5&sourceType=2"+'&customerId='+this.data.archiveGetDetail.customerId
 			  break;
 			  case '8':
-			  url = "/pages/nurse/baby/nurseDetails/index?id=1933426609539854338"
+			  url = "/pages/nurse/baby/babyList/index?babyType=1&sourceType=2"+'&customerId='+this.data.archiveGetDetail.customerId
 			  break;
 			  case '9':
-			  url = "/pages/nurse/baby/diaperDetails/indexid=1947901450129059841"
+			  url = "/pages/nurse/baby/babyList/index?babyType=4&sourceType=2"+'&customerId='+this.data.archiveGetDetail.customerId
 			  break;
 			  case '10':
-			  url = "/pages/nurse/baby/bathtubDetails/index?id=1947904020323053570"
+			  url = "/pages/nurse/baby/babyList/index?babyType=6&sourceType=2"+'&customerId='+this.data.archiveGetDetail.customerId
 			  break;
 			  case '11':
-			  url = "/pages/nurse/baby/pharmacyDetails/index?id=1947900134778548226"
+			  url = "/pages/nurse/baby/babyList/index?babyType=3&sourceType=2"+'&customerId='+this.data.archiveGetDetail.customerId
 			  break;
 			  case '12':
-			  url = "/sub-pages/demos/dataLogging/index?customerId=1907414627615031297&sourceType=2"
+			  url = "/sub-pages/demos/dataLogging/index?sourceType=2"+'&customerId='+this.data.archiveGetDetail.customerId
 			  break;
 			  case '13':
-			  url = "/pages/backstage/index"
+			  url = "/packageA/pages/menuDetails/index?customerId="+this.data.archiveGetDetail.customerId
 	  }
 	  wx.navigateTo({
 		url: url,
 	  });
 	 
+  },
+  archiveGetDetail(archiveId){//获取客户存档详情
+	let left=this
+	let data={
+		archiveId:archiveId
+	}
+    axios.get(api.archiveGetDetail,data).then(res => {
+			if(res.data.code==200){
+               let data=res.data.data
+           left.setData({
+            archiveGetDetail:data
+           })
+          }else{
+            wx.showToast({
+              title:  res.data.msg,
+              icon: 'none',
+              duration: 2000//持续的时间
+            })
+          }
+		})
   },
 })

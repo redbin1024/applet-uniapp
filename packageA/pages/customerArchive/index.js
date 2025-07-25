@@ -184,22 +184,17 @@ Page({
 			pageSize:left.data.pageSize,
 			pageNum:left.data.pageNum
     }
-    // if(left.data.isAllocation!=-1){
-    //   data.isAllocation=left.data.isAllocation
-    // }
     if(left.data.selName!=''){
       data.name=left.data.selName
     }
-    if(left.data.intentLeve!='全部'){
-      data.intentLeve=left.data.intentLeve
-    }
+ 
     if(left.data.date){
-      data.createTime=left.data.date
+      data.archiveTime=left.data.date
     }
     if(left.data.followerId){
-      data.followerId=left.data.followerId
+      data.createBy=left.data.followerId
     }
-    axios.get(api.seasPage,data).then(res => {
+    axios.get(api.archivePage,data).then(res => {
 			if(res.data.code==200){
         let data=res.data.rows
         let types =data.length == 10 ? 1 : 2;
@@ -244,9 +239,9 @@ Page({
   },
 
   next(e){
-    let customerId=e.currentTarget.dataset.id
+    let archiveId=e.currentTarget.dataset.id
     wx.navigateTo({
-      url: '/packageA/pages/customerArchiveDetails/index',
+      url: '/packageA/pages/customerArchiveDetails/index?archiveId='+archiveId,
     })
   },
   onConfirm(value, index) {

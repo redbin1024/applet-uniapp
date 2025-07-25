@@ -1,0 +1,148 @@
+<view class="main">
+	<view class="content">
+	<view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				宝妈姓名
+			</view>
+			<view class="list_2">
+				{{name?name:'--'}}
+			</view>
+		</view>
+	</view>
+	<view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				宝宝胞胎数
+			</view>
+			<view class="list_2">
+				{{detailsList.fetusNumber?detailsList.fetusNumber:'--'}}
+			</view>
+		</view>
+	</view>
+	<view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				宝宝姓名
+			</view>
+			<view class="list_2">
+				{{detailsList.babyName?detailsList.babyName:'--'}}
+			</view>
+		</view>
+	</view>
+	<view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				宝宝性别
+			</view>
+			<view class="list_2">
+				{{detailsList.gender?detailsList.gender:'--'}}
+			</view>
+		</view>
+	</view>
+	<view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				分娩医院
+			</view>
+			<view class="list_2">
+				{{detailsList.deliveryHospital?detailsList.deliveryHospital:'--'}}
+			</view>
+		</view>
+	</view>
+	<view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				出生日期
+			</view>
+			<view class="list_2">
+				{{detailsList.birthDate?detailsList.birthDate:'--'}}
+			</view>
+		</view>
+	</view>
+	<view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				出生体重
+			</view>
+			<view class="list_2">
+				{{detailsList.birthWeight?detailsList.birthWeight:'--'}}
+			</view>
+		</view>
+	</view>
+	<view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				出生身高
+			</view>
+			<view class="list_2">
+				{{detailsList.birthHeight?detailsList.birthHeight:'--'}}
+			</view>
+		</view>
+	</view>
+	<view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				头围
+			</view>
+			<view class="list_2">
+				{{detailsList.headCircumference?detailsList.headCircumference:'--'}}
+			</view>
+		</view>
+	</view>
+	<view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				出生方式
+			</view>
+			<view class="list_2">
+				{{detailsList.deliveryMethod?detailsList.deliveryMethod:'--'}}
+			</view>
+		</view>
+	</view>
+	<view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				接种疫苗
+			</view>
+			<view class="list_2">
+				{{detailsList.vaccinationRecords?detailsList.vaccinationRecords:'--'}}
+			</view>
+		</view>
+	</view>
+	<view>
+		<view class="fgx"></view>
+		<view class="list">
+			<view class="list_1">
+				备注信息
+			</view>
+			<view class="list_2">
+				{{detailsList.remarks?detailsList.remarks:'--'}}
+			</view>
+		</view>
+	</view>
+	<view>
+		<view class="fgx"></view>
+		<view class="title">
+			照片
+		</view>
+		<view  class="chooseImg2">
+    <view class="chooseImg" wx:for="{{detailsList.photoPath}}" wx:key="index">
+			 <image src="{{item}}" mode="" class="chooseImg1" bindtap="previewImage"
+			 data-url="{{detailsList.photoPath}}" data-src="{{item}}"/>
+		</view>
+	</view>
+	</view>
+	</view>
+</view>

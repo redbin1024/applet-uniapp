@@ -173,7 +173,9 @@
     "packageA/pages/signatureDetails/index",
     "packageA/pages/customerArchive/index",
     "packageA/pages/customerArchiveDetails/index",
-    "packageA/pages/birthdayReminder/index"
+    "packageA/pages/birthdayReminder/index",
+    "packageA/pages/babyDetails/index",
+    "packageA/pages/menuDetails/index"
   ],
   "subPackages": [
     {
