@@ -10,11 +10,25 @@
     "miniprogram": {
       "list": [
         {
-          "name": "packageA/pages/salesSection/index",
-          "pathName": "packageA/pages/salesSection/index",
+          "name": "packageA/pages/birthdayReminder/index",
+          "pathName": "packageA/pages/birthdayReminder/index",
           "query": "",
           "scene": null,
           "launchMode": "default"
+        },
+        {
+          "name": "pages/management/babyInvitation/index",
+          "pathName": "pages/management/babyInvitation/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packageA/pages/salesSection/index",
+          "pathName": "packageA/pages/salesSection/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         },
         {
           "name": "packageA/pages/menuDetails/index",

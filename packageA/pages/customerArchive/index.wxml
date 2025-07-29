@@ -74,7 +74,7 @@
 			 </view>
 			 <view class="list2_4">
 				<text class="list2_2">创建人：</text>
-				<text class="list2_3">{{item.followerName?item.followerName:'--'}}</text>
+				<text class="list2_3">{{item.createByName?item.createByName:'--'}}</text>
 			</view>
 		 </view>
 		 <view id="list2">

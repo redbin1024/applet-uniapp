@@ -12,7 +12,7 @@
 		 </view>
 		 <view>
 			<text class="details2_1">创建人：</text>
-			<text class="details2_3">{{archiveGetDetail.name}}</text>
+			<text class="details2_3">{{archiveGetDetail.createByName?archiveGetDetail.createByName:'--'}}</text>
 		 </view>
 	 
  </view>
@@ -100,8 +100,8 @@
 		<view class="timeline-item">
 		  <view class="timeline-circle"></view>
 		  <view class="timeline-content">
-			<view class="timeline-content1">{{item.content}}</view>
-			<view class="timestamp">{{item.timestamp}}</view>
+			<view class="timeline-content1">{{item.notes}}</view>
+			<view class="timestamp">{{item.followUpDate}}</view>
 		  </view>
 		</view>
 	  </block>

@@ -86,6 +86,7 @@ Page({
 
 	this.getNurseList()
 	this.getCareTopInfo()
+	this.getTemplateByType()
   },
 
   /**
@@ -121,6 +122,21 @@ Page({
    */
   onShareAppMessage() {
 
+  },
+  getTemplateByType(){//微信消息推送模板配置相关接口
+	let left=this
+	let data={
+		type:'birthday'
+	}
+    axios.get(api.getTemplateByType,data).then(res => {
+        if(res.data.code==200 && res.data.data){
+          left.setData({
+            templateId:res.data.data[0].templateId
+           })
+        }else{
+          
+        }
+    })
   },
   complaint(){
     wx.navigateTo({

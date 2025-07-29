@@ -64,7 +64,14 @@ Component({
 			  case '0':
 				// url = "/sub-pages/demos/salesSection/salesSection";
 				url = "/pages/newSalesSection/index";
-				
+				wx.requestSubscribeMessage({
+					tmplIds: ['WRSJ6awVT1nZQINDmDgy2IyECMOFHpdqEi9NJNU0PnI'],
+					success(res) {
+					},
+					fail(res) {
+					  console.log(res)
+					}
+				  });
 				break;
 			  case '1':
 				// url = "/pages/newGuestCapital/room/room?tab=sale";

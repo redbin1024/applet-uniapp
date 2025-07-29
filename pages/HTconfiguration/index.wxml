@@ -83,8 +83,8 @@
 						  <image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/25/7b962ad91ab747d4a491adcc74149015.png"></image>
 						</view>
 					  <view class="containerLeftTopContent">
-						  <view class="card-title">生日提醒</view>
-						  <view class="card-desc">宝妈生日提醒</view>
+						  <view class="card-title">提醒记录</view>
+						  <view class="card-desc">生日提醒记录</view>
 					  </view>
 					</view>
 				</view>

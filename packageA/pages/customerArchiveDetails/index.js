@@ -6,13 +6,7 @@ Page({
    * 页面的初始数据
    */
   data: {
-	records: [
-		{ content: '客户不接电话', 		timestamp: '2025-07-21 16:03:31' },
-		{ content: '客户主动联系，有意向签约', timestamp: '2025-07-21 16:03:31' },
-		{ content: '签约成功', timestamp: '2025-07-21 16:03:31' },
-		{ content: '签约成功', timestamp: '2025-07-21 16:03:31' },
-		{ content: '签约成功', timestamp: '2025-07-21 16:03:31' }
-	  ],
+	records: [],
 	  unreadCount: 2, // 假设未读消息数量为2
 	  archiveGetDetail:''
   },
@@ -80,7 +74,7 @@ Page({
 			url = "/pages/newGuestCapital/clientDetails/clientDetails?justsee=1"+'&customerId='+this.data.archiveGetDetail.customerId;
 			break;
 		  case '2':
-			url = "/packageA/pages/signDetails/index?id=4298"+'&justsee=1';
+			url = "/packageA/pages/signDetails/index?justsee=1"+'&id='+this.data.archiveGetDetail.customerContractId;
 			break;
 		  case '3':
 			url = "/pages/nurse/bama/bamaList/index?babyType=8&sourceType=2"+'&customerId='+this.data.archiveGetDetail.customerId;
@@ -129,7 +123,8 @@ Page({
 			if(res.data.code==200){
                let data=res.data.data
            left.setData({
-            archiveGetDetail:data
+			archiveGetDetail:data,
+			records:data.followUpLogs
            })
           }else{
             wx.showToast({
