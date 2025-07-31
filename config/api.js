@@ -370,6 +370,7 @@ module.exports = {
 		   archivePage: baseUrl + "mp/customers/archive/page", //分页查询客户存档
 		   archiveGetDetail: baseUrl + "mp/customers/archive/getDetail", //获取客户存档详情
 		   getTemplateByType: baseUrl + "mp/wechat_template_config/getTemplateByType", //微信消息推送模板配置相关接口
+		   reminderPage: baseUrl + "mp/customers/archive/reminderPage", //查询存档推送记录
 };
 
 

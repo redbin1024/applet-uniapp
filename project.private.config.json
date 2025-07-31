@@ -10,11 +10,95 @@
     "miniprogram": {
       "list": [
         {
-          "name": "packageA/pages/birthdayReminder/index",
-          "pathName": "packageA/pages/birthdayReminder/index",
+          "name": "pages/salesSection/orderManage/index",
+          "pathName": "pages/salesSection/orderManage/index",
           "query": "",
           "scene": null,
           "launchMode": "default"
+        },
+        {
+          "name": "pages/tailAfter/remindList/remindList",
+          "pathName": "pages/tailAfter/remindList/remindList",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/tailAfter/remind/remind",
+          "pathName": "pages/tailAfter/remind/remind",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/tailAfter/clientList/clientList",
+          "pathName": "pages/tailAfter/clientList/clientList",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/tailAfter/addThread/addThread",
+          "pathName": "pages/tailAfter/addThread/addThread",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/tailAfter/leadClient/leadClient",
+          "pathName": "pages/tailAfter/leadClient/leadClient",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/tailAfter/my/my",
+          "pathName": "pages/tailAfter/my/my",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/tailAfter/index/index",
+          "pathName": "pages/tailAfter/index/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/management/autoFitMore/autoFitMore",
+          "pathName": "pages/management/autoFitMore/autoFitMore",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/management/dataAnalysisDetails/dataAnalysisDetails",
+          "pathName": "pages/management/dataAnalysisDetails/dataAnalysisDetails",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/management/dataAnalysis/dataAnalysis",
+          "pathName": "pages/management/dataAnalysis/dataAnalysis",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "components/newBottom/newBottom",
+          "pathName": "components/newBottom/newBottom",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packageA/pages/birthdayReminder/index",
+          "pathName": "packageA/pages/birthdayReminder/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         },
         {
           "name": "pages/management/babyInvitation/index",

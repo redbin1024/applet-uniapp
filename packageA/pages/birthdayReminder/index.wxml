@@ -1,10 +1,10 @@
 <view class="main">
-<view class="content" wx:for="{{[1,2,3,4,5,6]}}" wx:key="index">
+<view class="content" wx:for="{{myPageList}}" wx:key="index">
 	<view class="content1">
 		<view class="fgx"></view>
 		<view class="content2">
-			<view class="content2_1">宝妈A 13422668888</view>
-			<view class="content2_2">推送时间:2024-11-15 11:06:56</view>
+			<view class="content2_1">{{item.userName}}{{item.userTel}}</view>
+			<view class="content2_2">推送时间:{{item.reminderDate}}</view>
 		</view>
 	</view>
 	<view class="black"></view>

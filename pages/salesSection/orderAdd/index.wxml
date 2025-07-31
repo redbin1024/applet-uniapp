@@ -248,9 +248,9 @@
                 <view class="form_label">宝妈生日</view>
             </view>
             <view class="form_input">
-                <picker mode="date" name="momBirthday" bindchange="bindPickerMomChange" value="{{momBirthday}}">
+                <picker mode="date" name="birthday" bindchange="bindPickerMomChange" value="{{birthday}}">
                     <view class="picker">
-                        {{momBirthday || '请选择'}}
+                        {{birthday || '请选择'}}
                         <image class="right-icon"
                             src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
                     </view>

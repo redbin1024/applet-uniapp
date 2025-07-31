@@ -48,7 +48,7 @@ Page({
     navbarHeight: "",
     serviceStartDate: "",
     serviceEndDate: "",
-    momBirthday: "",
+    birthday: "",
     dueDate:"",
     pageList: [],
     suiteIndex: "",
@@ -82,7 +82,7 @@ Page({
         isToStore:item.isToStore,
         isArrivedAtStoreName:item.isToStore?'是':'否',
         arrivedAtStoreNumber:item.arrivedAtStoreNumber,
-        momBirthday:item.momBirthday,
+        birthday:item.birthday,
         dueDate:item.dueDate,
         contractSignDate:item.contractSignDate,
         serviceEndDate:item.serviceEndDate,
@@ -102,7 +102,8 @@ Page({
         disabledShow:true,
         unpaidAmount:item.unpaidAmount
       })
-      this.getSuitesList();
+	  this.getSuitesList();
+	  console.log(this.data.roomId);
     }
 
   },
@@ -186,7 +187,7 @@ Page({
   },
   bindPickerMomChange(e) {
     this.setData({
-      momBirthday: e.detail.value,
+		birthday: e.detail.value,
     });
   },
   bindPickerMomChange1(e){
