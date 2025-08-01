@@ -165,7 +165,7 @@
 			</view>
 		</view>
 		<view class="list_2">
-			 {{deatil.momBirthday || ''}}
+			 {{deatil.birthday || ''}}
 		</view>
 	</view>
 	<view class="fgx">

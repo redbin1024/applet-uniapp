@@ -29,7 +29,6 @@ Component({
 		})
 	},
 	guestCapital(){//客资跟踪
-		console.log('1111111111111');
 		wx.navigateTo({
 		  url: '/packageA/pages/salesSection/index',
 		})
@@ -65,7 +64,7 @@ Component({
 				// url = "/sub-pages/demos/salesSection/salesSection";
 				url = "/pages/newSalesSection/index";
 				wx.requestSubscribeMessage({
-					tmplIds: ['WRSJ6awVT1nZQINDmDgy2IyECMOFHpdqEi9NJNU0PnI'],
+					tmplIds: [wx.getStorageSync('tmplIds')],
 					success(res) {
 					},
 					fail(res) {

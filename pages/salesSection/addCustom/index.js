@@ -229,7 +229,7 @@ Page({
 
     let param = {
       name: dataForm.name,
-      momBirthday: dataForm.momBirthday,
+      birthday: dataForm.birthday,
       tel: dataForm.tel,
       source: this.data.sourceList[this.data.sourceIndex].channelName,
       dueDate: dataForm.dueDate,

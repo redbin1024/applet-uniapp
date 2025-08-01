@@ -129,10 +129,8 @@ Page({
 		type:'birthday'
 	}
     axios.get(api.getTemplateByType,data).then(res => {
-        if(res.data.code==200 && res.data.data){
-          left.setData({
-            templateId:res.data.data[0].templateId
-           })
+        if(res.data.code==200){
+            wx.setStorageSync('tmplIds', res.data.data.templateId)
         }else{
           
         }

@@ -214,9 +214,7 @@ Page({
       mealId: this.data.mealId
         ? this.data.pageList[this.data.mealId].packageId
         : "",
-      roomId: this.data.suiteIndex
-        ? this.data.roomId
-        : "",
+      roomId: this.data.roomId,
         followerId:wx.getStorageSync('userId'),
         source:this.data.source,
         isToStore:this.data.isToStore,

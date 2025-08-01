@@ -10,11 +10,32 @@
     "miniprogram": {
       "list": [
         {
+          "name": "packageA/pages/customerArchiveDetails/index",
+          "pathName": "packageA/pages/customerArchiveDetails/index",
+          "query": "archiveId=1951182698700156930",
+          "scene": null,
+          "launchMode": "default"
+        },
+        {
+          "name": "packageA/pages/menuDetails/index",
+          "pathName": "packageA/pages/menuDetails/index",
+          "query": "customerId=1951174305973350402",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packageA/pages/babyDetails/index",
+          "pathName": "packageA/pages/babyDetails/index",
+          "query": "customerId=1951174305973350402&name=%E7%8E%8B%E8%AF%AD%E5%AB%A3",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
           "name": "pages/salesSection/orderManage/index",
           "pathName": "pages/salesSection/orderManage/index",
           "query": "",
-          "scene": null,
-          "launchMode": "default"
+          "launchMode": "default",
+          "scene": null
         },
         {
           "name": "pages/tailAfter/remindList/remindList",

@@ -7,7 +7,10 @@ Page({
    */
   data: {
 	detailsList:'',
-	name:''
+	name:'',
+	babyNameList: [], // 示例数据，实际应从接口获取
+	babyNameIndex: 0,
+	babyList:[]
   },
 
   /**
@@ -75,10 +78,19 @@ Page({
     }
     axios.get(api.getDetailByCustomerId,data).then(res => {
         if(res.data.code==200){
-          let data=res.data.data
-          left.setData({
-            detailsList:data
-          })
+		  let data=res.data.data
+		  let babyNameList=[]
+		  if(res.data.data.length>0){
+			  data.forEach(item => {
+				babyNameList.push(item.babyName)
+			  });
+			left.setData({
+				detailsList:data[0],
+				babyList:data,
+				babyNameList:babyNameList
+			  })
+		  }
+          
         }else{
           wx.showToast({
             title:  res.data.msg,
@@ -95,5 +107,13 @@ Page({
       current: current, // 当前显示图片的http链接
       urls: url// 需要预览的图片http链接列表
     })
-    },
+  },
+  
+  bindBabyNamePickerChange: function(e) {
+	  let index=e.detail.value
+    this.setData({
+	  babyNameIndex:index,
+	  detailsList:this.data.babyList[index]
+	})
+  },
 })

@@ -151,7 +151,7 @@ Page({
   },
   bindPickerMonChange:function(e){
     this.setData({
-      "deatil.momBirthday": e.detail.value,
+      "deatil.birthday": e.detail.value,
     });
   },
   formSubmit(e) {

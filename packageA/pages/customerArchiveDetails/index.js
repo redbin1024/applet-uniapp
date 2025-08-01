@@ -107,7 +107,7 @@ Page({
 			  url = "/sub-pages/demos/dataLogging/index?sourceType=2"+'&customerId='+this.data.archiveGetDetail.customerId
 			  break;
 			  case '13':
-			  url = "/packageA/pages/menuDetails/index?customerId="+this.data.archiveGetDetail.customerId
+			  url = "/packageA/pages/menuDetails/index?customerId="+this.data.archiveGetDetail.customerId+'&serviceStartDate='+this.data.archiveGetDetail.serviceStartDate
 	  }
 	  wx.navigateTo({
 		url: url,

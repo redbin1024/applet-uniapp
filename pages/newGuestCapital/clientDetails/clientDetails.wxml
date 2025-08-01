@@ -67,7 +67,7 @@
 			宝妈生日
 		</view>
 		<view class="list2">
-			{{customerDetail.momBirthday?customerDetail.momBirthday:'--'}}
+			{{customerDetail.birthday?customerDetail.birthday:'--'}}
 		</view>
 	</view>
 	<view class="fgx"></view>
