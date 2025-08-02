@@ -168,7 +168,8 @@
     "packageA/pages/birthdayReminder/index",
     "packageA/pages/babyDetails/index",
     "packageA/pages/menuDetails/index",
-    "pages/management/babyInvitation/index"
+    "pages/management/babyInvitation/index",
+    "pages/management/newDataAnalysis/newDataAnalysis"
   ],
   "subPackages": [
     {
