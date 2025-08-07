@@ -371,6 +371,15 @@ module.exports = {
 		   archiveGetDetail: baseUrl + "mp/customers/archive/getDetail", //获取客户存档详情
 		   getTemplateByType: baseUrl + "mp/wechat_template_config/getTemplateByType", //微信消息推送模板配置相关接口
 		   reminderPage: baseUrl + "mp/customers/archive/reminderPage", //查询存档推送记录
+            //获取最新记录
+		   getbabymedication: baseUrl + "mp/baby/medication/getNewRecords", //宝宝用药
+		   getbabyfeeding: baseUrl + "mp/baby/feeding/getNewRecords", //宝宝喂奶
+		   getbabydiaper: baseUrl + "mp/baby/diaper/getNewRecords", //宝宝尿布
+		   getbabycare: baseUrl + "mp/baby/care/getNewRecords", //宝宝护理
+		   getbabybath: baseUrl + "mp/baby/bath/getNewRecords", //宝宝洗澡
+		   getmotherrounds: baseUrl + "mp/mother/rounds/getNewRecords", //宝妈查房
+		   getmothercare: baseUrl + "mp/mother/care/getNewRecords", //宝妈护理
+		   getbabyroutine: baseUrl + "mp/baby/routine/getNewRecords", //宝宝常规
 };
 
 

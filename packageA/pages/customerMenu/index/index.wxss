@@ -1,7 +1,7 @@
 .mainss{
 	background: linear-gradient(to bottom, #E0F1FF, #FFF6EB);
 	background-size: 100% auto;
-padding: 32rpx 24rpx;
+    padding: 32rpx 24rpx;
 }
 .headss{
 	display: flex;

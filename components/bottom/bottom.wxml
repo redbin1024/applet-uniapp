@@ -1,8 +1,0 @@
-<view class="bottomCd">
-		<view class="telephone" bindtap="consult">
-			电话联系
-		</view>
-		<view class="consult" bindtap="telephone">
-			在线咨询
-		</view>
-	</view>

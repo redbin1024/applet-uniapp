@@ -161,5 +161,6 @@ Page({
 	wx.navigateTo({
         url: '/packageA/pages/signatureDetails/index?id='+id+'&Interface='+Interface,
       })
-  }
+  },
+
 })

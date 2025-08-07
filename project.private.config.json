@@ -10,11 +10,102 @@
     "miniprogram": {
       "list": [
         {
+          "name": "pages/management/suiteDetails/suiteDetails",
+          "pathName": "pages/management/suiteDetails/suiteDetails",
+          "query": "",
+          "scene": null,
+          "launchMode": "default"
+        },
+        {
+          "name": "pages/management/complaint/complaint",
+          "pathName": "pages/management/complaint/complaint",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/management/index/index",
+          "pathName": "pages/management/index/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/management/complaint/complaint",
+          "pathName": "pages/management/complaint/complaint",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "components/movableArea/movableArea",
+          "pathName": "components/movableArea/movableArea",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "components/preview/preview",
+          "pathName": "components/preview/preview",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "components/popUpWindows/popUpWindows",
+          "pathName": "components/popUpWindows/popUpWindows",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/management/dataAnalysisDetails/dataAnalysisDetails",
+          "pathName": "pages/management/dataAnalysisDetails/dataAnalysisDetails",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/management/autoFitMore/autoFitMore",
+          "pathName": "pages/management/autoFitMore/autoFitMore",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/management/analysisDetails/analysisDetails",
+          "pathName": "pages/management/analysisDetails/analysisDetails",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/newTailAfter/eventReminder/eventReminder",
+          "pathName": "pages/newTailAfter/eventReminder/eventReminder",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/newTailAfter/professionalSpeech/professionalSpeech",
+          "pathName": "pages/newTailAfter/professionalSpeech/professionalSpeech",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packageA/pages/ground/ground",
+          "pathName": "packageA/pages/ground/ground",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
           "name": "packageA/pages/customerArchiveDetails/index",
           "pathName": "packageA/pages/customerArchiveDetails/index",
           "query": "archiveId=1951182698700156930",
-          "scene": null,
-          "launchMode": "default"
+          "launchMode": "default",
+          "scene": null
         },
         {
           "name": "packageA/pages/menuDetails/index",

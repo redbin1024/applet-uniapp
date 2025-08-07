@@ -135,7 +135,10 @@ Page({
             nameList:res.data.data,
             babyName:res.data.data[0].babyName,
             'from.babyId':res.data.data[0].babyId,
-          })
+		  })
+		  if (res.data.data.length>0) {
+			  left.getDetails(res.data.data[0].babyId)
+		  }
         }else{
           wx.showToast({
             title:  res.data.msg,
@@ -201,7 +204,8 @@ Page({
     this.setData({
       babyName:this.data.nameList[value].babyName,
       'from.babyId':this.data.nameList[value].babyId,
-    })
+	})
+	this.getDetails(this.data.nameList[value].babyId)
   },
   bindPickerChange1(e){//进食方式
     let value=e.detail.value
@@ -373,4 +377,36 @@ previewImage: function(e) {
 
 
   },
+  getDetails(babyId){
+	let left=this
+    let data={
+		babyId:babyId
+    }
+    axios.get(api.getbabyfeeding,data).then(res => {
+        if(res.data.code==200){
+		  let data=res.data.data
+		  delete data.createTime;
+		  let from={
+			babyId:babyId,
+			recordTime:'',
+			feedingMethod:"",
+			feedingDuration:"",
+			milkAmount:'',
+			waterAmount:'',
+			notes:'',
+			photoList:[],
+		  }
+          left.setData({
+            from:data?data:from,
+            imgUrl:data?data.photoList:[]
+          })
+        }else{
+          wx.showToast({
+            title:  res.data.msg,
+            icon: 'none',
+            duration: 2000//持续的时间
+          })
+        }
+    })
+  }
 })

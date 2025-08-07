@@ -72,7 +72,8 @@ Page({
     this.setData({
       'from.customerId':options.customerId,
       id:options.id
-    })
+	})
+	this.getDetails()
   },
 
   /**
@@ -423,4 +424,45 @@ bamaRoundsDetail(id){//获取记录详情 （宝妈查房）
             }
         })
 },
+getDetails(){//获取最新记录
+	let left=this
+	let data={
+		customerId:this.data.from.customerId
+	}
+		  axios.get(api.getmotherrounds,data).then(res => {
+			  if(res.data.code==200){
+				let data=res.data.data
+				delete data.createTime;
+				if(data){
+					let dietCondition= data.dietCondition.split(',')//饮食情况
+					let lochiaCondition= data.lochiaCondition.split(',')//恶露情况
+					let lochiaColor= data.lochiaColor.split(',')//恶露颜色
+	  
+						left.setData({
+						  from:data,
+						  imgUrl:res.data.data.photoList,
+						  items: left.data.items.map(item => {
+							item.checked =dietCondition.includes(item.value); // 根据条件设置checked属性
+							return item;
+							}),
+						  items1: left.data.items1.map(item => {
+							item.checked =lochiaCondition.includes(item.value); // 根据条件设置checked属性
+							return item;
+							}),
+							items2: left.data.items2.map(item => {
+							  item.checked =lochiaColor.includes(item.value); // 根据条件设置checked属性
+							  return item;
+							  }),
+						})
+				}
+			
+			  }else{
+				wx.showToast({
+				  title:  res.data.msg,
+				  icon: 'none',
+				  duration: 2000//持续的时间
+				})
+			  }
+		  })
+  },
 })

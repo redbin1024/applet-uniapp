@@ -22,22 +22,22 @@
 			  <view>
 				  <image src="http://cdn.xiaodingdang1.com/2025/06/23/454e8c53feed4b84a38a5639efb04408.png" mode="" style="width:64rpx;height: 64rpx;"/>
 				  <view class="numName">宝妈人数</view>
-				  <view class="num">{{topList.momNumber}}</view>
+				  <view class="num">{{topList.momNumber?topList.momNumber:0}}</view>
 			  </view>
 			  <view>
 				<image src="http://cdn.xiaodingdang1.com/2025/06/23/6c6479dd405448818d10a0549f7ea262.png" mode="" style="width:64rpx;height: 64rpx;"/>
 				<view class="numName">宝宝人数</view>
-				<view class="num">{{topList.babyNumber}}</view>
+				<view class="num">{{topList.babyNumber?topList.babyNumber:0}}</view>
 			</view>
 			<view>
 				<image src="http://cdn.xiaodingdang1.com/2025/06/23/ceaa09c459884bc6871319d99e21cafd.png" mode="" style="width:64rpx;height: 64rpx;"/>
 				<view class="numName">异常</view>
-				<view class="num">{{topList.exceptionNumber}}</view>
+				<view class="num">{{topList.exceptionNumber?topList.exceptionNumber:0}}</view>
 			</view>
 			<view>
 				<image src="http://cdn.xiaodingdang1.com/2025/06/23/8085e59777324fe9ae22b488f1352bb8.png" mode="" style="width:64rpx;height: 64rpx;"/>
 				<view class="numName">正常</view>
-				<view class="num">{{topList.normalNumber}}</view>
+				<view class="num">{{topList.normalNumber?topList.normalNumber:0}}</view>
 			</view>
 			</view>
 	<view class="container">

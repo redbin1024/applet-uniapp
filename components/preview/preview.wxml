@@ -1,8 +1,0 @@
-<view wx:for="{{list}}" wx:key="id">
-   <view class="sucai_box">
-      <view  class="sucai_flex" bindtap="preview" data-src="{{item}}" data-index="{{index}}">
-        <video wx:if="{{item.type == 'video'}}" class="material_img" src="{{item.url}}"></video>
-        <image wx:else class="material_img" src="{{item.url}}"></image>
-      </view>
-   </view>
-</view>

@@ -517,8 +517,11 @@ getDetailByCustomerId(customerId){
             nameList:res.data.data,
             babyName:res.data.data[0].babyName,
             'from.babyId':res.data.data[0].babyId,
-          })
-        left.babyInfoDetail(res.data.data[0].babyId)
+		  })
+		  if(res.data.data.length>0){
+			left.getDetails(res.data.data[0].babyId)
+		}
+		left.babyInfoDetail(res.data.data[0].babyId)
         }
       }else{
         wx.showToast({
@@ -537,6 +540,7 @@ bindPickerChange(e){//宝宝姓名
     indexSel:value
   })
   this.babyInfoDetail(this.data.nameList[value].babyId)
+  this.getDetails(this.data.nameList[value].babyId)
 },
 babyInfoDetail(babyId){//获取宝宝信息
   let left=this
@@ -578,4 +582,232 @@ getField(){//通过表明获取所有列
             }
         })
 },
+getDetails(babyId){
+	let left=this
+  let data={
+    babyId:babyId
+  }
+        axios.get(api.getbabycare,data).then(res => {
+            if(res.data.code==200){
+				let data=res.data.data
+				delete data.createTime;
+				let head
+				let fontanelle
+				let eyes
+				let nose
+				let mouth
+				let face
+				let abdomen
+				let umbilicus
+				let genitals
+				let limbs
+				let muscleTone
+				let neck
+				if(data){
+			    head= data.head.split(',')//头部
+				fontanelle= data.fontanelle.split(',')//囟门情况
+				eyes= data.eyes.split(',')//眼部情况
+				nose= data.nose.split(',')//鼻部情况
+				mouth= data.mouth.split(',')//口腔情况
+				face= data.face.split(',')//面部情况
+				neck= data.neck.split(',')//颈部情况
+				abdomen= data.abdomen.split(',')//腹部情况
+				umbilicus= data.umbilicus.split(',')//脐部情况
+				genitals= data.genitals.split(',')//生殖器情况
+				limbs= data.limbs.split(',')//四肢情况
+				muscleTone= data.muscleTone.split(',')//肌张力   
+				}
+				let from={
+					babyId:babyId,
+					temperature:'',
+					jaundiceValue:'',
+					height:'',
+					weight:'',
+					rashLocation:'',
+					hemangiomaLocation:'',
+					mongolianSpotLocation:'',
+					notes:'',
+					imageInfo:[],
+					head:'',
+					fontanelle:'',
+					eyes:'',
+					nose:'',
+					mouth:'',
+					face:'',
+					neck:'',
+					abdomen:'',
+					umbilicus:'',
+					genitals:'',
+					limbs:'',
+					muscleTone:'',
+					} 
+				left.setData({
+				  from:res.data.data?res.data.data:from,
+				  imgUrl:res.data.data?res.data.data.imageInfo:[]
+				})
+				if(res.data.data){
+					left.setData({
+						items: left.data.items.map(item => {
+						item.checked =head.includes(item.value); // 根据条件设置checked属性
+						return item;
+						}),
+						items1: left.data.items1.map(item => {
+						  item.checked =fontanelle.includes(item.value); // 根据条件设置checked属性
+						  return item;
+						  }),
+						  items2: left.data.items2.map(item => {
+							item.checked =eyes.includes(item.value); // 根据条件设置checked属性
+							return item;
+							})
+							,
+						  items3: left.data.items3.map(item => {
+							item.checked =nose.includes(item.value); // 根据条件设置checked属性
+							return item;
+							})
+							,
+							items4: left.data.items4.map(item => {
+							  item.checked =mouth.includes(item.value); // 根据条件设置checked属性
+							  return item;
+							  }),
+							  items5: left.data.items5.map(item => {
+								item.checked =face.includes(item.value); // 根据条件设置checked属性
+								return item;
+								}),
+								items6: left.data.items6.map(item => {
+								  item.checked =neck.includes(item.value); // 根据条件设置checked属性
+								  return item;
+								  })
+								  ,
+								items7: left.data.items7.map(item => {
+								  item.checked =abdomen.includes(item.value); // 根据条件设置checked属性
+								  return item;
+								  }) ,
+								  items8: left.data.items8.map(item => {
+									item.checked =umbilicus.includes(item.value); // 根据条件设置checked属性
+									return item;
+									}),
+									items9: left.data.items9.map(item => {
+									  item.checked =genitals.includes(item.value); // 根据条件设置checked属性
+									  return item;
+									  }),
+									  items10: left.data.items10.map(item => {
+										item.checked =limbs.includes(item.value); // 根据条件设置checked属性
+										return item;
+										}),
+										items11: left.data.items11.map(item => {
+										  item.checked =muscleTone.includes(item.value); // 根据条件设置checked属性
+										  return item;
+										  })
+				});
+				}else{
+					let items=[
+						{value: '正常', name: '正常'},
+						{value: '产瘤', name: '产瘤',},
+						{value: '头皮血肿', name: '头皮血肿'},
+						{value: '破皮', name: '破皮'},
+						{value: '其他', name: '其他'},
+					  ]
+					  let items1=[
+						{value: '正常', name: '正常'},
+						{value: '膨出', name: '膨出',},
+						{value: '凹陷', name: '凹陷'},
+						{value: '闭合', name: '闭合'},
+						{value: '其他', name: '其他'},
+					  ]
+					  let items2=[
+						{value: '正常', name: '正常'},
+						{value: '有分泌物左', name: '有分泌物左',},
+						{value: '有分泌物右', name: '有分泌物右'},
+						{value: '出血点左', name: '出血点左'},
+						{value: '出血点右', name: '出血点右'},
+						{value: '其他', name: '其他'},
+					  ]
+					  let items3=[
+						{value: '正常', name: '正常'},
+						{value: '有分泌物左', name: '有分泌物左',},
+						{value: '有分泌物右', name: '有分泌物右'},
+						{value: '耳前痿管左', name: '耳前痿管左'},
+						{value: '耳前痿管右', name: '耳前痿管右'},
+						{value: '耳前息肉左', name: '耳前息肉左'},
+						{value: '耳前息肉右', name: '耳前息肉右'},
+						{value: '外伤', name: '外伤'},
+						{value: '其他', name: '其他'},
+					  ]
+					  let items4=[
+						{value: '正常', name: '正常'},
+						{value: '鹅口疮', name: '鹅口疮',},
+						{value: '唇裂', name: '唇裂'},
+						{value: '颚裂', name: '颚裂'},
+						{value: '舌系带过短', name: '舌系带过短'},
+						{value: '珍珠囊肿', name: '珍珠囊肿'},
+						{value: '其他', name: '其他'},
+					  ]
+					  let items5=[
+						{value: '正常', name: '正常'},
+						{value: '青紫', name: '青紫',},
+						{value: '苍白', name: '苍白'},
+						{value: '黄染', name: '黄染'},
+						{value: '其他', name: '其他'},
+					  ]
+					  let items6=[
+						{value: '正常', name: '正常'},
+						{value: '硬块', name: '硬块',},
+						{value: '斜颈', name: '斜颈'},
+						{value: '锁骨骨折', name: '锁骨骨折'},
+						{value: '其他', name: '其他'},
+					  ]
+					 let items7=[
+						{value: '正常', name: '正常'},
+						{value: '胀气', name: '胀气',},
+						{value: '肝脾肿块', name: '肝脾肿块'},
+						{value: '其他', name: '其他'},
+					  ]
+					  let items8=[
+						{value: '脱落', name: '脱落'},
+						{value: '未脱落', name: '未脱落',},
+						{value: '有分泌物', name: '有分泌物'},
+						{value: '脐肉芽', name: '脐肉芽'},
+						{value: '其他', name: '其他'},
+					  ]
+					  let items9=[
+						{value: '正常', name: '正常'},
+						{value: '睾丸未降', name: '睾丸未降',},
+						{value: '阴囊水肿', name: '阴囊水肿'},
+						{value: '其他', name: '其他'},
+					  ]
+					  let items10=[
+						{value: '正常', name: '正常'},
+						{value: '手断掌左', name: '手断掌左',},
+						{value: '手断掌右', name: '手断掌右'},
+						{value: '其他', name: '其他'},
+					  ]
+					  let items11=[
+						{value: '正常', name: '正常'},
+						{value: '异常', name: '异常'},
+					  ]
+					left.setData({
+						items:items,
+						items1:items1,
+						items2:items2,
+						items3:items3,
+						items4:items4,
+						items5:items5,
+						items6:items6,
+						items7:items7,
+						items8:items8,
+						items9:items9,
+						items10:items10,
+						items11:items11,
+					})
+				}
+				
+            }else{
+              wx.showToast({
+                title:  res.data.msg,
+                icon: 'none',
+                duration: 2000//持续的时间
+              })
+            }
+        })
+}
 })

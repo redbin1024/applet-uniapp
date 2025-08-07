@@ -29,11 +29,7 @@
 				宝宝姓名
 			</view>
 			<view class="list_2">
-				<picker bindchange="bindBabyNamePickerChange" value="{{babyNameIndex}}" range="{{babyNameList}}">
-					<view class="picker">
-				{{babyNameList[babyNameIndex] || '请选择宝宝姓名'}}
-					</view>
-				</picker>
+				{{detailsList.babyName?detailsList.babyName:'--'}}
 			</view>
 		</view>
 	</view>

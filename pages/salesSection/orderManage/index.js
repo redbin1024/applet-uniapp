@@ -80,7 +80,7 @@ Page({
     let data = e.currentTarget.dataset.item;
     let tapid = data.isArrivedAtStore?3:data.actualPaymentType 
     wx.navigateTo({
-      url: `/pages/salesSection/signing/index?id=${data.id}&person=false&tapId=${tapid}&customerId=${data.customerId}`,
+      url: `/pages/salesSection/signing/index?id=${data.id}&person=false&tapId=3&customerId=${data.customerId}`,
     });
   },
   onSubmit(e) {

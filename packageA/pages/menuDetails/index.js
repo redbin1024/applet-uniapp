@@ -23,23 +23,17 @@ Page({
 	},
 	date:'',
 	roomList:[],
-	customerId:'',
-	serviceStartDate:''
+	customerId:''
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-	const dateStr = options.serviceStartDate
-	const [year, month, day] = dateStr.split('-');
-	this.setData({
-		customerId:options.customerId,
-		serviceStartDate:options.serviceStartDate,
-		currentYear:year,
-		currentMonth:month
-	})
 	this.generateCalendarData();
+	this.setData({
+		customerId:options.customerId
+	})
 	this.getStandardMenu(this.data.date)
 	// this.getRoomCustomer(this.data.date)
   },
@@ -188,46 +182,34 @@ searchInput(e) {
       [`${name}`]: value
     })
   },
-//   listTab(e){
-// 	  let index=e.currentTarget.dataset.index
-// 	  this.setData({
-// 		tabIndex:index
-// 	  })
-// 	  this.generateCalendarData();
-// 	  if(index==0){
-// 		this.getStandardMenu(this.data.date)
-// 	  }
-// 	  if(index==1){
-// 		this.getRoomCustomer(this.data.date)
-// 	  }
-//   },
+  listTab(e){
+	  let index=e.currentTarget.dataset.index
+	  this.setData({
+		tabIndex:index
+	  })
+	  this.generateCalendarData();
+	  if(index==0){
+		this.getStandardMenu(this.data.date)
+	  }
+	  if(index==1){
+		this.getRoomCustomer(this.data.date)
+	  }
+  },
    // 生成日历数据
   generateCalendarData() {
-    // 如果传入了time参数，则使用该时间，否则使用当前时间
-	let dateObj;
-	let time=this.data.serviceStartDate
-    if (time) {
-      dateObj = new Date(time);
-    } else {
-      dateObj = new Date();
-    }
-    
+	  let time='2025-07-26'
     const { currentYear, currentMonth } = this.data;
     const days = [];
     const firstDay = new Date(currentYear, currentMonth - 1, 1);
     const lastDay = new Date(currentYear, currentMonth, 0);
     const startWeekDay = firstDay.getDay();
     const totalDays = lastDay.getDate();
-    
-    // 使用传入的time参数或当前日期来确定today
-    const today = dateObj;
-    const dateStr = `${today.getFullYear()}-${(today.getMonth()+1).toString().padStart(2,'0')}-${today.getDate().toString().padStart(2,'0')}`
-    
-    this.setData({
-      date:dateStr,
-      'form.menuDate':dateStr
-    })
-    
+	const today = new Date();
+	const dateStr = `${today.getFullYear()}-${(today.getMonth()+1).toString().padStart(2,'0')}-${today.getDate().toString().padStart(2,'0')}`
+	 this.setData({
+		date:dateStr,
+		'form.menuDate':dateStr
+	 })
     // 添加上月残余日期
     const prevMonthDays = new Date(currentYear, currentMonth - 1, 0).getDate();
     for (let i = startWeekDay - 1; i >= 0; i--) {

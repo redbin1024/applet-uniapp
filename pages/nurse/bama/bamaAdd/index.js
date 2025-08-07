@@ -134,6 +134,7 @@ let recordTime=new Date().toJSON().substring(0, 10) + ' ' + new Date().toTimeStr
    if (options.id) {
       this.bamaCareDetail(options.id)
    }
+   this.getDetails()
   },
 
   /**
@@ -501,4 +502,102 @@ previewImage: function(e) {
               }
           })
   },
+  getDetails(){//获取最新记录
+	let param = {
+		customerId:this.data.from.customerId,
+	  };
+	  let left=this
+	  axios
+		.get(api.getmothercare, param)
+		.then((res) => {
+		  if (res.data.code == 200) {
+			let data=res.data.data
+			delete data.createTime;
+			if(data){
+				let sleepCondition= data.sleepCondition.split(',')//睡眠情况
+				let dietCondition= data.dietCondition.split(',')//饮食情况
+				let appetite= data.appetite.split(',')//食欲
+				let milkCondition= data.milkCondition.split(',')//乳汁情况
+				let breastCondition= data.breastCondition.split(',')//乳房情况
+				let nippleCondition= data.nippleCondition.split(',')//乳头情况
+				let woundCondition= data.woundCondition.split(',')//伤口情况（顺/剖）
+				let moodCondition= data.moodCondition.split(',')//情绪情况
+				let uterineCondition= data.uterineCondition.split(',')//宫体情况
+				let lochiaCondition= data.lochiaCondition.split(',')//恶露情况
+				let lochiaColor= data.lochiaColor.split(',')//恶露颜色
+				let diastasisRecti= data.diastasisRecti.split(',')//腹直肌分离（单位：厘米）
+				let hemorrhoids= data.hemorrhoids.split(',')//痔疮情况
+				let lowerLimbEdema= data.lowerLimbEdema.split(',')//下肢水肿情况
+	
+					left.setData({
+					  from:data,
+					  imgUrl:res.data.data.photoList,
+					  items13: left.data.items13.map(item => {
+						item.checked =lowerLimbEdema.includes(item.value); // 根据条件设置checked属性
+						return item;
+						}),
+					  items10: left.data.items10.map(item => {
+						item.checked =diastasisRecti.includes(item.value); // 根据条件设置checked属性
+						return item;
+						}),
+					  items12: left.data.items12.map(item => {
+						item.checked =hemorrhoids.includes(item.value); // 根据条件设置checked属性
+						return item;
+						}),
+					  items9: left.data.items9.map(item => {
+						item.checked =lochiaColor.includes(item.value); // 根据条件设置checked属性
+						return item;
+						}),
+					  items8: left.data.items8.map(item => {
+						item.checked =lochiaCondition.includes(item.value); // 根据条件设置checked属性
+						return item;
+						}),
+					  items7: left.data.items7.map(item => {
+						item.checked =uterineCondition.includes(item.value); // 根据条件设置checked属性
+						return item;
+						}),
+					  items6: left.data.items6.map(item => {
+						item.checked =moodCondition.includes(item.value); // 根据条件设置checked属性
+						return item;
+						}),
+					  items: left.data.items.map(item => {
+						item.checked =sleepCondition.includes(item.value); // 根据条件设置checked属性
+						return item;
+						}),
+						items1: left.data.items1.map(item => {
+						  item.checked =dietCondition.includes(item.value); // 根据条件设置checked属性
+						  return item;
+						  }),
+						  items2: left.data.items2.map(item => {
+							item.checked =appetite.includes(item.value); // 根据条件设置checked属性
+							return item;
+							}),
+					  items3: left.data.items3.map(item => {
+						item.checked =breastCondition.includes(item.value); // 根据条件设置checked属性
+						return item;
+						}),
+						items4: left.data.items4.map(item => {
+						  item.checked =milkCondition.includes(item.value); // 根据条件设置checked属性
+						  return item;
+						  }),
+						items5: left.data.items5.map(item => {
+						  item.checked =nippleCondition.includes(item.value); // 根据条件设置checked属性
+						  return item;
+						  }),
+						  items11: left.data.items11.map(item => {
+							item.checked =woundCondition.includes(item.value); // 根据条件设置checked属性
+							return item;
+							}),
+					})
+			}
+		
+		  }else{
+			wx.showToast({
+			  title:  res.data.msg,
+			  icon: 'none',
+			  duration: 2000//持续的时间
+			})
+		  }
+		});
+  }
 })
