@@ -1,0 +1,87 @@
+<view class="main">
+	<view class="page">
+				<!-- 内容区域 -->
+   <view class="content_wrapper">
+		<view class="screen">
+			<view class="screenInp">
+				<input type="text" placeholder="请输入客户姓名或手机号" bindinput='bindInput'/>
+			</view>
+			<view class="screen1">
+			 <view class="section">
+				<view class="section__title">入住状态:</view>
+				<view class="section1">
+					<picker bindchange="bindPickerChange1" mode="selector" mode:value="{{indexSel1}}" range="{{followerList}}" range-key="name">
+						<view class="picker">
+						{{followerName}}
+						</view>
+					</picker>
+					<image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
+				</view>
+					</view>
+			</view>
+
+		</view>
+		 <view>
+		 </view>
+   <view class="list" wx:for="{{myPageList}}" wx:key="index">
+		 <view bindtap="next" data-id="{{item.archiveId}}">
+		 <view class="list1">
+			 <view class="listName">
+				{{item.name?item.name:'--'}}
+			 </view>
+			 <view class="listPhone">
+				{{item.tel?item.tel:'--'}}
+			 </view>
+		 </view>
+			<view  id="list2">
+				<view class="list2_2">来源</view>
+				<view class="list2_3">小红书</view>
+			</view>
+		 <view id="list2">
+			 <view class="list2_2">签约时间</view>
+			 <view class="list2_3">{{item.archiveTime?item.archiveTime:'--'}}</view>
+		 </view>
+		 <view class="fgx"></view>
+		 <view class="presenter">
+			 <view class="presenter1">产康项目赠送</view>
+		 </view>
+		 <view class="roomnumber">
+			 102
+		 </view>
+	</view>
+	 </view>
+		</view>
+	</view>
+</view>
+<!-- 中间弹窗 -->
+<view class="popup-box" wx:if="{{showIndex=='0'}}" bindtap="closePopup1"></view> 
+<view class="info-center"
+wx:if="{{showIndex=='0'}}">
+  <view class="row-info1">
+		<view class="floorTitle">
+			分配客户
+		</view>
+		<view >
+		<view class="floors_1">
+			<view class="floors_2">
+				员工姓名
+			</view>
+		 <view class="floor" >
+			<picker bindchange="bindPickerChanges" mode="selector" mode:value="{{indexSel4}}" range="{{followerList}}" range-key="name">
+				<view class="pickers">
+					<view class="picker">
+						{{staffName?staffName:'请选择'}}
+					</view>
+					<image src="http://cdn.xiaodingdang1.com/2024/10/09/ce85f4a71f134db089186576c7946706.png" mode="" style="width: 18rpx;height: 12rpx;margin-left: 10rpx;"/>
+				</view>
+			</picker>
+		 </view>
+	</view>
+		</view>
+    <view class="row-btn">
+      <view class="left-btn" bindtap="closePopup1">取消</view>
+      <view class="right-btn" bindtap="allocationConfirm">确定</view>
+    </view>
+  </view>
+</view>
+

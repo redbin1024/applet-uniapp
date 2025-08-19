@@ -1,0 +1,10 @@
+<view class="main">
+	<view class="Midwife">
+      <view class="title">
+		  产康师
+	  </view>
+	  <view class="Midwife1">
+		  <view class="{{index==tabIndex?'activeName':'name'}}" wx:for="{{[1,2,3,4,5,6,7,8,9]}}" wx:key="index">张三</view>
+	  </view>
+	</view>
+</view>

@@ -1,0 +1,39 @@
+<view class="main">
+	<view class="page">
+				<!-- 内容区域 -->
+   <view class="content_wrapper">
+		 <view>
+		 </view>
+   <view class="list" wx:for="{{myPageList}}" wx:key="index">
+		 <view bindtap="next" data-id="{{item.archiveId}}">
+		 <view class="list1">
+			 <view class="listName">
+				{{item.name?item.name:'--'}}
+			 </view>
+			 <view class="listPhone">
+				{{item.tel?item.tel:'--'}}
+			 </view>
+		 </view>
+			<view  id="list2">
+				<view class="list2_2">来源</view>
+				<view class="list2_3">小红书</view>
+			</view>
+			<view  id="list2">
+				<view class="list2_2">产康师</view>
+				<view class="list2_3">小红书</view>
+			</view>
+		 <view id="list2">
+			 <view class="list2_2">完成时间</view>
+			 <view class="list2_3">{{item.archiveTime?item.archiveTime:'--'}}</view>
+		 </view>
+		 <view class="fgx"></view>
+		 <view class="presenter">
+			 <view class="presenter1" catchtap="signature">签字</view>
+		 </view>
+	</view>
+	 </view>
+		</view>
+	</view>
+</view>
+
+

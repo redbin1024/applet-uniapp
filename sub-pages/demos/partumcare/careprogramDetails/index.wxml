@@ -1,0 +1,14 @@
+<view class="main">
+	<view class="list" wx:for="{{[1,2,3,4,5]}}" wx:key="index">
+		<view class="listTitle">乳腺疏通</view>
+		<view class="list1">
+			<view>
+				总次数：10次
+			</view>
+			<view>
+				剩余8次预约
+			</view>
+		</view>
+		<van-progress :percentage="50" stroke-width="8" />
+	</view>
+</view>

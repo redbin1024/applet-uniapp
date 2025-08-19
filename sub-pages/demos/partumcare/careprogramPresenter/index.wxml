@@ -1,0 +1,126 @@
+<view class="main">
+	<view class="tabs-container">
+		<view scroll-x class="tabs">
+			<view class="{{currentIndex==index?'selectTab':'tab'}}" wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick" data-intentleve="{{item.name}}" data-type="{{item.type}}">
+			<view>
+				{{item.name}}
+			</view>	
+			<view class="line-style" wx:if="{{currentIndex==index}}">
+			</view>
+			</view>
+		</view>
+	</view>
+	<view class="black1"></view>
+	<!-- 折叠区域容器 -->
+	<view class="collapse">
+		<view class="combo" wx:for="{{[1,2,3,4,5]}}" wx:key="index" wx:if="{{currentIndex==1}}">
+			<view class="combo3">
+				<radio-group name="radio">
+					<label><radio value="radio1"/></label>
+				</radio-group>
+			</view>
+			<view class="combo1">
+				<view class="combo1_1">泥灸热敷套餐</view>
+				<view class="combo2">
+					<view class="combo2_1">套餐金额</view>
+					<view class="combo2_2">￥9800</view>
+				</view>
+			</view>
+			<view class="comboNum">
+					<view bindtap="onDecrease" class="comboNumMinus">-</view>
+					<input type="number" value="{{quantity}}" class="comboNumInp"/>
+					<view bindtap="onIncrease" class="comboNumPlus">+</view>
+			</view>
+			</view>
+<view class="collapse-container" wx:for="{{[1,2,3,4]}}" wx:key="index" wx:if="{{currentIndex==0}}">
+	<!-- 折叠按钮（带展开/收起图标） -->
+	<view class="combo"  >
+		<view class="combo3">
+			<radio-group name="radio">
+				<label><radio value="radio1"/></label>
+			</radio-group>
+		</view>
+		<view class="combo5">
+			<view class="combo1_1">泥灸热敷套餐</view>
+			<view class="combo2">
+				<view class="combo2_1">套餐金额</view>
+				<view class="combo2_2">￥9800</view>
+			</view>
+		</view>
+		<view class="comboNum" bindtap="toggleCollapse">
+			<image class="collapse-icon" src="{{collapseIcon}}" />
+		</view>
+		</view>
+	<!-- 折叠内容（初始隐藏，通过class控制显示状态） -->
+	<view class="collapse-content" wx:if="{{isCollapse}}" wx:for="{{[1,2,3,4]}}" wx:key="index">
+	  <view class="item">
+		<view class="item1">项目编号</view>
+		<view class="item2">0301675065130122</view>
+	  </view>
+	  <view class="item" style="margin: 24rpx 0;">
+		<view class="item1">项目名称</view>
+		<view class="item2">腹直肌修复</view>
+	  </view>
+	  <view class="item">
+		<view class="item1">项目金额</view>
+		<view class="item2" id="item2">¥9800</view>
+	  </view>
+	</view>
+  </view>
+</view>
+<van-popup
+show="{{ show }}"
+closeable
+close-icon="close"
+position="bottom"
+custom-style="height: 50%;background:#F1F3F5"
+bind:close="onClose"
+>
+<view class="popup">
+	<view class="popupTitle">套餐包含的产康项目</view>
+		<view class="popupcombo" wx:for="{{[1,2,3,4,5]}}" wx:key="index" style="margin-top: 24rpx;">
+    <view class="combo3">
+        <radio-group name="radio">
+            <label><radio value="radio1"/></label>
+        </radio-group>
+    </view>
+    <view class="combo1">
+        <view class="combo1_1">泥灸热敷套餐</view>
+        <view class="combo2">
+            <view class="combo2_1">套餐金额</view>
+            <view class="combo2_2">￥9800</view>
+        </view>
+	</view>
+	<view style="text-align: right;">
+		<image src="http://cdn.xiaodingdang1.com/2025/08/19/453ac87c6b2e464f8b5c357c461aeb33.png" mode="" style="width: 30rpx;height: 30rpx;"/>
+		<view class="comboNum">
+			<view bindtap="onDecrease" class="comboNumMinus">-</view>
+			<input type="number" value="{{quantity}}" class="comboNumInp"/>
+			<view bindtap="onIncrease" class="comboNumPlus">+</view>
+    </view>
+	</view>
+ 
+	</view>
+</view>
+<view style="height: 100rpx;"></view>
+ <view class="popupBtn">
+	 <view class="popupBtn1">取消</view>
+	 <view class="popupBtn1">保存</view>
+ </view>
+</van-popup>
+<view class="cart-footer">
+	<!-- 购物车图标（带数量提示） -->
+	<view class="cart-icon1">
+		<view class="cart-icon" bindtap="showPopup">
+			<image src="http://cdn.xiaodingdang1.com/2025/08/19/dc5cb828b0894a228c4b25f8a651e72f.png" class="cart-icon-img" />
+			<view class="cart-count">4</view>
+		  </view>
+		  <!-- 合计金额 -->
+		  <view class="total"> <text class="totalTitle">合计: </text> <text class="totalAmount">¥{{totalAmount}}</text></view>
+	</view>
+	<!-- 提交按钮 -->
+	<view class="submit-btn">提交</view>
+  </view>
+
+
+	</view>

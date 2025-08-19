@@ -10,11 +10,109 @@
     "miniprogram": {
       "list": [
         {
-          "name": "pages/management/suiteDetails/suiteDetails",
-          "pathName": "pages/management/suiteDetails/suiteDetails",
+          "name": "sub-pages/demos/partumcare/ckend/servicereDetails/index",
+          "pathName": "sub-pages/demos/partumcare/ckend/servicereDetails/index",
           "query": "",
           "scene": null,
           "launchMode": "default"
+        },
+        {
+          "name": "sub-pages/demos/partumcare/ckend/servicereservation/index",
+          "pathName": "sub-pages/demos/partumcare/ckend/servicereservation/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "sub-pages/demos/partumcare/ckend/serveaccomplish/index",
+          "pathName": "sub-pages/demos/partumcare/ckend/serveaccomplish/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "sub-pages/demos/partumcare/ckend/servicelog/index",
+          "pathName": "sub-pages/demos/partumcare/ckend/servicelog/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "sub-pages/demos/partumcare/ckend/serveaccomplish/index",
+          "pathName": "sub-pages/demos/partumcare/ckend/serveaccomplish/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "sub-pages/demos/partumcare/ckend/ckproject/index",
+          "pathName": "sub-pages/demos/partumcare/ckend/ckproject/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "sub-pages/demos/partumcare/careprogramPresenter/index",
+          "pathName": "sub-pages/demos/partumcare/careprogramPresenter/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "sub-pages/demos/partumcare/careprogramDetails/index",
+          "pathName": "sub-pages/demos/partumcare/careprogramDetails/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "sub-pages/demos/partumcare/careprogram/index",
+          "pathName": "sub-pages/demos/partumcare/careprogram/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "sub-pages/demos/partumcare/confinementCombo/index",
+          "pathName": "sub-pages/demos/partumcare/confinementCombo/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "sub-pages/demos/partumcare/mealAdd/index",
+          "pathName": "sub-pages/demos/partumcare/mealAdd/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "sub-pages/demos/partumcare/comboAdd/index",
+          "pathName": "sub-pages/demos/partumcare/comboAdd/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "sub-pages/demos/partumcare/projectAdd/index",
+          "pathName": "sub-pages/demos/partumcare/projectAdd/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "sub-pages/demos/partumcare/index/index",
+          "pathName": "sub-pages/demos/partumcare/index/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/management/suiteDetails/suiteDetails",
+          "pathName": "pages/management/suiteDetails/suiteDetails",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         },
         {
           "name": "pages/management/complaint/complaint",

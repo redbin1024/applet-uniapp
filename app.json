@@ -182,7 +182,21 @@
         "employeeAnalysis/index",
         "channelAnalys/index",
         "dataLogging/index",
-        "dataAnalysis/index"
+        "dataAnalysis/index",
+        "partumcare/index/index",
+        "partumcare/projectAdd/index",
+        "partumcare/comboAdd/index",
+        "partumcare/mealAdd/index",
+        "partumcare/confinementCombo/index",
+        "partumcare/careprogram/index",
+        "partumcare/careprogramDetails/index",
+        "partumcare/careprogramPresenter/index",
+        "partumcare/ckend/ckproject/index",
+        "partumcare/ckend/ckprojectDetails/index",
+        "partumcare/ckend/serveaccomplish/index",
+        "partumcare/ckend/servicelog/index",
+        "partumcare/ckend/servicereservation/index",
+        "partumcare/ckend/servicereDetails/index"
       ]
     }
   ],

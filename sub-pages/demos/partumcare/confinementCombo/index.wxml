@@ -1,0 +1,43 @@
+<view class="main">
+<!-- 折叠区域容器 -->
+<view class="collapse-container" wx:for="{{[1,2,3,4]}}" wx:key="index">
+	<!-- 折叠按钮（带展开/收起图标） -->
+	<view class="combo"  >
+		<view class="combo3">
+			<radio-group name="radio">
+				<label><radio value="radio1"/></label>
+			</radio-group>
+		</view>
+		<view class="combo1">
+			<view class="combo1_1">泥灸热敷套餐</view>
+			<view class="combo2">
+				<view class="combo2_1">套餐金额</view>
+				<view class="combo2_2">￥9800</view>
+			</view>
+		</view>
+		<view class="comboNum" bindtap="toggleCollapse">
+			<image class="collapse-icon" src="{{collapseIcon}}" />
+		</view>
+		</view>
+	<!-- 折叠内容（初始隐藏，通过class控制显示状态） -->
+	<view class="collapse-content" wx:if="{{isCollapse}}" wx:for="{{[1,2,3,4]}}" wx:key="index">
+	  <view class="item">
+		<view class="item1">项目编号</view>
+		<view class="item2">0301675065130122</view>
+	  </view>
+	  <view class="item" style="margin: 24rpx 0;">
+		<view class="item1">项目名称</view>
+		<view class="item2">腹直肌修复</view>
+	  </view>
+	  <view class="item">
+		<view class="item1">项目金额</view>
+		<view class="item2" id="item2">¥9800</view>
+	  </view>
+	</view>
+  </view>
+</view>
+<view class="black"></view>
+<view class="addbtn">
+	<view class="add-btn" bindtap="onAdd">提交</view>
+  </view>
+  
