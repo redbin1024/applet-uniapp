@@ -1,0 +1,62 @@
+<view class="main">
+<view class="head">
+  <view class="title">线索数据</view>
+  <view class="cluedata">
+	  <view class="cluedata1">
+		  <view class="cluedata1_1">160</view>
+		  <view class="cluedata1_2">
+			毛客
+		  </view>
+	  </view>
+	  <view class="cluedata1">
+		<view class="cluedata1_1">160</view>
+		<view class="cluedata1_2">
+			成交
+		</view>
+	</view>
+	<view class="cluedata1">
+		<view class="cluedata1_1">160121</view>
+		<view class="cluedata1_2">
+			金额
+		</view>
+	</view>
+  </view>
+</view>
+<van-search
+  value="{{ keyword }}"
+  placeholder="请输入客户姓名或手机号"
+  shape="round"
+  background="#ffffff"
+  bind:search="onSearch"
+  bind:change="onChange"
+  bind:clear="onClear"
+/>
+<view class="list">
+   <view class="list1">
+	   <text class="list1_1">张三</text><text class="list1_2">13023451230</text>
+   </view>
+   <view class="list2">
+	   <view class="list2_1">
+		来源：小红书
+	   </view>
+	   <view class="list2_2">
+		   写跟进
+	   </view>
+   </view>
+   <view class="fgx"></view>
+   <view class="list3">
+	   <view class="phone">
+		   <image src="http://cdn.xiaodingdang1.com/2025/08/20/93220daa69554381b457c73ad8c7998e.png" mode="" style="width: 26rpx;height: 26rpx;"/>
+		   <view class="phone1">打电话</view>
+	   </view>
+	   <view class="phone">
+		<image src="http://cdn.xiaodingdang1.com/2025/08/20/faa443c3f11644be9f3724ac0dde6d72.png" mode="" style="width: 26rpx;height: 26rpx;"/>
+		<view class="remind">创建提醒</view>
+	</view>
+	<view class="phone">
+		<image src="http://cdn.xiaodingdang1.com/2025/08/20/a24079ff1fe04e05b563bd5924093b70.png" mode="" style="width: 26rpx;height: 27rpx;"/>
+		<view class="log">查看</view>
+	</view>
+   </view>
+</view>
+</view>

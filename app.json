@@ -196,7 +196,8 @@
         "partumcare/ckend/serveaccomplish/index",
         "partumcare/ckend/servicelog/index",
         "partumcare/ckend/servicereservation/index",
-        "partumcare/ckend/servicereDetails/index"
+        "partumcare/ckend/servicereDetails/index",
+        "partumcare/salesSection/index/index"
       ]
     }
   ],
