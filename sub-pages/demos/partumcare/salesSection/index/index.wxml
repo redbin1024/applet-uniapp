@@ -60,3 +60,11 @@
    </view>
 </view>
 </view>
+<view class="btn">
+	<view class="btn1" bindtap="add">
+		客资录入
+	</view>
+	<view class="btn2" bindtap="order">
+		订单管理
+	</view>
+</view>

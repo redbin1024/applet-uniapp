@@ -65,5 +65,15 @@ Page({
   },
   onChange(e) { this.setData({ keyword: e.detail }); },
   onSearch() { wx.request({ url: '/api/search', data: { q: this.data.keyword } }); },
-  onClear() { this.setData({ keyword: '' }); }
+  onClear() { this.setData({ keyword: '' }); },
+  add(){
+	  wx.navigateTo({
+		url: '/sub-pages/demos/partumcare/salesSection/add/index',
+	  })
+  },
+  order(){
+	wx.navigateTo({
+		url: '/sub-pages/demos/partumcare/salesSection/order/index',
+	  })
+  }
 })

@@ -1,0 +1,79 @@
+<view class="main">
+	<view class="coment">
+		<view>
+			<text class="required">*</text><text class="title">客户姓名</text>
+		</view>
+		<view class="inp">
+			<input type="text" placeholder="请输入客户姓名"/>
+		</view>
+	</view>
+	<view class="coment">
+		<view>
+			<text class="required">*</text><text class="title">客户姓名</text>
+		</view>
+		<view class="inps">
+			<view class="inps1">
+				<input type="text" placeholder="请输入手机号"/>
+			</view>
+			<view class="inps1_1">或</view>
+			<view class="inps1">
+				<input type="text" placeholder="请输入微信号"/>
+			</view>
+		</view>
+	</view>
+	<view class="coment">
+		<view>
+			<text class="title">客户微信</text>
+		</view>
+		<view class="inp">
+			<input type="text" placeholder="请输入客户微信"/>
+		</view>
+	</view>
+	<view class="coment">
+		<view>
+			<text class="required">*</text><text class="title">线索来源</text>
+		</view>
+		<view class="inp">
+			<view>请选择线索来源</view>
+			<image src="http://cdn.xiaodingdang1.com/2025/08/21/c4d579efe15948fbb2bc4bd5a9aa4c6f.png" mode="" style="width: 22rpx;height: 22rpx;"/>
+		</view>
+	</view>
+	<view class="coment">
+		<view>
+			<text class="title">写跟进</text>
+		</view>
+		<view class="textarea">
+			<textarea value="" placeholder="请填写跟进内容"/>
+		</view>
+	</view>
+	<view class="coment">
+		<view>
+			<text class="required">*</text><text class="title">宝妈生日</text>
+		</view>
+		<view class="inp">
+			<view>请选择宝妈生日</view>
+			<image src="http://cdn.xiaodingdang1.com/2025/08/21/c4d579efe15948fbb2bc4bd5a9aa4c6f.png" mode="" style="width: 22rpx;height: 22rpx;"/>
+		</view>
+	</view>
+	<view class="coment">
+		<view>
+			<text class="required">*</text><text class="title">地址</text>
+		</view>
+		<view class="inp">
+			<view>请选择地址</view>
+			<image src="http://cdn.xiaodingdang1.com/2025/08/21/c4d579efe15948fbb2bc4bd5a9aa4c6f.png" mode="" style="width: 22rpx;height: 22rpx;"/>
+		</view>
+	</view>
+	<view class="coment">
+		<view>
+			<text class="title">备注</text>
+		</view>
+		<view class="textarea">
+			<textarea value="" placeholder="请输入备注内容"/>
+		</view>
+	</view>
+</view>
+<view class="black"></view>
+<view class="btn">
+	<view class="btn1">确定</view>
+</view>
