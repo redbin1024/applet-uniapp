@@ -143,3 +143,22 @@
 	border-radius: 24rpx;
 	padding: 29rpx 0;
 }
+
+
+.entrances{
+	display: flex;
+	justify-content: space-between;
+	margin: 20rpx 0;
+}
+.entrance{
+	width: 322rpx;
+	height: 180rpx;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: linear-gradient(to bottom, #E9FAFE, #FFFFFF);
+	border-radius: 24rpx;
+}
+.entranceright{
+	margin-left: 26rpx;
+}

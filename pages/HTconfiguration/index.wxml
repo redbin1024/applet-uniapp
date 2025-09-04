@@ -90,7 +90,7 @@
 				</view>
 			</view>
 	  </view>
-		  <view class="containerBottom">
+		  <!-- <view class="containerBottom">
 			  <view class="containerBottom1" bindtap="nursing">
 				<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/02/aa99c4fa092845eca21e597da52c54ca.png"></image>
 				<view class="card-title">护理配置</view>
@@ -106,7 +106,39 @@
 				<view class="card-title">渠道录入</view>
 				<view class="card-desc">自定义创建渠道</view>
 			  </view>
-		  </view>
+		  </view> -->
+		  <view class="entrances">
+			<view class="entrance">
+				<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/ff2742a1aedc4d1eafef433bdf9e77db.png"></image>
+				<view class="entranceright">
+					<view class="card-title">产康配置</view>
+					<view class="card-desc">产康项目配置</view>
+				</view>
+			</view>
+			<view class="entrance">
+				<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/ff2742a1aedc4d1eafef433bdf9e77db.png"></image>
+				<view class="entranceright">
+					<view class="card-title">提醒记录</view>
+					<view class="card-desc">生日提醒记录</view>
+				</view>
+			</view>
+		</view>
+		<view class="entrances">
+			<view class="entrance" bindtap="tagConfiguration">
+				<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/7f4f556fc8c343c2bb8b8a043bbb984a.png"></image>
+				<view class="entranceright">
+					<view class="card-title">客户标签</view>
+					<view class="card-desc">跟进客户标签</view>
+				</view>
+			</view>
+			<view class="entrance" bindtap="channel">
+				<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/02/4638259e00bf49f099f2cb0987c73e55.png"></image>
+				<view class="entranceright">
+					<view class="card-title">渠道录入</view>
+					<view class="card-desc">创建渠道</view>
+				</view>
+			</view>
+		</view>
 		  </view>
 </view>
 </view>

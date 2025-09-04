@@ -38,7 +38,7 @@
 			</view>
 		</view>
 	  </view>
-	  <view class="containerBottom">
+	  <!-- <view class="containerBottom">
 		<view class="containerBottom1" bindtap="nursing">
 		  <image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/ff2742a1aedc4d1eafef433bdf9e77db.png"></image>
 		  <view class="card-title">护理管理</view>
@@ -54,7 +54,40 @@
 		  <view class="card-title">后台配置</view>
 		  <view class="card-desc">录入房间搭建</view>
 		</view>
+	</view> -->
+	<view class="entrances">
+		<view class="entrance">
+			<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/ff2742a1aedc4d1eafef433bdf9e77db.png"></image>
+			<view class="entranceright">
+				<view class="card-title">护理管理</view>
+				<view class="card-desc">护理服务信息</view>
+			</view>
+		</view>
+		<view class="entrance">
+			<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/ff2742a1aedc4d1eafef433bdf9e77db.png"></image>
+			<view class="entranceright">
+				<view class="card-title">产康管理</view>
+				<view class="card-desc">产康项目服务</view>
+			</view>
+		</view>
 	</view>
+	<view class="entrances">
+		<view class="entrance">
+			<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/7f4f556fc8c343c2bb8b8a043bbb984a.png"></image>
+			<view class="entranceright">
+				<view class="card-title">数据分析</view>
+				<view class="card-desc">智能化更快分析</view>
+			</view>
+		</view>
+		<view class="entrance" bindtap="employeeManagement">
+			<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/d2a3a844131f4f60b030f78c03114781.png"></image>
+			<view class="entranceright">
+				<view class="card-title">后台配置</view>
+				<view class="card-desc">录入房间搭建</view>
+			</view>
+		</view>
+	</view>
+
 </view>
 <!--roleCode=='SALES'-->
 <view wx:if="{{roleCode=='SALES'}}">
