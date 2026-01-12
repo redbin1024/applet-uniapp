@@ -10,11 +10,60 @@
     "miniprogram": {
       "list": [
         {
-          "name": "sub-pages/demos/partumcare/salesSection/order/index",
-          "pathName": "sub-pages/demos/partumcare/salesSection/order/index",
+          "name": "sub-pages/demos/partumcare/index/index",
+          "pathName": "sub-pages/demos/partumcare/index/index",
           "query": "",
           "scene": null,
           "launchMode": "default"
+        },
+        {
+          "name": "sub-pages/demos/partumcare/index/index",
+          "pathName": "sub-pages/demos/partumcare/index/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "sub-pages/demos/partumcare/index/index",
+          "pathName": "sub-pages/demos/partumcare/index/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/HTconfiguration/index",
+          "pathName": "pages/HTconfiguration/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "packageA/pages/believeconfiguration/index",
+          "pathName": "packageA/pages/believeconfiguration/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/excellentMom/list/index",
+          "pathName": "pages/excellentMom/list/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/newLogin/employeeManagement/employeeManagement",
+          "pathName": "pages/newLogin/employeeManagement/employeeManagement",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "sub-pages/demos/partumcare/salesSection/order/index",
+          "pathName": "sub-pages/demos/partumcare/salesSection/order/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         },
         {
           "name": "sub-pages/demos/partumcare/salesSection/add/index",

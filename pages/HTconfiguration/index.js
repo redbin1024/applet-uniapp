@@ -105,10 +105,22 @@ Page({
       url: '/pages/nurse/formConfiguration/index',
     })
   },
+  nurse(){
+     wx.navigateTo({
+      url: '/pages/nurse/formConfiguration/index',
+    })
+  },
   remind(){
 	  //生日提醒
 	  wx.navigateTo({
 		url: '/packageA/pages/birthdayReminder/index',
 	  })
+  },
+  pregnancy(){
+	  //产康配置
+	  wx.navigateTo({
+		url: '/sub-pages/demos/partumcare/index/index',
+	  })
+
   }
 })

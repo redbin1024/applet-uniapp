@@ -380,6 +380,19 @@ module.exports = {
 		   getmotherrounds: baseUrl + "mp/mother/rounds/getNewRecords", //宝妈查房
 		   getmothercare: baseUrl + "mp/mother/care/getNewRecords", //宝妈护理
 		   getbabyroutine: baseUrl + "mp/baby/routine/getNewRecords", //宝宝常规
+
+
+       //产康
+       getNursingSave: baseUrl + "mp/nursing-postpartum/save", //新增或修改产康项目
+        getNursingRemove: baseUrl + "mp/nursing-postpartum/remove", //删除产康项目
+         getNursingPage: baseUrl + "mp/nursing-postpartum/page", //分页查询产康项目列表
+         getNursingInfo: baseUrl + "mp/nursing-postpartum/info", //查询产康项目详情
+         getNursingList: baseUrl + "mp/nursing-postpartum/list", //查询产康项目列表
+
+           getCardSave: baseUrl + "mp/postpartum-card-package/save", //新增或修改产康卡类套餐
+           getCardRemove: baseUrl + "mp/postpartum-card-package/remove", //删除产康卡类套餐
+           getCardPage: baseUrl + "mp/postpartum-card-package/page", //分页查询产康卡类套餐列表
+           getCardInfo: baseUrl + "mp/postpartum-card-package/info", //查询产康卡类套餐详情
 };
 
 

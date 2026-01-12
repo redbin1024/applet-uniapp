@@ -87,6 +87,10 @@ Component({
 				case '4':
 				  // url = "/pages/excellentMom/list/index";
 				  url = "/pages/backstage/index";
+break;
+				  case '7':
+				  // url = "/pages/excellentMom/list/index";
+				  url = "/sub-pages/demos/partumcare/salesSection/index/index";
 			}
 			wx.navigateTo({
 			  url: url,

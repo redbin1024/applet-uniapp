@@ -76,15 +76,15 @@
 					  </view>
 					</view>
 				</view>
-				<view class="containerLeftTop" bindtap="remind">
+				<view class="containerLeftTop" bindtap="nurse">
 					<image src="/components/svg-icon/indexRightBottom.svg" class="containerLeftTopImg"></image>
 					<view class="containerLeftTop1">
 						<view class="containerLeftTopimg">
 						  <image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/25/7b962ad91ab747d4a491adcc74149015.png"></image>
 						</view>
 					  <view class="containerLeftTopContent">
-						  <view class="card-title">提醒记录</view>
-						  <view class="card-desc">生日提醒记录</view>
+						  <view class="card-title">护理配置</view>
+						  <view class="card-desc">护理配置</view>
 					  </view>
 					</view>
 				</view>
@@ -108,14 +108,14 @@
 			  </view>
 		  </view> -->
 		  <view class="entrances">
-			<view class="entrance">
+			<view class="entrance"  bindtap="pregnancy">
 				<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/ff2742a1aedc4d1eafef433bdf9e77db.png"></image>
 				<view class="entranceright">
 					<view class="card-title">产康配置</view>
 					<view class="card-desc">产康项目配置</view>
 				</view>
 			</view>
-			<view class="entrance">
+			<view class="entrance" bindtap="remind">
 				<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/ff2742a1aedc4d1eafef433bdf9e77db.png"></image>
 				<view class="entranceright">
 					<view class="card-title">提醒记录</view>

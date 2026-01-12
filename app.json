@@ -161,7 +161,8 @@
     "packageA/pages/babyDetails/index",
     "packageA/pages/menuDetails/index",
     "pages/management/babyInvitation/index",
-    "pages/management/newDataAnalysis/newDataAnalysis"
+    "pages/management/newDataAnalysis/newDataAnalysis",
+    "packageA/pages/believeconfiguration/index"
   ],
   "subPackages": [
     {

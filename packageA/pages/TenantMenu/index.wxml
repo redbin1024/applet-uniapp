@@ -38,7 +38,7 @@
 			</view>
 		</view>
 	  </view>
-	  <!-- <view class="containerBottom">
+	  <view class="containerBottom">
 		<view class="containerBottom1" bindtap="nursing">
 		  <image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/ff2742a1aedc4d1eafef433bdf9e77db.png"></image>
 		  <view class="card-title">护理管理</view>
@@ -54,8 +54,8 @@
 		  <view class="card-title">后台配置</view>
 		  <view class="card-desc">录入房间搭建</view>
 		</view>
-	</view> -->
-	<view class="entrances">
+	</view>
+	<!-- <view class="entrances">
 		<view class="entrance">
 			<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/ff2742a1aedc4d1eafef433bdf9e77db.png"></image>
 			<view class="entranceright">
@@ -70,8 +70,8 @@
 				<view class="card-desc">产康项目服务</view>
 			</view>
 		</view>
-	</view>
-	<view class="entrances">
+	</view> -->
+	<!-- <view class="entrances">
 		<view class="entrance">
 			<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/7f4f556fc8c343c2bb8b8a043bbb984a.png"></image>
 			<view class="entranceright">
@@ -86,7 +86,7 @@
 				<view class="card-desc">录入房间搭建</view>
 			</view>
 		</view>
-	</view>
+	</view> -->
 
 </view>
 <!--roleCode=='SALES'-->
@@ -129,5 +129,47 @@
 		  </view>
 	  </view>
 </view>
-	  
+	  <view wx:if="{{roleCode=='POSTPARTUM'}}">
+	<view class="containerIndex">
+		<view class="containerRight" bindtap="onClick" data-index="5">
+			<image src="/components/svg-icon/indexLeft.svg" class="containerRightImg"></image>
+			<!-- 其它内容 -->
+			<view class="containerRight1">
+			<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/aba9e8a676ef4fda85b901d517ebef32.png"></image>
+			<view class="containerRight-title">产康项目</view>
+			<view class="card-desc">产康项目服务</view>
+			</view>
+		  </view>
+		  <view class="containerRight" bindtap="onClick" data-index="6">
+			<image src="/components/svg-icon/indexLeft1.svg" class="containerRightImg1"></image>
+			<!-- 其它内容 -->
+			<view class="containerRight1">
+			<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/8ccfa63f42e44005964388651b95d19a.png"></image>
+			<view class="containerRight-title">产康服务</view>
+			<view class="card-desc">产康客户预约服务</view>
+			</view>
+		  </view>
+  </view>
+  	<view class="containerIndex">
+		<view class="containerRight" bindtap="onClick" data-index="7">
+			<image src="/components/svg-icon/indexLeft.svg" class="containerRightImg"></image>
+			<!-- 其它内容 -->
+			<view class="containerRight1">
+			<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/aba9e8a676ef4fda85b901d517ebef32.png"></image>
+			<view class="containerRight-title">客资管理</view>
+			<view class="card-desc">智能化帮您成交</view>
+			</view>
+		  </view>
+		  <view class="containerRight" bindtap="onClick" data-index="8">
+			<image src="/components/svg-icon/indexLeft1.svg" class="containerRightImg1"></image>
+			<!-- 其它内容 -->
+			<view class="containerRight1">
+			<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/8ccfa63f42e44005964388651b95d19a.png"></image>
+			<view class="containerRight-title">服务记录</view>
+			<view class="card-desc">查看全部服务记录</view>
+			</view>
+		  </view>
+  </view>
+	
+</view>
 </view>

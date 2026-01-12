@@ -2,15 +2,15 @@
 	<view class="coment">
        <view class="coment1">
 		   <view class="tilte"> <text style="color: #FF0000;">*</text>项目名称</view>
-		   <input type="text" placeholder="请输入" class="inp"/>
+		   <input type="text" placeholder="请输入" class="inp" model:value="{{projectName}}"/>
 	   </view>
 	   <view class="coment1" style="margin: 24rpx 0;">
 		<view class="tilte"> <text style="color: #FF0000;">*</text> 定价</view>
-		<input type="text" placeholder="请输入" class="inp"/>
+		<input type="text" placeholder="请输入" class="inp" model:value="{{unitPrice}}"/>
 	</view>
 	<view class="coment1">
 		<view class="tilte">手工费</view>
-		<input type="text" placeholder="请输入" class="inp"/>
+		<input type="text" placeholder="请输入" class="inp" model:value="{{laborCost}}"/>
 	</view>
 	</view>
 	<view class="addbtn">

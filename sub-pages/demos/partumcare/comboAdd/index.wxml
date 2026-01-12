@@ -2,33 +2,33 @@
 	<view class="coment">
        <view class="coment1">
 		   <view class="tilte"> <text style="color: #FF0000;">*</text>卡类名称</view>
-		   <input type="text" placeholder="请输入" class="inp"/>
+		   <input type="text" placeholder="请输入" class="inp" model:value="{{packageName}}"/>
 	   </view>
 	   <view class="coment1" style="margin-top: 24rpx;">
 		<view class="tilte">套餐金额</view>
-		<input type="text" placeholder="请输入" class="inp"/>
+		<input type="text" placeholder="请输入" class="inp" model:value="{{packageAmount}}"/>
 	</view>
 	</view>
 	<view class="headline">服务项目</view>
-	<view class="combo" wx:for="{{[1,2,3,4,5]}}" wx:key="index">
-    <view class="combo3">
-        <radio-group name="radio">
-            <label><radio value="radio1"/></label>
-        </radio-group>
-    </view>
-    <view class="combo1">
-        <view class="combo1_1">泥灸热敷套餐</view>
-        <view class="combo2">
-            <view class="combo2_1">套餐金额</view>
-            <view class="combo2_2">￥9800</view>
-        </view>
-    </view>
-    <view class="comboNum">
-			<view bindtap="onDecrease" class="comboNumMinus">-</view>
-			<input type="number" value="{{quantity}}" class="comboNumInp"/>
-			<view bindtap="onIncrease" class="comboNumPlus">+</view>
-    </view>
-	</view>
+	<checkbox-group bindchange="onProjectsChange">
+		<view class="combo" wx:for="{{nursingList}}" wx:key="projectId">
+			<view class="combo3">
+				<checkbox value="{{item.projectId}}" checked="{{selectedMap[item.projectId]}}"/>
+			</view>
+			<view class="combo1">
+				<view class="combo1_1">{{item.projectName}}</view>
+				<view class="combo2">
+					<view class="combo2_1">套餐金额</view>
+					<view class="combo2_2">￥{{item.unitPrice||0}}</view>
+				</view>
+			</view>
+			<view class="comboNum">
+				<view bindtap="onDecrease" data-projectid="{{item.projectId}}" class="comboNumMinus">-</view>
+				<input type="number" value="{{quantityMap[item.projectId]||1}}" bindinput="onQuantityInput" data-projectid="{{item.projectId}}" class="comboNumInp"/>
+				<view bindtap="onIncrease" data-projectid="{{item.projectId}}" class="comboNumPlus">+</view>
+			</view>
+		</view>
+	</checkbox-group>
 	<view class="addbtn">
 		<view class="add-btn" bindtap="onAdd">提交</view>
 	  </view>
