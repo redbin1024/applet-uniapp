@@ -134,6 +134,7 @@ module.exports = {
   myPage: baseUrl + "mp/customer_track/my_page", // 分页查询个人客资列表
   followedUpPage: baseUrl + "mp/customer_track/followed_up_page", // 分页查询客户列表
   createCustomer: baseUrl + "mp/customer_track/create_customer", // 新增客资线索
+  getCustomerAdd: baseUrl + "mp/customer_track/create_customer", // 新增客资线索
   changeStage: baseUrl + "mp/customer_track/change_stage", // 更改阶段
   changeTag: baseUrl + "mp/customer_track/change_tag", // 更改标签
   createReminder: baseUrl + "mp/customer_track/create_reminder", // 创建提醒事项
@@ -393,6 +394,15 @@ module.exports = {
            getCardRemove: baseUrl + "mp/postpartum-card-package/remove", //删除产康卡类套餐
            getCardPage: baseUrl + "mp/postpartum-card-package/page", //分页查询产康卡类套餐列表
            getCardInfo: baseUrl + "mp/postpartum-card-package/info", //查询产康卡类套餐详情
+           getCardList: baseUrl + "mp/postpartum-card-package/list", //查询产康卡类套餐列表
+
+           //客资
+            getCustomerAdd: baseUrl + "mp/postpartum-customer/add", //新增产康客资
+            getCustomerPage: baseUrl + "mp/postpartum-customer/page", //分页查询产康客资列表
+            getCustomerDetail: baseUrl + "mp/postpartum-customer/detail", //查询产康客资详情
+            getCustomerUpdate: baseUrl + "mp/postpartum-customer/update", //修改产康客资
+
+             getCreateFromCustomer: baseUrl + "mp/postpartum-order/create_from_customer", //从客资生成订单
 };
 
 

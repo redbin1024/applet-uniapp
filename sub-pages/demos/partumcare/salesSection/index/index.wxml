@@ -28,32 +28,59 @@
   shape="round"
   background="#ffffff"
   bind:search="onSearch"
+  bind:blur="onSearch"
   bind:change="onChange"
   bind:clear="onClear"
 />
-<view class="list">
+
+<view class="date-filter-container">
+  <!-- <view class="date-filter-title">录入时间</view> -->
+  <view class="date-filter-buttons">
+    <view class="date-btn {{dateFilterType === 'all' ? 'active' : ''}}" bindtap="onDateFilterChange" data-type="all">全部</view>
+    <view class="date-btn {{dateFilterType === 'today' ? 'active' : ''}}" bindtap="onDateFilterChange" data-type="today">今日</view>
+    <view class="date-btn {{dateFilterType === 'week' ? 'active' : ''}}" bindtap="onDateFilterChange" data-type="week">本周</view>
+    <view class="date-btn {{dateFilterType === 'month' ? 'active' : ''}}" bindtap="onDateFilterChange" data-type="month">本月</view>
+  </view>
+  <view class="date-pickers">
+    <picker mode="date" value="{{startTime}}" bindchange="onStartTimeChange" class="date-picker-wrap">
+      <view class="picker-item">
+        <van-icon name="calendar-o" class="picker-icon" size="32rpx" color="#999" />
+        <text class="picker-text {{startTime ? '' : 'placeholder'}}">{{startTime || '开始时间'}}</text>
+      </view>
+    </picker>
+    <picker mode="date" value="{{endTime}}" bindchange="onEndTimeChange" class="date-picker-wrap">
+      <view class="picker-item">
+        <van-icon name="calendar-o" class="picker-icon" size="32rpx" color="#999" />
+        <text class="picker-text {{endTime ? '' : 'placeholder'}}">{{endTime || '结束时间'}}</text>
+      </view>
+    </picker>
+  </view>
+</view>
+
+<view class="list" wx:for="{{ myPageList }}" wx:key="id">
    <view class="list1">
-	   <text class="list1_1">张三</text><text class="list1_2">13023451230</text>
+	   <text class="list1_1">{{ item.name }}</text><text class="list1_2">{{ item.tel }}</text>
    </view>
    <view class="list2">
 	   <view class="list2_1">
-		来源：小红书
+		来源：{{ item.source }}
 	   </view>
 	   <view class="list2_2">
-		   写跟进
+		写跟进
 	   </view>
    </view>
    <view class="fgx"></view>
    <view class="list3">
-	   <view class="phone">
+	   <view class="phone" catchtap="phoneCall" data-tel="{{item.tel}}">
 		   <image src="http://cdn.xiaodingdang1.com/2025/08/20/93220daa69554381b457c73ad8c7998e.png" mode="" style="width: 26rpx;height: 26rpx;"/>
 		   <view class="phone1">打电话</view>
 	   </view>
-	   <view class="phone">
+	   <view class="phone" catchtap="onJumpChexk" data-index="1"
+									data-id="{{item.id}}" data-customerId="{{item.id}}">
 		<image src="http://cdn.xiaodingdang1.com/2025/08/20/faa443c3f11644be9f3724ac0dde6d72.png" mode="" style="width: 26rpx;height: 26rpx;"/>
-		<view class="remind">创建提醒</view>
+		<view class="remind">{{item.reminderId?'修改提醒':'创建提醒'}}</view>
 	</view>
-	<view class="phone">
+	<view class="phone" catchtap="log" data-id="{{item.id}}">
 		<image src="http://cdn.xiaodingdang1.com/2025/08/20/a24079ff1fe04e05b563bd5924093b70.png" mode="" style="width: 26rpx;height: 27rpx;"/>
 		<view class="log">查看</view>
 	</view>

@@ -55,6 +55,7 @@
 	padding: 20rpx 24rpx 50rpx 24rpx;
 	background: #fff;
 	width: 100%;
+	z-index: 999;
 }
 .btn1{
 	background: #3F6FFF;

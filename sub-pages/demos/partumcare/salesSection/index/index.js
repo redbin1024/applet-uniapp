@@ -1,18 +1,121 @@
 // sub-pages/demos/partumcare/salesSection/index/index.js
+const axios = require('../../../../../utils/request.js').default;
+const api = require('../../../../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
-	keyword: ''
+	keyword: '',
+    filterValue: 'month',
+    statusValue: 'all',
+    filterLabel: '本月',
+    statusLabel: '全部',
+    showFilterSheet: false,
+    showStatusSheet: false,
+    filterActions: [
+      { name: '本月', value: 'month' },
+      { name: '近7天', value: '7d' },
+      { name: '全部', value: 'all' }
+    ],
+    statusActions: [
+      { name: '全部', value: 'all' },
+      { name: '已完成', value: 'done' },
+      { name: '未完成', value: 'todo' }
+    ],
+    pageSize: 10,
+    pageNum: 1,
+    types: '',
+    myPageList: [],
+    dateFilterType: 'all',
+    startTime: '',
+    endTime: ''
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    this.initDate();
+    this.getList();
+  },
 
+  initDate() {
+    const { startTime, endTime } = this.getDateRange('all');
+    this.setData({
+      startTime,
+      endTime
+    });
+  },
+
+  getDateRange(type) {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = now.getMonth();
+    const day = now.getDate();
+    let startTime = '';
+    let endTime = '';
+
+    const formatDate = (date) => {
+      const y = date.getFullYear();
+      const m = date.getMonth() + 1;
+      const d = date.getDate();
+      return `${y}-${m < 10 ? '0' + m : m}-${d < 10 ? '0' + d : d}`;
+    };
+
+    if (type === 'today') {
+      const today = new Date(year, month, day);
+      startTime = formatDate(today);
+      endTime = formatDate(today);
+    } else if (type === 'week') {
+       const dayOfWeek = now.getDay() || 7;
+       const monday = new Date(now);
+       monday.setDate(now.getDate() - dayOfWeek + 1);
+       const sunday = new Date(monday);
+       sunday.setDate(monday.getDate() + 6);
+       startTime = formatDate(monday);
+       endTime = formatDate(sunday);
+    } else if (type === 'month') {
+      const start = new Date(year, month, 1);
+      const end = new Date(year, month + 1, 0);
+      startTime = formatDate(start);
+      endTime = formatDate(end);
+    }
+    return { startTime, endTime };
+  },
+
+  onDateFilterChange(e) {
+    const type = e.currentTarget.dataset.type;
+    const { startTime, endTime } = this.getDateRange(type);
+    this.setData({
+      dateFilterType: type,
+      startTime,
+      endTime,
+      pageNum: 1,
+      myPageList: []
+    });
+    this.getList();
+  },
+
+  onStartTimeChange(e) {
+    this.setData({
+      startTime: e.detail.value,
+      dateFilterType: 'custom',
+      pageNum: 1, 
+      myPageList: []
+    });
+    this.getList();
+  },
+
+  onEndTimeChange(e) {
+    this.setData({
+      endTime: e.detail.value,
+      dateFilterType: 'custom',
+      pageNum: 1, 
+      myPageList: []
+    });
+    this.getList();
   },
 
   /**
@@ -26,7 +129,6 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-
   },
 
   /**
@@ -54,18 +156,77 @@ Page({
    * 页面上拉触底事件的处理函数
    */
   onReachBottom() {
-
+    if (this.data.types === 1) {
+      this.setData({ pageNum: this.data.pageNum + 1 });
+      this.getList();
+    }
   },
 
   /**
    * 用户点击右上角分享
    */
   onShareAppMessage() {
-
   },
   onChange(e) { this.setData({ keyword: e.detail }); },
-  onSearch() { wx.request({ url: '/api/search', data: { q: this.data.keyword } }); },
-  onClear() { this.setData({ keyword: '' }); },
+  onSearch() { 
+    this.setData({ pageNum: 1, myPageList: [] });
+    this.getList();
+  },
+  onClear() { 
+    this.setData({ keyword: '', pageNum: 1, myPageList: [] }); 
+    this.getList();
+  },
+  openFilterSheet() { this.setData({ showFilterSheet: true }); },
+  openStatusSheet() { this.setData({ showStatusSheet: true }); },
+  onFilterClose() { this.setData({ showFilterSheet: false }); },
+  onStatusClose() { this.setData({ showStatusSheet: false }); },
+  onFilterSelect(e) {
+    const { value, name } = e.detail;
+    this.setData({ filterValue: value, filterLabel: name, showFilterSheet: false });
+  },
+  onStatusSelect(e) {
+    const { value, name } = e.detail;
+    this.setData({ statusValue: value, statusLabel: name, showStatusSheet: false });
+  },
+  getList(){
+    const { pageSize, pageNum, keyword, startTime, endTime } = this.data;
+    const params = {
+      pageSize,
+      pageNum
+    };
+    if (startTime) {
+      params.startTime = startTime;
+    }
+    if (endTime) {
+      params.endTime = endTime;
+    }
+    if (keyword) {
+        params.keyword = keyword;
+    }
+    axios.get(api.getCustomerPage, params).then(res => {
+      if (res.data.code === 200) {
+        const rows = res.data.rows || [];
+        const types = rows.length === pageSize ? 1 : 2;
+        const dtnow = pageNum === 1 ? [] : this.data.myPageList;
+        this.setData({
+          myPageList: dtnow.concat(rows),
+          types
+        });
+      } else {
+        wx.showToast({
+          title: res.data.msg || '加载失败',
+          icon: 'none',
+          duration: 2000
+        })
+      }
+    }).catch(err => {
+      wx.showToast({
+        title: '请求失败',
+        icon: 'none',
+        duration: 2000
+      })
+    });
+  },
   add(){
 	  wx.navigateTo({
 		url: '/sub-pages/demos/partumcare/salesSection/add/index',
@@ -75,5 +236,41 @@ Page({
 	wx.navigateTo({
 		url: '/sub-pages/demos/partumcare/salesSection/order/index',
 	  })
-  }
+  },
+     phoneCall(e) {
+              let tel = e.currentTarget.dataset.tel;
+              wx.makePhoneCall({
+                phoneNumber: tel,
+                success: function () {
+                  console.log("成功拨打电话");
+                },
+              });
+            },
+             onJumpChexk(e) {
+              let data = e.currentTarget.dataset;
+              let index = data.index;
+              if (index == 1) {
+                wx.requestSubscribeMessage({
+                  tmplIds: ['WRSJ6awVT1nZQINDmDgy2IyECMOFHpdqEi9NJNU0PnI'],
+                  success(res) {
+                  },
+                  fail(res) {
+                    console.log(res)
+                  }
+                });
+                wx.navigateTo({
+                  url: `/pages/salesSection/remind/index?reminderId=${data.id}&customerId=${data.customerid}`,
+                });
+              } else {
+                wx.navigateTo({
+                  url: "/pages/salesSection/viewDetail/index?id=" + data.id,
+                });
+              }
+            },
+            log(e){
+              let id = e.currentTarget.dataset.id;
+              wx.navigateTo({
+                url: "/sub-pages/demos/partumcare/salesSection/details/index?id=" + id,
+              });
+            }
 })

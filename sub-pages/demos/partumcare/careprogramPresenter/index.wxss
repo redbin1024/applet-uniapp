@@ -115,7 +115,6 @@
 	padding: 24rpx 24rpx;
 }
 .item{
-	display: flex;
 	width: 100%;
 	color: #646A73;
 	font-size: 28rpx;
@@ -131,6 +130,12 @@
 #item2{
 	color: #FF0000;
 	font-weight: bold;
+}
+.item3{
+	width: 100%;
+    display: flex;
+	justify-content: space-between;
+	align-items: center;
 }
 .black{
 	height: 180rpx;

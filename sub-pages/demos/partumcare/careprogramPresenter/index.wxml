@@ -13,57 +13,63 @@
 	<view class="black1"></view>
 	<!-- 折叠区域容器 -->
 	<view class="collapse">
-		<view class="combo" wx:for="{{[1,2,3,4,5]}}" wx:key="index" wx:if="{{currentIndex==1}}">
+		<view class="combo" wx:for="{{nursingList}}" wx:key="index" wx:if="{{currentIndex==1}}" bindtap="toggleSelect" data-index="{{index}}" data-type="nursing">
 			<view class="combo3">
 				<radio-group name="radio">
-					<label><radio value="radio1"/></label>
+					<label><radio value="{{item.projectId}}" checked="{{item.checked}}"/></label>
 				</radio-group>
 			</view>
 			<view class="combo1">
-				<view class="combo1_1">泥灸热敷套餐</view>
+				<view class="combo1_1">{{item.projectName}}</view>
 				<view class="combo2">
-					<view class="combo2_1">套餐金额</view>
-					<view class="combo2_2">￥9800</view>
+					<view class="combo2_1">项目金额</view>
+					<view class="combo2_2">￥{{item.unitPrice || 0}}</view>
 				</view>
 			</view>
 			<view class="comboNum">
-					<view bindtap="onDecrease" class="comboNumMinus">-</view>
-					<input type="number" value="{{quantity}}" class="comboNumInp"/>
-					<view bindtap="onIncrease" class="comboNumPlus">+</view>
+					<view catchtap="onDecrease" data-index="{{index}}" data-type="nursing" class="comboNumMinus">-</view>
+					<input type="number" value="{{item.quantity}}" class="comboNumInp"/>
+					<view catchtap="onIncrease" data-index="{{index}}" data-type="nursing" class="comboNumPlus">+</view>
 			</view>
 			</view>
-<view class="collapse-container" wx:for="{{[1,2,3,4]}}" wx:key="index" wx:if="{{currentIndex==0}}">
+<view class="collapse-container" wx:for="{{cardList}}" wx:key="index" wx:if="{{currentIndex==0}}">
 	<!-- 折叠按钮（带展开/收起图标） -->
-	<view class="combo"  >
+	<view class="combo" bindtap="toggleSelect" data-index="{{index}}" data-type="card">
 		<view class="combo3">
 			<radio-group name="radio">
-				<label><radio value="radio1"/></label>
+				<label><radio value="{{item.packageId}}" checked="{{item.checked}}"/></label>
 			</radio-group>
 		</view>
 		<view class="combo5">
-			<view class="combo1_1">泥灸热敷套餐</view>
+			<view class="combo1_1">{{item.packageName}}</view>
 			<view class="combo2">
 				<view class="combo2_1">套餐金额</view>
-				<view class="combo2_2">￥9800</view>
+				<view class="combo2_2">￥{{item.packageAmount || 0}}</view>
 			</view>
 		</view>
-		<view class="comboNum" bindtap="toggleCollapse">
-			<image class="collapse-icon" src="{{collapseIcon}}" />
+		<view class="comboNum" catchtap="toggleCollapse" data-index="{{index}}">
+			<image class="collapse-icon" src="{{item.isCollapse ? expandIcon : collapseIcon}}" />
 		</view>
 		</view>
 	<!-- 折叠内容（初始隐藏，通过class控制显示状态） -->
-	<view class="collapse-content" wx:if="{{isCollapse}}" wx:for="{{[1,2,3,4]}}" wx:key="index">
-	  <view class="item">
-		<view class="item1">项目编号</view>
-		<view class="item2">0301675065130122</view>
-	  </view>
-	  <view class="item" style="margin: 24rpx 0;">
-		<view class="item1">项目名称</view>
-		<view class="item2">腹直肌修复</view>
-	  </view>
-	  <view class="item">
-		<view class="item1">项目金额</view>
-		<view class="item2" id="item2">¥9800</view>
+	<view class="collapse-content" wx:if="{{item.isCollapse}}">
+	  <view class="item" wx:for="{{item.projects}}" wx:key="subIndex" wx:for-item="subItem" wx:for-index="subIndex">
+		<view class="item3">
+	<view class="item1">项目编号</view>
+		<view class="item2">{{subItem.projectInfo.category}}</view>
+		</view>
+			<view class="item3">
+	<view class="item1">项目名称</view>
+		<view class="item2">{{subItem.projectInfo.projectName}}</view>
+		</view>
+		<view class="item3">
+	<view class="item1">项目金额</view>
+		<view class="item2">{{subItem.projectInfo.unitPrice || 0}}</view>
+		</view>
+	<view class="item3">
+	<view class="item1"></view>
+		<view class="item2">x{{subItem.projectCount}}</view>
+		</view>
 	  </view>
 	</view>
   </view>
@@ -78,28 +84,50 @@ bind:close="onClose"
 >
 <view class="popup">
 	<view class="popupTitle">套餐包含的产康项目</view>
-		<view class="popupcombo" wx:for="{{[1,2,3,4,5]}}" wx:key="index" style="margin-top: 24rpx;">
+		<view class="popupcombo" wx:for="{{cardList}}" wx:key="index" wx:if="{{item.checked}}" style="margin-top: 24rpx;">
     <view class="combo3">
         <radio-group name="radio">
-            <label><radio value="radio1"/></label>
+            <label><radio value="{{item.packageId}}" checked="{{item.checked}}" bindtap="toggleSelect" data-index="{{index}}" data-type="card"/></label>
         </radio-group>
     </view>
     <view class="combo1">
-        <view class="combo1_1">泥灸热敷套餐</view>
+        <view class="combo1_1">{{item.packageName}}</view>
         <view class="combo2">
             <view class="combo2_1">套餐金额</view>
-            <view class="combo2_2">￥9800</view>
+            <view class="combo2_2">￥{{item.packageAmount || 0}}</view>
         </view>
 	</view>
 	<view style="text-align: right;">
-		<image src="http://cdn.xiaodingdang1.com/2025/08/19/453ac87c6b2e464f8b5c357c461aeb33.png" mode="" style="width: 30rpx;height: 30rpx;"/>
+		<image src="http://cdn.xiaodingdang1.com/2025/08/19/453ac87c6b2e464f8b5c357c461aeb33.png" mode="" style="width: 30rpx;height: 30rpx;" bindtap="toggleSelect" data-index="{{index}}" data-type="card"/>
 		<view class="comboNum">
-			<view bindtap="onDecrease" class="comboNumMinus">-</view>
-			<input type="number" value="{{quantity}}" class="comboNumInp"/>
-			<view bindtap="onIncrease" class="comboNumPlus">+</view>
+			<view bindtap="onDecrease" data-index="{{index}}" data-type="card" class="comboNumMinus">-</view>
+			<input type="number" value="{{item.quantity}}" class="comboNumInp"/>
+			<view bindtap="onIncrease" data-index="{{index}}" data-type="card" class="comboNumPlus">+</view>
     </view>
 	</view>
- 
+	</view>
+
+    <view class="popupcombo" wx:for="{{nursingList}}" wx:key="index" wx:if="{{item.checked}}" style="margin-top: 24rpx;">
+    <view class="combo3">
+        <radio-group name="radio">
+            <label><radio value="{{item.projectId}}" checked="{{item.checked}}" bindtap="toggleSelect" data-index="{{index}}" data-type="nursing"/></label>
+        </radio-group>
+    </view>
+    <view class="combo1">
+        <view class="combo1_1">{{item.projectName}}</view>
+        <view class="combo2">
+            <view class="combo2_1">项目金额</view>
+            <view class="combo2_2">￥{{item.unitPrice || 0}}</view>
+        </view>
+	</view>
+	<view style="text-align: right;">
+		<image src="http://cdn.xiaodingdang1.com/2025/08/19/453ac87c6b2e464f8b5c357c461aeb33.png" mode="" style="width: 30rpx;height: 30rpx;" bindtap="toggleSelect" data-index="{{index}}" data-type="nursing"/>
+		<view class="comboNum">
+			<view bindtap="onDecrease" data-index="{{index}}" data-type="nursing" class="comboNumMinus">-</view>
+			<input type="number" value="{{item.quantity}}" class="comboNumInp"/>
+			<view bindtap="onIncrease" data-index="{{index}}" data-type="nursing" class="comboNumPlus">+</view>
+    </view>
+	</view>
 	</view>
 </view>
 <view style="height: 100rpx;"></view>
@@ -113,13 +141,13 @@ bind:close="onClose"
 	<view class="cart-icon1">
 		<view class="cart-icon" bindtap="showPopup">
 			<image src="http://cdn.xiaodingdang1.com/2025/08/19/dc5cb828b0894a228c4b25f8a651e72f.png" class="cart-icon-img" />
-			<view class="cart-count">4</view>
+			<view class="cart-count">{{cartCount}}</view>
 		  </view>
 		  <!-- 合计金额 -->
 		  <view class="total"> <text class="totalTitle">合计: </text> <text class="totalAmount">¥{{totalAmount}}</text></view>
 	</view>
 	<!-- 提交按钮 -->
-	<view class="submit-btn">提交</view>
+	<view class="submit-btn" bindtap="submit">提交</view>
   </view>
 
 

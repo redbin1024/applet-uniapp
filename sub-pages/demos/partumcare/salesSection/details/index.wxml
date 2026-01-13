@@ -1,0 +1,48 @@
+<view class="main">
+  <view class="container">
+    <view class="row">
+      <view class="label"><text class="required"></text>姓名</view>
+      <view class="value">{{customerDetail.name||'--'}}</view>
+    </view>
+    <view class="row">
+      <view class="label"><text class="required"></text>联系方式</view>
+      <view class="value">{{customerDetail.tel||'--'}}</view>
+    </view>
+    <view class="row">
+      <view class="label"><text class="required"></text>客户微信</view>
+      <view class="value">{{customerDetail.wechat||customerDetail.customerWechat||'--'}}</view>
+    </view>
+    <view class="row">
+      <view class="label"><text class="required">*</text>线索来源</view>
+      <view class="value">{{customerDetail.source||'--'}}</view>
+    </view>
+    <!-- <view class="section-title">跟进记录</view>
+    <view wx:if="{{customerDetail.followUpLogs&&customerDetail.followUpLogs.length>0}}" class="follow-item">
+      <view class="follow-head">
+        <view class="follow-date">{{customerDetail.followUpLogs[0].followUpDate}}</view>
+        <view class="tag">{{customerDetail.followUpLogs[0].customerTagName}}</view>
+      </view>
+      <view class="notes">{{customerDetail.followUpLogs[0].notes}}</view>
+    </view> -->
+    <view class="row">
+      <view class="label">宝妈生日</view>
+      <view class="value">{{customerDetail.birthday||'--'}}</view>
+    </view>
+    <view class="row">
+      <view class="label">地址</view>
+      <view class="value">{{customerDetail.address||'--'}}</view>
+    </view>
+    <view class="row create-time">
+      <view class="label">创建时间</view>
+      <view class="value">{{customerDetail.createTime||'--'}}</view>
+    </view>
+    <view class="section-title">备注</view>
+    <view class="textarea">
+      <textarea placeholder="备注内容" value="{{customerDetail.notes}}" bindinput="bindNotes"/>
+    </view>
+  </view>
+  <view class="footer">
+    <view class="btn btn-primary" bindtap="sign">签约</view>
+    <view class="btn btn-secondary" bindtap="update">修改</view>
+  </view>
+</view>

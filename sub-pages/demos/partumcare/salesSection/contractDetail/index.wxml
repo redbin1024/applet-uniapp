@@ -1,0 +1,59 @@
+<view class="main">
+  <view class="form-item">
+    <view class="label">
+      <text class="required">*</text><text class="title">联系方式</text>
+    </view>
+    <view class="content">
+      <input type="text" placeholder="请输入联系方式" value="{{contact}}" bindinput="bindContactInput" placeholder-class="placeholder"/>
+    </view>
+  </view>
+  
+  <view class="form-item">
+    <view class="label">
+      <text class="required">*</text><text class="title">产康套餐</text>
+    </view>
+    <view class="content">
+      <view bindtap="goPackageList" class="picker-inner" style="width: 100%; display: flex; justify-content: flex-end;">
+        <view wx:if="{{!packageName}}" class="placeholder">请选择套餐</view>
+        <view wx:else>{{packageName}}</view>
+      </view>
+    </view>
+  </view>
+  
+  <view class="form-item">
+    <view class="label">
+      <text class="title" style="margin-left: 18rpx;">套餐价格</text>
+    </view>
+    <view class="content">
+      <view>{{price || '-'}}</view>
+    </view>
+  </view>
+
+  <view class="form-item">
+    <view class="label">
+      <text class="required">*</text><text class="title">签约时间</text>
+    </view>
+    <view class="content">
+      <picker mode="multiSelector" bindchange="bindMultiPickerChange" bindcolumnchange="bindMultiPickerColumnChange" value="{{multiIndex}}" range="{{multiArray}}">
+        <view class="picker-inner">
+          <view wx:if="{{!signDate}}" class="placeholder">请选择签约时间</view>
+          <view wx:else>{{signDate}}</view>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="form-item-block">
+    <view class="label">
+      <text class="title" style="margin-left: 18rpx;">备注</text>
+    </view>
+    <view class="textarea-wrap">
+      <textarea value="{{notes}}" bindinput="bindNotesInput" placeholder="请输入备注信息" placeholder-class="placeholder"/>
+    </view>
+  </view>
+</view>
+
+<view class="btn-placeholder"></view>
+<view class="btn-wrap">
+  <view class="btn" bindtap="submit">保存</view>
+</view>
