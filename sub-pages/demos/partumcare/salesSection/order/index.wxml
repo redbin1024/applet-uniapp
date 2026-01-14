@@ -8,22 +8,31 @@
   placeholder="请输入客户姓名或手机号" 
   bind:search="onSearch" 
   bind:change="onChange"
+  bind:blur="onBlur"
 />
-
-			<view class="screen1">
-			 <view class="section">
-				<view class="section__title">入住状态:</view>
-				<view class="section1">
-					<picker bindchange="bindPickerChange1" mode="selector" mode:value="{{indexSel1}}" range="{{followerList}}" range-key="name">
-						<view class="picker">
-						{{followerName}}
-						</view>
-					</picker>
-					<image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
-				</view>
-					</view>
-			</view>
-
+<view class="date-filter-section">
+  <view class="filter-tabs">
+    <view class="filter-tab {{dateFilterType == 'all' ? 'active-tab' : ''}}" bindtap="onDateFilterChange" data-type="all">全部</view>
+    <view class="filter-tab {{dateFilterType == 'today' ? 'active-tab' : ''}}" bindtap="onDateFilterChange" data-type="today">今日</view>
+    <view class="filter-tab {{dateFilterType == 'week' ? 'active-tab' : ''}}" bindtap="onDateFilterChange" data-type="week">本周</view>
+    <view class="filter-tab {{dateFilterType == 'month' ? 'active-tab' : ''}}" bindtap="onDateFilterChange" data-type="month">本月</view>
+  </view>
+  <view class="date-pickers">
+    <picker mode="date" value="{{startDate}}" bindchange="onStartDateChange" class="picker-wrapper">
+      <view class="picker-content">
+		 <van-icon name="calendar-o" class="picker-icon" size="32rpx" color="#999" />
+        <text class="picker-text">{{startDate ? startDate : '开始时间'}}</text>
+      </view>
+    </picker>
+    <view class="picker-separator"></view>
+    <picker mode="date" value="{{endDate}}" bindchange="onEndDateChange" class="picker-wrapper">
+      <view class="picker-content">
+		 <van-icon name="calendar-o" class="picker-icon" size="32rpx" color="#999" />
+        <text class="picker-text">{{endDate ? endDate : '结束时间'}}</text>
+      </view>
+    </picker>
+  </view>
+</view>
 		</view>
 		 <view>
 		 </view>
@@ -31,24 +40,24 @@
 		 <view bindtap="next" data-id="{{item.archiveId}}">
 		 <view class="list1">
 			 <view class="listName">
-				{{item.name?item.name:'--'}}
+				{{item.customerName?item.customerName:'--'}}
 			 </view>
 			 <view class="listPhone">
-				{{item.tel?item.tel:'--'}}
+				{{item.customerTel?item.customerTel:'--'}}
 			 </view>
 		 </view>
 			<view  id="list2">
 				<view class="list2_2">实收</view>
-				<view class="list2_3" style="color: #FF0000;font-weight: bold;">￥9800</view>
+				<view class="list2_3" style="color: #FF0000;font-weight: bold;">￥{{item.actualAmount?item.actualAmount:'--'}}</view>
 			</view>
 		 <view id="list2">
 			 <view class="list2_2">签约时间</view>
-			 <view class="list2_3">{{item.archiveTime?item.archiveTime:'--'}}</view>
+			 <view class="list2_3">{{item.createTime?item.createTime:'--'}}</view>
 		 </view>
 		 <view class="fgx"></view>
 		 <view class="presenter">
-			 <view class="presenter1" catchtap="purchase">修改</view>
-			 <view class="presenter1">查看</view>
+			 <view class="presenter1" catchtap="purchase" data-id="{{item.id}}">修改</view>
+			 <view class="presenter1" catchtap="log" data-id="{{item.id}}">查看</view>
 		 </view>
 	</view>
 	 </view>
@@ -57,7 +66,7 @@
 </view>
 <view class="black"></view>
 <view class="btn">
-	<view class="btn1">录入订单</view>
+	<view class="btn1" bindtap="goOrderEntry">录入订单</view>
 </view>
 <!-- 中间弹窗 -->
 <view class="popup-box" wx:if="{{showIndex=='0'}}" bindtap="closePopup1"></view> 
@@ -76,7 +85,7 @@ wx:if="{{showIndex=='0'}}">
 			<picker bindchange="bindPickerChanges" mode="selector" mode:value="{{indexSel4}}" range="{{followerList}}" range-key="name">
 				<view class="pickers">
 					<view class="picker">
-						{{staffName?staffName:'请选择'}}
+						{{staffName?staffName:'请选择时间'}}
 					</view>
 					<image src="http://cdn.xiaodingdang1.com/2024/10/09/ce85f4a71f134db089186576c7946706.png" mode="" style="width: 18rpx;height: 12rpx;margin-left: 10rpx;"/>
 				</view>

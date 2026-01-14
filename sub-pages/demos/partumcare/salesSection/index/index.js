@@ -24,7 +24,7 @@ Page({
       { name: '已完成', value: 'done' },
       { name: '未完成', value: 'todo' }
     ],
-    pageSize: 10,
+    pageSize: 4,
     pageNum: 1,
     types: '',
     myPageList: [],
@@ -129,6 +129,11 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
+    this.setData({
+      pageNum: 1,
+      myPageList: []
+    });
+    this.getList();
   },
 
   /**
@@ -259,7 +264,7 @@ Page({
                   }
                 });
                 wx.navigateTo({
-                  url: `/pages/salesSection/remind/index?reminderId=${data.id}&customerId=${data.customerid}`,
+                  url: `/sub-pages/demos/partumcare/salesSection/remind/index?customerId=${data.customerid}`,
                 });
               } else {
                 wx.navigateTo({
@@ -272,5 +277,11 @@ Page({
               wx.navigateTo({
                 url: "/sub-pages/demos/partumcare/salesSection/details/index?id=" + id,
               });
+            },
+            goFollowUp(e){
+              let id = e.currentTarget.dataset.id;
+              wx.navigateTo({
+                url: '/sub-pages/demos/partumcare/salesSection/followUp/index?id=' + id,
+              })
             }
 })

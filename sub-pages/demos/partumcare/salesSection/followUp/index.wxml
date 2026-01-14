@@ -1,0 +1,37 @@
+<view class="container">
+  <!-- 写跟进区域 -->
+  <view class="section">
+    <view class="section-title">写跟进</view>
+    <view class="input-area">
+      <textarea 
+        class="textarea" 
+        placeholder="请填写跟进..." 
+        placeholder-class="placeholder" 
+        bindinput="onInput"
+        value="{{content}}"
+        maxlength="500"
+      ></textarea>
+    </view>
+  </view>
+
+  <!-- 跟进历史区域 -->
+  <view class="section history-section">
+    <view class="section-title">跟进历史</view>
+    <view class="timeline">
+      <view class="timeline-item" wx:for="{{historyList}}" wx:key="index">
+        <!-- 只有非最后一个元素才显示连接线 -->
+        <view class="timeline-line" wx:if="{{index !== historyList.length - 1}}"></view>
+        <view class="timeline-dot"></view>
+        <view class="timeline-content">
+          <view class="timeline-date">{{item.followUpDate}}</view>
+          <view class="timeline-text">{{item.notes}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="footer">
+    <button class="confirm-btn" bindtap="onConfirm">确认</button>
+  </view>
+</view>

@@ -63,7 +63,7 @@
 	justify-content: space-between;
 }
 .section1{
-	width: 80%;
+	width: 100%;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -273,4 +273,63 @@
 }
 .black{
 	height: 160rpx;
+}
+
+/* Date Filter Styles */
+.date-filter-section {
+  background: #fff;
+  padding: 0 24rpx 20rpx 24rpx;
+}
+
+.filter-tabs {
+  display: flex;
+  justify-content: flex-start;
+  gap: 20rpx;
+  margin-bottom: 24rpx;
+}
+
+.filter-tab {
+  padding: 12rpx 32rpx;
+  background: #fff;
+  border: 1rpx solid #E6E6E6;
+  color: #666;
+  font-size: 26rpx;
+  border-radius: 30rpx;
+}
+
+.active-tab {
+  background: #3F6FFF;
+  color: #fff;
+  border-color: #3F6FFF;
+}
+
+.date-pickers {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.picker-wrapper {
+  flex: 1;
+}
+
+.picker-content {
+  display: flex;
+  align-items: center;
+  height: 70rpx;
+  background: #F8F9FB;
+  border-radius: 8rpx;
+  padding-left: 20rpx;
+}
+
+.picker-text {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.picker-separator {
+  width: 20rpx;
+  height: 2rpx;
+  background: #D8D8D8;
+  margin: 0 20rpx;
 }

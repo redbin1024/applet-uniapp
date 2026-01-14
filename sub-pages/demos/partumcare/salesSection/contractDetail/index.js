@@ -41,12 +41,26 @@ Page({
     selectedItems: [],
     multiArray: [years, months, days, hours, minutes, seconds],
     multiIndex: [0, 0, 0, 0, 0, 0],
-    choose_year: ''
+    choose_year: '',
+    mobile: ''
   },
 
   onLoad(options) {
     if (options.id) {
         this.setData({ id: options.id });
+    }
+    this.setData({
+        mobile: JSON.parse(options.mobile)
+    });
+    const eventChannel = this.getOpenerEventChannel();
+    if (eventChannel && eventChannel.on) {
+        eventChannel.on('acceptDataFromOpenerPage', (data) => {
+            const detail = data.data || {};
+            this.setData({
+                contact: detail.mobile || detail.phone || '',
+                notes: detail.remark || detail.notes || ''
+            });
+        });
     }
     this.getPackageList();
     this.initPicker();
@@ -206,19 +220,39 @@ Page({
         return;
     }
 
+    const details = (selectedItems || []).map(item => {
+        const unitPrice = item.packageAmount || item.unitPrice || 0;
+        const quantity = item.quantity || 0;
+        return {
+            ...item,
+            unitPrice: unitPrice,
+            quantity: quantity,
+            totalPrice: (Number(unitPrice) * Number(quantity)).toFixed(2)
+        };
+    });
+    let mobile = this.data.mobile || {};
     const params = {
         customerId: id,
         payTime: signDate,
         notes: notes,
         totalAmount: price,
-        items: selectedItems || [],
-        customerTel: contact
+        items: details,
+        customerTel: contact,
+        actualAmount: price,
+        customerName: mobile.name || ''
     };
 
     axios.post(api.getCreateFromCustomer, params).then(res => {
         if (res.data.code === 200) {
             wx.showToast({ title: '保存成功', icon: 'success' });
             setTimeout(() => {
+                const pages = getCurrentPages();
+                const prevPage = pages[pages.length - 2];
+                if (prevPage) {
+                    prevPage.setData({
+                        orderId: res.data.data
+                    });
+                }
                 wx.navigateBack();
             }, 1500);
         } else {

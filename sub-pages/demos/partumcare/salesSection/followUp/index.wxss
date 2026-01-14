@@ -1,0 +1,126 @@
+page {
+  background-color: #F8F9FB;
+  padding-bottom: 120rpx; /* 留出底部按钮空间 */
+}
+
+.container {
+  padding: 32rpx 32rpx;
+}
+
+.section {
+  margin-bottom: 48rpx;
+  width:100%;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 24rpx;
+}
+
+/* 输入框样式 */
+.input-area {
+  background: #FFFFFF;
+  border: 2rpx solid #3F6FFF;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  width: 92%;
+  /* box-shadow: 0 4rpx 16rpx rgba(63, 111, 255, 0.1); */
+}
+
+.textarea {
+  width: 92%;
+  height: 200rpx;
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.5;
+}
+
+.placeholder {
+  color: #999999;
+}
+
+/* 时间轴样式 */
+.timeline {
+  padding-left: 10rpx;
+  padding-top: 10rpx;
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 40rpx;
+  padding-bottom: 60rpx;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: 0;
+  top: 10rpx;
+  width: 24rpx;
+  height: 24rpx;
+  background-color: #3F6FFF;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.timeline-line {
+  position: absolute;
+  left: 11rpx; /* (24 - 2) / 2 = 11, line width is 2rpx */
+  top: 34rpx; /* 10 (top) + 24 (dot height) = 34 */
+  bottom: -10rpx; /* 连接到下一个圆点的顶部 */
+  width: 2rpx;
+  background-color: #3F6FFF;
+  z-index: 1;
+}
+
+.timeline-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline-date {
+  font-size: 28rpx;
+  color: #666666;
+  margin-bottom: 12rpx;
+  line-height: 1;
+  margin-top: 6rpx; /* Align with dot slightly better */
+}
+
+.timeline-text {
+  font-size: 28rpx;
+  color: #999999;
+  line-height: 1.6;
+}
+
+/* 底部按钮 */
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24rpx 32rpx;
+  background-color: #FFFFFF;
+  box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.05);
+  z-index: 100;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.confirm-btn {
+  background-color: #3F6FFF;
+  color: #FFFFFF;
+  font-size: 32rpx;
+  border-radius: 48rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  border: none;
+  font-weight: normal;
+}
+
+.confirm-btn::after {
+  border: none;
+}

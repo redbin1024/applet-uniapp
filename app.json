@@ -200,9 +200,12 @@
         "partumcare/ckend/servicereDetails/index",
         "partumcare/salesSection/index/index",
         "partumcare/salesSection/add/index",
+        "partumcare/salesSection/orderEntry/index",
         "partumcare/salesSection/order/index",
         "partumcare/salesSection/details/index",
-          "partumcare/salesSection/contractDetail/index"
+          "partumcare/salesSection/contractDetail/index",
+          "partumcare/salesSection/followUp/index",
+          "partumcare/salesSection/remind/index"
       ]
     }
   ],

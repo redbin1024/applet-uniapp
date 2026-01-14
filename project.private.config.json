@@ -10,11 +10,25 @@
     "miniprogram": {
       "list": [
         {
-          "name": "sub-pages/demos/partumcare/careprogramPresenter/index",
-          "pathName": "sub-pages/demos/partumcare/careprogramPresenter/index",
+          "name": "sub-pages/demos/partumcare/salesSection/order/index",
+          "pathName": "sub-pages/demos/partumcare/salesSection/order/index",
           "query": "",
           "scene": null,
           "launchMode": "default"
+        },
+        {
+          "name": "sub-pages/demos/partumcare/salesSection/order/index",
+          "pathName": "sub-pages/demos/partumcare/salesSection/order/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "sub-pages/demos/partumcare/careprogramPresenter/index",
+          "pathName": "sub-pages/demos/partumcare/careprogramPresenter/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         },
         {
           "name": "sub-pages/demos/partumcare/salesSection/index/index",

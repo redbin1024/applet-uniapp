@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "录入订单",
+  "usingComponents": {
+    "van-search": "@vant/weapp/search/index"
+  }
+}

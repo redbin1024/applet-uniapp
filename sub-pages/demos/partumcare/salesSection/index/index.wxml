@@ -65,7 +65,7 @@
 	   <view class="list2_1">
 		来源：{{ item.source }}
 	   </view>
-	   <view class="list2_2">
+	   <view class="list2_2" bindtap="goFollowUp" data-id="{{item.id}}">
 		写跟进
 	   </view>
    </view>
@@ -76,7 +76,7 @@
 		   <view class="phone1">打电话</view>
 	   </view>
 	   <view class="phone" catchtap="onJumpChexk" data-index="1"
-									data-id="{{item.id}}" data-customerId="{{item.id}}">
+									data-id="{{item.reminderId}}" data-customerId="{{item.id}}">
 		<image src="http://cdn.xiaodingdang1.com/2025/08/20/faa443c3f11644be9f3724ac0dde6d72.png" mode="" style="width: 26rpx;height: 26rpx;"/>
 		<view class="remind">{{item.reminderId?'修改提醒':'创建提醒'}}</view>
 	</view>
@@ -87,6 +87,7 @@
    </view>
 </view>
 </view>
+<view style="height: 150rpx;"></view>
 <view class="btn">
 	<view class="btn1" bindtap="add">
 		客资录入

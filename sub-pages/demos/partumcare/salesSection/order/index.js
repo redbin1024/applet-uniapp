@@ -62,7 +62,10 @@ Page({
       }
     ],
     tabIndex: 0,
-    selName:''
+    selName:'',
+    dateFilterType: 'all', // all, today, week, month
+    startDate: '',
+    endDate: ''
   },
 
   /**
@@ -175,6 +178,70 @@ Page({
     this.getList()
   },
 
+  // Helper to format date YYYY-MM-DD
+  formatDate(date) {
+    const year = date.getFullYear();
+    const month = (date.getMonth() + 1).toString().padStart(2, '0');
+    const day = date.getDate().toString().padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  },
+
+  onDateFilterChange(e) {
+    const type = e.currentTarget.dataset.type;
+    let startDate = '';
+    let endDate = '';
+    const now = new Date();
+
+    if (type === 'today') {
+      startDate = this.formatDate(now);
+      endDate = startDate;
+    } else if (type === 'week') {
+      const day = now.getDay() || 7; // Get current day number, make Sunday 7
+      const start = new Date(now);
+      start.setDate(now.getDate() - day + 1); // Set to Monday
+      const end = new Date(now);
+      end.setDate(now.getDate() + (7 - day)); // Set to Sunday
+      startDate = this.formatDate(start);
+      endDate = this.formatDate(end);
+    } else if (type === 'month') {
+        const year = now.getFullYear();
+        const month = now.getMonth();
+        const start = new Date(year, month, 1);
+        const end = new Date(year, month + 1, 0);
+        startDate = this.formatDate(start);
+        endDate = this.formatDate(end);
+    } else if (type === 'all') {
+        startDate = '';
+        endDate = '';
+    }
+
+    this.setData({
+      dateFilterType: type,
+      startDate,
+      endDate,
+      pageNum: 1
+    });
+    this.getList();
+  },
+
+  onStartDateChange(e) {
+    this.setData({
+      startDate: e.detail.value,
+      dateFilterType: '', // Custom range
+      pageNum: 1
+    });
+    this.getList();
+  },
+
+  onEndDateChange(e) {
+    this.setData({
+      endDate: e.detail.value,
+      dateFilterType: '', // Custom range
+      pageNum: 1
+    });
+    this.getList();
+  },
+
 
   getList(){
     wx.showLoading({
@@ -185,17 +252,22 @@ Page({
 			pageSize:left.data.pageSize,
 			pageNum:left.data.pageNum
     }
-    if(left.data.selName!=''){
-      data.name=left.data.selName
+    if(left.data.keyword!=''){
+      data.keyword=left.data.keyword
     }
- 
+    // if(left.data.followerId){
+    //   data.createBy=left.data.followerId
+    // }
     if(left.data.date){
-      data.archiveTime=left.data.date
+      data.payTime=left.data.date
     }
-    if(left.data.followerId){
-      data.createBy=left.data.followerId
+    if(left.data.startDate){
+      data.startTime = left.data.startDate
     }
-    axios.get(api.archivePage,data).then(res => {
+    if(left.data.endDate){
+      data.endTime = left.data.endDate
+    }
+    axios.get(api.getOrderPage,data).then(res => {
 			if(res.data.code==200){
         let data=res.data.rows
         let types =data.length == 10 ? 1 : 2;
@@ -388,12 +460,25 @@ Page({
     })
     this.getList()
   },
-  purchase(){
-	  //购买
+  purchase(e){
+    let id=e.currentTarget.dataset.id
 	  wx.navigateTo({
-		url: '/sub-pages/demos/partumcare/careprogramPresenter/index',
+		url: '/sub-pages/demos/partumcare/salesSection/orderEntry/index?id='+id+'&type=1',
+	  })
+  },
+   log(e){
+    let id=e.currentTarget.dataset.id
+	  wx.navigateTo({
+		url: '/sub-pages/demos/partumcare/salesSection/orderEntry/index?id='+id+'&type=2',
 	  })
   },
   onChange(e) { this.setData({ keyword: e.detail }); }, // 输入内容同步
-  onSearch() { console.log('搜索关键词:', this.data.keyword); }
+  goOrderEntry() {
+    wx.navigateTo({
+      url: '/sub-pages/demos/partumcare/salesSection/orderEntry/index'
+    })
+  },
+  
+  onSearch() { console.log('搜索关键词:', this.data.keyword); this.getList(); },
+  onBlur() { this.getList(); }
 })

@@ -42,7 +42,7 @@
     </view>
   </view>
   <view class="footer">
-    <view class="btn btn-primary" bindtap="sign">签约</view>
+    <view class="btn btn-primary" bindtap="sign" wx:if="{{customerDetail.status==0}}">签约</view>
     <view class="btn btn-secondary" bindtap="update">修改</view>
   </view>
 </view>

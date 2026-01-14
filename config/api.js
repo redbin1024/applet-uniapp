@@ -403,6 +403,14 @@ module.exports = {
             getCustomerUpdate: baseUrl + "mp/postpartum-customer/update", //修改产康客资
 
              getCreateFromCustomer: baseUrl + "mp/postpartum-order/create_from_customer", //从客资生成订单
+
+             getOrderPage: baseUrl + "mp/postpartum-order/page", //分页查询产康订单列表
+             getOrderAdd: baseUrl + "mp/postpartum-order/add", //新增产康订单
+             getOrderDetailck: baseUrl + "mp/postpartum-order/detail", //查询产康订单详情
+             getOrderUpdateCK: baseUrl + "mp/postpartum-order/update", //修改产康订单
+             getFollowLogs: baseUrl + "mp/postpartum-customer/follow_logs", //查询客户的跟进记录列表
+              getAddFollowLogs: baseUrl + "mp/postpartum-customer/add_follow_log", //添加跟进记录
+              getCreateReminder: baseUrl + "mp/postpartum-customer/create_reminder", //创建提醒事项
 };
 
 

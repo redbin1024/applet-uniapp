@@ -57,6 +57,7 @@ Page({
             if (selected) {
                 item.checked = true;
                 item.quantity = selected.quantity;
+                item.itemType = 'PACKAGE';
                 changed = true;
             }
             return item;
@@ -69,6 +70,7 @@ Page({
              if (selected) {
                  item.checked = true;
                  item.quantity = selected.quantity;
+                 item.itemType = 'PROJECT';
                  changed = true;
              }
              return item;
@@ -181,6 +183,11 @@ Page({
            const listKey = type === 'card' ? 'cardList' : 'nursingList';
            const list = this.data[listKey];
            list[index].checked = !list[index].checked;
+
+           if (list[index].checked) {
+               list[index].itemType = type === 'card' ? 'PACKAGE' : 'PROJECT';
+           }
+
            this.setData({ [listKey]: list });
            this.calculateTotals();
        },
