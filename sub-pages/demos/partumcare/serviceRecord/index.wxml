@@ -1,0 +1,94 @@
+<view class="containerSection">
+  <view class="fixed-header">
+    <view class="filter-section">
+          <van-search
+      value="{{ searchValue }}"
+      placeholder="请输入客户姓名或手机号"
+      bind:change="onSearchChange"
+      bind:search="onSearch"
+      bind:blur="onSearch"
+      background="#FFFFFF"
+      shape="round"
+    />
+      <view class="filter-card">
+        <!-- 快速筛选标签 -->
+        <view class="filter-tags">
+          <view class="tag-item {{filterType === 'all' ? 'active' : ''}}" bindtap="onFilterTypeChange" data-type="all">全部</view>
+          <view class="tag-item {{filterType === 'today' ? 'active' : ''}}" bindtap="onFilterTypeChange" data-type="today">今日</view>
+          <view class="tag-item {{filterType === 'week' ? 'active' : ''}}" bindtap="onFilterTypeChange" data-type="week">本周</view>
+          <view class="tag-item {{filterType === 'month' ? 'active' : ''}}" bindtap="onFilterTypeChange" data-type="month">本月</view>
+        </view>
+        
+        <!-- 日期范围选择 -->
+        <view class="date-range-row">
+          <picker class="date-picker" mode="date" value="{{startDate}}" bindchange="onStartDateChange">
+            <view class="picker-inner">
+              <van-icon name="calendar-o" color="#999" size="16px" class="calendar-icon" />
+              <text class="{{startDate ? 'date-text' : 'placeholder-text'}}">{{startDate || '开始时间'}}</text>
+              <van-icon wx:if="{{startDate}}" name="clear" color="#ccc" size="16px" catchtap="clearStartDate" class="clear-icon" />
+            </view>
+          </picker>
+          <view class="date-separator"></view>
+          <picker class="date-picker" mode="date" value="{{endDate}}" bindchange="onEndDateChange">
+            <view class="picker-inner">
+              <van-icon name="calendar-o" color="#999" size="16px" class="calendar-icon" />
+              <text class="{{endDate ? 'date-text' : 'placeholder-text'}}">{{endDate || '结束时间'}}</text>
+              <van-icon wx:if="{{endDate}}" name="clear" color="#ccc" size="16px" catchtap="clearEndDate" class="clear-icon" />
+            </view>
+          </picker>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="content-body">
+    <view class="record-card" wx:for="{{recordList}}" wx:key="id">
+      <view class="card-header">
+        <text class="service-name">{{item.projectName || '--'}}</text>
+      </view>
+      <view class="card-info">
+        <view class="info-item">
+          <text class="label">客户姓名</text>
+          <text class="value">{{item.customerName|| '--'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="label">手工费</text>
+          <text class="value">¥ {{item.laborCost|| '--'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="label">产康师</text>
+          <text class="value">{{item.therapistName|| '--'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="label">完成时间</text>
+          <text class="value">{{item.endTime|| '--'}}</text>
+        </view>
+      </view>
+      <view class="card-action">
+        <van-button 
+          type="info" 
+          size="small" 
+          custom-class="sign-btn" 
+          bind:click="viewSignature" 
+          data-url="{{item.signature}}"
+        >客户签名</van-button>
+      </view>
+    </view>
+    
+    <!-- Spacing for footer -->
+    <view class="footer-spacer"></view>
+  </view>
+
+  <view class="footer-bar">
+    <view class="total-badge">
+      合计手工费:{{totalLaborCost|| '0'}}
+    </view>
+  </view>
+
+  <van-popup show="{{ showSignature }}" bind:close="closeSignature" custom-style="background: transparent;">
+    <view class="signature-wrapper">
+      <image class="signature-img" src="{{currentSignature}}" mode="aspectFit" />
+      <van-icon name="close" color="#fff" size="30px" custom-class="close-icon" bind:click="closeSignature" />
+    </view>
+  </van-popup>
+</view>

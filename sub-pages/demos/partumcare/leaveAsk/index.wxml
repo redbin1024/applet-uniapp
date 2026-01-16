@@ -1,0 +1,68 @@
+<view class="main">
+	<view class="coment">
+		<view>
+			<text class="required">*</text><text class="title">请假类型</text>
+		</view>
+		<picker bindchange="bindTypeChange" value="{{typeIndex}}" range="{{typeList}}">
+			<view class="inp">
+				<view wx:if="{{!typeName}}">请选择请假类型</view>
+				<view wx:else>{{typeName}}</view>
+				<image src="http://cdn.xiaodingdang1.com/2025/08/21/c4d579efe15948fbb2bc4bd5a9aa4c6f.png" mode="" style="width: 22rpx;height: 22rpx;"/>
+			</view>
+		</picker>
+	</view>
+
+	<view class="coment">
+		<view>
+			<text class="required">*</text><text class="title">开始时间</text>
+		</view>
+		<view class="inps">
+            <picker mode="date" bindchange="bindStartDateChange" value="{{startDate}}" style="width: 48%;">
+                <view class="inps1" style="width: 100%; box-sizing: border-box;">
+                    <view wx:if="{{!startDate}}">日期</view>
+                    <view wx:else>{{startDate}}</view>
+                </view>
+            </picker>
+             <picker mode="time" bindchange="bindStartTimeChange" value="{{startTime}}" style="width: 48%;">
+                <view class="inps1" style="width: 100%; box-sizing: border-box;">
+                    <view wx:if="{{!startTime}}">时间</view>
+                    <view wx:else>{{startTime}}</view>
+                </view>
+            </picker>
+		</view>
+	</view>
+
+    <view class="coment">
+		<view>
+			<text class="required">*</text><text class="title">结束时间</text>
+		</view>
+		<view class="inps">
+            <picker mode="date" bindchange="bindEndDateChange" value="{{endDate}}" style="width: 48%;">
+                <view class="inps1" style="width: 100%; box-sizing: border-box;">
+                    <view wx:if="{{!endDate}}">日期</view>
+                    <view wx:else>{{endDate}}</view>
+                </view>
+            </picker>
+             <picker mode="time" bindchange="bindEndTimeChange" value="{{endTime}}" style="width: 48%;">
+                <view class="inps1" style="width: 100%; box-sizing: border-box;">
+                    <view wx:if="{{!endTime}}">时间</view>
+                    <view wx:else>{{endTime}}</view>
+                </view>
+            </picker>
+		</view>
+	</view>
+
+	<view class="coment">
+		<view>
+			<text class="required">*</text><text class="title">请假事由</text>
+		</view>
+		<view class="textarea">
+			<textarea value="{{reason}}" bindinput="bindReasonInput" placeholder="请输入请假事由" style="width:100%;height:100%;"/>
+		</view>
+	</view>
+
+</view>
+<view class="black"></view>
+<view class="btn">
+	<view class="btn1" bindtap="submit">提交申请</view>
+</view>

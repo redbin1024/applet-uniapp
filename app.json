@@ -205,7 +205,11 @@
         "partumcare/salesSection/details/index",
           "partumcare/salesSection/contractDetail/index",
           "partumcare/salesSection/followUp/index",
-          "partumcare/salesSection/remind/index"
+          "partumcare/salesSection/remind/index",
+          "partumcare/service/index",
+          "partumcare/serviceRecord/index",
+          "partumcare/leaveAsk/index",
+          "partumcare/leaveList/index"
       ]
     }
   ],

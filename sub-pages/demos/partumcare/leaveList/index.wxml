@@ -1,0 +1,63 @@
+<view class="main">
+  <van-search
+    value="{{ keyword }}"
+    placeholder="搜索请假事由"
+    shape="round"
+    background="#ffffff"
+    bind:search="onSearch"
+    bind:blur="onSearch"
+    bind:change="onSearchChange"
+    bind:clear="onClear"
+  />
+
+  <van-tabs active="{{ activeTab }}" bind:change="onTabChange" color="#3F6FFF">
+    <van-tab title="全部" name="all"></van-tab>
+    <van-tab title="审批中" name="pending"></van-tab>
+    <van-tab title="已通过" name="approved"></van-tab>
+    <van-tab title="已驳回" name="rejected"></van-tab>
+  </van-tabs>
+
+  <view class="list-container">
+    <block wx:if="{{ list.length > 0 }}">
+      <view class="list-item" wx:for="{{ list }}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+        <view class="item-header">
+          <view class="item-type">{{ item.type }}</view>
+          <van-tag type="{{ item.statusType }}" custom-class="status-tag">{{ item.statusText }}</van-tag>
+        </view>
+        <view class="item-content">
+          <view class="item-row">
+            <text class="label">开始时间：</text>
+            <text class="value">{{ item.startTime }}</text>
+          </view>
+          <view class="item-row">
+            <text class="label">结束时间：</text>
+            <text class="value">{{ item.endTime }}</text>
+          </view>
+          <view class="item-row">
+            <text class="label">请假时长：</text>
+            <text class="value">{{ item.duration }}</text>
+          </view>
+          <view class="item-reason">
+            <text class="label">事由：</text>
+            <text class="value">{{ item.reason }}</text>
+          </view>
+        </view>
+        <view class="item-footer">
+            <text class="create-time">申请时间：{{ item.createTime }}</text>
+        </view>
+      </view>
+    </block>
+    <!-- <view wx:else class="empty-state">
+      <image src="http://cdn.xiaodingdang1.com/2025/08/21/c4d579efe15948fbb2bc4bd5a9aa4c6f.png" mode="aspectFit" style="width: 200rpx; height: 200rpx; filter: grayscale(100%); opacity: 0.5;" />
+      <text>暂无请假记录</text>
+    </view> -->
+  </view>
+  
+  <view style="height: 120rpx;"></view>
+
+  <view class="btn-container">
+    <view class="add-btn" bindtap="goToAsk">
+      申请请假
+    </view>
+  </view>
+</view>

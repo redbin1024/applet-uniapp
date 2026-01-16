@@ -10,11 +10,39 @@
     "miniprogram": {
       "list": [
         {
-          "name": "sub-pages/demos/partumcare/salesSection/order/index",
-          "pathName": "sub-pages/demos/partumcare/salesSection/order/index",
+          "name": "sub-pages/demos/partumcare/leaveAsk/index",
+          "pathName": "sub-pages/demos/partumcare/leaveAsk/index",
           "query": "",
           "scene": null,
           "launchMode": "default"
+        },
+        {
+          "name": "sub-pages/demos/partumcare/serviceRecord/index",
+          "pathName": "sub-pages/demos/partumcare/serviceRecord/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "sub-pages/demos/partumcare/serviceRecord/index",
+          "pathName": "sub-pages/demos/partumcare/serviceRecord/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "sub-pages/demos/partumcare/service/index",
+          "pathName": "sub-pages/demos/partumcare/service/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "sub-pages/demos/partumcare/salesSection/order/index",
+          "pathName": "sub-pages/demos/partumcare/salesSection/order/index",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         },
         {
           "name": "sub-pages/demos/partumcare/salesSection/order/index",

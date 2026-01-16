@@ -145,7 +145,7 @@
 			<!-- 其它内容 -->
 			<view class="containerRight1">
 			<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/8ccfa63f42e44005964388651b95d19a.png"></image>
-			<view class="containerRight-title">产康服务</view>
+			<view class="containerRight-title">产康请假</view>
 			<view class="card-desc">产康客户预约服务</view>
 			</view>
 		  </view>

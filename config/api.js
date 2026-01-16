@@ -411,6 +411,9 @@ module.exports = {
              getFollowLogs: baseUrl + "mp/postpartum-customer/follow_logs", //查询客户的跟进记录列表
               getAddFollowLogs: baseUrl + "mp/postpartum-customer/add_follow_log", //添加跟进记录
               getCreateReminder: baseUrl + "mp/postpartum-customer/create_reminder", //创建提醒事项
+              completeService: baseUrl + "mp/postpartum-appointment/therapist/complete_service", //完成服务(签退)
+              CKtodaylist: baseUrl + "mp/postpartum-appointment/therapist/today_list", //产康师查看预约列表
+              CKmyservicelist: baseUrl + "mp/postpartum-appointment/therapist/my_service_list", //产康师服务记录
 };
 
 

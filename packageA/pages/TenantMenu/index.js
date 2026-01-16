@@ -88,6 +88,18 @@ Component({
 				  // url = "/pages/excellentMom/list/index";
 				  url = "/pages/backstage/index";
 break;
+case '5':
+				  // url = "/pages/excellentMom/list/index";
+				  url = "/sub-pages/demos/partumcare/service/index";
+break;
+case '6':
+				  // url = "/pages/excellentMom/list/index";
+				  url = "/sub-pages/demos/partumcare/leaveList/index";
+break;
+case '8':
+				  // url = "/pages/excellentMom/list/index";
+				  url = "/sub-pages/demos/partumcare/serviceRecord/index";
+break;
 				  case '7':
 				  // url = "/pages/excellentMom/list/index";
 				  url = "/sub-pages/demos/partumcare/salesSection/index/index";
