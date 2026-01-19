@@ -23,7 +23,7 @@
                     <view wx:else>{{startDate}}</view>
                 </view>
             </picker>
-             <picker mode="time" bindchange="bindStartTimeChange" value="{{startTime}}" style="width: 48%;">
+             <picker mode="multiSelector" bindchange="bindStartTimeChange" value="{{startTimeIndex}}" range="{{timeArray}}" style="width: 48%;">
                 <view class="inps1" style="width: 100%; box-sizing: border-box;">
                     <view wx:if="{{!startTime}}">时间</view>
                     <view wx:else>{{startTime}}</view>
@@ -43,7 +43,7 @@
                     <view wx:else>{{endDate}}</view>
                 </view>
             </picker>
-             <picker mode="time" bindchange="bindEndTimeChange" value="{{endTime}}" style="width: 48%;">
+             <picker mode="multiSelector" bindchange="bindEndTimeChange" value="{{endTimeIndex}}" range="{{timeArray}}" style="width: 48%;">
                 <view class="inps1" style="width: 100%; box-sizing: border-box;">
                     <view wx:if="{{!endTime}}">时间</view>
                     <view wx:else>{{endTime}}</view>

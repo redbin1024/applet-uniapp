@@ -1,3 +1,18 @@
+const axios = require('../../../../utils/request.js').default;
+const api = require('../../../../config/api.js');
+
+const hours = [];
+const minutes = [];
+const seconds = [];
+
+for (let i = 0; i < 24; i++) {
+  hours.push(i < 10 ? '0' + i : '' + i);
+}
+for (let i = 0; i < 60; i++) {
+  minutes.push(i < 10 ? '0' + i : '' + i);
+  seconds.push(i < 10 ? '0' + i : '' + i);
+}
+
 Page({
   data: {
     typeList: ['事假', '病假', '调休', '年假', '其他'],
@@ -7,7 +22,10 @@ Page({
     startTime: '',
     endDate: '',
     endTime: '',
-    reason: ''
+    reason: '',
+    timeArray: [hours, minutes, seconds],
+    startTimeIndex: [0, 0, 0],
+    endTimeIndex: [0, 0, 0]
   },
 
   bindTypeChange(e) {
@@ -23,7 +41,14 @@ Page({
   },
 
   bindStartTimeChange(e) {
-    this.setData({ startTime: e.detail.value });
+    const indexArr = e.detail.value;
+    const h = this.data.timeArray[0][indexArr[0]];
+    const m = this.data.timeArray[1][indexArr[1]];
+    const s = this.data.timeArray[2][indexArr[2]];
+    this.setData({ 
+        startTime: `${h}:${m}:${s}`,
+        startTimeIndex: indexArr
+    });
   },
 
   bindEndDateChange(e) {
@@ -31,7 +56,14 @@ Page({
   },
 
   bindEndTimeChange(e) {
-    this.setData({ endTime: e.detail.value });
+    const indexArr = e.detail.value;
+    const h = this.data.timeArray[0][indexArr[0]];
+    const m = this.data.timeArray[1][indexArr[1]];
+    const s = this.data.timeArray[2][indexArr[2]];
+    this.setData({ 
+        endTime: `${h}:${m}:${s}`,
+        endTimeIndex: indexArr
+    });
   },
 
   bindReasonInput(e) {
@@ -70,13 +102,26 @@ Page({
 
     wx.showLoading({ title: '提交中...' });
     
-    // 模拟提交
-    setTimeout(() => {
+    let data = {
+      leaveCategory: typeName,
+      startTime: startDate + ' ' + startTime,
+      endTime: endDate + ' ' + endTime,
+      reason: reason
+    }
+
+    axios.post(api.CKleaveCreate, data).then(res => {
       wx.hideLoading();
-      wx.showToast({ title: '提交成功', icon: 'success' });
-      setTimeout(() => {
-        wx.navigateBack();
-      }, 1500);
-    }, 1000);
+      if (res.data.code == 200) {
+        wx.showToast({ title: '提交成功', icon: 'success' });
+        setTimeout(() => {
+          wx.navigateBack();
+        }, 1500);
+      } else {
+        wx.showToast({
+          title: res.data.msg || '提交失败',
+          icon: 'none'
+        })
+      }
+    })
   }
 });
