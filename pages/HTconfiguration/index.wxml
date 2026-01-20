@@ -109,7 +109,7 @@
 		  </view> -->
 		  <view class="entrances">
 			<view class="entrance"  bindtap="pregnancy">
-				<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/ff2742a1aedc4d1eafef433bdf9e77db.png"></image>
+				<image class="icon" src="http://cdn.xiaodingdang1.com/2026/01/20/332fc31396dd46a2805cf4930a8893c2.png"></image>
 				<view class="entranceright">
 					<view class="card-title">产康配置</view>
 					<view class="card-desc">产康项目配置</view>

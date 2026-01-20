@@ -135,7 +135,7 @@
 			<image src="/components/svg-icon/indexLeft.svg" class="containerRightImg"></image>
 			<!-- 其它内容 -->
 			<view class="containerRight1">
-			<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/aba9e8a676ef4fda85b901d517ebef32.png"></image>
+			<image class="icon" src="http://cdn.xiaodingdang1.com/2026/01/20/f8b398f483114538a12947eb5dc95425.png"></image>
 			<view class="containerRight-title">产康项目</view>
 			<view class="card-desc">产康项目服务</view>
 			</view>
@@ -144,18 +144,18 @@
 			<image src="/components/svg-icon/indexLeft1.svg" class="containerRightImg1"></image>
 			<!-- 其它内容 -->
 			<view class="containerRight1">
-			<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/8ccfa63f42e44005964388651b95d19a.png"></image>
+			<image class="icon" src="http://cdn.xiaodingdang1.com/2026/01/20/7cdf49cb14f541ea9c2ba814f7b2d9bc.png"></image>
 			<view class="containerRight-title">产康请假</view>
 			<view class="card-desc">产康客户预约服务</view>
 			</view>
 		  </view>
   </view>
-  	<view class="containerIndex">
+  	<view class="containerIndex" style="margin-top: 10rpx;">
 		<view class="containerRight" bindtap="onClick" data-index="7">
-			<image src="/components/svg-icon/indexLeft.svg" class="containerRightImg"></image>
+			<image src="/components/svg-icon/ckLeft.svg" class="containerRightImg"></image>
 			<!-- 其它内容 -->
 			<view class="containerRight1">
-			<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/aba9e8a676ef4fda85b901d517ebef32.png"></image>
+			<image class="icon" src="http://cdn.xiaodingdang1.com/2026/01/20/f534510d11d9418aac681df0bd199203.png"></image>
 			<view class="containerRight-title">客资管理</view>
 			<view class="card-desc">智能化帮您成交</view>
 			</view>
@@ -164,7 +164,7 @@
 			<image src="/components/svg-icon/indexLeft1.svg" class="containerRightImg1"></image>
 			<!-- 其它内容 -->
 			<view class="containerRight1">
-			<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/8ccfa63f42e44005964388651b95d19a.png"></image>
+			<image class="icon" src="http://cdn.xiaodingdang1.com/2026/01/20/cb3475035b7744789c03243d7d070042.png"></image>
 			<view class="containerRight-title">服务记录</view>
 			<view class="card-desc">查看全部服务记录</view>
 			</view>
