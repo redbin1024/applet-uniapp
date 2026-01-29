@@ -1,0 +1,112 @@
+  <van-search
+    value="{{ keyword }}"
+    placeholder="搜索产康师姓名"
+    shape="round"
+    background="#ffffff"
+    use-action-slot
+    bind:search="onSearch"
+    bind:blur="onSearch"
+    bind:change="onSearchChange"
+    bind:clear="onClear"
+  >
+    <view slot="action" bind:tap="onShowFilter" style="padding: 0 10px; color: #3F6FFF;">筛选</view>
+  </van-search>
+<view class="containerss">
+  <van-popup
+    show="{{ showFilter }}"
+    position="right"
+    custom-style="width: 85%; height: 100%; background: #F7F8FA;"
+    overlay="{{true}}"
+    z-index="200"
+    bind:close="onCloseFilter"
+  >
+    <view class="filter-container">
+        <view class="filter-scroll">
+            <view class="filter-section">
+                <view class="filter-title">请假时间</view>
+                <view class="date-range">
+                    <view class="date-picker" bindtap="onSelectStartDate">
+                        <view class="date-input {{filterStartTime ? '' : 'placeholder'}}">{{filterStartTime || '开始时间'}}</view>
+                    </view>
+                    <text class="separator">-</text>
+                    <view class="date-picker" bindtap="onSelectEndDate">
+                        <view class="date-input {{filterEndTime ? '' : 'placeholder'}}">{{filterEndTime || '结束时间'}}</view>
+                    </view>
+                </view>
+            </view>
+
+            <view class="filter-section">
+                <view class="filter-title">请假类型</view>
+                <view class="category-tags">
+                    <view 
+                        class="tag {{filterCategory === '' ? 'active' : ''}}" 
+                        bindtap="onSelectCategory" 
+                        data-name="">全部</view>
+                    <view 
+                        wx:for="{{categoryList}}" 
+                        wx:key="*this" 
+                        class="tag {{item === filterCategory ? 'active' : ''}}" 
+                        bindtap="onSelectCategory" 
+                        data-name="{{item}}">{{item}}</view>
+                </view>
+            </view>
+        </view>
+
+        <view class="filter-footer">
+            <van-button type="default" custom-class="filter-btn reset-btn" bind:click="onResetFilter">重置</van-button>
+            <van-button type="info" custom-class="filter-btn confirm-btn" bind:click="onConfirmFilter">确定</van-button>
+        </view>
+    </view>
+  </van-popup>
+
+  <view class="list">
+    <block wx:for="{{list}}" wx:key="index">
+      <view class="item">
+        <view class="header">
+          <view class="left">
+            <text class="name">{{item.therapistName || item.createBy || '产康师'}}</text>
+            <text class="tag">{{item.leaveCategory}}</text>
+          </view>
+          <text class="time">{{item.createTime || '--'}}</text>
+        </view>
+        
+        <view class="content">
+            <view class="row">
+                <text class="label">开始时间：</text>
+                <text class="value">{{item.startTime || '--'}}</text>
+            </view>
+            <view class="row">
+                <text class="label">结束时间：</text>
+                <text class="value">{{item.endTime || '--'}}</text>
+            </view>
+            <view class="row" wx:if="{{item.reason}}">
+                <text class="label">请假事由：</text>
+                <text class="value reason">{{item.reason || '--'}}</text>
+            </view>
+        </view>
+
+        <view class="footer" wx:if="{{item.statusName}}">
+            <text class="status">{{item.statusName}}</text>
+        </view>
+      </view>
+    </block>
+    
+    <view wx:if="{{list.length === 0 && !loading}}" class="empty">
+      <!-- <image src="http://cdn.xiaodingdang1.com/2025/03/04/59871a004b9e4361b60debc4928cc200.png" mode="widthFix" class="empty-img"></image> -->
+      <view>暂无请假记录</view>
+    </view>
+    
+    <view wx:if="{{!hasMore && list.length > 0}}" class="no-more">没有更多了</view>
+  </view>
+
+  <van-popup show="{{ showDatePicker }}" position="bottom" bind:close="onCloseDatePicker" z-index="300">
+    <van-datetime-picker
+      type="datetime"
+      value="{{ currentPickerDate }}"
+      min-date="{{ minDate }}"
+      max-date="{{ maxDate }}"
+      bind:confirm="onConfirmDate"
+      bind:cancel="onCloseDatePicker"
+    />
+  </van-popup>
+</view>

@@ -416,7 +416,7 @@ Page({
     //修改
     let id=e.currentTarget.dataset.id
     wx.navigateTo({
-      url: '/pages/salesSection/editCustom/index?id='+id,
+      url: '/sub-pages/sales-section-sub/salesSection/editCustom/index?id='+id,
     })
   },
   getSeasTotal(){//公海数量查询

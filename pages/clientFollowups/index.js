@@ -198,7 +198,7 @@ Page({
   remark(e){
     const id = e.currentTarget.dataset.id
     wx.navigateTo({
-      url: '/pages/salesSection/viewDetail/index?id='+id,
+      url: '/sub-pages/sales-section-sub/salesSection/viewDetail/index?id='+id,
     })
   }
 })

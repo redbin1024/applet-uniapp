@@ -170,18 +170,18 @@ Page({
   },
   room(){//房态管理
     wx.navigateTo({
-      url: '/pages/newGuestCapital/newRoom/room',
+      url: '/sub-pages/guest-capital-sub/newGuestCapital/newRoom/room',
     })
   },
    capital(e){//订单查看
     let type=e.currentTarget.dataset.type
     if(type==1){
       wx.navigateTo({
-              url: '/pages/newGuestCapital/signContract/signContract',
+              url: '/sub-pages/guest-capital-sub/newGuestCapital/signContract/signContract',
             })
     }else if(type==2){
               wx.navigateTo({
-        url: '/pages/salesSection/orderManage/index',
+        url: '/sub-pages/sales-section-sub/salesSection/orderManage/index',
       })
     }
       },
@@ -232,8 +232,8 @@ Page({
             
             break;
           case '1':
-            // url = "/pages/newGuestCapital/room/room?tab=sale";
-            url = "/pages/newGuestCapital/newRoom/room";
+            // url = "/sub-pages/guest-capital-sub/newGuestCapital/room/room?tab=sale";
+            url = "/sub-pages/guest-capital-sub/newGuestCapital/newRoom/room";
             break;
           case '2':
             url = "/pages/guestCapital/index";
@@ -256,18 +256,18 @@ Page({
         //   url: '/sub-pages/demos/guestCapital/guestCapital',
         // })
         wx.navigateTo({
-          url: '/packageA/pages/salesSection/index',
+          url: '/sub-pages/packageA-sub/salesSection/index',
         })
       },
       room(){//房态管理
         wx.navigateTo({
-          url: '/pages/newGuestCapital/newRoom/room',
+          url: '/sub-pages/guest-capital-sub/newGuestCapital/newRoom/room',
         })
     
       },
       dataMessage(){//会所数据
         // wx.navigateTo({
-        //   url: '/pages/newGuestCapital/indexs/indexs',
+        //   url: '/sub-pages/guest-capital-sub/newGuestCapital/indexs/indexs',
         // })
         wx.navigateTo({
           url: '/pages/dataAnalysis/index',
@@ -275,7 +275,7 @@ Page({
       },
        capital(){//签约管理
         //     wx.navigateTo({
-        //       url: '/pages/newGuestCapital/signContract/signContract',
+        //       url: '/sub-pages/guest-capital-sub/newGuestCapital/signContract/signContract',
         //     })
         wx.navigateTo({
                       url: "/pages/management/newDataAnalysis/newDataAnalysis",
@@ -311,7 +311,7 @@ Page({
           nursing(){
             //护理管理
             wx.navigateTo({
-              url: '/pages/nurse/index/index',
+              url: '/sub-pages/nurse-sub/nurse/index/index',
             })
           },
           getNurseList(){//查询宝妈护理列表
@@ -343,7 +343,7 @@ Page({
           babyList(e){//宝宝
             let babyType=e.currentTarget.dataset.type
             wx.navigateTo({
-              url: '/pages/nurse/baby/babyList/index?customerId='+this.data.customerId+'&babyType='+babyType+'&sourceType=1',
+              url: '/sub-pages/nurse-sub/nurse/baby/babyList/index?customerId='+this.data.customerId+'&babyType='+babyType+'&sourceType=1',
             })
           },
           bamaList(e){//宝妈
@@ -354,11 +354,11 @@ Page({
               })
             }else if(babyType==8){
               wx.navigateTo({
-                url: '/pages/nurse/bama/bamaList/index?customerId='+this.data.customerId+'&babyType='+babyType+'&sourceType=1',
+                url: '/sub-pages/nurse-sub/nurse/bama/bamaList/index?customerId='+this.data.customerId+'&babyType='+babyType+'&sourceType=1',
               })
             }else if(babyType==9){
               wx.navigateTo({
-                url: '/pages/nurse/bama/bamaRecord/index?customerId='+this.data.customerId+'&babyType='+babyType+'&sourceType=1',
+                url: '/sub-pages/nurse-sub/nurse/bama/bamaRecord/index?customerId='+this.data.customerId+'&babyType='+babyType+'&sourceType=1',
               })
             }
            
@@ -366,7 +366,7 @@ Page({
           addClick(e){
             let item=e.currentTarget.dataset.item
             wx.navigateTo({
-              url: '/pages/nurse/baby/babyMessage/index?customerId='+item.customerId+'&customerName='+item.customerName, 
+              url: '/sub-pages/nurse-sub/nurse/baby/babyMessage/index?customerId='+item.customerId+'&customerName='+item.customerName, 
             })
           },
           next(e){

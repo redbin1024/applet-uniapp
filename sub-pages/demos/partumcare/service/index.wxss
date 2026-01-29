@@ -176,3 +176,20 @@ page {
   background-color: #3F6FFF !important;
   border-color: #3F6FFF !important;
 }
+
+/* Empty State Styles */
+.empty-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 120rpx;
+  padding-bottom: 60rpx;
+}
+
+.empty-state text {
+  font-size: 48rpx;
+  color: #79A3FF;
+  font-weight: bold;
+  letter-spacing: 2rpx;
+  text-shadow: 0 4rpx 12rpx rgba(63, 111, 255, 0.15);
+}

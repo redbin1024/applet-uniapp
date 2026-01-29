@@ -1,12 +1,19 @@
 // pages/clientList/list/list.js
 const axios = require('../../../../../utils/request.js').default;
 const api = require('../../../../../config/api.js');
+const dateTimePicker = require('../../../../../utils/dateTimePicker.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
+    dateTimeArray: null,
+    dateTime: null,
+    dateTimeArrayEnd: null,
+    dateTimeEnd: null,
+    startYear: 2000,
+    endYear: 2050,
 	keyword: '',
     single:'',
     seasTotal:'',
@@ -72,7 +79,15 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-  
+    // 获取完整的年月日 时分秒，以及默认显示的数组
+    var obj = dateTimePicker.dateTimePicker(this.data.startYear, this.data.endYear);
+    var obj1 = dateTimePicker.dateTimePicker(this.data.startYear, this.data.endYear);
+    this.setData({
+      dateTime: obj.dateTime,
+      dateTimeArray: obj.dateTimeArray,
+      dateTimeArrayEnd: obj1.dateTimeArray,
+      dateTimeEnd: obj1.dateTime
+    });
   },
 
   /**
@@ -178,12 +193,13 @@ Page({
     this.getList()
   },
 
-  // Helper to format date YYYY-MM-DD
-  formatDate(date) {
+  // Helper to format date YYYY-MM-DD HH:mm:ss
+  formatDateTime(date, isEnd = false) {
     const year = date.getFullYear();
     const month = (date.getMonth() + 1).toString().padStart(2, '0');
     const day = date.getDate().toString().padStart(2, '0');
-    return `${year}-${month}-${day}`;
+    const time = isEnd ? '23:59:59' : '00:00:00';
+    return `${year}-${month}-${day} ${time}`;
   },
 
   onDateFilterChange(e) {
@@ -193,23 +209,23 @@ Page({
     const now = new Date();
 
     if (type === 'today') {
-      startDate = this.formatDate(now);
-      endDate = startDate;
+      startDate = this.formatDateTime(now, false);
+      endDate = this.formatDateTime(now, true);
     } else if (type === 'week') {
       const day = now.getDay() || 7; // Get current day number, make Sunday 7
       const start = new Date(now);
       start.setDate(now.getDate() - day + 1); // Set to Monday
       const end = new Date(now);
       end.setDate(now.getDate() + (7 - day)); // Set to Sunday
-      startDate = this.formatDate(start);
-      endDate = this.formatDate(end);
+      startDate = this.formatDateTime(start, false);
+      endDate = this.formatDateTime(end, true);
     } else if (type === 'month') {
         const year = now.getFullYear();
         const month = now.getMonth();
         const start = new Date(year, month, 1);
         const end = new Date(year, month + 1, 0);
-        startDate = this.formatDate(start);
-        endDate = this.formatDate(end);
+        startDate = this.formatDateTime(start, false);
+        endDate = this.formatDateTime(end, true);
     } else if (type === 'all') {
         startDate = '';
         endDate = '';
@@ -221,25 +237,71 @@ Page({
       endDate,
       pageNum: 1
     });
+
+    // Update pickers to reflect new dates or reset
+    let sDate = startDate || ''; 
+    let eDate = endDate || '';
+    
+    let startObj = dateTimePicker.dateTimePicker(this.data.startYear, this.data.endYear, sDate);
+    let endObj = dateTimePicker.dateTimePicker(this.data.startYear, this.data.endYear, eDate);
+    
+    this.setData({
+        dateTimeArray: startObj.dateTimeArray,
+        dateTime: startObj.dateTime,
+        dateTimeArrayEnd: endObj.dateTimeArray,
+        dateTimeEnd: endObj.dateTime
+    });
+
     this.getList();
   },
 
-  onStartDateChange(e) {
-    this.setData({
-      startDate: e.detail.value,
-      dateFilterType: '', // Custom range
-      pageNum: 1
+  changeDateTime(e) {
+    this.setData({ dateTime: e.detail.value });
+    var dateStr = this.data.dateTimeArray[0][this.data.dateTime[0]] + '-' + 
+                  this.data.dateTimeArray[1][this.data.dateTime[1]] + '-' + 
+                  this.data.dateTimeArray[2][this.data.dateTime[2]] + ' ' + 
+                  this.data.dateTimeArray[3][this.data.dateTime[3]] + ':' + 
+                  this.data.dateTimeArray[4][this.data.dateTime[4]] + ':' + 
+                  this.data.dateTimeArray[5][this.data.dateTime[5]];
+    this.setData({ 
+        startDate: dateStr, 
+        dateFilterType: '',
+        pageNum: 1 
     });
     this.getList();
   },
-
-  onEndDateChange(e) {
+  changeDateTimeColumn(e) {
+    var arr = this.data.dateTime, dateArr = this.data.dateTimeArray;
+    arr[e.detail.column] = e.detail.value;
+    dateArr[2] = dateTimePicker.getMonthDay(dateArr[0][arr[0]], dateArr[1][arr[1]]);
     this.setData({
-      endDate: e.detail.value,
-      dateFilterType: '', // Custom range
-      pageNum: 1
+      dateTimeArray: dateArr,
+      dateTime: arr
+    });
+  },
+  changeDateTimeEnd(e) {
+    this.setData({ dateTimeEnd: e.detail.value });
+    var dateStr = this.data.dateTimeArrayEnd[0][this.data.dateTimeEnd[0]] + '-' + 
+                  this.data.dateTimeArrayEnd[1][this.data.dateTimeEnd[1]] + '-' + 
+                  this.data.dateTimeArrayEnd[2][this.data.dateTimeEnd[2]] + ' ' + 
+                  this.data.dateTimeArrayEnd[3][this.data.dateTimeEnd[3]] + ':' + 
+                  this.data.dateTimeArrayEnd[4][this.data.dateTimeEnd[4]] + ':' + 
+                  this.data.dateTimeArrayEnd[5][this.data.dateTimeEnd[5]];
+    this.setData({ 
+        endDate: dateStr, 
+        dateFilterType: '',
+        pageNum: 1 
     });
     this.getList();
+  },
+  changeDateTimeColumnEnd(e) {
+    var arr = this.data.dateTimeEnd, dateArr = this.data.dateTimeArrayEnd;
+    arr[e.detail.column] = e.detail.value;
+    dateArr[2] = dateTimePicker.getMonthDay(dateArr[0][arr[0]], dateArr[1][arr[1]]);
+    this.setData({
+      dateTimeArrayEnd: dateArr,
+      dateTimeEnd: arr
+    });
   },
 
 
@@ -269,7 +331,7 @@ Page({
     }
     axios.get(api.getOrderPage,data).then(res => {
 			if(res.data.code==200){
-        let data=res.data.rows
+        let data=res.data.rows || []
         let types =data.length == 10 ? 1 : 2;
         let dtnow;
         if (left.data.pageNum == 1) {

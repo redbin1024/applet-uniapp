@@ -139,6 +139,22 @@
 				</view>
 			</view>
 		</view>
+		<view class="entrances">
+			<view class="entrance" bindtap="leave">
+				<image class="icon" src="http://cdn.xiaodingdang1.com/2026/01/21/8f422b1b8ae5482d84b4cf94e8b78444.png"></image>
+				<view class="entranceright">
+					<view class="card-title">产康请假</view>
+					<view class="card-desc">请假记录</view>
+				</view>
+			</view>
+			<view class="entrance" bindtap="serve">
+				<image class="icon" src="http://cdn.xiaodingdang1.com/2026/01/21/cf3f5883670949529191a35da8c2f6f3.png"></image>
+				<view class="entranceright">
+					<view class="card-title">服务记录</view>
+					<view class="card-desc">服务记录</view>
+				</view>
+			</view>
+		</view>
 		  </view>
 </view>
 </view>

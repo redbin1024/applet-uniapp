@@ -90,11 +90,11 @@ Page({
     let id = e.currentTarget.dataset.id;
     if (data.index == 1) {
       wx.navigateTo({
-        url: "/pages/salesSection/singingInput/index?customerId=" + id+'&tel='+this.data.deatil.tel,
+        url: "/sub-pages/sales-section-sub/salesSection/singingInput/index?customerId=" + id+'&tel='+this.data.deatil.tel,
       });
     } else {
       wx.navigateTo({
-        url: "/pages/salesSection/editCustom/index?id=" + id,
+        url: "/sub-pages/sales-section-sub/salesSection/editCustom/index?id=" + id,
       });
     }
   },

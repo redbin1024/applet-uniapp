@@ -1,0 +1,250 @@
+<!-- <navigation background="{{'#fff'}}" title='客户详情' isSowArrow="{{true}}"></navigation> -->
+<view class="main">
+	<view class="list">
+		<view class="list_1">
+			<text class="required">*</text>
+			<view class="list_2">
+				姓名
+			</view>
+		</view>
+		<view class="list_2">
+			{{deatil.name || ''}}
+		</view>
+	</view>
+	<view class="fgx">
+	</view>
+	<view class="list" wx:if="{{deatil.tel}}">
+		<view class="list_1">
+			<text class="required">*</text>
+			<view class="list_2">
+				联系方式
+			</view>
+		</view>
+		<view class="list_2">
+			{{deatil.tel || ''}}
+		</view>
+	</view>
+	<view class="fgx" wx:if="{{deatil.wechat}}">
+	</view>
+	<view class="list" wx:if="{{deatil.wechat}}" >
+		<view class="list_1">
+			<text class="required">*</text>
+			<view class="list_2">
+				微信号
+			</view>
+		</view>
+		<view class="list_2">
+			{{deatil.wechat || ''}}
+		</view>
+	</view>
+	<view class="fgx">
+	</view>
+	<view class="list">
+		<view class="list_1">
+			<text class="required">*</text>
+			<view class="list_2">
+				线索来源 
+			</view>
+		</view>
+		<view class="list_2">
+			{{deatil.source || ''}}
+		</view>
+	</view>
+	<view class="fgx">
+	</view>
+	<view class="list">
+		<view class="list_1">
+			<view class="list_2">
+				预产期
+			</view>
+		</view>
+		<view class="list_2">
+			{{deatil.dueDate || ''}}
+		</view>
+	</view>
+	<view class="fgx">
+	</view>
+	<view class="list">
+		<view class="list_1">
+			<view class="list_2">
+				是否为有效客户
+			</view>
+		</view>
+		<view class="list_2">
+			{{deatil.isValid?'是':deatil.isValid==null?'待定':'否'}}
+		</view>
+	</view>
+	<view class="fgx">
+	</view>
+	<view class="list_3">
+		跟进记录
+	</view>
+	<view wx:for="{{deatil.followUpLogs}}" wx:key="index">
+		<view class="list_4">
+			<view class="list_5">
+			 {{item.followUpDate}}
+			</view>
+			<view class="list_6">
+				 {{item.customerTagName}}
+			</view>
+		</view>
+		<view class="list_7">
+			 {{item.notes}}
+		</view>
+	</view>
+	<view class="unfold"  bindtap="onClickEx" wx:if="{{followList.length>1}}">
+		<view class="unfold1">
+			{{isExpant?'展开':'收回'}}
+		</view>
+		<image src="http://cdn.xiaodingdang1.com/2024/09/04/57905075dca143319f6b2e6dbf3f7b70.png" mode=""
+			style="width: 22rpx;height: 14rpx;" />
+	</view>
+	
+	<!-- <view class="list">
+		<view class="list_1">
+			<view class="list_2">
+				是否到店
+			</view>
+		</view>
+		<view class="list_2">
+			{{deatil.isArrivedAtStore?'是':'否'}}
+		</view>
+	</view> -->
+	<view class="list">
+		<view class="list_1">
+			<view class="list_2">
+				到店情况
+			</view>
+		</view>
+		<view class="list_2">
+			{{deatil.isToStore?'是':'否'}}
+		</view>
+	</view>
+	<view class="fgx">
+	</view>
+		<view class="list" wx:if="{{deatil.isToStore}}">
+			<view class="list_1">
+				<view class="list_2">
+					到店次数
+				</view>
+			</view>
+			<view class="list_2">
+				{{deatil.arrivedAtStoreNumber}}
+			</view>
+		</view>
+		<view class="fgx" wx:if="{{deatil.isToStore}}">
+	</view>
+	<view class="list">
+		<view class="list_1">
+			<view class="list_2">
+				年龄
+			</view>
+		</view>
+		<view class="list_2">
+			{{deatil.age || ''}}
+		</view>
+	</view>
+	<view class="fgx">
+	</view>
+	<view class="list">
+		<view class="list_1">
+			<view class="list_2">
+				宝妈身份证
+			</view>
+		</view>
+		<view class="list_2">
+			 {{deatil.idCard || ''}}
+		</view>
+	</view>
+	<view class="fgx">
+	</view>
+	<view class="list">
+		<view class="list_1">
+			<view class="list_2">
+				宝妈生日
+			</view>
+		</view>
+		<view class="list_2">
+			 {{deatil.birthday || ''}}
+		</view>
+	</view>
+	<view class="fgx">
+	</view>
+
+	<view class="list">
+		<view class="list_1">
+			<view class="list_2">
+				地址
+			</view>
+		</view>
+		<view class="list_2">
+			 {{deatil.address || ''}}
+		</view>
+	</view>
+	<view class="fgx">
+	</view>
+	<!-- <view class="list">
+		<view class="list_1">
+			<view class="list_2">
+				意向房型
+			</view>
+		</view>
+		<view class="list_2">
+			雅致单间
+		</view>
+	</view> -->
+	<!-- <view class="fgx">
+	</view> -->
+	<!-- <view class="list">
+		<view class="list_1">
+			<view class="list_2">
+				意向套餐
+			</view>
+		</view>
+		<view class="list_2">
+			尊享阳大房间
+		</view>
+	</view> -->
+	<!-- <view class="fgx">
+	</view> -->
+	<view class="list">
+		<view class="list_1">
+			<view class="list_2">
+				创建时间
+			</view>
+		</view>
+		<view class="list_2">
+		 {{deatil.createTime || ''}}
+		</view>
+	</view>
+	<view class="fgx">
+	</view>
+	<view class="list">
+		<view class="list_1">
+			<view class="list_2">
+				备注
+			</view>
+		</view>
+		<view class="list_2">
+		</view>
+	</view>
+	<view class="list">
+		<view class="list_1">
+			<view class="list_2">
+				{{deatil.notes}}
+			</view>
+		</view>
+		<view class="list_2">
+		</view>
+	</view>
+	<view class="blank">
+	</view>
+	<view class="bottomBtn">
+		<view class="bottomBtn_1" bindtap="onJump" data-index="1" data-id="{{deatil.customerId}}" wx:if="{{!deatil.isContract}}">
+			签约
+		</view>
+		<view class="{{deatil.isContract?'bottomBtn_3':'bottomBtn_2'}}" bindtap="onJump" data-index="2" data-id="{{deatil.customerId}}">
+			修改
+		</view>
+	</view>
+</view>

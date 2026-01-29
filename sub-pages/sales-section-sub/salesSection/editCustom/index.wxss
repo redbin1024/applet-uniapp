@@ -1,0 +1,113 @@
+.main {
+	padding: 32rpx;
+	padding-bottom: 200rpx;
+}
+
+.form_group {
+	font-family: PingFang SC, PingFang SC;
+	font-weight: 400;
+	font-size: 28rpx;
+	color: #8F959E;
+	display: flex;
+	justify-content: space-between;
+	margin-top: 48rpx;
+}
+
+.form_label {
+	font-family: PingFang SC, PingFang SC;
+	font-weight: 400;
+	font-size: 28rpx;
+	color: rgb(51, 51, 51)
+}
+
+.form_con {
+	display: flex;
+	align-items: center;
+}
+
+.icon {
+	color: rgb(255, 0, 0);
+}
+
+input {
+	text-align: right;
+}
+
+.header {
+	display: flex;
+	align-items: center;
+	margin-top: 20rpx;
+	margin-bottom: 12rpx;
+}
+
+.date {
+	font-family: PingFang SC, PingFang SC;
+	font-weight: 500;
+	font-size: 28rpx;
+	color: #AAAAAA;
+
+}
+
+.text {
+	font-family: PingFang SC, PingFang SC;
+	font-weight: 400;
+	font-size: 28rpx;
+	color: #AAAAAA;
+}
+
+.tips {
+	background: rgba(63, 111, 255, 0.1);
+	border-radius: 6rpx 6rpx 6rpx 6rpx;
+	font-family: PingFang SC, PingFang SC;
+	font-weight: 400;
+	font-size: 24rpx;
+	color: #3F6FFF;
+	padding: 8rpx 18rpx;
+	margin-left: 12rpx;
+
+}
+
+.btn_class {
+	background: #3F6FFF;
+	border-radius: 96rpx 96rpx 96rpx 96rpx;
+	font-family: PingFang SC, PingFang SC;
+	font-weight: 500;
+	font-size: 28rpx;
+	color: #FFFFFF;
+	padding: 20rpx 0;
+	width: 100% !important;
+	/* margin-bottom: 68rpx; */
+}
+
+.btn-area {
+	position: fixed;
+	bottom: 0rpx;
+	width: 92%;
+	display: flex;
+	align-items: center;
+	background: #ffff;
+	padding: 30rpx 0 54rpx 0;
+	justify-content: space-between;
+	z-index: 9;
+	/* height: 68rpx; */
+}
+.unfold {
+	text-align: center;
+	margin-top: 20rpx;
+}
+
+.unfold1 {
+	font-size: 30rpx;
+	color: #3f6fff;
+}
+.right-icon {
+	width: 10.78rpx;
+	height: 21.69rpx;
+}
+.notes{
+	border: 1rpx solid #cccccc;
+	width: 94%;
+	margin-top: 20rpx;
+	border-radius: 10rpx;
+	padding: 24rpx 24rpx;
+}

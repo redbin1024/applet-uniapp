@@ -1,0 +1,38 @@
+<view class="containerss">
+  <!-- 搜索栏 -->
+  <!-- 列表 -->
+  <view class="list-container">
+    <block wx:if="{{list.length > 0}}">
+      <view class="list-item" wx:for="{{list}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+        <view class="item-header">
+          <text class="project-name">{{item.projectName || '未知项目'}}</text>
+          <text class="status {{item.status == 2 ? 'completed' : ''}}">{{item.statusName || '进行中'}}</text>
+        </view>
+        <view class="item-body">
+          <view class="info-row">
+            <text class="label">产康师：</text>
+            <text class="value">{{item.therapistName || '--'}}</text>
+          </view>
+          <view class="info-row">
+            <text class="label">客户：</text>
+            <text class="value">{{item.customerName || '--'}}</text>
+          </view>
+          <view class="info-row">
+            <text class="label">服务时间：</text>
+            <text class="value">{{item.startTime || '--'}}</text>
+          </view>
+          <view class="info-row" wx:if="{{item.roomName}}">
+            <text class="label">房间：</text>
+            <text class="value">{{item.roomName}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+    <view wx:else class="empty-state">
+      <text>暂无服务记录</text>
+    </view>
+    
+    <view class="loading-more" wx:if="{{loading}}">加载中...</view>
+    <view class="no-more" wx:if="{{!loading && finished && list.length > 0}}">没有更多了</view>
+  </view>
+</view>

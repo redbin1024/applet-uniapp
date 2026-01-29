@@ -1,4 +1,4 @@
-/* pages/salesSection/addCustom/index.wxss */
+/* sub-pages/sales-section-sub/salesSection/addCustom/index.wxss */
 .main {
 	padding: 32rpx;
 	background: linear-gradient(179deg, #FBFBFC 0%, #F1F3F4 100%);

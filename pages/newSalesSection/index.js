@@ -1,4 +1,4 @@
-// packageA/pages/salesSection/index.js
+// packageA/sub-pages/sales-section-sub/salesSection/index.js
 const axios = require('../../utils/request.js').default;
 const api = require('../../config/api.js');
 let scrolling = false
@@ -508,39 +508,39 @@ getmyStats(){//我的客户统计
       const item = e.currentTarget.dataset.item
       const customerId = e.currentTarget.dataset.customerid
       wx.navigateTo({
-        url: '/pages/newGuestCapital/clientDetails/clientDetails?customerId='+customerId,
+        url: '/sub-pages/guest-capital-sub/newGuestCapital/clientDetails/clientDetails?customerId='+customerId,
       })
     },
     mkList(){//毛客列表
       wx.navigateTo({
-        url: '/pages/newGuestCapital/mkList/mkList?newMonth='+this.data.newMonth+'&year='+this.data.year,
+        url: '/sub-pages/guest-capital-sub/newGuestCapital/mkList/mkList?newMonth='+this.data.newMonth+'&year='+this.data.year,
       })
    },
    effective(){//有效
     wx.navigateTo({
-      url: '/pages/newGuestCapital/effective/effective?newMonth='+this.data.newMonth+'&year='+this.data.year,
+      url: '/sub-pages/guest-capital-sub/newGuestCapital/effective/effective?newMonth='+this.data.newMonth+'&year='+this.data.year,
     })
       },
       reachtheStore(){//到店
         wx.navigateTo({
-          url: '/pages/newGuestCapital/ddList/ddList?newMonth='+this.data.newMonth+'&year='+this.data.year,
+          url: '/sub-pages/guest-capital-sub/newGuestCapital/ddList/ddList?newMonth='+this.data.newMonth+'&year='+this.data.year,
         })
       },
       transaction(){//成交
         wx.navigateTo({
-           url: '/pages/newGuestCapital/transaction/transaction?newMonth='+this.data.newMonth+'&year='+this.data.year,
+           url: '/sub-pages/guest-capital-sub/newGuestCapital/transaction/transaction?newMonth='+this.data.newMonth+'&year='+this.data.year,
         })
             },
             highSeas(){
               //客资录入
               wx.navigateTo({
-                url: '/pages/salesSection/addCustom/index',
+                url: '/sub-pages/sales-section-sub/salesSection/addCustom/index',
               })
             },
             highSeas1(){
               //订单管理
               wx.navigateTo({
-                url: '/pages/salesSection/orderManage/index',
+                url: '/sub-pages/sales-section-sub/salesSection/orderManage/index',
               })
             },
             bindPickerChange: function (e) {
@@ -577,14 +577,14 @@ getmyStats(){//我的客户统计
               //写跟进
               let item = e.currentTarget.dataset.item;
               wx.navigateTo({
-                url: `/pages/salesSection/followUp/index?customerId=${item.customerId}&intentLeve=${item.intentLeve}&customerTagId=${item.customerTagId}`,
+                url: `/sub-pages/sales-section-sub/salesSection/followUp/index?customerId=${item.customerId}&intentLeve=${item.intentLeve}&customerTagId=${item.customerTagId}`,
               });
             },
             onJumpClue(e) {
               let id = e.currentTarget.dataset.id;
               // 跳转详情页
               wx.navigateTo({
-                url: "/pages/salesSection/viewDetail/index?id=" + id,
+                url: "/sub-pages/sales-section-sub/salesSection/viewDetail/index?id=" + id,
               });
             },
             phoneCall(e) {
@@ -609,11 +609,11 @@ getmyStats(){//我的客户统计
                   }
                 });
                 wx.navigateTo({
-                  url: `/pages/salesSection/remind/index?reminderId=${data.id}&customerId=${data.customerid}`,
+                  url: `/sub-pages/sales-section-sub/salesSection/remind/index?reminderId=${data.id}&customerId=${data.customerid}`,
                 });
               } else {
                 wx.navigateTo({
-                  url: "/pages/salesSection/viewDetail/index?id=" + data.id,
+                  url: "/sub-pages/sales-section-sub/salesSection/viewDetail/index?id=" + data.id,
                 });
               }
             },
@@ -627,7 +627,7 @@ getmyStats(){//我的客户统计
             },
             inform(){//消息通知
               wx.navigateTo({
-                url: '/pages/newGuestCapital/inform/inform',
+                url: '/sub-pages/guest-capital-sub/newGuestCapital/inform/inform',
               })
             },
             followup(){

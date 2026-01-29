@@ -59,10 +59,10 @@ Page({
     let url = "";
     switch (index) {
       case 0:
-        url = "/pages/salesSection/addCustom/index";
+        url = "/sub-pages/sales-section-sub/salesSection/addCustom/index";
         break;
       case 1:
-        url = "/pages/salesSection/orderManage/index";
+        url = "/sub-pages/sales-section-sub/salesSection/orderManage/index";
         break;
     }
     wx.navigateTo({

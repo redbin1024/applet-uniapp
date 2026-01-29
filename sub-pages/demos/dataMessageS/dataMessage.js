@@ -226,7 +226,7 @@ Page({
   },
   next(){
     //  wx.navigateTo({
-    //    url: '/pages/newGuestCapital/blankPage/blankPage',
+    //    url: '/sub-pages/guest-capital-sub/newGuestCapital/blankPage/blankPage',
     //  })
   },
   unfold(){//展开
@@ -1142,22 +1142,22 @@ initChart() {
   },
   mkList(){//毛客列表
            wx.navigateTo({
-             url: '/pages/newGuestCapital/mkList/mkList?newMonth='+this.data.month1+'&year='+this.data.year1,
+             url: '/sub-pages/guest-capital-sub/newGuestCapital/mkList/mkList?newMonth='+this.data.month1+'&year='+this.data.year1,
            })
         },
     effective(){//有效
         wx.navigateTo({
-          url: '/pages/newGuestCapital/effective/effective?newMonth='+this.data.month1+'&year='+this.data.year1,
+          url: '/sub-pages/guest-capital-sub/newGuestCapital/effective/effective?newMonth='+this.data.month1+'&year='+this.data.year1,
         })
           },
           transaction(){//成交
       wx.navigateTo({
-        url: '/pages/newGuestCapital/transaction/transaction?newMonth='+this.data.month1+'&year='+this.data.year1,
+        url: '/sub-pages/guest-capital-sub/newGuestCapital/transaction/transaction?newMonth='+this.data.month1+'&year='+this.data.year1,
       })
           },
       reachtheStore(){
         wx.navigateTo({
-          url: '/pages/newGuestCapital/ddList/ddList?newMonth='+this.data.month1+'&year='+this.data.year1,
+          url: '/sub-pages/guest-capital-sub/newGuestCapital/ddList/ddList?newMonth='+this.data.month1+'&year='+this.data.year1,
         })
       },
       getDateSixMonthsBefore() {

@@ -270,7 +270,7 @@ Page({
   },
   next() {
     wx.navigateTo({
-      url: '/pages/newGuestCapital/blankPage/blankPage',
+      url: '/sub-pages/guest-capital-sub/newGuestCapital/blankPage/blankPage',
     })
   },
   unfold() {//展开

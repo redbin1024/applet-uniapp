@@ -3,19 +3,19 @@
   <view class="title">线索数据</view>
   <view class="cluedata">
 	  <view class="cluedata1">
-		  <view class="cluedata1_1">160</view>
+		  <view class="cluedata1_1">{{statistics.totalCustomerCount || 0}}</view>
 		  <view class="cluedata1_2">
 			毛客
 		  </view>
 	  </view>
 	  <view class="cluedata1">
-		<view class="cluedata1_1">160</view>
+		<view class="cluedata1_1">{{statistics.dealCustomerCount || 0}}</view>
 		<view class="cluedata1_2">
 			成交
 		</view>
 	</view>
 	<view class="cluedata1">
-		<view class="cluedata1_1">160121</view>
+		<view class="cluedata1_1">{{statistics.totalDealAmount || 0}}</view>
 		<view class="cluedata1_2">
 			金额
 		</view>
@@ -42,16 +42,24 @@
     <view class="date-btn {{dateFilterType === 'month' ? 'active' : ''}}" bindtap="onDateFilterChange" data-type="month">本月</view>
   </view>
   <view class="date-pickers">
-    <picker mode="date" value="{{startTime}}" bindchange="onStartTimeChange" class="date-picker-wrap">
+    <picker mode="multiSelector" value="{{startTimeIndex}}" range="{{startTimeArray}}" bindchange="onStartTimeChange" bindcolumnchange="onStartTimeColumnChange" class="date-picker-wrap">
       <view class="picker-item">
-        <van-icon name="calendar-o" class="picker-icon" size="32rpx" color="#999" />
-        <text class="picker-text {{startTime ? '' : 'placeholder'}}">{{startTime || '开始时间'}}</text>
+        <text class="picker-label">开始时间</text>
+        <view class="picker-content">
+          <text class="picker-text {{startTime ? '' : 'placeholder'}}">{{startTime || '请选择'}}</text>
+          <van-icon wx:if="{{startTime}}" name="clear" class="picker-clear" size="32rpx" color="#999" catchtap="onClearStartTime" />
+          <van-icon wx:else name="calendar-o" class="picker-icon" size="32rpx" color="#999" />
+        </view>
       </view>
     </picker>
-    <picker mode="date" value="{{endTime}}" bindchange="onEndTimeChange" class="date-picker-wrap">
+    <picker mode="multiSelector" value="{{endTimeIndex}}" range="{{endTimeArray}}" bindchange="onEndTimeChange" bindcolumnchange="onEndTimeColumnChange" class="date-picker-wrap">
       <view class="picker-item">
-        <van-icon name="calendar-o" class="picker-icon" size="32rpx" color="#999" />
-        <text class="picker-text {{endTime ? '' : 'placeholder'}}">{{endTime || '结束时间'}}</text>
+        <text class="picker-label">结束时间</text>
+        <view class="picker-content">
+          <text class="picker-text {{endTime ? '' : 'placeholder'}}">{{endTime || '请选择'}}</text>
+          <van-icon wx:if="{{endTime}}" name="clear" class="picker-clear" size="32rpx" color="#999" catchtap="onClearEndTime" />
+          <van-icon wx:else name="calendar-o" class="picker-icon" size="32rpx" color="#999" />
+        </view>
       </view>
     </picker>
   </view>
@@ -85,6 +93,11 @@
 		<view class="log">查看</view>
 	</view>
    </view>
+</view>
+
+<!-- Empty State -->
+<view class="empty-state" wx:if="{{!myPageList || myPageList.length === 0}}">
+  <text>暂无数据</text>
 </view>
 </view>
 <view style="height: 150rpx;"></view>

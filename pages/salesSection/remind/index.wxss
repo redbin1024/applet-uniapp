@@ -1,4 +1,4 @@
-/* pages/salesSection/signing/index.wxss */
+/* sub-pages/sales-section-sub/salesSection/signing/index.wxss */
 .main {
 	padding: 0rpx 32rpx;
 	padding-bottom: 200rpx;

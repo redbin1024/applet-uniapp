@@ -1,4 +1,4 @@
-// pages/newGuestCapital/guestCapital/guestCapital.js
+// sub-pages/guest-capital-sub/newGuestCapital/guestCapital/guestCapital.js
 const axios = require('../../../utils/request.js').default;
 const api = require('../../../config/api.js');
 import * as echarts from "../components/ec-canvas/echarts";
@@ -266,14 +266,14 @@ Page({
     },
     inform(){//消息通知
       wx.navigateTo({
-        url: '/pages/newGuestCapital/inform/inform',
+        url: '/sub-pages/guest-capital-sub/newGuestCapital/inform/inform',
       })
     },
     popUpShow(e){//查看客户备注
       const item = e.currentTarget.dataset.item
       const customerId = e.currentTarget.dataset.customerid
       wx.navigateTo({
-        url: '/pages/newGuestCapital/clientDetails/clientDetails?customerId='+customerId,
+        url: '/sub-pages/guest-capital-sub/newGuestCapital/clientDetails/clientDetails?customerId='+customerId,
       })
       // this.setData({
       //   popUpShow:!this.data.popUpShow,
@@ -557,17 +557,17 @@ data.timeCycle=left.data.timeCycle
     },
     mkList(){//毛客列表
        wx.navigateTo({
-         url: '/pages/newGuestCapital/mkList/mkList?newMonth='+this.data.newMonth+'&year='+this.data.year,
+         url: '/sub-pages/guest-capital-sub/newGuestCapital/mkList/mkList?newMonth='+this.data.newMonth+'&year='+this.data.year,
        })
     },
     effective(){//有效
   wx.navigateTo({
-    url: '/pages/newGuestCapital/effective/effective?newMonth='+this.data.newMonth+'&year='+this.data.year,
+    url: '/sub-pages/guest-capital-sub/newGuestCapital/effective/effective?newMonth='+this.data.newMonth+'&year='+this.data.year,
   })
     },
     transaction(){//成交
 wx.navigateTo({
-   url: '/pages/newGuestCapital/transaction/transaction?newMonth='+this.data.newMonth+'&year='+this.data.year,
+   url: '/sub-pages/guest-capital-sub/newGuestCapital/transaction/transaction?newMonth='+this.data.newMonth+'&year='+this.data.year,
 })
     },
   getLastSixMonthsDate() {
@@ -1093,7 +1093,7 @@ wx.navigateTo({
     },
     reachtheStore(){
       wx.navigateTo({
-        url: '/pages/newGuestCapital/ddList/ddList?newMonth='+this.data.newMonth+'&year='+this.data.year,
+        url: '/sub-pages/guest-capital-sub/newGuestCapital/ddList/ddList?newMonth='+this.data.newMonth+'&year='+this.data.year,
       })
     },
     tabDetails(e){

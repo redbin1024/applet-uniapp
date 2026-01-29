@@ -124,7 +124,7 @@ Page({
     switch (id) {
       case 2:
         wx.navigateTo({
-          url: "/pages/salesSection/viewDetail/index",
+          url: "/sub-pages/sales-section-sub/salesSection/viewDetail/index",
         });
     }
   },
@@ -140,7 +140,7 @@ Page({
       });
     }else{
     wx.navigateTo({
-      url: `/pages/salesSection/signing/index?id=${data.id}&person=false&tapId=${this.data.activeTab}&customerId=${data.customerid}`,
+      url: `/sub-pages/sales-section-sub/salesSection/signing/index?id=${data.id}&person=false&tapId=${this.data.activeTab}&customerId=${data.customerid}`,
     });
   }
   },

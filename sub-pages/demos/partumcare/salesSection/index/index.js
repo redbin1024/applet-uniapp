@@ -1,6 +1,7 @@
 // sub-pages/demos/partumcare/salesSection/index/index.js
 const axios = require('../../../../../utils/request.js').default;
 const api = require('../../../../../config/api.js');
+const dateTimePicker = require('./dateTimePicker.js');
 Page({
 
   /**
@@ -30,7 +31,12 @@ Page({
     myPageList: [],
     dateFilterType: 'all',
     startTime: '',
-    endTime: ''
+    endTime: '',
+    startTimeArray: null,
+    startTimeIndex: null,
+    endTimeArray: null,
+    endTimeIndex: null,
+    statistics: {}
   },
 
   /**
@@ -38,7 +44,33 @@ Page({
    */
   onLoad(options) {
     this.initDate();
+    this.initPickers();
     this.getList();
+  },
+
+  getStatistics() {
+    const { startTime, endTime } = this.data;
+    const params = {};
+    if (startTime) params.startTime = startTime;
+    if (endTime) params.endTime = endTime;
+    axios.get(api.CKstatistics, params).then(res => {
+      if (res.data.code === 200) {
+        this.setData({
+          statistics: res.data.data
+        });
+      }
+    });
+  },
+
+  initPickers() {
+    let startObj = dateTimePicker.dateTimePicker(2000, 2050, this.data.startTime || null);
+    let endObj = dateTimePicker.dateTimePicker(2000, 2050, this.data.endTime || null);
+    this.setData({
+      startTimeArray: startObj.dateTimeArray,
+      startTimeIndex: startObj.dateTime,
+      endTimeArray: endObj.dateTimeArray,
+      endTimeIndex: endObj.dateTime
+    });
   },
 
   initDate() {
@@ -57,30 +89,31 @@ Page({
     let startTime = '';
     let endTime = '';
 
-    const formatDate = (date) => {
+    const formatDate = (date, isEnd) => {
       const y = date.getFullYear();
       const m = date.getMonth() + 1;
       const d = date.getDate();
-      return `${y}-${m < 10 ? '0' + m : m}-${d < 10 ? '0' + d : d}`;
+      const timeStr = isEnd ? '23:59:59' : '00:00:00';
+      return `${y}-${m < 10 ? '0' + m : m}-${d < 10 ? '0' + d : d} ${timeStr}`;
     };
 
     if (type === 'today') {
       const today = new Date(year, month, day);
-      startTime = formatDate(today);
-      endTime = formatDate(today);
+      startTime = formatDate(today, false);
+      endTime = formatDate(today, true);
     } else if (type === 'week') {
        const dayOfWeek = now.getDay() || 7;
        const monday = new Date(now);
        monday.setDate(now.getDate() - dayOfWeek + 1);
        const sunday = new Date(monday);
        sunday.setDate(monday.getDate() + 6);
-       startTime = formatDate(monday);
-       endTime = formatDate(sunday);
+       startTime = formatDate(monday, false);
+       endTime = formatDate(sunday, true);
     } else if (type === 'month') {
       const start = new Date(year, month, 1);
       const end = new Date(year, month + 1, 0);
-      startTime = formatDate(start);
-      endTime = formatDate(end);
+      startTime = formatDate(start, false);
+      endTime = formatDate(end, true);
     }
     return { startTime, endTime };
   },
@@ -88,34 +121,109 @@ Page({
   onDateFilterChange(e) {
     const type = e.currentTarget.dataset.type;
     const { startTime, endTime } = this.getDateRange(type);
+    
+    let startObj = dateTimePicker.dateTimePicker(2000, 2050, startTime || null);
+    let endObj = dateTimePicker.dateTimePicker(2000, 2050, endTime || null);
+
     this.setData({
       dateFilterType: type,
       startTime,
       endTime,
       pageNum: 1,
+      myPageList: [],
+      startTimeArray: startObj.dateTimeArray,
+      startTimeIndex: startObj.dateTime,
+      endTimeArray: endObj.dateTimeArray,
+      endTimeIndex: endObj.dateTime
+    });
+    this.getList();
+    this.getStatistics();
+  },
+
+  onClearStartTime() {
+    let startObj = dateTimePicker.dateTimePicker(2000, 2050, null);
+    this.setData({
+      startTime: '',
+      startTimeArray: startObj.dateTimeArray,
+      startTimeIndex: startObj.dateTime,
+      dateFilterType: 'custom',
+      pageNum: 1, 
       myPageList: []
     });
     this.getList();
+    this.getStatistics();
+  },
+
+  onClearEndTime() {
+    let endObj = dateTimePicker.dateTimePicker(2000, 2050, null);
+    this.setData({
+      endTime: '',
+      endTimeArray: endObj.dateTimeArray,
+      endTimeIndex: endObj.dateTime,
+      dateFilterType: 'custom',
+      pageNum: 1, 
+      myPageList: []
+    });
+    this.getList();
+    this.getStatistics();
   },
 
   onStartTimeChange(e) {
+    let { startTimeArray } = this.data;
+    let indices = e.detail.value;
+    let dateStr = `${startTimeArray[0][indices[0]]}-${startTimeArray[1][indices[1]]}-${startTimeArray[2][indices[2]]} ${startTimeArray[3][indices[3]]}:${startTimeArray[4][indices[4]]}:${startTimeArray[5][indices[5]]}`;
+    
     this.setData({
-      startTime: e.detail.value,
+      startTime: dateStr,
+      startTimeIndex: indices,
       dateFilterType: 'custom',
       pageNum: 1, 
       myPageList: []
     });
     this.getList();
+    this.getStatistics();
+  },
+
+  onStartTimeColumnChange(e) {
+    let { startTimeArray, startTimeIndex } = this.data;
+    startTimeIndex[e.detail.column] = e.detail.value;
+    
+    if (e.detail.column === 0 || e.detail.column === 1) {
+       let year = startTimeArray[0][startTimeIndex[0]];
+       let month = startTimeArray[1][startTimeIndex[1]];
+       startTimeArray[2] = dateTimePicker.getMonthDay(year, month);
+       this.setData({ startTimeArray });
+    }
+    this.setData({ startTimeIndex });
   },
 
   onEndTimeChange(e) {
+    let { endTimeArray } = this.data;
+    let indices = e.detail.value;
+    let dateStr = `${endTimeArray[0][indices[0]]}-${endTimeArray[1][indices[1]]}-${endTimeArray[2][indices[2]]} ${endTimeArray[3][indices[3]]}:${endTimeArray[4][indices[4]]}:${endTimeArray[5][indices[5]]}`;
+
     this.setData({
-      endTime: e.detail.value,
+      endTime: dateStr,
+      endTimeIndex: indices,
       dateFilterType: 'custom',
       pageNum: 1, 
       myPageList: []
     });
     this.getList();
+    this.getStatistics();
+  },
+
+  onEndTimeColumnChange(e) {
+    let { endTimeArray, endTimeIndex } = this.data;
+    endTimeIndex[e.detail.column] = e.detail.value;
+    
+    if (e.detail.column === 0 || e.detail.column === 1) {
+       let year = endTimeArray[0][endTimeIndex[0]];
+       let month = endTimeArray[1][endTimeIndex[1]];
+       endTimeArray[2] = dateTimePicker.getMonthDay(year, month);
+       this.setData({ endTimeArray });
+    }
+    this.setData({ endTimeIndex });
   },
 
   /**
@@ -134,6 +242,7 @@ Page({
       myPageList: []
     });
     this.getList();
+    this.getStatistics();
   },
 
   /**
@@ -268,7 +377,7 @@ Page({
                 });
               } else {
                 wx.navigateTo({
-                  url: "/pages/salesSection/viewDetail/index?id=" + data.id,
+                  url: "/sub-pages/sales-section-sub/salesSection/viewDetail/index?id=" + data.id,
                 });
               }
             },

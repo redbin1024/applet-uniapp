@@ -10,5 +10,5 @@
     "van-field": "@vant/weapp/field/index"
   },
   "navigationBarTitleText": "请假记录",
-  "enablePullDownRefresh": true
+  "enablePullDownRefresh": false
 }

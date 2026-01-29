@@ -29,7 +29,8 @@
 			</view>
 		</view>
 	</checkbox-group>
+	<view style="height: 150rpx"></view>
+</view>
 	<view class="addbtn">
 		<view class="add-btn" bindtap="onAdd">提交</view>
 	  </view>
-</view>

@@ -18,19 +18,24 @@
     <view class="filter-tab {{dateFilterType == 'month' ? 'active-tab' : ''}}" bindtap="onDateFilterChange" data-type="month">本月</view>
   </view>
   <view class="date-pickers">
-    <picker mode="date" value="{{startDate}}" bindchange="onStartDateChange" class="picker-wrapper">
-      <view class="picker-content">
-		 <van-icon name="calendar-o" class="picker-icon" size="32rpx" color="#999" />
-        <text class="picker-text">{{startDate ? startDate : '开始时间'}}</text>
-      </view>
-    </picker>
-    <view class="picker-separator"></view>
-    <picker mode="date" value="{{endDate}}" bindchange="onEndDateChange" class="picker-wrapper">
-      <view class="picker-content">
-		 <van-icon name="calendar-o" class="picker-icon" size="32rpx" color="#999" />
-        <text class="picker-text">{{endDate ? endDate : '结束时间'}}</text>
-      </view>
-    </picker>
+    <view class="picker-row">
+      <text class="picker-label">开始时间</text>
+      <picker mode="multiSelector" value="{{dateTime}}" bindchange="changeDateTime" bindcolumnchange="changeDateTimeColumn" range="{{dateTimeArray}}" class="picker-wrapper">
+        <view class="picker-content">
+          <text class="picker-text">{{startDate ? startDate : '请选择'}}</text>
+          <van-icon name="calendar-o" class="picker-icon" size="32rpx" color="#999" />
+        </view>
+      </picker>
+    </view>
+    <view class="picker-row">
+      <text class="picker-label">结束时间</text>
+      <picker mode="multiSelector" value="{{dateTimeEnd}}" bindchange="changeDateTimeEnd" bindcolumnchange="changeDateTimeColumnEnd" range="{{dateTimeArrayEnd}}" class="picker-wrapper">
+        <view class="picker-content">
+          <text class="picker-text">{{endDate ? endDate : '请选择'}}</text>
+          <van-icon name="calendar-o" class="picker-icon" size="32rpx" color="#999" />
+        </view>
+      </picker>
+    </view>
   </view>
 </view>
 		</view>
@@ -60,7 +65,13 @@
 			 <view class="presenter1" catchtap="log" data-id="{{item.id}}">查看</view>
 		 </view>
 	</view>
+
 	 </view>
+
+    <!-- Empty State -->
+    <view class="empty-state" wx:if="{{!myPageList || myPageList.length === 0}}">
+      <text>暂无数据</text>
+    </view>
 		</view>
 	</view>
 </view>

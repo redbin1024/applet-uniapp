@@ -23,7 +23,14 @@ Page({
     // 实际生效的筛选值
     appliedStartTime: '',
     appliedEndTime: '',
-    appliedCategory: ''
+    appliedCategory: '',
+
+    // 时间选择器
+    showDatePicker: false,
+    currentPickerDate: new Date().getTime(),
+    minDate: new Date(2020, 0, 1).getTime(),
+    maxDate: new Date(2030, 11, 31).getTime(),
+    currentDateType: ''
   },
    onShow() {
     this.getList(true);
@@ -32,18 +39,11 @@ Page({
     // this.getList(true);
   },
 
-  onPullDownRefresh() {
-    this.setData({ pageNum: 1, hasMore: true });
-    this.getList(true).then(() => {
-      wx.stopPullDownRefresh();
-    });
-  },
-
   onReachBottom() {
-    if (this.data.hasMore && !this.data.loading) {
-      this.setData({ pageNum: this.data.pageNum + 1 });
-      this.getList();
-    }
+    // if (this.data.hasMore && !this.data.loading) {
+    //   this.setData({ pageNum: this.data.pageNum + 1 });
+    //   this.getList();
+    // }
   },
 
   onSearchChange(e) {
@@ -80,12 +80,55 @@ Page({
       this.setData({ showFilter: false });
   },
 
-  bindFilterStartDateChange(e) {
-      this.setData({ filterStartTime: e.detail.value });
+  onSelectStartDate() {
+      let current = new Date().getTime();
+      if (this.data.filterStartTime) {
+          current = new Date(this.data.filterStartTime.replace(/-/g, '/')).getTime();
+      }
+      this.setData({
+          showDatePicker: true,
+          currentDateType: 'start',
+          currentPickerDate: current
+      });
   },
 
-  bindFilterEndDateChange(e) {
-      this.setData({ filterEndTime: e.detail.value });
+  onSelectEndDate() {
+      let current = new Date().getTime();
+      if (this.data.filterEndTime) {
+          current = new Date(this.data.filterEndTime.replace(/-/g, '/')).getTime();
+      }
+      this.setData({
+          showDatePicker: true,
+          currentDateType: 'end',
+          currentPickerDate: current
+      });
+  },
+
+  onCloseDatePicker() {
+      this.setData({ showDatePicker: false });
+  },
+
+  onConfirmDate(e) {
+      const timestamp = e.detail;
+      const formatted = this.formatDateTime(timestamp);
+      
+      if (this.data.currentDateType === 'start') {
+          this.setData({ filterStartTime: formatted });
+      } else {
+          this.setData({ filterEndTime: formatted });
+      }
+      this.onCloseDatePicker();
+  },
+
+  formatDateTime(timestamp) {
+      const date = new Date(timestamp);
+      const year = date.getFullYear();
+      const month = (date.getMonth() + 1).toString().padStart(2, '0');
+      const day = date.getDate().toString().padStart(2, '0');
+      const hour = date.getHours().toString().padStart(2, '0');
+      const minute = date.getMinutes().toString().padStart(2, '0');
+      const second = '00'; 
+      return `${year}-${month}-${day} ${hour}:${minute}:${second}`;
   },
 
   onSelectCategory(e) {
@@ -134,8 +177,8 @@ Page({
 
     const { activeTab, keyword, pageNum, pageSize, appliedStartTime, appliedEndTime, appliedCategory } = this.data;
     const params = {
-      pageNum,
-      pageSize
+      // pageNum,
+      // pageSize
     };
     
     // 搜索关键词 -> therapistName
@@ -145,10 +188,10 @@ Page({
 
     // 筛选条件
     if (appliedStartTime) {
-        params.startTime = appliedStartTime;
+        params.startTimeBegin = appliedStartTime;
     }
     if (appliedEndTime) {
-        params.endTime = appliedEndTime;
+        params.startTimeEnd = appliedEndTime;
     }
     if (appliedCategory) {
         params.leaveCategory = appliedCategory;
@@ -159,10 +202,10 @@ Page({
       params.status = activeTab; // 假设后端参数名为 status
     }
 
-   axios.get(api.CKleavePage, params).then(res => {
+   axios.get(api.CKleaveMyList, params).then(res => {
     console.log(res.data.code);
       if (res.data.code === 200) {
-        const records = res.data.rows || [];
+        const records = res.data.data || [];
         const total = res.data.total || 0;
         
         // 处理数据，适配UI显示

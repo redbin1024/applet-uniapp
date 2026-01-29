@@ -1,0 +1,184 @@
+<!-- <navigation background="{{ '#fff' }}" title="签约管理" isSowArrow="{{ true }}"></navigation> -->
+<view class="main">
+    <form bindsubmit="formSubmit">
+        <!-- <icon class="icon-box-img" type="success" size="93"></icon> -->
+        <view class="form_group">
+            <view class="form_con">
+                <span class="icon">*</span>
+                <view class="form_label">联系方式</view>
+            </view>
+            <view class="form_input">
+                <input type="number" name="tel" placeholder="请输入手机号"  value="{{ detail.tel }}" />
+            </view>
+        </view>
+        <view class="spice"> </view>
+        <view class="form_group">
+            <view class="form_con">
+                <span class="icon">*</span>
+                <view class="form_label">选择套餐</view>
+            </view>
+            <view class="form_input">
+                <picker bindchange="bindPickerChange" range="{{ pageList }}" range-key="{{ 'packageName' }}"
+                    mode="selector">
+                    <view class="picker">
+                        {{ pageList[detail.mealId].packageName || "选择套餐" }}
+                        <image class="right-icon"
+                            src="http://cdn.xiaodingdang1.com/2024/09/04/3969c8df6655434ca8abbd5d5ebcdac1.png" />
+                    </view>
+                </picker>
+            </view>
+
+        </view>
+        <view class="spice"> </view>
+        <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">套餐价格</view>
+            </view>
+            <view class="form_input">
+                <input name="price" placeholder="请输入" disabled value="{{pageList[detail.mealId].packagePrice}}" />
+            </view>
+        </view>
+        <view class="spice"> </view>
+        <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">实收</view>
+            </view>
+            <view class="form_input" style="width: 70%; justify-content: flex-end">
+                <view class="group" wx:if="{{ priceShow }}">
+                    <view class="group_list" wx:for="{{ priceList }}" wx:key="index" bindtap="onClick"
+                        data-id="{{ index }}">
+                        <i class="{{ actualPaymentType == item.id ? 'active' : '' }}"></i><span>{{ item.title }}</span>
+                    </view>
+                </view>
+
+                <input name="paymentAmount" bindinput="inputPrice" value="{{ detail.paymentAmount }}"
+                    style="width: 120rpx" placeholder="请输入" />
+            </view>
+        </view>
+        <view class="spice"> </view>
+        <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">未收</view>
+            </view>
+            <view class="form_input">
+                <input type="number" name="unpaidAmount" placeholder="请输入"  value="{{ detail.unpaidAmount }}" />
+            </view>
+        </view>
+        <view class="spice"> </view>
+        <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">其他费用</view>
+            </view>
+            <view class="form_input">
+                <input name="otherAmount" placeholder="请输入" bindinput="inputPrice1"  value="{{detail.otherAmount }}" />
+            </view>
+        </view>
+        <view class="spice"> </view>
+        <view class="form_group">
+            <view class="form_con">
+                <span class="icon">*</span>
+                <view class="form_label">签约房号</view>
+            </view>
+            <view class="form_input">
+                <picker bindchange="bindSuiteChange" mode="selector" value="{{ detail.suiteIndex }}"
+                    range-key="{{ 'roomNumber' }}" mode="selector" range="{{ suitesList }}">
+                    <view class="picker">
+                        {{ suitesList[detail.suiteIndex].roomNumber || "请选择" }}
+                        <image class="right-icon"
+                            src="http://cdn.xiaodingdang1.com/2024/09/04/3969c8df6655434ca8abbd5d5ebcdac1.png" />
+                    </view>
+                </picker>
+            </view>
+        </view>
+        <view class="spice"> </view>
+        <view class="form_group">
+            <view class="form_con">
+                <span class="icon">*</span>
+                <view class="form_label">服务开始时间</view>
+            </view>
+            <view class="form_input">
+                <picker mode="date" bindchange="bindStartChange" value="{{ detail.serviceStartDate }}"
+                    name="serviceStartDate">
+                    <view class="picker">
+                        {{ detail.serviceStartDate || "选择时间" }}
+                        <image class="right-icon"
+                            src="http://cdn.xiaodingdang1.com/2024/09/04/3969c8df6655434ca8abbd5d5ebcdac1.png" />
+                    </view>
+                </picker>
+            </view>
+        </view>
+        <view class="spice"> </view>
+        <view class="form_group">
+            <view class="form_con">
+                <span class="icon">*</span>
+                <view class="form_label">服务结束时间</view>
+            </view>
+            <view class="form_input" style="width: 60%">
+                <view class="input_label">
+                    共
+                    <input name="contractDays" bindinput="bindDays" value="{{ detail.contractDays }}" placeholder="请输入" />
+                    天
+                </view>
+                <picker mode="date" bindchange="bindEndChange" value="{{ detail.serviceEndDate }}"
+                    name="serviceEndDate">
+                    <view class="picker" style="text-align: right">
+                        {{ detail.serviceEndDate || "选择时间" }}
+                        <image class="right-icon"
+                            src="http://cdn.xiaodingdang1.com/2024/09/04/3969c8df6655434ca8abbd5d5ebcdac1.png" />
+                    </view>
+                </picker>
+            </view>
+        </view>
+     
+        <view class="spice" style="margin-top: 24rpx;"> </view>
+        <view class="form_group">
+            <view class="form_con">
+                <span class="icon">*</span>
+                <view class="form_label">签约时间</view>
+            </view>
+            <view class="form_input">
+                <picker mode="date" bindchange="bindDateChange" name="contractSignDate"
+                    value="{{ detail.contractSignDate }}">
+                    <view class="picker">
+                        {{ detail.contractSignDate || "选择" }}
+                        <image class="right-icon"
+                            src="http://cdn.xiaodingdang1.com/2024/09/04/3969c8df6655434ca8abbd5d5ebcdac1.png" />
+                    </view>
+                </picker>
+            </view>
+        </view>
+        <view class="spice"> </view>
+        <view class="form_group" style="flex-wrap: wrap">
+            <view class="form_con" style="padding: 26rpx 0">
+                <view class="form_label">签约备注</view>
+            </view>
+            <view class="form_input text_input">
+                <textarea maxlength="150" name="contractNotes" value="{{ detail.contractNotes }}" style="height: 200rpx"
+                    placeholder="请填写..." />
+            </view>
+        </view>
+     
+        <view class="spice" style="margin-top: 24rpx;"> </view>
+        <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">宝妈生日</view>
+            </view>
+            <view class="form_input">
+                <picker mode="date" bindchange="bindMonChange" name="momBirthday"
+                    value="{{ detail.momBirthday }}">
+                    <view class="picker">
+                        {{ detail.momBirthday || "选择" }}
+                        <image class="right-icon"
+                            src="http://cdn.xiaodingdang1.com/2024/09/04/3969c8df6655434ca8abbd5d5ebcdac1.png" />
+                    </view>
+                </picker>
+            </view>
+        </view>
+        <!-- <view class="spice"> </view> -->
+        <view class="btn-area">
+            <button class="btn_class" formType="submit">
+                确认签约
+            </button>
+        </view>
+    </form>
+</view>

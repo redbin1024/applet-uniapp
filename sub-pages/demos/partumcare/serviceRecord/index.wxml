@@ -21,19 +21,24 @@
         
         <!-- 日期范围选择 -->
         <view class="date-range-row">
-          <picker class="date-picker" mode="date" value="{{startDate}}" bindchange="onStartDateChange">
+          <picker class="date-picker" mode="multiSelector" value="{{startTimeIndex}}" range="{{startTimeArray}}" bindchange="onStartTimeChange" bindcolumnchange="onStartTimeColumnChange">
             <view class="picker-inner">
-              <van-icon name="calendar-o" color="#999" size="16px" class="calendar-icon" />
-              <text class="{{startDate ? 'date-text' : 'placeholder-text'}}">{{startDate || '开始时间'}}</text>
-              <van-icon wx:if="{{startDate}}" name="clear" color="#ccc" size="16px" catchtap="clearStartDate" class="clear-icon" />
+              <text class="picker-label">开始时间</text>
+              <view class="picker-content">
+                <text class="{{startDate ? 'date-text' : 'placeholder-text'}}">{{startDate || '请选择'}}</text>
+                <van-icon wx:if="{{startDate}}" name="clear" color="#ccc" size="16px" catchtap="clearStartDate" class="clear-icon" />
+                <van-icon wx:else name="calendar-o" color="#999" size="16px" class="calendar-icon" />
+              </view>
             </view>
           </picker>
-          <view class="date-separator"></view>
-          <picker class="date-picker" mode="date" value="{{endDate}}" bindchange="onEndDateChange">
+          <picker class="date-picker" mode="multiSelector" value="{{endTimeIndex}}" range="{{endTimeArray}}" bindchange="onEndTimeChange" bindcolumnchange="onEndTimeColumnChange">
             <view class="picker-inner">
-              <van-icon name="calendar-o" color="#999" size="16px" class="calendar-icon" />
-              <text class="{{endDate ? 'date-text' : 'placeholder-text'}}">{{endDate || '结束时间'}}</text>
-              <van-icon wx:if="{{endDate}}" name="clear" color="#ccc" size="16px" catchtap="clearEndDate" class="clear-icon" />
+              <text class="picker-label">结束时间</text>
+              <view class="picker-content">
+                <text class="{{endDate ? 'date-text' : 'placeholder-text'}}">{{endDate || '请选择'}}</text>
+                <van-icon wx:if="{{endDate}}" name="clear" color="#ccc" size="16px" catchtap="clearEndDate" class="clear-icon" />
+                <van-icon wx:else name="calendar-o" color="#999" size="16px" class="calendar-icon" />
+              </view>
             </view>
           </picker>
         </view>
@@ -71,12 +76,25 @@
           custom-class="sign-btn" 
           bind:click="viewSignature" 
           data-url="{{item.signature}}"
+          wx:if="{{item.signature!=null&&item.signature!=''}}"
         >客户签名</van-button>
+        <van-button 
+          type="primary" 
+          size="small" 
+          custom-class="sign-btn" 
+          wx:else
+        >客户未签名</van-button>
       </view>
+    </view>
+    
+    <!-- Empty State -->
+    <view class="empty-state" wx:if="{{!recordList || recordList.length === 0}}">
+      <text>暂无服务记录</text>
     </view>
     
     <!-- Spacing for footer -->
     <view class="footer-spacer"></view>
+    <view style="height: 100rpx;"></view>
   </view>
 
   <view class="footer-bar">

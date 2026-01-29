@@ -1,5 +1,6 @@
 const axios = require('../../../../utils/request.js').default;
 const api = require('../../../../config/api.js');
+const dateTimePicker = require('./dateTimePicker.js');
 
 Page({
   data: {
@@ -11,12 +12,28 @@ Page({
     totalCost: '0.00',
     showSignature: false,
     currentSignature: '',
-    totalLaborCost: '0.00'
+    totalLaborCost: '0.00',
+    startTimeArray: null,
+    startTimeIndex: null,
+    endTimeArray: null,
+    endTimeIndex: null
   },
 
   onLoad(options) {
     // 设置默认参数
+    this.initPickers();
     this.fetchRecordList();
+  },
+
+  initPickers() {
+    let startObj = dateTimePicker.dateTimePicker(2000, 2050, this.data.startDate || null);
+    let endObj = dateTimePicker.dateTimePicker(2000, 2050, this.data.endDate || null);
+    this.setData({
+      startTimeArray: startObj.dateTimeArray,
+      startTimeIndex: startObj.dateTime,
+      endTimeArray: endObj.dateTimeArray,
+      endTimeIndex: endObj.dateTime
+    });
   },
 
   fetchRecordList() {
@@ -72,8 +89,8 @@ Page({
     let endDate = '';
     
     if (type === 'today') {
-      startDate = this.formatDate(now);
-      endDate = startDate;
+      startDate = this.formatDate(now, false);
+      endDate = this.formatDate(now, true);
     } else if (type === 'week') {
       const day = now.getDay() || 7; // Sunday is 0, treat as 7
       const monday = new Date(now);
@@ -82,14 +99,14 @@ Page({
       const sunday = new Date(now);
       sunday.setDate(now.getDate() + (7 - day));
       
-      startDate = this.formatDate(monday);
-      endDate = this.formatDate(sunday);
+      startDate = this.formatDate(monday, false);
+      endDate = this.formatDate(sunday, true);
     } else if (type === 'month') {
       const firstDay = new Date(now.getFullYear(), now.getMonth(), 1);
       const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0);
       
-      startDate = this.formatDate(firstDay);
-      endDate = this.formatDate(lastDay);
+      startDate = this.formatDate(firstDay, false);
+      endDate = this.formatDate(lastDay, true);
     } else if (type === 'all') {
       startDate = '';
       endDate = '';
@@ -99,39 +116,85 @@ Page({
       startDate,
       endDate
     }, () => {
+      this.initPickers();
       this.fetchRecordList();
     });
   },
 
-  formatDate(date) {
+  formatDate(date, isEnd) {
     const y = date.getFullYear();
     const m = String(date.getMonth() + 1).padStart(2, '0');
     const d = String(date.getDate()).padStart(2, '0');
-    return `${y}-${m}-${d}`;
+    const timeStr = isEnd ? '23:59:59' : '00:00:00';
+    return `${y}-${m}-${d} ${timeStr}`;
   },
 
   clearStartDate(e) {
     this.setData({ startDate: '', filterType: '' }, () => {
+      this.initPickers();
       this.fetchRecordList();
     });
   },
 
   clearEndDate(e) {
     this.setData({ endDate: '', filterType: '' }, () => {
+      this.initPickers();
       this.fetchRecordList();
     });
   },
 
-  onStartDateChange(e) {
-    this.setData({ startDate: e.detail.value, filterType: '' }, () => {
+  onStartTimeChange(e) {
+    let { startTimeArray } = this.data;
+    let indices = e.detail.value;
+    let dateStr = `${startTimeArray[0][indices[0]]}-${startTimeArray[1][indices[1]]}-${startTimeArray[2][indices[2]]} ${startTimeArray[3][indices[3]]}:${startTimeArray[4][indices[4]]}:${startTimeArray[5][indices[5]]}`;
+    
+    this.setData({
+      startDate: dateStr,
+      startTimeIndex: indices,
+      filterType: ''
+    }, () => {
       this.fetchRecordList();
     });
   },
 
-  onEndDateChange(e) {
-    this.setData({ endDate: e.detail.value, filterType: '' }, () => {
+  onStartTimeColumnChange(e) {
+    let { startTimeArray, startTimeIndex } = this.data;
+    startTimeIndex[e.detail.column] = e.detail.value;
+    
+    if (e.detail.column === 0 || e.detail.column === 1) {
+       let year = startTimeArray[0][startTimeIndex[0]];
+       let month = startTimeArray[1][startTimeIndex[1]];
+       startTimeArray[2] = dateTimePicker.getMonthDay(year, month);
+       this.setData({ startTimeArray });
+    }
+    this.setData({ startTimeIndex });
+  },
+
+  onEndTimeChange(e) {
+    let { endTimeArray } = this.data;
+    let indices = e.detail.value;
+    let dateStr = `${endTimeArray[0][indices[0]]}-${endTimeArray[1][indices[1]]}-${endTimeArray[2][indices[2]]} ${endTimeArray[3][indices[3]]}:${endTimeArray[4][indices[4]]}:${endTimeArray[5][indices[5]]}`;
+
+    this.setData({
+      endDate: dateStr,
+      endTimeIndex: indices,
+      filterType: ''
+    }, () => {
       this.fetchRecordList();
     });
+  },
+
+  onEndTimeColumnChange(e) {
+    let { endTimeArray, endTimeIndex } = this.data;
+    endTimeIndex[e.detail.column] = e.detail.value;
+    
+    if (e.detail.column === 0 || e.detail.column === 1) {
+       let year = endTimeArray[0][endTimeIndex[0]];
+       let month = endTimeArray[1][endTimeIndex[1]];
+       endTimeArray[2] = dateTimePicker.getMonthDay(year, month);
+       this.setData({ endTimeArray });
+    }
+    this.setData({ endTimeIndex });
   },
 
   viewSignature(e) {

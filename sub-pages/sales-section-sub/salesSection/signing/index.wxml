@@ -1,0 +1,178 @@
+<!-- <navigation background="{{'#fff'}}" title='签约详情' isSowArrow="{{true}}"></navigation> -->
+<view class="main" >
+  <form bindsubmit="formSubmit">
+    <view class="form_group">
+      <view class="form_con">
+
+        <view class="form_label">姓名</view>
+      </view>
+      <view class="form_input">
+        <input class="weui-input" name="name" disabled value="{{detail.customerName}}" placeholder="" />
+      </view>
+    </view>
+    <view class="fgx">
+    </view>
+    <view class="form_group" wx:if="{{detail.tel}}">
+      <view class="form_con">
+
+        <view class="form_label">联系方式</view>
+      </view>
+      <view class="form_input">
+        <input class="weui-input" name="tel" disabled value="{{detail.tel}}" placeholder="" />
+      </view>
+    </view>
+    <view class="fgx" wx:if="{{detail.tel}}">
+    </view>
+    <view class="form_group" wx:if="{{detail.wechat}}">
+      <view class="form_con">
+
+        <view class="form_label">微信号</view>
+      </view>
+      <view class="form_input">
+        <input class="weui-input" name="tel" disabled value="{{detail.wechat}}" placeholder="" />
+      </view>
+    </view>
+    <view class="fgx" wx:if="{{detail.wechat}}">
+    </view>
+    <view class="form_group">
+      <view class="form_con">
+
+        <view class="form_label">已购套餐</view>
+      </view>
+      <view class="form_input">
+        <input class="weui-input" name="source" disabled value="{{detail.packageName}}" placeholder="" />
+      </view>
+    </view>
+    <view class="fgx">
+    </view>
+    <view class="form_group">
+      <view class="form_con">
+        <view class="form_label">套餐价格</view>
+      </view>
+      <view class="form_input">
+        <input class="weui-input" name="dueDate" disabled value="{{detail.mealPrice}}" placeholder="" />
+      </view>
+    </view>
+    <view class="fgx">
+    </view>
+    <view class="form_group">
+      <view class="form_con">
+        <view class="form_label">收款方式</view>
+      </view>
+      <view class="form_input">
+        <input class="weui-input" name="isValid" disabled value="{{detail.actualPaymentType==1?'交合同金':'交定金'}}"
+          placeholder="" />
+      </view>
+    </view>
+    <view class="fgx">
+    </view>
+
+    <view class="form_group">
+      <view class="form_con">
+        <view class="form_label">实收</view>
+      </view>
+
+      <view class="form_input">
+        <input class="weui-input" name="isArrivedAtStore" disabled value="{{detail.paymentAmount}}" placeholder="请输入" />
+      </view>
+    </view>
+    <view class="fgx">
+    </view>
+    <view class="form_group">
+      <view class="form_con">
+        <view class="form_label">入住房号</view>
+      </view>
+      <view class="form_input">
+        <input class="weui-input" name="roomNumber" disabled value="{{detail.roomNumber}}" placeholder="" />
+      </view>
+    </view>
+    <view class="fgx">
+    </view>
+    <view class="form_group">
+      <view class="form_con">
+        <view class="form_label">服务开始时间</view>
+      </view>
+      <view class="form_input">
+        <input class="weui-input" name="serviceStartDate" disabled value="{{detail.serviceStartDate}}" placeholder="" />
+      </view>
+    </view>
+    <view class="fgx">
+    </view>
+    <view class="form_group">
+      <view class="form_con">
+        <view class="form_label">服务结束时间</view>
+      </view>
+      <view class="form_input">
+        <input class="weui-input" name="serviceEndDate" disabled value="{{detail.serviceEndDate}}" placeholder="" />
+      </view>
+    </view>
+    <view class="fgx">
+    </view>
+    <view class="form_group">
+      <view class="form_con">
+        <view class="form_label">签约时间</view>
+      </view>
+      <view class="form_input">
+        <input class="weui-input" name="contractSignDate" disabled value="{{detail.contractSignDate}}" placeholder="" />
+      </view>
+    </view>
+    <view class="fgx">
+    </view>
+    <view class="form_group">
+      <view class="form_con">
+        <view class="form_label">宝妈生日</view>
+      </view>
+      <view class="form_input">
+        <input class="weui-input" name="momBirthday" disabled value="{{detail.momBirthday}}" placeholder="" />
+      </view>
+    </view>
+    <view class="fgx">
+    </view>
+    <view class="form_group">
+      <view class="form_con">
+        <view class="form_label">宝妈身份证</view>
+      </view>
+      <view class="form_input">
+        <input class="weui-input" name="momBirthday" disabled value="{{detail.idCard}}" placeholder="" />
+      </view>
+    </view>
+    <view class="fgx">
+    </view>
+    <view class="form_group">
+      <view class="form_con">
+        <view class="form_label">备注</view>
+      </view>
+      <view class="form_input">
+        <input class="weui-input" name="contractNotes" disabled value="{{detail.contractNotes}}" placeholder="" />
+      </view>
+    </view>
+    <view class="btn-area" wx:if="{{ tapId !==3}}">
+      <button class="btn_class" formType="submit">
+        {{ !tapId ? "确认签约" : tapId == 0? "收取合同金" : "确认到店" }}
+      </button>
+    </view>
+  </form>
+  <view class="pop_model" wx:if="{{ visibility }}">
+    <view class="pop_main">
+      <view class="pop_title">
+        {{ tapId == 0? "收取合同金" : "确认到店" }}
+      </view>
+      <view class="pop_content" style="margin: {{ tapId == 0? '12px 0 0  0rpx ' : '36rpx 0 0 48rpx' }};">
+        {{ tapId == 0? "请输入合同金金额" : "确认客户已到店吗？" }}
+      </view>
+      <view class="input_close" wx:if="{{ tapId == 0 }}">
+        <input wx:if="{{ tapId == 0}}" value="{{ amount }}" placeholder="请输入合同金金额" class="input_pop"
+          bindinput="bindinput" />
+        <view class="imgTap" bindtap="onCloseInput">
+          <image src="http://cdn.xiaodingdang1.com/2024/09/10/3469cfd0a0e3491c88d7d41f10e6ee59.png"></image>
+        </view>
+
+      </view>
+
+      <view class="pop_footer">
+        <view class="fooyer_submit pop_btn" bindtap="onPopSubmit">确认 </view>
+        <view class="fooyer_cancel pop_btn" bindtap="onPopCancel"> 取消 </view>
+      </view>
+    </view>
+  </view>
+</view>

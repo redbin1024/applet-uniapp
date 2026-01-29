@@ -51,5 +51,10 @@
         <van-button type="info" size="small" custom-class="action-btn" bind:click="onFinishService" data-id="{{item.id}}">服务完成</van-button>
       </view>
     </view>
+    
+    <!-- Empty State -->
+    <view class="empty-state" wx:if="{{!serviceList || serviceList.length === 0}}">
+      <text>今日暂无预约</text>
+    </view>
   </view>
 </view>

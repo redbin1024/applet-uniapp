@@ -1,4 +1,4 @@
-// pages/newGuestCapital/index/index.js
+// sub-pages/guest-capital-sub/newGuestCapital/index/index.js
 const axios = require('../../utils/request.js').default;
 const api = require('../../config/api.js');
 Page({

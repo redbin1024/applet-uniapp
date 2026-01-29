@@ -13,7 +13,7 @@
 		<input type="text" placeholder="请输入" class="inp" model:value="{{laborCost}}"/>
 	</view>
 	</view>
-	<view class="addbtn">
+</view>
+<view class="addbtn">
 		<view class="add-btn" bindtap="onAdd">提交</view>
 	  </view>
-</view>

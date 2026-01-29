@@ -1,0 +1,224 @@
+<!-- <navigation background="{{'#fff'}}" title='签约详情' isSowArrow="{{true}}"></navigation> -->
+<view class="main" >
+    <form bindsubmit="formSubmit">
+        <view class="form_group">
+            <view class="form_con">
+                
+                <view class="form_label">姓名</view>
+            </view>
+            <view class="form_input">
+                <input class="weui-input" name="name" value="{{deatil.name}}" placeholder="请输入姓名" />
+            </view>
+        </view>
+        <view class="form_group" >
+            <view class="form_con">
+                
+                <view class="form_label">联系方式</view>
+            </view>
+            <view class="form_input">
+                <input class="weui-input" name="tel" value="{{deatil.tel}}" placeholder="请输入手机号或微信号" />
+            </view>
+        </view>
+        <view class="form_group" wx:if="{{deatil.wechat}}">
+            <view class="form_con">
+                
+                <view class="form_label">微信号</view>
+            </view>
+            <view class="form_input">
+                <input class="weui-input" name="wechat" value="{{deatil.wechat}}" placeholder="请输入手机号或微信号" />
+            </view>
+        </view>
+        <view class="form_group">
+            <view class="form_con">
+                
+                <view class="form_label">线索来源</view>
+            </view>
+            <view class="form_input">
+                <!-- <input class="weui-input" name="source" value="{{deatil.source}}" placeholder="请输入线索来源" /> -->
+                <picker bindchange="bindPickerSourceChange" mode:value="{{sourceIndex}}" value="{{deatil.source}}" range="{{sourceList}}" range-key="channelName">
+                    <view class="picker">
+                        {{deatil.source|| '请选择线索来源'}}
+                        <image class="right-icon"
+                            src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
+                    </view>
+                </picker>
+            </view>
+        </view>
+        <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">预产期</view>
+            </view>
+            <view class="form_input">
+                <picker mode="date" name="dueDate" bindchange="bindPickerDateChange" value="{{deatil.dueDate}}">
+                    <view class="picker">
+                        {{deatil.dueDate || '请选择预产期：'}}
+                        <image class="right-icon"
+                            src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
+                    </view>
+
+                </picker>
+
+            </view>
+        </view>
+        <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">是否为有效客户</view>
+            </view>
+            <view class="form_input">
+                <picker bindchange="bindPickerCustomChange" name="isValid" value="{{customIndex}}" range="{{custom}}">
+                    <view class="picker">
+                        {{custom[customIndex] || '请选择：'}}
+                        <image class="right-icon"
+                            src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
+                    </view>
+                </picker>
+            </view>
+        </view>
+        <view class="form_group" wx:if="{{customIndex!=1}}">
+            <view class="form_con">
+                <view class="form_label">意向度</view>
+            </view>
+            <view class="form_input">
+                <picker bindchange="bindPickerIntentLeve"  
+                mode="selector" mode:value="{{intentLeveIndex}}"   range="{{intentionList}}">
+                    <view class="picker">
+                        {{intentLeve || '请选择'}}
+                        <image class="right-icon"
+                            src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
+                    </view>
+                </picker>
+            </view>
+        </view>
+        <view class="form_group">
+            <view class="record_content">
+                <view class="form_con">
+                    <view class="form_label" style="color: #AAAAAA;">跟进记录</view>
+                </view>
+                <view class="record_list">
+                    <view wx:for="{{deatil.followUpLogs}}" wx:key="index">
+                        <view class="header">
+                            <view class="date">
+                                {{item.followUpDate}}
+                            </view>
+                            <span class="tips"> {{item.customerTagName}}</span>
+                        </view>
+                        <view class="text">
+                            {{item.notes}}
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="unfold" bindtap="onClickEx" wx:if="{{followList.length>1}}">
+            <view class="unfold1">
+                {{isExpant?'展开':'收回'}}
+            </view>
+            <image src="http://cdn.xiaodingdang1.com/2024/09/04/57905075dca143319f6b2e6dbf3f7b70.png" mode=""
+                style="width: 22rpx;height: 14rpx;" />
+        </view>
+
+
+        <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">是否到店</view>
+            </view>
+            <view class="form_input">
+                <picker bindchange="bindPickerArriveChange" name="isToStore" value="{{isArrivedIndex}}" range="{{isArrivedList}}">
+                    <view class="picker">
+                        {{isArrivedList[isArrivedIndex] || '请选择：'}}
+                        <image class="right-icon"
+                            src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
+                    </view>
+                </picker>
+            </view>
+        </view>
+        <view class="form_group" wx:if="{{isArrivedList[isArrivedIndex]=='是'}}">
+            <view class="form_con">
+                <view class="form_label">到店次数</view>
+            </view>
+            <view class="form_input">
+                <picker bindchange="bindPickerArriveChange1"  
+                mode="selector" mode:value="{{isArrivedIndex1}}"  range-key="name"  range="{{numberList}}">
+                    <view class="picker">
+                        {{arrivedAtStoreNumber || '请选择'}}
+                        <image class="right-icon"
+                            src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
+                    </view>
+                </picker>
+            </view>
+        </view>
+        <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">年龄</view>
+            </view>
+            <view class="form_input">
+                <input class="weui-input" name="age" value="{{deatil.age}}" placeholder="请输入年龄" />
+            </view>
+        </view>
+        <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">宝妈生日</view>
+            </view>
+            <view class="form_input">
+                <picker mode="date" name="birthday" bindchange="bindPickerMonChange" value="{{deatil.birthday}}">
+                    <view class="picker">
+                        {{deatil.birthday || '请选择宝妈生日：'}}
+                        <image class="right-icon"
+                            src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
+                    </view>
+
+                </picker>
+
+            </view>
+        </view>
+        <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">宝妈身份证</view>
+            </view>
+            <view class="form_input">
+                <input class="weui-input" name="idCard" value="{{deatil.idCard}}" placeholder="请输入宝妈身份证" />
+            </view>
+        </view>
+        <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">地址</view>
+            </view>
+            <view class="form_input">
+                <input class="weui-input" name="address" value="{{deatil.address}}" placeholder="请输入地址" />
+            </view>
+        </view>
+        <!-- <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">意向房型</view>
+            </view>
+            <view class="form_input">
+                <input class="weui-input" name="date" placeholder="请输入意向房型" />
+            </view> -->
+        <!-- </view> -->
+        <!-- <view class="form_group">
+            <view class="form_con">
+                <view class="form_label">意向套餐</view>
+            </view>
+            <view class="form_input">
+                <input class="weui-input" name="date" placeholder="请输入意向套餐" />
+            </view>
+        </view> -->
+        <view class="form_group" style="color:rgb(170,170,170);">
+            <view class="form_con">
+                <view class="form_label" style="color:rgb(170,170,170);">创建时间</view>
+            </view>
+            <view class="form_input">
+                {{deatil.createTime || ''}}
+            </view>
+        </view>
+        <view>
+            <view class="form_con">
+                <view class="form_label" style="margin-top: 20rpx;">备注</view>
+            </view>
+            <textarea name="notes" value="{{deatil.notes}}" placeholder="请输入备注" class="notes"/>
+        </view>
+        <view class="btn-area">
+            <button class="btn_class" formType="submit">确定</button>
+        </view>
+    </form>
+</view>

@@ -1,5 +1,6 @@
 .main{
 	background: #F8F9F9;
+  min-height: 100vh;
 }
 .navBar {
   display: flex;
@@ -304,9 +305,23 @@
 }
 
 .date-pickers {
+  display: block;
+}
+
+.picker-row {
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
+  background: #F8F9FB;
+  border-radius: 12rpx;
+  padding: 0 24rpx;
+  height: 88rpx;
+  margin-bottom: 20rpx;
+}
+
+.picker-label {
+  font-size: 28rpx;
+  color: #333;
 }
 
 .picker-wrapper {
@@ -316,20 +331,26 @@
 .picker-content {
   display: flex;
   align-items: center;
-  height: 70rpx;
-  background: #F8F9FB;
-  border-radius: 8rpx;
-  padding-left: 20rpx;
+  justify-content: flex-end;
+  height: 100%;
 }
 
 .picker-text {
   font-size: 28rpx;
-  color: #333;
+  color: #666;
+  margin-right: 12rpx;
 }
 
-.picker-separator {
-  width: 20rpx;
-  height: 2rpx;
-  background: #D8D8D8;
-  margin: 0 20rpx;
+/* Empty State Styles */
+.empty-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 120rpx;
+  padding-bottom: 60rpx;
+}
+
+.empty-state text {
+  font-size: 32rpx;
+  color: #999;
 }

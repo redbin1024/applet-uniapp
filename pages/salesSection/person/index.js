@@ -76,11 +76,11 @@ Page({
     console.log(id);
     if (id == 0) {
       wx.navigateTo({
-        url: "/pages/salesSection/mySigning/index",
+        url: "/sub-pages/sales-section-sub/salesSection/mySigning/index",
       });
     } else {
       wx.navigateTo({
-        url: "/pages/salesSection/message/index",
+        url: "/sub-pages/sales-section-sub/salesSection/message/index",
       });
     }
   },
@@ -89,7 +89,7 @@ Page({
     if (id == 0) { 
      
       wx.redirectTo({
-        url: "/pages/salesSection/inlet/index",
+        url: "/sub-pages/sales-section-sub/salesSection/inlet/index",
       });
     }
   },

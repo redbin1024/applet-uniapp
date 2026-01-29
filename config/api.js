@@ -416,6 +416,10 @@ module.exports = {
               CKmyservicelist: baseUrl + "mp/postpartum-appointment/therapist/my_service_list", //产康师服务记录
               CKleaveCreate: baseUrl + "mp/postpartum-therapist-leave/create", //登记请假
               CKleavePage: baseUrl + "mp/postpartum-therapist-leave/page", //分页查询请假列表
+              CKservicePage: baseUrl + "mp/postpartum-appointment/page", //分页查询服务记录列表(管理员)
+               CKleaveMyList: baseUrl + "mp/postpartum-therapist-leave/my_list", //我的请假记录（支持时间范围筛选）
+               CKleaveMyServiceList: baseUrl + "mp/postpartum-appointment/my_list", //我的预约列表
+                CKstatistics: baseUrl + "mp/postpartum-customer/statistics", //查询客资统计数据
 };
 
 

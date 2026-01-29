@@ -1,4 +1,4 @@
-// pages/newGuestCapital/index/index.js
+// sub-pages/guest-capital-sub/newGuestCapital/index/index.js
 const axios = require('../../../utils/request.js').default;
 const api = require('../../../config/api.js');
 Page({
@@ -90,7 +90,7 @@ Page({
   },
   channelAnalysis(){//房态管理
     // wx.navigateTo({
-    //   url: '/pages/newGuestCapital/room/room',
+    //   url: '/sub-pages/guest-capital-sub/newGuestCapital/room/room',
     // })
     wx.navigateTo({
       url: '/pages/newLogin/employeeManagement/employeeManagement',

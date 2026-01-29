@@ -287,7 +287,7 @@ Page({
     let id = e.currentTarget.dataset.id;
     if (id == 1) {
       wx.redirectTo({
-        url: "/pages/salesSection/person/index",
+        url: "/sub-pages/sales-section-sub/salesSection/person/index",
       });
     }
   },
@@ -311,7 +311,7 @@ Page({
     //   case 8:
     //   case 9:
     wx.navigateTo({
-      url: "/pages/salesSection/message/index",
+      url: "/sub-pages/sales-section-sub/salesSection/message/index",
     });
     // break;
     // }
@@ -321,19 +321,19 @@ Page({
     let id = e.currentTarget.dataset.id;
     // 跳转详情页
     wx.navigateTo({
-      url: "/pages/salesSection/viewDetail/index?id=" + id,
+      url: "/sub-pages/sales-section-sub/salesSection/viewDetail/index?id=" + id,
     });
   },
   onClick(e) {
     //写跟进
     let item = e.currentTarget.dataset.item;
     wx.navigateTo({
-      url: `/pages/salesSection/followUp/index?customerId=${item.customerId}&intentLeve=${item.intentLeve}&customerTagId=${item.customerTagId}`,
+      url: `/sub-pages/sales-section-sub/salesSection/followUp/index?customerId=${item.customerId}&intentLeve=${item.intentLeve}&customerTagId=${item.customerTagId}`,
     });
   },
   onAddCustom() {
     wx.navigateTo({
-      url: "/pages/salesSection/addCustom/index",
+      url: "/sub-pages/sales-section-sub/salesSection/addCustom/index",
     });
   },
   bindPickerChange: function (e) {
@@ -358,11 +358,11 @@ Page({
 				}
 			});
       wx.navigateTo({
-        url: `/pages/salesSection/remind/index?reminderId=${data.id}&customerId=${data.customerid}`,
+        url: `/sub-pages/sales-section-sub/salesSection/remind/index?reminderId=${data.id}&customerId=${data.customerid}`,
       });
     } else {
       wx.navigateTo({
-        url: "/pages/salesSection/viewDetail/index?id=" + data.id,
+        url: "/sub-pages/sales-section-sub/salesSection/viewDetail/index?id=" + data.id,
       });
     }
   },
@@ -499,17 +499,17 @@ Page({
   },
       mkList(){//毛客列表
            wx.navigateTo({
-             url: '/pages/newGuestCapital/mkList/mkList?newMonth='+this.data.newMonth+'&year='+this.data.year,
+             url: '/sub-pages/guest-capital-sub/newGuestCapital/mkList/mkList?newMonth='+this.data.newMonth+'&year='+this.data.year,
            })
         },
         effective(){//有效
       wx.navigateTo({
-        url: '/pages/newGuestCapital/effective/effective?newMonth='+this.data.newMonth+'&year='+this.data.year,
+        url: '/sub-pages/guest-capital-sub/newGuestCapital/effective/effective?newMonth='+this.data.newMonth+'&year='+this.data.year,
       })
         },
         transaction(){//成交
     wx.navigateTo({
-      url: '/pages/newGuestCapital/transaction/transaction?newMonth='+this.data.newMonth+'&year='+this.data.year,
+      url: '/sub-pages/guest-capital-sub/newGuestCapital/transaction/transaction?newMonth='+this.data.newMonth+'&year='+this.data.year,
     })
         },
     bindPickerChange1: function(e) {
@@ -572,7 +572,7 @@ Page({
     },
     reachtheStore(){
       wx.navigateTo({
-        url: '/pages/newGuestCapital/ddList/ddList?newMonth='+this.data.newMonth+'&year='+this.data.year,
+        url: '/sub-pages/guest-capital-sub/newGuestCapital/ddList/ddList?newMonth='+this.data.newMonth+'&year='+this.data.year,
       })
     },
     sendBack(e){

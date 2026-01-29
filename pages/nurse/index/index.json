@@ -1,6 +1,0 @@
-{
-  "usingComponents": {
-    "custom-menu": "/pages/nurse/index/components/customMenu/customMenu"
-  },
-  "navigationStyle": "custom"
-}

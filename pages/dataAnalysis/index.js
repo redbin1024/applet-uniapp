@@ -71,7 +71,7 @@ Page({
     //   url: '/sub-pages/demos/dataMessage/dataMessage',
     // })
     // wx.navigateTo({
-    //   url: '/pages/newGuestCapital/employee/employee',
+    //   url: '/sub-pages/guest-capital-sub/newGuestCapital/employee/employee',
     // })
   },
   channelAnalysis(){//渠道分析
@@ -84,7 +84,7 @@ Page({
       
     // })
     // wx.navigateTo({
-    //   url: '/pages/newGuestCapital/channel/channel',
+    //   url: '/sub-pages/guest-capital-sub/newGuestCapital/channel/channel',
     // })
   },
   customer(){

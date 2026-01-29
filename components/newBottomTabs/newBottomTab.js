@@ -17,13 +17,13 @@ Component({
     backgroundColor: "#ffffff",
     list: [
       {
-        pagePath: "/pages/newGuestCapital/index/index",
+        pagePath: "/sub-pages/guest-capital-sub/newGuestCapital/index/index",
         iconPath: "http://cdn.xiaodingdang1.com/2024/09/05/a0100ac261dd48239c730abfcbf1e572.png",
         selectedIconPath: "http://cdn.xiaodingdang1.com/2024/09/05/810ec1424b4b4b19a6863e4f5e13593c.png",
         text: "首页"
       },
       {
-        pagePath: "/pages/newGuestCapital/my/my",
+        pagePath: "/sub-pages/guest-capital-sub/newGuestCapital/my/my",
         iconPath: "http://cdn.xiaodingdang1.com/2024/09/05/492e3e715b4749dd817f1f0a56249026.png",
         selectedIconPath: "http://cdn.xiaodingdang1.com/2024/09/05/4d765774860c49cf852729c998c260b7.png",
         text: "我的"
@@ -37,7 +37,7 @@ Component({
       if (data.index == 1 && this.data.isSalestion) {
 
         wx.redirectTo({
-          url: "/pages/salesSection/person/index"
+          url: "/sub-pages/sales-section-sub/salesSection/person/index"
         })
         return
       }

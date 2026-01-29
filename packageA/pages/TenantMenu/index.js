@@ -30,18 +30,18 @@ Component({
 	},
 	guestCapital(){//客资跟踪
 		wx.navigateTo({
-		  url: '/packageA/pages/salesSection/index',
+		  url: '/sub-pages/packageA-sub/salesSection/index',
 		})
 	  },
 	  room(){//房态管理
 		wx.navigateTo({
-		  url: '/pages/newGuestCapital/newRoom/room',
+		  url: '/sub-pages/guest-capital-sub/newGuestCapital/newRoom/room',
 		})
 	  },
 	  nursing(){
 		//护理管理
 		wx.navigateTo({
-		  url: '/pages/nurse/index/index',
+		  url: '/sub-pages/nurse-sub/nurse/index/index',
 		})
 	  },
 	  dataMessage(){//会所数据
@@ -73,8 +73,8 @@ Component({
 				  });
 				break;
 			  case '1':
-				// url = "/pages/newGuestCapital/room/room?tab=sale";
-				url = "/pages/newGuestCapital/newRoom/room";
+				// url = "/sub-pages/guest-capital-sub/newGuestCapital/room/room?tab=sale";
+				url = "/sub-pages/guest-capital-sub/newGuestCapital/newRoom/room";
 				break;
 			  case '2':
 				url = "/pages/guestCapital/index";
@@ -110,7 +110,7 @@ break;
 		  },
 		   capital(){//签约管理
 			//     wx.navigateTo({
-			//       url: '/pages/newGuestCapital/signContract/signContract',
+			//       url: '/sub-pages/guest-capital-sub/newGuestCapital/signContract/signContract',
 			//     })
 			wx.navigateTo({
 			              url: "/pages/management/newDataAnalysis/newDataAnalysis",

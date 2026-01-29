@@ -26,13 +26,13 @@
             <view class="filter-section">
                 <view class="filter-title">请假时间</view>
                 <view class="date-range">
-                    <picker mode="date" value="{{filterStartTime}}" bindchange="bindFilterStartDateChange" class="date-picker">
-                        <view class="date-input {{filterStartTime ? '' : 'placeholder'}}">{{filterStartTime || '开始日期'}}</view>
-                    </picker>
+                    <view class="date-picker" bindtap="onSelectStartDate">
+                        <view class="date-input {{filterStartTime ? '' : 'placeholder'}}">{{filterStartTime || '开始时间'}}</view>
+                    </view>
                     <text class="separator">-</text>
-                    <picker mode="date" value="{{filterEndTime}}" bindchange="bindFilterEndDateChange" class="date-picker">
-                        <view class="date-input {{filterEndTime ? '' : 'placeholder'}}">{{filterEndTime || '结束日期'}}</view>
-                    </picker>
+                    <view class="date-picker" bindtap="onSelectEndDate">
+                        <view class="date-input {{filterEndTime ? '' : 'placeholder'}}">{{filterEndTime || '结束时间'}}</view>
+                    </view>
                 </view>
             </view>
 
@@ -99,10 +99,9 @@
         </view>
       </view>
     </block>
-    <!-- <view wx:else class="empty-state">
-      <image src="http://cdn.xiaodingdang1.com/2025/08/21/c4d579efe15948fbb2bc4bd5a9aa4c6f.png" mode="aspectFit" style="width: 200rpx; height: 200rpx; filter: grayscale(100%); opacity: 0.5;" />
-      <text>暂无请假记录</text>
-    </view> -->
+    <view wx:else class="empty-state">
+      <text>暂无数据</text>
+    </view>
   </view>
   
   <view style="height: 120rpx;"></view>
@@ -112,4 +111,15 @@
       申请请假
     </view>
   </view>
+
+  <van-popup show="{{ showDatePicker }}" position="bottom" bind:close="onCloseDatePicker" z-index="300">
+    <van-datetime-picker
+      type="datetime"
+      value="{{ currentPickerDate }}"
+      min-date="{{ minDate }}"
+      max-date="{{ maxDate }}"
+      bind:confirm="onConfirmDate"
+      bind:cancel="onCloseDatePicker"
+    />
+  </van-popup>
 </view>

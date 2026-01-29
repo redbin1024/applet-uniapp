@@ -1,4 +1,4 @@
-// pages/newGuestCapital/index/index.js
+// sub-pages/guest-capital-sub/newGuestCapital/index/index.js
 const axios = require("../../../utils/request.js").default;
 const api = require("../../../config/api.js");
 const App = getApp();
@@ -108,7 +108,7 @@ Page({
   room() {
     //房态管理
     wx.navigateTo({
-      url: "/pages/newGuestCapital/room/room?tab=sale",
+      url: "/sub-pages/guest-capital-sub/newGuestCapital/room/room?tab=sale",
     });
   },
   onClick(e) {
@@ -119,10 +119,10 @@ Page({
         url = "/sub-pages/demos/salesSection/salesSection";
         break;
       case 1:
-        url = "/pages/newGuestCapital/room/room?tab=sale";
+        url = "/sub-pages/guest-capital-sub/newGuestCapital/room/room?tab=sale";
         break;
       case 2:
-        url = "/pages/salesSection/enter/index";
+        url = "/sub-pages/sales-section-sub/salesSection/enter/index";
         break;
       case 3:
         url = "/sub-pages/demos/analysis/index";

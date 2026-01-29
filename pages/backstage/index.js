@@ -74,7 +74,7 @@ Page({
           url = "/pages/excellentMom/list/index";
           break;
           case '2':
-            url = "/pages/nurse/index/index";
+            url = "/sub-pages/nurse-sub/nurse/index/index";
     }
     wx.navigateTo({
       url: url,

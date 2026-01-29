@@ -146,7 +146,7 @@
 			<view class="containerRight1">
 			<image class="icon" src="http://cdn.xiaodingdang1.com/2026/01/20/7cdf49cb14f541ea9c2ba814f7b2d9bc.png"></image>
 			<view class="containerRight-title">产康请假</view>
-			<view class="card-desc">产康客户预约服务</view>
+			<view class="card-desc">产康师请假记录</view>
 			</view>
 		  </view>
   </view>
@@ -166,7 +166,7 @@
 			<view class="containerRight1">
 			<image class="icon" src="http://cdn.xiaodingdang1.com/2026/01/20/cb3475035b7744789c03243d7d070042.png"></image>
 			<view class="containerRight-title">服务记录</view>
-			<view class="card-desc">查看全部服务记录</view>
+			<view class="card-desc">查看产康师服务记录</view>
 			</view>
 		  </view>
   </view>

@@ -62,7 +62,7 @@ Page({
                   wechat: data.customerWechat || '',
                   sourceName: data.customerSource || '',
                   // sourceId needs to be matched from sourceList if needed, or just display sourceName
-                  packageName: items.length > 0 ? items[0].packageName : '', // Assuming first item represents package name or handle accordingly
+                  packageName: items.map(item => item.packageName || item.projectName).filter(Boolean).join(','),
                   price: data.totalAmount || '',
                   actualPayment: data.actualAmount || '',
                   birthday: data.birthday || '',

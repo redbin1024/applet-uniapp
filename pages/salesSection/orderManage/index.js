@@ -80,7 +80,7 @@ Page({
     let data = e.currentTarget.dataset.item;
     let tapid = data.isArrivedAtStore?3:data.actualPaymentType 
     wx.navigateTo({
-      url: `/pages/salesSection/signing/index?id=${data.id}&person=false&tapId=3&customerId=${data.customerId}`,
+      url: `/sub-pages/sales-section-sub/salesSection/signing/index?id=${data.id}&person=false&tapId=3&customerId=${data.customerId}`,
     });
   },
   onSubmit(e) {
@@ -103,13 +103,13 @@ Page({
     // switch (id) {
     //   case 2:
         // wx.navigateTo({
-        //   url: "/pages/salesSection/viewDetail/index",
+        //   url: "/sub-pages/sales-section-sub/salesSection/viewDetail/index",
         // });
     // }
   },
   onCheck() {
     wx.navigateTo({
-      url: "/pages/salesSection/orderAdd/index?typeIf=2",
+      url: "/sub-pages/sales-section-sub/salesSection/orderAdd/index?typeIf=2",
     });
   },
   getList() {
@@ -252,7 +252,7 @@ Page({
     //修改
     let item=e.currentTarget.dataset.item
     wx.navigateTo({
-      url: '/pages/salesSection/orderAdd/index?item='+JSON.stringify(item)+'&typeIf=1',
+      url: '/sub-pages/sales-section-sub/salesSection/orderAdd/index?item='+JSON.stringify(item)+'&typeIf=1',
     })
   },
   bindPickerChange(e){

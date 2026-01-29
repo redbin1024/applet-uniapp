@@ -49,8 +49,10 @@ Page({
     if (options.id) {
         this.setData({ id: options.id });
     }
+    let item=JSON.parse(options.mobile)
     this.setData({
-        mobile: JSON.parse(options.mobile)
+        mobile: JSON.parse(options.mobile),
+        contact:item.tel
     });
     const eventChannel = this.getOpenerEventChannel();
     if (eventChannel && eventChannel.on) {
@@ -59,6 +61,7 @@ Page({
             this.setData({
                 contact: detail.mobile || detail.phone || '',
                 notes: detail.remark || detail.notes || ''
+                33
             });
         });
     }
