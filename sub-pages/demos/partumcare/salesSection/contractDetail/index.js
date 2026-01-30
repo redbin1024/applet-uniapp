@@ -61,7 +61,6 @@ Page({
             this.setData({
                 contact: detail.mobile || detail.phone || '',
                 notes: detail.remark || detail.notes || ''
-                33
             });
         });
     }
