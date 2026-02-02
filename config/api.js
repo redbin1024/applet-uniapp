@@ -1,5 +1,5 @@
-var appConfig = require("../utils/appConfig.js").test;
-//测试地址
+var appConfig = require("../utils/appConfig.js").currentConfig;
+// 根据小程序版本自动选择对应环境的地址
 const baseUrl = appConfig.baseUrl;
 const BaseUrl = appConfig.BaseUrl;
 const base_Url = appConfig.base_Url;
@@ -155,14 +155,14 @@ module.exports = {
 
   createCustomerSale: baseUrl + "mp/customer_track/create_customer", //销售端新增客户
   tagsList: baseUrl + "mp/customer_track/tags", //查询客户标签列表
-  myStats:baseUrl + "mp/customer_track/my_stats",//我的客户统计 
-  notification:baseUrl + "mp/customer_track/notification_list", //查询销售系统通知提醒列表 
+  myStats: baseUrl + "mp/customer_track/my_stats",//我的客户统计 
+  notification: baseUrl + "mp/customer_track/notification_list", //查询销售系统通知提醒列表 
   leadStats: baseUrl + 'mp/customer_track/lead_stats',// 客户线索统计
   contractList: baseUrl + 'mp/customer_track/contract_list',// 查询客户签约列表 
   contractDetail: baseUrl + 'mp/customer_track/contract_detail',// 查询客户签约详情
 
-  
- 
+
+
 
   packageList: baseUrl + "mp/package/list", //套餐列表
   contract: baseUrl + "mp/customer_track/contract", //客户签约
@@ -215,211 +215,211 @@ module.exports = {
   listLevel: baseUrl + "mp/room/list_level", //获取楼层列表 
   suiteOptions: baseUrl + "mp/suite/options", //获取房型列表 
   infoMp: baseUrl + "mp/room/infoMp", // 查询房间列表
-    //房型管理
-    suiteMpList: baseUrl + "mp/suite/mpList", //查询房型列表
-    suiteSave: baseUrl + "mp/suite/save", //新增房型
-    suiteDelete: baseUrl + "mp/suite/remove", //删除房型
-    suiteInfoMp: baseUrl + "mp/suite/infoMp", //查询房型详情
-    //套餐管理
-    mpList: baseUrl + "mp/package/mpList", //查询房型列表
-    packageSave: baseUrl + "mp/package/save", //新增修改套餐
-    packageRemove: baseUrl + "mp/package/remove", //删除套餐 
+  //房型管理
+  suiteMpList: baseUrl + "mp/suite/mpList", //查询房型列表
+  suiteSave: baseUrl + "mp/suite/save", //新增房型
+  suiteDelete: baseUrl + "mp/suite/remove", //删除房型
+  suiteInfoMp: baseUrl + "mp/suite/infoMp", //查询房型详情
+  //套餐管理
+  mpList: baseUrl + "mp/package/mpList", //查询房型列表
+  packageSave: baseUrl + "mp/package/save", //新增修改套餐
+  packageRemove: baseUrl + "mp/package/remove", //删除套餐 
 
-    //渠道分析
-    customerStatsLead: baseUrl + "mp/customer_stats/lead", //客户线索统计 
-    customerStatsIncome: baseUrl + "mp/customer_stats/income", //客户收入统计 
-    customerStatsPackage: baseUrl + "mp/customer_stats/package", //套餐收入统计 
-    customerStatsInterest: baseUrl + "mp/customer_stats/interest", //意向度统计 
-    storeDay: baseUrl + "mp/customer_stats/store_day", //每日客户统计 
-    sourceDar: baseUrl + "mp/customer_stats/source_bar", //每个渠道的客户统计 
-    customerSourceList: baseUrl + "mp/customer_track/customer_source_list", //查询客户来源列表 
-    salesBar: baseUrl + "mp/customer_stats/sales_bar", //查询每个销售员的客户统计 
+  //渠道分析
+  customerStatsLead: baseUrl + "mp/customer_stats/lead", //客户线索统计 
+  customerStatsIncome: baseUrl + "mp/customer_stats/income", //客户收入统计 
+  customerStatsPackage: baseUrl + "mp/customer_stats/package", //套餐收入统计 
+  customerStatsInterest: baseUrl + "mp/customer_stats/interest", //意向度统计 
+  storeDay: baseUrl + "mp/customer_stats/store_day", //每日客户统计 
+  sourceDar: baseUrl + "mp/customer_stats/source_bar", //每个渠道的客户统计 
+  customerSourceList: baseUrl + "mp/customer_track/customer_source_list", //查询客户来源列表 
+  salesBar: baseUrl + "mp/customer_stats/sales_bar", //查询每个销售员的客户统计 
 
-    updateOrder: baseUrl + "mp/customer_track/updateOrder", //订单修改-销售端 
-    cancelOrder: baseUrl + "mp/customer_track/cancelOrder", //取消订单
+  updateOrder: baseUrl + "mp/customer_track/updateOrder", //订单修改-销售端 
+  cancelOrder: baseUrl + "mp/customer_track/cancelOrder", //取消订单
 
-    //渠道录入
-    channelPage: baseUrl + "mp/customer/channel/page", //分页查询渠道列表
-    channelCreate: baseUrl + "mp/customer/channel/create", //新增客户渠道
-    channelUpdate: baseUrl + "mp/customer/channel/update", //修改客户渠道
-    channelRemove: baseUrl + "mp/customer/channel/remove", //删除渠道
-    //客户轨迹
-    like: baseUrl + "mp/analysis/like", //用户点赞
-    forward: baseUrl + "mp/analysis/forward", //用户转发
-    comment: baseUrl + "mp/analysis/comment", //用户评论
-    collect: baseUrl + "mp/analysis/collect", //用户收藏
-    trajectoryTop: baseUrl + "mp/analysis/trajectoryTop", //客户轨迹分析-头部信息
+  //渠道录入
+  channelPage: baseUrl + "mp/customer/channel/page", //分页查询渠道列表
+  channelCreate: baseUrl + "mp/customer/channel/create", //新增客户渠道
+  channelUpdate: baseUrl + "mp/customer/channel/update", //修改客户渠道
+  channelRemove: baseUrl + "mp/customer/channel/remove", //删除渠道
+  //客户轨迹
+  like: baseUrl + "mp/analysis/like", //用户点赞
+  forward: baseUrl + "mp/analysis/forward", //用户转发
+  comment: baseUrl + "mp/analysis/comment", //用户评论
+  collect: baseUrl + "mp/analysis/collect", //用户收藏
+  trajectoryTop: baseUrl + "mp/analysis/trajectoryTop", //客户轨迹分析-头部信息
 
-    getOrderDetail: baseUrl + "mp/customer_track/getOrderDetail", //获取订单详情-销售端
+  getOrderDetail: baseUrl + "mp/customer_track/getOrderDetail", //获取订单详情-销售端
 
-    complaintPage: baseUrl + "mp/complaint/page", //分页获取所有客户投诉
-    comptaskNodelaintDetail: baseUrl + "mp/complaint/detail", //投诉id获取详情
-    complaintHandle: baseUrl + "mp/complaint/handle", //处理投诉
-
-
-    listByType: baseUrl + "mp/taskNode/listByType", //通过类型与角色查询标签列表
-    taskNodeInsert: baseUrl + "mp/taskNode/insert", //新增标签
-    taskNodeUpdate: baseUrl + "mp/taskNode/update", //修改标签
-    taskNodeDelete: baseUrl + "mp/taskNode/delete", //删除标签
-
-    employeeDelete: baseUrl + "mp/employee/delete", //删除员工
-
-    customerTag: baseUrl + "mp/customer_tag/page", //分页查询客户标签列表
-    customerTagSave: baseUrl + "mp/customer_tag/save", //新增客户标签
-    customerTagUpdate: baseUrl + "/mp/customer_tag/update", //修改客户标签
-    customerTagDelete: baseUrl + "mp/customer_tag/delete", //删除客户标签
-
-    //公海
-    seasPage: baseUrl + "mp/customer_track/seasPage", //公海分页查询
-    allocationCustomer: baseUrl + "mp/customer_track/allocationCustomer", //客户分配
-    seasTotal: baseUrl + "mp/customer_track/seasTotal", //公海数量查询
-    refundSeas: baseUrl + "mp/customer_track/refundSeas", //退回公海
-
-    //优质宝妈
-    diaryMomPage: baseUrl + "mp/diary_mom/page", //分页查询优质宝妈列表
-    diaryMomCreate: baseUrl + "mp/diary_mom/create", //新增优质宝妈
-    getMomTeam: baseUrl + "mp/diary_mom/getMomTeam", //通过角色编码获取人员
-    diaryMomDetail: baseUrl + "mp/diary_mom/detail", //获取优质宝妈详情（包括医护团队）
-    diaryMomUpdate: baseUrl + "mp/diary_mom/update", //修改优质宝妈信息
-    diaryMomDelete: baseUrl + "mp/diary_mom/delete", //删除宝妈
-    diaryMomIsShow: baseUrl + "mp/diary_mom/isShow", //是否推荐
-
-    getCustomerSalesTable: baseUrl + "mp/customer_track/getCustomerSalesTable", //查询每个销售员的客户统计-表格\
-    getCustomerSourceTable: baseUrl + "mp/customer_track/getCustomerSourceTable", //查询每个销售员的客户统计-表格
-    customerTrackDelete: baseUrl + "mp/customer_track/delete", //删除客户
+  complaintPage: baseUrl + "mp/complaint/page", //分页获取所有客户投诉
+  comptaskNodelaintDetail: baseUrl + "mp/complaint/detail", //投诉id获取详情
+  complaintHandle: baseUrl + "mp/complaint/handle", //处理投诉
 
 
-    //护理
-    getField: baseUrl + "mp/field/config/getField", //通过表明获取所有列
-    enabledField: baseUrl + "mp/field/config/enabledField", //更新单个列开启关闭状态
-    getNurseList: baseUrl + "mp/field/config/getNurseList", //查询宝妈护理列表
-    createInfo: baseUrl + "mp/baby/info/createInfo", //创建宝宝信息
-    getDetailByCustomerId: baseUrl + "mp/baby/info/getDetailByCustomerId", //获取宝宝信息
+  listByType: baseUrl + "mp/taskNode/listByType", //通过类型与角色查询标签列表
+  taskNodeInsert: baseUrl + "mp/taskNode/insert", //新增标签
+  taskNodeUpdate: baseUrl + "mp/taskNode/update", //修改标签
+  taskNodeDelete: baseUrl + "mp/taskNode/delete", //删除标签
 
-    //喂奶
-    babyFeedingInsert: baseUrl + "mp/baby/feeding/insert", //新增宝宝喂奶记录
-    babyFeedingList: baseUrl + "mp/baby/feeding/list", //喂奶记录列表
-    babyFeedingDelete: baseUrl + "mp/baby/feeding/delete", //喂奶删除记录
-    babyFeedingGetDetail: baseUrl + "mp/baby/feeding/getDetail", //获取记录详情 （宝宝喂奶）
-    babyFeedingUpdate: baseUrl + "mp/baby/feeding/update", //修改宝宝喂奶记录
-    //护理
-    babyCareList: baseUrl + "mp/baby/care/list", //护理记录列表
-    babyCareInsert: baseUrl + "mp/baby/care/insert", //新增宝宝护理记录
-    babyCareUpdate: baseUrl + "mp/baby/care/update", //修改宝宝护理记录
-    babyCareDelete: baseUrl + "mp/baby/care/delete", //删除宝宝护理记录
-    babyCareDetail: baseUrl + "mp/baby/care/getDetail", //获取记录详情 （宝宝护理）
-    babyInfoDetail: baseUrl + "mp/baby/info/getDetail", //获取记录详情 （宝宝护理）
-    //用药
-    babyMedicationList: baseUrl + "mp/baby/medication/list", //用药记录列表
-    babyMedicationinsert: baseUrl + "mp/baby/medication/insert", //新增宝宝用药记录
-    babyMedicationUpdate: baseUrl + "mp/baby/medication/update", //修改宝宝用药记录
-    babyMedicationDelete: baseUrl + "mp/baby/medication/delete", //删除宝宝用药记录
-    babyMedicationGetDetail: baseUrl + "mp/baby/medication/getDetail", //获取记录详情 （宝宝用药）
+  employeeDelete: baseUrl + "mp/employee/delete", //删除员工
 
-    //跟换尿不湿
-    babyDiaperList: baseUrl + "mp/baby/diaper/list", //尿布记录列表
-    babyDiaperinsert: baseUrl + "mp/baby/diaper/insert", //新增宝宝尿布记录
-    babyDiaperUpdate: baseUrl + "mp/baby/diaper/update", //修改宝宝尿布记录
-    babyDiaperDelete: baseUrl + "mp/baby/diaper/delete", //删除宝宝尿布记录
-    babyDiaperDetail: baseUrl + "mp/baby/diaper/getDetail", //获取记录详情 （宝宝尿布）
+  customerTag: baseUrl + "mp/customer_tag/page", //分页查询客户标签列表
+  customerTagSave: baseUrl + "mp/customer_tag/save", //新增客户标签
+  customerTagUpdate: baseUrl + "/mp/customer_tag/update", //修改客户标签
+  customerTagDelete: baseUrl + "mp/customer_tag/delete", //删除客户标签
 
-    //宝宝洗澡
-    babyBathList: baseUrl + "mp/baby/bath/list", //洗澡记录列表
-    babyBathinsert: baseUrl + "mp/baby/bath/insert", //新增宝宝洗澡记录
-    babyBathUpdate: baseUrl + "mp/baby/bath/update", //修改宝宝洗澡记录
-    babybathDelete: baseUrl + "mp/baby/bath/delete", //删除宝宝洗澡记录
-    babyBathDetail: baseUrl + "mp/baby/bath/getDetail", //获取记录详情 （宝宝洗澡）
+  //公海
+  seasPage: baseUrl + "mp/customer_track/seasPage", //公海分页查询
+  allocationCustomer: baseUrl + "mp/customer_track/allocationCustomer", //客户分配
+  seasTotal: baseUrl + "mp/customer_track/seasTotal", //公海数量查询
+  refundSeas: baseUrl + "mp/customer_track/refundSeas", //退回公海
 
-      //宝宝常规记录
-      babyRoutineList: baseUrl + "mp/baby/routine/list", //规记录列表
-      babyRoutineinsert: baseUrl + "mp/baby/routine/insert", //新增宝宝常规记录
-      babyRoutineUpdate: baseUrl + "mp/baby/routine/update", //修改宝宝常规记录
-      babyRoutineDelete: baseUrl + "mp/baby/routine/delete", //删除记录
-      babyRoutineDetail: baseUrl + "mp/baby/routine/getDetail", //获取记录详情 （宝宝规）
-         //宝妈护理
-         bamaCareList: baseUrl + "mp/mother/care/list", //护理记录列表
-         bamaCareinsert: baseUrl + "mp/mother/care/insert", //新增宝妈护理记录
-         bamaCareUpdate: baseUrl + "mp/mother/care/update", //修改宝妈护理记录
-         bamaCareDelete: baseUrl + "mp/mother/care/delete", //删除记录
-         bamaCareDetail: baseUrl + "mp/mother/care/getDetail", //获取记录详情 （宝妈护理）
-         bamaCareGetMomInfo: baseUrl + "mp/mother/care/getMomInfo", //获取记录详情 （宝妈护理）
-           //宝妈查房
-           bamaRoundsList: baseUrl + "mp/mother/rounds/list", //查房记录列表
-           bamaRoundsinsert: baseUrl + "mp/mother/rounds/insert", //新增宝妈查房记录
-           bamaRoundsUpdate: baseUrl + "mp/mother/rounds/update", //修改宝妈查房记录
-           bamaRoundsDelete: baseUrl + "mp/mother/rounds/delete", //删除记录
-           bamaRoundsDetail: baseUrl + "mp/mother/rounds/getDetail", //获取记录详情 （宝妈查房）
+  //优质宝妈
+  diaryMomPage: baseUrl + "mp/diary_mom/page", //分页查询优质宝妈列表
+  diaryMomCreate: baseUrl + "mp/diary_mom/create", //新增优质宝妈
+  getMomTeam: baseUrl + "mp/diary_mom/getMomTeam", //通过角色编码获取人员
+  diaryMomDetail: baseUrl + "mp/diary_mom/detail", //获取优质宝妈详情（包括医护团队）
+  diaryMomUpdate: baseUrl + "mp/diary_mom/update", //修改优质宝妈信息
+  diaryMomDelete: baseUrl + "mp/diary_mom/delete", //删除宝妈
+  diaryMomIsShow: baseUrl + "mp/diary_mom/isShow", //是否推荐
 
-           getBabyAnalysis: baseUrl + "mp/baby/info/getBabyAnalysis", //获取宝宝数据分析
-           getRecord: baseUrl + "mp/userGuide/record/getRecord", //指引记录判断
-
-           followedLogsNumber: baseUrl + "mp/customer_track/followed_logs_number", //分页跟进记录数量
-		   followedLogs: baseUrl + "mp/customer_track/followed_logs", //分页查询跟进记录列表
-		   
-		   getCareTopInfo: baseUrl + "mp/baby/info/getCareTopInfo", //护理端-获取头部统计信息
+  getCustomerSalesTable: baseUrl + "mp/customer_track/getCustomerSalesTable", //查询每个销售员的客户统计-表格\
+  getCustomerSourceTable: baseUrl + "mp/customer_track/getCustomerSourceTable", //查询每个销售员的客户统计-表格
+  customerTrackDelete: baseUrl + "mp/customer_track/delete", //删除客户
 
 
-		   menuUpdate: baseUrl + "mp/daily/menu/update", //更新餐单
-		   menuCreate: baseUrl + "mp/daily/menu/create", //创建餐单
-		   getMyMenu: baseUrl + "mp/daily/menu/getMyMenu", //获取当前登录客户的餐单
-		   menuList: baseUrl + "mp/daily/menu/list", //获取当前登录客户的餐单
-		   getStandardMenu: baseUrl + "mp/daily/menu/getStandardMenu", //获取指定日期的标准餐单
-		   getRoomCustomer: baseUrl + "mp/daily/menu/getRoomCustomer", //获取入住宝妈列表
-		   getCustomerMenu: baseUrl + "mp/daily/menu/getCustomerMenu", //获取客户个性化餐单
-		   getCustomerMenuClean: baseUrl + "mp/daily/menu/getCustomerMenuClean", //清除客户个性化餐单
-		   suiteStatus: baseUrl + "mp/room/suiteStatus", //查询套餐占用状态
-		   archivePage: baseUrl + "mp/customers/archive/page", //分页查询客户存档
-		   archiveGetDetail: baseUrl + "mp/customers/archive/getDetail", //获取客户存档详情
-		   getTemplateByType: baseUrl + "mp/wechat_template_config/getTemplateByType", //微信消息推送模板配置相关接口
-		   reminderPage: baseUrl + "mp/customers/archive/reminderPage", //查询存档推送记录
-            //获取最新记录
-		   getbabymedication: baseUrl + "mp/baby/medication/getNewRecords", //宝宝用药
-		   getbabyfeeding: baseUrl + "mp/baby/feeding/getNewRecords", //宝宝喂奶
-		   getbabydiaper: baseUrl + "mp/baby/diaper/getNewRecords", //宝宝尿布
-		   getbabycare: baseUrl + "mp/baby/care/getNewRecords", //宝宝护理
-		   getbabybath: baseUrl + "mp/baby/bath/getNewRecords", //宝宝洗澡
-		   getmotherrounds: baseUrl + "mp/mother/rounds/getNewRecords", //宝妈查房
-		   getmothercare: baseUrl + "mp/mother/care/getNewRecords", //宝妈护理
-		   getbabyroutine: baseUrl + "mp/baby/routine/getNewRecords", //宝宝常规
+  //护理
+  getField: baseUrl + "mp/field/config/getField", //通过表明获取所有列
+  enabledField: baseUrl + "mp/field/config/enabledField", //更新单个列开启关闭状态
+  getNurseList: baseUrl + "mp/field/config/getNurseList", //查询宝妈护理列表
+  createInfo: baseUrl + "mp/baby/info/createInfo", //创建宝宝信息
+  getDetailByCustomerId: baseUrl + "mp/baby/info/getDetailByCustomerId", //获取宝宝信息
+
+  //喂奶
+  babyFeedingInsert: baseUrl + "mp/baby/feeding/insert", //新增宝宝喂奶记录
+  babyFeedingList: baseUrl + "mp/baby/feeding/list", //喂奶记录列表
+  babyFeedingDelete: baseUrl + "mp/baby/feeding/delete", //喂奶删除记录
+  babyFeedingGetDetail: baseUrl + "mp/baby/feeding/getDetail", //获取记录详情 （宝宝喂奶）
+  babyFeedingUpdate: baseUrl + "mp/baby/feeding/update", //修改宝宝喂奶记录
+  //护理
+  babyCareList: baseUrl + "mp/baby/care/list", //护理记录列表
+  babyCareInsert: baseUrl + "mp/baby/care/insert", //新增宝宝护理记录
+  babyCareUpdate: baseUrl + "mp/baby/care/update", //修改宝宝护理记录
+  babyCareDelete: baseUrl + "mp/baby/care/delete", //删除宝宝护理记录
+  babyCareDetail: baseUrl + "mp/baby/care/getDetail", //获取记录详情 （宝宝护理）
+  babyInfoDetail: baseUrl + "mp/baby/info/getDetail", //获取记录详情 （宝宝护理）
+  //用药
+  babyMedicationList: baseUrl + "mp/baby/medication/list", //用药记录列表
+  babyMedicationinsert: baseUrl + "mp/baby/medication/insert", //新增宝宝用药记录
+  babyMedicationUpdate: baseUrl + "mp/baby/medication/update", //修改宝宝用药记录
+  babyMedicationDelete: baseUrl + "mp/baby/medication/delete", //删除宝宝用药记录
+  babyMedicationGetDetail: baseUrl + "mp/baby/medication/getDetail", //获取记录详情 （宝宝用药）
+
+  //跟换尿不湿
+  babyDiaperList: baseUrl + "mp/baby/diaper/list", //尿布记录列表
+  babyDiaperinsert: baseUrl + "mp/baby/diaper/insert", //新增宝宝尿布记录
+  babyDiaperUpdate: baseUrl + "mp/baby/diaper/update", //修改宝宝尿布记录
+  babyDiaperDelete: baseUrl + "mp/baby/diaper/delete", //删除宝宝尿布记录
+  babyDiaperDetail: baseUrl + "mp/baby/diaper/getDetail", //获取记录详情 （宝宝尿布）
+
+  //宝宝洗澡
+  babyBathList: baseUrl + "mp/baby/bath/list", //洗澡记录列表
+  babyBathinsert: baseUrl + "mp/baby/bath/insert", //新增宝宝洗澡记录
+  babyBathUpdate: baseUrl + "mp/baby/bath/update", //修改宝宝洗澡记录
+  babybathDelete: baseUrl + "mp/baby/bath/delete", //删除宝宝洗澡记录
+  babyBathDetail: baseUrl + "mp/baby/bath/getDetail", //获取记录详情 （宝宝洗澡）
+
+  //宝宝常规记录
+  babyRoutineList: baseUrl + "mp/baby/routine/list", //规记录列表
+  babyRoutineinsert: baseUrl + "mp/baby/routine/insert", //新增宝宝常规记录
+  babyRoutineUpdate: baseUrl + "mp/baby/routine/update", //修改宝宝常规记录
+  babyRoutineDelete: baseUrl + "mp/baby/routine/delete", //删除记录
+  babyRoutineDetail: baseUrl + "mp/baby/routine/getDetail", //获取记录详情 （宝宝规）
+  //宝妈护理
+  bamaCareList: baseUrl + "mp/mother/care/list", //护理记录列表
+  bamaCareinsert: baseUrl + "mp/mother/care/insert", //新增宝妈护理记录
+  bamaCareUpdate: baseUrl + "mp/mother/care/update", //修改宝妈护理记录
+  bamaCareDelete: baseUrl + "mp/mother/care/delete", //删除记录
+  bamaCareDetail: baseUrl + "mp/mother/care/getDetail", //获取记录详情 （宝妈护理）
+  bamaCareGetMomInfo: baseUrl + "mp/mother/care/getMomInfo", //获取记录详情 （宝妈护理）
+  //宝妈查房
+  bamaRoundsList: baseUrl + "mp/mother/rounds/list", //查房记录列表
+  bamaRoundsinsert: baseUrl + "mp/mother/rounds/insert", //新增宝妈查房记录
+  bamaRoundsUpdate: baseUrl + "mp/mother/rounds/update", //修改宝妈查房记录
+  bamaRoundsDelete: baseUrl + "mp/mother/rounds/delete", //删除记录
+  bamaRoundsDetail: baseUrl + "mp/mother/rounds/getDetail", //获取记录详情 （宝妈查房）
+
+  getBabyAnalysis: baseUrl + "mp/baby/info/getBabyAnalysis", //获取宝宝数据分析
+  getRecord: baseUrl + "mp/userGuide/record/getRecord", //指引记录判断
+
+  followedLogsNumber: baseUrl + "mp/customer_track/followed_logs_number", //分页跟进记录数量
+  followedLogs: baseUrl + "mp/customer_track/followed_logs", //分页查询跟进记录列表
+
+  getCareTopInfo: baseUrl + "mp/baby/info/getCareTopInfo", //护理端-获取头部统计信息
 
 
-       //产康
-       getNursingSave: baseUrl + "mp/nursing-postpartum/save", //新增或修改产康项目
-        getNursingRemove: baseUrl + "mp/nursing-postpartum/remove", //删除产康项目
-         getNursingPage: baseUrl + "mp/nursing-postpartum/page", //分页查询产康项目列表
-         getNursingInfo: baseUrl + "mp/nursing-postpartum/info", //查询产康项目详情
-         getNursingList: baseUrl + "mp/nursing-postpartum/list", //查询产康项目列表
+  menuUpdate: baseUrl + "mp/daily/menu/update", //更新餐单
+  menuCreate: baseUrl + "mp/daily/menu/create", //创建餐单
+  getMyMenu: baseUrl + "mp/daily/menu/getMyMenu", //获取当前登录客户的餐单
+  menuList: baseUrl + "mp/daily/menu/list", //获取当前登录客户的餐单
+  getStandardMenu: baseUrl + "mp/daily/menu/getStandardMenu", //获取指定日期的标准餐单
+  getRoomCustomer: baseUrl + "mp/daily/menu/getRoomCustomer", //获取入住宝妈列表
+  getCustomerMenu: baseUrl + "mp/daily/menu/getCustomerMenu", //获取客户个性化餐单
+  getCustomerMenuClean: baseUrl + "mp/daily/menu/getCustomerMenuClean", //清除客户个性化餐单
+  suiteStatus: baseUrl + "mp/room/suiteStatus", //查询套餐占用状态
+  archivePage: baseUrl + "mp/customers/archive/page", //分页查询客户存档
+  archiveGetDetail: baseUrl + "mp/customers/archive/getDetail", //获取客户存档详情
+  getTemplateByType: baseUrl + "mp/wechat_template_config/getTemplateByType", //微信消息推送模板配置相关接口
+  reminderPage: baseUrl + "mp/customers/archive/reminderPage", //查询存档推送记录
+  //获取最新记录
+  getbabymedication: baseUrl + "mp/baby/medication/getNewRecords", //宝宝用药
+  getbabyfeeding: baseUrl + "mp/baby/feeding/getNewRecords", //宝宝喂奶
+  getbabydiaper: baseUrl + "mp/baby/diaper/getNewRecords", //宝宝尿布
+  getbabycare: baseUrl + "mp/baby/care/getNewRecords", //宝宝护理
+  getbabybath: baseUrl + "mp/baby/bath/getNewRecords", //宝宝洗澡
+  getmotherrounds: baseUrl + "mp/mother/rounds/getNewRecords", //宝妈查房
+  getmothercare: baseUrl + "mp/mother/care/getNewRecords", //宝妈护理
+  getbabyroutine: baseUrl + "mp/baby/routine/getNewRecords", //宝宝常规
 
-           getCardSave: baseUrl + "mp/postpartum-card-package/save", //新增或修改产康卡类套餐
-           getCardRemove: baseUrl + "mp/postpartum-card-package/remove", //删除产康卡类套餐
-           getCardPage: baseUrl + "mp/postpartum-card-package/page", //分页查询产康卡类套餐列表
-           getCardInfo: baseUrl + "mp/postpartum-card-package/info", //查询产康卡类套餐详情
-           getCardList: baseUrl + "mp/postpartum-card-package/list", //查询产康卡类套餐列表
 
-           //客资
-            getCustomerAdd: baseUrl + "mp/postpartum-customer/add", //新增产康客资
-            getCustomerPage: baseUrl + "mp/postpartum-customer/page", //分页查询产康客资列表
-            getCustomerDetail: baseUrl + "mp/postpartum-customer/detail", //查询产康客资详情
-            getCustomerUpdate: baseUrl + "mp/postpartum-customer/update", //修改产康客资
+  //产康
+  getNursingSave: baseUrl + "mp/nursing-postpartum/save", //新增或修改产康项目
+  getNursingRemove: baseUrl + "mp/nursing-postpartum/remove", //删除产康项目
+  getNursingPage: baseUrl + "mp/nursing-postpartum/page", //分页查询产康项目列表
+  getNursingInfo: baseUrl + "mp/nursing-postpartum/info", //查询产康项目详情
+  getNursingList: baseUrl + "mp/nursing-postpartum/list", //查询产康项目列表
 
-             getCreateFromCustomer: baseUrl + "mp/postpartum-order/create_from_customer", //从客资生成订单
+  getCardSave: baseUrl + "mp/postpartum-card-package/save", //新增或修改产康卡类套餐
+  getCardRemove: baseUrl + "mp/postpartum-card-package/remove", //删除产康卡类套餐
+  getCardPage: baseUrl + "mp/postpartum-card-package/page", //分页查询产康卡类套餐列表
+  getCardInfo: baseUrl + "mp/postpartum-card-package/info", //查询产康卡类套餐详情
+  getCardList: baseUrl + "mp/postpartum-card-package/list", //查询产康卡类套餐列表
 
-             getOrderPage: baseUrl + "mp/postpartum-order/page", //分页查询产康订单列表
-             getOrderAdd: baseUrl + "mp/postpartum-order/add", //新增产康订单
-             getOrderDetailck: baseUrl + "mp/postpartum-order/detail", //查询产康订单详情
-             getOrderUpdateCK: baseUrl + "mp/postpartum-order/update", //修改产康订单
-             getFollowLogs: baseUrl + "mp/postpartum-customer/follow_logs", //查询客户的跟进记录列表
-              getAddFollowLogs: baseUrl + "mp/postpartum-customer/add_follow_log", //添加跟进记录
-              getCreateReminder: baseUrl + "mp/postpartum-customer/create_reminder", //创建提醒事项
-              completeService: baseUrl + "mp/postpartum-appointment/therapist/complete_service", //完成服务(签退)
-              CKtodaylist: baseUrl + "mp/postpartum-appointment/therapist/today_list", //产康师查看预约列表
-              CKmyservicelist: baseUrl + "mp/postpartum-appointment/therapist/my_service_list", //产康师服务记录
-              CKleaveCreate: baseUrl + "mp/postpartum-therapist-leave/create", //登记请假
-              CKleavePage: baseUrl + "mp/postpartum-therapist-leave/page", //分页查询请假列表
-              CKservicePage: baseUrl + "mp/postpartum-appointment/page", //分页查询服务记录列表(管理员)
-               CKleaveMyList: baseUrl + "mp/postpartum-therapist-leave/my_list", //我的请假记录（支持时间范围筛选）
-               CKleaveMyServiceList: baseUrl + "mp/postpartum-appointment/my_list", //我的预约列表
-                CKstatistics: baseUrl + "mp/postpartum-customer/statistics", //查询客资统计数据
+  //客资
+  getCustomerAdd: baseUrl + "mp/postpartum-customer/add", //新增产康客资
+  getCustomerPage: baseUrl + "mp/postpartum-customer/page", //分页查询产康客资列表
+  getCustomerDetail: baseUrl + "mp/postpartum-customer/detail", //查询产康客资详情
+  getCustomerUpdate: baseUrl + "mp/postpartum-customer/update", //修改产康客资
+
+  getCreateFromCustomer: baseUrl + "mp/postpartum-order/create_from_customer", //从客资生成订单
+
+  getOrderPage: baseUrl + "mp/postpartum-order/page", //分页查询产康订单列表
+  getOrderAdd: baseUrl + "mp/postpartum-order/add", //新增产康订单
+  getOrderDetailck: baseUrl + "mp/postpartum-order/detail", //查询产康订单详情
+  getOrderUpdateCK: baseUrl + "mp/postpartum-order/update", //修改产康订单
+  getFollowLogs: baseUrl + "mp/postpartum-customer/follow_logs", //查询客户的跟进记录列表
+  getAddFollowLogs: baseUrl + "mp/postpartum-customer/add_follow_log", //添加跟进记录
+  getCreateReminder: baseUrl + "mp/postpartum-customer/create_reminder", //创建提醒事项
+  completeService: baseUrl + "mp/postpartum-appointment/therapist/complete_service", //完成服务(签退)
+  CKtodaylist: baseUrl + "mp/postpartum-appointment/therapist/today_list", //产康师查看预约列表
+  CKmyservicelist: baseUrl + "mp/postpartum-appointment/therapist/my_service_list", //产康师服务记录
+  CKleaveCreate: baseUrl + "mp/postpartum-therapist-leave/create", //登记请假
+  CKleavePage: baseUrl + "mp/postpartum-therapist-leave/page", //分页查询请假列表
+  CKservicePage: baseUrl + "mp/postpartum-appointment/page", //分页查询服务记录列表(管理员)
+  CKleaveMyList: baseUrl + "mp/postpartum-therapist-leave/my_list", //我的请假记录（支持时间范围筛选）
+  CKleaveMyServiceList: baseUrl + "mp/postpartum-appointment/my_list", //我的预约列表
+  CKstatistics: baseUrl + "mp/postpartum-customer/statistics", //查询客资统计数据
 };
 
 

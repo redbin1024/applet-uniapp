@@ -1,6 +1,6 @@
 const api = require('../config/api.js');
 const axios = require('./request.js').default;
-var appConfig = require("../utils/appConfig.js").test;
+var appConfig = require("../utils/appConfig.js").currentConfig;
 const baseUrl = appConfig.baseUrl;
 
 async function checkSession() {
