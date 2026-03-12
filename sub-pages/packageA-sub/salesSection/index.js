@@ -571,6 +571,20 @@ Page({
     })
   },
   // ========== 排房版专用方法 ==========
+  onItemTap(e) {
+    console.log(e, this.data);
+    // 统一入口，根据 isRoomSystem 分流（WXML 不支持动态事件函数名）
+    const id = e.currentTarget.dataset.id || e.currentTarget.dataset.customerid;
+    if (this.data.isRoomSystem) {
+      wx.navigateTo({
+        url: '/sub-pages/guest-capital-sub/newGuestCapital/clientDetails/clientDetails?customerId=' + id,
+      });
+    } else {
+      wx.navigateTo({
+        url: '/sub-pages/guest-capital-sub/newGuestCapital/clientDetails/clientDetails?customerId=' + id,
+      });
+    }
+  },
   onJumpClue(e) {
     // 排房版：跳转到客户线索详情
     const id = e.currentTarget.dataset.id;
@@ -620,7 +634,7 @@ Page({
     // 写跟进
     const item = e.currentTarget.dataset.item;
     wx.navigateTo({
-      url: '/sub-pages/guest-capital-sub/newGuestCapital/followUp/followUp?customerId=' + item.customerId,
+      url: `/sub-pages/sales-section-sub/salesSection/followUp/index?customerId=${item.customerId}&intentLeve=${item.intentLeve}&customerTagId=${item.customerTagId}`,
     });
   },
   phoneCall(e) {

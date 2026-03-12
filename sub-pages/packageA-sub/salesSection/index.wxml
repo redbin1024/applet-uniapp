@@ -167,7 +167,8 @@
               </view>
             </view>
             <view class="stat-value stat-money text-rose-600">
-              <text class="money-prefix">¥</text>{{ filter.toWan(leadStats.amount) }}
+              <text class="money-prefix">¥</text
+              >{{ filter.toWan(leadStats.amount) }}
             </view>
             <view class="stat-label">金额</view>
           </view>
@@ -386,7 +387,7 @@
             class="customer-item"
             wx:for="{{ myPageList }}"
             wx:key="index"
-            bindtap="{{ isRoomSystem ? 'onJumpClue' : 'popUpShow' }}"
+            bindtap="onItemTap"
             data-customerid="{{ item.customerId }}"
             data-id="{{ item.customerId }}"
           >

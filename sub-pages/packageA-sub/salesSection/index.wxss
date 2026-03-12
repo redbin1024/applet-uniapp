@@ -936,6 +936,9 @@
   font-size: 24rpx;
   padding: 10rpx 24rpx;
   border-radius: 100rpx;
+  position: relative;
+  z-index: 10;
+  pointer-events: auto;
 }
 
 .btn-sendback {
