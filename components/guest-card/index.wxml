@@ -1,0 +1,74 @@
+<view class="list1" bindtap="{{!isButtonAction ? 'handleTap' : ''}}">
+  <view class="list1_1">
+    <view class="list1_5">
+      <view class="list1_2">{{item.name}}</view>
+      <view class="list1_3">{{item.tel}}</view>
+    </view>
+    <view class="{{item.intentLeve=='高意向'?'list1_4':item.intentLeve=='中意向'?'list1_8':item.intentLeve=='低意向'?'list1_9':''}}">
+      {{item.intentLeve}}
+    </view>
+  </view>
+  <view class="list2" wx:if="{{item.intentLeveRecords.length>0}}">
+    <view class="list8_1" > 
+      <view class="list2_1">
+        <view class="list2_5">
+          操作日志:
+        </view>
+        <view class="list2_4">
+          {{item.intentLeveRecords[item.intentLeveRecords.length-1].note}}
+        </view>
+      </view>
+      <view class="list2_2">
+        <view class="list2_6">
+          操作时间:
+        </view>
+        <view class="list2_3">
+          {{item.intentLeveRecords[item.intentLeveRecords.length-1].createTime}}
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <view class="tag" wx:if="{{item.intentLeveRecords.length>0}}">
+    <view class="tag_1" >
+      {{item.intentLeveRecords[0].intentLeve=='高意向'?'高':item.intentLeveRecords[0].intentLeve=='低意向'?'低':item.intentLeveRecords[0].intentLeve=='中意向'?'中':''}}
+    </view>
+    <view class="tag_2" wx:if="{{item.intentLeveRecords.length>1}}">
+      →
+    </view>
+    <view class="tag_3" wx:if="{{item.intentLeveRecords.length>1}}">
+      {{item.intentLeveRecords[1].intentLeve=='高意向'?'高':item.intentLeveRecords[1].intentLeve=='低意向'?'低':item.intentLeveRecords[1].intentLeve=='中意向'?'中':''}}
+    </view>
+  </view>
+  <view class="list3">
+    <view class="list3_1">
+      <view class="list3_2">
+        <image src="http://cdn.xiaodingdang1.com/2024/09/03/21b9b93982bc421fb4cf954843b38c97.png" mode="" style="width:30rpx;height:30rpx"/>
+        <view class="list3_3">
+          业务负责人：
+        </view>
+      </view>
+      <view class="list3_4">
+        {{item.followerName}}
+      </view>
+    </view>
+  </view>
+  <view class="list4">
+    <view class="list3_1">
+      <view class="list3_2">
+        <image src="http://cdn.xiaodingdang1.com/2024/09/03/21b9b93982bc421fb4cf954843b38c97.png" mode="" style="width:30rpx;height:30rpx"/>
+        <view class="list3_3">
+          创建时间：
+        </view>
+      </view>
+      <view class="list3_5">
+        {{item.createTime}}
+      </view>
+    </view>
+  </view>
+  <view class="list5">
+    <view class="list5_1" catchtap="{{isButtonAction ? 'handleTap' : ''}}">
+      查看客户备注
+    </view>
+  </view>
+</view>

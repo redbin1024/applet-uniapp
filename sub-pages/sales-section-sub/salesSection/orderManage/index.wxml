@@ -1,149 +1,282 @@
-<!-- <navigation background="{{'#fff'}}" title='订单管理' isSowArrow="{{true}}"></navigation> -->
-<view class="main" >
-    <view class="add_order">
-        <h1>新增订单</h1>
-        <view class="add_btn" bindtap="onCheck">
-            <image src="http://cdn.xiaodingdang1.com/2024/09/23/38aeff26335845abab8f12cb4ed34441.png" class="add_icon"
-                mode="" />
-            <p>录入订单</p>
-        </view>
-    </view>
-    <view class="tab_list">
-        <view class="tab {{activeTab==index?'activeTab':''}}" wx:for="{{['全部','已交定金','已交合同金']}}" wx:key="index"
-            data-id="{{index}}" bindtap="onTabChange">
-            {{item}}
-            <i class="tab_icon" wx:if="{{activeTab==index}}"></i>
-        </view>
-    </view>
-    <view class="selTime">
-       <input type="text" placeholder="请输入" bindinput="onInput"/>
+<view class="min-h-screen bg-gradient-wrapper">
+  <!-- Tabs -->
+  <view class="tabs-container">
+    <view class="tabs-inner">
+      <view class="tab-list">
+        <block wx:for="{{ ['全部', '已交定金', '已交合同金'] }}" wx:key="index">
+          <view
+            class="tab-item {{
+              activeTab == index ? 'tab-active' : 'tab-inactive'
+            }}"
+            data-id="{{ index }}"
+            bindtap="onTabChange"
+          >
+            <text>{{ item }}</text>
+          </view>
+        </block>
       </view>
-      <view class="selTime">
-        <picker bindchange="bindPickerChange" mode="date" fields="month" value="{{date}}">
-        <view class="picker">
-            {{ date || "请选择时间" }}
-            <view class="dateImg">
-                <image src="http://cdn.xiaodingdang1.com/2024/12/02/a6547d784f974203af3c8e9ae50c82b7.png" mode="" style="width: 24rpx;height: 24rpx;margin-right: 30rpx;" catchtap="onClick" wx:if="{{date}}"/>
-                <image class="right-icons"
-                src="http://cdn.xiaodingdang1.com/2024/12/02/e2e14a75b1fb4ff4a507e9a1127361a8.png" />
-            </view>
-        </view>
-    </picker>
+    </view>
+  </view>
+
+  <!-- Search & Filter Bar -->
+  <view class="search-bar-container">
+    <view class="search-bar-inner">
+      <!-- Search Input -->
+      <view class="search-input-wrapper">
+        <view class="icon-svg icon-search search-icon"></view>
+        <input
+          type="text"
+          placeholder="请输入客户姓名或手机号"
+          value="{{ keyword }}"
+          bindinput="onInput"
+          class="search-input"
+        />
       </view>
-    <view class="content_list">
-        <view class="list" wx:for="{{list}}" wx:key="index" bindtap="onFooterBtn" data-id="{{index}}">
-            <view class="name_header">
-
-                <view class="name_content">
-                    {{item.customerName}} {{item.tel}}
-                </view>
-                <!-- <view class="list_tips_name" wx:if="{{item.isArrivedAtStore}}">
-                    已入住
-                </view> -->
-                <view class="list_tips_name">
-                    {{item.actualPaymentType==0?'已交定金':item.actualPaymentType==1&&item.isArrivedAtStore?'已入住':item.actualPaymentType==1?'已交合同金':item.actualPaymentType==3?'已取消':''}}
-                </view>
-            </view>
-            <view class="list_1">
-                <image class="list_tips" wx:if="{{activeTab==1 || activeTab==2}}"
-                    src="{{activeTab==1?'http://cdn.xiaodingdang1.com/2024/09/05/cfb0cc1c53ed41a9abfd48db1f0c5a48.png':activeTab==2?'http://cdn.xiaodingdang1.com/2024/09/05/440d46eade8545d987ec68fae28bf43e.png':''}}" />
-                <view class="list_1_text">
-                    实收：
-                    {{item.paymentAmount}}元
-                </view>
-            </view>
-            <view class="list_1">
-                <view class="list_1_text">
-                    签约套餐：
-                    {{item.packageName}}
-                </view>
-            </view>
-            <view class="list_1">
-                <view class="list_1_text">
-                    签约时间：
-                    {{item.contractSignDate}}
-                </view>
-            </view>
-            <view class="list_1">
-                <view class="list_1_text">
-                    服务开始时间：
-                    {{item.serviceStartDate}}
-                </view>
-            </view>
-            <view class="splice">
-            </view>
-            <view class="footer_list">
-                <view class="footer_tab" wx:if="{{!item.isArrivedAtStore && item.actualPaymentType ==1}}" data-customerId="{{item.customerId}}"
-                    data-id="{{item.id}} " data-index="1" catchtap="onSubmit" data-customerId="{{item.customerId}}"
-                  >
-                    <image src="http://cdn.xiaodingdang1.com/2024/09/23/664fe02de3bd4a6c8e1ff49eeba899f2.png"
-                        class="footer_icon" />
-
-                    <view class="footer_text blue">
-                        确认入住
-                    </view>
-                </view>
-                <view class="footer_tab" wx:if="{{item.actualPaymentType ==0 && !item.isArrivedAtStore}}" data-customerId="{{item.customerId}}"
-                    data-index="0"  catchtap="onSubmit" data-customerId="{{item.customerId}}" data-id="{{item.id}}">
-                    <image src="http://cdn.xiaodingdang1.com/2024/09/23/56f288737d054373a5d41a765f2eaa57.png"
-                        class="footer_icon" />
-
-                    <view class="footer_text blue">
-                        交合同金
-                    </view>
-                </view>
-                <!-- <view class="footer_tab" data-customerId="{{item.customerId}}" data-id="{{item.id}} " data-item="{{item}}"
-                catchtap="amend" wx:if="{{item.actualPaymentType!=1&&item.isArrivedAtStore}}"> -->
-                <view class="footer_tab" data-customerId="{{item.customerId}}" data-id="{{item.id}} " data-item="{{item}}"
-                catchtap="amend" wx:if="{{item.actualPaymentType!=3}}">
-                <image src="http://cdn.xiaodingdang1.com/2024/09/23/27f637252800472c9195a60e709a3564.png"
-                    class="footer_icon" />
-
-                <view class="footer_text ">
-                    修改
-                </view>
-            </view>
-                <view class="footer_tab" data-customerId="{{item.customerId}}" data-id="{{item.id}} " data-item="{{item}}"
-                    catchtap="onitemDetail">
-                    <image src="http://cdn.xiaodingdang1.com/2024/09/23/27f637252800472c9195a60e709a3564.png"
-                        class="footer_icon" />
-
-                    <view class="footer_text ">
-                        查看
-                    </view>
-                </view>
-            </view>
+      <!-- Month Filter Picker -->
+      <picker
+        bindchange="bindPickerChange"
+        mode="date"
+        fields="month"
+        value="{{ date }}"
+      >
+        <view class="filter-btn">
+          <view class="icon-svg icon-calendar filter-icon"></view>
         </view>
+      </picker>
     </view>
-    <view wx:if="{{types==2}}" class="more">
-        没有更多数据了
+  </view>
+
+  <!-- Action Bar: Add Order -->
+  <view class="px-4 pb-4">
+    <view class="add-order-btn" bindtap="onCheck">
+      <view class="icon-svg icon-plus-circle add-icon"></view>
+      <text class="add-text">新增订单录入</text>
     </view>
-    <view wx:if="{{types==1&&toLoad}}" class="more">
-        努力加载中....
-    </view> 
-    <view class="pop_model" wx:if="{{ visibility }}">
-        <view class="pop_main">
-            <view class="pop_title">
-                {{ tapId == 0 ? "收取合同金" : "确认到店" }}
-            </view>
-            <view class="pop_content" style="margin: {{ tapId == 0 ? '12px 0 0  0rpx ' : '36rpx 0 0 48rpx' }};">
-                {{ tapId == 0 ? "请输入合同金金额" : "确认客户已到店吗？" }}
-            </view>
-            <view class="input_close" wx:if="{{ tapId == 0  }}">
-                <input wx:if="{{ tapId == 0 }}" value="{{ amount }}" placeholder="请输入合同金金额" class="input_pop"
-                    bindinput="bindinput" />
-                <view class="imgTap" bindtap="onCloseInput">
-                    <image src="http://cdn.xiaodingdang1.com/2024/09/10/3469cfd0a0e3491c88d7d41f10e6ee59.png"></image>
-                </view>
+  </view>
 
+  <!-- Order List -->
+  <view class="order-list">
+    <block wx:for="{{ list }}" wx:key="index">
+      <view class="order-card" bindtap="onFooterBtn" data-id="{{ index }}">
+        <!-- Card Header -->
+        <view
+          class="card-header {{
+            item.actualPaymentType == 0
+              ? 'bg-deposit text-deposit border-deposit'
+              : item.actualPaymentType == 1 && item.isArrivedAtStore
+                ? 'bg-arrive text-arrive border-arrive'
+                : item.actualPaymentType == 1
+                  ? 'bg-contract text-contract border-contract'
+                  : 'bg-cancel text-cancel border-cancel'
+          }}"
+        >
+          <view class="header-left">
+            <view
+              class="avatar {{
+                item.actualPaymentType == 0
+                  ? 'from-emerald-400 to-emerald-600 shadow-emerald-500-25'
+                  : item.actualPaymentType == 1 && item.isArrivedAtStore
+                    ? 'from-indigo-400 to-indigo-600 shadow-indigo-500-25'
+                    : item.actualPaymentType == 1
+                      ? 'from-blue-400 to-blue-600 shadow-blue-500-25'
+                      : 'from-gray-400 to-gray-600 shadow-gray-500-25'
+              }}"
+            >
+              <text class="avatar-text">{{ item.customerName[0] }}</text>
             </view>
-
-            <view class="pop_footer">
-                <view class="fooyer_submit pop_btn" bindtap="onPopSubmit">确认 </view>
-                <view class="fooyer_cancel pop_btn" bindtap="onPopCancel"> 取消 </view>
+            <view class="customer-info">
+              <text class="customer-name">{{ item.customerName }}</text>
+              <text class="customer-phone">{{ item.tel }}</text>
             </view>
+          </view>
+          <view
+            class="status-badge {{
+              item.actualPaymentType == 0
+                ? 'badge-deposit border-deposit-light'
+                : item.actualPaymentType == 1 && item.isArrivedAtStore
+                  ? 'badge-arrive border-arrive-light'
+                  : item.actualPaymentType == 1
+                    ? 'badge-contract border-contract-light'
+                    : 'badge-cancel border-cancel-light'
+            }}"
+          >
+            {{
+              item.actualPaymentType == 0
+                ? '已交定金'
+                : item.actualPaymentType == 1 && item.isArrivedAtStore
+                  ? '已入住'
+                  : item.actualPaymentType == 1
+                    ? '已交合同金'
+                    : item.actualPaymentType == 3
+                      ? '已取消'
+                      : ''
+            }}
+          </view>
         </view>
+
+        <!-- Card Body -->
+        <view class="card-body">
+          <!-- Amount Row -->
+          <view class="amount-row">
+            <view class="amount-label">
+              <view class="amount-icon-wrapper">
+                <view class="icon-svg icon-credit-card max-icon"></view>
+              </view>
+              <text class="amount-text">实收金额</text>
+            </view>
+            <text class="amount-value"
+              >¥{{ item.paymentAmount || '0.00' }}</text
+            >
+          </view>
+
+          <!-- Info Grid -->
+          <view class="info-grid">
+            <view class="info-item">
+              <view class="info-icon-wrapper bg-purple-100">
+                <view
+                  class="icon-svg icon-user max-icon text-purple-600"
+                ></view>
+              </view>
+              <view class="info-content">
+                <text class="info-title">签约人</text>
+                <text class="info-val">{{ item.salesName || '-' }}</text>
+              </view>
+            </view>
+            <view class="info-item">
+              <view class="info-icon-wrapper bg-blue-100">
+                <view class="icon-svg icon-package text-blue-600"></view>
+              </view>
+              <view class="info-content">
+                <text class="info-title">签约套餐</text>
+                <text class="info-val">{{ item.packageName || '-' }}</text>
+              </view>
+            </view>
+            <view class="info-item">
+              <view class="info-icon-wrapper bg-emerald-100">
+                <view
+                  class="icon-svg icon-calendar max-icon text-emerald-600"
+                ></view>
+              </view>
+              <view class="info-content">
+                <text class="info-title">签约时间</text>
+                <text class="info-val">{{ item.contractSignDate || '-' }}</text>
+              </view>
+            </view>
+            <view class="info-item">
+              <view class="info-icon-wrapper bg-rose-100">
+                <view class="icon-svg icon-clock max-icon text-rose-600"></view>
+              </view>
+              <view class="info-content">
+                <text class="info-title">服务开始</text>
+                <text class="info-val">{{ item.serviceStartDate || '-' }}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <!-- Card Footer -->
+        <view class="card-footer">
+          <!-- action buttons based on statuses -->
+          <view class="action-btn-group">
+            <view
+              class="action-btn confirm-btn"
+              wx:if="{{
+                !item.isArrivedAtStore && item.actualPaymentType == 1
+              }}"
+              catchtap="onSubmit"
+              data-customerid="{{ item.customerId }}"
+              data-id="{{ item.id }}"
+              data-index="1"
+            >
+              <view class="icon-svg icon-check-circle footer-icon"></view>
+              <text>确认入住</text>
+            </view>
+
+            <view
+              class="action-btn contract-btn"
+              wx:if="{{
+                item.actualPaymentType == 0 && !item.isArrivedAtStore
+              }}"
+              catchtap="onSubmit"
+              data-customerid="{{ item.customerId }}"
+              data-id="{{ item.id }}"
+              data-index="0"
+            >
+              <view class="icon-svg icon-file-signature footer-icon"></view>
+              <text>交合同金</text>
+            </view>
+
+            <view
+              class="action-btn modify-btn"
+              wx:if="{{ item.actualPaymentType != 3 }}"
+              catchtap="amend"
+              data-customerid="{{ item.customerId }}"
+              data-id="{{ item.id }}"
+              data-item="{{ item }}"
+            >
+              <view class="icon-svg icon-edit footer-icon"></view>
+              <text>修改</text>
+            </view>
+          </view>
+
+          <view
+            class="view-detail-btn"
+            catchtap="onitemDetail"
+            data-item="{{ item }}"
+          >
+            <view class="icon-svg icon-eye detail-icon"></view>
+            <text>查看详情</text>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- Load More -->
+  <view wx:if="{{ types == 2 }}" class="more-data-hint">
+    <text>没有更多数据了</text>
+  </view>
+  <view wx:if="{{ types == 1 && toLoad }}" class="more-data-hint">
+    <text>努力加载中....</text>
+  </view>
+
+  <!-- Popup Modal -->
+  <view class="pop_model" wx:if="{{ visibility }}">
+    <view class="pop_main">
+      <view class="pop_header">
+        <text class="pop_title">{{
+          tapId == 0 ? '收取合同金' : '确认到店'
+        }}</text>
+      </view>
+      <view
+        class="pop_content_area {{ tapId == 0 ? 'mt-3' : 'mt-6 text-center' }}"
+      >
+        <text class="pop_desc">{{
+          tapId == 0 ? '请输入合同金金额' : '确认客户已到店吗？'
+        }}</text>
+      </view>
+
+      <view class="input_wrapper" wx:if="{{ tapId == 0 }}">
+        <input
+          value="{{ amount }}"
+          placeholder="请输入合同金金额"
+          class="input_pop"
+          bindinput="bindinput"
+          type="digit"
+        />
+        <view
+          class="clear-input-btn"
+          bindtap="onCloseInput"
+          wx:if="{{ amount }}"
+        >
+          <view class="icon-svg icon-x-circle"></view>
+        </view>
+      </view>
+
+      <view class="pop_footer_btns">
+        <button class="pop-btn btn-cancel" bindtap="onPopCancel">取消</button>
+        <button class="pop-btn btn-confirm" bindtap="onPopSubmit">确认</button>
+      </view>
     </view>
-
-
+  </view>
 </view>

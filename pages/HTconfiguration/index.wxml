@@ -1,161 +1,155 @@
 <navigation background="{{bgColor}}" color="{{wzColor}}" title='后台配置' isSowArrow="{{true}}"></navigation>
-<view class="main" >
-	<view class="loggedin">
-	<view class="content">
-		<view>
-		<view class="headImg">
-			<view>
-			<image src="http://cdn.xiaodingdang1.com/2024/09/23/e1ad5bb682cd4b2bbfc9c9a6ddb6af3c.png" mode="" style="width: 120rpx;height: 120rpx;"/>
-			</view>
-			<!-- <view bindtap="quit">
-			<image src="http://cdn.xiaodingdang1.com/2024/12/19/4c18e5ec07244b7a9e291727e41f97fe.png" mode="" style="width: 64rpx;height: 64rpx;"/>
-			</view> -->
-		</view>
-		<view class="title">
-			宝妈小叮当
-		</view>
-		<view class="title3">
-			<text class="title1">助力宝妈</text><text class="title2">轻松安居，</text><text class="title1">打造贴心</text><text class="title2">服务</text>
-		</view>
-		<view>
-			<text class="title2">企业编号：</text><text class="title1">{{tenantId}}</text>
-		</view>
-	</view>
-	<view class="img">
-	  <!-- <view class="headLayout">
-			<view class="headLayout_1"  bindtap="channelAnalysis">
-				<image src="http://cdn.xiaodingdang1.com/2024/12/27/3661650392344c8dab11de1c2be8b883.png" mode="" class="img6"/>
-			</view>
-			<view class="headLayout_2" bindtap="dataMessage">
-					<image src="http://cdn.xiaodingdang1.com/2024/12/27/5693b46a40da49af970e83b0fd5f7fdb.png" mode="" class="img6"/>
-			</view>
-		</view> -->
-		<!-- <view class="headLayout">
-			<view class="headLayout_1"  bindtap="channel">
-				<image src="http://cdn.xiaodingdang1.com/2025/01/22/32dfae7200f640de8e92d69ae15ad24f.png" mode="" class="img6"/>
-			</view>
-			<view class="headLayout_2" bindtap="tagConfiguration">
-					<image src="http://cdn.xiaodingdang1.com/2025/01/22/e7abf96b626847f6902eaa8f76bea2f9.png" mode="" class="img6"/>
-			</view>
-		</view> -->
-		<!-- <view class="img2">
-			<image src="http://cdn.xiaodingdang1.com/2025/03/01/fce75e8136814678adbdb55f847eb5c1.png" mode="" class="img2_3" bindtap="nursing"/>
-			<image src="http://cdn.xiaodingdang1.com/2025/03/01/49acdddd3e4e4ae6b89e8a193bb7db72.png" mode="" class="img2_4" bindtap="tagConfiguration"/>
-			<image src="http://cdn.xiaodingdang1.com/2025/03/01/a5371fcc4b674b2eaaf59aa1080042fd.png" mode="" class="img2_5" bindtap="channel"/>
-		</view>
-	</view>
-	</view> -->
-		<view class="containerIndex">
-			<view class="containerRight" bindtap="channelAnalysis">
-				<image src="/components/svg-icon/indexLeft.svg" class="containerRightImg"></image>
-				<!-- 其它内容 -->
-				<view class="containerRight1">
-				<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/aba9e8a676ef4fda85b901d517ebef32.png"></image>
-				<view class="containerRight-title">员工配置</view>
-				<view class="card-desc">录入企业员工</view>
-				</view>
-			  </view>
-			  <!-- <view class="containerRight" bindtap="dataMessage">
-				<image src="/components/svg-icon/indexLeft1.svg" class="containerRightImg1"></image>
-				<view class="containerRight1">
-				<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/8ccfa63f42e44005964388651b95d19a.png"></image>
-				<view class="containerRight-title">房间管理</view>
-				<view class="card-desc">智能化帮您更快排房</view>
-				</view>
-			  </view> -->
-			  <view class="containerLeft">
-				<view class="containerLeftTop" bindtap="dataMessage">
-					<image src="/components/svg-icon/indexRightTop.svg" class="containerLeftTopImg"></image>
-					<view class="containerLeftTop1">
-						<view class="containerLeftTopimg">
-						  <image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/8ccfa63f42e44005964388651b95d19a.png"></image>
-						</view>
-					  <view class="containerLeftTopContent">
-						  <view class="card-title">房间管理</view>
-						  <view class="card-desc">智能化排房</view>
-					  </view>
-					</view>
-				</view>
-				<view class="containerLeftTop" bindtap="nurse">
-					<image src="/components/svg-icon/indexRightBottom.svg" class="containerLeftTopImg"></image>
-					<view class="containerLeftTop1">
-						<view class="containerLeftTopimg">
-						  <image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/25/7b962ad91ab747d4a491adcc74149015.png"></image>
-						</view>
-					  <view class="containerLeftTopContent">
-						  <view class="card-title">护理配置</view>
-						  <view class="card-desc">护理配置</view>
-					  </view>
-					</view>
-				</view>
-			</view>
-	  </view>
-		  <!-- <view class="containerBottom">
-			  <view class="containerBottom1" bindtap="nursing">
-				<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/02/aa99c4fa092845eca21e597da52c54ca.png"></image>
-				<view class="card-title">护理配置</view>
-				<view class="card-desc">自定义护理配置</view>
-			  </view>
-			  <view class="containerBottom2" bindtap="tagConfiguration">
-				<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/7f4f556fc8c343c2bb8b8a043bbb984a.png"></image>
-				<view class="card-title">客户标签</view>
-				<view class="card-desc">员工跟进客户标签</view>
-			  </view>
-			  <view class="containerBottom3" bindtap="channel">
-				<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/02/4638259e00bf49f099f2cb0987c73e55.png"></image>
-				<view class="card-title">渠道录入</view>
-				<view class="card-desc">自定义创建渠道</view>
-			  </view>
-		  </view> -->
-		  <view class="entrances">
-			<view class="entrance"  bindtap="pregnancy">
-				<image class="icon" src="http://cdn.xiaodingdang1.com/2026/01/20/332fc31396dd46a2805cf4930a8893c2.png"></image>
-				<view class="entranceright">
-					<view class="card-title">产康配置</view>
-					<view class="card-desc">产康项目配置</view>
-				</view>
-			</view>
-			<view class="entrance" bindtap="remind">
-				<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/ff2742a1aedc4d1eafef433bdf9e77db.png"></image>
-				<view class="entranceright">
-					<view class="card-title">提醒记录</view>
-					<view class="card-desc">生日提醒记录</view>
-				</view>
-			</view>
-		</view>
-		<view class="entrances">
-			<view class="entrance" bindtap="tagConfiguration">
-				<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/7f4f556fc8c343c2bb8b8a043bbb984a.png"></image>
-				<view class="entranceright">
-					<view class="card-title">客户标签</view>
-					<view class="card-desc">跟进客户标签</view>
-				</view>
-			</view>
-			<view class="entrance" bindtap="channel">
-				<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/02/4638259e00bf49f099f2cb0987c73e55.png"></image>
-				<view class="entranceright">
-					<view class="card-title">渠道录入</view>
-					<view class="card-desc">创建渠道</view>
-				</view>
-			</view>
-		</view>
-		<view class="entrances">
-			<view class="entrance" bindtap="leave">
-				<image class="icon" src="http://cdn.xiaodingdang1.com/2026/01/21/8f422b1b8ae5482d84b4cf94e8b78444.png"></image>
-				<view class="entranceright">
-					<view class="card-title">产康请假</view>
-					<view class="card-desc">请假记录</view>
-				</view>
-			</view>
-			<view class="entrance" bindtap="serve">
-				<image class="icon" src="http://cdn.xiaodingdang1.com/2026/01/21/cf3f5883670949529191a35da8c2f6f3.png"></image>
-				<view class="entranceright">
-					<view class="card-title">服务记录</view>
-					<view class="card-desc">服务记录</view>
-				</view>
-			</view>
-		</view>
-		  </view>
-</view>
-</view>
+
+<view class="page-container">
+
+  <!-- Header -->
+  <view class="header" style="padding-top: {{ statusBarHeight + 40 }}px;">
+    <view class="header-left">
+      <view class="logo-wrapper">
+        <image
+          src="http://cdn.xiaodingdang1.com/2024/09/23/e1ad5bb682cd4b2bbfc9c9a6ddb6af3c.png"
+          mode="aspectFill"
+          class="logo-img"
+        ></image>
+        <view class="logo-dot"></view>
+      </view>
+      <view class="header-title-box">
+        <text class="header-title">后台配置</text>
+        <text class="header-version">v2.0</text>
+      </view>
+    </view>
+    <view class="header-right">
+      <view class="tenant-badge">
+        <text class="tenant-label">企业ID</text>
+        <text class="tenant-id">{{tenantId}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Hero Section -->
+  <view class="hero-section">
+    <view class="hero-card">
+      <view class="hero-content">
+        <view class="hero-title">宝妈小叮当</view>
+        <view class="hero-subtitle">
+          <text class="text-highlight">系统配置</text>中心，<text class="text-highlight">高效管理</text>您的业务
+        </view>
+      </view>
+      <!-- Decorative elements -->
+      <view class="decor-1"></view>
+      <view class="decor-2"></view>
+      <view class="decor-3"></view>
+    </view>
+  </view>
+
+  <!-- Main Cards: 员工配置 + 房间管理 + 护理配置 -->
+  <view class="section-title-row">
+    <text class="section-title">核心功能</text>
+  </view>
+
+  <view class="main-cards">
+    <!-- 员工配置（大卡片） -->
+    <view class="card-primary" bindtap="channelAnalysis">
+      <view class="card-primary-bg"></view>
+      <image class="card-primary-icon" src="http://cdn.xiaodingdang1.com/2025/07/01/aba9e8a676ef4fda85b901d517ebef32.png" mode="aspectFit"></image>
+      <view class="card-primary-info">
+        <view class="card-primary-title">员工配置</view>
+        <view class="card-primary-desc">录入与管理企业员工</view>
+      </view>
+      <view class="card-primary-arrow">›</view>
+    </view>
+
+    <!-- 房间管理 + 护理配置（两小卡片） -->
+    <view class="cards-row">
+      <view class="card-secondary card-secondary-blue" bindtap="dataMessage">
+        <image class="card-secondary-icon" src="http://cdn.xiaodingdang1.com/2025/07/01/8ccfa63f42e44005964388651b95d19a.png" mode="aspectFit"></image>
+        <view class="card-secondary-title">房间管理</view>
+        <view class="card-secondary-desc">智能化排房</view>
+      </view>
+      <view class="card-secondary card-secondary-purple" bindtap="nurse">
+        <image class="card-secondary-icon" src="http://cdn.xiaodingdang1.com/2025/07/25/7b962ad91ab747d4a491adcc74149015.png" mode="aspectFit"></image>
+        <view class="card-secondary-title">护理配置</view>
+        <view class="card-secondary-desc">护理项目管理</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 更多配置列表 -->
+  <view class="section-title-row">
+    <text class="section-title">更多配置</text>
+  </view>
+
+  <view class="list-section">
+    <view class="list-item" bindtap="pregnancy">
+      <view class="list-icon-wrap list-icon-green">
+        <image class="list-icon" src="http://cdn.xiaodingdang1.com/2026/01/20/332fc31396dd46a2805cf4930a8893c2.png" mode="aspectFit"></image>
+      </view>
+      <view class="list-content">
+        <view class="list-title">产康配置</view>
+        <view class="list-desc">产康项目配置</view>
+      </view>
+      <view class="list-arrow">›</view>
+    </view>
+
+    <view class="list-item" bindtap="remind">
+      <view class="list-icon-wrap list-icon-orange">
+        <image class="list-icon" src="http://cdn.xiaodingdang1.com/2025/07/01/ff2742a1aedc4d1eafef433bdf9e77db.png" mode="aspectFit"></image>
+      </view>
+      <view class="list-content">
+        <view class="list-title">提醒记录</view>
+        <view class="list-desc">生日提醒记录</view>
+      </view>
+      <view class="list-arrow">›</view>
+    </view>
+
+    <view class="list-item" bindtap="tagConfiguration">
+      <view class="list-icon-wrap list-icon-pink">
+        <image class="list-icon" src="http://cdn.xiaodingdang1.com/2025/07/01/7f4f556fc8c343c2bb8b8a043bbb984a.png" mode="aspectFit"></image>
+      </view>
+      <view class="list-content">
+        <view class="list-title">客户标签</view>
+        <view class="list-desc">跟进客户标签</view>
+      </view>
+      <view class="list-arrow">›</view>
+    </view>
+
+    <view class="list-item" bindtap="channel">
+      <view class="list-icon-wrap list-icon-cyan">
+        <image class="list-icon" src="http://cdn.xiaodingdang1.com/2025/07/02/4638259e00bf49f099f2cb0987c73e55.png" mode="aspectFit"></image>
+      </view>
+      <view class="list-content">
+        <view class="list-title">渠道录入</view>
+        <view class="list-desc">自定义创建渠道</view>
+      </view>
+      <view class="list-arrow">›</view>
+    </view>
+
+    <view class="list-item" bindtap="leave">
+      <view class="list-icon-wrap list-icon-blue">
+        <image class="list-icon" src="http://cdn.xiaodingdang1.com/2026/01/21/8f422b1b8ae5482d84b4cf94e8b78444.png" mode="aspectFit"></image>
+      </view>
+      <view class="list-content">
+        <view class="list-title">产康请假</view>
+        <view class="list-desc">请假记录管理</view>
+      </view>
+      <view class="list-arrow">›</view>
+    </view>
+
+    <view class="list-item" bindtap="serve">
+      <view class="list-icon-wrap list-icon-purple">
+        <image class="list-icon" src="http://cdn.xiaodingdang1.com/2026/01/21/cf3f5883670949529191a35da8c2f6f3.png" mode="aspectFit"></image>
+      </view>
+      <view class="list-content">
+        <view class="list-title">服务记录</view>
+        <view class="list-desc">服务记录查询</view>
+      </view>
+      <view class="list-arrow">›</view>
+    </view>
+  </view>
+
+  <!-- Footer -->
+  <view class="footer">
+    <view class="footer-copyright">Copyright 2026 宝妈排房系统</view>
+  </view>
+
 </view>

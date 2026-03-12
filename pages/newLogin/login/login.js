@@ -8,15 +8,17 @@ Page({
    * 页面的初始数据
    */
   data: {
-    open:false,
+    open: false,
     msg: '',
     showIndex: null,//打开弹窗的对应下标
     height: '',//屏幕高度
     userName: '',
     passWord: '',
-    wzColor: '#ffffff',
+    wzColor: '#0f172a',
+    bgColor: '#f8fafc',
     code: '',
     checkedShow: false,
+    rememberPass: false,
     array: ['员工注册', '商家入驻']
   },
 
@@ -24,12 +26,15 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    // 		let token=wx.getStorageSync('token')
-    // if(token){
-    //   this.loginDetail()
-    // }
-    this.getLogin()
-
+    this.getLogin();
+    let rememberPass = wx.getStorageSync('rememberPass') || false;
+    if (rememberPass) {
+      this.setData({
+        rememberPass: true,
+        userName: wx.getStorageSync('savedUserName') || '',
+        passWord: wx.getStorageSync('savedPassWord') || ''
+      });
+    }
   },
 
   /**
@@ -79,25 +84,25 @@ Page({
   onShareAppMessage() {
 
   },
-  viewTerms(){
-   this.setData({
-	showIndex:2
-   })
-   wx.setPageStyle({
-	style: {
-	  overflow: 'hidden'
-	}
-  })
+  viewTerms() {
+    this.setData({
+      showIndex: 2
+    })
+    wx.setPageStyle({
+      style: {
+        overflow: 'hidden'
+      }
+    })
   },
-  viewPrivacy(){
-	this.setData({
-		showIndex:3
-	   }) 
-	   wx.setPageStyle({
-		style: {
-		  overflow: 'hidden'
-		}
-	  })
+  viewPrivacy() {
+    this.setData({
+      showIndex: 3
+    })
+    wx.setPageStyle({
+      style: {
+        overflow: 'hidden'
+      }
+    })
   },
   bindInput(e) {//输入框
     let name = e.currentTarget.dataset.name
@@ -123,14 +128,14 @@ Page({
     })
   },
   log() {
-	  if(!this.data.checkedShow){
-		wx.showToast({
-			title: '请阅读协议并确认勾选',
-			icon: 'none',
-			duration: 2000//持续的时间
-		  })
-		  return 
-	  }
+    if (!this.data.checkedShow) {
+      wx.showToast({
+        title: '请阅读协议并确认勾选',
+        icon: 'none',
+        duration: 2000//持续的时间
+      })
+      return
+    }
     if (this.data.userName == '') {
       wx.showToast({
         title: '请填写账号',
@@ -164,14 +169,24 @@ Page({
         axios.post(api.salesLogin, data).then(res => {
           if (res.data.code == 200) {
             wx.setStorageSync('token', res.data.data.access_token)
-            wx.showToast({
-              title: '登录成功',
-              icon: 'none',
-              duration: 2000//持续的时间
+
+            if (left.data.rememberPass) {
+              wx.setStorageSync('rememberPass', true);
+              wx.setStorageSync('savedUserName', left.data.userName);
+              wx.setStorageSync('savedPassWord', left.data.passWord);
+            } else {
+              wx.setStorageSync('rememberPass', false);
+              wx.removeStorageSync('savedUserName');
+              wx.removeStorageSync('savedPassWord');
+            }
+            wx.showLoading({
+              title: '登录中...',
+              mask: true,
+              duration: 1000,
             })
-      
-            left.loginDetail()
-         
+            setTimeout(() => {
+              left.loginDetail()
+            }, 1000)
           } else {
             left.setData({
               msg: res.data.msg,
@@ -203,6 +218,11 @@ Page({
       checkedShow: !this.data.checkedShow
     })
   },
+  toggleRemember() {
+    this.setData({
+      rememberPass: !this.data.rememberPass
+    });
+  },
   bindPickerChange: function (e) {
     let value = e.detail.value
     if (value == 0) {
@@ -229,30 +249,30 @@ Page({
   closePopup() {
     this.setData({
       showIndex: null
-	})
-	wx.setPageStyle({
-		style: {
-		  overflow: 'auto'
-		}
-	  })
+    })
+    wx.setPageStyle({
+      style: {
+        overflow: 'auto'
+      }
+    })
   },
-  loginDetail(){//登录
-    let left=this
+  loginDetail() {//登录
     axios.get(api.loginDetail).then(res => {
-        if(res.data.code==200 && res.data.data){
-           wx.setStorageSync('phone', res.data.data.phone)
-           wx.setStorageSync('tenantId', res.data.data.tenantId)
-           wx.setStorageSync('userId', res.data.data.userId)
-           wx.setStorageSync('companyName', res.data.data.companyName)
-           wx.setStorageSync('roleCode', res.data.data.roleCode)
-            wx.redirectTo({
-              url: '/pages/freshIndex/index',
-            })
-        }else{
-          wx.redirectTo({
-            url: '/pages/newLogin/login/login',
-          })
-        }
+      if (res.data.code == 200 && res.data.data) {
+        wx.setStorageSync('phone', res.data.data.phone)
+        wx.setStorageSync('tenantId', res.data.data.tenantId)
+        wx.setStorageSync('userId', res.data.data.userId)
+        wx.setStorageSync('companyName', res.data.data.companyName)
+        wx.setStorageSync('roleCode', res.data.data.roleCode)
+        wx.setStorageSync('isRoomSystem', res.data.data.isRoomSystem)
+        wx.redirectTo({
+          url: '/pages/freshIndex/index',
+        })
+      } else {
+        wx.redirectTo({
+          url: '/pages/newLogin/login/login',
+        })
+      }
     })
   },
   switch() {

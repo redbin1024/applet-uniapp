@@ -1,5 +1,18 @@
-.main{
-	padding: 0 32rpx;
+page {
+  background: #f8fafc;
+}
+.main {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 24rpx 32rpx 120rpx;
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+}
+.info-card, .log-card {
+  background: #ffffff;
+  border-radius: 30rpx;
+  padding: 10rpx 30rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 8rpx 24rpx rgba(37, 99, 235, 0.08);
 }
 .list{
 	display: flex;
@@ -44,9 +57,10 @@
 	color: #3F6FFF;
 }
 .followUpLogs{
-	padding: 24rpx 24rpx;
-	border-radius: 20rpx;
-	background: #F9F9F9;
+    background: #f8fafc;
+	padding: 24rpx;
+	border-radius: 16rpx;
+    margin: 16rpx 0 24rpx;
 	min-height: 200rpx;
 }
 .btn{
@@ -56,9 +70,9 @@
 .btn1{
 	width: 45%;
 	height: 80rpx;
-	background: #E8EEFF;
+	background: #eff6ff;
 	border-radius: 100rpx;
-	color: #3F6FFF;
+	color: #2563eb;
 	font-size: 28rpx;
 	text-align: center;
 	line-height: 80rpx;
@@ -66,7 +80,8 @@
 .btn2{
 	width: 45%;
 	height: 80rpx;
-	background: #3F6FFF;
+	background: linear-gradient(135deg, #2563eb, #3b82f6);
+    box-shadow: 0 4rpx 10rpx rgba(37, 99, 235, 0.2);
 	border-radius: 100rpx;
 	color: #ffffff;
 	font-size: 28rpx;

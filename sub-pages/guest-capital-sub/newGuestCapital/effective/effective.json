@@ -1,4 +1,6 @@
 {
-  "usingComponents": {},
+  "usingComponents": {
+    "guest-card": "/components/guest-card/index"
+  },
   "navigationBarTitleText": "有效"
 }

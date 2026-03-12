@@ -1,232 +1,258 @@
-<view class="main">
-	 <!-- <view class="headTab">
-		 <view wx:for="{{tabList}}" wx:key="index" class="{{index==tabIndex?'activeTab':'tab'}}" bindtap="tab" data-index="{{index}}">
-			 {{item.name}}
-		 </view>
-	 </view> -->
-	 <!-- 页面的 wxml 文件 -->
-<scroll-view class="tab-bar-container" scroll-x="true" style="width: 100%">
-  <view class="tab-bar">
-    <block wx:for="{{tabList}}" wx:key="index">
-      <view class="{{item.index==tabIndex?'activeTab':'tab'}}" style="margin-right: 50rpx;" bindtap="tab" data-index="{{item.index}}">
-        {{item.name}}
-      </view>
-    </block>
-  </view>
-</scroll-view>
+<view class="page-container">
 
-	 <view class="content">
-		 <view class="personCharges">
-			<view class="headInput" >
-				<view class="headInput1">
-				<image src="http://cdn.xiaodingdang1.com/2024/10/15/f4577159d7ac4ae8b58bc1cb267bf955.png" mode="" style="width: 30rpx;height: 32rpx;"/>
-				</view>
-				<input type="text" placeholder="请输入客户姓名或手机号" class="headInput2" bindinput='bindInput1' />
-				<view class="headInputBtn" bindtap="headInputBtn">
-					搜索
-				</view>
-			</view>
-			<view class="headInput3" bindtap="openPopup" data-index="4">
-				<view>
-					筛选
-				</view>
-				<image src="http://cdn.xiaodingdang1.com/2024/10/15/4f7bd97ce1634e5f92a9a7f429045bce.png" mode="" style="width: 22rpx;height: 14rpx;margin-left: 10rpx;"/>
-			</view>
-		 </view>
-		<!-- <view class="personCharges">
-			<view class="personCharge">
-				<picker bindchange="bindPickerChange" mode="selector" mode:value="{{selectedIndex}}" range="{{chargeList}}" range-key="name">
-					<view class="pickers">
-						<view class="picker">
-							{{selectedIndex==-1?'负责人':chargeList[selectedIndex].name}}
-						</view>
-						<image src="http://cdn.xiaodingdang1.com/2024/10/09/ce85f4a71f134db089186576c7946706.png" mode="" style="width: 18rpx;height: 12rpx;margin-left: 10rpx;"/>
-					</view>
-				</picker>
-			</view>
-			<view class="personCharge">
-				<picker bindchange="bindPickerChanges" mode="selector" mode:value="{{setMealIndex}}" range="{{setMealList}}" range-key="packageName">
-					<view class="pickers">
-						<view class="picker">
-							{{setMealIndex==-1?'套餐':setMealList[setMealIndex].packageName}}
-						</view>
-						<image src="http://cdn.xiaodingdang1.com/2024/10/09/ce85f4a71f134db089186576c7946706.png" mode="" style="width: 18rpx;height: 12rpx;margin-left: 10rpx;"/>
-					</view>
-				</picker>
-			</view>
-			<view class="personCharge">
-				<picker mode="date" value="{{signDate}}"  bindchange="bindDateChange">
-					<view class="pickers">
-						<view class="picker">
-							{{signDate}}
-						 </view>
-						<image src="http://cdn.xiaodingdang1.com/2024/10/09/ce85f4a71f134db089186576c7946706.png" mode="" style="width: 18rpx;height: 12rpx;margin-left: 10rpx;"/>
-					</view>
-				</picker>
-			</view>
-		</view> -->
-		<view  class="lists">
-		 <view class="list" wx:for="{{myPageList}}" wx:key="index">
-			<view bindtap="log" data-id="{{item.id}}">
-			 <view class="listTitle">
-				 <view>
-					<text>{{item.customerName}}</text>
-					<text class="listTitle1">{{item.tel}}</text>
-				 </view>
-				 <view class="status">
-					{{item.actualPaymentType==0?'已交定金':item.actualPaymentType==1?'已交合同金':item.actualPaymentType==3?'已取消':''}} 
-				 </view>
-			 </view>
-			 <view class="lists1">
-				 <view class="list1">
-					 <view class="list1_1">
-						 <view class="	{{item.actualPaymentType==0?'list1_2':item.actualPaymentType==1?'list1_2_1':''}} ">
-							{{item.actualPaymentType==0?'定':item.actualPaymentType==1?'合':''}} 
-						 </view>
-						 <view class="list1_3">
-							实收：
-						 </view>
-					 </view>
-					 <view>
-						{{item.paymentAmount}}元
-					 </view>
-				 </view>
-				 <view class="list1">
-					签约人：{{item.salesName}}
-				 </view>
-			 </view>
-			 <view class="list2">
-				 <view>
-					签约套餐：
-				 </view>
-				 <view>
-					{{item.packageName}}
-				 </view>
-			 </view>
-			 <view class="list2">
-				<view>
-					签约时间：
-				</view>
-				<view>
-					{{item.contractSignDate}}
-				</view>
-			</view>
-			<view class="list2">
-				<view>
-					服务开始时间：
-				</view>
-				<view>
-					{{item.serviceStartDate}}
-				</view>
-			</view>
-			</view>
-			<view class="fgx">
-			</view>
-			<view class="list3">
-				<!-- <view class="list3_1" bindtap="phoneCall" data-tel="{{item.salesTel}}">
-					<image src="http://cdn.xiaodingdang1.com/2024/09/05/2d9b7ed86f7c4972ad38e60ca9f29de9.png" mode="" style="width: 24rpx;height: 24rpx;"/>
-					<view class="list3_3">
-						联系销售
-					</view>
-				</view> -->
-				<view class="list3_2" bindtap="log" data-id="{{item.id}}">
-					<image src="http://cdn.xiaodingdang1.com/2024/11/04/209b4c62e04b41a4bdb291af76b2eeb6.png" mode="" style="width: 24rpx;height: 28rpx;"/>
-					<view class="list3_3">
-						查看
-					</view>
-				</view>
-						<!-- <view class="list3_1" bindtap="cancel" data-item="{{item}}" wx:if="{{item.actualPaymentType!=3}}">
-					<image src="http://cdn.xiaodingdang1.com/2024/11/04/6b68c4e0cd774958a5a7b01fd6329a5d.png" mode="" style="width: 24rpx;height: 24rpx;"/>
-					<view class="list3_3">
-						取消订单
-					</view>
-				</view> -->
-			</view>
-		 </view>
-		 </view>
-		 <view wx:if="{{types==2}}" class="more">
-			没有更多数据了
-	</view>
-	<view wx:if="{{types==1&&toLoad}}" class="more">
-			努力加载中....
-	</view> 
-	 </view>
-	 <!-- 右边弹窗 -->
-	 <view>
-<view class="popup-box" wx:if="{{showIndex=='4'}}" bindtap="closePopup1" ></view> 
-<view class="info-right" wx:if="{{showIndex=='4'}}" >
-  <view class="row-info">
-    <view>
-      <text class="line left-line"></text>
-      <text>全部筛选</text>
-      <text class="line right-line"></text>
-		</view>
-	</view>
-	<view class="row-info1">
-		<view>
-			负责人
-		</view>
-		<view class="tabList">
-			<view wx:for="{{chargeList}}" wx:key="index" class="{{chargeIndex==index?'activeTabTitle':'tabTitle'}}" bindtap="chargeTab" data-index="{{index}}" data-userid="{{item.userId}}"> 
-				{{item.name}}
-			</view>
-		</view>
-	</view>
-	<view class="row-info1">
-		<view>
-			套餐
-		</view>
-		<view class="tabList">
-			<view wx:for="{{setMealList}}" wx:key="index" class="{{setMealIndex==index?'activeTabTitle':'tabTitle'}}" bindtap="setMealTab" data-index="{{index}}" data-packageid="{{item.packageId}}">
-				{{item.packageName}}
-			</view>
-		</view>
-	</view>
-	<view class="row-info1">
-		<view>
-			签约时间
-		</view>
-		<view class="tabList">
-			<view wx:for="{{dateList}}" wx:key="index" class="{{dateIndex==index?'activeTabTitle':'tabTitle'}}" bindtap="dateTab" data-index="{{index}}" data-datetype="{{item.dateType}}">
-				{{item.name}}
-			</view>
-		</view>
-		<view class="dateSelect">
-			<view class="dateSelect1">
-				<picker mode="date" value="{{date1}}"  bindchange="bindDateChange1">
-					<view class="picker">
-						 {{date1?date1:'选择开始日期'}}
-					</view>
-				</picker>
-			</view>
-			<view>
-				--
-			</view>
-			<view class="dateSelect1">
-				<picker mode="date" value="{{date2}}"  bindchange="bindDateChange2">
-					<view class="picker">
-						 {{date2?date2:'选择结束日期'}}
-					</view>
-				</picker>
-			</view>
-		</view>
-	</view>
-	<view class="row-info1">
-		<view>
-			入住状态
-		</view>
-		<view class="tabList">
-			<view wx:for="{{statusList}}" wx:key="index" class="{{statusIndex==index?'activeTabTitle':'tabTitle'}}" bindtap="statusTab" data-index="{{index}}" data-type="{{item.type}}">
-				{{item.name}}
-			</view>
-		</view>
-	</view>
-	<view class="black">
-	</view>
-  <view class="row-btn fixed">
-    <view class="left-btn" bindtap="closePopup">清空选择</view>
-    <view class="right-btn" bindtap="verify">确定</view>
+  <!-- Tab 滚动栏 -->
+  <scroll-view class="tab-bar-wrap" scroll-x="true">
+    <view class="tab-bar">
+      <block wx:for="{{ tabList }}" wx:key="index">
+        <view
+          class="tab-item {{ item.index == tabIndex ? 'tab-item-active' : '' }}"
+          bindtap="tab"
+          data-index="{{ item.index }}"
+        >
+          {{ item.name }}
+          <view class="tab-active-line" wx:if="{{ item.index == tabIndex }}"></view>
+        </view>
+      </block>
+    </view>
+  </scroll-view>
+
+  <!-- 主内容区 -->
+  <view class="main-content">
+
+    <!-- 搜索 & 筛选栏 -->
+    <view class="search-filter-bar">
+      <!-- 搜索框 -->
+      <view class="search-bar">
+        <view class="icon-svg icon-search search-icon"></view>
+        <input
+          class="search-input"
+          type="text"
+          placeholder="搜索客户姓名或手机号"
+          placeholder-class="search-placeholder"
+          bindinput="bindInput1"
+        />
+        <view class="search-btn" bindtap="headInputBtn">搜索</view>
+      </view>
+      <!-- 筛选按钮 -->
+      <view class="filter-btn" bindtap="openPopup" data-index="4">
+        <view class="icon-svg icon-sliders"></view>
+        <text class="filter-btn-text">筛选</text>
+      </view>
+    </view>
+
+    <!-- 合同列表 -->
+    <view class="contract-list">
+      <view
+        class="contract-card"
+        wx:for="{{ myPageList }}"
+        wx:key="index"
+        bindtap="log"
+        data-id="{{ item.id }}"
+      >
+        <!-- 支付类型标签（右上角） -->
+        <view
+          class="payment-badge {{
+            item.actualPaymentType == 0
+              ? 'badge-deposit'
+              : item.actualPaymentType == 1
+                ? 'badge-contract'
+                : item.actualPaymentType == 3
+                  ? 'badge-cancel'
+                  : 'badge-default'
+          }}"
+        >
+          {{
+            item.actualPaymentType == 0
+              ? '已交定金'
+              : item.actualPaymentType == 1
+                ? '已交合同金'
+                : item.actualPaymentType == 3
+                  ? '已取消'
+                  : '--'
+          }}
+        </view>
+
+        <!-- 客户信息头部 -->
+        <view class="card-header">
+          <view class="avatar-wrap">
+            <view class="icon-svg icon-user card-avatar-icon"></view>
+          </view>
+          <view class="customer-info">
+            <view class="customer-name-row">
+              <text class="customer-name">{{ item.customerName }}</text>
+              <text class="customer-tel">{{ item.tel }}</text>
+            </view>
+            <!-- 支付类型小徽章 -->
+            <view class="payment-type-tag {{
+              item.actualPaymentType == 0
+                ? 'type-deposit'
+                : item.actualPaymentType == 1
+                  ? 'type-contract'
+                  : ''
+            }}" wx:if="{{ item.actualPaymentType == 0 || item.actualPaymentType == 1 }}">
+              {{ item.actualPaymentType == 0 ? '定' : '合' }}
+            </view>
+          </view>
+        </view>
+
+        <!-- 分隔线 -->
+        <view class="card-divider"></view>
+
+        <!-- 信息网格 -->
+        <view class="card-info-grid">
+          <view class="info-row">
+            <view class="info-item">
+              <view class="icon-svg icon-dollar info-icon"></view>
+              <text class="info-label">实收：</text>
+              <text class="info-value amount-value">{{ item.paymentAmount }}元</text>
+            </view>
+            <view class="info-item">
+              <view class="icon-svg icon-user-small info-icon"></view>
+              <text class="info-label">签约人：</text>
+              <text class="info-value">{{ item.salesName }}</text>
+            </view>
+          </view>
+          <view class="info-row">
+            <view class="info-item info-item-full">
+              <view class="icon-svg icon-package info-icon"></view>
+              <text class="info-label">套餐：</text>
+              <text class="info-value info-package">{{ item.packageName }}</text>
+            </view>
+          </view>
+          <view class="info-row">
+            <view class="info-item">
+              <view class="icon-svg icon-clock info-icon"></view>
+              <text class="info-label">签约：</text>
+              <text class="info-value">{{ item.contractSignDate }}</text>
+            </view>
+            <view class="info-item">
+              <view class="icon-svg icon-calendar info-icon"></view>
+              <text class="info-label">开始：</text>
+              <text class="info-value">{{ item.serviceStartDate }}</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 底部操作 -->
+        <view class="card-footer">
+          <view class="detail-btn" bindtap="log" data-id="{{ item.id }}">
+            <view class="icon-svg icon-eye detail-icon"></view>
+            <text>查看详情</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加载状态 -->
+    <view class="load-tip" wx:if="{{ types == 2 }}">
+      <view class="icon-svg icon-check-all load-icon"></view>
+      <text>没有更多数据了</text>
+    </view>
+    <view class="load-tip load-tip-ing" wx:if="{{ types == 1 && toLoad }}">
+      <text>努力加载中…</text>
+    </view>
+
   </view>
 </view>
-</view>
+
+<!-- 右侧筛选抽屉蒙层 -->
+<view class="drawer-mask" wx:if="{{ showIndex == '4' }}" bindtap="closePopup1"></view>
+
+<!-- 右侧筛选抽屉 -->
+<view class="filter-drawer" wx:if="{{ showIndex == '4' }}">
+  <!-- 抽屉标题 -->
+  <view class="drawer-header">
+    <view class="drawer-line left-line"></view>
+    <text class="drawer-title">全部筛选</text>
+    <view class="drawer-line right-line"></view>
+  </view>
+
+  <!-- 负责人 -->
+  <view class="drawer-section">
+    <text class="drawer-section-label">负责人</text>
+    <view class="chip-list">
+      <view
+        wx:for="{{ chargeList }}"
+        wx:key="index"
+        class="chip {{ chargeIndex == index ? 'chip-active' : '' }}"
+        bindtap="chargeTab"
+        data-index="{{ index }}"
+        data-userid="{{ item.userId }}"
+      >{{ item.name }}</view>
+    </view>
+  </view>
+
+  <!-- 套餐 -->
+  <view class="drawer-section">
+    <text class="drawer-section-label">套餐</text>
+    <view class="chip-list">
+      <view
+        wx:for="{{ setMealList }}"
+        wx:key="index"
+        class="chip {{ setMealIndex == index ? 'chip-active' : '' }}"
+        bindtap="setMealTab"
+        data-index="{{ index }}"
+        data-packageid="{{ item.packageId }}"
+      >{{ item.packageName }}</view>
+    </view>
+  </view>
+
+  <!-- 签约时间 -->
+  <view class="drawer-section">
+    <text class="drawer-section-label">签约时间</text>
+    <view class="chip-list">
+      <view
+        wx:for="{{ dateList }}"
+        wx:key="index"
+        class="chip {{ dateIndex == index ? 'chip-active' : '' }}"
+        bindtap="dateTab"
+        data-index="{{ index }}"
+        data-datetype="{{ item.dateType }}"
+      >{{ item.name }}</view>
+    </view>
+    <!-- 自定义日期选择 -->
+    <view class="date-range">
+      <view class="date-picker-wrap">
+        <picker mode="date" value="{{ date1 }}" bindchange="bindDateChange1">
+          <view class="date-picker-inner">
+            <view class="icon-svg icon-calendar date-cal-icon"></view>
+            <text class="date-picker-text">{{ date1 ? date1 : '开始日期' }}</text>
+          </view>
+        </picker>
+      </view>
+      <text class="date-range-sep">—</text>
+      <view class="date-picker-wrap">
+        <picker mode="date" value="{{ date2 }}" bindchange="bindDateChange2">
+          <view class="date-picker-inner">
+            <view class="icon-svg icon-calendar date-cal-icon"></view>
+            <text class="date-picker-text">{{ date2 ? date2 : '结束日期' }}</text>
+          </view>
+        </picker>
+      </view>
+    </view>
+  </view>
+
+  <!-- 入住状态 -->
+  <view class="drawer-section">
+    <text class="drawer-section-label">入住状态</text>
+    <view class="chip-list">
+      <view
+        wx:for="{{ statusList }}"
+        wx:key="index"
+        class="chip {{ statusIndex == index ? 'chip-active' : '' }}"
+        bindtap="statusTab"
+        data-index="{{ index }}"
+        data-type="{{ item.type }}"
+      >{{ item.name }}</view>
+    </view>
+  </view>
+
+  <!-- 占位 -->
+  <view class="drawer-placeholder"></view>
+
+  <!-- 底部按钮 -->
+  <view class="drawer-footer">
+    <view class="drawer-btn drawer-btn-reset" bindtap="closePopup">清空选择</view>
+    <view class="drawer-btn drawer-btn-confirm" bindtap="verify">确定</view>
+  </view>
 </view>

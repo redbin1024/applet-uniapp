@@ -1,323 +1,605 @@
 <wxs src="../../../wxs/filter.wxs" module="filter"></wxs>
-<navigation background="{{bgColor}}"  color="{{wzColor}}" title='客资管理' isSowArrow="{{true}}"></navigation>
-<view class="main">
-	<view class="mains">
-	<view class="headImg">
-		<image src="http://cdn.xiaodingdang1.com/2025/01/10/6ac95815461e495cbaa8e35118b0c144.png" mode=""/>
-	</view>
-	<view class="remind" wx:for="{{getMyReminders}}" wx:key="index" wx:if="{{index<1}}" bindtap="inform">
-		<view class="remind_1">
-			<image src="http://cdn.xiaodingdang1.com/2025/01/13/8f9275de8ce54d6e9d20634df7625165.png" mode="" style="width: 50rpx;height: 50rpx;border-radius: 100rpx;"/>
-			<view class="remind_2">
-				{{item.note}}
-			</view>
-		</view>
-		<view class="remind_3">
-			{{item.reminderDate}}
-		</view>
-	</view>
-	<!--线索数据-->
-	<view class="threadData">
-		<view class="threadData_1">
-			<view class="threadData_2">
-				线索数据
-			</view>
-			<view class="threadTab">
-				<view class="problemtitle1">
-					<view wx:for="{{timeTabList}}" wx:key="index" class="{{timeTabIndex==index?'timeTabActive':'problemtitle2'}}" bindtap="timeTab" data-index="{{index}}" data-month="{{item.month}}">
-						{{item.name}}
-					</view>
-				</view>
-				<view class="dateSel">
-					<picker bindchange="bindPickerChange3" mode="selector" mode:value="{{indexSel2}}" range="{{cloeList1}}" range-key="name">
-           <view class="picker">
-            <view class="pickerTitle">
-							{{choicename}}
-						</view>
-            <image
-            src="http://cdn.xiaodingdang1.com/2024/09/04/02355be628434f89a391294d986a8e98.png" style="width: 22rpx;height: 18rpx;">
-           </image>
-           </view>
-           </picker>
-				</view>
-			</view>
-		</view>
-		<view class="threadData1_5">
-			<view class="threadData1" bindtap="mkList">
-				<view>
-					<image src="http://cdn.xiaodingdang1.com/2025/01/13/354d3aa08f9a4e299a025e76e19c5645.png" mode="" style="width: 64rpx;height: 64rpx;"/>
-				</view>
-				<view class="threadData1_4">
-					<view class="threadData1_2">
-						{{leadStats.leads}}
-					</view>
-					<view class="threadData1_1">
-						<view class="threadData1_3">
-							毛客
-						</view>
-						<view class="threadData1_4">
-							<image src="http://cdn.xiaodingdang1.com/2025/01/13/d2c389aa792047a08ae99d21d5e73312.png" mode="" style="width: 23rpx;height: 23rpx;"/>
-						</view>
-					</view>
-				</view>
-			</view>
-			<view class="threadData1" bindtap="followup">
-				<view>
-					<image src="http://cdn.xiaodingdang1.com/2025/03/12/8b3c6698415744cdb6010b6b7496d89f.png" mode="" style="width: 64rpx;height: 64rpx;"/>
-				</view>
-				<view class="threadData1_4">
-					<view class="threadData1_2">
-						{{leadStats.followUp}}
-					</view>
-					<view class="threadData1_1">
-						<view class="threadData1_3">
-							跟进
-						</view>
-						<view class="threadData1_4">
-							<image src="http://cdn.xiaodingdang1.com/2025/01/13/d2c389aa792047a08ae99d21d5e73312.png" mode="" style="width: 23rpx;height: 23rpx;"/>
-						</view>
-					</view>
-				</view>
-			</view>
-			<view class="threadData1" bindtap="effective">
-				<view>
-					<image src="http://cdn.xiaodingdang1.com/2025/01/13/d72dbd32921a4c539fca2ede53098bd2.png" mode="" style="width: 64rpx;height: 64rpx;"/>
-				</view>
-				<view class="threadData1_4">
-					<view class="threadData1_2">
-						{{leadStats.validLeads}}
-					</view>
-					<view class="threadData1_1">
-						<view class="threadData1_3">
-							有效
-						</view>
-						<view class="threadData1_4">
-							<image src="http://cdn.xiaodingdang1.com/2025/01/13/d2c389aa792047a08ae99d21d5e73312.png" mode="" style="width: 23rpx;height: 23rpx;"/>
-						</view>
-					</view>
-				</view>
-			</view>
-			<view class="threadData1" bindtap="reachtheStore">
-				<view>
-					<image src="http://cdn.xiaodingdang1.com/2025/01/13/f260b13aabe7487bba7077cfacecae1c.png" mode="" style="width: 64rpx;height: 64rpx;"/>
-				</view>
-				<view class="threadData1_4">
-					<view class="threadData1_2">
-						{{leadStats.arrivals}}
-					</view>
-					<view class="threadData1_1">
-						<view class="threadData1_3">
-							到店
-						</view>
-						<view class="threadData1_4">
-							<image src="http://cdn.xiaodingdang1.com/2025/01/13/d2c389aa792047a08ae99d21d5e73312.png" mode="" style="width: 23rpx;height: 23rpx;"/>
-						</view>
-					</view>
-				</view>
-			</view>
-			<view class="threadData1" bindtap="transaction">
-				<view>
-					<image src="http://cdn.xiaodingdang1.com/2025/01/13/1b514d21af2c47778734b9f4fffa1bf3.png" mode="" style="width: 64rpx;height: 64rpx;"/>
-				</view>
-				<view class="threadData1_4">
-					<view class="threadData1_2">
-						{{leadStats.deals}}
-					</view>
-					<view class="threadData1_1">
-						<view class="threadData1_3">
-							成交
-						</view>
-						<view class="threadData1_4">
-							<image src="http://cdn.xiaodingdang1.com/2025/01/13/d2c389aa792047a08ae99d21d5e73312.png" mode="" style="width: 23rpx;height: 23rpx;"/>
-						</view>
-					</view>
-				</view>
-			</view>
-			<view class="threadData1">
-				<view>
-					<image src="http://cdn.xiaodingdang1.com/2025/01/13/7f1882ed4db842999dd0175e4ae46e94.png" mode="" style="width: 64rpx;height: 64rpx;"/>
-				</view>
-				<view class="threadData1_4">
-					<view class="threadData1_2">
-						{{leadStats.amount}}
-					</view>
-					<view class="threadData1_1">
-						<view class="threadData1_3">
-							金额
-						</view>
-						<!-- <view class="threadData1_4">
-							<image src="http://cdn.xiaodingdang1.com/2025/01/13/d2c389aa792047a08ae99d21d5e73312.png" mode="" style="width: 23rpx;height: 23rpx;"/>
-						</view> -->
-					</view>
-				</view>
-			</view>
-		</view>
-	</view>
-	<view class="highSeasBtn">
-			<!--客户公海-->
-		<view class="highSeas" 	bindtap="highSeas">
-			<image src="http://cdn.xiaodingdang1.com/2025/02/11/23512d4dfa4b4ceea05dc2d4107ec374.png" mode="" style="width: 68rpx;height: 68rpx;"/>
-			<view>
-				<view class="highTitle">
-					客户公海
-				</view>
-				<!-- <view class="highTitle1">
-					智能化分配客户
-				</view> -->
-			</view>
-		</view>
-			<!--订单查看-->
-			<view class="highSeas" bindtap="highSeas1">
-				<image src="http://cdn.xiaodingdang1.com/2025/02/11/18191d0ba5854e9683f0e9f5ccf067f0.png" mode="" style="width: 68rpx;height: 68rpx;"/>
-				<view>
-					<view class="highTitle">
-						订单查看
-					</view>
-					<!-- <view class="highTitle1">
-						快速查询订单
-					</view> -->
-				</view>
-			</view>
-				<!--客户存档-->
-				<view class="highSeas" bindtap="archived">
-					<image src="http://cdn.xiaodingdang1.com/2025/07/25/e8e683e954c9452894132eb71ae4b31a.png" mode="" style="width: 68rpx;height: 68rpx;"/>
-					<view>
-						<view class="highTitle">
-							客户存档
-						</view>
-						<!-- <view class="highTitle1">
-							快速查询订单
-						</view> -->
-					</view>
-				</view>
-	</view>
-	<!--标签分类-->
-	<view class="threadData">
-		<view class="threadData_2">
-			标签分类
-		</view>
-		<view class="tag" wx:if="{{!showTag}}">
-			<view wx:for="{{tagGroup}}" wx:key="index" class="tag1" wx:if="{{index<=4}}" bindtap="tag" data-name="{{item.tagName}}" data-num="{{item.num}}" data-id="{{item.customerTagId}}">
-				{{item.tagName}}{{item.num}}
-			</view>
-			<view class="tag3" bindtap="unfold" wx:if="{{tagGroup.length>4}}">
-				<view class="tag2">
-					展开
-				</view>
-					<image src="http://cdn.xiaodingdang1.com/2025/01/13/bea7e86d30384f589aa70a8b5348b557.png" mode="" style="width: 20rpx;height: 10rpx;margin-left: 6rpx;"/>
-			</view>
-		</view>
-		<view class="tag" wx:if="{{showTag}}">
-			<view wx:for="{{tagGroup}}" wx:key="index" class="tag1" bindtap="tag" data-name="{{item.tagName}}" data-num="{{item.num}}" data-id="{{item.customerTagId}}">
-				 {{item.tagName}}{{item.num}}
-			</view>
-			<view class="tag3" bindtap="unfold">
-				<view class="tag2">
-					收起
-				</view>
-					<image src="http://cdn.xiaodingdang1.com/2025/01/13/0cc2575b5ec6437899ba663c3c96d854.png" mode="" style="width: 24rpx;height: 24rpx;margin-left: 6rpx;"/>
-			</view>
-		</view>
-	</view>
-		<!--意向度-->
-		<view class="threadData">
-        <view class="intentionTab">
-					 <view wx:for="{{tabList}}" wx:key="index" bindtap="titleClick"  data-index="{{index}}"  data-intentleve="{{item.name}}" style="font-weight: bold; color: {{item.activeColor}};">
-						 <view class="{{currentIndex==index?'intentionTabActive_1':'intentionTab_1'}}">
-							{{item.name}}
-						 </view>
-						 <view class="intentionTab_2">
-							({{index==0?myStats.highIntent:index==1?myStats.mediumIntent:index==2?myStats.lowIntent:index==3?myStats.highIntent+myStats.mediumIntent+myStats.lowIntent:''}})
-							</view>
-					 </view>
-				</view>
-				<view class="selIf">
-					<view class="selIf_1">
-						<picker bindchange="bindPickerChange4" mode="selector" mode:value="{{choiceIndex1}}" range="{{userPage}}" range-key="name">
-						<view class="picker">
-							<view class="pickerTitle1">
-								筛选:
-							</view>
-						 <view class="pickerTitle2">
-							{{nickname}}
-						 </view>
-						 <image
-						 src="http://cdn.xiaodingdang1.com/2024/09/04/02355be628434f89a391294d986a8e98.png" style="width: 22rpx;height: 18rpx;">
-						</image>
-						</view>
-						</picker>
-					</view>
-					<view class="selIf_1">
-						<picker  bindchange="bindPickerChange5" mode="selector" mode:value="{{choiceIndex2}}" range="{{downList}}" range-key="name">
-						<view class="picker">
-							<view class="pickerTitle1">
-								筛选:
-							</view>
-						 <view class="pickerTitle2">
-							{{timeCycle=='month'?'本月':'历史'}}
-						 </view>
-						 <image
-						 src="http://cdn.xiaodingdang1.com/2024/09/04/02355be628434f89a391294d986a8e98.png" style="width: 22rpx;height: 18rpx;">
-						</image>
-						</view>
-						</picker>
-					</view>
-				</view>
-		</view>
-			<!--意向度数据-->
-			<view class="threadData" wx:for="{{myPageList}}" wx:key="index" bindtap="popUpShow"  data-customerid="{{item.customerId}}">
-         <view class="list1">
-					 <view class="list1_1">
-						 <text>{{item.name}}</text><text>{{item.tel}}</text>
-					 </view>
-					 <view class="status" wx:if="{{item.intentLeve=='高意向'}}" style="color: #3F6FFF;">
-						 高意向
-					 </view>
-					 <view class="status" wx:if="{{item.intentLeve=='中意向'}}" style="color: #F84343;">
-						中意向
-					</view>
-					<view class="status" wx:if="{{item.intentLeve=='低意向'}}" style="color: #34D1BF;">
-						低意向
-					</view>
-				 </view>
-				 <view class="log" wx:if="{{item.intentLeveRecords.length>0}}">
-					 <view class="log3" wx:for="{{[1,2,3,4]}}" wx:key="index">
-						<view class="log1">
-							操作日志：{{item.intentLeveRecords[item.intentLeveRecords.length-1].note}}
-						 </view>
-						 <view class="log2">
-							操作时间：	{{item.intentLeveRecords[item.intentLeveRecords.length-1].createTime}}
-						 </view>
-					 </view>
-				 </view>
-				 <view class="tag_4" wx:if="{{item.intentLeveRecords.length>0}}">
-					<view class="tag_1" >
-						{{item.intentLeveRecords[0].intentLeve=='高意向'?'高':item.intentLeveRecords[0].intentLeve=='低意向'?'低':tem.intentLeveRecords[0].intentLeve=='中意向'?'中':''}}
-					</view>
-					<view class="tag_2" wx:if="{{item.intentLeveRecords.length>1}}">
-						→
-					</view>
-					<view class="tag_3" wx:if="{{item.intentLeveRecords.length>1}}">
-						{{item.intentLeveRecords[1].intentLeve=='高意向'?'高':item.intentLeveRecords[1].intentLeve=='低意向'?'低':tem.intentLeveRecords[1].intentLeve=='中意向'?'中':''}}
-					</view>
-				</view>
-				 <view class="list1_3">
-					 <image src="http://cdn.xiaodingdang1.com/2025/01/23/e9549506877b4a3ab2d1fde3c1adfa74.png" mode="" style="width: 30rpx;height: 30rpx;"/>
-					 <view class="list1_4">
-						业务负责人 : <text class="list1_5">	{{item.followerName}}</text> 
-					 </view>
-				 </view>
-				 <view class="list1_3">
-					<image src="http://cdn.xiaodingdang1.com/2025/01/23/7ff6c6180ed34979abd7c8edf884b5db.png" mode="" style="width: 30rpx;height: 30rpx;"/>
-					<view class="list1_4">
-						创建时间：{{item.createTime}}
-					</view>
-				</view>
-				<view class="logRemark">
-					<view class="remark">
-						查看客户备注
-					</view>
-				</view>
-			</view>
-</view>
+
+<view class="page-container">
+  <navigation
+    background="{{ bgColor }}"
+    color="{{ wzColor }}"
+    title="客资管理"
+    isSowArrow="{{ true }}"
+  ></navigation>
+
+  <view class="main-content">
+    <!-- ① 提醒（两种模式共用） -->
+    <block wx:if="{{ getMyReminders && getMyReminders.length > 0 }}">
+      <view
+        class="remind"
+        wx:for="{{ getMyReminders }}"
+        wx:key="index"
+        wx:if="{{ index < 1 }}"
+        bindtap="inform"
+      >
+        <view class="remind-left">
+          <image
+            src="http://cdn.xiaodingdang1.com/2025/01/13/8f9275de8ce54d6e9d20634df7625165.png"
+            class="remind-icon"
+          ></image>
+          <text class="remind-text">{{ item.note }}</text>
+        </view>
+        <text class="remind-time">{{ item.reminderDate }}</text>
+      </view>
+    </block>
+
+    <!-- ② Banner — 文案按 isRoomSystem 区分（两种模式相同卡片样式） -->
+    <view class="banner-section">
+      <view class="banner-card">
+        <view class="decor-1"></view>
+        <view class="decor-2"></view>
+        <view class="banner-content">
+          <text class="banner-subtitle" wx:if="{{ !isRoomSystem }}"
+            >助力商家</text
+          >
+          <text class="banner-subtitle" wx:if="{{ isRoomSystem }}"
+            >高效排房</text
+          >
+          <text class="banner-title" wx:if="{{ !isRoomSystem }}"
+            >高效会员招募</text
+          >
+          <text class="banner-title" wx:if="{{ isRoomSystem }}"
+            >客资智能管理</text
+          >
+          <text class="banner-desc" wx:if="{{ !isRoomSystem }}"
+            >智能化客资管理，提升转化效率</text
+          >
+          <text class="banner-desc" wx:if="{{ isRoomSystem }}"
+            >排房系统客资管理，精准跟进客户</text
+          >
+        </view>
+        <view class="banner-icon-bg">
+          <view class="icon-svg icon-users banner-icon"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- ③ 线索数据统计（两种模式相同卡片样式） -->
+    <view class="stats-section">
+      <view class="stats-card">
+        <view class="stats-header">
+          <text class="stats-title">线索数据</text>
+          <view class="stats-filters">
+            <view class="filter-tabs">
+              <view
+                wx:for="{{ timeTabList }}"
+                wx:key="index"
+                class="filter-tab {{ timeTabIndex == index ? 'active' : '' }}"
+                bindtap="timeTab"
+                data-index="{{ index }}"
+                data-month="{{ item.month }}"
+                >{{ item.name }}</view
+              >
+            </view>
+            <picker
+              bindchange="bindPickerChange3"
+              mode="selector"
+              value="{{ indexSel2 }}"
+              range="{{ cloeList1 }}"
+              range-key="name"
+              class="date-picker"
+            >
+              <view class="date-picker-inner">
+                <text class="icon-svg icon-calendar"></text>
+                <text class="date-text">{{ choicename }}</text>
+                <text class="icon-svg icon-chevron-down"></text>
+              </view>
+            </picker>
+          </view>
+        </view>
+
+        <view class="stats-grid">
+          <view class="stat-item" bindtap="mkList">
+            <view class="stat-top">
+              <view class="stat-icon-wrapper bg-blue-50">
+                <view class="icon-svg icon-user-plus text-blue-600"></view>
+              </view>
+              <view class="icon-svg icon-chevron-right stat-chevron"></view>
+            </view>
+            <view class="stat-value text-blue-600">{{
+              leadStats.leads || 0
+            }}</view>
+            <view class="stat-label">毛客</view>
+          </view>
+
+          <view class="stat-item" bindtap="followup">
+            <view class="stat-top">
+              <view class="stat-icon-wrapper bg-indigo-50">
+                <view class="icon-svg icon-trending-up text-indigo-600"></view>
+              </view>
+              <view class="icon-svg icon-chevron-right stat-chevron"></view>
+            </view>
+            <view class="stat-value text-indigo-600">{{
+              leadStats.followUp || 0
+            }}</view>
+            <view class="stat-label">跟进</view>
+          </view>
+
+          <view class="stat-item" bindtap="effective">
+            <view class="stat-top">
+              <view class="stat-icon-wrapper bg-cyan-50">
+                <view class="icon-svg icon-user-check text-cyan-600"></view>
+              </view>
+              <view class="icon-svg icon-chevron-right stat-chevron"></view>
+            </view>
+            <view class="stat-value text-cyan-600">{{
+              leadStats.validLeads || 0
+            }}</view>
+            <view class="stat-label">有效</view>
+          </view>
+
+          <view class="stat-item" bindtap="reachtheStore">
+            <view class="stat-top">
+              <view class="stat-icon-wrapper bg-emerald-50">
+                <view class="icon-svg icon-store text-emerald-600"></view>
+              </view>
+              <view class="icon-svg icon-chevron-right stat-chevron"></view>
+            </view>
+            <view class="stat-value text-emerald-600">{{
+              leadStats.arrivals || 0
+            }}</view>
+            <view class="stat-label">到店</view>
+          </view>
+
+          <view class="stat-item" bindtap="transaction">
+            <view class="stat-top">
+              <view class="stat-icon-wrapper bg-amber-50">
+                <view class="icon-svg icon-handshake text-amber-600"></view>
+              </view>
+              <view class="icon-svg icon-chevron-right stat-chevron"></view>
+            </view>
+            <view class="stat-value text-amber-600">{{
+              leadStats.deals || 0
+            }}</view>
+            <view class="stat-label">成交</view>
+          </view>
+
+          <view class="stat-item">
+            <view class="stat-top">
+              <view class="stat-icon-wrapper bg-rose-50">
+                <view class="icon-svg icon-dollar-sign text-rose-600"></view>
+              </view>
+            </view>
+            <view class="stat-value stat-money text-rose-600">
+              <text class="money-prefix">¥</text>{{ filter.toWan(leadStats.amount) }}
+            </view>
+            <view class="stat-label">金额</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- ④ 快捷操作 — 按 isRoomSystem 显示不同入口（相同卡片样式） -->
+    <!-- 非排房：客户公海 / 订单查看 / 客户存档 -->
+    <view class="quick-actions" wx:if="{{ !isRoomSystem }}">
+      <view class="action-btn" bindtap="highSeas">
+        <view class="action-icon-wrapper grad-blue-indigo">
+          <view class="icon-svg icon-users text-white"></view>
+        </view>
+        <text class="action-title">客户公海</text>
+      </view>
+      <view class="action-btn" bindtap="highSeas1">
+        <view class="action-icon-wrapper grad-emerald-teal">
+          <view class="icon-svg icon-clipboard text-white"></view>
+        </view>
+        <text class="action-title">订单查看</text>
+      </view>
+      <view class="action-btn" bindtap="archived">
+        <view class="action-icon-wrapper grad-violet-purple">
+          <view class="icon-svg icon-archive text-white"></view>
+        </view>
+        <text class="action-title">客户存档</text>
+      </view>
+    </view>
+
+    <!-- 排房：客资录入 / 订单管理 -->
+    <view class="quick-actions" wx:if="{{ isRoomSystem }}">
+      <view class="action-btn" bindtap="highSeas">
+        <view class="action-icon-wrapper grad-blue-indigo">
+          <view class="icon-svg icon-user-plus text-white"></view>
+        </view>
+        <text class="action-title">客资录入</text>
+      </view>
+      <view class="action-btn" bindtap="highSeas1">
+        <view class="action-icon-wrapper grad-emerald-teal">
+          <view class="icon-svg icon-clipboard text-white"></view>
+        </view>
+        <text class="action-title">订单管理</text>
+      </view>
+    </view>
+
+    <!-- ⑤ 标签分类 — 仅非排房显示 -->
+    <view class="tags-section" wx:if="{{ !isRoomSystem }}">
+      <view class="tags-card">
+        <text class="tags-title">标签分类</text>
+        <view class="tags-list">
+          <block wx:if="{{ !showTag }}">
+            <view
+              class="tag-chip"
+              wx:for="{{ tagGroup }}"
+              wx:key="index"
+              wx:if="{{ index <= 4 }}"
+              bindtap="tag"
+              data-name="{{ item.tagName }}"
+              data-num="{{ item.num }}"
+              data-id="{{ item.customerTagId }}"
+            >
+              <text class="tag-label">{{ item.tagName }}</text>
+              <text class="tag-count">{{ item.num }}</text>
+            </view>
+            <view
+              class="tag-chip tag-more"
+              bindtap="unfold"
+              wx:if="{{ tagGroup.length > 4 }}"
+            >
+              <text class="tag-label text-gray-500">展开</text>
+              <view class="icon-svg icon-chevron-down text-gray-500"></view>
+            </view>
+          </block>
+          <block wx:if="{{ showTag }}">
+            <view
+              class="tag-chip"
+              wx:for="{{ tagGroup }}"
+              wx:key="index"
+              bindtap="tag"
+              data-name="{{ item.tagName }}"
+              data-num="{{ item.num }}"
+              data-id="{{ item.customerTagId }}"
+            >
+              <text class="tag-label">{{ item.tagName }}</text>
+              <text class="tag-count">{{ item.num }}</text>
+            </view>
+            <view class="tag-chip tag-more" bindtap="unfold">
+              <text class="tag-label text-gray-500">收起</text>
+              <view class="icon-svg icon-chevron-up text-gray-500"></view>
+            </view>
+          </block>
+        </view>
+      </view>
+    </view>
+
+    <!-- ⑥ 客户列表（相同卡片样式，内部字段/动作按 isRoomSystem 区分） -->
+    <view class="list-section">
+      <view class="list-card">
+        <!-- Tab 栏（两种模式相同） -->
+        <view class="intent-tabs">
+          <view
+            wx:for="{{ tabList }}"
+            wx:key="index"
+            bindtap="titleClick"
+            data-index="{{ index }}"
+            data-intentleve="{{ item.name }}"
+            class="intent-tab {{ currentIndex == index ? 'active' : '' }}"
+            style="color: {{
+              currentIndex == index ? item.activeColor : '#9ca3af'
+            }}"
+          >
+            <text class="intent-name">{{ item.name }}</text>
+            <text
+              class="intent-count"
+              style="opacity: {{ currentIndex == index ? 1 : 0.6 }}"
+              >({{
+                index == 0
+                  ? myStats.highIntent
+                  : index == 1
+                    ? myStats.mediumIntent
+                    : index == 2
+                      ? myStats.lowIntent
+                      : index == 3
+                        ? myStats.highIntent +
+                          myStats.mediumIntent +
+                          myStats.lowIntent
+                        : ''
+              }})</text
+            >
+            <view
+              class="active-line"
+              wx:if="{{ currentIndex == index }}"
+              style="background-color: {{ item.activeColor }}"
+            ></view>
+          </view>
+        </view>
+
+        <!-- 筛选器 — 按 isRoomSystem 区分 -->
+        <!-- 非排房：负责人 + 本月/历史 -->
+        <view class="list-filters" wx:if="{{ !isRoomSystem }}">
+          <picker
+            bindchange="bindPickerChange4"
+            mode="selector"
+            value="{{ choiceIndex1 }}"
+            range="{{ userPage }}"
+            range-key="name"
+          >
+            <view class="filter-picker-btn">
+              <text class="filter-label">筛选:</text>
+              <text class="filter-value">{{ nickname }}</text>
+              <view class="icon-svg icon-chevron-down"></view>
+            </view>
+          </picker>
+          <picker
+            bindchange="bindPickerChange5"
+            mode="selector"
+            value="{{ choiceIndex2 }}"
+            range="{{ downList }}"
+            range-key="name"
+          >
+            <view class="filter-picker-btn">
+              <text class="filter-label">筛选:</text>
+              <text class="filter-value">{{
+                timeCycle == 'month' ? '本月' : '历史'
+              }}</text>
+              <view class="icon-svg icon-chevron-down"></view>
+            </view>
+          </picker>
+        </view>
+
+        <!-- 排房：姓名搜索 + 提醒状态 + 本月/历史 -->
+        <view class="list-filters-col" wx:if="{{ isRoomSystem }}">
+          <view class="search-wrap">
+            <view class="icon-svg icon-search search-icon"></view>
+            <input
+              type="text"
+              placeholder="请输入客户姓名"
+              bindinput="bindInput"
+              class="search-input"
+            />
+          </view>
+          <view class="filter-row">
+            <picker
+              bindchange="bindPickerChange"
+              value="{{ remindIndex }}"
+              range="{{ remindList }}"
+            >
+              <view class="filter-picker-btn">
+                <text class="filter-label">提醒:</text>
+                <text class="filter-value">{{ remindList[remindIndex] }}</text>
+                <view class="icon-svg icon-chevron-down"></view>
+              </view>
+            </picker>
+            <picker
+              bindchange="bindPickerChange5"
+              mode="selector"
+              value="{{ choiceIndex2 }}"
+              range="{{ downList }}"
+              range-key="name"
+            >
+              <view class="filter-picker-btn">
+                <text class="filter-label">筛选:</text>
+                <text class="filter-value">{{
+                  timeCycle == 'month' ? '本月' : '历史'
+                }}</text>
+                <view class="icon-svg icon-chevron-down"></view>
+              </view>
+            </picker>
+          </view>
+        </view>
+
+        <!-- 客户列表 -->
+        <view class="customer-list">
+          <view
+            class="customer-item"
+            wx:for="{{ myPageList }}"
+            wx:key="index"
+            bindtap="{{ isRoomSystem ? 'onJumpClue' : 'popUpShow' }}"
+            data-customerid="{{ item.customerId }}"
+            data-id="{{ item.customerId }}"
+          >
+            <!-- 顶部：头像 + 姓名电话 + 意向徽章 -->
+            <view class="item-header">
+              <view class="item-user-info">
+                <view class="avatar-bg">
+                  <view class="icon-svg icon-user text-blue-600"></view>
+                </view>
+                <view class="user-details">
+                  <view class="user-name-phone">
+                    <text class="user-name">{{ item.name }}</text>
+                    <view class="icon-svg icon-phone"></view>
+                    <!-- 排房版隐藏手机号 -->
+                    <text class="user-phone" wx:if="{{ !isRoomSystem }}">{{
+                      item.tel
+                    }}</text>
+                    <text class="user-phone" wx:if="{{ isRoomSystem }}">{{
+                      filter.toHide(item.tel)
+                    }}</text>
+                  </view>
+                  <!-- 非排房：显示业务负责人 -->
+                  <view class="user-sales" wx:if="{{ !isRoomSystem }}">
+                    <view class="icon-svg icon-user-small"></view>
+                    <text>业务负责人：</text>
+                    <text class="sales-name">{{ item.followerName }}</text>
+                  </view>
+                  <!-- 排房：显示跟进状态 -->
+                  <view class="user-sales" wx:if="{{ isRoomSystem }}">
+                    <view
+                      class="follow-status-tag {{
+                        item.leadStatus == 'FOLLOWED_UP'
+                          ? 'tag-followed'
+                          : 'tag-not-followed'
+                      }}"
+                      >{{
+                        item.leadStatus == 'FOLLOWED_UP' ? '已跟进' : '未跟进'
+                      }}</view
+                    >
+                  </view>
+                </view>
+              </view>
+              <view
+                class="intent-badge {{
+                  item.intentLeve == '高意向'
+                    ? 'intent-high'
+                    : item.intentLeve == '中意向'
+                      ? 'intent-medium'
+                      : 'intent-low'
+                }}"
+                >{{ item.intentLeve }}</view
+              >
+            </view>
+
+            <!-- 跟进日志（两种模式共用） -->
+            <view
+              class="item-tracking"
+              wx:if="{{
+                item.intentLeveRecords && item.intentLeveRecords.length > 0
+              }}"
+            >
+              <view class="tracking-log">
+                <text class="log-note"
+                  >最新日志：{{
+                    item.intentLeveRecords[item.intentLeveRecords.length - 1]
+                      .note
+                  }}</text
+                >
+              </view>
+              <view
+                class="tracking-flow"
+                wx:if="{{ item.intentLeveRecords.length > 1 }}"
+              >
+                <view
+                  class="flow-tag {{
+                    item.intentLeveRecords[0].intentLeve == '高意向'
+                      ? 'bg-red'
+                      : 'bg-blue'
+                  }}"
+                  >{{
+                    item.intentLeveRecords[0].intentLeve == '高意向'
+                      ? '高'
+                      : item.intentLeveRecords[0].intentLeve == '低意向'
+                        ? '低'
+                        : '中'
+                  }}</view
+                >
+                <text class="flow-arrow">→</text>
+                <view
+                  class="flow-tag {{
+                    item.intentLeveRecords[1].intentLeve == '高意向'
+                      ? 'bg-red'
+                      : 'bg-blue'
+                  }}"
+                  >{{
+                    item.intentLeveRecords[1].intentLeve == '高意向'
+                      ? '高'
+                      : item.intentLeveRecords[1].intentLeve == '低意向'
+                        ? '低'
+                        : '中'
+                  }}</view
+                >
+              </view>
+            </view>
+
+            <!-- 排房版额外信息行（有效/到店/预产时间） -->
+            <view class="item-meta-row" wx:if="{{ isRoomSystem }}">
+              <view class="meta-tag">
+                <text class="meta-label">意向:</text>
+                <text
+                  class="meta-val"
+                  style="color:{{
+                    item.intentLeve == '中意向'
+                      ? '#FF6C11'
+                      : item.intentLeve == '低意向'
+                        ? '#0BBD71'
+                        : '#3f6fff'
+                  }}"
+                  >{{ item.intentLeve }}</text
+                >
+              </view>
+              <view class="meta-tag">
+                <text class="meta-label">有效:</text>
+                <text class="meta-val">{{ item.isValid ? '是' : '否' }}</text>
+              </view>
+              <view class="meta-tag">
+                <text class="meta-label">到店:</text>
+                <text
+                  class="meta-val"
+                  style="color:{{ item.isToStore ? '#646A73' : '#3f6fff' }}"
+                  >{{ item.isToStore ? '是' : '否' }}</text
+                >
+              </view>
+            </view>
+
+            <!-- 底部 footer — 按 isRoomSystem 区分 -->
+            <!-- 非排房：创建时间 + 查看备注 -->
+            <view class="item-footer" wx:if="{{ !isRoomSystem }}">
+              <view class="created-time">
+                <view class="icon-svg icon-clock"></view>
+                <text>创建时间：{{ item.createTime }}</text>
+              </view>
+              <button class="view-remark-btn">查看客户备注</button>
+            </view>
+
+            <!-- 排房：退回公海 + 写跟进 + 操作按钮行 -->
+            <view class="item-footer" wx:if="{{ isRoomSystem }}">
+              <view class="created-time">
+                <view class="icon-svg icon-clock"></view>
+                <text>预产：{{ item.dueDate ? item.dueDate : '-' }}</text>
+              </view>
+              <view class="footer-btns">
+                <view
+                  class="footer-tag-btn btn-sendback"
+                  catchtap="sendBack"
+                  data-id="{{ item.customerId }}"
+                  wx:if="{{ item.followerId }}"
+                  >退回公海</view
+                >
+                <view
+                  class="footer-tag-btn btn-follow"
+                  catchtap="onClick"
+                  data-item="{{ item }}"
+                  >写跟进</view
+                >
+              </view>
+            </view>
+
+            <!-- 排房底部操作按钮（电话/提醒/查看） -->
+            <view class="item-actions" wx:if="{{ isRoomSystem }}">
+              <view
+                class="action-item"
+                catchtap="phoneCall"
+                data-tel="{{ item.tel }}"
+              >
+                <image
+                  class="action-icon"
+                  src="http://cdn.xiaodingdang1.com/2024/09/03/eb550760ef044972ac1ad62d5cb209d7.png"
+                ></image>
+                <text class="action-text text-blue-600">打电话</text>
+              </view>
+              <view
+                class="action-item"
+                catchtap="onJumpChexk"
+                data-index="1"
+                data-id="{{ item.reminderId }}"
+                data-customerId="{{ item.customerId }}"
+              >
+                <image
+                  class="action-icon"
+                  src="http://cdn.xiaodingdang1.com/2024/09/03/75be7bd5aaaf4687b42b8f542231e9bb.png"
+                ></image>
+                <text class="action-text text-rose-600">{{
+                  item.reminderId ? '修改提醒' : '创建提醒'
+                }}</text>
+              </view>
+              <view
+                class="action-item"
+                catchtap="onJumpChexk"
+                data-index="2"
+                data-id="{{ item.customerId }}"
+              >
+                <image
+                  class="action-icon"
+                  src="http://cdn.xiaodingdang1.com/2024/09/03/5a320bad32d4401fad58d8d4acc1c0d9.png"
+                ></image>
+                <text class="action-text">查看</text>
+              </view>
+            </view>
+          </view>
+        </view>
+        <!-- /.customer-list -->
+      </view>
+    </view>
+  </view>
 </view>

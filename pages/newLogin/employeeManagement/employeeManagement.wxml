@@ -1,231 +1,345 @@
 <wxs src="../../../wxs/filter.wxs" module="filter"></wxs>
-<view class="headTab">
-	<view class="tabs-container">
-		<scroll-view scroll-x class="tabs">
-			<view class="{{currentIndex==index?'selectTab':'tab'}}" wx:for="{{tabList}}" wx:key="index" data-index="{{index}}" bindtap="titleClick" data-intentleve="{{item.name}}" data-type="{{item.type}}">
-			<view>
-				{{item.name}}
-			</view>	
-			<view class="line-style" wx:if="{{currentIndex==index}}">
-			</view>
-			</view>
-		</scroll-view>
-	</view>
-	<view class="hint" wx:if="{{currentIndex==0}}">
-		<image src="http://cdn.xiaodingdang1.com/2025/03/04/30d25a2928224bc7991a28e1d43cbc3e.png" mode="" style="width: 24rpx;height: 20rpx;"/>
-		<view class="hintTitle">
-			管理员创建完成后都可以进行创建角色与房间
-		</view>
-	</view>
-	<view class="hint" wx:if="{{currentIndex==1}}">
-		<image src="http://cdn.xiaodingdang1.com/2025/03/04/30d25a2928224bc7991a28e1d43cbc3e.png" mode="" style="width: 24rpx;height: 20rpx;"/>
-		<view class="hintTitle">
-			销售录入完成后可以登录系统录入订单
-		</view>
-	</view>
-</view>
-<view class="main">
-	<view class="kb1" wx:if="{{currentIndex==0||currentIndex==1}}">
-	</view>
-	<view class="kb">
-	</view>
-	<view class="contentList" >
-		<!-- <view class="title" wx:if="{{currentIndex==2}}">
-			审核列表
-		</view> -->
-		<view class="headInput" wx:if="{{currentIndex!=4}}">
-			<view class="headInput1">
-			<image src="http://cdn.xiaodingdang1.com/2024/10/15/f4577159d7ac4ae8b58bc1cb267bf955.png" mode="" style="width: 30rpx;height: 32rpx;"/>
-			</view>
-			<input type="text" placeholder="请输入员工姓名" class="headInput2" bindinput='bindInput1' />
-			<view class="headInputBtn" bindtap="headInputBtn">
-				搜索
-			</view>
-		</view>
-		<include src="../../../utils/no-data.wxml" wx:if="{{hasData}}"/>
-		<view wx:else>
-		<!--员工列表-->
-		<view class="list" wx:for="{{myPageList}}" wx:key="index" wx:if="{{currentIndex!==4}}">
-			<view class="list1">
-				<view class="list3">
-					<view>
-						<!-- <text class="list1_1">{{item.name}}</text><text class="list1_2">{{item.phone}}</text> -->
-						<text class="list1_1">{{item.name}}</text>
-					</view>
-					<view class="list2">
-						<text class="list1_3">角色:</text><text class="list1_4">	{{filter.roleCode(item.roleCode)}}</text>
-					</view>
-					<view>
-						<text class="list1_3">联系方式:</text><text class="list1_4">{{item.phone}}</text>
-					</view>
-				</view>
-				<view >
-					<view class="ygBtn">
-						<view class="listBtn" bindtap="addEmployee" data-type="1" data-id="{{item.employeeId}}">
-							修改
-						</view>
-						<view class="log" bindtap="employeDetails" data-id="{{item.employeeId}}">
-							查看
-						</view>
-					</view>
-					<view class="ygBtns">
-						<view id="listBtn" class="listBtn" bindtap="openUpdate" data-id="{{item.employeeId}}">
-							更改密码
-						</view>
-						<view class="remove" bindtap="employeeDisable" data-id="{{item.employeeId}}" data-disable="{{item.disable}}" wx:if="{{roleCode!='NURSE'}}">
-							{{item.disable?'启用':'禁用'}}
-						</view>
-						<view class="remove" bindtap="employeeDel" data-id="{{item.employeeId}}" wx:if="{{roleCode=='NURSE'}}">
-						删除
-						</view>
-					</view>
-				</view>
-			</view>
-		</view>
-			<!--审核管理-->
-			<view class="list" wx:for="{{myPageList}}" wx:key="index" wx:if="{{currentIndex==4}}">
-				<view class="list1" >
-					<view class="list3">
-						<view>
-							<text class="list1_1">{{item.name}}</text><text class="list1_2">{{item.phone}}</text>
-						</view>
-						<view class="list2">
-							<text class="list1_3">角色：</text><text class="list1_4">{{filter.roleCode(item.roleCode)}}</text>
-						</view>
-						<view>
-							<text class="list1_3">联系方式：</text><text class="list1_4">{{item.phone}}</text>
-						</view>
-					</view>
-					<view class="listBtn" bindtap="examine" data-id="{{item.employeeId}}">
-						审核
-					</view>
-				</view>
-			</view>
-		</view>
-			<!--职位管理-->
-		<!-- <view class="list" wx:for="{{employeePostPageList}}" wx:key="index" wx:if="{{currentIndex==1}}">
-			<view class="list1">
-				<view class="list3_1">
-					<view class="list2">
-						<text class="list1_3">职位编号：</text><text class="list1_4">{{item.id}}</text>
-					</view>
-					<view>
-						<text class="list1_3">职位名称: </text><text class="list1_4">{{item.name}}</text>
-					</view>
-				</view>
-				<view class="listBtn" bindtap="openPopup" data-index="1" data-type="1" data-item="{{item}}">
-					修改
-				</view>
-			</view>
-		</view> -->
-				
-	</view>
-	<view class="black" wx:if="{{currentIndex!=4}}">
-	</view>
-<view class="bootBtn" wx:if="{{currentIndex!=4}}">
-	<view  class="bootBtn1" bindtap="addEmployee" data-type="2"  >
-		新增
-	</view>
-	<!-- <view wx:if="{{currentIndex==1}}" class="bootBtn1"  bindtap="openPopup" data-index="1" data-type="2">
-		新增职位
-	</view> -->
-</view>
-</view>
-<!-- 中间弹窗 -->
-<view class="popup-box" wx:if="{{showIndex=='1'}}" bindtap="closePopup"></view> 
-<view class="info-center" style="top:{{height*0.3}}px;height:{{height*0.4}}px;"
-wx:if="{{showIndex=='1'}}">
-  <view class="row-info1">
-    <view class="row-info">
-      <view class="row-info2">
-        <text class="line left-line"></text>
-        <text>{{type==2?'新增':'修改'}}职位</text>
-        <text class="line right-line"></text>
+
+<view class="page-container">
+  <!-- 顶部 Tab 栏 (fixed) -->
+  <view class="top-bar">
+    <scroll-view scroll-x class="tabs-scroll">
+      <view class="tabs-inner">
+        <view
+          wx:for="{{ tabList }}"
+          wx:key="index"
+          class="tab-item {{
+            currentIndex == index ? 'tab-item-active' : ''
+          }} {{
+            isRoomSystem && index != 0 && index != 1 ? 'tab-item-disabled' : ''
+          }}"
+          bindtap="{{
+            isRoomSystem && index != 0 && index != 1 ? '' : 'titleClick'
+          }}"
+          data-index="{{ index }}"
+          data-type="{{ item.type }}"
+        >
+          <text class="tab-label">{{ item.name }}</text>
+          <view
+            class="tab-active-line"
+            wx:if="{{ currentIndex == index }}"
+          ></view>
+          <!-- 禁用锁图标 -->
+          <view
+            class="tab-lock-icon icon-svg icon-lock"
+            wx:if="{{ isRoomSystem && index != 0 && index != 1 }}"
+          ></view>
+        </view>
       </view>
-      <!-- <view class="lineInput">
-				<view class="lineInput1">
-					 <text style="color: #FF0000;">*</text>职业编号
-				</view>
-				<view class="lineInput2">
-					<input type="text" value="{{from.type}}" placeholder="请输入职业编号"  bindinput='bindInput' data-name="from.type"/>
-				</view>
-			</view> -->
-			<view class="lineInput">
-				<view class="lineInput1">
-					 <text style="color: #FF0000;">*</text>职业名称
-				</view>
-				<view class="lineInput2">
-					<input type="text" value="{{from.name}}" placeholder="请输入职业名称"  bindinput='bindInput' data-name="from.name"/>
-				</view>
-			</view>
-			<view class="lineInput">
-				<view class="lineInput1">
-					 <text style="color: #FF0000;">*</text>岗位类型
-				</view>
-				<view class="lineInput2">
-					<picker bindchange="bindPickerChanges" mode="selector" mode:value="{{charIndex}}" range="{{charList}}" range-key="name">
-						<view id="pickers">
-							<view class="picker">
-								{{typeName==''?'请选择岗位类型':typeName}}
-							</view>
-							<image src="http://cdn.xiaodingdang1.com/2024/10/09/ce85f4a71f134db089186576c7946706.png" mode="" style="width: 18rpx;height: 12rpx;margin-left: 10rpx;"/>
-						</view>
-					</picker>
-				</view>
-			</view>
+    </scroll-view>
+
+    <!-- 提示条 -->
+    <view class="hint-bar" wx:if="{{ currentIndex == 0 }}">
+      <view class="icon-svg icon-info hint-icon"></view>
+      <text class="hint-text">管理员创建完成后都可以进行创建角色与房间</text>
     </view>
-    <view class="row-btn">
-      <view class="left-btn" bindtap="closePopup">取消</view>
-      <view class="right-btn" bindtap="verifyPopup">确认</view>
+    <view class="hint-bar" wx:if="{{ currentIndex == 1 }}">
+      <view class="icon-svg icon-info hint-icon"></view>
+      <text class="hint-text">销售录入完成后可以登录系统录入订单</text>
+    </view>
+  </view>
+
+  <!-- 主内容区 -->
+  <view class="main-content">
+    <!-- 搜索框 (非审核tab) -->
+    <view class="search-bar" wx:if="{{ currentIndex != 4 }}">
+      <view class="icon-svg icon-search search-icon"></view>
+      <input
+        class="search-input"
+        type="text"
+        placeholder="请输入员工姓名"
+        placeholder-class="search-placeholder"
+        bindinput="bindInput1"
+      />
+      <view class="search-btn" bindtap="headInputBtn">搜索</view>
+    </view>
+
+    <!-- 空数据提示 -->
+    <include src="../../../utils/no-data.wxml" wx:if="{{ hasData }}" />
+
+    <!-- 员工列表 -->
+    <view class="emp-list" wx:else>
+      <!-- 普通员工列表 -->
+      <view
+        class="emp-card"
+        wx:for="{{ myPageList }}"
+        wx:key="index"
+        wx:if="{{ currentIndex !== 4 }}"
+      >
+        <!-- 头部：头像 + 姓名信息 -->
+        <view class="emp-header">
+          <view class="emp-avatar">
+            <view class="icon-svg icon-user emp-avatar-icon"></view>
+          </view>
+          <view class="emp-info">
+            <text class="emp-name">{{ item.name }}</text>
+            <view class="emp-meta">
+              <view class="meta-item">
+                <view class="icon-svg icon-badge meta-icon"></view>
+                <text class="meta-label">角色：</text>
+                <text class="meta-value role-value">{{
+                  filter.roleCode(item.roleCode)
+                }}</text>
+              </view>
+              <view class="meta-item">
+                <view class="icon-svg icon-phone meta-icon"></view>
+                <text class="meta-label">联系方式：</text>
+                <text class="meta-value">{{ item.phone }}</text>
+              </view>
+            </view>
+          </view>
+          <!-- 禁用状态角标 -->
+          <view class="disable-badge" wx:if="{{ item.disable }}">已禁用</view>
+        </view>
+
+        <!-- 分隔线 -->
+        <view class="card-divider"></view>
+
+        <!-- 操作按钮区 -->
+        <view class="emp-actions">
+          <view class="action-row">
+            <view
+              class="action-btn btn-primary"
+              bindtap="addEmployee"
+              data-type="1"
+              data-id="{{ item.employeeId }}"
+            >
+              <view class="icon-svg icon-edit action-icon"></view>
+              <text>修改</text>
+            </view>
+            <view
+              class="action-btn btn-outline"
+              bindtap="employeDetails"
+              data-id="{{ item.employeeId }}"
+            >
+              <view class="icon-svg icon-eye action-icon"></view>
+              <text>查看</text>
+            </view>
+            <view
+              class="action-btn btn-ghost"
+              bindtap="openUpdate"
+              data-id="{{ item.employeeId }}"
+            >
+              <view class="icon-svg icon-key action-icon"></view>
+              <text>改密码</text>
+            </view>
+          </view>
+          <view class="action-row-right">
+            <view
+              class="action-btn {{
+                item.disable ? 'btn-enable' : 'btn-disable'
+              }}"
+              bindtap="employeeDisable"
+              data-id="{{ item.employeeId }}"
+              data-disable="{{ item.disable }}"
+              wx:if="{{ roleCode != 'NURSE' }}"
+            >
+              <view
+                class="icon-svg {{
+                  item.disable ? 'icon-toggle-on' : 'icon-toggle-off'
+                }} action-icon"
+              ></view>
+              <text>{{ item.disable ? '启用' : '禁用' }}</text>
+            </view>
+            <view
+              class="action-btn btn-danger"
+              bindtap="employeeDel"
+              data-id="{{ item.employeeId }}"
+              wx:if="{{ roleCode == 'NURSE' }}"
+            >
+              <view class="icon-svg icon-trash action-icon"></view>
+              <text>删除</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 审核管理列表 -->
+      <view
+        class="emp-card"
+        wx:for="{{ myPageList }}"
+        wx:key="index"
+        wx:if="{{ currentIndex == 4 }}"
+      >
+        <view class="emp-header">
+          <view class="emp-avatar emp-avatar-pending">
+            <view class="icon-svg icon-user-clock emp-avatar-icon"></view>
+          </view>
+          <view class="emp-info">
+            <view class="emp-name-row">
+              <text class="emp-name">{{ item.name }}</text>
+              <text class="emp-phone">{{ item.phone }}</text>
+            </view>
+            <view class="emp-meta">
+              <view class="meta-item">
+                <view class="icon-svg icon-badge meta-icon"></view>
+                <text class="meta-label">角色：</text>
+                <text class="meta-value">{{
+                  filter.roleCode(item.roleCode)
+                }}</text>
+              </view>
+              <view class="meta-item">
+                <view class="icon-svg icon-phone meta-icon"></view>
+                <text class="meta-label">联系方式：</text>
+                <text class="meta-value">{{ item.phone }}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+        <view class="card-divider"></view>
+        <view class="emp-actions">
+          <view class="action-row-right">
+            <view
+              class="action-btn btn-primary"
+              bindtap="examine"
+              data-id="{{ item.employeeId }}"
+            >
+              <view class="icon-svg icon-check-circle action-icon"></view>
+              <text>审核</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部占位 -->
+    <view class="bottom-placeholder" wx:if="{{ currentIndex != 4 }}"></view>
+  </view>
+
+  <!-- 底部新增按钮 -->
+  <view class="bottom-bar" wx:if="{{ currentIndex != 4 }}">
+    <view class="add-btn" bindtap="addEmployee" data-type="2">
+      <view class="icon-svg icon-plus add-btn-icon"></view>
+      <text>新增员工</text>
     </view>
   </view>
 </view>
-<!-- 中间弹窗 -->
-<view class="popup-box" wx:if="{{showIndexs=='2'}}" bindtap="closePopup1"></view> 
-<view class="info-center" style="top:{{height*0.3}}px;height:{{height*0.4}}px;"
-wx:if="{{showIndexs=='2'}}">
-  <view class="row-info1">
-    <view class="row-info">
-      <view class="row-info2">
-        <text class="line left-line"></text>
-        <text>修改密码</text>
-        <text class="line right-line"></text>
-      </view>
-			<view class="lineInput">
-				<view class="lineInput1">
-					 <text style="color: #FF0000;">*</text>新密码
-				</view>
-				<view class="lineInput2">
-					<input type="text" value="{{oldPassword}}" placeholder="请输入新密码"  bindinput='bindInput2' data-name="oldPassword"/>
-				</view>
-			</view>
-			<view class="lineInput">
-				<view class="lineInput1">
-					 <text style="color: #FF0000;">*</text>确认密码
-				</view>
-				<view class="lineInput2">
-					<input type="text" value="{{newPassword}}" placeholder="请输入确认密码"  bindinput='bindInput2' data-name="newPassword"/>
-				</view>
-			</view>
-    </view>
-    <view class="row-btn">
-      <view class="left-btn" bindtap="closePopup1">取消</view>
-      <view class="right-btn" bindtap="resetPassword">确认</view>
-    </view>
-  </view>
-</view>
-<view class="hintImg" wx:if="{{hintShow}}">
-	<swiper
-  indicator-dots="{{indicatorDots}}"
-  autoplay="{{autoplay}}"
-  interval="{{interval}}"
-  duration="{{duration}}"
-  circular="{{circular}}"
-	bindchange="swiperChange"
-	class="swiper2"
+
+<!-- ===================== 弹窗：修改职位 ===================== -->
+<view
+  class="popup-mask"
+  wx:if="{{ showIndex == '1' }}"
+  bindtap="closePopup"
+></view>
+<view
+  class="popup-card"
+  style="top:{{ height * 0.3 }}px;"
+  wx:if="{{ showIndex == '1' }}"
 >
-  <swiper-item wx:for="{{hintList}}" wx:key="unique" class="swiper3" bindtap="hintClick">
-    <image src="{{item}}" class="slide-image"/>
-  </swiper-item>
-</swiper>
+  <view class="popup-header">
+    <view class="popup-title-decor left-decor"></view>
+    <text class="popup-title">{{ type == 2 ? '新增' : '修改' }}职位</text>
+    <view class="popup-title-decor right-decor"></view>
+  </view>
+  <view class="popup-body">
+    <view class="field-row">
+      <text class="field-label"><text class="required">*</text>职业名称</text>
+      <view class="field-input-wrap">
+        <input
+          class="field-input"
+          type="text"
+          value="{{ from.name }}"
+          placeholder="请输入职业名称"
+          bindinput="bindInput"
+          data-name="from.name"
+        />
+      </view>
+    </view>
+    <view class="field-row">
+      <text class="field-label"><text class="required">*</text>岗位类型</text>
+      <picker
+        bindchange="bindPickerChanges"
+        mode="selector"
+        value="{{ charIndex }}"
+        range="{{ charList }}"
+        range-key="name"
+        class="field-picker"
+      >
+        <view class="field-picker-inner">
+          <text class="field-picker-value">{{
+            typeName == '' ? '请选择岗位类型' : typeName
+          }}</text>
+          <view class="icon-svg icon-chevron-down picker-arrow"></view>
+        </view>
+      </picker>
+    </view>
+  </view>
+  <view class="popup-footer">
+    <view class="popup-btn popup-btn-cancel" bindtap="closePopup">取消</view>
+    <view class="popup-btn popup-btn-confirm" bindtap="verifyPopup">确认</view>
+  </view>
+</view>
+
+<!-- ===================== 弹窗：修改密码 ===================== -->
+<view
+  class="popup-mask"
+  wx:if="{{ showIndexs == '2' }}"
+  bindtap="closePopup1"
+></view>
+<view
+  class="popup-card"
+  style="top:{{ height * 0.3 }}px;"
+  wx:if="{{ showIndexs == '2' }}"
+>
+  <view class="popup-header">
+    <view class="popup-title-decor left-decor"></view>
+    <text class="popup-title">修改密码</text>
+    <view class="popup-title-decor right-decor"></view>
+  </view>
+  <view class="popup-body">
+    <view class="field-row">
+      <text class="field-label"><text class="required">*</text>新密码</text>
+      <view class="field-input-wrap">
+        <input
+          class="field-input"
+          type="text"
+          value="{{ oldPassword }}"
+          placeholder="请输入新密码"
+          bindinput="bindInput2"
+          data-name="oldPassword"
+        />
+      </view>
+    </view>
+    <view class="field-row">
+      <text class="field-label"><text class="required">*</text>确认密码</text>
+      <view class="field-input-wrap">
+        <input
+          class="field-input"
+          type="text"
+          value="{{ newPassword }}"
+          placeholder="请输入确认密码"
+          bindinput="bindInput2"
+          data-name="newPassword"
+        />
+      </view>
+    </view>
+  </view>
+  <view class="popup-footer">
+    <view class="popup-btn popup-btn-cancel" bindtap="closePopup1">取消</view>
+    <view class="popup-btn popup-btn-confirm" bindtap="resetPassword"
+      >确认</view
+    >
+  </view>
+</view>
+
+<!-- 操作引导提示图 -->
+<view class="hint-swiper-wrap" wx:if="{{ hintShow }}">
+  <swiper
+    indicator-dots="{{ indicatorDots }}"
+    autoplay="{{ autoplay }}"
+    interval="{{ interval }}"
+    duration="{{ duration }}"
+    circular="{{ circular }}"
+    bindchange="swiperChange"
+    class="hint-swiper"
+  >
+    <swiper-item wx:for="{{ hintList }}" wx:key="unique" bindtap="hintClick">
+      <image src="{{ item }}" class="hint-slide-img" />
+    </swiper-item>
+  </swiper>
 </view>

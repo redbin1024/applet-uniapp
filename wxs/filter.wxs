@@ -268,11 +268,24 @@ var toHide = function(array) {
     return phone;
   }
 }
+// 金额格式化：≥1万显示 x.x万，否则直接显示
+var toWan = function(val) {
+  var n = val ? parseFloat(val) : 0;
+  if (isNaN(n)) return '0';
+  if (n >= 10000) {
+    var w = (n / 10000).toFixed(1);
+    // 去掉末尾 .0
+    if (w.indexOf('.0') !== -1) w = w.replace('.0', '');
+    return w + '万';
+  }
+  return '' + Math.round(n);
+}
 module.exports = {
   leadStage:leadStage,
   rolePermission:rolePermission,
   operationType:operationType,
   roleCode:roleCode,
   toHide:toHide,
-  nameTitle:nameTitle
+  nameTitle:nameTitle,
+  toWan:toWan
 }

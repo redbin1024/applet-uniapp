@@ -1,175 +1,155 @@
-<view >
-	<!--roleCode=='BOSS'||roleCode=='SALES_MANAGER'||roleCode=='ADMIN'-->
-	<view wx:if="{{roleCode=='BOSS'||roleCode=='SALES_MANAGER'||roleCode=='ADMIN'}}">
-	<view class="containerIndex">
-			<view class="containerRight" bindtap="guestCapital">
-				<image src="/components/svg-icon/indexLeft.svg" class="containerRightImg"></image>
-				<!-- 其它内容 -->
-				<view class="containerRight1">
-				<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/aba9e8a676ef4fda85b901d517ebef32.png"></image>
-				<view class="containerRight-title">客资管理</view>
-				<view class="card-desc">智能化帮您更快成交</view>
-				</view>
-			  </view>
-		<view class="containerLeft">
-			<view class="containerLeftTop" bindtap="room">
-				<image src="/components/svg-icon/indexRightTop.svg" class="containerLeftTopImg"></image>
-				<view class="containerLeftTop1">
-					<view class="containerLeftTopimg">
-					  <image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/8ccfa63f42e44005964388651b95d19a.png"></image>
-					</view>
-				  <view class="containerLeftTopContent">
-					  <view class="card-title">房态管理</view>
-					  <view class="card-desc">智能化排房</view>
-				  </view>
-				</view>
-			</view>
-			<view class="containerLeftTop" bindtap="capital">
-				<image src="/components/svg-icon/indexRightBottom.svg" class="containerLeftTopImg"></image>
-				<view class="containerLeftTop1">
-					<view class="containerLeftTopimg">
-					  <image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/892256ab47c241208d8de58e40df0ab6.png"></image>
-					</view>
-				  <view class="containerLeftTopContent">
-					  <view class="card-title">客户轨迹</view>
-					  <view class="card-desc">分析客户轨迹</view>
-				  </view>
-				</view>
-			</view>
-		</view>
-	  </view>
-	  <view class="containerBottom">
-		<view class="containerBottom1" bindtap="nursing">
-		  <image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/ff2742a1aedc4d1eafef433bdf9e77db.png"></image>
-		  <view class="card-title">护理管理</view>
-		  <view class="card-desc">查看护理服务信息</view>
-		</view>
-		<view class="containerBottom2" bindtap="dataMessage">
-		  <image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/7f4f556fc8c343c2bb8b8a043bbb984a.png"></image>
-		  <view class="card-title">数据分析</view>
-		  <view class="card-desc">智能化更快分析</view>
-		</view>
-		<view class="containerBottom3" bindtap="employeeManagement">
-		  <image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/d2a3a844131f4f60b030f78c03114781.png"></image>
-		  <view class="card-title">后台配置</view>
-		  <view class="card-desc">录入房间搭建</view>
-		</view>
-	</view>
-	<!-- <view class="entrances">
-		<view class="entrance">
-			<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/ff2742a1aedc4d1eafef433bdf9e77db.png"></image>
-			<view class="entranceright">
-				<view class="card-title">护理管理</view>
-				<view class="card-desc">护理服务信息</view>
-			</view>
-		</view>
-		<view class="entrance">
-			<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/ff2742a1aedc4d1eafef433bdf9e77db.png"></image>
-			<view class="entranceright">
-				<view class="card-title">产康管理</view>
-				<view class="card-desc">产康项目服务</view>
-			</view>
-		</view>
-	</view> -->
-	<!-- <view class="entrances">
-		<view class="entrance">
-			<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/7f4f556fc8c343c2bb8b8a043bbb984a.png"></image>
-			<view class="entranceright">
-				<view class="card-title">数据分析</view>
-				<view class="card-desc">智能化更快分析</view>
-			</view>
-		</view>
-		<view class="entrance" bindtap="employeeManagement">
-			<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/d2a3a844131f4f60b030f78c03114781.png"></image>
-			<view class="entranceright">
-				<view class="card-title">后台配置</view>
-				<view class="card-desc">录入房间搭建</view>
-			</view>
-		</view>
-	</view> -->
+<view class="tenant-grid">
+  <!-- 1. 客资管理 -->
+  <view class="tenant-card" bindtap="onMenuClick" data-id="customer">
+    <view class="icon-wrapper grad-blue">
+      <view class="icon-svg icon-users"></view>
+    </view>
+    <view class="card-title">客资管理</view>
+    <view class="card-desc">智能化帮您更快成交</view>
+  </view>
 
-</view>
-<!--roleCode=='SALES'-->
-<view wx:if="{{roleCode=='SALES'}}">
-	<view class="containerIndex">
-		<view class="containerRight" bindtap="onClick" data-index="0">
-			<image src="/components/svg-icon/indexLeft.svg" class="containerRightImg"></image>
-			<!-- 其它内容 -->
-			<view class="containerRight1">
-			<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/aba9e8a676ef4fda85b901d517ebef32.png"></image>
-			<view class="containerRight-title">客资管理</view>
-			<view class="card-desc">智能化帮您更快成交</view>
-			</view>
-		  </view>
-		  <view class="containerRight" bindtap="onClick" data-index="1">
-			<image src="/components/svg-icon/indexLeft1.svg" class="containerRightImg1"></image>
-			<!-- 其它内容 -->
-			<view class="containerRight1">
-			<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/8ccfa63f42e44005964388651b95d19a.png"></image>
-			<view class="containerRight-title">房态管理</view>
-			<view class="card-desc">智能化帮您更快排房</view>
-			</view>
-		  </view>
+  <!-- 2. 订单管理 -->
+  <view class="tenant-card" bindtap="onMenuClick" data-id="order">
+    <view class="icon-wrapper grad-emerald">
+      <view class="icon-svg icon-clipboard"></view>
+    </view>
+    <view class="card-title">订单管理</view>
+    <view class="card-desc">高效订单处理流程</view>
   </view>
-	  <view class="containerBottom">
-		  <view class="containerBottom4" bindtap="capital">
-			<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/892256ab47c241208d8de58e40df0ab6.png"></image>
-			<view class="card-title">客户轨迹</view>
-			<view class="card-desc">分析客户轨迹</view>
-		  </view>
-		  <view class="containerBottom2" bindtap="onClick" data-index="3">
-			<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/7f4f556fc8c343c2bb8b8a043bbb984a.png"></image>
-			<view class="card-title">数据分析</view>
-			<view class="card-desc">智能化更快分析</view>
-		  </view>
-		  <view class="containerBottom3" bindtap="onClick" data-index="4">
-			<image class="icon" src="http://cdn.xiaodingdang1.com/2025/07/01/d2a3a844131f4f60b030f78c03114781.png"></image>
-			<view class="card-title">后台配置</view>
-			<view class="card-desc">录入房间搭建</view>
-		  </view>
-	  </view>
-</view>
-	  <view wx:if="{{roleCode=='POSTPARTUM'}}">
-	<view class="containerIndex">
-		<view class="containerRight" bindtap="onClick" data-index="5">
-			<image src="/components/svg-icon/indexLeft.svg" class="containerRightImg"></image>
-			<!-- 其它内容 -->
-			<view class="containerRight1">
-			<image class="icon" src="http://cdn.xiaodingdang1.com/2026/01/20/f8b398f483114538a12947eb5dc95425.png"></image>
-			<view class="containerRight-title">产康项目</view>
-			<view class="card-desc">产康项目服务</view>
-			</view>
-		  </view>
-		  <view class="containerRight" bindtap="onClick" data-index="6">
-			<image src="/components/svg-icon/indexLeft1.svg" class="containerRightImg1"></image>
-			<!-- 其它内容 -->
-			<view class="containerRight1">
-			<image class="icon" src="http://cdn.xiaodingdang1.com/2026/01/20/7cdf49cb14f541ea9c2ba814f7b2d9bc.png"></image>
-			<view class="containerRight-title">产康请假</view>
-			<view class="card-desc">产康师请假记录</view>
-			</view>
-		  </view>
+
+  <!-- 3. 房态管理 -->
+  <view class="tenant-card" bindtap="onMenuClick" data-id="room">
+    <view class="icon-wrapper grad-amber">
+      <view class="icon-svg icon-home"></view>
+    </view>
+    <view class="card-title">房态管理</view>
+    <view class="card-desc">智能化排房系统</view>
   </view>
-  	<view class="containerIndex" style="margin-top: 10rpx;">
-		<view class="containerRight" bindtap="onClick" data-index="7">
-			<image src="/components/svg-icon/ckLeft.svg" class="containerRightImg"></image>
-			<!-- 其它内容 -->
-			<view class="containerRight1">
-			<image class="icon" src="http://cdn.xiaodingdang1.com/2026/01/20/f534510d11d9418aac681df0bd199203.png"></image>
-			<view class="containerRight-title">客资管理</view>
-			<view class="card-desc">智能化帮您成交</view>
-			</view>
-		  </view>
-		  <view class="containerRight" bindtap="onClick" data-index="8">
-			<image src="/components/svg-icon/indexLeft1.svg" class="containerRightImg1"></image>
-			<!-- 其它内容 -->
-			<view class="containerRight1">
-			<image class="icon" src="http://cdn.xiaodingdang1.com/2026/01/20/cb3475035b7744789c03243d7d070042.png"></image>
-			<view class="containerRight-title">服务记录</view>
-			<view class="card-desc">查看产康师服务记录</view>
-			</view>
-		  </view>
+
+  <!-- 4. 产康管理 -->
+  <view
+    class="tenant-card {{ isRoomSystem ? 'is-disabled' : '' }}"
+    bindtap="onMenuClick"
+    data-id="partum"
+  >
+    <view class="lock-badge" wx:if="{{ isRoomSystem }}"
+      ><view class="icon-lock"></view
+    ></view>
+    <view class="icon-wrapper {{ isRoomSystem ? 'disabled-bg' : 'grad-pink' }}">
+      <view
+        class="icon-svg {{ isRoomSystem ? 'disabled-icon' : '' }} icon-heart"
+      ></view>
+    </view>
+    <view class="card-title">产康管理</view>
+    <view class="card-desc">{{
+      isRoomSystem ? '暂未开放' : '专业产后恢复服务'
+    }}</view>
   </view>
-	
-</view>
+
+  <!-- 5. 护理管理 -->
+  <view
+    class="tenant-card {{ isRoomSystem ? 'is-disabled' : '' }}"
+    bindtap="onMenuClick"
+    data-id="nursing"
+  >
+    <view class="lock-badge" wx:if="{{ isRoomSystem }}"
+      ><view class="icon-lock"></view
+    ></view>
+    <view class="icon-wrapper {{ isRoomSystem ? 'disabled-bg' : 'grad-cyan' }}">
+      <view
+        class="icon-svg {{
+          isRoomSystem ? 'disabled-icon' : ''
+        }} icon-stethoscope"
+      ></view>
+    </view>
+    <view class="card-title">护理管理</view>
+    <view class="card-desc">{{
+      isRoomSystem ? '暂未开放' : '宝宝宝妈护理服务'
+    }}</view>
+  </view>
+
+  <!-- 6. 客户轨迹 -->
+  <view
+    class="tenant-card {{ isRoomSystem ? 'is-disabled' : '' }}"
+    bindtap="onMenuClick"
+    data-id="track"
+  >
+    <view class="lock-badge" wx:if="{{ isRoomSystem }}"
+      ><view class="icon-lock"></view
+    ></view>
+    <view
+      class="icon-wrapper {{ isRoomSystem ? 'disabled-bg' : 'grad-orange' }}"
+    >
+      <view
+        class="icon-svg {{ isRoomSystem ? 'disabled-icon' : '' }} icon-mappin"
+      ></view>
+    </view>
+    <view class="card-title">客户轨迹</view>
+    <view class="card-desc">{{
+      isRoomSystem ? '暂未开放' : '客户跟进记录分析'
+    }}</view>
+  </view>
+
+  <!-- 7. 房间管理 / 后台配置 互斥显示 -->
+  <view
+    class="tenant-card"
+    bindtap="onMenuClick"
+    data-id="room_manage"
+    wx:if="{{ isRoomSystem }}"
+  >
+    <view class="icon-wrapper grad-indigo">
+      <view class="icon-svg icon-home"></view>
+    </view>
+    <view class="card-title">房间管理</view>
+    <view class="card-desc">排房系统房间配置</view>
+  </view>
+
+  <view class="tenant-card" bindtap="onMenuClick" data-id="settings" wx:else>
+    <view class="icon-wrapper grad-indigo">
+      <view class="icon-svg icon-settings"></view>
+    </view>
+    <view class="card-title">后台配置</view>
+    <view class="card-desc">系统参数基础设置</view>
+  </view>
+
+  <!-- 8. 排房系统显示员工管理，非排房系统显示数据分析 -->
+  <view class="tenant-card" bindtap="onMenuClick" data-id="employee" wx:if="{{ isRoomSystem }}">
+    <view class="icon-wrapper grad-indigo">
+      <view class="icon-svg icon-usercheck"></view>
+    </view>
+    <view class="card-title">员工管理</view>
+    <view class="card-desc">管理员工账号权限</view>
+  </view>
+
+  <view class="tenant-card" bindtap="onMenuClick" data-id="analytics" wx:else>
+    <view class="icon-wrapper grad-rose">
+      <view class="icon-svg icon-barchart"></view>
+    </view>
+    <view class="card-title">数据分析</view>
+    <view class="card-desc">多维度数据驾驶舱</view>
+  </view>
+
+  <!-- 9. 上门月嫂 -->
+  <view
+    class="tenant-card {{ isRoomSystem ? 'is-disabled' : '' }}"
+    bindtap="onMenuClick"
+    data-id="nanny"
+  >
+    <view class="lock-badge" wx:if="{{ isRoomSystem }}"
+      ><view class="icon-lock"></view
+    ></view>
+    <view
+      class="icon-wrapper {{ isRoomSystem ? 'disabled-bg' : 'grad-violet' }}"
+    >
+      <view
+        class="icon-svg {{
+          isRoomSystem ? 'disabled-icon' : ''
+        }} icon-usercheck"
+      ></view>
+    </view>
+    <view class="card-title">上门月嫂</view>
+    <view class="card-desc">{{
+      isRoomSystem ? '暂未开放' : '专业月嫂外派服务'
+    }}</view>
+  </view>
 </view>

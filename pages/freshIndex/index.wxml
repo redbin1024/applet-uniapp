@@ -1,177 +1,232 @@
-<view class="main" wx:if="{{roleCode=='SALES'||roleCode=='BOSS'||roleCode=='SALES_MANAGER'||roleCode=='ADMIN'||roleCode=='POSTPARTUM'}}">
-	<view class="loggedin" >
-	<view class="content">
-		<view>
-		<view class="headImg">
-			<view>
-			<image src="http://cdn.xiaodingdang1.com/2024/09/23/e1ad5bb682cd4b2bbfc9c9a6ddb6af3c.png" mode="" style="width: 120rpx;height: 120rpx;"/>
-			</view>
-			<view>
-				<view class="complaint1">
-					<view class="complaint" bindtap="complaint" wx:if="{{codeType!=3}}">
-						投诉提醒
-					</view>
-					<view class="install" bindtap="install">
-						<!-- <image src="http://cdn.xiaodingdang1.com/2024/12/19/4c18e5ec07244b7a9e291727e41f97fe.png" mode="" style="width: 64rpx;height: 64rpx;"/> -->
-						设置
-						</view>
-				</view>
-		
-					<view class="install1" bindtap="quit">
-						<image src="http://cdn.xiaodingdang1.com/2024/12/19/4c18e5ec07244b7a9e291727e41f97fe.png" mode="" style="width: 64rpx;height: 64rpx;"/>
-						</view>
-			</view>
-		</view>
-		<view class="title">
-			宝妈小叮当
-		</view>
-		<view class="title3">
-			<text class="title1">助力宝妈</text><text class="title2">轻松安居，</text><text class="title1">打造贴心</text><text class="title2">服务</text>
-		</view>
-	</view>
-	<view style="height: 20rpx;"></view>
-	<TenantMenu></TenantMenu>
-	<!-- <view class="img" wx:if="{{roleCode=='BOSS'||roleCode=='SALES_MANAGER'||roleCode=='ADMIN'}}"> -->
-	  <!-- <view class="headLayout">
-			<view class="headLayout_1"  bindtap="guestCapital">
-				<image src="http://cdn.xiaodingdang1.com/2024/12/26/4664047c72ff4938965288d005436cbb.png" mode="" class="img6"/>
-			</view>
-			<view class="headLayout_1" bindtap="room">1
-				<image src="http://cdn.xiaodingdang1.com/2025/02/11/d5e3841022184538af50104cb4354e61.png" mode="" class="img6"/>
-			</view>
-			<view class="headLayout_2">
-				<view bindtap="room">
-					<image src="http://cdn.xiaodingdang1.com/2024/12/26/2bd663fbfc134aa5936bc6b85ef0f012.png" mode="" class="img5"/>
-				</view>
-				<view bindtap="capital">
-					<image src="http://cdn.xiaodingdang1.com/2025/03/01/d60ed6f1a87043f0b115e20ded094a11.png" mode="" class="img3"/>
-				</view>
-			</view>
-		</view>
-		<view class="img2">2
-			<image src="http://cdn.xiaodingdang1.com/2025/01/02/302f30b70b02450f8aa222764c01ac69.png" mode="" class="img2_3" bindtap="capital"/>
-			<image src="http://cdn.xiaodingdang1.com/2025/01/02/b327feaceed34b30a7593724a898bf82.png" mode="" class="img2_4" bindtap="clientList"/>
-			<image src="http://cdn.xiaodingdang1.com/2025/01/02/4773f6490f1b4e829c0c9d1a4a77319b.png" mode="" class="img2_5" bindtap="employeeManagement"/>
-		</view>
-		<view class="img2">
-			<image src="http://cdn.xiaodingdang1.com/2025/03/01/81018295d621453ea48701e996a413b0.png" mode="" class="img2_3" bindtap="nursing"/>
-			<image src="http://cdn.xiaodingdang1.com/2025/02/11/97402d15f69c49b98e4d3f010025a2f7.png" mode="" class="img2_4"  bindtap="dataMessage"/>
-			<image src="http://cdn.xiaodingdang1.com/2025/01/02/4773f6490f1b4e829c0c9d1a4a77319b.png" mode="" class="img2_5" bindtap="employeeManagement"/>
-		</view> -->
-	<!-- </view> -->
-	<!-- <view class="img" wx:if="{{roleCode=='SALES'}}">
-	  <view class="headLayout1">
-			<view class="headLayout1_1" bindtap="onClick" data-index="0">
-				<image src="http://cdn.xiaodingdang1.com/2024/12/26/f9743601546146b095747c11f0384f15.png" mode="" class="img4"/>
-			</view>
-			<view class="headLayout1_2" bindtap="onClick" data-index="1">
-			<image src="http://cdn.xiaodingdang1.com/2024/12/26/372cffab0cb94d918794a2ed46a14a61.png" mode="" class="img4"/>
-			</view>
-		</view>
-		<view class="img2">
-			<image src="http://cdn.xiaodingdang1.com/2025/03/07/ee730ee95509429c970f677708190b6a.png" mode="" class="img2_3" bindtap="capital"/>
-			<image src="http://cdn.xiaodingdang1.com/2025/01/02/85169f79fdc24ac9b938128d2aa35d37.png" mode="" class="img2_3" bindtap="onClick" data-index="2"/>1
-			<image src="http://cdn.xiaodingdang1.com/2025/01/02/b1692ca2c0ab4a1094d5356b6ff9d1f7.png" mode="" class="img2_4" bindtap="onClick" data-index="3"/>
-			<image src="http://cdn.xiaodingdang1.com/2025/01/07/42cefbb20ca5465d867f98f45a1d7996.png" mode="" class="img2_5" bindtap="onClick" data-index="4"/>
-		</view> -->
-		<!-- <view class="headLayout2">
-			<view class="headLayout1_1" bindtap="onClick" data-index="2">
-				<image src="http://cdn.xiaodingdang1.com/2024/12/26/541dafcb9a3c451f9960ed607a5d37d9.png" mode="" class="img4"/>
-			</view>
-			<view class="headLayout1_2" bindtap="onClick" data-index="3">
-			<image src="http://cdn.xiaodingdang1.com/2024/12/26/507e15ed304b4161a6565e5bc05e7bdf.png " mode="" class="img4"/>
-			</view>
-		</view> -->
-	<!-- </view> -->
-	</view>
-	<view class="hints">
-		<view class="hint">
-			有任何问题，随时联系我们
-		</view>
-		<view class="btn">
-			<button show-message-card='true' open-type="contact"  bindcontact="handleContact" style="	background: #2F6CF4;color: #fff;font-size: 32rpx;width: 60vw;height: 88rpx;text-align: center;line-height: 85rpx;border-radius: 20rpx;">
-				联系我们
-		</button>
-		</view>
-	</view>
+<view
+  class="page-container"
+  wx:if="{{
+    roleCode == 'SALES' ||
+      roleCode == 'BOSS' ||
+      roleCode == 'SALES_MANAGER' ||
+      roleCode == 'ADMIN' ||
+      roleCode == 'POSTPARTUM'
+  }}"
+>
+  <!-- Header -->
+  <view class="header" style="padding-top: {{ statusBarHeight + 40 }}px;">
+    <view class="header-left">
+      <view class="logo-wrapper">
+        <image
+          src="http://cdn.xiaodingdang1.com/2024/09/23/e1ad5bb682cd4b2bbfc9c9a6ddb6af3c.png"
+          mode="aspectFill"
+          class="logo-img"
+        ></image>
+        <view class="logo-dot"></view>
+      </view>
+      <view class="header-title-box">
+        <text class="header-title">{{
+          isRoomSystem ? '排房系统' : companyName || '宝妈小叮当'
+        }}</text>
+        <text class="header-version">v2.0</text>
+      </view>
+    </view>
+    <view class="header-right">
+      <view
+        class="header-btn"
+        bindtap="complaint"
+        wx:if="{{ codeType != 3 && !isRoomSystem }}"
+      >
+        <text class="header-btn-text">提醒</text>
+        <!-- <view class="badge">3</view> -->
+      </view>
+      <view class="header-btn" bindtap="install">
+        <text class="header-btn-text">设置</text>
+      </view>
+      <view class="header-btn-icon" bindtap="quit">
+        <image
+          src="http://cdn.xiaodingdang1.com/2024/12/19/4c18e5ec07244b7a9e291727e41f97fe.png"
+          mode="aspectFit"
+          class="logout-icon"
+        />
+      </view>
+    </view>
+  </view>
+
+  <!-- Hero Section -->
+  <view class="hero-section">
+    <view class="hero-card">
+      <view class="hero-content">
+        <view class="hero-title">{{
+          isRoomSystem ? '排房系统' : '宝妈小叮当'
+        }}</view>
+        <view class="hero-subtitle" wx:if="{{ !isRoomSystem }}">
+          <text class="text-highlight">助力宝妈</text>轻松安居，<text
+            class="text-highlight"
+            >打造贴心</text
+          >服务
+        </view>
+        <view class="hero-subtitle" wx:else>
+          <text class="text-highlight">高效排房</text>智能管理，<text
+            class="text-highlight"
+            >提升效率</text
+          >服务
+        </view>
+      </view>
+      <!-- Decorative elements -->
+      <view class="decor-1"></view>
+      <view class="decor-2"></view>
+      <view class="decor-3"></view>
+    </view>
+  </view>
+
+  <!-- Menu Grid -->
+  <view class="menu-section">
+    <view class="menu-header">
+      <text class="menu-title">功能模块</text>
+    </view>
+    <TenantMenu></TenantMenu>
+  </view>
+
+  <!-- Footer -->
+  <view class="footer">
+    <view class="footer-text">有任何问题，随时联系我们</view>
+    <button
+      show-message-card="true"
+      open-type="contact"
+      bindcontact="handleContact"
+      class="contact-btn"
+    >
+      <text>联系我们</text>
+    </button>
+    <view class="footer-copyright">Copyright 2026 宝妈排房系统</view>
+  </view>
 </view>
+<view class="main" wx:if="{{ !roleCode }}">
+  <view class="noLoggedin">
+    <image
+      src="http://cdn.xiaodingdang1.com/2024/12/25/0500940d3ec140aead4b7289c17f514a.png"
+      mode=""
+      class="noImg"
+    />
+    <view class="noLoggedin1">宝妈小叮当管理</view>
+    <view class="title3">
+      <text class="title1">助力宝妈</text><text class="title2">轻松安居，</text
+      ><text class="title1">打造贴心</text><text class="title2">服务</text>
+    </view>
+    <view class="btns" bindtap="login"> 立即使用 </view>
+  </view>
 </view>
-<view class="main" wx:if="{{!roleCode}}">
-<view class="noLoggedin" >
-	<image src="http://cdn.xiaodingdang1.com/2024/12/25/0500940d3ec140aead4b7289c17f514a.png" mode="" class="noImg"/>
-	<view class="noLoggedin1">宝妈小叮当管理</view>
-	<view class="title3">
-		<text class="title1">助力宝妈</text><text class="title2">轻松安居，</text><text class="title1">打造贴心</text><text class="title2">服务</text>
-	</view>
-	<view class="btns" bindtap="login">
-		立即使用
-	</view>
-</view>
-</view>
-<view wx:if="{{roleCode=='NURSE'}}">
-	<view class="mainssss">
-	<view class="mainsss">
-		<view class="head">
-			<view class="titles">
-				护理中心
-			</view>
-			<view class="inp">
-				<view class="icon">
-				<image src="http://cdn.xiaodingdang1.com/2025/02/13/3c0f1227b93d45bf883579f8c5f8925d.png" mode="" style="width: 24rpx;height: 24rpx;"/>
-				</view>
-				<input type="text" placeholder="请输入客户姓名" bindinput='bindInput'/>
-			</view>
-		</view>
-		<view class="container1">
-			<view class="numShow">
-			  <view>
-				  <image src="http://cdn.xiaodingdang1.com/2025/06/23/454e8c53feed4b84a38a5639efb04408.png" mode="" style="width:64rpx;height: 64rpx;"/>
-				  <view class="numName">宝妈人数</view>
-				  <view class="num">{{topList.momNumber?topList.momNumber:0}}</view>
-			  </view>
-			  <view>
-				<image src="http://cdn.xiaodingdang1.com/2025/06/23/6c6479dd405448818d10a0549f7ea262.png" mode="" style="width:64rpx;height: 64rpx;"/>
-				<view class="numName">宝宝人数</view>
-				<view class="num">{{topList.babyNumber?topList.babyNumber:0}}</view>
-			</view>
-			<view>
-				<image src="http://cdn.xiaodingdang1.com/2025/06/23/ceaa09c459884bc6871319d99e21cafd.png" mode="" style="width:64rpx;height: 64rpx;"/>
-				<view class="numName">异常</view>
-				<view class="num">{{topList.exceptionNumber?topList.exceptionNumber:0}}</view>
-			</view>
-			<view>
-				<image src="http://cdn.xiaodingdang1.com/2025/06/23/8085e59777324fe9ae22b488f1352bb8.png" mode="" style="width:64rpx;height: 64rpx;"/>
-				<view class="numName">正常</view>
-				<view class="num">{{topList.normalNumber?topList.normalNumber:0}}</view>
-			</view>
-			</view>
-		<view class="container">
-			<view class="{{index % 2 === 0 ? 'even-bg' : 'odd-bg'}}" wx:for="{{nurseList}}" wx:key="index" bindtap="next" data-id="{{item.customerId}}" data-name="{{item.customerName}}" data-start="{{item.startDate}}" data-end="{{item.endDate}}">
-				<view class="list-mark">
-					{{item.roomNumber}}
-				</view>
-				<view class="list-matter">
-					<view class="list-name">
-						入住: {{item.customerName}}
-					</view>
-					<view class="list-date">
-						{{item.startDate}}~{{item.endDate}}
-					</view>
-				</view>
-				<view class="list-icon">
-					<view>
-						<image src="http://cdn.xiaodingdang1.com/2025/06/23/a75df4c06fb34ea0ada2826e85143c9d.png" mode="" style="width: 54rpx;height: 54rpx;"/>
-						<image src="http://cdn.xiaodingdang1.com/2025/03/10/2a6b038fa446456d9b8138a6d6b3158f.png" mode="" style="width: 54rpx;height: 54rpx;margin-left: 15rpx;" wx:if="{{item.babyCount>0}}"/>
-					</view>
-				<view>
-					<image src="http://cdn.xiaodingdang1.com/2025/02/18/43ee339dcccc4e4e97a5b13a54ec5edc.png" mode="" style="width: 44rpx;height: 44rpx;" catchtap="addClick" data-item="{{item}}"/>
-				</view>
-				</view>
-				
-			</view>
-		</view>
-	</view>
-		<!-- <view class="container">
+<view wx:if="{{ roleCode == 'NURSE' }}">
+  <view class="mainssss">
+    <view class="mainsss">
+      <view class="head">
+        <view class="titles"> 护理中心 </view>
+        <view class="inp">
+          <view class="icon">
+            <image
+              src="http://cdn.xiaodingdang1.com/2025/02/13/3c0f1227b93d45bf883579f8c5f8925d.png"
+              mode=""
+              style="width: 24rpx; height: 24rpx"
+            />
+          </view>
+          <input
+            type="text"
+            placeholder="请输入客户姓名"
+            bindinput="bindInput"
+          />
+        </view>
+      </view>
+      <view class="container1">
+        <view class="numShow">
+          <view>
+            <image
+              src="http://cdn.xiaodingdang1.com/2025/06/23/454e8c53feed4b84a38a5639efb04408.png"
+              mode=""
+              style="width: 64rpx; height: 64rpx"
+            />
+            <view class="numName">宝妈人数</view>
+            <view class="num">{{
+              topList.momNumber ? topList.momNumber : 0
+            }}</view>
+          </view>
+          <view>
+            <image
+              src="http://cdn.xiaodingdang1.com/2025/06/23/6c6479dd405448818d10a0549f7ea262.png"
+              mode=""
+              style="width: 64rpx; height: 64rpx"
+            />
+            <view class="numName">宝宝人数</view>
+            <view class="num">{{
+              topList.babyNumber ? topList.babyNumber : 0
+            }}</view>
+          </view>
+          <view>
+            <image
+              src="http://cdn.xiaodingdang1.com/2025/06/23/ceaa09c459884bc6871319d99e21cafd.png"
+              mode=""
+              style="width: 64rpx; height: 64rpx"
+            />
+            <view class="numName">异常</view>
+            <view class="num">{{
+              topList.exceptionNumber ? topList.exceptionNumber : 0
+            }}</view>
+          </view>
+          <view>
+            <image
+              src="http://cdn.xiaodingdang1.com/2025/06/23/8085e59777324fe9ae22b488f1352bb8.png"
+              mode=""
+              style="width: 64rpx; height: 64rpx"
+            />
+            <view class="numName">正常</view>
+            <view class="num">{{
+              topList.normalNumber ? topList.normalNumber : 0
+            }}</view>
+          </view>
+        </view>
+        <view class="container">
+          <view
+            class="{{ index % 2 === 0 ? 'even-bg' : 'odd-bg' }}"
+            wx:for="{{ nurseList }}"
+            wx:key="index"
+            bindtap="next"
+            data-id="{{ item.customerId }}"
+            data-name="{{ item.customerName }}"
+            data-start="{{ item.startDate }}"
+            data-end="{{ item.endDate }}"
+          >
+            <view class="list-mark">
+              {{ item.roomNumber }}
+            </view>
+            <view class="list-matter">
+              <view class="list-name"> 入住: {{ item.customerName }} </view>
+              <view class="list-date">
+                {{ item.startDate }}~{{ item.endDate }}
+              </view>
+            </view>
+            <view class="list-icon">
+              <view>
+                <image
+                  src="http://cdn.xiaodingdang1.com/2025/06/23/a75df4c06fb34ea0ada2826e85143c9d.png"
+                  mode=""
+                  style="width: 54rpx; height: 54rpx"
+                />
+                <image
+                  src="http://cdn.xiaodingdang1.com/2025/03/10/2a6b038fa446456d9b8138a6d6b3158f.png"
+                  mode=""
+                  style="width: 54rpx; height: 54rpx; margin-left: 15rpx"
+                  wx:if="{{ item.babyCount > 0 }}"
+                />
+              </view>
+              <view>
+                <image
+                  src="http://cdn.xiaodingdang1.com/2025/02/18/43ee339dcccc4e4e97a5b13a54ec5edc.png"
+                  mode=""
+                  style="width: 44rpx; height: 44rpx"
+                  catchtap="addClick"
+                  data-item="{{ item }}"
+                />
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+      <!-- <view class="container">
 			<view class="list-item" wx:for="{{nurseList}}" wx:key="index" bindtap="next" data-id="{{item.customerId}}" data-name="{{item.customerName}}">
 				<view class="list-mark">
 					{{item.roomNumber}}
@@ -195,19 +250,18 @@
 				</view>
 			</view>
 		</view> -->
-	</view>
-	</view>
-	<view>
-	
-	</view>
+    </view>
+  </view>
+  <view> </view>
 
-	<custom-menu
-  show="{{showCustomMenu}}"
-	customer-info="{{selectedCustomer}}"
-	port-type="1"
-  bind:close="hideCustomMenu">
-</custom-menu>
-	<!-- <view class="fan-menu" wx:if="{{showBtn}}" bindtap="showFalse">
+  <custom-menu
+    show="{{ showCustomMenu }}"
+    customer-info="{{ selectedCustomer }}"
+    port-type="1"
+    bind:close="hideCustomMenu"
+  >
+  </custom-menu>
+  <!-- <view class="fan-menu" wx:if="{{showBtn}}" bindtap="showFalse">
 		<view class="fan-menu1" wx:if="{{tabIndex==0}}">
 			<view class="menu-item" id="item1" catchtap="babyList" data-type="1">
 				<image src="http://cdn.xiaodingdang1.com/2025/03/11/3be1b292f8c9460d9f6fbe7509338efc.png" mode="" style="width:124rpx;	height: 124rpx;"/>
@@ -260,17 +314,15 @@
 			</view>
 		</view>
 	</view> -->
-	</view>
-	<view wx:if="{{roleCode=='CHEF'}}">
-		<view class="mainssss">
-		<view class="mainsss">
-			<view class="menuhead">
-				<view class="menutitles">
-					客户餐单
-				</view>
-			</view>
-			</view>
-			<view style="height: 170rpx;"></view>
-              <customerMenu class="menu1"></customerMenu>
-			</view>
-			</view>
+</view>
+<view wx:if="{{ roleCode == 'CHEF' }}">
+  <view class="mainssss">
+    <view class="mainsss">
+      <view class="menuhead">
+        <view class="menutitles"> 客户餐单 </view>
+      </view>
+    </view>
+    <view style="height: 170rpx"></view>
+    <customerMenu class="menu1"></customerMenu>
+  </view>
+</view>

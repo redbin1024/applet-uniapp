@@ -7,6 +7,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    isRoomSystem: false,
     duration: 500,
     hintShow:true,
     hintList:['http://cdn.xiaodingdang1.com/2025/03/04/324373cd0ed4415ca9fabe2e9192e9c3.png','http://cdn.xiaodingdang1.com/2025/03/04/137f9b04b164489fa762d2119783c509.png'
@@ -85,10 +86,16 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    // 从缓存读取 isRoomSystem
+    let isRoomSystem = wx.getStorageSync('isRoomSystem');
+    if (typeof isRoomSystem !== 'boolean') {
+      isRoomSystem = false;
+    }
     this.setData({
-      roleCode:"ADMIN"
-    })
-     this.getRecord()
+      roleCode: 'ADMIN',
+      isRoomSystem: isRoomSystem
+    });
+    this.getRecord();
   },
 
   /**
@@ -153,24 +160,25 @@ Page({
   },
        //用户点击tab时调用
        titleClick: function (e) {
-        let index= e.currentTarget.dataset.index
-        let type= e.currentTarget.dataset.type
-          this.setData({
-            //拿到当前索引并动态改变
-            hasData:false,
-            currentIndex:index,
-            pageNum:1,
-            myPageList:[],
-            roleCode:type
-          })
-          this.getList()
-          // if(index==0){//员工列表
-          //   this.getList()
-          // }else if(index==1){//职位管理
-          //   this.getemployeePostPage()
-          // }else if(index==2){//审核管理
-          //   this.getList()
-          // }
+        let index = e.currentTarget.dataset.index;
+        let type = e.currentTarget.dataset.type;
+        // isRoomSystem 为 true 时，只允许点击管理员(0)和销售(1) tab
+        if (this.data.isRoomSystem && index != 0 && index != 1) {
+          wx.showToast({
+            title: '当前系统仅开放管理员和销售录入',
+            icon: 'none',
+            duration: 2000
+          });
+          return;
+        }
+        this.setData({
+          hasData: false,
+          currentIndex: index,
+          pageNum: 1,
+          myPageList: [],
+          roleCode: type
+        });
+        this.getList();
       },
       getList(){
         let left=this

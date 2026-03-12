@@ -1,157 +1,154 @@
+/* ============================
+   外层容器 & 网格
+   ============================ */
+.day-box {
+  padding: 20rpx 24rpx 24rpx;
+  box-sizing: border-box;
+}
+
 .rooms {
   display: flex;
   flex-wrap: wrap;
-  padding: 0 30rpx;
+  gap: 16rpx;
 }
+
+/* 每个 .room 平均分成4列 */
 .room {
-  margin-top: 20rpx;
+  width: calc(25% - 12rpx);
 }
 
-/* 空房样式 */
-.roomList3_1 {
-  width: 160rpx;
-  height: 160rpx;
-  text-align: center;
-  border: 2rpx solid #4C8CF0;
-  border-radius: 4rpx;
-  margin-top: 20rpx;
-  margin-right: 8rpx;
-}
-
-.roomList3_2 {
+/* ============================
+   通用卡片结构
+   ============================ */
+.room-card {
   width: 100%;
+  height: 172rpx;
+  border-radius: 22rpx;
   overflow: hidden;
+  border-width: 3rpx;
+  border-style: solid;
+  box-shadow: 0 14rpx 32rpx rgba(15, 23, 42, 0.1);
+  display: flex;
+  flex-direction: column;
 }
 
-.roomList3_6 {
-  height: 48rpx;
-  background: #4C8CF0;
+.room-card:active {
+  opacity: 0.82;
+}
+
+/* 卡片头部（渐变色，显示房号） */
+.card-header {
+  padding: 12rpx 8rpx 10rpx;
+}
+
+.card-number {
+  font-size: 38rpx;
+  font-weight: 700;
   color: #ffffff;
-  font-size: 32rpx;
-  font-weight: bold;
-  text-align: center;
+  text-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.18);
+  display: block;
+  text-align: left;
+  padding-left: 14rpx;
 }
 
-.roomList3_3 {
-  height: 112rpx;
-  line-height: 112rpx;
-  background: #E8EFF9;
-  color: #4C8CF0;
+/* 卡片内容区（浅色底，显示姓名和日期） */
+.card-body {
+  flex: 1;
+  padding: 12rpx 14rpx 14rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.card-guest {
+  font-size: 24rpx;
+  font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-/* 入住房样式 */
-.roomList4_1 {
-  width: 160rpx;
-  height: 160rpx;
-  text-align: center;
-  border: 2rpx solid #F84343;
-  border-radius: 4rpx;
-  margin-top: 20rpx;
-  margin-right: 8rpx;
-}
-
-.roomList4_2 {
-  height: 48rpx;
-  background: #F84343;
-  color: #ffffff;
-  font-size: 32rpx;
-  font-weight: bold;
-  text-align: center;
-  overflow: hidden;
-}
-
-.roomList4_3 {
-  height: 112rpx;
-  background: #F9E8E8;
-  color: #F84343;
-}
-
-.roomList4_4 {
-  padding-top: 10rpx;
-  font-size: 28rpx;
-  width: 70%;
-  margin: 0 auto;
+.card-date {
+  font-size: 20rpx;
+  margin-top: 4rpx;
+  opacity: 0.7;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.roomList4_5 {
-  padding-top: 10rpx;
-  font-size: 24rpx;
+/* ============================
+   Sky 空房  —— 蓝色系
+   ============================ */
+.card-sky {
+  border-color: #bae6fd; /* sky-200 */
 }
 
-/* 保留房样式 */
-.roomList5_1 {
-  width: 160rpx;
-  height: 160rpx;
-  text-align: center;
-  border: 2rpx solid #5ACD74;
-  border-radius: 4rpx;
-  margin-top: 20rpx;
-  margin-right: 8rpx;
+.header-sky {
+  background: linear-gradient(135deg, #38bdf8, #0ea5e9);
 }
 
-.roomList5_2 {
-  height: 48rpx;
-  background: #5ACD74;
-  color: #ffffff;
-  font-size: 32rpx;
-  font-weight: bold;
-  text-align: center;
-  overflow: hidden;
+.card-sky .card-body {
+  background: #f0f9ff; /* sky-50 */
 }
 
-.roomList5_3 {
-  height: 112rpx;
-  background: #E9F5ED;
-  color: #5ACD74;
+.text-sky {
+  color: #0284c7; /* sky-600 */
 }
 
-.roomList5_4 {
-  padding-top: 10rpx;
-  font-size: 28rpx;
+/* ============================
+   Teal 保留  —— 青绿色系
+   ============================ */
+.card-teal {
+  border-color: #99f6e4; /* teal-200 */
 }
 
-.roomList5_5 {
-  padding-top: 10rpx;
-  font-size: 24rpx;
+.header-teal {
+  background: linear-gradient(135deg, #2dd4bf, #14b8a6);
 }
 
-/* 预订房样式 */
-.roomList6_1 {
-  width: 160rpx;
-  height: 160rpx;
-  text-align: center;
-  border: 2rpx solid #FFAD2F;
-  border-radius: 4rpx;
-  margin-top: 20rpx;
-  margin-right: 8rpx;
+.card-teal .card-body {
+  background: #f0fdfa; /* teal-50 */
 }
 
-.roomList6_2 {
-  height: 48rpx;
-  background: #FFAD2F;
-  color: #000000;
-  font-size: 32rpx;
-  font-weight: bold;
-  text-align: center;
-  overflow: hidden;
+.text-teal {
+  color: #0d9488; /* teal-600 */
 }
 
-.roomList6_3 {
-  height: 112rpx;
-  background: #F9F2E6;
-  color: #FFAD2F;
+/* ============================
+   Orange 待入住  —— 橙色系
+   ============================ */
+.card-orange {
+  border-color: #fed7aa; /* orange-200 */
 }
 
-.roomList6_5 {
-  padding-top: 10rpx;
-  font-size: 24rpx;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.header-orange {
+  background: linear-gradient(135deg, #fb923c, #f97316);
+}
+
+.card-orange .card-body {
+  background: #fff7ed; /* orange-50 */
+}
+
+.text-orange {
+  color: #ea580c; /* orange-600 */
+}
+
+/* ============================
+   Rose 入住  —— 玫红色系
+   ============================ */
+.card-rose {
+  border-color: #fecdd3; /* rose-200 */
+}
+
+.header-rose {
+  background: linear-gradient(135deg, #fb7185, #f43f5e);
+}
+
+.card-rose .card-body {
+  background: #fff1f2; /* rose-50 */
+}
+
+.text-rose {
+  color: #e11d48; /* rose-600 */
 }

@@ -1,170 +1,216 @@
-<view class="main">
-	<view class="page">
-		<!-- 导航条.tab太多的时候需要使用scrollview -->
-		<!-- <view class="navBar">
-			<block wx:for="{{tabs}}" wx:key="item">
-				<view id="{{index}}" class="navItem {{tabIndex == index ? 'active' : '' }}" bindtap="onTabClick" data-isallocation="{{item.isAllocation}}">
-					<view class="navItemTitle">{{item.name}}({{item.num}})</view>
-				</view>
-			</block>
-		</view> -->
-				<!-- 内容区域 -->
-   <view class="content_wrapper">
-		<view class="screen">
-			<view class="screenInp">
-				<input type="text" placeholder="请输入客户姓名或手机号" bindinput='bindInput'/>
-			</view>
-			<view class="screen1">
-				<!-- <view class="section">
-						<view class="section__title">意向度:</view>
-					<view class="section1">
-					<picker bindchange="bindPickerChange" value="{{indexSel2}}" range="{{intentionalityList}}">
-						<view class="picker">
-						{{intentLeve}}
-						</view>
-					</picker>
-					<image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
-				</view>
-				 </view> -->
-			 <view class="section">
-				<view class="section__title">筛选:</view>
-				<view class="section1">
-					<picker bindchange="bindPickerChange1" mode="selector" mode:value="{{indexSel1}}" range="{{followerList}}" range-key="name">
-						<view class="picker">
-						{{followerName}}
-						</view>
-					</picker>
-					<image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
-				</view>
-					</view>
-					<view class="section2">
-						<view class="section1_1">
-						<picker mode="date" fields="month" value="{{date}}" bindchange="bindDateChange">
-								<view class="picker1">
-									{{date?date:'请选择时间'}}
-								</view>
-						</picker>
-						<view class="picker2">
-							<view class="picker3">
-								<image src="http://cdn.xiaodingdang1.com/2024/12/18/97049940beff4dab867a6d2e38ac31a0.png" mode="" style="width: 30rpx;height: 30rpx;" bindtap="deleteDate"/>
-									</view>
-						<image src="http://cdn.xiaodingdang1.com/2024/09/02/e6fd7382294d475ba1e70d683d815058.png" mode="" style="width: 20rpx;height: 13rpx;"/>
-							</view>
-					</view>
-				</view>
-			</view>
+<view class="page-container">
 
-		</view>
-		 <view>
-		 </view>
-   <view class="list" wx:for="{{myPageList}}" wx:key="index">
-		 <view bindtap="next" data-id="{{item.customerId}}">
-		 <view class="list1">
-			 <view class="checkbox" wx:if="{{checkboxShow}}">
-				<checkbox checked="{{item.check}}" catchtap="check" data-id="{{item.customerId}}" data-index="{{index}}"/>
-			 </view>
-			 <view class="listName">
-				{{item.name?item.name:'--'}}
-			 </view>
-			 <view class="listPhone">
-				{{item.tel?item.tel:'--'}}
-			 </view>
-			 <view class="listStatus">
-				 {{item.followerId?'已分配':'未分配'}}
-			 </view>
-		 </view>
-		 <view class="list2">
-			 <view class="list2_1">
-				 <text class="list2_2">渠道：</text>
-				 <text id="list2_3">{{item.source?item.source:'--'}}</text>
-			 </view>
-			 <view class="list2_4">
-				<text class="list2_2">客户归属：</text>
-				<text class="list2_3">{{item.followerName?item.followerName:'--'}}</text>
-			</view>
-			<view class="list2_1">
-				<text class="list2_2">是否有效：</text>
-				<text class="list2_3">{{item.isValid?'是':'否'}}</text>
-			</view>
-		 </view>
-		 <view id="list2">
-			<view class="list2_1">
-			 <text class="list2_2">创建人：</text>
-			 <text class="list2_3">{{item.createUserName?item.createUserName:'--'}}</text>
-		 </view>
-		 <view>
-			 <text class="list2_2">创建日期：</text>
-			 <text class="list2_3">{{item.createTime?item.createTime:'--'}}</text>
-		 </view>
-		</view>
-		<view class="fgx">
-		</view>
-	</view>
-		<view class="btns">
-			<view class="btn" wx:if="{{!item.followerId}}"  bindtap="allocation" data-id="{{item.customerId}}" data-userid="{{item.userId}}">
-				分配
-			</view>
-			<view class="btn" bindtap="revamp" data-id="{{item.customerId}}">
-				修改
-			</view>
-		</view>
-		<view class="label">
-			<view wx:if="{{item.intentLeve=='高意向'}}" style="background: #FF0000;border-top-right-radius: 20rpx;border-bottom-left-radius: 20rpx;">{{item.intentLeve}}</view>
-			<view wx:if="{{item.intentLeve=='中意向'}}" style="background: #F59A23;border-top-right-radius: 20rpx;border-bottom-left-radius: 20rpx;">{{item.intentLeve}}</view>
-			<view wx:if="{{item.intentLeve=='低意向'}}" style="background: #70B603;border-top-right-radius: 20rpx;border-bottom-left-radius: 20rpx;">{{item.intentLeve}}</view>
-		</view>
-	 </view>
-		</view>
-	</view>
-	<view class="black">
-	</view>
-	<view class="buttons" wx:if="{{!checkboxShow}}">
-		<view class="button" bindtap="add">
-			新增
-		</view>
-		<view class="button" bindtap="checkbox">
-			分配客户
-		</view>
-	</view>
-	<view class="buttons" wx:if="{{checkboxShow}}">
-		<view class="button1" bindtap="checkbox">
-			取消分配
-		</view>
-		<view class="button" bindtap="confirm">
-			确认分配
-		</view>
-	</view>
+  <!-- 顶部搜索 & 筛选区 -->
+  <view class="filter-section">
+    <!-- 搜索框 -->
+    <view class="search-bar">
+      <view class="icon-svg icon-search"></view>
+      <input
+        class="search-input"
+        type="text"
+        placeholder="搜索客户姓名或手机号"
+        placeholder-class="search-placeholder"
+        bindinput="bindInput"
+      />
+    </view>
 
-</view>
-<!-- 中间弹窗 -->
-<view class="popup-box" wx:if="{{showIndex=='0'}}" bindtap="closePopup1"></view> 
-<view class="info-center"
-wx:if="{{showIndex=='0'}}">
-  <view class="row-info1">
-		<view class="floorTitle">
-			分配客户
-		</view>
-		<view >
-		<view class="floors_1">
-			<view class="floors_2">
-				员工姓名
-			</view>
-		 <view class="floor" >
-			<picker bindchange="bindPickerChanges" mode="selector" mode:value="{{indexSel4}}" range="{{followerList}}" range-key="name">
-				<view class="pickers">
-					<view class="picker">
-						{{staffName?staffName:'请选择'}}
-					</view>
-					<image src="http://cdn.xiaodingdang1.com/2024/10/09/ce85f4a71f134db089186576c7946706.png" mode="" style="width: 18rpx;height: 12rpx;margin-left: 10rpx;"/>
-				</view>
-			</picker>
-		 </view>
-	</view>
-		</view>
-    <view class="row-btn">
-      <view class="left-btn" bindtap="closePopup1">取消</view>
-      <view class="right-btn" bindtap="allocationConfirm">确定</view>
+    <!-- 筛选行 -->
+    <view class="filter-row">
+      <!-- 负责人筛选 -->
+      <picker
+        bindchange="bindPickerChange1"
+        mode="selector"
+        mode:value="{{ indexSel1 }}"
+        range="{{ followerList }}"
+        range-key="name"
+        class="filter-picker-btn"
+      >
+        <view class="filter-picker-inner">
+          <view class="icon-svg icon-user-small filter-icon"></view>
+          <text class="filter-value">{{ followerName || '负责人' }}</text>
+          <view class="icon-svg icon-chevron-down"></view>
+        </view>
+      </picker>
+
+      <!-- 月份筛选 -->
+      <view class="filter-picker-btn date-filter-btn">
+        <picker
+          mode="date"
+          fields="month"
+          value="{{ date }}"
+          bindchange="bindDateChange"
+          class="date-picker-full"
+        >
+          <view class="filter-picker-inner">
+            <view class="icon-svg icon-calendar filter-icon"></view>
+            <text class="filter-value">{{ date ? date : '选择月份' }}</text>
+            <view class="icon-svg icon-chevron-down"></view>
+          </view>
+        </picker>
+        <view class="date-clear" wx:if="{{ date }}" bindtap="deleteDate">
+          <view class="icon-svg icon-x-circle"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 客户列表 -->
+  <view class="list-section">
+    <view class="customer-list">
+      <view
+        class="customer-item"
+        wx:for="{{ myPageList }}"
+        wx:key="index"
+        bindtap="next"
+        data-id="{{ item.customerId }}"
+      >
+        <!-- 复选框（批量分配模式） -->
+        <view class="item-checkbox" wx:if="{{ checkboxShow }}">
+          <checkbox
+            checked="{{ item.check }}"
+            catchtap="check"
+            data-id="{{ item.customerId }}"
+            data-index="{{ index }}"
+          />
+        </view>
+
+        <!-- 意向度标签（绝对定位，右上角） -->
+        <view
+          class="intent-badge {{
+            item.intentLeve == '高意向'
+              ? 'intent-high'
+              : item.intentLeve == '中意向'
+                ? 'intent-medium'
+                : 'intent-low'
+          }}"
+        >{{ item.intentLeve }}</view>
+
+        <!-- 头部：头像 + 姓名电话 -->
+        <view class="item-header">
+          <view class="avatar-bg">
+            <view class="icon-svg icon-user text-blue-600"></view>
+          </view>
+          <view class="user-details">
+            <view class="user-name-row">
+              <text class="user-name">{{ item.name ? item.name : '--' }}</text>
+              <view class="user-phone-wrap">
+                <view class="icon-svg icon-phone"></view>
+                <text class="user-phone">{{ item.tel ? item.tel : '--' }}</text>
+              </view>
+            </view>
+            <!-- 分配状态标签 -->
+            <view class="allocation-tag {{ item.followerId ? 'allocated' : 'unallocated' }}">
+              {{ item.followerId ? '已分配' : '未分配' }}
+            </view>
+          </view>
+        </view>
+
+        <!-- 分隔线 -->
+        <view class="item-divider"></view>
+
+        <!-- 详情信息网格 -->
+        <view class="item-info-grid">
+          <view class="info-cell">
+            <text class="info-label">渠道</text>
+            <text class="info-value">{{ item.source ? item.source : '--' }}</text>
+          </view>
+          <view class="info-cell">
+            <text class="info-label">客户归属</text>
+            <text class="info-value highlight">{{ item.followerName ? item.followerName : '--' }}</text>
+          </view>
+          <view class="info-cell">
+            <text class="info-label">是否有效</text>
+            <text class="info-value {{ item.isValid ? 'valid-yes' : 'valid-no' }}">{{ item.isValid ? '是' : '否' }}</text>
+          </view>
+          <view class="info-cell">
+            <text class="info-label">创建人</text>
+            <text class="info-value">{{ item.createUserName ? item.createUserName : '--' }}</text>
+          </view>
+          <view class="info-cell info-cell-wide">
+            <view class="icon-svg icon-clock info-clock"></view>
+            <text class="info-label">创建日期：</text>
+            <text class="info-value">{{ item.createTime ? item.createTime : '--' }}</text>
+          </view>
+        </view>
+
+        <!-- 操作按钮区 -->
+        <view class="item-actions">
+          <view
+            class="action-btn-secondary"
+            wx:if="{{ !item.followerId }}"
+            bindtap="allocation"
+            data-id="{{ item.customerId }}"
+            data-userid="{{ item.userId }}"
+          >
+            <view class="icon-svg icon-user-plus action-icon"></view>
+            <text>分配</text>
+          </view>
+          <view
+            class="action-btn-primary"
+            bindtap="revamp"
+            data-id="{{ item.customerId }}"
+          >
+            <view class="icon-svg icon-edit action-icon"></view>
+            <text>修改</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部占位 -->
+  <view class="bottom-placeholder"></view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar" wx:if="{{ !checkboxShow }}">
+    <view class="bottom-btn btn-outline" bindtap="checkbox">
+      <view class="icon-svg icon-check-square btn-icon"></view>
+      <text>分配客户</text>
+    </view>
+    <view class="bottom-btn btn-primary" bindtap="add">
+      <view class="icon-svg icon-plus btn-icon"></view>
+      <text>新增客户</text>
+    </view>
+  </view>
+  <view class="bottom-bar" wx:if="{{ checkboxShow }}">
+    <view class="bottom-btn btn-outline" bindtap="checkbox">
+      <text>取消分配</text>
+    </view>
+    <view class="bottom-btn btn-primary" bindtap="confirm">
+      <view class="icon-svg icon-check btn-icon"></view>
+      <text>确认分配</text>
     </view>
   </view>
 </view>
 
+<!-- 分配弹窗蒙层 -->
+<view class="popup-mask" wx:if="{{ showIndex == '0' }}" bindtap="closePopup1"></view>
+
+<!-- 分配弹窗 -->
+<view class="popup-card" wx:if="{{ showIndex == '0' }}">
+  <view class="popup-header">
+    <text class="popup-title">分配客户</text>
+  </view>
+  <view class="popup-body">
+    <view class="popup-field">
+      <text class="popup-field-label">员工姓名</text>
+      <picker
+        bindchange="bindPickerChanges"
+        mode="selector"
+        mode:value="{{ indexSel4 }}"
+        range="{{ followerList }}"
+        range-key="name"
+        class="popup-picker"
+      >
+        <view class="popup-picker-inner">
+          <text class="popup-picker-value">{{ staffName ? staffName : '请选择员工' }}</text>
+          <view class="icon-svg icon-chevron-down popup-chevron"></view>
+        </view>
+      </picker>
+    </view>
+  </view>
+  <view class="popup-footer">
+    <view class="popup-btn popup-btn-cancel" bindtap="closePopup1">取消</view>
+    <view class="popup-btn popup-btn-confirm" bindtap="allocationConfirm">确定</view>
+  </view>
+</view>

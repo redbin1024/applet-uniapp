@@ -9,7 +9,7 @@ Page({
    * 页面的初始数据
    */
   data: {
-	suiteStatusList:[],
+    suiteStatusList: [],
     currentTime: "",
     nowYear: "",
     nowMonth: "",
@@ -60,6 +60,87 @@ Page({
     headerList: [],
     tableData: [],
     scrollLeft: 0,
+    activeTab: 'query', // 'query' | 'management'
+    statusConfig: {
+      empty: {
+        label: "空房",
+        bg: "bg-sky-50",
+        text: "text-sky-600",
+        border: "border-sky-200",
+        dot: "bg-sky-500",
+        gradient: "from-sky-400 to-sky-500",
+      },
+      reserved: {
+        label: "保留",
+        bg: "bg-teal-50",
+        text: "text-teal-600",
+        border: "border-teal-200",
+        dot: "bg-teal-500",
+        gradient: "from-teal-400 to-teal-500",
+      },
+      pending: {
+        label: "待入住",
+        bg: "bg-orange-50",
+        text: "text-orange-600",
+        border: "border-orange-200",
+        dot: "bg-orange-400",
+        gradient: "from-orange-300 to-orange-400",
+      },
+      occupied: {
+        label: "已入住",
+        bg: "bg-rose-50",
+        text: "text-rose-600",
+        border: "border-rose-200",
+        dot: "bg-rose-500",
+        gradient: "from-rose-400 to-rose-500",
+      },
+    },
+    rooms: [
+      { number: "201", status: "occupied", guest: "张三", dateRange: "03.15-04.15" },
+      { number: "202", status: "empty", dateRange: "" },
+      { number: "203", status: "reserved", guest: "李四", dateRange: "04.01-05.01" },
+      { number: "205", status: "pending", guest: "王五", dateRange: "03.20-04.20" },
+      { number: "206", status: "occupied", guest: "赵六", dateRange: "02.01-08.01" },
+      { number: "208", status: "empty", dateRange: "" },
+      { number: "301", status: "reserved", guest: "周七", dateRange: "05.15-06.15" },
+      { number: "302", status: "occupied", guest: "吴八", dateRange: "01.01-12.31" },
+      { number: "303", status: "empty", dateRange: "" },
+      { number: "305", status: "pending", guest: "郑九", dateRange: "03.25-04.25" },
+      { number: "306", status: "reserved", guest: "孙十", dateRange: "06.01-07.01" },
+      { number: "308", status: "occupied", guest: "陈十一", dateRange: "03.01-05.01" },
+    ],
+    timelineRooms: [
+      {
+        number: "201",
+        type: "豪华大床房",
+        bookings: [
+          { guest: "张三", startDay: 2, endDay: 15, status: "occupied", dateStr: "03.02-03.15", className: "bg-gradient-rose", width: 112, marginLeft: 8 },
+          { guest: "李四", startDay: 18, endDay: 25, status: "reserved", dateStr: "03.18-03.25", className: "bg-gradient-teal", width: 64, marginLeft: 4 },
+        ]
+      },
+      {
+        number: "202",
+        type: "豪华双床房",
+        bookings: [
+          { guest: "王五", startDay: 5, endDay: 35, status: "occupied", dateStr: "03.05-04.04", className: "bg-gradient-rose", width: 248, marginLeft: 20 }
+        ]
+      },
+      {
+        number: "203",
+        type: "商务套房",
+        bookings: [
+          { guest: "赵六", startDay: 1, endDay: 8, status: "pending", dateStr: "03.01-03.08", className: "bg-gradient-orange", width: 64, marginLeft: 4 },
+          { guest: "周七", startDay: 12, endDay: 40, status: "reserved", dateStr: "03.12-04.09", className: "bg-gradient-teal", width: 232, marginLeft: 4 }
+        ]
+      },
+      {
+        number: "205",
+        type: "行政套房",
+        bookings: [
+          { guest: "吴八", startDay: 10, endDay: 60, status: "occupied", dateStr: "03.10-04.29", className: "bg-gradient-rose", width: 408, marginLeft: 40 }
+        ]
+      }
+    ]
   },
 
   /**
@@ -96,16 +177,42 @@ Page({
       cachePageDataMap: new Map(),
       selectedYearMonth: `${this.data.currentYear}-${this.data.currentMonth + 1 < 10 ? '0' : ''}${this.data.currentMonth + 1}`,
     });
-     console.log(this.data.selectedYearMonth);
+    console.log(this.data.selectedYearMonth);
     this.refresh(Utils.KNOWN_INDEX);
   },
   onShow() {
-    let refreshIf=wx.getStorageSync('refreshIf')
-    if(refreshIf){
+    let refreshIf = wx.getStorageSync('refreshIf')
+    if (refreshIf) {
       this.reset(this.data.currentIndex)
-	}
-	this.getRoomType()
+    }
+    this.getRoomType()
   },
+  setActiveTab(e) {
+    const tab = e.currentTarget.dataset.tab;
+    this.setData({
+      activeTab: tab,
+      suiteId: '',
+      choiceIndex: -1,
+      typeName: '选择房型'
+    });
+    // Call original logic mapped to old indexes under the hood to preserve API behavior
+    if (tab === 'query') {
+      this.setData({ tabIndex: 0 });
+      this.refresh(this.data.currentIndex);
+    } else if (tab === 'management') {
+      this.setData({ tabIndex: 1 });
+      this.occupationRange();
+    }
+  },
+
+  prevMonthBtn() {
+    this.onClickLast();
+  },
+
+  nextMonthBtn() {
+    this.onClickNext();
+  },
+
   tab(e) {
     let index = e.currentTarget.dataset.index;
     this.setData({
@@ -169,10 +276,10 @@ Page({
     this.setData({
       cluEpullDownShow: !this.data.cluEpullDownShow,
       typeName: "选择房型",
-	  suiteId: '',
-	  choiceIndex: -1,
-	});
-	this.getRoomType()
+      suiteId: '',
+      choiceIndex: -1,
+    });
+    this.getRoomType()
     this.reset();
     wx.setPageStyle({
       style: {
@@ -185,11 +292,11 @@ Page({
       cluEpullDownShow: !this.data.cluEpullDownShow,
     });
     if (this.data.dateType == 1) {
-	  this.reset();
-	  this.getRoomType()
+      this.reset();
+      this.getRoomType()
     }
     if (this.data.dateType == 2) {
-	  this.occupationRange()
+      this.occupationRange()
     }
     wx.setPageStyle({
       style: {
@@ -458,9 +565,9 @@ Page({
     this.initDate(new Date(year, month, 1))
     this.getShowMonthList()
   },
-  fullScreen(){
+  fullScreen() {
     wx.navigateTo({
-      url: '/sub-pages/guest-capital-sub/newGuestCapital/newRoom/fullScreen/index?date1='+this.data.date1+'&date2='+this.data.date2+'&suitesId='+this.data.suiteId,
+      url: '/sub-pages/guest-capital-sub/newGuestCapital/newRoom/fullScreen/index?date1=' + this.data.date1 + '&date2=' + this.data.date2 + '&suitesId=' + this.data.suiteId,
     })
   },
   nextMonth() {
@@ -514,8 +621,8 @@ Page({
     }
     if (current != NO_PREV_PAGE && current != NO_NEXT_PAGE && current < that.data.currentIndex) {
       this.updateDate(-1);
-	}
-	this.getRoomType()
+    }
+    this.getRoomType()
     that.setData({
       currentIndex: current
     })
@@ -689,22 +796,25 @@ Page({
     this.setData({
       list: list
     });
-    this.selectComponent("#swiper").init(currentIndex);
+    const swiper = this.selectComponent("#swiper");
+    if (swiper) {
+      swiper.init(currentIndex);
+    }
   },
   getRoomType() {//查询全部房型
     let left = this
     let data = {
-      year:left.data.currentYear,
-      month:left.data.currentMonth
+      year: left.data.currentYear,
+      month: left.data.currentMonth
     }
     if (left.data.suiteId) {
       data.suitesId = left.data.suiteId
     }
     axios.get(api.suiteStatus, data).then(res => {
       if (res.data.code == 200) {
-         left.setData({
-          suiteStatusList:res.data.data
-         })
+        left.setData({
+          suiteStatusList: res.data.data
+        })
       } else {
         wx.showToast({
           title: res.data.msg,
@@ -726,11 +836,11 @@ Page({
     const selectedMonth = parseInt(month, 10);
     this.setData({
       currentYear: selectedYear,
-      currentMonth: selectedMonth -1,
+      currentMonth: selectedMonth - 1,
       selectedYearMonth: selectedDate,
       knownDateStr: `${selectedYear}-${selectedMonth.toString().padStart(2, '0')}`,
     }, () => {
-		this.getRoomType()
+      this.getRoomType()
       this.reset();
     });
   },
@@ -760,21 +870,21 @@ Page({
     let that = this
     if (that.data.currentIndex - 1 < 0) {
       return
-	}
-	this.getRoomType()
+    }
+    this.getRoomType()
     that.setData({
       current: that.data.currentIndex - 1
-	})
+    })
   },
   onClickNext: function (e) {
     let that = this
     if (that.data.currentIndex + 1 > that.data.total - 1) {
       return
-	}
-	this.getRoomType()
+    }
+    this.getRoomType()
     that.setData({
       current: that.data.currentIndex + 1,
-	})
+    })
   },
   reset(index = Utils.KNOWN_INDEX) {
     this.data.cachePageDataMap.clear();

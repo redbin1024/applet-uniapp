@@ -1,89 +1,147 @@
-<navigation background="{{bgColor}}" color="{{wzColor}}" title='注册登录' isSowArrow="{{false}}"></navigation>
-<view class="main">
-	<view class="mainss">
-		<image src="http://cdn.xiaodingdang1.com/2024/09/19/0323badff2c3464a8e091163002d4676.png" mode="" style="width: 96rpx;height: 96rpx;"/>
-		<view class="title">
-			您好,
-		</view>
-		<view class="title1">
-			欢迎来到宝妈小叮当客资跟踪系统
-		</view>
-		<view class="inputContent1">
-			<view class="inputContent">
-				<input type="text"  placeholder="请输入联系方式"  bindinput='bindInput' data-name="userName"  placeholder-class="b-palceholder"/>
-			</view>
-			<view class="inputContent" id="inputContent">
-				<input type="text" password="{{!open}}" bindinput='bindInput' placeholder="请输入登录密码"  data-name="passWord" placeholder-class="b-palceholder"/>
-				<view class="inputContent2">
-				<image src="{{open?'http://cdn.xiaodingdang1.com/2024/12/19/5df8204aefc34236a39067d428a022ca.png':'http://cdn.xiaodingdang1.com/2024/12/19/8a5bf6251be342409b61a583e511492e.png'}}" class="eye" catchtap="switch" />
-				</view>
-			</view>
-			<!-- <view class="radionSel">
-					<radio  checked="{{checkedShow}}" bindtap="radio"/>
-				<view>
-					记住账号密码
-				</view>
-			</view> -->
-			<view class="agreement">
-				<radio checked="{{checkedShow}}" bindtap="radio"/>
-				<text class="agreement-text">我已阅读并同意</text>
-				<text class="link" bindtap="viewTerms">《用户服务协议》</text>
-				<text class="agreement-text">及</text>
-				<text class="link" bindtap="viewPrivacy">《隐私条款》</text>
-			  </view>
-		</view>
-		<view class="logBtn" bindtap="log">
-			登录
-		</view>
-		<view class="zcBtn">
-			<picker bindchange="bindPickerChange" value="{{index}}" range="{{array}}">
-				<view class="picker">
-					注册
-				</view>
-			</picker>
-		</view>
-	</view>
-</view>
-<view class="popup-box" wx:if="{{showIndex=='1'}}" bindtap="closePopup"></view> 
-<view class="info-center" style="top:{{height*0.4}}px;"         
-wx:if="{{showIndex=='1'}}">
-  <view>
-    <view class="row-info">
-			{{msg}}
+<navigation
+  background="{{ bgColor }}"
+  color="{{ wzColor }}"
+  title="注册登录"
+  isSowArrow="{{ false }}"
+></navigation>
+<view class="main-container">
+  <view class="login-card">
+    <view class="header-section">
+      <image
+        src="http://cdn.xiaodingdang1.com/2024/09/19/0323badff2c3464a8e091163002d4676.png"
+        class="logo"
+      ></image>
+      <view class="title">您好,</view>
+      <view class="subtitle">欢迎来到宝妈小叮当客资跟踪系统</view>
+    </view>
+
+    <view class="form-section">
+      <view class="input-group">
+        <input
+          type="text"
+          placeholder="请输入联系方式"
+          bindinput="bindInput"
+          data-name="userName"
+          value="{{ userName }}"
+          class="custom-input"
+          placeholder-class="custom-placeholder"
+        />
+      </view>
+
+      <view class="input-group">
+        <input
+          type="text"
+          password="{{ !open }}"
+          bindinput="bindInput"
+          data-name="passWord"
+          value="{{ passWord }}"
+          placeholder="请输入登录密码"
+          class="custom-input"
+          placeholder-class="custom-placeholder"
+        />
+        <image
+          src="{{
+            open
+              ? 'http://cdn.xiaodingdang1.com/2024/12/19/5df8204aefc34236a39067d428a022ca.png'
+              : 'http://cdn.xiaodingdang1.com/2024/12/19/8a5bf6251be342409b61a583e511492e.png'
+          }}"
+          class="eye-icon"
+          catchtap="switch"
+        />
+      </view>
+
+      <view class="options-row">
+        <view class="remember-box" bindtap="toggleRemember">
+          <view class="check-icon {{ rememberPass ? 'checked' : '' }}">
+            <view class="check-inner" wx:if="{{ rememberPass }}"></view>
+          </view>
+          <text>记住密码</text>
+        </view>
+      </view>
+
+      <view class="agreement-box">
+        <view
+          class="check-icon {{ checkedShow ? 'checked' : '' }}"
+          bindtap="radio"
+        >
+          <view class="check-inner" wx:if="{{ checkedShow }}"></view>
+        </view>
+        <view class="agreement-content">
+          <text class="agreement-text" bindtap="radio">我已阅读并同意</text>
+          <text class="link" bindtap="viewTerms">《用户服务协议》</text>
+          <text class="agreement-text" bindtap="radio">及</text>
+          <text class="link" bindtap="viewPrivacy">《隐私条款》</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="action-section">
+      <view class="btn-primary" bindtap="log">登录</view>
+      <picker
+        bindchange="bindPickerChange"
+        value="{{ index }}"
+        range="{{ array }}"
+      >
+        <view class="btn-secondary">注册账号</view>
+      </picker>
     </view>
   </view>
 </view>
 
-<!-- 底部弹窗 -->
-<view class="popup-box" wx:if="{{showIndex=='2'}}" bindtap="closePopup"></view> 
-<view class="info-bottom" wx:if="{{showIndex=='2'}}">
-  <view class="row-info">
-		<view class="pop-title"> 用户服务协议 </view>
-		<view class="pop-content">
-		  微信小程序是一种基于微信平台的轻应用，为用户提供便捷、高效、安全的服务。
-		  微信小程序用户服务协议和隐私政策是用户使用微信小程序所必须遵守的规定。<br />
-		  微信小程序用户服务协议主要包括以下内容：<br />
-		  1.服务内容：微信小程序提供各种服务，包括但不限于线上购物、社交、娱乐、教育等。同时，微信平台也尊重和保护用户的个人信息和隐私权。<br />
-		  2.使用规范：用户在使用微信小程序时，需要遵守相关规定，包括但不限于不得进行恶意攻击、发布不良信息、侵犯他人权益等行为。同时，用户也需要按照平台要求填写真实有效的个人信息。<br />
-		  3.用户权利：作为微信小程序的用户，您享有以下权利：获取优质服务、自由表达观点和意见、保护自身隐私权和个人信息等。<br />
-		  4.用户义务：在享受权利的同时，您需要承担以下义务：保证填写的个人信息真实有效、遵守平台规定、不进行任何违规行为等。
-		</view>
-  </view>
-  <view class="row-btns">
-    <view class="right-confirm-btn"  bindtap="closePopup">确认</view>
+<view
+  class="popup-box"
+  wx:if="{{ showIndex == '1' }}"
+  bindtap="closePopup"
+></view>
+<view
+  class="info-center"
+  style="top:{{ height * 0.4 }}px;"
+  wx:if="{{ showIndex == '1' }}"
+>
+  <view>
+    <view class="row-info">
+      {{ msg }}
+    </view>
   </view>
 </view>
-<!-- 底部弹窗 -->
-<view class="popup-box" wx:if="{{showIndex=='3'}}" bindtap="closePopup"></view> 
-<view class="info-bottom" wx:if="{{showIndex=='3'}}">
+
+<view
+  class="popup-box"
+  wx:if="{{ showIndex == '2' }}"
+  bindtap="closePopup"
+></view>
+<view class="info-bottom" wx:if="{{ showIndex == '2' }}">
   <view class="row-info">
-		<view class="pop-title"> 用户服务协议 </view>
-		<view class="pop-content">
-			1.微信小程序平台将采取各种措施保护用户的个人信息和隐私权，包括但不限于数据加密、权限管理、内部监管等。<br />
-			2.微信小程序平台将严格控制个人信息的使用范围，只有在必要的情况下才会将个人信息提供给第三方。同时，平台将确保第三方遵守同样的隐私保护标准。
-		</view>
+    <view class="pop-title"> 用户服务协议 </view>
+    <view class="pop-content">
+      微信小程序是一种基于微信平台的轻应用，为用户提供便捷、高效、安全的服务。
+      微信小程序用户服务协议和隐私政策是用户使用微信小程序所必须遵守的规定。<br />
+      微信小程序用户服务协议主要包括以下内容：<br />
+      1.服务内容：微信小程序提供各种服务，包括但不限于线上购物、社交、娱乐、教育等。同时，微信平台也尊重和保护用户的个人信息和隐私权。<br />
+      2.使用规范：用户在使用微信小程序时，需要遵守相关规定，包括但不限于不得进行恶意攻击、发布不良信息、侵犯他人权益等行为。同时，用户也需要按照平台要求填写真实有效的个人信息。<br />
+      3.用户权利：作为微信小程序的用户，您享有以下权利：获取优质服务、自由表达观点和意见、保护自身隐私权和个人信息等。<br />
+      4.用户义务：在享受权利的同时，您需要承担以下义务：保证填写的个人信息真实有效、遵守平台规定、不进行任何违规行为等。
+    </view>
   </view>
   <view class="row-btns">
-    <view class="right-confirm-btn"  bindtap="closePopup">确认</view>
+    <view class="right-confirm-btn" bindtap="closePopup">确认</view>
+  </view>
+</view>
+
+<view
+  class="popup-box"
+  wx:if="{{ showIndex == '3' }}"
+  bindtap="closePopup"
+></view>
+<view class="info-bottom" wx:if="{{ showIndex == '3' }}">
+  <view class="row-info">
+    <view class="pop-title"> 隐私条款 </view>
+    <view class="pop-content">
+      1.微信小程序平台将采取各种措施保护用户的个人信息和隐私权，包括但不限于数据加密、权限管理、内部监管等。<br />
+      2.微信小程序平台将严格控制个人信息的使用范围，只有在必要的情况下才会将个人信息提供给第三方。同时，平台将确保第三方遵守同样的隐私保护标准。
+    </view>
+  </view>
+  <view class="row-btns">
+    <view class="right-confirm-btn" bindtap="closePopup">确认</view>
   </view>
 </view>

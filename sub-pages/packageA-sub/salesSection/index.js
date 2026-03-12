@@ -7,117 +7,138 @@ Page({
   /**
    * 页面的初始数据
    */
-  data: { 
-    currentIndex:0,
-    intentLeve:'高意向',
-    downList:[{
-      name:'本月',
-      timeCycle:'month'
+  data: {
+    isRoomSystem: false,
+    currentIndex: 0,
+    intentLeve: '高意向',
+    downList: [{
+      name: '本月',
+      timeCycle: 'month'
     },
     {
-      name:'历史',
-      timeCycle:''
+      name: '历史',
+      timeCycle: ''
     },
-  ],
-    timeCycle:'month',
-    pageSize:10,
-    pageNum:1,
-    types:'',
-    myPageList:[],
-    userId:'',
-    choiceIndex1:-1,
-    choiceIndex2:-1,
-    nickname:'负责人',
-    userPage:[],
-    tagGroup:[],
+    ],
+    timeCycle: 'month',
+    pageSize: 10,
+    pageNum: 1,
+    types: '',
+    myPageList: [],
+    userId: '',
+    choiceIndex1: -1,
+    choiceIndex2: -1,
+    nickname: '负责人',
+    userPage: [],
+    tagGroup: [],
     indexSel: 0,
-    queryPeriod:0,
-    choiceIndex:-1,
-    choicename:'历史',
-    newMonth:-1,
-    year:'',
-    cloeList:[],
-    cloeList1:[],
-    leadStats:'',
-    getMyReminders:[],
-    timeTabIndex:1,
-    timeTabList:[
+    queryPeriod: 0,
+    choiceIndex: -1,
+    choicename: '历史',
+    newMonth: -1,
+    year: '',
+    cloeList: [],
+    cloeList1: [],
+    leadStats: '',
+    getMyReminders: [],
+    timeTabIndex: 1,
+    timeTabList: [
       {
-        month:-3,
-        name:'今日', 
+        month: -3,
+        name: '今日',
       },
       {
-        month:-1,
-        name:'本月',
+        month: -1,
+        name: '本月',
       },
     ],
-    tagList:[
+    tagList: [
       {
-        name:'预算低',
-        num:'1234'
+        name: '预算低',
+        num: '1234'
       },
       {
-        name:'预算低预算低',
-        num:'1234'
+        name: '预算低预算低',
+        num: '1234'
       },
       {
-        name:'预算低预算',
-        num:'1234'
+        name: '预算低预算',
+        num: '1234'
       },
       {
-        name:'预算低预',
-        num:'1234'
+        name: '预算低预',
+        num: '1234'
       },
       {
-        name:'预算低预',
-        num:'1234'
+        name: '预算低预',
+        num: '1234'
       },
       {
-        name:'预算低预',
-        num:'1234'
+        name: '预算低预',
+        num: '1234'
       },
       {
-        name:'预算低预',
-        num:'1234'
+        name: '预算低预',
+        num: '1234'
       },
       {
-        name:'预算低预',
-        num:'1234'
+        name: '预算低预',
+        num: '1234'
       }
     ],
-    showTag:false,
-    tabList:[
+    showTag: false,
+    tabList: [
       {
-        name:'高意向',
+        name: '高意向',
         activeColor: '#3F6FFF'
       },
       {
-        name:'中意向',
+        name: '中意向',
         activeColor: '#F84343'
       },
       {
-        name:'低意向',
+        name: '低意向',
         activeColor: '#0BBD71'
       },
       {
-        name:'全部',
+        name: '全部',
         activeColor: '#aaaaaa'
       },
     ],
-    status:1,
-    myStats:''
+    status: 1,
+    myStats: '',
+    statusBarHeight: 0,
+    navBarHeight: 44,
+    // 排房版专用
+    remindList: ['全部', '已提醒', '未提醒'],
+    remindIndex: 0,
+    searchName: '',
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    const sysInfo = wx.getSystemInfoSync();
+    let navBarHeight = 44;
+    try {
+      const menuButtonInfo = wx.getMenuButtonBoundingClientRect();
+      navBarHeight = menuButtonInfo.height + (menuButtonInfo.top - sysInfo.statusBarHeight) * 2;
+    } catch (err) { }
+
+    const isRoomSystem = wx.getStorageSync('isRoomSystem') || false;
+
+    this.setData({
+      statusBarHeight: sysInfo.statusBarHeight,
+      navBarHeight: navBarHeight,
+      isRoomSystem: isRoomSystem,
+    });
     this.getDateSixMonthsBefore()
-     this.getMyReminders()
-     this.getnewLeadStats()
-     this.tagGroup()
-     this.getuserPage()
-     this.getList()
+    this.getMyReminders()
+    this.getnewLeadStats()
+    this.tagGroup()
+    this.getuserPage()
+    this.getList()
     //  this.getmyStats()
   },
 
@@ -160,36 +181,36 @@ Page({
   onPullDownRefresh() {
 
   },
-  onPageScroll:function(e) {
+  onPageScroll: function (e) {
     if (scrolling) return; // 如果正在执行，则返回，不再执行
     scrolling = true; // 设置正在执行标志
     // 执行你需要的操作
     // 100ms后重置执行标志，允许下一次执行
     setTimeout(() => {
       scrolling = false;
-          if(e.scrollTop>0){
-      this.setData({
-        bgColor:'#ffffff',
-        wzColor:'black'
-      })
-    }else if(e.scrollTop<2){
-      this.setData({
-        bgColor:'',
-        wzColor:''
-      })
-    }
+      if (e.scrollTop > 0) {
+        this.setData({
+          bgColor: '#ffffff',
+          wzColor: 'black'
+        })
+      } else if (e.scrollTop < 2) {
+        this.setData({
+          bgColor: '',
+          wzColor: ''
+        })
+      }
     }, 300);
   },
   /**
    * 页面上拉触底事件的处理函数
    */
   onReachBottom() {
-    if(this.data.types==1){
+    if (this.data.types == 1) {
       this.setData({
         pageNum: this.data.pageNum + 1,
       })
       this.getList()
-      }
+    }
   },
 
   /**
@@ -198,41 +219,41 @@ Page({
   onShareAppMessage() {
 
   },
-  timeTab(e){
-    let index=e.currentTarget.dataset.index
-    let month=e.currentTarget.dataset.month
+  timeTab(e) {
+    let index = e.currentTarget.dataset.index
+    let month = e.currentTarget.dataset.month
     this.setData({
-      timeTabIndex:index,
-      newMonth:month,
-      choicename:'历史'
+      timeTabIndex: index,
+      newMonth: month,
+      choicename: '历史'
     })
     this.getnewLeadStats()
   },
-  unfold(){
+  unfold() {
     this.setData({
-      showTag:!this.data.showTag
+      showTag: !this.data.showTag
     })
   },
-  getMyReminders(){
-    let left=this
+  getMyReminders() {
+    let left = this
     axios.get(api.notification).then(res => {
-      if(res.data.code==200){
-              left.setData({
-                getMyReminders:res.data.data
-              })
-            wx.hideLoading()
-          }else{
-            wx.showToast({
-              title:  res.data.msg,
-              icon: 'none',
-              duration: 2000//持续的时间
-            })
-          }
+      if (res.data.code == 200) {
+        left.setData({
+          getMyReminders: res.data.data
+        })
+        wx.hideLoading()
+      } else {
+        wx.showToast({
+          title: res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+      }
     })
   },
-  getnewLeadStats(){//客户线索统计
-    let left=this
-    let data={
+  getnewLeadStats() {//客户线索统计
+    let left = this
+    let data = {
     }
     if (left.data.newMonth == -3) {
       data.queryPeriod = 2;
@@ -243,308 +264,380 @@ Page({
     if (left.data.newMonth == -2) {
       data.queryPeriod = 1;
     }
-    if(left.data.newMonth!=-2&&left.data.newMonth!=-1&&left.data.newMonth!=-3){
-      data.queryPeriod=1
-      if(left.data.newMonth==1){
-        data.month=12
-        data.year=left.data.year-1
-      }else{
-        data.month=left.data.newMonth-1
-        data.year=left.data.year
+    if (left.data.newMonth != -2 && left.data.newMonth != -1 && left.data.newMonth != -3) {
+      data.queryPeriod = 1
+      if (left.data.newMonth == 1) {
+        data.month = 12
+        data.year = left.data.year - 1
+      } else {
+        data.month = left.data.newMonth - 1
+        data.year = left.data.year
       }
-   
+
     }
-    axios.get(api.leadStats,data).then(res => {
-      if(res.data.code==200){
-              left.setData({
-                leadStats:res.data.data
-              })
-            wx.hideLoading()
-          }else{
-            wx.showToast({
-              title:  res.data.msg,
-              icon: 'none',
-              duration: 2000//持续的时间
-            })
-          }
+    axios.get(api.leadStats, data).then(res => {
+      if (res.data.code == 200) {
+        left.setData({
+          leadStats: res.data.data
+        })
+        wx.hideLoading()
+      } else {
+        wx.showToast({
+          title: res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+      }
     })
   },
   getDateSixMonthsBefore() {
     // 初始化日期选项，推移六个月的日期
     const dateOptions1 = [
-     // {
-     //   month:-1,
-     //   name:'本月',
-     // },
-     // {
-     //   month:-3,
-     //   name:'当天',
-     // },
-   ];
-   const dateOptions = [
-    {
-      month:-1,
-      name:'本月',
-    },
-  ];
-       //创建现在的时间
-     var data = new Date();
-     //获取年
-     var year = data.getFullYear();
-     //获取月
-     var mon = data.getMonth() + 1;
-     for (var i = 0; i < 6; i++) {
-       if (mon <= 0) {
-         year = year - 1;
-         mon = mon + 12;
-       }
-       if (mon < 10) {
-         mon = "0" + mon;
-       }
-       let time= year + "-" + mon;
-       let times={
-         name:time,
-         year:year,
-         month:mon
-       }
-       dateOptions.push(times);
-       dateOptions1.push(times)
-       mon = mon - 1;
-   }
-   dateOptions.push( {
-     month:-2,
-     name:'历史',
-   },);
-   dateOptions1.push( {
-     month:-2,
-     name:'历史',
-   },);
-   this.setData({ cloeList:dateOptions ,
-     cloeList1:dateOptions1 });
- },
- bindPickerChange3: function(e) {
-  let value=e.detail.value
-  let cloeList=this.data.cloeList1
-  let queryPeriod=value
-  const choicename =cloeList[value].name
-const month = cloeList[value].month
-const year = cloeList[value].year
-this.setData({
-  indexSel: e.detail.value,
-  queryPeriod:queryPeriod,
-  choiceIndex:queryPeriod,
-  choicename:choicename,
-  newMonth:month,
-  year:year,
-  timeTabIndex:-1
-})
-this.getnewLeadStats()
-},
-tagGroup(){//标签分类统计 
-  let left=this
-  let data={
-    queryPeriod:1
-  }
-  axios.get(api.tagGroup,data).then(res => {
-    if(res.data.code==200){
-          left.setData({
-            tagGroup:res.data.data
-          })
-        }else{
-          wx.showToast({
-            title:  res.data.msg,
-            icon: 'none',
-            duration: 2000//持续的时间
-          })
-        }
-  })
-},
-bindPickerChange4: function(e) {
-  let value=e.detail.value
-  let userPage=this.data.userPage
-  const userId = userPage[value].userId
-  const index = e.currentTarget.dataset.index
-  let nickname=userPage[value].name
-  this.setData({
-    userId:userId,
-    choiceIndex1:index,
-    nickname:nickname
-  })
-  this.getList()
-},
-getuserPage(){//分页查询销售员列表
-  let left=this
-  axios.get(api.salesOptions).then(res => {
-    if(res.data.code==200){
-            left.setData({
-              userPage:res.data.data
-            })
-          wx.hideLoading()
-        }else{
-          wx.showToast({
-            title:  res.data.msg,
-            icon: 'none',
-            duration: 2000//持续的时间
-          })
-        }
-  })
-},
-getList(){
-  //底部触发
-// wx.showLoading({
-//   title: '加载中...',
-// })
- let left=this
- left.setData({
-   toLoad:true
- })
- let data={
-   pageSize:left.data.pageSize,
-   pageNum:left.data.pageNum,
- }
- if(left.data.timeCycle){
-data.timeCycle=left.data.timeCycle
- }
- if(left.data.userId){
-  data.followerId=left.data.userId
-  }
-  if(left.data.intentLeve!='全部'){
-   data.intentLeve=left.data.intentLeve
-  }
- axios.get(api.allPage,data).then(res => {
-   if(res.data.code==200){
-     let data=res.data.rows
-     let types =data.length == 10 ? 1 : 2;
-     let dtnow;
-     if (left.data.pageNum == 1) {
-     dtnow = []
-     } else {
-     dtnow = left.data.myPageList
-     }
-      data.forEach(item => {
-        item.check=false
-      });
-         this.setData({
-     myPageList:dtnow.concat(data),
-     types:types,
-     toLoad:false
-         })
-       }else{
-         wx.showToast({
-           title:  res.data.msg,
-           icon: 'none',
-           duration: 2000//持续的时间
-         })
-       }
- })
-},
-bindPickerChange5: function(e) {
-  let value=e.detail.value
-  let downList=this.data.downList
-  const timeCycle = downList[value].timeCycle
-  const index =value
-  this.setData({
-    timeCycle:timeCycle,
-    choiceIndex2:index
-  })
-  this.getList()
-  this.getmyStats()
-},
-getmyStats(){//我的客户统计 
-  let left=this
-  let data={
-
-  }
-  if(left.data.timeCycle){
-    data.timeCycle=left.data.timeCycle
-          }
-  axios.get(api.myStats,data).then(res => {
-    if(res.data.code==200){
-          left.setData({
-            myStats:res.data.data
-          })
-        }else{
-          wx.showToast({
-            title:  res.data.msg,
-            icon: 'none',
-            duration: 2000//持续的时间
-          })
-        }
-  })
-},
-     //用户点击tab时调用
-     titleClick(e) {
-      let index= e.currentTarget.dataset.index
-      let intentLeve= e.currentTarget.dataset.intentleve
-        this.setData({
-          //拿到当前索引并动态改变
-          pageNum:1,
-          currentIndex:index,
-          intentLeve:intentLeve,
-        })
-        this.getList()
-    },
-    popUpShow(e){//查看客户备注
-      const item = e.currentTarget.dataset.item
-      const customerId = e.currentTarget.dataset.customerid
-      wx.navigateTo({
-        url: '/sub-pages/guest-capital-sub/newGuestCapital/clientDetails/clientDetails?customerId='+customerId,
-      })
-    },
-    mkList(){//毛客列表
-      wx.navigateTo({
-        url: '/sub-pages/guest-capital-sub/newGuestCapital/mkList/mkList?newMonth='+this.data.newMonth+'&year='+this.data.year,
-      })
-   },
-   effective(){//有效
-    wx.navigateTo({
-      url: '/sub-pages/guest-capital-sub/newGuestCapital/effective/effective?newMonth='+this.data.newMonth+'&year='+this.data.year,
+      // {
+      //   month:-1,
+      //   name:'本月',
+      // },
+      // {
+      //   month:-3,
+      //   name:'当天',
+      // },
+    ];
+    const dateOptions = [
+      {
+        month: -1,
+        name: '本月',
+      },
+    ];
+    //创建现在的时间
+    var data = new Date();
+    //获取年
+    var year = data.getFullYear();
+    //获取月
+    var mon = data.getMonth() + 1;
+    for (var i = 0; i < 6; i++) {
+      if (mon <= 0) {
+        year = year - 1;
+        mon = mon + 12;
+      }
+      if (mon < 10) {
+        mon = "0" + mon;
+      }
+      let time = year + "-" + mon;
+      let times = {
+        name: time,
+        year: year,
+        month: mon
+      }
+      dateOptions.push(times);
+      dateOptions1.push(times)
+      mon = mon - 1;
+    }
+    dateOptions.push({
+      month: -2,
+      name: '历史',
+    },);
+    dateOptions1.push({
+      month: -2,
+      name: '历史',
+    },);
+    this.setData({
+      cloeList: dateOptions,
+      cloeList1: dateOptions1
+    });
+  },
+  bindPickerChange3: function (e) {
+    let value = e.detail.value
+    let cloeList = this.data.cloeList1
+    let queryPeriod = value
+    const choicename = cloeList[value].name
+    const month = cloeList[value].month
+    const year = cloeList[value].year
+    this.setData({
+      indexSel: e.detail.value,
+      queryPeriod: queryPeriod,
+      choiceIndex: queryPeriod,
+      choicename: choicename,
+      newMonth: month,
+      year: year,
+      timeTabIndex: -1
     })
-      },
-      reachtheStore(){//到店
-        wx.navigateTo({
-          url: '/sub-pages/guest-capital-sub/newGuestCapital/ddList/ddList?newMonth='+this.data.newMonth+'&year='+this.data.year,
+    this.getnewLeadStats()
+  },
+  tagGroup() {//标签分类统计 
+    let left = this
+    let data = {
+      queryPeriod: 1
+    }
+    axios.get(api.tagGroup, data).then(res => {
+      if (res.data.code == 200) {
+        left.setData({
+          tagGroup: res.data.data
         })
-      },
-      transaction(){//成交
-        wx.navigateTo({
-           url: '/sub-pages/guest-capital-sub/newGuestCapital/transaction/transaction?newMonth='+this.data.newMonth+'&year='+this.data.year,
+      } else {
+        wx.showToast({
+          title: res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
         })
-            },
-            highSeas(){
-              //客户公海
-              wx.navigateTo({
-                url: '/pages/clientList/list/list',
-              })
-            },
-            highSeas1(){
-              //订单查看
-              wx.navigateTo({
-                url: '/sub-pages/guest-capital-sub/newGuestCapital/signContract/signContract',
-              })
-            },
-            inform(){//消息通知
-              wx.navigateTo({
-                url: '/sub-pages/guest-capital-sub/newGuestCapital/inform/inform',
-              })
-            },
-            followup(){
-              wx.navigateTo({
-                url: '/pages/clientFollowup/index',
-              })
-            },
-            tag(e){
-              //标签分类
-              let name=e.currentTarget.dataset.name
-              let num=e.currentTarget.dataset.num
-              let id=e.currentTarget.dataset.id
-              wx.navigateTo({
-                url: '/pages/classifyTag/index?name='+name+'&num='+num+'&id='+id,
-              })
-			},
-			archived(){
-				wx.navigateTo({
-				  url: '/sub-pages/packageA-sub/customerArchive/index',
-				})
-			}
+      }
+    })
+  },
+  bindPickerChange4: function (e) {
+    let value = e.detail.value
+    let userPage = this.data.userPage
+    const userId = userPage[value].userId
+    const index = e.currentTarget.dataset.index
+    let nickname = userPage[value].name
+    this.setData({
+      userId: userId,
+      choiceIndex1: index,
+      nickname: nickname
+    })
+    this.getList()
+  },
+  getuserPage() {//分页查询销售员列表
+    let left = this
+    axios.get(api.salesOptions).then(res => {
+      if (res.data.code == 200) {
+        left.setData({
+          userPage: res.data.data
+        })
+        wx.hideLoading()
+      } else {
+        wx.showToast({
+          title: res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+      }
+    })
+  },
+  getList() {
+    //底部触发
+    // wx.showLoading({
+    //   title: '加载中...',
+    // })
+    let left = this
+    left.setData({
+      toLoad: true
+    })
+    let data = {
+      pageSize: left.data.pageSize,
+      pageNum: left.data.pageNum,
+    }
+    if (left.data.timeCycle) {
+      data.timeCycle = left.data.timeCycle
+    }
+    if (left.data.userId) {
+      data.followerId = left.data.userId
+    }
+    if (left.data.intentLeve != '全部') {
+      data.intentLeve = left.data.intentLeve
+    }
+    axios.get(api.allPage, data).then(res => {
+      if (res.data.code == 200) {
+        let data = res.data.rows
+        let types = data.length == 10 ? 1 : 2;
+        let dtnow;
+        if (left.data.pageNum == 1) {
+          dtnow = []
+        } else {
+          dtnow = left.data.myPageList
+        }
+        data.forEach(item => {
+          item.check = false
+        });
+        this.setData({
+          myPageList: dtnow.concat(data),
+          types: types,
+          toLoad: false
+        })
+      } else {
+        wx.showToast({
+          title: res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+      }
+    })
+  },
+  bindPickerChange5: function (e) {
+    let value = e.detail.value
+    let downList = this.data.downList
+    const timeCycle = downList[value].timeCycle
+    const index = value
+    this.setData({
+      timeCycle: timeCycle,
+      choiceIndex2: index
+    })
+    this.getList()
+    this.getmyStats()
+  },
+  getmyStats() {//我的客户统计 
+    let left = this
+    let data = {
+
+    }
+    if (left.data.timeCycle) {
+      data.timeCycle = left.data.timeCycle
+    }
+    axios.get(api.myStats, data).then(res => {
+      if (res.data.code == 200) {
+        left.setData({
+          myStats: res.data.data
+        })
+      } else {
+        wx.showToast({
+          title: res.data.msg,
+          icon: 'none',
+          duration: 2000//持续的时间
+        })
+      }
+    })
+  },
+  //用户点击tab时调用
+  titleClick(e) {
+    let index = e.currentTarget.dataset.index
+    let intentLeve = e.currentTarget.dataset.intentleve
+    this.setData({
+      //拿到当前索引并动态改变
+      pageNum: 1,
+      currentIndex: index,
+      intentLeve: intentLeve,
+    })
+    this.getList()
+  },
+  popUpShow(e) {//查看客户备注
+    const item = e.currentTarget.dataset.item
+    const customerId = e.currentTarget.dataset.customerid
+    wx.navigateTo({
+      url: '/sub-pages/guest-capital-sub/newGuestCapital/clientDetails/clientDetails?customerId=' + customerId,
+    })
+  },
+  mkList() {//毛客列表
+    wx.navigateTo({
+      url: '/sub-pages/guest-capital-sub/newGuestCapital/mkList/mkList?newMonth=' + this.data.newMonth + '&year=' + this.data.year,
+    })
+  },
+  effective() {//有效
+    wx.navigateTo({
+      url: '/sub-pages/guest-capital-sub/newGuestCapital/effective/effective?newMonth=' + this.data.newMonth + '&year=' + this.data.year,
+    })
+  },
+  reachtheStore() {//到店
+    wx.navigateTo({
+      url: '/sub-pages/guest-capital-sub/newGuestCapital/ddList/ddList?newMonth=' + this.data.newMonth + '&year=' + this.data.year,
+    })
+  },
+  transaction() {//成交
+    wx.navigateTo({
+      url: '/sub-pages/guest-capital-sub/newGuestCapital/transaction/transaction?newMonth=' + this.data.newMonth + '&year=' + this.data.year,
+    })
+  },
+  highSeas() {
+    //客户公海
+    wx.navigateTo({
+      url: '/pages/clientList/list/list',
+    })
+  },
+  highSeas1() {
+    //订单查看
+    wx.navigateTo({
+      url: '/sub-pages/guest-capital-sub/newGuestCapital/signContract/signContract',
+    })
+  },
+  inform() {//消息通知
+    wx.navigateTo({
+      url: '/sub-pages/guest-capital-sub/newGuestCapital/inform/inform',
+    })
+  },
+  followup() {
+    wx.navigateTo({
+      url: '/pages/clientFollowup/index',
+    })
+  },
+  tag(e) {
+    //标签分类
+    let name = e.currentTarget.dataset.name
+    let num = e.currentTarget.dataset.num
+    let id = e.currentTarget.dataset.id
+    wx.navigateTo({
+      url: '/pages/classifyTag/index?name=' + name + '&num=' + num + '&id=' + id,
+    })
+  },
+  archived() {
+    wx.navigateTo({
+      url: '/sub-pages/packageA-sub/customerArchive/index',
+    })
+  },
+  // ========== 排房版专用方法 ==========
+  onJumpClue(e) {
+    // 排房版：跳转到客户线索详情
+    const id = e.currentTarget.dataset.id;
+    wx.navigateTo({
+      url: '/sub-pages/guest-capital-sub/newGuestCapital/clientDetails/clientDetails?customerId=' + id,
+    })
+  },
+  sendBack(e) {
+    // 退回公海
+    const id = e.currentTarget.dataset.id;
+    wx.showModal({
+      title: '提示',
+      content: '确认退回公海？',
+      success: (res) => {
+        if (res.confirm) {
+          const axios = require('../../../utils/request.js').default;
+          const api = require('../../../config/api.js');
+          axios.post(api.sendBack, { customerId: id }).then(res => {
+            if (res.data.code == 200) {
+              wx.showToast({ title: '已退回公海', icon: 'success' });
+              this.setData({ pageNum: 1 });
+              this.getList();
+            } else {
+              wx.showToast({ title: res.data.msg, icon: 'none' });
+            }
+          });
+        }
+      }
+    });
+  },
+  onJumpChexk(e) {
+    // 排房版：跳转提醒/查看
+    const index = e.currentTarget.dataset.index;
+    const id = e.currentTarget.dataset.id;
+    const customerId = e.currentTarget.dataset.customerid;
+    if (index == 1) {
+      wx.navigateTo({
+        url: '/sub-pages/guest-capital-sub/newGuestCapital/remind/remind?reminderId=' + id + '&customerId=' + customerId,
+      });
+    } else if (index == 2) {
+      wx.navigateTo({
+        url: '/sub-pages/guest-capital-sub/newGuestCapital/clientDetails/clientDetails?customerId=' + id,
+      });
+    }
+  },
+  onClick(e) {
+    // 写跟进
+    const item = e.currentTarget.dataset.item;
+    wx.navigateTo({
+      url: '/sub-pages/guest-capital-sub/newGuestCapital/followUp/followUp?customerId=' + item.customerId,
+    });
+  },
+  phoneCall(e) {
+    // 拨打电话
+    const tel = e.currentTarget.dataset.tel;
+    wx.makePhoneCall({ phoneNumber: tel });
+  },
+  bindInput(e) {
+    // 搜索输入
+    const name = e.detail.value;
+    this.setData({ searchName: name, pageNum: 1 });
+    this.getList();
+  },
+  bindPickerChange(e) {
+    // 排房版提醒状态筛选
+    const index = e.detail.value;
+    this.setData({ remindIndex: index, pageNum: 1 });
+    this.getList();
+  },
 })
