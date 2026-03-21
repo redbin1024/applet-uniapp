@@ -2,7 +2,7 @@ Component({
 	properties: {},
 	data: {
 		roleCode: '',
-		isRoomSystem: true
+		isRoomSystem: false
 	},
 	lifetimes: {
 		attached: function () {
@@ -12,11 +12,8 @@ Component({
 	methods: {
 		getjurisdiction() {
 			let roleCode = wx.getStorageSync('roleCode');
-			let isRoomSystem = wx.getStorageSync('isRoomSystem');
-			// 如果没有获取到 isRoomSystem，默认取 true
-			if (typeof isRoomSystem !== 'boolean') {
-				isRoomSystem = true;
-			}
+			let isRoomSystem = wx.getStorageSync('isRoomSystem') === 'true';
+
 			this.setData({
 				roleCode: roleCode,
 				isRoomSystem: isRoomSystem
@@ -40,7 +37,7 @@ Component({
 
 			const routeMap = {
 				customer: {
-					'SALES': "/pages/newSalesSection/index",
+					'SALES': "/sub-pages/packageA-sub/salesSection/index",
 					'POSTPARTUM': "/sub-pages/demos/partumcare/salesSection/index/index",
 					'default': "/sub-pages/packageA-sub/salesSection/index"
 				},

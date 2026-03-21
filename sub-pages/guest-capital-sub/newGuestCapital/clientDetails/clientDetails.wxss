@@ -1,93 +1,188 @@
 page {
-  background: #f8fafc;
+  background: #f6faff;
 }
 .main {
   min-height: 100vh;
   box-sizing: border-box;
-  padding: 24rpx 32rpx 120rpx;
-  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  padding: 24rpx 32rpx 200rpx;
+  background: linear-gradient(180deg, #edf4fc 0%, #f6faff 100%);
 }
+
+/* 信息卡片 & 跟进记录卡片 */
 .info-card, .log-card {
   background: #ffffff;
-  border-radius: 30rpx;
-  padding: 10rpx 30rpx;
+  border-radius: 24rpx;
+  padding: 8rpx 32rpx;
   margin-bottom: 24rpx;
-  box-shadow: 0 8rpx 24rpx rgba(37, 99, 235, 0.08);
+  box-shadow: 0 4rpx 24rpx rgba(0, 88, 188, 0.06);
 }
-.list{
-	display: flex;
-	justify-content: space-between;
-	padding: 24rpx 0;
+
+/* 列表行 */
+.list {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 26rpx 0;
 }
-.list1{
-	color: #333333;
-	font-size: 30rpx;
+.list1 {
+  color: #414755;
+  font-size: 28rpx;
+  flex-shrink: 0;
 }
-.list2{
-	color: #333333;
-	font-size: 30rpx;
+.list2 {
+  color: #151c22;
+  font-size: 28rpx;
+  text-align: right;
+  flex: 1;
+  margin-left: 24rpx;
+  word-break: break-all;
 }
-.fgx{
-	width: 100%;
-	height: 1rpx;
-	background: #EBEBEB;
+
+/* 蓝色高亮标签 */
+#list1 {
+  color: #0058bc;
+  font-weight: 500;
 }
-.list3{
-	display: flex;
+
+/* 分隔线 */
+.fgx {
+  width: 100%;
+  height: 1rpx;
+  background: linear-gradient(90deg, transparent 0%, #c1c6d7 50%, transparent 100%);
+  opacity: 0.4;
 }
-.list3_1{
-	color: #333333;
-	font-size: 30rpx;
-	font-weight: bold;
+
+/* 跟进记录 */
+.followUpLogs {
+  background: #f6faff;
+  padding: 20rpx 24rpx;
+  border-radius: 16rpx;
+  margin: 12rpx 0 20rpx;
+  min-height: 120rpx;
 }
-.list3_2{
-	padding:8rpx 18rpx;
-	color: #3F6FFF;
-	font-size: 24rpx;
-	background: #dfe3ec;
-	border-radius: 6rpx;
-	margin-left: 20rpx;
+.list3 {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
 }
-.list4{
-	font-size: 30rpx;
-	color: #333333;
-	margin-top: 12rpx;
+.list3_1 {
+  color: #151c22;
+  font-size: 28rpx;
+  font-weight: 600;
 }
-#list1{
-	color: #3F6FFF;
+.list3_2 {
+  padding: 4rpx 16rpx;
+  color: #0058bc;
+  font-size: 22rpx;
+  background: #d8e2ff;
+  border-radius: 20rpx;
+  margin-left: 16rpx;
 }
-.followUpLogs{
-    background: #f8fafc;
-	padding: 24rpx;
-	border-radius: 16rpx;
-    margin: 16rpx 0 24rpx;
-	min-height: 200rpx;
+.list4 {
+  font-size: 26rpx;
+  color: #414755;
+  margin-top: 8rpx;
+  margin-bottom: 20rpx;
+  line-height: 1.6;
 }
-.btn{
-	display: flex;
-	justify-content: space-between;
+
+/* 展开/收起 */
+.unfold {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16rpx 0 20rpx;
 }
-.btn1{
-	width: 45%;
-	height: 80rpx;
-	background: #eff6ff;
-	border-radius: 100rpx;
-	color: #2563eb;
-	font-size: 28rpx;
-	text-align: center;
-	line-height: 80rpx;
+.unfold1 {
+  font-size: 26rpx;
+  color: #0058bc;
+  margin-right: 8rpx;
 }
-.btn2{
-	width: 45%;
-	height: 80rpx;
-	background: linear-gradient(135deg, #2563eb, #3b82f6);
-    box-shadow: 0 4rpx 10rpx rgba(37, 99, 235, 0.2);
-	border-radius: 100rpx;
-	color: #ffffff;
-	font-size: 28rpx;
-	text-align: center;
-	line-height: 80rpx;
+
+/* 底部留白 */
+.black {
+  height: 20rpx;
 }
-.black{
-	height: 50rpx;
+
+/* ===== 底部按钮区域 ===== */
+.btn {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 32rpx;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+  background: rgba(246, 250, 255, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 -4rpx 24rpx rgba(0, 88, 188, 0.06);
+}
+.btn-three {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 32rpx;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+  background: rgba(246, 250, 255, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 -4rpx 24rpx rgba(0, 88, 188, 0.06);
+}
+
+/* 两按钮模式 */
+.btn .btn1,
+.btn .btn2 {
+  width: 48%;
+}
+
+/* 三按钮模式 */
+.btn-three .btn1,
+.btn-three .btn2,
+.btn-three .btn3 {
+  width: 30%;
+}
+
+/* 删除按钮 */
+.btn1 {
+  height: 84rpx;
+  background: #d8e4f2;
+  border-radius: 100rpx;
+  color: #111d26;
+  font-size: 28rpx;
+  font-weight: 500;
+  text-align: center;
+  line-height: 84rpx;
+}
+
+/* 修改按钮 */
+.btn2 {
+  height: 84rpx;
+  background: linear-gradient(135deg, #0058bc, #0070eb);
+  box-shadow: 0 8rpx 20rpx rgba(0, 88, 188, 0.25);
+  border-radius: 100rpx;
+  color: #ffffff;
+  font-size: 28rpx;
+  font-weight: 500;
+  text-align: center;
+  line-height: 84rpx;
+}
+
+/* 签约按钮 */
+.btn3 {
+  height: 84rpx;
+  background: linear-gradient(135deg, #006e28, #34C759);
+  box-shadow: 0 8rpx 20rpx rgba(0, 110, 40, 0.25);
+  border-radius: 100rpx;
+  color: #ffffff;
+  font-size: 28rpx;
+  font-weight: 500;
+  text-align: center;
+  line-height: 84rpx;
 }

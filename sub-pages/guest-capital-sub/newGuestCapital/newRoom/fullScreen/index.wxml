@@ -1,66 +1,63 @@
 <view class="page-container">
-	<scroll-view class="vertical-scroll" scroll-y="true">
-		<view class="status1">
-			<view class="status" bindtap="quit">
-				<image src="http://cdn.xiaodingdang1.com/2025/01/15/a53bf792ade94dfb814fa9b5b1648bfb.png" mode="" style="width: 24rpx;height: 22rpx;"/>
+	<view class="status1">
+		<view class="status" bindtap="quit">
+			<image src="http://cdn.xiaodingdang1.com/2025/01/15/a53bf792ade94dfb814fa9b5b1648bfb.png" mode="" style="width: 24rpx;height: 22rpx;"/>
+		<view class="status2">
+			退出横屏
+		</view>
+	</view>
+		<view class="status">
+			<view class="status1_2">
+			</view>
 			<view class="status2">
-				退出横屏
+				保留
 			</view>
 		</view>
-			<view class="status">
-				<view class="status1_2">
-				</view>
-				<view class="status2">
-					保留
-				</view>
+		<view class="status">
+			<view class="status1_3">
 			</view>
-			<view class="status">
-				<view class="status1_3">
-				</view>
-				<view class="status2">
-					待入住
-				</view>
+			<view class="status2">
+				待入住
 			</view>
-			<view class="status">
-				<view class="status1_4">
-				</view>
-				<view class="status2">
-					入住
-				</view>
-			</view>
-
 		</view>
-    <view>
-		<view>
-			<view class='table-container'>
-        <scroll-view 
-					class="scroll-container" 
-          scroll-x="true" 
-          scroll-y="true"
-					enhanced="true"
-					show-scrollbar="false" 
-          fast-deceleration="true"
-          using-sticky="true">
-          <view>
-					<view class="grid-container" style="width: {{totalWidth}}rpx">
-            <view class="fixed-header">房型</view>
-						<!-- 月份 -->
-						<view class="month-header" wx:for="{{headerList}}" wx:key="yearMonth"
-							style="width:{{item.width}}rpx">
-							<text class="month-text">{{item.text}}</text>
-							<text class="days-count">({{item.daysInMonth}}天)</text>
-            </view>
-          </view>
+		<view class="status">
+			<view class="status1_4">
+			</view>
+			<view class="status2">
+				入住
+			</view>
+		</view>
+	</view>
 
-					<view class="table-content" style="width: {{totalWidth}}rpx;" >
-            <view class="fixed-column">
-              <view class="fixed-cell" wx:for="{{tableData}}" wx:key="index">
-                <view class="room-number">{{item.roomNumber}}</view>
-                <view class="room-type">{{item.roomName}}</view>
-              </view>
-            </view>
-            <view >
-              <view class="table-row" wx:for="{{tableData}}" wx:key="index">
+	<view class='table-container'>
+		<scroll-view 
+			class="scroll-container" 
+			scroll-x="true" 
+			scroll-y="true"
+			enhanced="true"
+			show-scrollbar="false" 
+			fast-deceleration="true"
+			using-sticky="true">
+			<view>
+				<view class="grid-container" style="width: {{totalWidth}}rpx">
+					<view class="fixed-header">房型</view>
+					<!-- 月份 -->
+					<view class="month-header" wx:for="{{headerList}}" wx:key="yearMonth"
+						style="width:{{item.width}}rpx">
+						<text class="month-text">{{item.text}}</text>
+						<text class="days-count">({{item.daysInMonth}}天)</text>
+					</view>
+				</view>
+
+				<view class="table-content" style="width: {{totalWidth}}rpx;">
+					<view class="fixed-column">
+						<view class="fixed-cell" wx:for="{{tableData}}" wx:key="index">
+							<view class="room-number">{{item.roomNumber}}</view>
+							<view class="room-type">{{item.roomName}}</view>
+						</view>
+					</view>
+					<view>
+						<view class="table-row" wx:for="{{tableData}}" wx:key="index">
 							<view 
 								wx:for="{{item.cells}}" 
 								wx:key="cellIndex" 
@@ -75,16 +72,11 @@
 									<view class="cell-date">{{cell.endTime}}</view>
 								</view>
 							</view>
-            </view>
-          </view>
-						
-          </view>
-        </view>
-				</scroll-view>
-				<view class="baseSty">
+						</view>
+					</view>
 				</view>
 			</view>
-		</view>
-  </view>
-	</scroll-view>
+		</scroll-view>
+		<view class="baseSty"></view>
+	</view>
 </view>

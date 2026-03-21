@@ -282,24 +282,6 @@
       </scroll-view>
       <view class="baseSty"> </view>
     </view>
-
-    <!-- 固定底部：统计卡片 -->
-    <view class="bottom-section">
-      <view class="stats-row">
-        <view class="stat-card stat-blue">
-          <view class="stat-value">{{ statData.totalRoom || 0 }}</view>
-          <view class="stat-label">总房间数</view>
-        </view>
-        <view class="stat-card stat-rose">
-          <view class="stat-value">{{ statData.occupiedRoom || 0 }}</view>
-          <view class="stat-label">已入住</view>
-        </view>
-        <view class="stat-card stat-emerald">
-          <view class="stat-value">{{ statData.occupancyRate || '0%' }}</view>
-          <view class="stat-label">入住率</view>
-        </view>
-      </view>
-    </view>
   </view>
 </view>
 

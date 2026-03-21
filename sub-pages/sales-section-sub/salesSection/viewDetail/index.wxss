@@ -1,118 +1,153 @@
+page {
+  background: #f6faff;
+}
 .main {
-	padding: 0rpx 32rpx;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 24rpx 32rpx 200rpx;
+  background: linear-gradient(180deg, #edf4fc 0%, #f6faff 100%);
 }
 
-.required {
-	color: #ff0000;
+/* 信息卡片 & 跟进记录卡片 */
+.info-card, .log-card {
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 8rpx 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 24rpx rgba(0, 88, 188, 0.06);
 }
 
+/* 列表行 */
 .list {
-	display: flex;
-	justify-content: space-between;
-	padding: 24rpx 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 26rpx 0;
+}
+.list1 {
+  color: #414755;
+  font-size: 28rpx;
+  flex-shrink: 0;
+}
+.list2 {
+  color: #151c22;
+  font-size: 28rpx;
+  text-align: right;
+  flex: 1;
+  margin-left: 24rpx;
+  word-break: break-all;
 }
 
-.list_1 {
-	display: flex;
+/* 蓝色高亮标签 */
+#list1 {
+  color: #0058bc;
+  font-weight: 500;
 }
 
-.list_2 {
-	color: #333333;
-	font-size: 28rpx;
-}
-
-.list_3 {
-	color: #333333;
-	font-size: 28rpx;
-	padding: 24rpx 0;
-}
-
+/* 分隔线 */
 .fgx {
-	width: 100%;
-	height: 1rpx;
-	background: #ebebeb;
+  width: 100%;
+  height: 1rpx;
+  background: linear-gradient(90deg, transparent 0%, #c1c6d7 50%, transparent 100%);
+  opacity: 0.4;
 }
 
-.list_4 {
-	display: flex;
-	align-items: center;
+/* 跟进记录 */
+.followUpLogs {
+  background: #f6faff;
+  padding: 20rpx 24rpx;
+  border-radius: 16rpx;
+  margin: 12rpx 0 20rpx;
+  min-height: 120rpx;
+}
+.list3 {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+.list3_1 {
+  color: #151c22;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+.list3_2 {
+  padding: 4rpx 16rpx;
+  color: #0058bc;
+  font-size: 22rpx;
+  background: #d8e2ff;
+  border-radius: 20rpx;
+  margin-left: 16rpx;
+}
+.list4 {
+  font-size: 26rpx;
+  color: #414755;
+  margin-top: 8rpx;
+  margin-bottom: 20rpx;
+  line-height: 1.6;
 }
 
-.list_5 {
-	color: #333333;
-	font-size: 28rpx;
-	font-weight: bold;
-}
-
-.list_6 {
-	margin-left: 12rpx;
-	background: rgba(63, 111, 255, 0.1);
-	color: #3f6fff;
-	font-size: 24rpx;
-	border-radius: 6rpx;
-	padding: 8rpx 18rpx;
-}
-
-.list_7 {
-	font-size: 28rpx;
-	color: #333333;
-	margin-top: 20rpx;
-}
-
-.blank {
-	height: 200rpx;
-}
-
-.bottomBtn {
-	position: fixed;
-	bottom: 0rpx;
-	width: 92%;
-	display: flex;
-	align-items: center;
-	background: #ffff;
-	padding: 30rpx 0 54rpx 0;
-	justify-content: space-between;
-}
-
-.bottomBtn_1,
-.bottomBtn_2 {
-	background: #3f6fff;
-	border-radius: 10rpx 10rpx 10rpx 10rpx;
-	font-family: PingFang SC, PingFang SC;
-	font-weight: 400;
-	font-size: 28rpx;
-	color: #ffffff;
-	padding-top: 20rpx;
-	padding-bottom: 20rpx;
-	width: 48%;
-	text-align: center;
-}
-.bottomBtn_3{
-	background: #3f6fff;
-	border-radius: 10rpx 10rpx 10rpx 10rpx;
-	font-family: PingFang SC, PingFang SC;
-	font-weight: 400;
-	font-size: 28rpx;
-	color: #ffffff;
-	padding-top: 20rpx;
-	padding-bottom: 20rpx;
-	width: 96%;
-	text-align: center;
-}
-
-.bottomBtn_1 {
-	border-radius: 10rpx 10rpx 10rpx 10rpx;
-	background-color: #fff;
-	border: 2rpx solid #3f6fff;
-	color: #3f6fff;
-}
-
+/* 展开/收起 */
 .unfold {
-	text-align: center;
-	margin-top: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16rpx 0 20rpx;
+}
+.unfold1 {
+  font-size: 26rpx;
+  color: #0058bc;
+  margin-right: 8rpx;
 }
 
-.unfold1 {
-	font-size: 30rpx;
-	color: #3f6fff;
+/* 底部留白 */
+.black {
+  height: 20rpx;
+}
+
+/* ===== 底部按钮区域（SALES：签约+修改） ===== */
+.btn {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 32rpx;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+  background: rgba(246, 250, 255, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 -4rpx 24rpx rgba(0, 88, 188, 0.06);
+}
+
+.btn .btn1,
+.btn .btn2 {
+  width: 48%;
+}
+
+/* 签约按钮（SALES 左侧） */
+.btn1 {
+  height: 84rpx;
+  background: linear-gradient(135deg, #006e28, #34C759);
+  box-shadow: 0 8rpx 20rpx rgba(0, 110, 40, 0.25);
+  border-radius: 100rpx;
+  color: #ffffff;
+  font-size: 28rpx;
+  font-weight: 500;
+  text-align: center;
+  line-height: 84rpx;
+}
+
+/* 修改按钮 */
+.btn2 {
+  height: 84rpx;
+  background: linear-gradient(135deg, #0058bc, #0070eb);
+  box-shadow: 0 8rpx 20rpx rgba(0, 88, 188, 0.25);
+  border-radius: 100rpx;
+  color: #ffffff;
+  font-size: 28rpx;
+  font-weight: 500;
+  text-align: center;
+  line-height: 84rpx;
 }

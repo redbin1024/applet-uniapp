@@ -83,11 +83,9 @@ Page({
     let roleCode = wx.getStorageSync('roleCode')
     let codeType = roleCode == 'ADMIN' || roleCode == 'APP_SUPER_ADMIN' || roleCode == 'BOSS' ? 1 : roleCode == 'SALES' || roleCode == 'SALES_MANAGER' ? 2 : 3
     let companyName = wx.getStorageSync('companyName')
-    let isRoomSystem = wx.getStorageSync('isRoomSystem')
-    // 如果没有值，默认为 true
-    if (typeof isRoomSystem !== 'boolean') {
-      isRoomSystem = true;
-    }
+    let isRoomSystem = wx.getStorageSync('isRoomSystem') === 'true'
+    console.log(wx.getStorageSync('isRoomSystem'));
+    console.log(isRoomSystem);
 
     this.setData({
       roleCode: roleCode,
@@ -218,7 +216,7 @@ Page({
     switch (index) {
       case '0':
         // url = "/sub-pages/demos/salesSection/salesSection";
-        url = "/pages/newSalesSection/index";
+        url = "/sub-pages/packageA-sub/salesSection/index";
 
         break;
       case '1':

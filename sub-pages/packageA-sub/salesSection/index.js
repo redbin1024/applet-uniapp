@@ -9,6 +9,8 @@ Page({
    */
   data: {
     isRoomSystem: false,
+    isSalesRole: false,
+    keyword: '',
     currentIndex: 0,
     intentLeve: '高意向',
     downList: [{
@@ -127,11 +129,14 @@ Page({
     } catch (err) { }
 
     const isRoomSystem = wx.getStorageSync('isRoomSystem') || false;
+    const roleCode = wx.getStorageSync('roleCode');
+    const isSalesRole = roleCode === 'SALES' || roleCode === 'SALES_MANAGER';
 
     this.setData({
       statusBarHeight: sysInfo.statusBarHeight,
       navBarHeight: navBarHeight,
       isRoomSystem: isRoomSystem,
+      isSalesRole: isSalesRole,
     });
     this.getDateSixMonthsBefore()
     this.getMyReminders()
@@ -414,9 +419,6 @@ Page({
   },
   getList() {
     //底部触发
-    // wx.showLoading({
-    //   title: '加载中...',
-    // })
     let left = this
     left.setData({
       toLoad: true
@@ -434,7 +436,24 @@ Page({
     if (left.data.intentLeve != '全部') {
       data.intentLeve = left.data.intentLeve
     }
-    axios.get(api.allPage, data).then(res => {
+    // SALES 角色专用参数
+    if (left.data.isSalesRole) {
+      if (left.data.keyword) {
+        data.name = left.data.keyword
+      }
+      let type = "";
+      switch (String(left.data.remindIndex)) {
+        case "0": type = ""; break;
+        case "1": type = true; break;
+        case "2": type = false; break;
+      }
+      if (type !== "") {
+        data.reminderStatus = type;
+      }
+    }
+    // SALES 角色用 myPage，其他用 allPage
+    let apiUrl = left.data.isSalesRole ? api.myPage : api.allPage;
+    axios.get(apiUrl, data).then(res => {
       if (res.data.code == 200) {
         let data = res.data.rows
         let types = data.length == 10 ? 1 : 2;
@@ -535,16 +554,30 @@ Page({
     })
   },
   highSeas() {
-    //客户公海
-    wx.navigateTo({
-      url: '/pages/clientList/list/list',
-    })
+    if (this.data.isSalesRole || this.data.isRoomSystem) {
+      // 客资录入
+      wx.navigateTo({
+        url: '/sub-pages/sales-section-sub/salesSection/addCustom/index',
+      })
+    } else {
+      // 客户公海
+      wx.navigateTo({
+        url: '/pages/clientList/list/list',
+      })
+    }
   },
   highSeas1() {
-    //订单查看
-    wx.navigateTo({
-      url: '/sub-pages/guest-capital-sub/newGuestCapital/signContract/signContract',
-    })
+    if (this.data.isSalesRole || this.data.isRoomSystem) {
+      // 订单管理
+      wx.navigateTo({
+        url: '/sub-pages/sales-section-sub/salesSection/orderManage/index',
+      })
+    } else {
+      // 订单查看
+      wx.navigateTo({
+        url: '/sub-pages/guest-capital-sub/newGuestCapital/signContract/signContract',
+      })
+    }
   },
   inform() {//消息通知
     wx.navigateTo({
@@ -552,9 +585,15 @@ Page({
     })
   },
   followup() {
-    wx.navigateTo({
-      url: '/pages/clientFollowup/index',
-    })
+    if (this.data.isSalesRole) {
+      wx.navigateTo({
+        url: '/pages/clientFollowups/index',
+      })
+    } else {
+      wx.navigateTo({
+        url: '/pages/clientFollowup/index',
+      })
+    }
   },
   tag(e) {
     //标签分类
@@ -572,12 +611,11 @@ Page({
   },
   // ========== 排房版专用方法 ==========
   onItemTap(e) {
-    console.log(e, this.data);
-    // 统一入口，根据 isRoomSystem 分流（WXML 不支持动态事件函数名）
+    // 统一入口，所有角色都跳转 clientDetails（内部按角色区分操作按钮）
     const id = e.currentTarget.dataset.id || e.currentTarget.dataset.customerid;
-    if (this.data.isRoomSystem) {
+    if (this.data.isSalesRole) {
       wx.navigateTo({
-        url: '/sub-pages/guest-capital-sub/newGuestCapital/clientDetails/clientDetails?customerId=' + id,
+        url: '/sub-pages/sales-section-sub/salesSection/viewDetail/index?id=' + id,
       });
     } else {
       wx.navigateTo({
@@ -616,14 +654,25 @@ Page({
     });
   },
   onJumpChexk(e) {
-    // 排房版：跳转提醒/查看
+    // 跳转提醒/查看
     const index = e.currentTarget.dataset.index;
     const id = e.currentTarget.dataset.id;
     const customerId = e.currentTarget.dataset.customerid;
     if (index == 1) {
-      wx.navigateTo({
-        url: '/sub-pages/guest-capital-sub/newGuestCapital/remind/remind?reminderId=' + id + '&customerId=' + customerId,
-      });
+      if (this.data.isSalesRole) {
+        wx.requestSubscribeMessage({
+          tmplIds: [wx.getStorageSync('tmplIds') || 'WRSJ6awVT1nZQINDmDgy2IyECMOFHpdqEi9NJNU0PnI'],
+          success() { },
+          fail(res) { console.log(res) }
+        });
+        wx.navigateTo({
+          url: `/sub-pages/sales-section-sub/salesSection/remind/index?reminderId=${id}&customerId=${customerId}`,
+        });
+      } else {
+        wx.navigateTo({
+          url: '/sub-pages/guest-capital-sub/newGuestCapital/remind/remind?reminderId=' + id + '&customerId=' + customerId,
+        });
+      }
     } else if (index == 2) {
       wx.navigateTo({
         url: '/sub-pages/guest-capital-sub/newGuestCapital/clientDetails/clientDetails?customerId=' + id,
@@ -645,13 +694,14 @@ Page({
   bindInput(e) {
     // 搜索输入
     const name = e.detail.value;
-    this.setData({ searchName: name, pageNum: 1 });
+    this.setData({ searchName: name, keyword: name, pageNum: 1 });
     this.getList();
   },
   bindPickerChange(e) {
-    // 排房版提醒状态筛选
+    // 提醒状态筛选
     const index = e.detail.value;
     this.setData({ remindIndex: index, pageNum: 1 });
     this.getList();
+    this.getmyStats();
   },
 })

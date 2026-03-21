@@ -176,9 +176,9 @@
       </view>
     </view>
 
-    <!-- ④ 快捷操作 — 按 isRoomSystem 显示不同入口（相同卡片样式） -->
-    <!-- 非排房：客户公海 / 订单查看 / 客户存档 -->
-    <view class="quick-actions" wx:if="{{ !isRoomSystem }}">
+    <!-- ④ 快捷操作 — 按 isRoomSystem/isSalesRole 显示不同入口 -->
+    <!-- 非排房非SALES：客户公海 / 订单查看 / 客户存档 -->
+    <view class="quick-actions" wx:if="{{ !isRoomSystem && !isSalesRole }}">
       <view class="action-btn" bindtap="highSeas">
         <view class="action-icon-wrapper grad-blue-indigo">
           <view class="icon-svg icon-users text-white"></view>
@@ -199,8 +199,8 @@
       </view>
     </view>
 
-    <!-- 排房：客资录入 / 订单管理 -->
-    <view class="quick-actions" wx:if="{{ isRoomSystem }}">
+    <!-- 排房或SALES：客资录入 / 订单管理 -->
+    <view class="quick-actions" wx:if="{{ isRoomSystem || isSalesRole }}">
       <view class="action-btn" bindtap="highSeas">
         <view class="action-icon-wrapper grad-blue-indigo">
           <view class="icon-svg icon-user-plus text-white"></view>
@@ -215,8 +215,8 @@
       </view>
     </view>
 
-    <!-- ⑤ 标签分类 — 仅非排房显示 -->
-    <view class="tags-section" wx:if="{{ !isRoomSystem }}">
+    <!-- ⑤ 标签分类 — 仅非排房非SALES显示 -->
+    <view class="tags-section" wx:if="{{ !isRoomSystem && !isSalesRole }}">
       <view class="tags-card">
         <text class="tags-title">标签分类</text>
         <view class="tags-list">
@@ -307,9 +307,9 @@
           </view>
         </view>
 
-        <!-- 筛选器 — 按 isRoomSystem 区分 -->
-        <!-- 非排房：负责人 + 本月/历史 -->
-        <view class="list-filters" wx:if="{{ !isRoomSystem }}">
+        <!-- 筛选器 — 按 isRoomSystem/isSalesRole 区分 -->
+        <!-- 非排房非SALES：负责人 + 本月/历史 -->
+        <view class="list-filters" wx:if="{{ !isRoomSystem && !isSalesRole }}">
           <picker
             bindchange="bindPickerChange4"
             mode="selector"
@@ -340,8 +340,8 @@
           </picker>
         </view>
 
-        <!-- 排房：姓名搜索 + 提醒状态 + 本月/历史 -->
-        <view class="list-filters-col" wx:if="{{ isRoomSystem }}">
+        <!-- 排房或SALES：姓名搜索 + 提醒状态 + 本月/历史 -->
+        <view class="list-filters-col" wx:if="{{ isRoomSystem || isSalesRole }}">
           <view class="search-wrap">
             <view class="icon-svg icon-search search-icon"></view>
             <input
@@ -401,22 +401,22 @@
                   <view class="user-name-phone">
                     <text class="user-name">{{ item.name }}</text>
                     <view class="icon-svg icon-phone"></view>
-                    <!-- 排房版隐藏手机号 -->
-                    <text class="user-phone" wx:if="{{ !isRoomSystem }}">{{
+                    <!-- 排房版或SALES隐藏手机号 -->
+                    <text class="user-phone" wx:if="{{ !isRoomSystem && !isSalesRole }}">{{
                       item.tel
                     }}</text>
-                    <text class="user-phone" wx:if="{{ isRoomSystem }}">{{
+                    <text class="user-phone" wx:if="{{ isRoomSystem || isSalesRole }}">{{
                       filter.toHide(item.tel)
                     }}</text>
                   </view>
-                  <!-- 非排房：显示业务负责人 -->
-                  <view class="user-sales" wx:if="{{ !isRoomSystem }}">
+                  <!-- 非排房非SALES：显示业务负责人 -->
+                  <view class="user-sales" wx:if="{{ !isRoomSystem && !isSalesRole }}">
                     <view class="icon-svg icon-user-small"></view>
                     <text>业务负责人：</text>
                     <text class="sales-name">{{ item.followerName }}</text>
                   </view>
-                  <!-- 排房：显示跟进状态 -->
-                  <view class="user-sales" wx:if="{{ isRoomSystem }}">
+                  <!-- 排房或SALES：显示跟进状态 -->
+                  <view class="user-sales" wx:if="{{ isRoomSystem || isSalesRole }}">
                     <view
                       class="follow-status-tag {{
                         item.leadStatus == 'FOLLOWED_UP'
@@ -493,8 +493,8 @@
               </view>
             </view>
 
-            <!-- 排房版额外信息行（有效/到店/预产时间） -->
-            <view class="item-meta-row" wx:if="{{ isRoomSystem }}">
+            <!-- 排房版或SALES额外信息行（有效/到店/预产时间） -->
+            <view class="item-meta-row" wx:if="{{ isRoomSystem || isSalesRole }}">
               <view class="meta-tag">
                 <text class="meta-label">意向:</text>
                 <text
@@ -523,9 +523,9 @@
               </view>
             </view>
 
-            <!-- 底部 footer — 按 isRoomSystem 区分 -->
-            <!-- 非排房：创建时间 + 查看备注 -->
-            <view class="item-footer" wx:if="{{ !isRoomSystem }}">
+            <!-- 底部 footer — 按 isRoomSystem/isSalesRole 区分 -->
+            <!-- 非排房非SALES：创建时间 + 查看备注 -->
+            <view class="item-footer" wx:if="{{ !isRoomSystem && !isSalesRole }}">
               <view class="created-time">
                 <view class="icon-svg icon-clock"></view>
                 <text>创建时间：{{ item.createTime }}</text>
@@ -533,8 +533,8 @@
               <button class="view-remark-btn">查看客户备注</button>
             </view>
 
-            <!-- 排房：退回公海 + 写跟进 + 操作按钮行 -->
-            <view class="item-footer" wx:if="{{ isRoomSystem }}">
+            <!-- 排房或SALES：退回公海 + 写跟进 + 操作按钮行 -->
+            <view class="item-footer" wx:if="{{ isRoomSystem || isSalesRole }}">
               <view class="created-time">
                 <view class="icon-svg icon-clock"></view>
                 <text>预产：{{ item.dueDate ? item.dueDate : '-' }}</text>
@@ -556,8 +556,8 @@
               </view>
             </view>
 
-            <!-- 排房底部操作按钮（电话/提醒/查看） -->
-            <view class="item-actions" wx:if="{{ isRoomSystem }}">
+            <!-- 排房或SALES底部操作按钮（电话/提醒/查看） -->
+            <view class="item-actions" wx:if="{{ isRoomSystem || isSalesRole }}">
               <view
                 class="action-item"
                 catchtap="phoneCall"
