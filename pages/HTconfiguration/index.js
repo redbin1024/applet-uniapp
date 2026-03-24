@@ -6,17 +6,14 @@ Page({
    */
   data: {
     tenantId: '',
-    statusBarHeight: 0,
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    const systemInfo = wx.getSystemInfoSync();
     this.setData({
       tenantId: wx.getStorageSync('tenantId'),
-      statusBarHeight: systemInfo.statusBarHeight || 20,
     });
   },
 

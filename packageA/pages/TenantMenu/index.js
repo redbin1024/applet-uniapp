@@ -12,7 +12,8 @@ Component({
 	methods: {
 		getjurisdiction() {
 			let roleCode = wx.getStorageSync('roleCode');
-			let isRoomSystem = wx.getStorageSync('isRoomSystem') === 'true';
+			const _raw = wx.getStorageSync('isRoomSystem');
+			let isRoomSystem = _raw === true || _raw === 'true';
 
 			this.setData({
 				roleCode: roleCode,

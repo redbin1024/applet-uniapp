@@ -27,7 +27,7 @@ Page({
     statusBarHeight: 0,
     navBarHeight: 44,
     companyName: '',
-    isRoomSystem: true
+    isRoomSystem: false
   },
 
   /**
@@ -83,9 +83,8 @@ Page({
     let roleCode = wx.getStorageSync('roleCode')
     let codeType = roleCode == 'ADMIN' || roleCode == 'APP_SUPER_ADMIN' || roleCode == 'BOSS' ? 1 : roleCode == 'SALES' || roleCode == 'SALES_MANAGER' ? 2 : 3
     let companyName = wx.getStorageSync('companyName')
-    let isRoomSystem = wx.getStorageSync('isRoomSystem') === 'true'
-    console.log(wx.getStorageSync('isRoomSystem'));
-    console.log(isRoomSystem);
+    const _isRoomSystemRaw = wx.getStorageSync('isRoomSystem')
+    let isRoomSystem = _isRoomSystemRaw === true || _isRoomSystemRaw === 'true'
 
     this.setData({
       roleCode: roleCode,

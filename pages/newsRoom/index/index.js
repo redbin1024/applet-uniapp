@@ -23,9 +23,6 @@ Page({
     showIndex2:null,
     tabIndex:-1,
     floorList:[],
-    pageSize:10,
-    pageNum:1,
-    types:'',
     myPageList:[],
     currentIndex:0,
     tabList:[
@@ -107,18 +104,7 @@ Page({
    * 页面上拉触底事件的处理函数
    */
   onReachBottom() {
-    if(this.data.types==1){
-      this.setData({
-        pageNum: this.data.pageNum + 1,
-      })
-      if(this.data.currentIndex==0){
-        this.getsuiteMpList()
-      }else if(this.data.currentIndex==1){
-        this.getRoomMplist()
-      }else if(this.data.currentIndex==2){
-        this.getmpList()
-      }
-      }
+    // 已去除分页，无需处理上拉触底
   },
 
   /**
@@ -133,8 +119,7 @@ Page({
             this.setData({
               //拿到当前索引并动态改变
               currentIndex:index,
-              pageNum:1,
-              myPageList:[]
+              myPageList:[],
             })
             if(index==0){
               this.getsuiteMpList()
@@ -144,89 +129,50 @@ Page({
               this.getmpList()
             }
         },
-        getRoomMplist(){//房间管理 
+        getRoomMplist(){//房间管理（全量加载）
           let left=this
-          let data={
-            pageSize:left.data.pageSize,
-            pageNum:left.data.pageNum,
-          }
-          axios.get(api.roomMplist,data).then(res => {
+          axios.get(api.roomMplist).then(res => {
             if(res.data.code==200){
-              let data=res.data.data
-              let types =data.length == 10 ? 1 : 2;
-              let dtnow;
-              if (left.data.pageNum == 1) {
-              dtnow = []
-              } else {
-              dtnow = left.data.myPageList
-              }
                   left.setData({
-                    myPageList:dtnow.concat(data),
-                     types:types
+                    myPageList: res.data.data,
                   })
                 }else{
                   wx.showToast({
                     title:  res.data.msg,
                     icon: 'none',
-                    duration: 2000//持续的时间
+                    duration: 2000
                   })
                 }
           })
         },
-        getmpList(){//套餐管理 
+        getmpList(){//套餐管理（全量加载）
           let left=this
-          let data={
-            pageSize:left.data.pageSize,
-            pageNum:left.data.pageNum,
-          }
-          axios.get(api.mpList,data).then(res => {
+          axios.get(api.mpList).then(res => {
             if(res.data.code==200){
-              let data=res.data.data
-              let types =data.length == 10 ? 1 : 2;
-              let dtnow;
-              if (left.data.pageNum == 1) {
-              dtnow = []
-              } else {
-              dtnow = left.data.myPageList
-              }
                   left.setData({
-                    myPageList:dtnow.concat(data),
-                     types:types
+                    myPageList: res.data.data,
                   })
                 }else{
                   wx.showToast({
                     title:  res.data.msg,
                     icon: 'none',
-                    duration: 2000//持续的时间
+                    duration: 2000
                   })
                 }
           })
         },
-        getsuiteMpList(){//房型管理 
+        getsuiteMpList(){//房型管理（全量加载）
           let left=this
-          let data={
-            pageSize:left.data.pageSize,
-            pageNum:left.data.pageNum,
-          }
-          axios.get(api.suiteMpList,data).then(res => {
+          axios.get(api.suiteMpList).then(res => {
             if(res.data.code==200){
-              let data=res.data.data
-              let types =data.length == 10 ? 1 : 2;
-              let dtnow;
-              if (left.data.pageNum == 1) {
-              dtnow = []
-              } else {
-              dtnow = left.data.myPageList
-              }
                   left.setData({
-                    myPageList:dtnow.concat(data),
-                     types:types
+                    myPageList: res.data.data,
                   })
                 }else{
                   wx.showToast({
                     title:  res.data.msg,
                     icon: 'none',
-                    duration: 2000//持续的时间
+                    duration: 2000
                   })
                 }
           })

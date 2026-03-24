@@ -138,7 +138,7 @@
           <view
             class="action-btn-secondary"
             wx:if="{{ !item.followerId }}"
-            bindtap="allocation"
+            catchtap="allocation"
             data-id="{{ item.customerId }}"
             data-userid="{{ item.userId }}"
           >
@@ -147,7 +147,7 @@
           </view>
           <view
             class="action-btn-primary"
-            bindtap="revamp"
+            catchtap="revamp"
             data-id="{{ item.customerId }}"
           >
             <view class="icon-svg icon-edit action-icon"></view>
