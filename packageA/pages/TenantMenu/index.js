@@ -27,8 +27,17 @@ Component({
 			const isRoomSystem = this.data.isRoomSystem;
 
 			const roomSystemAllowed = ['customer', 'order', 'room', 'room_manage', 'employee'];
+			const postpartumAllowed = ['partum', 'postpartum_leave', 'customer', 'service_record'];
 
-			if (isRoomSystem && !roomSystemAllowed.includes(id)) {
+			if (isRoomSystem && roleCode !== 'POSTPARTUM' && !roomSystemAllowed.includes(id)) {
+				wx.showToast({
+					title: '暂无权限',
+					icon: 'none'
+				});
+				return;
+			}
+
+			if (roleCode === 'POSTPARTUM' && !postpartumAllowed.includes(id)) {
 				wx.showToast({
 					title: '暂无权限',
 					icon: 'none'
@@ -45,6 +54,8 @@ Component({
 				order: "/sub-pages/sales-section-sub/salesSection/orderManage/index",
 				room: "/sub-pages/guest-capital-sub/newGuestCapital/newRoom/room",
 				partum: "/sub-pages/demos/partumcare/service/index",
+				postpartum_leave: "/sub-pages/demos/partumcare/leaveList/index",
+				service_record: "/sub-pages/demos/partumcare/serviceRecord/index",
 				nursing: "/sub-pages/nurse-sub/nurse/index/index",
 				track: "/pages/management/newDataAnalysis/newDataAnalysis",
 				settings: {

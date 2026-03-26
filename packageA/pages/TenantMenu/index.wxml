@@ -1,4 +1,44 @@
-<view class="tenant-grid">
+<!-- ======= POSTPARTUM 产康专属菜单 ======= -->
+<view wx:if="{{roleCode === 'POSTPARTUM'}}" class="tenant-grid">
+  <!-- 1. 产康项目 -->
+  <view class="tenant-card" bindtap="onMenuClick" data-id="partum">
+    <view class="icon-wrapper grad-pink">
+      <view class="icon-svg icon-heart"></view>
+    </view>
+    <view class="card-title">产康项目</view>
+    <view class="card-desc">产康项目服务</view>
+  </view>
+
+  <!-- 2. 产康请假 -->
+  <view class="tenant-card" bindtap="onMenuClick" data-id="postpartum_leave">
+    <view class="icon-wrapper grad-violet">
+      <view class="icon-svg icon-calendar"></view>
+    </view>
+    <view class="card-title">产康请假</view>
+    <view class="card-desc">产康客户预约服务</view>
+  </view>
+
+  <!-- 3. 客资管理 -->
+  <view class="tenant-card" bindtap="onMenuClick" data-id="customer">
+    <view class="icon-wrapper grad-blue">
+      <view class="icon-svg icon-users"></view>
+    </view>
+    <view class="card-title">客资管理</view>
+    <view class="card-desc">智能化帮您成交</view>
+  </view>
+
+  <!-- 4. 服务记录 -->
+  <view class="tenant-card" bindtap="onMenuClick" data-id="service_record">
+    <view class="icon-wrapper grad-emerald">
+      <view class="icon-svg icon-clipboard"></view>
+    </view>
+    <view class="card-title">服务记录</view>
+    <view class="card-desc">查看全部服务记录</view>
+  </view>
+</view>
+
+<!-- ======= 其他角色通用菜单网格 ======= -->
+<view wx:else class="tenant-grid">
   <!-- 1. 客资管理 -->
   <view class="tenant-card" bindtap="onMenuClick" data-id="customer">
     <view class="icon-wrapper grad-blue">

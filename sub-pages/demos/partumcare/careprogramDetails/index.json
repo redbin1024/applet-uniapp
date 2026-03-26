@@ -1,6 +1,0 @@
-{
-  "usingComponents": {
-	"van-progress": "@vant/weapp/progress/index"
-  },
-  "navigationBarTitleText": "产康项目"
-}
