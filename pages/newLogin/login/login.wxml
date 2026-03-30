@@ -77,13 +77,7 @@
 
     <view class="action-section">
       <view class="btn-primary" bindtap="log">登录</view>
-      <picker
-        bindchange="bindPickerChange"
-        value="{{ index }}"
-        range="{{ array }}"
-      >
-        <view class="btn-secondary">注册账号</view>
-      </picker>
+      <view class="btn-secondary" bindtap="goRegister">商家入驻</view>
     </view>
   </view>
 </view>

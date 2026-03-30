@@ -1,10 +1,8 @@
-<navigation background="{{bgColor}}" color="{{wzColor}}" title='客户轨迹' isSowArrow="{{true}}"></navigation>
+<navigation background="rgba(255,255,255,0.92)" color="#1e293b" title="客户轨迹" isSowArrow="{{true}}"></navigation>
 <view class="mian">
 	<view class="head">
 		<view class="head1">
-			<view>
-				<image src="{{item.avatar?item.avatar:'http://cdn.xiaodingdang1.com/2024/11/08/6d8894bb65e1418880530c88baf5b001.png'}}" mode="" style="width: 120rpx;height: 120rpx;border-radius: 100rpx;"/>
-			</view>
+			<image src="{{item.avatar?item.avatar:'http://cdn.xiaodingdang1.com/2024/11/08/6d8894bb65e1418880530c88baf5b001.png'}}" mode="aspectFill" class="hero-avatar" />
 			<view class="head1_1">
 				<view class="clientName">
 					{{item.nickname?item.nickname:'微信用户'}}
@@ -15,7 +13,7 @@
 			</view>
 		</view>
 		<view bindtap="phoneCall" data-tel="{{item.tel}}">
-			<image src="http://cdn.xiaodingdang1.com/2024/11/14/42cfd22b83634547ac4ac7981359c24a.png" mode="" style="width: 116rpx;height: 80rpx;"/>
+			<image src="http://cdn.xiaodingdang1.com/2024/11/14/42cfd22b83634547ac4ac7981359c24a.png" mode="aspectFit" class="hero-call" />
 		</view>
 	</view>
 

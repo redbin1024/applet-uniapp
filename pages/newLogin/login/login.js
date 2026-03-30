@@ -19,7 +19,7 @@ Page({
     code: '',
     checkedShow: false,
     rememberPass: false,
-    array: ['员工注册', '商家入驻']
+    
   },
 
   /**
@@ -223,17 +223,10 @@ Page({
       rememberPass: !this.data.rememberPass
     });
   },
-  bindPickerChange: function (e) {
-    let value = e.detail.value
-    if (value == 0) {
-      wx.navigateTo({
-        url: '/pages/newLogin/employeeRegister/employeeRegister',
-      })
-    } else if (value == 1) {
-      wx.navigateTo({
-        url: '/pages/newLogin/register/register',
-      })
-    }
+  goRegister() {
+    wx.navigateTo({
+      url: '/pages/newLogin/register/register',
+    })
   },
   onReady() {
     var that = this;

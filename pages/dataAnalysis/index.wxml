@@ -1,60 +1,46 @@
-<navigation background="{{bgColor}}" color="{{wzColor}}" title='数据分析' isSowArrow="{{true}}"></navigation>
-<view class="main" >
-	<view class="loggedin">
-	<view class="content">
-		<view>
-		<view class="headImg">
-			<view>
-			<image src="http://cdn.xiaodingdang1.com/2024/09/23/e1ad5bb682cd4b2bbfc9c9a6ddb6af3c.png" mode="" style="width: 120rpx;height: 120rpx;"/>
-			</view>
-			<!-- <view bindtap="quit">
-			<image src="http://cdn.xiaodingdang1.com/2024/12/19/4c18e5ec07244b7a9e291727e41f97fe.png" mode="" style="width: 64rpx;height: 64rpx;"/>
-			</view> -->
-		</view>
-		<view class="title">
-			宝妈小叮当
-		</view>
-		<view class="title3">
-			<text class="title1">助力宝妈</text><text class="title2">轻松安居，</text><text class="title1">打造贴心</text><text class="title2">服务</text>
-		</view>
-		<!-- <view>
-			<text class="title2">企业编号：</text><text class="title1">{{tenantId}}</text>
-		</view> -->
-	</view>
-	<view class="img">
-		<!-- <view class="img1">
-			<image src="http://cdn.xiaodingdang1.com/2024/12/27/a5f55a664d3841b493031d89052dd37f.png" mode="" bindtap="customer"/>
-		</view> -->
-		<!-- <view class="img1">
-			<image src="http://cdn.xiaodingdang1.com/2024/12/27/6722133a428c4a3f9b4fe045135a5922.png" mode="" bindtap="dataMessage"/>
-		</view>
-		<view class="img1">
-			<image src="http://cdn.xiaodingdang1.com/2024/12/27/cb5b3ee005a242219dd487c4dd194a61.png" mode=""  bindtap="channelAnalysis"/>
-		</view> -->
-		<view class="employeeAnalysis" bindtap="dataMessage">
-           <view class="employeeAnalysis1">
-			   <image src="http://cdn.xiaodingdang1.com/2025/07/02/6745716052194f7c97cafe91d70ab40a.png" mode=""/>
-		   </view>
-		   <view class="employeeAnalysis2">
-			   <view class="employeeAnalysis2_1">员工分析</view>
-			   <view class="employeeAnalysis2_2">
-				   智能化帮您更好管理
-			   </view>
-		   </view>
-		</view>
-		<view class="employeeAnalysis" bindtap="channelAnalysis">
-			<view class="employeeAnalysis1">
-				<image src="http://cdn.xiaodingdang1.com/2025/07/02/9894157c545d48a2b6a404f92fe31dab.png" mode=""/>
-			</view>
-			<view class="employeeAnalysis2">
-				<view class="employeeAnalysis2_1">渠道分析</view>
-				<view class="employeeAnalysis2_2">
-					智能化帮您更快分析
-				</view>
-			</view>
-		 </view>
-	</view>
-	</view>
+<navigation background="rgba(255,255,255,0.92)" color="#1e293b" title="数据分析" isSowArrow="{{true}}"></navigation>
 
-</view>
+<view class="page-container">
+  <!-- Hero Section -->
+  <view class="hero-section">
+    <view class="hero-card">
+      <view class="hero-content" style="display: flex; align-items: center;">
+        <image src="http://cdn.xiaodingdang1.com/2024/09/23/e1ad5bb682cd4b2bbfc9c9a6ddb6af3c.png" mode="aspectFit" class="hero-logo"></image>
+        <view class="hero-text-wrap">
+          <view class="hero-title">宝妈小叮当</view>
+          <view class="hero-subtitle">
+            <text class="text-highlight">助力宝妈</text>轻松安居，<text class="text-highlight">打造贴心</text>服务
+          </view>
+        </view>
+      </view>
+      <!-- 装饰元素 -->
+      <view class="decor-1"></view>
+      <view class="decor-2"></view>
+      <view class="decor-3"></view>
+    </view>
+  </view>
+
+  <!-- 功能模块入口 -->
+  <view class="module-section">
+    <view class="section-header">
+      <text class="section-title">核心分析</text>
+    </view>
+    <view class="tenant-grid">
+      <view class="tenant-card" bindtap="dataMessage">
+        <view class="icon-wrapper grad-indigo">
+          <view class="icon-svg icon-usercheck"></view>
+        </view>
+        <view class="card-title">员工分析</view>
+        <view class="card-desc">智能化帮您更好管理</view>
+      </view>
+
+      <view class="tenant-card" bindtap="channelAnalysis">
+        <view class="icon-wrapper grad-rose">
+          <view class="icon-svg icon-barchart"></view>
+        </view>
+        <view class="card-title">渠道分析</view>
+        <view class="card-desc">智能化帮您更快分析</view>
+      </view>
+    </view>
+  </view>
 </view>

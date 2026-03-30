@@ -1,28 +1,66 @@
-/* components/Header/index.wxss */
-.header-wrap { width: 100%; }
-.header-wrap .nav-bar{ width: 100%; }
-.header-fixed-wrap{ 
-    width: 100%; 
-    position: fixed; 
-    left: 0; 
-    top: 0; 
-    z-index: 1000; 
+/* components/navigation/navigation.wxss */
+
+/* ===== 固定本体 ===== */
+.nav-fixed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  box-shadow: 0 2rpx 16rpx rgba(0, 0, 0, 0.06);
 }
-.header-fixed-wrap .flex-box{ 
-    width: 100%; 
-    height: 80rpx; 
-    display: flex; 
-    flex-direction: row; 
-    flex-wrap: wrap; 
-    justify-content: space-between; 
-    align-items: center; 
+
+/* 状态栏下方的标题行 */
+.nav-bar-body {
+  height: 88rpx;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24rpx;
 }
-.header-fixed-wrap .left, .header-fixed-wrap .right{ flex: 2; }
-.header-fixed-wrap .middle{ flex: 5; }
-.header-fixed-wrap .left .img_nav{ 
-    width: 40rpx; height: 40rpx; position: relative;
-    left: 20rpx;
+
+/* 左侧（返回区域） */
+.nav-left {
+  width: 80rpx;
+  height: 100%;
+  display: flex;
+  align-items: center;
 }
-.header-fixed-wrap .middle .title{ 
-    width: 80%; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0 auto; 
+
+.nav-back-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+/* 中间标题 */
+.nav-center {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 右侧（插槽 / 空白） */
+.nav-right {
+  width: 80rpx;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* ===== 占位元素 ===== */
+.nav-placeholder {
+  width: 100%;
+  flex-shrink: 0;
 }

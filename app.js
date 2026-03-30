@@ -110,24 +110,13 @@ App({
 				//获取当前页面的对象
 				view = pages[pages.length - 1],
 				data;
-			let phone = wx.getStorageSync('phone')
-			if (phone == '001' || phone == '002' || phone == '003') {
-				view.onShareAppMessage = function () {
-					return {
-						title: '宝妈小叮当管理版',
-						path: `pages/loginEntrance/loginEntrance?share=1`
-					};
-				}
-				return;
-			} else {
-				view.onShareAppMessage = function () {
-					return {
-						title: '宝妈小叮当管理版',
-						path: `pages/freshIndex/index`
-					};
-				}
-				return;
+			view.onShareAppMessage = function () {
+				return {
+					title: '宝妈小叮当管理版',
+					path: `pages/freshIndex/index`
+				};
 			}
+			return;
 		})
 	},
 	//小程序码参数解析

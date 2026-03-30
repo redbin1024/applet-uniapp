@@ -1,5 +1,5 @@
-const axios = require('../../../../utils/request.js').default;
-const api = require('../../../../config/api.js');
+const axios = require('../../utils/request.js').default;
+const api = require('../../config/api.js');
 Component({
 
   /**
@@ -265,7 +265,7 @@ Component({
 		  let id=e.currentTarget.dataset.id
 		  let roomNumber=e.currentTarget.dataset.number
 		  wx.navigateTo({
-			url: '/packageA/pages/customerMenu/save/index?customerId='+id+'&date='+this.data.date+'&roomNumber='+roomNumber,
+			url: '/pages/customerMenu/save/index?customerId='+id+'&date='+this.data.date+'&roomNumber='+roomNumber,
 		  })
 	  },
 	  roomDelete(e){//删除餐单

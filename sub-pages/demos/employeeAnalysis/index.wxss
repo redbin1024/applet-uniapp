@@ -1,300 +1,340 @@
-.main{
-	background: #EFF2F5;
+/* ===== 页面整体 ===== */
+.main {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  box-sizing: border-box;
 }
-.mains{
-	background: url(http://cdn.xiaodingdang1.com/2025/01/10/3f975bc0383448a9908c76c3caa2f2a7.png)
-    no-repeat;
-	background-size: 100% auto;
-	padding: 180rpx 24rpx 0 24rpx;
+
+.mains {
+  padding: 40rpx 28rpx 68rpx 28rpx;
 }
+
+/* 隐藏滚动条 */
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  color: transparent;
+}
+
+/* ===== 顶部 Tab ===== */
 .tab-bar-container {
   white-space: nowrap;
   width: 100%;
-	overflow-x: auto;
+  overflow-x: auto;
+  margin-bottom: 24rpx;
 }
- 
 .tab-bar {
   display: inline-flex;
-	white-space: nowrap;
-
+  white-space: nowrap;
+  padding: 0 10rpx;
 }
- 
 .tab-item {
   display: inline-block;
   padding: 10px;
 }
-.activeTabs{
-	color: #3F6FFF;
-	font-size: 36rpx;
-	font-weight: bold;
-	height: 50rpx;
-	line-height: 50rpx;
+.activeTabs {
+  color: #3b82f6;
+  font-size: 32rpx;
+  font-weight: bold;
+  height: 50rpx;
+  line-height: 50rpx;
 }
-.tabss{
-	color: #696D6E;
-	font-size: 32rpx;
-	height: 50rpx;
-	line-height: 50rpx;
+.tabss {
+  color: #64748b;
+  font-size: 30rpx;
+  height: 50rpx;
+  line-height: 50rpx;
 }
-.underline{
-	background: #3F6FFF;
-	height: 6rpx;
-	border-radius: 24rpx;
-	margin-top: 10rpx;
-}
-.headImg image{
-	width: 100%;
-	height: 180rpx;
+.underline {
+  background: #3b82f6;
+  height: 6rpx;
+  border-radius: 24rpx;
+  margin-top: 10rpx;
 }
 
-.threadData{
-	padding: 50rpx 38rpx;
-	background: #ffffff;
-	border-radius: 32rpx;
-	margin: 28rpx 0;
+/* ===== 头部图片 ===== */
+.headImg {
+  border-radius: 24rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+  margin-bottom: 30rpx;
 }
-.threadData_1{
- display: flex;
- justify-content: space-between;
- align-items: center;
+.headImg image {
+  width: 100%;
+  height: 180rpx;
+  display: block;
 }
-.threadData_2{
-	font-size: 35rpx;
-	color: #414D55;
-	font-weight: bold;
+
+/* ===== 通用数据卡片 ===== */
+.threadData {
+  padding: 40rpx 32rpx;
+  background: #ffffff;
+  border-radius: 24rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
 }
-.problemtitle1{
+.threadData_1 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.threadData_2 {
+  font-size: 32rpx;
+  color: #1e293b;
+  font-weight: bold;
+}
+
+/* ===== 筛选按钮与切换 ===== */
+.problemtitle1 {
   display: flex;
 }
-.problemtitle2{
+.problemtitle2 {
   width: 96rpx;
   height: 60rpx;
   border-radius: 12rpx;
-  background: #f3f3f3;
-  color: #333333;
-  font-size: 28rpx;
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 26rpx;
   text-align: center;
   line-height: 60rpx;
   margin-right: 15rpx;
+  transition: all 0.3s;
 }
-.timeTabActive{
+.timeTabActive {
   width: 96rpx;
   height: 60rpx;
   border-radius: 12rpx;
-  background: #3F6FFF;
+  background: #3b82f6;
   color: #ffffff;
-  font-size: 28rpx;
+  font-size: 26rpx;
   text-align: center;
   line-height: 60rpx;
   margin-right: 15rpx;
+  box-shadow: 0 4rpx 12rpx rgba(59, 130, 246, 0.3);
 }
-.dateSel{
-	width: 163rpx;
-	height: 60rpx;
-	line-height: 60rpx;
-	background: #F2F5F8;
-	padding: 0 10rpx;
-	border-radius: 12rpx;
+.dateSel {
+  width: 163rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  background: #f1f5f9;
+  color: #334155;
+  padding: 0 10rpx;
+  border-radius: 12rpx;
 }
-.threadTab{
-	display: flex;
+.threadTab {
+  display: flex;
 }
-.picker{
-	display: flex;
-	align-items: center;
+.picker {
+  display: flex;
+  align-items: center;
 }
-.pickerTitle{
-	width: 80%;
-	font-size: 25rpx;
-}
-
-.threadData1{
-	display: flex;
-	align-items: center;
-	width: 33%;
-	margin-bottom: 22rpx;
-}
-.threadData1_1{
-	display: flex;
-	align-items: center;
-}
-.threadData1_2{
-	color: #FF715B;
-	font-size: 36rpx;
-	font-weight: bold;
-}
-.threadData1_3{
-	font-size: 24rpx;
-	color:#696D6E;
-}
-.threadData1_4{
-	margin-left: 6rpx;
-}
-.threadData1_5{
-	width: 100%;
-	display: flex;
-	flex-wrap: wrap;
-	margin-top: 32rpx;
-}
-/*
-* 标签分类
-*/
-.tag{
-	display: flex;
-	width: 100%;
-	flex-wrap: wrap;
-	margin-top: 24rpx;
-}
-.tag1{
-	width: 32%;
-	padding: 16rpx 0;
-	background: #F4F8FF;
-	border-radius: 16rpx;
-	color: #3F6FFF;
-	font-size: 28rpx;
-	text-align: center;
-	margin-bottom: 20rpx;
-	margin-right: 1%;
-}
-.tag3{
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	padding: 16rpx 0;
-	width: 32%;
-	margin-bottom: 20rpx;
-}
-.tag2{
-	font-size: 28rpx;
-	color: #3F6FFF;
-}/* pages/echarts/echarts.wxss */
-.container{
-	padding: 0 0;
-	z-index: 9;
-}
-#mychart-dom-bars2{
-	width: 100%;
-	height: 200px;
-	z-index: 9;
-}
-#mychart-dom-bars3{
-	width: 100%;
-	height: 200px;
-	z-index: 9;
-}
-#mychart-dom-bars6{
-	width: 100%;
-	height: 200px;
-	z-index: 9;
-}
-#mychart-dom-bars4{
-	width: 100%;
-	height: 200px;
-	z-index: 9;
-}
-#mychart-dom-bars7{
-	width: 100%;
-	height: 200px;
-	z-index: 9;
-}
-.legend{
-	display: flex;
-	align-items: center;
-	justify-content: space-around;
-	margin-top: 45rpx;
-}
-.legend_1{
-	display: flex;
-	align-items: center;
-	font-size: 22rpx;
-}
-.statistics{
-	margin-top: 35rpx;
-}
-.tcstatistics{
-	display: flex;
-	justify-content: space-between;
-	color: #696D6E;
-	font-size: 28rpx;
-	margin-bottom: 20rpx;
-}
-.timeSel{
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	margin-top: 24rpx;
-}
-.dateSel1{
-	width: 200rpx;
-	height: 60rpx;
-	line-height: 60rpx;
-	background: #F2F5F8;
-	padding: 0 10rpx;
-	border-radius: 12rpx;
-}
-.sel{
-	width: 108rpx;
-	height: 60rpx;
-	text-align: center;
-	line-height: 60rpx;
-	border-radius: 12rpx;
-	background: #F2F5F8;
-	color: #5D5D5D;
-	font-size: 28rpx;
+.pickerTitle {
+  width: 80%;
+  font-size: 24rpx;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.functionTab{
-	display: flex;
-	justify-content: space-around;
-	align-items: center;
-	width: 256rpx;
-	height: 60rpx;
-	background: #F2F5F8;
-	border-radius: 10rpx;
-	margin-right: 20rpx;
+/* ===== 统计网格项 ===== */
+.threadData1 {
+  display: flex;
+  align-items: center;
+  width: 33%;
+  margin-bottom: 30rpx;
 }
-.functionTab_1{
-	width: 124rpx;
-	height: 52rpx;
-	background: #ffffff;
-	text-align: center;
-	line-height: 52rpx;
-	border-radius: 10rpx;
-	color: #5D5D5D;
-	font-size: 28rpx;
+.threadData1_1 {
+  display: flex;
+  align-items: center;
 }
-.functionTab_2{
-	width: 124rpx;
-	height: 52rpx;
-	text-align: center;
-	line-height: 52rpx;
-	color: #5D5D5D;
-	font-size: 28rpx;
+.threadData1_2 {
+  color: #1e293b;
+  font-size: 38rpx;
+  font-weight: bold;
 }
-/**table**/
+.threadData1_3 {
+  font-size: 24rpx;
+  color: #64748b;
+}
+.threadData1_4 {
+  margin-left: 10rpx;
+}
+.threadData1_5 {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 40rpx;
+}
+
+/* ===== 标签分类(如启用) ===== */
+.tag {
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  margin-top: 24rpx;
+}
+.tag1 {
+  width: 32%;
+  padding: 16rpx 0;
+  background: #eff6ff;
+  border-radius: 16rpx;
+  color: #3b82f6;
+  font-size: 26rpx;
+  text-align: center;
+  margin-bottom: 20rpx;
+  margin-right: 1%;
+}
+.tag3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16rpx 0;
+  width: 32%;
+  margin-bottom: 20rpx;
+}
+.tag2 {
+  font-size: 26rpx;
+  color: #3b82f6;
+}
+
+/* ===== ECharts 容器 ===== */
+.container {
+  padding: 0;
+  z-index: 9;
+}
+#mychart-dom-bars2,
+#mychart-dom-bars3,
+#mychart-dom-bars6,
+#mychart-dom-bars4,
+#mychart-dom-bars7 {
+  width: 100%;
+  height: 200px;
+  z-index: 9;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  margin-top: 40rpx;
+  flex-wrap: wrap;
+}
+.legend_1 {
+  display: flex;
+  align-items: center;
+  font-size: 22rpx;
+  color: #475569;
+  margin-bottom: 12rpx;
+}
+
+/* ===== 统计条 ===== */
+.statistics {
+  margin-top: 35rpx;
+}
+.tcstatistics {
+  display: flex;
+  justify-content: space-between;
+  color: #64748b;
+  font-size: 26rpx;
+  margin-bottom: 16rpx;
+}
+
+/* ===== 时间选择与查询 ===== */
+.timeSel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 30rpx;
+}
+.dateSel1 {
+  width: 200rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  background: #f1f5f9;
+  padding: 0 16rpx;
+  border-radius: 12rpx;
+  color: #334155;
+}
+.sel {
+  width: 108rpx;
+  height: 60rpx;
+  text-align: center;
+  line-height: 60rpx;
+  border-radius: 12rpx;
+  background: #3b82f6;
+  color: #ffffff;
+  font-size: 26rpx;
+  box-shadow: 0 4rpx 12rpx rgba(59, 130, 246, 0.3);
+}
+.zjx {
+  color: #94a3b8;
+}
+
+/* ===== 内部功能 Tab ===== */
+.functionTab {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  width: 256rpx;
+  height: 60rpx;
+  background: #f1f5f9;
+  border-radius: 12rpx;
+  margin-right: 20rpx;
+  padding: 4rpx;
+  box-sizing: border-box;
+}
+.functionTab_1 {
+  width: 124rpx;
+  height: 52rpx;
+  background: #ffffff;
+  text-align: center;
+  line-height: 52rpx;
+  border-radius: 10rpx;
+  color: #1e293b;
+  font-size: 26rpx;
+  font-weight: bold;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+.functionTab_2 {
+  width: 124rpx;
+  height: 52rpx;
+  text-align: center;
+  line-height: 52rpx;
+  color: #64748b;
+  font-size: 26rpx;
+}
+
+/* ===== 数据表格 ===== */
 .table {
   display: flex;
-	flex-direction: column;
-	border: 1px solid #DCDEDF; /* 添加行分隔线 */
-	border-bottom: none;
-	margin-top: 28rpx;
+  flex-direction: column;
+  border: 1px solid #e2e8f0;
+  border-radius: 16rpx;
+  overflow: hidden;
+  margin-top: 30rpx;
 }
- 
 .table-row {
   display: flex;
-  border-bottom: 1px solid #DCDEDF; /* 添加行分隔线 */
+  border-bottom: 1px solid #e2e8f0;
 }
- 
+.table-row:last-child {
+  border-bottom: none;
+}
 .table-cell {
-	width: 14%;
-  text-align: center; /* 文本居中 */
-	border-right: 1px solid #DCDEDF; /* 添加列分隔线 */
-	padding: 20rpx 0;
-		word-wrap: break-word; /* 或者使用 overflow-wrap: break-word; */
+  width: 14.28%;
+  text-align: center;
+  border-right: 1px solid #e2e8f0;
+  padding: 24rpx 8rpx;
+  font-size: 22rpx;
+  color: #334155;
+  word-wrap: break-word;
 }
 .table-cell:last-child {
-  border-right: none; /* 移除最后一个单元格的右边框 */
+  border-right: none;
 }
-#table-cell{
-	background: #F1F7FC;
+#table-cell {
+  background: #f8fafc;
+  color: #475569;
+  font-weight: bold;
 }

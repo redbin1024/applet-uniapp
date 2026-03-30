@@ -57,4 +57,14 @@
       <text>今日暂无预约</text>
     </view>
   </view>
+
+  <!-- Bottom Add Button -->
+  <view class="bottom-action-bar">
+    <van-button 
+      type="info" 
+      block 
+      custom-class="add-btn" 
+      bind:click="onAddAppointment"
+    >新增预约</van-button>
+  </view>
 </view>

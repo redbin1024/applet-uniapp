@@ -1,8 +1,7 @@
 {
   "usingComponents": {
-	"custom-menu": "/components/customMenu/customMenu",
-	"customerMenu": "/packageA/pages/customerMenu/index/index",
-	"TenantMenu": "/packageA/pages/TenantMenu/index"
+	"customerMenu": "/components/customerMenu/index",
+	"TenantMenu": "/components/TenantMenu/index"
   },
   "navigationStyle": "custom"
 }

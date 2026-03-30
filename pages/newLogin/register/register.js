@@ -7,15 +7,15 @@ Page({
    * 页面的初始数据
    */
   data: {
-    wzColor:"#ffffff",
-    from:{
-      merchantName:'',
-      contactName:'',
-      contactPhone:'',
-      address:'请选择企业地址',
-      password:''
+    wzColor: '#0f172a',
+    bgColor: '#f8fafc',
+    from: {
+      merchantName: '',
+      contactName: '',
+      contactPhone: '',
+      address: '请选择企业地址',
+      password: ''
     },
-
   },
 
   /**

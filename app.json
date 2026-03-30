@@ -55,7 +55,6 @@
     "pages/newRoom/updatesetMeal/updatesetMeal",
     "pages/newsRoom/index/index",
     "pages/newsRoom/entrance/entrance",
-    "pages/loginEntrance/loginEntrance",
     "pages/newsRoom/channel/channel",
     "pages/newsRoom/entranceIndex/entranceIndex",
     "pages/management/customer/customer",
@@ -87,9 +86,8 @@
     "pages/classifyTag/index",
     "pages/management/babyInvitation/index",
     "pages/management/newDataAnalysis/newDataAnalysis",
-    "packageA/pages/TenantMenu/index",
-    "packageA/pages/customerMenu/add/index",
-    "packageA/pages/customerMenu/save/index"
+    "pages/customerMenu/add/index",
+    "pages/customerMenu/save/index"
   ],
   "subPackages": [
     {

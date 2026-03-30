@@ -1,27 +1,40 @@
+/* ===== 页面整体 ===== */
 .main {
-	background: url(http://cdn.xiaodingdang1.com/2024/12/06/8d90dd93760145ce8aec0551a47ea590.png) no-repeat;
-		background-size: cover;
-		background-position: center; /* 可选，确保背景图片居中 */
-		background-repeat: no-repeat; /* 可选，确保背景图片不重复 */
-	padding: 190rpx 32rpx 68rpx 32rpx;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  padding: 40rpx 28rpx 68rpx 28rpx;
+  box-sizing: border-box;
 }
-.coment{
-	background: #ffffff;
-	padding:24rpx 24rpx;
-	border-radius: 20rpx;
-	box-shadow: 5px 5px 5px 0 rgba(236, 235, 235, 0.5);
+
+/* ===== 访问列表容器 ===== */
+.coment {
+  background: #ffffff;
+  padding: 10rpx 30rpx;
+  border-radius: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
 }
-.coment1{
-	display: flex;
-	color: #333333;
-	font-size: 24rpx;
-	width: 100%;
-	border-bottom: 1rpx solid #F2F7FF;
-	padding: 26rpx 0;
+
+/* ===== 每一条访问记录 ===== */
+.coment1 {
+  display: flex;
+  align-items: center;
+  font-size: 26rpx;
+  padding: 30rpx 0;
+  border-bottom: 2rpx dashed #f1f5f9;
 }
-.coment1_1{
-	width: 36%;
+
+.coment1:last-child {
+  border-bottom: none;
 }
-.coment1_2{
-	width: 64%;
+
+.coment1_1 {
+  width: 35%;
+  color: #94a3b8;
+}
+
+.coment1_2 {
+  width: 65%;
+  color: #334155;
+  font-weight: 500;
+  line-height: 1.4;
 }

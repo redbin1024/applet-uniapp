@@ -1,55 +1,61 @@
-.main{
-	background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #C6D8FA), color-stop(100%, #F3F3F4));
-  background: -webkit-linear-gradient(top, #C6D8FA 0%, #F3F3F4 100%);
-  background: -o-linear-gradient(top, #C6D8FA 0%, #F3F3F4 100%);
-	background: -ms-linear-gradient(top, #C6D8FA 0%, #F3F3F4 100%);
-	padding: 180rpx 24rpx 24rpx;
+.main {
+  background: -webkit-gradient(
+    linear,
+    left top,
+    left bottom,
+    color-stop(0%, #c6d8fa),
+    color-stop(100%, #f3f3f4)
+  );
+  background: -webkit-linear-gradient(top, #c6d8fa 0%, #f3f3f4 100%);
+  background: -o-linear-gradient(top, #c6d8fa 0%, #f3f3f4 100%);
+  background: -ms-linear-gradient(top, #c6d8fa 0%, #f3f3f4 100%);
+  padding: 40rpx 24rpx 24rpx;
 }
-.cause{
-background: #F9F9F9;
-padding: 20rpx 24rpx;
-border-radius: 20rpx;
-margin-bottom: 20rpx;
+.cause {
+  background: #f9f9f9;
+  padding: 20rpx 24rpx;
+  border-radius: 20rpx;
+  margin-bottom: 20rpx;
 }
-.cause1{
-	display: flex;
-	align-items: center;
-	justify-content: center;
+.cause1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.fgx{
-	width: 40rpx;
-	height: 12rpx;
-	background: #3F6FFF;
+.fgx {
+  width: 40rpx;
+  height: 12rpx;
+  background: #3f6fff;
 }
-.title{
-	color: #3F6FFF;
-	font-size: 34rpx;
-	font-weight: bold;
-	margin: 0 20rpx;
+.title {
+  color: #3f6fff;
+  font-size: 34rpx;
+  font-weight: bold;
+  margin: 0 20rpx;
 }
-.cause2{
-	text-align: center;
-	color: #333333;
-	font-size: 28rpx;
-	font-weight: bold;
-	margin-top: 40rpx;
+.cause2 {
+  text-align: center;
+  color: #333333;
+  font-size: 28rpx;
+  font-weight: bold;
+  margin-top: 40rpx;
 }
-.cause3{
-	text-align: center;
-	color: #333333;
-	font-size: 28rpx;
+.cause3 {
+  text-align: center;
+  color: #333333;
+  font-size: 28rpx;
 }
 
-.consult{
-	text-align: center;
-	margin: 28rpx 0 18rpx 0;
+.consult {
+  text-align: center;
+  margin: 28rpx 0 18rpx 0;
 }
-.consult1{
-	color: #000000;
-	font-size: 34rpx;
-	font-weight: bold;
-	text-align: center;
+.consult1 {
+  color: #000000;
+  font-size: 34rpx;
+  font-weight: bold;
+  text-align: center;
 }
-.no-height{
-	width: 100%; /* 或者你需要的宽度 */
+.no-height {
+  width: 100%; /* 或者你需要的宽度 */
 }

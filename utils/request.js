@@ -38,12 +38,12 @@ function request(url, data = {}, head, method = "GET") {
         // wx.hideLoading()
         if (res.statusCode == 200) {
 
-          if (res.data.code === 401) { 
+          if (res.data.code === 401) {
             // 登录校验失败
             wx.removeStorageSync('token')
             wx.redirectTo({
-             url: '/pages/newLogin/login/login',
-           })
+              url: '/pages/newLogin/login/login',
+            })
           } else if (res.data.code !== 0 && res.data.code !== 200) {
             resolve(res)
           } else {

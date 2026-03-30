@@ -2,14 +2,7 @@
 .page-container {
   min-height: 100vh;
   background: #f0f4ff;
-  padding-bottom: 60rpx;
-}
-
-/* ===== Navigation 组件占位 ===== */
-.nav-placeholder {
-  /* navigation 组件自带 fixed 定位，此处撑开页面顶部空间 */
-  /* 状态栏 + 导航栏约 = 44px + navBarHeight，这里用足够安全的值 */
-  height: 180rpx;
+  padding: 40rpx 28rpx 68rpx 28rpx;
 }
 
 /* ===== 企业信息卡 ===== */
@@ -17,7 +10,6 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin: 0 28rpx 8rpx;
   background: #ffffff;
   border-radius: 20rpx;
   padding: 24rpx 28rpx;
@@ -80,7 +72,7 @@
 
 /* ===== Section Title ===== */
 .section-title-row {
-  padding: 28rpx 32rpx 16rpx;
+  padding: 28rpx 0 16rpx;
   display: flex;
   align-items: center;
   gap: 12rpx;
@@ -103,7 +95,6 @@
 
 /* ===== Main Cards ===== */
 .main-cards {
-  padding: 0 28rpx;
   margin-bottom: 8rpx;
 }
 
@@ -210,7 +201,6 @@
 
 /* ===== List Section ===== */
 .list-section {
-  margin: 0 28rpx;
   background: #ffffff;
   border-radius: 20rpx;
   overflow: hidden;
@@ -249,12 +239,24 @@
   flex-shrink: 0;
 }
 
-.list-icon-green  { background: #d1fae5; }
-.list-icon-orange { background: #fef3c7; }
-.list-icon-pink   { background: #fce7f3; }
-.list-icon-cyan   { background: #cffafe; }
-.list-icon-blue   { background: #e0f2fe; }
-.list-icon-purple { background: #ede9fe; }
+.list-icon-green {
+  background: #d1fae5;
+}
+.list-icon-orange {
+  background: #fef3c7;
+}
+.list-icon-pink {
+  background: #fce7f3;
+}
+.list-icon-cyan {
+  background: #cffafe;
+}
+.list-icon-blue {
+  background: #e0f2fe;
+}
+.list-icon-purple {
+  background: #ede9fe;
+}
 
 .list-icon {
   width: 44rpx;

@@ -1,78 +1,68 @@
-<view class="next" style="background: {{bgColor}};height: {{navStatusBarHeight}}px;">
-  <view class="headImg" bindtap="nexts" >
-    <image src="http://cdn.xiaodingdang1.com/2024/05/28/6957b08ed5c14cb8b479c5fcc0f48c17png" mode="" style="width: 18rpx;height: 34rpx;" />
-  </view>
-  <view class="headImg" >
-  </view>
-  <view class="headTitle">
-    {{navTitle}}
-  </view>
-</view>
-<view class="main">
-<view class="longest">
-  <view class="autoFit">
-    <view class="autoFitTitle">
-      访问时间最长
-    </view>
-    <view class="autoFit1" bindtap="autoFitMore" data-title="访问时间最长" data-type="2">
-      <view class="autoFit1_1">
-        更多
+<!-- 顶部导航栏组件 -->
+<navigation title="{{navTitle}}" background="rgba(255,255,255,0.92)" color="#1e293b"></navigation>
+
+<view class="page-container">
+  <!-- 访问时间最长 -->
+  <view class="recent-section" wx:if="{{longestList.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">访问时间最长</text>
+      <view class="section-more" bindtap="autoFitMore" data-title="访问时间最长" data-type="2">
+        <text class="section-more-text">更多</text>
+        <image src="http://cdn.xiaodingdang1.com/2024/07/11/7b199e7614964ca8b9f2fc1170cfd70f.png" mode="" class="more-arrow"/>
       </view>
-      <image src="http://cdn.xiaodingdang1.com/2024/07/11/7b199e7614964ca8b9f2fc1170cfd70f.png" mode="" style="width: 10rpx;height: 18rpx;"/>
     </view>
-  </view>
-  <view class="list" wx:for="{{longestList}}" wx:key="index" wx:if="{{index<5}}">
-  <view class="list1" bindtap="next" data-userid="{{item.userId}}" data-item="{{item}}">
-    <image src="{{item.avatar?item.avatar:'http://cdn.xiaodingdang1.com/2024/11/08/6d8894bb65e1418880530c88baf5b001.png'}}" mode="" style="width: 110rpx;height: 110rpx;border-radius: 50rpx;"/>
-  <view class="list2">
-    <view class="name">
-      {{item.nickname?item.nickname:'微信用户'}}
-    </view>
-    <view class="list3">
-      <text class="sitem">{{item.ipLocation?item.ipLocation:'--'}}</text><text class="phone1">{{item.tel?item.tel:'--'}}</text>
-    </view>
-    <view class="list3_1">
-      <text class="sitem">访问时长:</text><text class="phone">{{item.viewTimeStr?item.viewTimeStr:'--'}}</text>
-    </view>
-  </view>
-  </view>
-  <view class="phoneCall" bindtap="phoneCall" data-tel="{{item.tel}}">
-    联系客户
-  </view>
-  </view>
-</view>
-<view class="longest">
-  <view class="autoFit">
-    <view class="autoFitTitle">
-      浏览次数最多
-    </view>
-    <view class="autoFit1" bindtap="autoFitMore" data-title="浏览次数最多" data-type="3">
-      <view class="autoFit1_1">
-        更多
+    <view class="user-list">
+      <view class="user-item" wx:for="{{longestList}}" wx:key="index" wx:if="{{index<5}}">
+        <view class="user-info" bindtap="next" data-userid="{{item.userId}}" data-item="{{item}}">
+          <image src="{{item.avatar?item.avatar:'http://cdn.xiaodingdang1.com/2024/11/08/6d8894bb65e1418880530c88baf5b001.png'}}" mode="aspectFill" class="user-avatar" />
+          <view class="user-detail">
+            <view class="user-name">{{item.nickname?item.nickname:'微信用户'}}</view>
+            <view class="user-meta">
+              <text class="user-location">{{item.ipLocation?item.ipLocation:'--'}}</text>
+              <text class="user-phone" wx:if="{{item.tel}}">{{item.tel}}</text>
+            </view>
+            <view class="user-time">
+              <text class="user-time-label">访问时长：</text>
+              <text class="user-time-value">{{item.viewTimeStr?item.viewTimeStr:'--'}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="contact-btn" bindtap="phoneCall" data-tel="{{item.tel}}">
+          <text>联系客户</text>
+        </view>
       </view>
-      <image src="http://cdn.xiaodingdang1.com/2024/07/11/7b199e7614964ca8b9f2fc1170cfd70f.png" mode="" style="width: 10rpx;height: 18rpx;"/>
     </view>
   </view>
-  <view class="list" wx:for="{{maxList}}" wx:key="index"  wx:if="{{index<5}}">
-  <view class="list1" bindtap="next" data-userid="{{item.userId}}" data-item="{{item}}">
-    <image src="{{item.avatar?item.avatar:'http://cdn.xiaodingdang1.com/2024/11/08/6d8894bb65e1418880530c88baf5b001.png'}}" mode="" style="width: 110rpx;height: 110rpx;border-radius: 50rpx;"/>
-  <view class="list2">
-    <view class="name">
-      {{item.nickname}}
+
+  <!-- 浏览次数最多 -->
+  <view class="recent-section" wx:if="{{maxList.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">浏览次数最多</text>
+      <view class="section-more" bindtap="autoFitMore" data-title="浏览次数最多" data-type="3">
+        <text class="section-more-text">更多</text>
+        <image src="http://cdn.xiaodingdang1.com/2024/07/11/7b199e7614964ca8b9f2fc1170cfd70f.png" mode="" class="more-arrow"/>
+      </view>
     </view>
-    <view class="list3">
-      <text class="sitem">{{item.ipLocation?item.ipLocation:'--'}}</text><text class="phone1">{{item.tel?item.tel:'--'}}</text>
+    <view class="user-list">
+      <view class="user-item" wx:for="{{maxList}}" wx:key="index" wx:if="{{index<5}}">
+        <view class="user-info" bindtap="next" data-userid="{{item.userId}}" data-item="{{item}}">
+          <image src="{{item.avatar?item.avatar:'http://cdn.xiaodingdang1.com/2024/11/08/6d8894bb65e1418880530c88baf5b001.png'}}" mode="aspectFill" class="user-avatar" />
+          <view class="user-detail">
+            <view class="user-name">{{item.nickname?item.nickname:'微信用户'}}</view>
+            <view class="user-meta">
+              <text class="user-location">{{item.ipLocation?item.ipLocation:'--'}}</text>
+              <text class="user-phone" wx:if="{{item.tel}}">{{item.tel}}</text>
+            </view>
+            <view class="user-time">
+              <text class="user-time-label">访问次数：</text>
+              <text class="user-time-value">{{item.viewNum?item.viewNum:'--'}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="contact-btn" bindtap="phoneCall" data-tel="{{item.tel}}">
+          <text>联系客户</text>
+        </view>
+      </view>
     </view>
-    <view class="list3_1">
-      <text class="sitem">访问次数:</text><text class="phone">{{item.viewNum?item.viewNum:'--'}}</text>
-    </view>
   </view>
-  </view>
-  <view class="phoneCall" bindtap="phoneCall" data-tel="{{item.tel}}">
-    联系客户
-  </view>
-  </view>
-</view>
-</view>
-<view class="blank"> 
 </view>

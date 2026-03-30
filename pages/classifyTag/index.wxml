@@ -1,4 +1,4 @@
-<navigation background="{{bgColor}}"  color="{{wzColor}}" title='{{title}}' isSowArrow="{{true}}"></navigation>
+<navigation background="rgba(255,255,255,0.92)" color="#1e293b" title="{{title}}" isSowArrow="{{true}}"></navigation>
 <view class="main">
 	<view class="mains">
 		<!--意向度数据-->
