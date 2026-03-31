@@ -142,5 +142,12 @@ Page({
     const m = String(date.getMonth() + 1).padStart(2, '0');
     const d = String(date.getDate()).padStart(2, '0');
     return `${y}-${m}-${d}`;
-  }
+  },
+
+  /** 新增预约：跳转到客户服务预约列表页 */
+  onAddAppointment() {
+    wx.navigateTo({
+      url: '/sub-pages/demos/partumcare/service/serviceReservation/index',
+    });
+  },
 });

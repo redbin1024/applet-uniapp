@@ -1,213 +1,226 @@
-
-// pages/newIndex/index.js
-const axios = require('../../utils/request.js').default;
+// pages/freshIndex/index.js
+const request = require('../../utils/request.js').default;
 const api = require('../../config/api.js');
 const app = getApp();
+
+/** 有权限访问主页面的角色列表 */
+const MAIN_PAGE_ROLES = ['SALES', 'BOSS', 'SALES_MANAGER', 'ADMIN', 'POSTPARTUM'];
+
+/**
+ * 根据角色代码计算权限类型
+ * 1 = 管理员/老板  2 = 销售  3 = 其他
+ */
+function resolveCodeType(roleCode) {
+  if (['ADMIN', 'APP_SUPER_ADMIN', 'BOSS'].includes(roleCode)) return 1;
+  if (['SALES', 'SALES_MANAGER'].includes(roleCode)) return 2;
+  return 3;
+}
+
 Page({
 
-  /**
-   * 页面的初始数据
-   */
+  /** 页面初始数据 */
   data: {
-    topList: '',
-    bgColor: '',
-    roleCode: '',
-    nurseList: [],
-    showBtn: false,
-    customerId: "",
-    tabIndex: 0,
-    name: '',
-    momName: "",
-    startDate: '',
-    endDate: '',
-    codeType: '',
-    showCustomMenu: false,
-    selectedCustomer: {},
-    scrollViewHeight: 0,
+    // 角色与权限
+    roleCode: '',        // 当前用户角色代码
+    codeType: 3,         // 权限类型：1管理员 2销售 3其他
+    showMainPage: false, // 是否显示主功能页（非护士/厨师角色）
+
+    // 企业信息
+    companyName: '',     // 公司名称
+    isRoomSystem: false, // 是否排房系统模式
+
+    // 导航栏尺寸（自定义导航栏适配）
     statusBarHeight: 0,
     navBarHeight: 44,
-    companyName: '',
-    isRoomSystem: false,
-    showMainPage: false
+
+    // 护理端数据
+    nurseList: [],       // 在院客户列表
+    nurseStats: null,    // 护理统计数据（宝妈/宝宝/异常/正常人数）
+    searchKeyword: '',   // 客户姓名搜索关键词
+
+    // 操作菜单状态
+    showCustomMenu: false,   // 是否展示客户操作菜单
+    selectedCustomer: {},    // 当前选中的客户信息
   },
 
-  /**
-   * 生命周期函数--监听页面加载
-   */
-  onLoad(options) {
+  // ─────────────────────────────────────────────
+  // 生命周期
+  // ─────────────────────────────────────────────
+
+  /** 页面加载：获取系统信息，计算自定义导航栏高度 */
+  onLoad() {
     const sysInfo = wx.getSystemInfoSync();
     let navBarHeight = 44;
     try {
-      const menuButtonInfo = wx.getMenuButtonBoundingClientRect();
-      navBarHeight = menuButtonInfo.height + (menuButtonInfo.top - sysInfo.statusBarHeight) * 2;
-    } catch (err) { }
-
+      const menuBtn = wx.getMenuButtonBoundingClientRect();
+      navBarHeight = menuBtn.height + (menuBtn.top - sysInfo.statusBarHeight) * 2;
+    } catch (err) {
+      console.warn('[freshIndex] 获取胶囊按钮信息失败:', err);
+    }
     this.setData({
       statusBarHeight: sysInfo.statusBarHeight,
-      navBarHeight: navBarHeight
+      navBarHeight,
     });
   },
 
-  onReady() {
-  },
-
-  /**
-   * 生命周期函数--监听页面显示
-   */
+  /** 页面显示：每次进入页面刷新用户状态和数据 */
   onShow() {
-    let roleCode = wx.getStorageSync('roleCode')
-    
-    // 权限校验：控制主要模块页面的展示
-    const validMainRoles = ['SALES', 'BOSS', 'SALES_MANAGER', 'ADMIN', 'POSTPARTUM'];
-    let showMainPage = validMainRoles.includes(roleCode);
+    this._initUserState();
+    this._fetchNurseData();
+    this._fetchWxTemplate();
+  },
 
-    let codeType = roleCode == 'ADMIN' || roleCode == 'APP_SUPER_ADMIN' || roleCode == 'BOSS' ? 1 : roleCode == 'SALES' || roleCode == 'SALES_MANAGER' ? 2 : 3
-    let companyName = wx.getStorageSync('companyName')
-    const _isRoomSystemRaw = wx.getStorageSync('isRoomSystem')
-    let isRoomSystem = _isRoomSystemRaw === true || _isRoomSystemRaw === 'true'
+  // ─────────────────────────────────────────────
+  // 初始化逻辑
+  // ─────────────────────────────────────────────
+
+  /** 初始化用户角色与页面权限状态 */
+  _initUserState() {
+    const roleCode = wx.getStorageSync('roleCode') || '';
+    const companyName = wx.getStorageSync('companyName') || '';
+    const isRoomSystemRaw = wx.getStorageSync('isRoomSystem');
+    const isRoomSystem = isRoomSystemRaw === true || isRoomSystemRaw === 'true';
 
     this.setData({
-      roleCode: roleCode,
-      codeType: codeType,
-      companyName: companyName,
-      isRoomSystem: isRoomSystem,
-      showMainPage: showMainPage
-    })
-
-    this.getNurseList()
-    this.getCareTopInfo()
-    this.getTemplateByType()
-  },
-
-  /**
-   * 生命周期函数--监听页面隐藏
-   */
-
-  getTemplateByType() {//微信消息推送模板配置相关接口
-    let left = this
-    let data = {
-      type: 'birthday'
-    }
-    axios.get(api.getTemplateByType, data).then(res => {
-      if (res.data.code == 200) {
-        wx.setStorageSync('tmplIds', res.data.data.templateId)
-      } else {
-
-      }
-    })
-  },
-  complaint() {
-    wx.navigateTo({
-      url: '/pages/complaint/complaintList/complaint?ifType=' + this.data.codeType,
-    })
-  },
-  login() {
-    wx.redirectTo({
-      url: '/pages/newLogin/login/login',
-    })
-  },
-
-  quit() {
-    //退出
-    wx.showModal({
-      title: '提示',
-      content: '确定要退出当前账号吗?',
-      success: function (res) {
-        if (res.confirm) {
-          // 用户点击确定后的逻辑处理
-          wx.removeStorageSync('phone')
-          wx.removeStorageSync('token')
-          wx.removeStorageSync('tenantId')
-          wx.removeStorageSync('userId')
-          wx.removeStorageSync('companyName')
-          wx.removeStorageSync('roleCode')
-          wx.removeStorageSync('refreshIf')
-          wx.redirectTo({
-            url: '/pages/newLogin/login/login',
-          })
-        } else if (res.cancel) {
-          // 用户点击取消后的逻辑处理
-        }
-      },
-      fail: function (err) {
-        console.error('弹窗失败', err);
-        // 弹窗失败的错误处理
-      }
+      roleCode,
+      codeType: resolveCodeType(roleCode),
+      companyName,
+      isRoomSystem,
+      showMainPage: MAIN_PAGE_ROLES.includes(roleCode),
     });
   },
 
-  getNurseList() {//查询宝妈护理列表
-    let left = this
-    let data = {
-      momName: left.data.momName
-    }
-    axios.get(api.getNurseList, data).then(res => {
-      if (res.data.code == 200) {
-        left.setData({
-          nurseList: res.data.data,
-        })
-      } else {
-        wx.showToast({
-          title: res.data.msg,
-          icon: 'none',
-          duration: 2000//持续的时间
-        })
-      }
-    })
-  },
-  bindInput(e) {
-    let value = e.detail.value
-    this.setData({
-      momName: value
-    })
-    this.getNurseList()
+  /** 拉取护理端所需数据（仅护理角色需要，但提前加载不影响其他角色） */
+  _fetchNurseData() {
+    this._getNurseList();
+    this._getNurseStats();
   },
 
-  addClick(e) {
-    let item = e.currentTarget.dataset.item
-    wx.navigateTo({
-      url: '/sub-pages/nurse-sub/nurse/baby/babyMessage/index?customerId=' + item.customerId + '&customerName=' + item.customerName,
-    })
-  },
-  next(e) {
-    let customerId = e.currentTarget.dataset.id
-    let name = e.currentTarget.dataset.name
-    let startDate = e.currentTarget.dataset.start
-    let endDate = e.currentTarget.dataset.end
-    this.setData({
-      customerId: customerId,
-      name: name,
-      endDate: endDate,
-      startDate: startDate,
-      showCustomMenu: true,
-      selectedCustomer: {
-        customerId: customerId,
-        customerName: name,
-        endDate: endDate
+  // ─────────────────────────────────────────────
+  // 护理端数据请求
+  // ─────────────────────────────────────────────
+
+  /** 查询在院客户护理列表 */
+  _getNurseList() {
+    const params = { momName: this.data.searchKeyword };
+    request.get(api.getNurseList, params).then(res => {
+      if (res.data.code === 200) {
+        this.setData({ nurseList: res.data.data || [] });
+      } else {
+        this._showToast(res.data.msg);
       }
-    })
+    }).catch(err => {
+      console.error('[freshIndex] 获取护理列表失败:', err);
+    });
   },
-  // 隐藏customMenu
-  hideCustomMenu() {
+
+  /** 获取护理端头部统计信息（宝妈/宝宝/异常/正常人数） */
+  _getNurseStats() {
+    request.get(api.getCareTopInfo).then(res => {
+      if (res.data.code === 200) {
+        this.setData({ nurseStats: res.data.data });
+      } else {
+        this._showToast(res.data.msg);
+      }
+    }).catch(err => {
+      console.error('[freshIndex] 获取护理统计失败:', err);
+    });
+  },
+
+  /** 获取微信消息推送模板并缓存 */
+  _fetchWxTemplate() {
+    request.get(api.getTemplateByType, { type: 'birthday' }).then(res => {
+      if (res.data.code === 200) {
+        wx.setStorageSync('tmplIds', res.data.data?.templateId || '');
+      }
+    }).catch(err => {
+      console.warn('[freshIndex] 获取消息模板失败:', err);
+    });
+  },
+
+  // ─────────────────────────────────────────────
+  // 护理端交互事件
+  // ─────────────────────────────────────────────
+
+  /** 搜索框输入事件：实时搜索客户 */
+  onSearchInput(e) {
+    this.setData({ searchKeyword: e.detail.value });
+    this._getNurseList();
+  },
+
+  /**
+   * 点击客户卡片：展示操作菜单
+   * @param {Object} e - 携带 data-id / data-name / data-start / data-end
+   */
+  onCardTap(e) {
+    const { id: customerId, name: customerName, start: startDate, end: endDate } = e.currentTarget.dataset;
+    this.setData({
+      showCustomMenu: true,
+      selectedCustomer: { customerId, customerName, startDate, endDate },
+    });
+  },
+
+  /** 关闭操作菜单 */
+  onCustomMenuClose() {
     this.setData({
       showCustomMenu: false,
-      selectedCustomer: {}
-    })
+      selectedCustomer: {},
+    });
   },
-  getCareTopInfo() {//护理端-获取头部统计信息
-    let left = this
-    axios.get(api.getCareTopInfo).then(res => {
-      if (res.data.code == 200) {
-        left.setData({
-          topList: res.data.data,
-        })
-      } else {
-        wx.showToast({
-          title: res.data.msg,
-          icon: 'none',
-          duration: 2000//持续的时间
-        })
-      }
-    })
+
+  /**
+   * 点击添加按钮：跳转到新增护理记录页
+   * 使用 catchtap 阻止事件冒泡，避免触发卡片的 onCardTap
+   */
+  onAddBtnTap(e) {
+    const item = e.currentTarget.dataset.item;
+    wx.navigateTo({
+      url: `/sub-pages/nurse-sub/nurse/baby/babyMessage/index?customerId=${item.customerId}&customerName=${item.customerName}`,
+    });
   },
-})
+
+  // ─────────────────────────────────────────────
+  // 主页面事件
+  // ─────────────────────────────────────────────
+
+  /** 跳转到投诉/提醒列表 */
+  onComplaintTap() {
+    wx.navigateTo({
+      url: `/pages/complaint/complaintList/complaint?ifType=${this.data.codeType}`,
+    });
+  },
+
+  /** 跳转到设置页 */
+  onInstallTap() {
+    wx.navigateTo({
+      url: '/pages/setting/setting',
+    });
+  },
+
+  /** 退出登录：弹窗确认后清除本地缓存并跳转登录页 */
+  onQuitTap() {
+    wx.showModal({
+      title: '提示',
+      content: '确定要退出当前账号吗？',
+      success: (res) => {
+        if (!res.confirm) return;
+        const keys = ['phone', 'token', 'tenantId', 'userId', 'companyName', 'roleCode', 'refreshIf'];
+        keys.forEach(key => wx.removeStorageSync(key));
+        wx.redirectTo({ url: '/pages/newLogin/login/login' });
+      },
+      fail: (err) => {
+        console.error('[freshIndex] 退出弹窗失败:', err);
+      },
+    });
+  },
+
+  // ─────────────────────────────────────────────
+  // 工具方法
+  // ─────────────────────────────────────────────
+
+  /** 展示轻提示 */
+  _showToast(msg) {
+    wx.showToast({ title: msg || '操作失败', icon: 'none', duration: 2000 });
+  },
+
+});

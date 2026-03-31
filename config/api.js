@@ -420,6 +420,12 @@ module.exports = {
   CKleaveMyList: baseUrl + "mp/postpartum-therapist-leave/my_list", //我的请假记录（支持时间范围筛选）
   CKleaveMyServiceList: baseUrl + "mp/postpartum-appointment/my_list", //我的预约列表
   CKstatistics: baseUrl + "mp/postpartum-customer/statistics", //查询客资统计数据
+
+  // 客户端服务预约
+  myavailableProjects: baseUrl + "mp/postpartum-appointment/my_available_projects", //我的可预约项目列表
+  CKcreate: baseUrl + "mp/postpartum-appointment/create", //创建预约
+  availableTherapists: baseUrl + "mp/postpartum-appointment/available_therapists", //查询指定日期可用产康师列表
+  CKsignpackageProjects: baseUrl + "mp/postpartum-appointment/sign_package_projects", //套餐内可预约项目列表
 };
 
 

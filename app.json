@@ -130,6 +130,8 @@
         "partumcare/salesSection/followUp/index",
         "partumcare/salesSection/remind/index",
         "partumcare/service/index",
+        "partumcare/service/serviceReservation/index",
+        "partumcare/service/serviceReservationAdd/index",
         "partumcare/serviceRecord/index",
         "partumcare/leaveAsk/index",
         "partumcare/leaveList/index",

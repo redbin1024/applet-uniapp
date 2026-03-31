@@ -396,8 +396,6 @@
   background: #f1f2f3;
   overflow-y: auto;
 }
-.mainsss {
-}
 .head {
   padding: 110rpx 0 30rpx 0;
   text-align: center;
@@ -631,4 +629,196 @@
   top: 0;
   width: 100%;
   z-index: 999;
+}
+
+/* ===================== 护理模式 & 厨师模式 通用样式 ===================== */
+
+.nurse-page,
+.chef-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  display: block;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+/* 覆盖护理/厨师页面内 header 的 sticky，避免遮挡卡片点击 */
+.nurse-page .header,
+.chef-page .header {
+  position: relative;
+  top: auto;
+  z-index: 1;
+}
+
+
+/* 搜索栏 */
+.nurse-search-bar {
+  padding: 20rpx 40rpx;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+}
+.nurse-search-inner {
+  display: flex;
+  align-items: center;
+  background: #f1f5f9;
+  border-radius: 100rpx;
+  padding: 18rpx 28rpx;
+  gap: 16rpx;
+}
+.nurse-search-icon {
+  width: 32rpx;
+  height: 32rpx;
+  flex-shrink: 0;
+  opacity: 0.5;
+}
+.nurse-search-placeholder {
+  color: #94a3b8;
+  font-size: 28rpx;
+}
+.nurse-search-inner input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #1e293b;
+}
+
+/* 统计卡片 */
+.nurse-stats-section {
+  padding: 24rpx 40rpx 16rpx;
+}
+.nurse-stats-card {
+  background: #ffffff;
+  border-radius: 28rpx;
+  padding: 32rpx 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  box-shadow: 0 8rpx 24rpx rgba(37, 99, 235, 0.08);
+}
+.nurse-stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  flex: 1;
+}
+.nurse-stat-icon {
+  width: 60rpx;
+  height: 60rpx;
+}
+.nurse-stat-num {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #1e293b;
+  line-height: 1;
+}
+.nurse-stat-warn {
+  color: #ef4444;
+}
+.nurse-stat-ok {
+  color: #10b981;
+}
+.nurse-stat-label {
+  font-size: 22rpx;
+  color: #94a3b8;
+}
+.nurse-stat-divider {
+  width: 2rpx;
+  height: 70rpx;
+  background: #e2e8f0;
+  flex-shrink: 0;
+}
+
+/* 客户列表 */
+.nurse-list-section {
+  padding: 8rpx 40rpx 40rpx;
+  flex: 1;
+}
+.nurse-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20rpx;
+  margin-top: 8rpx;
+}
+.nurse-card {
+  border-radius: 20rpx;
+  padding: 18rpx 18rpx 14rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+  box-shadow: 0 6rpx 16rpx rgba(0, 0, 0, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+.nurse-card::before {
+  content: '';
+  position: absolute;
+  top: -20rpx;
+  right: -20rpx;
+  width: 80rpx;
+  height: 80rpx;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+}
+.nurse-card-green {
+  background: linear-gradient(135deg, #10b981, #34d399);
+}
+.nurse-card-blue {
+  background: linear-gradient(135deg, #3b82f6, #60a5fa);
+}
+.nurse-card-room {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: rgba(255, 255, 255, 0.95);
+}
+.nurse-card-info {
+  flex: 1;
+}
+.nurse-card-name {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 6rpx;
+}
+.nurse-card-date {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.4;
+}
+.nurse-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6rpx;
+}
+.nurse-card-icons {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+.nurse-icon-img {
+  width: 48rpx;
+  height: 48rpx;
+}
+.nurse-add-btn {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.28);
+  border: 2rpx solid rgba(255, 255, 255, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.nurse-add-plus {
+  font-size: 34rpx;
+  font-weight: 300;
+  color: #ffffff;
+  line-height: 1;
+  margin-top: -2rpx;
+}
+
+/* 厨师模式内容偏移 */
+.chef-content-offset {
+  height: 160rpx;
 }

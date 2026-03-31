@@ -1,10 +1,10 @@
-<navigation
-  background="{{ bgColor }}"
-  color="{{ wzColor }}"
-  title="注册登录"
-  isSowArrow="{{ false }}"
-></navigation>
 <view class="main-container">
+  <navigation
+    background="{{ bgColor }}"
+    color="{{ wzColor }}"
+    title="注册登录"
+    isSowArrow="{{ false }}"
+  ></navigation>
   <view class="login-card">
     <view class="header-section">
       <image

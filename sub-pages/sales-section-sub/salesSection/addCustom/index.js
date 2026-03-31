@@ -262,17 +262,11 @@ Page({
       .post(api.createCustomerSale, param)
       .then((res) => {
         if (res.data.code == 200) {
-          wx.showToast({
-            title: "新增成功",
-            icon: "success",
-            duration: 2000,
-          });
-          // this.formReset()
-          // setTimeout(() => {
-          wx.navigateBack({
-            delta: 1,
-          });
-          // }, 500);
+          wx.showToast({ title: "录入成功", icon: "success", duration: 1500 });
+          // 通知父页面（salesSection/index）刷新列表，等价于 Vue 的 $emit
+          const eventChannel = this.getOpenerEventChannel();
+          eventChannel.emit('refresh');
+          wx.navigateBack({ delta: 1 });
         } else {
           wx.showToast({
             title: `${res.data.msg}`,

@@ -127,7 +127,7 @@
 				</view>
 				<view class="list_2">
 					<radio-group bindchange="checkboxChange" class="checkboxGroup">
-						<label class="weui-cell weui-check__label" wx:for="{{items}}" wx:key="{{item.value}}">
+						<label class="weui-cell weui-check__label" wx:for="{{items}}" wx:key="value">
 							<view class="weui-cell__hd">
 								<radio  value="{{item.value}}" checked="{{item.checked}}"/>
 							</view>
@@ -145,7 +145,7 @@
 				</view>
 				<view class="list_2">
 					<radio-group bindchange="checkboxChange1" class="checkboxGroup1">
-						<label class="weui-cell weui-check__label" style="margin-bottom: 20rpx;" wx:for="{{items1}}" wx:key="{{item.value}}">
+						<label class="weui-cell weui-check__label" style="margin-bottom: 20rpx;" wx:for="{{items1}}" wx:key="value">
 							<view class="weui-cell__hd">
 								<radio  value="{{item.value}}" checked="{{item.checked}}"/>
 							</view>

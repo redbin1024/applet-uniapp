@@ -1,0 +1,63 @@
+<!-- 我的产康订单列表（服务预约入口）-->
+<view class="page">
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{ !serviceList.length && !loading }}">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">暂无产康订单</text>
+    <text class="empty-sub">请联系工作人员完成签约后再预约</text>
+  </view>
+
+  <!-- 订单列表 -->
+  <view class="service-list">
+    <view class="order-card" wx:for="{{ serviceList }}" wx:key="id">
+      <!-- 订单头部：订单号 + 状态 -->
+      <view class="card-header">
+        <view class="order-no-row">
+          <text class="order-label">订单号</text>
+          <text class="order-no">{{ item.orderNo }}</text>
+        </view>
+      </view>
+
+      <!-- 客户信息行 -->
+      <view class="info-row">
+        <text class="info-icon">👤</text>
+        <text class="info-text">{{ item.customerName }}</text>
+        <text class="info-tel">{{ item.customerTel }}</text>
+      </view>
+
+      <!-- 金额行 -->
+      <view class="amount-row">
+        <view class="amount-block">
+          <text class="amount-label">订单总额</text>
+          <text class="amount-value">¥{{ item.totalAmount }}</text>
+        </view>
+        <view class="amount-divider"></view>
+        <view class="amount-block">
+          <text class="amount-label">实付金额</text>
+          <text class="amount-value amount-actual"
+            >¥{{ item.actualAmount }}</text
+          >
+        </view>
+        <view class="amount-divider"></view>
+        <view class="amount-block">
+          <text class="amount-label">优惠</text>
+          <text class="amount-value amount-discount"
+            >¥{{ item.discountAmount }}</text
+          >
+        </view>
+      </view>
+
+      <!-- 时间行 -->
+      <view class="time-row">
+        <text class="time-text">下单时间：{{ item.createTime }}</text>
+      </view>
+
+      <!-- 预约按钮 -->
+      <view class="card-footer">
+        <view class="reserve-btn" catchtap="onReserve" data-item="{{ item }}"
+          >立即预约</view
+        >
+      </view>
+    </view>
+  </view>
+</view>

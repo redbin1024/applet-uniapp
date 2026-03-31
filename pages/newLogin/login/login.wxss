@@ -6,12 +6,13 @@ page {
 }
 
 .main-container {
-  min-height: 100vh;
+  height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 200rpx 40rpx 40rpx;
+  justify-content: center;
   box-sizing: border-box;
+  padding: 0 40rpx;
 }
 
 .login-card {
@@ -21,7 +22,6 @@ page {
   border-radius: 40rpx;
   padding: 60rpx 40rpx;
   box-shadow: 0 20rpx 40rpx rgba(37, 99, 235, 0.15);
-  margin-top: 40rpx;
   box-sizing: border-box;
 }
 

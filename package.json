@@ -11,6 +11,7 @@
   "description": "",
   "dependencies": {
     "@vant/weapp": "^1.11.7",
+    "dayjs": "^1.11.20",
     "miniprogram-sm-crypto": "^0.3.13",
     "wux-weapp": "^3.11.3"
   }

@@ -60,7 +60,7 @@
    Main Content Area
 =============================== */
 .main-content {
-  padding: 160rpx 0;
+  padding: 20rpx 0 40rpx;
 }
 
 /* ===============================

@@ -156,14 +156,11 @@ Page({
 
   /**
    * 生命周期函数--监听页面显示
+   * 仅刷新统计数据；列表刷新通过 EventChannel 精准触发
    */
   onShow() {
-    // this.setData({
-    //   pageNum:1
-    // })
-    // this.getList()
-    this.getmyStats()
-    this.getnewLeadStats()
+    this.getmyStats();
+    this.getnewLeadStats();
   },
 
   /**
@@ -555,15 +552,22 @@ Page({
   },
   highSeas() {
     if (this.data.isSalesRole || this.data.isRoomSystem) {
-      // 客资录入
+      // 客资录入：通过 EventChannel 监听录入成功事件，精准刷新列表
       wx.navigateTo({
         url: '/sub-pages/sales-section-sub/salesSection/addCustom/index',
-      })
+        events: {
+          // 录入成功后子页面会 emit 此事件
+          refresh: () => {
+            this.setData({ pageNum: 1 });
+            this.getList();
+          }
+        },
+      });
     } else {
       // 客户公海
       wx.navigateTo({
         url: '/pages/clientList/list/list',
-      })
+      });
     }
   },
   highSeas1() {
