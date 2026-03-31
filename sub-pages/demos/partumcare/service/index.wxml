@@ -46,6 +46,10 @@
           <text class="label">预约时间：</text>
           <text class="value">{{item.appointmentDate}}</text>
         </view>
+        <view class="info-row">
+          <text class="label">产康师：</text>
+          <text class="value">{{item.therapistName || '暂未分配'}}</text>
+        </view>
       </view>
       <view class="card-footer" wx:if="{{item.status === 'PENDING'||item.status === 'IN_SERVICE'}}">
         <van-button type="info" size="small" custom-class="action-btn" bind:click="onFinishService" data-id="{{item.id}}">服务完成</van-button>

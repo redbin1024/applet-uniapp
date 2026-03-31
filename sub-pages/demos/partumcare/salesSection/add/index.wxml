@@ -1,84 +1,58 @@
 <view class="main">
-	<view class="coment">
-		<view>
-			<text class="required">*</text><text class="title">客户姓名</text>
-		</view>
-		<view class="inp">
-			<input type="text" placeholder="请输入客户姓名" value="{{name}}" bindinput="bindNameInput"/>
-		</view>
-	</view>
-	<view class="coment">
-		<view>
-			<text class="required">*</text><text class="title">联系方式</text>
-		</view>
-		<view class="inps">
-			<view class="inps1">
-				<input type="text" placeholder="请输入手机号" value="{{tel}}" bindinput="bindMobileInput"/>
-			</view>
-			<view class="inps1_1">或</view>
-			<view class="inps1">
-				<input type="text" placeholder="请输入微信号" value="{{wechat}}" bindinput="bindWechatInput"/>
-			</view>
-		</view>
-	</view>
-	<!-- <view class="coment">
-		<view>
-			<text class="title">客户微信</text>
-		</view>
-		<view class="inp">
-			<input type="text" placeholder="请输入客户微信" value="{{wechat2}}" bindinput="bindWechat2Input"/>
-		</view>
-	</view> -->
-	<view class="coment">
-		<view>
-			<text class="required">*</text><text class="title">线索来源</text>
-		</view>
-		<picker bindchange="bindSourceChange" value="{{sourceIndex}}" range="{{sourceList}}" range-key="name">
-			<view class="inp">
-				<view wx:if="{{!sourceName}}">请选择线索来源</view>
-				<view wx:else>{{sourceName}}</view>
-				<image src="http://cdn.xiaodingdang1.com/2025/08/21/c4d579efe15948fbb2bc4bd5a9aa4c6f.png" mode="" style="width: 22rpx;height: 22rpx;"/>
-			</view>
-		</picker>
-	</view>
-	<!-- <view class="coment">
-		<view>
-			<text class="title">写跟进</text>
-		</view>
-		<view class="textarea">
-			<textarea value="{{followUp}}" bindinput="bindFollowUpInput" placeholder="请填写跟进内容"/>
-		</view>
-	</view> -->
-	<view class="coment">
-		<view>
-			<text class="required">*</text><text class="title">宝妈生日</text>
-		</view>
-		<picker mode="date" bindchange="bindBirthdayChange" value="{{birthday}}">
-			<view class="inp">
-				<view wx:if="{{!birthday}}">请选择宝妈生日</view>
-				<view wx:else>{{birthday}}</view>
-				<image src="http://cdn.xiaodingdang1.com/2025/08/21/c4d579efe15948fbb2bc4bd5a9aa4c6f.png" mode="" style="width: 22rpx;height: 22rpx;"/>
-			</view>
-		</picker>
-	</view>
-	<view class="coment">
-		<view>
-			<text class="required">*</text><text class="title">地址</text>
-		</view>
-		<view class="inp">
-			<input type="text" placeholder="请输入地址" value="{{address}}" bindinput="bindAddressInput"/>
-		</view>
-	</view>
-	<view class="coment">
-		<view>
-			<text class="title">备注</text>
-		</view>
-		<view class="textarea">
-			<textarea value="{{notes}}" bindinput="bindRemarkInput" placeholder="请输入备注内容"/>
-		</view>
-	</view>
+
+  <!-- ===== 客户信息 ===== -->
+  <view class="section-title">客户信息</view>
+  <view class="form-card">
+    <view class="form-row">
+      <view class="form-label"><text class="required">*</text>客户姓名</view>
+      <input class="form-input" type="text" placeholder="请输入" value="{{name}}" bindinput="bindNameInput" placeholder-style="color:#c0c4cc;" />
+    </view>
+    <view class="form-divider"></view>
+    <view class="form-row form-row-col">
+      <view class="form-label"><text class="required">*</text>联系方式</view>
+      <view class="form-contact-row">
+        <input class="form-input contact-input" type="text" placeholder="手机号" value="{{tel}}" bindinput="bindMobileInput" placeholder-style="color:#c0c4cc;" />
+        <text class="contact-or">或</text>
+        <input class="form-input contact-input" type="text" placeholder="微信号" value="{{wechat}}" bindinput="bindWechatInput" placeholder-style="color:#c0c4cc;" />
+      </view>
+    </view>
+    <view class="form-divider"></view>
+    <picker bindchange="bindSourceChange" value="{{sourceIndex}}" range="{{sourceList}}" range-key="name">
+      <view class="form-row form-picker-row">
+        <view class="form-label"><text class="required">*</text>线索来源</view>
+        <view class="form-picker-val">
+          <text class="{{sourceName ? 'form-val' : 'form-placeholder'}}">{{sourceName || '请选择'}}</text>
+          <van-icon name="arrow" color="#c0c4cc" size="28rpx" />
+        </view>
+      </view>
+    </picker>
+    <view class="form-divider"></view>
+    <picker mode="date" bindchange="bindBirthdayChange" value="{{birthday}}">
+      <view class="form-row form-picker-row">
+        <view class="form-label"><text class="required">*</text>宝妈生日</view>
+        <view class="form-picker-val">
+          <text class="{{birthday ? 'form-val' : 'form-placeholder'}}">{{birthday || '请选择'}}</text>
+          <van-icon name="arrow" color="#c0c4cc" size="28rpx" />
+        </view>
+      </view>
+    </picker>
+    <view class="form-divider"></view>
+    <view class="form-row">
+      <view class="form-label"><text class="required">*</text>地址</view>
+      <input class="form-input form-input-right" type="text" placeholder="请输入地址" value="{{address}}" bindinput="bindAddressInput" placeholder-style="color:#c0c4cc;" />
+    </view>
+  </view>
+
+  <!-- ===== 备注 ===== -->
+  <view class="section-title">备注</view>
+  <view class="form-card">
+    <textarea class="form-textarea" value="{{notes}}" bindinput="bindRemarkInput" placeholder="请输入备注内容（选填）" placeholder-style="color:#c0c4cc;" auto-height />
+  </view>
+
+  <view class="black"></view>
 </view>
-<view class="black"></view>
+
+<!-- ===== 底部确定按钮 ===== -->
 <view class="btn">
-	<view class="btn1" bindtap="submit">确定</view>
+  <view class="btn1" bindtap="submit">确定</view>
 </view>

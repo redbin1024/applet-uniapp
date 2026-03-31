@@ -40,34 +40,26 @@ function getMonthDay(year, month) {
 }
 
 function getNewDateArry() {
-  // 当前时间的处理
   var newDate = new Date();
   var year = withData(newDate.getFullYear()),
       mont = withData(newDate.getMonth() + 1),
-      date = withData(newDate.getDate()),
-      hour = withData(newDate.getHours()),
-      minu = withData(newDate.getMinutes()),
-      seco = withData(newDate.getSeconds());
-  return [year, mont, date, hour, minu, seco];
+      date = withData(newDate.getDate());
+  return [year, mont, date];
 }
 
 function dateTimePicker(startYear, endYear, date) {
-  // 返回默认显示的数组和联动数组的声明
-  var dateTime = [], dateTimeArray = [[], [], [], [], [], []];
+  var dateTime = [], dateTimeArray = [[], [], []];
   var start = startYear || 1978;
   var end = endYear || 2100;
-  
-  // 默认开始显示数据
-  var defaultDate = date ? [...date.split(' ')[0].split('-'), ...date.split(' ')[1].split(':')] : getNewDateArry();
-  
-  // 处理联动列表数据
-  /*年月日 时分秒*/
+
+  // 取日期部分 yyyy-MM-dd
+  var dateOnly = date ? date.split(' ')[0] : null;
+  var defaultDate = dateOnly ? dateOnly.split('-') : getNewDateArry();
+
+  // 年 月 日
   dateTimeArray[0] = getLoopArray(start, end);
   dateTimeArray[1] = getLoopArray(1, 12);
   dateTimeArray[2] = getMonthDay(defaultDate[0], defaultDate[1]);
-  dateTimeArray[3] = getLoopArray(0, 23);
-  dateTimeArray[4] = getLoopArray(0, 59);
-  dateTimeArray[5] = getLoopArray(0, 59);
 
   dateTimeArray.forEach((current, index) => {
     dateTime.push(current.indexOf(defaultDate[index]));
@@ -76,7 +68,7 @@ function dateTimePicker(startYear, endYear, date) {
   return {
     dateTimeArray: dateTimeArray,
     dateTime: dateTime
-  }
+  };
 }
 
 module.exports = {

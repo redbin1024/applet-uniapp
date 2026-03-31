@@ -84,7 +84,7 @@ page {
 
 .day.today {
   color: #fff;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .day.today::before {
@@ -94,19 +94,27 @@ page {
   height: 60rpx;
   background-color: #3F6FFF;
   border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   z-index: -1;
 }
 
 .day.selected:not(.today) {
-  background-color: #F0F4FF;
   color: #3F6FFF;
-  border-radius: 50%;
+}
+
+.day.selected:not(.today)::before {
+  content: '';
+  position: absolute;
   width: 60rpx;
   height: 60rpx;
-  margin: 0 auto 8rpx;
+  background-color: #F0F4FF;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: -1;
 }
 
 /* Service List Styles */
@@ -134,7 +142,8 @@ page {
 
 .card-body {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+  gap: 16rpx;
   margin-bottom: 32rpx;
 }
 

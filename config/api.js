@@ -414,6 +414,7 @@ module.exports = {
   completeService: baseUrl + "mp/postpartum-appointment/therapist/complete_service", //完成服务(签退)
   CKtodaylist: baseUrl + "mp/postpartum-appointment/therapist/today_list", //产康师查看预约列表
   CKmyservicelist: baseUrl + "mp/postpartum-appointment/therapist/my_service_list", //产康师服务记录
+  CKsaveSignature: baseUrl + "mp/postpartum-appointment/sign", //客户签名
   CKleaveCreate: baseUrl + "mp/postpartum-therapist-leave/create", //登记请假
   CKleavePage: baseUrl + "mp/postpartum-therapist-leave/page", //分页查询请假列表
   CKservicePage: baseUrl + "mp/postpartum-appointment/page", //分页查询服务记录列表(管理员)
