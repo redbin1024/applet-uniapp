@@ -1,113 +1,111 @@
 <view class="main">
-	<view class="page">
-				<!-- 内容区域 -->
-   <view class="content_wrapper">
-		<view class="screen">
-			<van-search 
-  value="{{ keyword }}" 
-  placeholder="请输入客户姓名或手机号" 
-  bind:search="onSearch" 
-  bind:change="onChange"
-  bind:blur="onBlur"
-/>
-<view class="date-filter-section">
-  <view class="filter-tabs">
-    <view class="filter-tab {{dateFilterType == 'all' ? 'active-tab' : ''}}" bindtap="onDateFilterChange" data-type="all">全部</view>
-    <view class="filter-tab {{dateFilterType == 'today' ? 'active-tab' : ''}}" bindtap="onDateFilterChange" data-type="today">今日</view>
-    <view class="filter-tab {{dateFilterType == 'week' ? 'active-tab' : ''}}" bindtap="onDateFilterChange" data-type="week">本周</view>
-    <view class="filter-tab {{dateFilterType == 'month' ? 'active-tab' : ''}}" bindtap="onDateFilterChange" data-type="month">本月</view>
-  </view>
-  <view class="date-pickers">
-    <view class="picker-row">
-      <text class="picker-label">开始时间</text>
-      <picker mode="multiSelector" value="{{dateTime}}" bindchange="changeDateTime" bindcolumnchange="changeDateTimeColumn" range="{{dateTimeArray}}" class="picker-wrapper">
-        <view class="picker-content">
-          <text class="picker-text">{{startDate ? startDate : '请选择'}}</text>
-          <van-icon name="calendar-o" class="picker-icon" size="32rpx" color="#999" />
-        </view>
-      </picker>
-    </view>
-    <view class="picker-row">
-      <text class="picker-label">结束时间</text>
-      <picker mode="multiSelector" value="{{dateTimeEnd}}" bindchange="changeDateTimeEnd" bindcolumnchange="changeDateTimeColumnEnd" range="{{dateTimeArrayEnd}}" class="picker-wrapper">
-        <view class="picker-content">
-          <text class="picker-text">{{endDate ? endDate : '请选择'}}</text>
-          <van-icon name="calendar-o" class="picker-icon" size="32rpx" color="#999" />
-        </view>
-      </picker>
-    </view>
-  </view>
-</view>
-		</view>
-		 <view>
-		 </view>
-   <view class="list" wx:for="{{myPageList}}" wx:key="index">
-		 <view bindtap="next" data-id="{{item.archiveId}}">
-		 <view class="list1">
-			 <view class="listName">
-				{{item.customerName?item.customerName:'--'}}
-			 </view>
-			 <view class="listPhone">
-				{{item.customerTel?item.customerTel:'--'}}
-			 </view>
-		 </view>
-			<view  id="list2">
-				<view class="list2_2">实收</view>
-				<view class="list2_3" style="color: #FF0000;font-weight: bold;">￥{{item.actualAmount?item.actualAmount:'--'}}</view>
-			</view>
-		 <view id="list2">
-			 <view class="list2_2">签约时间</view>
-			 <view class="list2_3">{{item.createTime?item.createTime:'--'}}</view>
-		 </view>
-		 <view class="fgx"></view>
-		 <view class="presenter">
-			 <view class="presenter1" catchtap="purchase" data-id="{{item.id}}">修改</view>
-			 <view class="presenter1" catchtap="log" data-id="{{item.id}}">查看</view>
-		 </view>
-	</view>
+  <view class="content_wrapper">
 
-	 </view>
-
-    <!-- Empty State -->
-    <view class="empty-state" wx:if="{{!myPageList || myPageList.length === 0}}">
-      <text>暂无数据</text>
+    <!-- ===== 搜索框 ===== -->
+    <view class="search-wrap">
+      <van-search
+        value="{{ keyword }}"
+        placeholder="搜索客户姓名或手机号"
+        shape="round"
+        background="transparent"
+        bind:search="onSearch"
+        bind:change="onChange"
+        bind:blur="onBlur"
+      />
     </view>
-		</view>
-	</view>
+
+    <!-- ===== 日期筛选卡片 ===== -->
+    <view class="date-filter-section">
+      <!-- 快捷时间 -->
+      <view class="filter-tabs">
+        <view class="filter-tab {{ dateFilterType == 'all' ? 'active-tab' : '' }}" bindtap="onDateFilterChange" data-type="all">全部</view>
+        <view class="filter-tab {{ dateFilterType == 'today' ? 'active-tab' : '' }}" bindtap="onDateFilterChange" data-type="today">今日</view>
+        <view class="filter-tab {{ dateFilterType == 'week' ? 'active-tab' : '' }}" bindtap="onDateFilterChange" data-type="week">本周</view>
+        <view class="filter-tab {{ dateFilterType == 'month' ? 'active-tab' : '' }}" bindtap="onDateFilterChange" data-type="month">本月</view>
+      </view>
+      <!-- 时间区间 -->
+      <view class="date-pickers">
+        <picker mode="multiSelector" value="{{dateTime}}" bindchange="changeDateTime" bindcolumnchange="changeDateTimeColumn" range="{{dateTimeArray}}">
+          <view class="picker-row">
+            <text class="picker-label">开始时间</text>
+            <view class="picker-content">
+              <text class="picker-text">{{ startDateLabel || '请选择' }}</text>
+              <van-icon name="arrow-down" size="24rpx" color="#c0c4cc" />
+            </view>
+          </view>
+        </picker>
+        <picker mode="multiSelector" value="{{dateTimeEnd}}" bindchange="changeDateTimeEnd" bindcolumnchange="changeDateTimeColumnEnd" range="{{dateTimeArrayEnd}}">
+          <view class="picker-row">
+            <text class="picker-label">结束时间</text>
+            <view class="picker-content">
+              <text class="picker-text">{{ endDateLabel || '请选择' }}</text>
+              <van-icon name="arrow-down" size="24rpx" color="#c0c4cc" />
+            </view>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+  </view>
+
+  <!-- ===== 订单卡片列表 ===== -->
+  <view class="list" wx:for="{{ myPageList }}" wx:key="index" bindtap="next" data-id="{{ item.archiveId }}">
+    <!-- 客户姓名 + 电话 -->
+    <view class="list1">
+      <text class="listName">{{ item.customerName || '--' }}</text>
+      <text class="listPhone">{{ item.customerTel || '--' }}</text>
+    </view>
+    <!-- 实收金额 -->
+    <view id="list2">
+      <text class="list2_2">实收金额</text>
+      <text class="list2_3 amount">￥{{ item.actualAmount || '--' }}</text>
+    </view>
+    <!-- 签约时间 -->
+    <view id="list2">
+      <text class="list2_2">签约时间</text>
+      <text class="list2_3">{{ item.createTime || '--' }}</text>
+    </view>
+    <!-- 分割线 -->
+    <view class="fgx"></view>
+    <!-- 操作按钮 -->
+    <view class="presenter">
+      <view class="presenter1" catchtap="purchase" data-id="{{ item.id }}">修改</view>
+      <view class="presenter1" catchtap="log" data-id="{{ item.id }}">查看</view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{ !myPageList || myPageList.length === 0 }}">
+    <text>暂无订单数据</text>
+  </view>
+
+  <view class="black"></view>
 </view>
-<view class="black"></view>
+
+<!-- ===== 底部按钮 ===== -->
 <view class="btn">
-	<view class="btn1" bindtap="goOrderEntry">录入订单</view>
-</view>
-<!-- 中间弹窗 -->
-<view class="popup-box" wx:if="{{showIndex=='0'}}" bindtap="closePopup1"></view> 
-<view class="info-center"
-wx:if="{{showIndex=='0'}}">
-  <view class="row-info1">
-		<view class="floorTitle">
-			分配客户
-		</view>
-		<view >
-		<view class="floors_1">
-			<view class="floors_2">
-				员工姓名
-			</view>
-		 <view class="floor" >
-			<picker bindchange="bindPickerChanges" mode="selector" mode:value="{{indexSel4}}" range="{{followerList}}" range-key="name">
-				<view class="pickers">
-					<view class="picker">
-						{{staffName?staffName:'请选择时间'}}
-					</view>
-					<image src="http://cdn.xiaodingdang1.com/2024/10/09/ce85f4a71f134db089186576c7946706.png" mode="" style="width: 18rpx;height: 12rpx;margin-left: 10rpx;"/>
-				</view>
-			</picker>
-		 </view>
-	</view>
-		</view>
-    <view class="row-btn">
-      <view class="left-btn" bindtap="closePopup1">取消</view>
-      <view class="right-btn" bindtap="allocationConfirm">确定</view>
-    </view>
-  </view>
+  <view class="btn1" bindtap="goOrderEntry">录入订单</view>
 </view>
 
+<!-- ===== 中间弹窗（分配客户）===== -->
+<view class="popup-box" wx:if="{{ showIndex == '0' }}" bindtap="closePopup1"></view>
+<view class="info-center" wx:if="{{ showIndex == '0' }}">
+  <view class="row-info1">
+    <view class="floorTitle">分配客户</view>
+    <view class="floors_1">
+      <view class="floors_2">员工姓名</view>
+      <view class="floor">
+        <picker bindchange="bindPickerChanges" mode="selector" range="{{ followerList }}" range-key="name">
+          <view class="pickers">
+            <text>{{ staffName || '请选择员工' }}</text>
+            <van-icon name="arrow-down" size="24rpx" color="#999" />
+          </view>
+        </picker>
+      </view>
+    </view>
+  </view>
+  <view class="row-btn">
+    <view class="left-btn" bindtap="closePopup1">取消</view>
+    <view class="right-btn" bindtap="allocationConfirm">确定</view>
+  </view>
+</view>

@@ -72,21 +72,23 @@ Page({
     selName:'',
     dateFilterType: 'all', // all, today, week, month
     startDate: '',
-    endDate: ''
+    endDate: '',
+    startDateLabel: '', // 仅年月日，用于展示
+    endDateLabel: ''    // 仅年月日，用于展示
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    // 获取完整的年月日 时分秒，以及默认显示的数组
+    // 初始化日期选择器，截断为年月日三列
     var obj = dateTimePicker.dateTimePicker(this.data.startYear, this.data.endYear);
     var obj1 = dateTimePicker.dateTimePicker(this.data.startYear, this.data.endYear);
     this.setData({
-      dateTime: obj.dateTime,
-      dateTimeArray: obj.dateTimeArray,
-      dateTimeArrayEnd: obj1.dateTimeArray,
-      dateTimeEnd: obj1.dateTime
+      dateTime: obj.dateTime.slice(0, 3),
+      dateTimeArray: obj.dateTimeArray.slice(0, 3),
+      dateTimeEnd: obj1.dateTime.slice(0, 3),
+      dateTimeArrayEnd: obj1.dateTimeArray.slice(0, 3)
     });
   },
 
@@ -235,6 +237,8 @@ Page({
       dateFilterType: type,
       startDate,
       endDate,
+      startDateLabel: startDate ? startDate.slice(0, 10) : '',
+      endDateLabel: endDate ? endDate.slice(0, 10) : '',
       pageNum: 1
     });
 
@@ -242,66 +246,68 @@ Page({
     let sDate = startDate || ''; 
     let eDate = endDate || '';
     
+    // 展示时同步更新 picker，截断为年月日三列
     let startObj = dateTimePicker.dateTimePicker(this.data.startYear, this.data.endYear, sDate);
     let endObj = dateTimePicker.dateTimePicker(this.data.startYear, this.data.endYear, eDate);
-    
     this.setData({
-        dateTimeArray: startObj.dateTimeArray,
-        dateTime: startObj.dateTime,
-        dateTimeArrayEnd: endObj.dateTimeArray,
-        dateTimeEnd: endObj.dateTime
+      dateTimeArray: startObj.dateTimeArray.slice(0, 3),
+      dateTime: startObj.dateTime.slice(0, 3),
+      dateTimeArrayEnd: endObj.dateTimeArray.slice(0, 3),
+      dateTimeEnd: endObj.dateTime.slice(0, 3)
     });
 
     this.getList();
   },
 
   changeDateTime(e) {
-    this.setData({ dateTime: e.detail.value });
-    var dateStr = this.data.dateTimeArray[0][this.data.dateTime[0]] + '-' + 
-                  this.data.dateTimeArray[1][this.data.dateTime[1]] + '-' + 
-                  this.data.dateTimeArray[2][this.data.dateTime[2]] + ' ' + 
-                  this.data.dateTimeArray[3][this.data.dateTime[3]] + ':' + 
-                  this.data.dateTimeArray[4][this.data.dateTime[4]] + ':' + 
-                  this.data.dateTimeArray[5][this.data.dateTime[5]];
-    this.setData({ 
-        startDate: dateStr, 
-        dateFilterType: '',
-        pageNum: 1 
+    // 仅取年月日三列，固定 00:00:00 作为起始时间
+    const indices = e.detail.value;
+    const arr = this.data.dateTimeArray;
+    const dateStr = `${arr[0][indices[0]]}-${arr[1][indices[1]]}-${arr[2][indices[2]]} 00:00:00`;
+    this.setData({
+      dateTime: indices,
+      startDate: dateStr,
+      startDateLabel: dateStr.slice(0, 10),
+      dateFilterType: '',
+      pageNum: 1
     });
     this.getList();
   },
   changeDateTimeColumn(e) {
-    var arr = this.data.dateTime, dateArr = this.data.dateTimeArray;
+    // 仅联动年月→日，无时分秒列
+    const arr = this.data.dateTime;
+    const dateArr = this.data.dateTimeArray;
     arr[e.detail.column] = e.detail.value;
-    dateArr[2] = dateTimePicker.getMonthDay(dateArr[0][arr[0]], dateArr[1][arr[1]]);
-    this.setData({
-      dateTimeArray: dateArr,
-      dateTime: arr
-    });
+    if (e.detail.column === 0 || e.detail.column === 1) {
+      dateArr[2] = dateTimePicker.getMonthDay(dateArr[0][arr[0]], dateArr[1][arr[1]]);
+      this.setData({ dateTimeArray: dateArr });
+    }
+    this.setData({ dateTime: arr });
   },
   changeDateTimeEnd(e) {
-    this.setData({ dateTimeEnd: e.detail.value });
-    var dateStr = this.data.dateTimeArrayEnd[0][this.data.dateTimeEnd[0]] + '-' + 
-                  this.data.dateTimeArrayEnd[1][this.data.dateTimeEnd[1]] + '-' + 
-                  this.data.dateTimeArrayEnd[2][this.data.dateTimeEnd[2]] + ' ' + 
-                  this.data.dateTimeArrayEnd[3][this.data.dateTimeEnd[3]] + ':' + 
-                  this.data.dateTimeArrayEnd[4][this.data.dateTimeEnd[4]] + ':' + 
-                  this.data.dateTimeArrayEnd[5][this.data.dateTimeEnd[5]];
-    this.setData({ 
-        endDate: dateStr, 
-        dateFilterType: '',
-        pageNum: 1 
+    // 仅取年月日三列，固定 23:59:59 作为截止时间
+    const indices = e.detail.value;
+    const arr = this.data.dateTimeArrayEnd;
+    const dateStr = `${arr[0][indices[0]]}-${arr[1][indices[1]]}-${arr[2][indices[2]]} 23:59:59`;
+    this.setData({
+      dateTimeEnd: indices,
+      endDate: dateStr,
+      endDateLabel: dateStr.slice(0, 10),
+      dateFilterType: '',
+      pageNum: 1
     });
     this.getList();
   },
   changeDateTimeColumnEnd(e) {
-    var arr = this.data.dateTimeEnd, dateArr = this.data.dateTimeArrayEnd;
+    // 仅联动年月→日，无时分秒列
+    const arr = this.data.dateTimeEnd;
+    const dateArr = this.data.dateTimeArrayEnd;
     arr[e.detail.column] = e.detail.value;
-    dateArr[2] = dateTimePicker.getMonthDay(dateArr[0][arr[0]], dateArr[1][arr[1]]);
-    this.setData({
-      dateTimeArrayEnd: dateArr,
-      dateTimeEnd: arr
-    });
+    if (e.detail.column === 0 || e.detail.column === 1) {
+      dateArr[2] = dateTimePicker.getMonthDay(dateArr[0][arr[0]], dateArr[1][arr[1]]);
+      this.setData({ dateTimeArrayEnd: dateArr });
+    }
+    this.setData({ dateTimeEnd: arr });
   },
 
 

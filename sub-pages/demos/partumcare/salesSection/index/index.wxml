@@ -1,111 +1,124 @@
-<view class="main">
-<view class="head">
-  <view class="title">线索数据</view>
-  <view class="cluedata">
-	  <view class="cluedata1">
-		  <view class="cluedata1_1">{{statistics.totalCustomerCount || 0}}</view>
-		  <view class="cluedata1_2">
-			毛客
-		  </view>
-	  </view>
-	  <view class="cluedata1">
-		<view class="cluedata1_1">{{statistics.dealCustomerCount || 0}}</view>
-		<view class="cluedata1_2">
-			成交
-		</view>
-	</view>
-	<view class="cluedata1">
-		<view class="cluedata1_1">{{statistics.totalDealAmount || 0}}</view>
-		<view class="cluedata1_2">
-			金额
-		</view>
-	</view>
-  </view>
-</view>
-<van-search
-  value="{{ keyword }}"
-  placeholder="请输入客户姓名或手机号"
-  shape="round"
-  background="#ffffff"
-  bind:search="onSearch"
-  bind:blur="onSearch"
-  bind:change="onChange"
-  bind:clear="onClear"
-/>
+<!-- 产康销售线索列表 -->
+<view class="page">
 
-<view class="date-filter-container">
-  <!-- <view class="date-filter-title">录入时间</view> -->
-  <view class="date-filter-buttons">
-    <view class="date-btn {{dateFilterType === 'all' ? 'active' : ''}}" bindtap="onDateFilterChange" data-type="all">全部</view>
-    <view class="date-btn {{dateFilterType === 'today' ? 'active' : ''}}" bindtap="onDateFilterChange" data-type="today">今日</view>
-    <view class="date-btn {{dateFilterType === 'week' ? 'active' : ''}}" bindtap="onDateFilterChange" data-type="week">本周</view>
-    <view class="date-btn {{dateFilterType === 'month' ? 'active' : ''}}" bindtap="onDateFilterChange" data-type="month">本月</view>
-  </view>
-  <view class="date-pickers">
-    <picker mode="multiSelector" value="{{startTimeIndex}}" range="{{startTimeArray}}" bindchange="onStartTimeChange" bindcolumnchange="onStartTimeColumnChange" class="date-picker-wrap">
-      <view class="picker-item">
-        <text class="picker-label">开始时间</text>
-        <view class="picker-content">
-          <text class="picker-text {{startTime ? '' : 'placeholder'}}">{{startTime || '请选择'}}</text>
-          <van-icon wx:if="{{startTime}}" name="clear" class="picker-clear" size="32rpx" color="#999" catchtap="onClearStartTime" />
-          <van-icon wx:else name="calendar-o" class="picker-icon" size="32rpx" color="#999" />
-        </view>
+  <!-- ===== 统计头部 ===== -->
+  <view class="stats-card">
+    <view class="stats-title">线索数据</view>
+    <view class="stats-row">
+      <view class="stat-item">
+        <text class="stat-num">{{ statistics.totalCustomerCount || 0 }}</text>
+        <text class="stat-label">毛客</text>
       </view>
-    </picker>
-    <picker mode="multiSelector" value="{{endTimeIndex}}" range="{{endTimeArray}}" bindchange="onEndTimeChange" bindcolumnchange="onEndTimeColumnChange" class="date-picker-wrap">
-      <view class="picker-item">
-        <text class="picker-label">结束时间</text>
-        <view class="picker-content">
-          <text class="picker-text {{endTime ? '' : 'placeholder'}}">{{endTime || '请选择'}}</text>
-          <van-icon wx:if="{{endTime}}" name="clear" class="picker-clear" size="32rpx" color="#999" catchtap="onClearEndTime" />
-          <van-icon wx:else name="calendar-o" class="picker-icon" size="32rpx" color="#999" />
-        </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-num stat-deal">{{ statistics.dealCustomerCount || 0 }}</text>
+        <text class="stat-label">成交</text>
       </view>
-    </picker>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-num stat-amount">{{ statistics.totalDealAmount || 0 }}</text>
+        <text class="stat-label">金额</text>
+      </view>
+    </view>
   </view>
+
+  <!-- ===== 搜索框 ===== -->
+  <view class="search-wrap">
+    <van-search
+      value="{{ keyword }}"
+      placeholder="搜索客户姓名或手机号"
+      shape="round"
+      background="transparent"
+      bind:search="onSearch"
+      bind:blur="onSearch"
+      bind:change="onChange"
+      bind:clear="onClear"
+    />
+  </view>
+
+  <!-- ===== 日期筛选（与 order/index 相同样式）===== -->
+  <view class="filter-card">
+    <!-- 快捷时间按钮 -->
+    <view class="quick-btns">
+      <view class="quick-btn {{ dateFilterType === 'all' ? 'active' : '' }}" bindtap="onDateFilterChange" data-type="all">全部</view>
+      <view class="quick-btn {{ dateFilterType === 'today' ? 'active' : '' }}" bindtap="onDateFilterChange" data-type="today">今日</view>
+      <view class="quick-btn {{ dateFilterType === 'week' ? 'active' : '' }}" bindtap="onDateFilterChange" data-type="week">本周</view>
+      <view class="quick-btn {{ dateFilterType === 'month' ? 'active' : '' }}" bindtap="onDateFilterChange" data-type="month">本月</view>
+    </view>
+    <!-- 自定义区间：纵向两行，仅展示年月日 -->
+    <view class="date-pickers">
+      <picker mode="multiSelector" value="{{startTimeIndex}}" range="{{startTimeArray}}" bindchange="onStartTimeChange" bindcolumnchange="onStartTimeColumnChange">
+        <view class="picker-row">
+          <text class="picker-label">开始时间</text>
+          <view class="picker-content">
+            <text class="picker-text {{ startTime ? '' : 'placeholder' }}">{{ startTimeLabel || '请选择' }}</text>
+            <van-icon wx:if="{{ startTime }}" name="clear" size="28rpx" color="#c0c4cc" catchtap="onClearStartTime" />
+            <van-icon wx:else name="arrow-down" size="24rpx" color="#c0c4cc" />
+          </view>
+        </view>
+      </picker>
+      <picker mode="multiSelector" value="{{endTimeIndex}}" range="{{endTimeArray}}" bindchange="onEndTimeChange" bindcolumnchange="onEndTimeColumnChange">
+        <view class="picker-row">
+          <text class="picker-label">结束时间</text>
+          <view class="picker-content">
+            <text class="picker-text {{ endTime ? '' : 'placeholder' }}">{{ endTimeLabel || '请选择' }}</text>
+            <van-icon wx:if="{{ endTime }}" name="clear" size="28rpx" color="#c0c4cc" catchtap="onClearEndTime" />
+            <van-icon wx:else name="arrow-down" size="24rpx" color="#c0c4cc" />
+          </view>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- ===== 客户卡片列表 ===== -->
+  <view class="customer-card" wx:for="{{ myPageList }}" wx:key="id">
+    <!-- 头部：姓名电话 + 写跟进 -->
+    <view class="card-top">
+      <view class="customer-info">
+        <text class="customer-name">{{ item.name }}</text>
+        <text class="customer-tel">{{ item.tel }}</text>
+      </view>
+      <view class="follow-btn" bindtap="goFollowUp" data-id="{{ item.id }}">写跟进</view>
+    </view>
+
+    <!-- 来源 -->
+    <view class="source-row">
+      <text class="source-tag">{{ item.source || '未知来源' }}</text>
+    </view>
+
+    <!-- 分割线 -->
+    <view class="divider"></view>
+
+    <!-- 操作按钮行 -->
+    <view class="action-row">
+      <view class="action-btn" catchtap="phoneCall" data-tel="{{ item.tel }}">
+        <van-icon name="phone-o" size="32rpx" color="#3f6fff" />
+        <text class="action-text action-text--blue">打电话</text>
+      </view>
+      <view class="action-sep"></view>
+      <view class="action-btn" catchtap="onJumpChexk" data-index="1" data-id="{{ item.reminderId }}" data-customerId="{{ item.id }}">
+        <van-icon name="bell" size="32rpx" color="{{ item.reminderId ? '#f84343' : '#f84343' }}" />
+        <text class="action-text action-text--red">{{ item.reminderId ? '修改提醒' : '创建提醒' }}</text>
+      </view>
+      <view class="action-sep"></view>
+      <view class="action-btn" catchtap="log" data-id="{{ item.id }}">
+        <van-icon name="notes-o" size="32rpx" color="#666" />
+        <text class="action-text action-text--gray">查看记录</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 空状态 ===== -->
+  <view class="empty-state" wx:if="{{ !myPageList || myPageList.length === 0 }}">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">暂无线索数据</text>
+  </view>
+
+  <view style="height: 160rpx;"></view>
 </view>
 
-<view class="list" wx:for="{{ myPageList }}" wx:key="id">
-   <view class="list1">
-	   <text class="list1_1">{{ item.name }}</text><text class="list1_2">{{ item.tel }}</text>
-   </view>
-   <view class="list2">
-	   <view class="list2_1">
-		来源：{{ item.source }}
-	   </view>
-	   <view class="list2_2" bindtap="goFollowUp" data-id="{{item.id}}">
-		写跟进
-	   </view>
-   </view>
-   <view class="fgx"></view>
-   <view class="list3">
-	   <view class="phone" catchtap="phoneCall" data-tel="{{item.tel}}">
-		   <image src="http://cdn.xiaodingdang1.com/2025/08/20/93220daa69554381b457c73ad8c7998e.png" mode="" style="width: 26rpx;height: 26rpx;"/>
-		   <view class="phone1">打电话</view>
-	   </view>
-	   <view class="phone" catchtap="onJumpChexk" data-index="1"
-									data-id="{{item.reminderId}}" data-customerId="{{item.id}}">
-		<image src="http://cdn.xiaodingdang1.com/2025/08/20/faa443c3f11644be9f3724ac0dde6d72.png" mode="" style="width: 26rpx;height: 26rpx;"/>
-		<view class="remind">{{item.reminderId?'修改提醒':'创建提醒'}}</view>
-	</view>
-	<view class="phone" catchtap="log" data-id="{{item.id}}">
-		<image src="http://cdn.xiaodingdang1.com/2025/08/20/a24079ff1fe04e05b563bd5924093b70.png" mode="" style="width: 26rpx;height: 27rpx;"/>
-		<view class="log">查看</view>
-	</view>
-   </view>
-</view>
-
-<!-- Empty State -->
-<view class="empty-state" wx:if="{{!myPageList || myPageList.length === 0}}">
-  <text>暂无数据</text>
-</view>
-</view>
-<view style="height: 150rpx;"></view>
-<view class="btn">
-	<view class="btn1" bindtap="add">
-		客资录入
-	</view>
-	<view class="btn2" bindtap="order">
-		订单管理
-	</view>
+<!-- ===== 底部操作栏 ===== -->
+<view class="bottom-bar">
+  <view class="bar-btn bar-btn--ghost" bindtap="add">客资录入</view>
+  <view class="bar-btn bar-btn--primary" bindtap="order">订单管理</view>
 </view>

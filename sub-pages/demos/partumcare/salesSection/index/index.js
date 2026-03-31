@@ -32,6 +32,8 @@ Page({
     dateFilterType: 'all',
     startTime: '',
     endTime: '',
+    startTimeLabel: '',   // 仅年月日，用于展示
+    endTimeLabel: '',     // 仅年月日，用于展示
     startTimeArray: null,
     startTimeIndex: null,
     endTimeArray: null,
@@ -77,7 +79,9 @@ Page({
     const { startTime, endTime } = this.getDateRange('all');
     this.setData({
       startTime,
-      endTime
+      endTime,
+      startTimeLabel: startTime ? startTime.slice(0, 10) : '',
+      endTimeLabel: endTime ? endTime.slice(0, 10) : ''
     });
   },
 
@@ -129,6 +133,8 @@ Page({
       dateFilterType: type,
       startTime,
       endTime,
+      startTimeLabel: startTime ? startTime.slice(0, 10) : '',
+      endTimeLabel: endTime ? endTime.slice(0, 10) : '',
       pageNum: 1,
       myPageList: [],
       startTimeArray: startObj.dateTimeArray,
@@ -144,10 +150,11 @@ Page({
     let startObj = dateTimePicker.dateTimePicker(2000, 2050, null);
     this.setData({
       startTime: '',
+      startTimeLabel: '',
       startTimeArray: startObj.dateTimeArray,
       startTimeIndex: startObj.dateTime,
       dateFilterType: 'custom',
-      pageNum: 1, 
+      pageNum: 1,
       myPageList: []
     });
     this.getList();
@@ -158,10 +165,11 @@ Page({
     let endObj = dateTimePicker.dateTimePicker(2000, 2050, null);
     this.setData({
       endTime: '',
+      endTimeLabel: '',
       endTimeArray: endObj.dateTimeArray,
       endTimeIndex: endObj.dateTime,
       dateFilterType: 'custom',
-      pageNum: 1, 
+      pageNum: 1,
       myPageList: []
     });
     this.getList();
@@ -171,13 +179,14 @@ Page({
   onStartTimeChange(e) {
     let { startTimeArray } = this.data;
     let indices = e.detail.value;
-    let dateStr = `${startTimeArray[0][indices[0]]}-${startTimeArray[1][indices[1]]}-${startTimeArray[2][indices[2]]} ${startTimeArray[3][indices[3]]}:${startTimeArray[4][indices[4]]}:${startTimeArray[5][indices[5]]}`;
-    
+    // 仅年月日三列，固定 00:00:00
+    let dateStr = `${startTimeArray[0][indices[0]]}-${startTimeArray[1][indices[1]]}-${startTimeArray[2][indices[2]]} 00:00:00`;
     this.setData({
       startTime: dateStr,
+      startTimeLabel: dateStr.slice(0, 10),
       startTimeIndex: indices,
       dateFilterType: 'custom',
-      pageNum: 1, 
+      pageNum: 1,
       myPageList: []
     });
     this.getList();
@@ -187,12 +196,12 @@ Page({
   onStartTimeColumnChange(e) {
     let { startTimeArray, startTimeIndex } = this.data;
     startTimeIndex[e.detail.column] = e.detail.value;
-    
+    // 年月变化时联动更新日列
     if (e.detail.column === 0 || e.detail.column === 1) {
-       let year = startTimeArray[0][startTimeIndex[0]];
-       let month = startTimeArray[1][startTimeIndex[1]];
-       startTimeArray[2] = dateTimePicker.getMonthDay(year, month);
-       this.setData({ startTimeArray });
+      let year = startTimeArray[0][startTimeIndex[0]];
+      let month = startTimeArray[1][startTimeIndex[1]];
+      startTimeArray[2] = dateTimePicker.getMonthDay(year, month);
+      this.setData({ startTimeArray });
     }
     this.setData({ startTimeIndex });
   },
@@ -200,13 +209,14 @@ Page({
   onEndTimeChange(e) {
     let { endTimeArray } = this.data;
     let indices = e.detail.value;
-    let dateStr = `${endTimeArray[0][indices[0]]}-${endTimeArray[1][indices[1]]}-${endTimeArray[2][indices[2]]} ${endTimeArray[3][indices[3]]}:${endTimeArray[4][indices[4]]}:${endTimeArray[5][indices[5]]}`;
-
+    // 仅年月日三列，固定 23:59:59
+    let dateStr = `${endTimeArray[0][indices[0]]}-${endTimeArray[1][indices[1]]}-${endTimeArray[2][indices[2]]} 23:59:59`;
     this.setData({
       endTime: dateStr,
+      endTimeLabel: dateStr.slice(0, 10),
       endTimeIndex: indices,
       dateFilterType: 'custom',
-      pageNum: 1, 
+      pageNum: 1,
       myPageList: []
     });
     this.getList();
@@ -216,12 +226,12 @@ Page({
   onEndTimeColumnChange(e) {
     let { endTimeArray, endTimeIndex } = this.data;
     endTimeIndex[e.detail.column] = e.detail.value;
-    
+    // 年月变化时联动更新日列
     if (e.detail.column === 0 || e.detail.column === 1) {
-       let year = endTimeArray[0][endTimeIndex[0]];
-       let month = endTimeArray[1][endTimeIndex[1]];
-       endTimeArray[2] = dateTimePicker.getMonthDay(year, month);
-       this.setData({ endTimeArray });
+      let year = endTimeArray[0][endTimeIndex[0]];
+      let month = endTimeArray[1][endTimeIndex[1]];
+      endTimeArray[2] = dateTimePicker.getMonthDay(year, month);
+      this.setData({ endTimeArray });
     }
     this.setData({ endTimeIndex });
   },

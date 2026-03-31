@@ -2,7 +2,8 @@ Component({
 	properties: {},
 	data: {
 		roleCode: '',
-		isRoomSystem: false
+		isRoomSystem: false,
+		isAdmin: false
 	},
 	lifetimes: {
 		attached: function () {
@@ -14,10 +15,12 @@ Component({
 			let roleCode = wx.getStorageSync('roleCode');
 			const _raw = wx.getStorageSync('isRoomSystem');
 			let isRoomSystem = _raw === true || _raw === 'true';
+			const isAdmin = ['ADMIN', 'APP_SUPER_ADMIN', 'BOSS'].includes(roleCode);
 
 			this.setData({
 				roleCode: roleCode,
-				isRoomSystem: isRoomSystem
+				isRoomSystem: isRoomSystem,
+				isAdmin: isAdmin
 			});
 		},
 
@@ -26,8 +29,21 @@ Component({
 			const roleCode = this.data.roleCode || wx.getStorageSync('roleCode');
 			const isRoomSystem = this.data.isRoomSystem;
 
+			const adminOnlyIds = ['room_manage', 'employee'];
+			const isAdmin = ['ADMIN', 'APP_SUPER_ADMIN', 'BOSS'].includes(roleCode);
 			const roomSystemAllowed = ['customer', 'order', 'room', 'room_manage', 'employee'];
-			const postpartumAllowed = ['partum', 'postpartum_leave', 'customer', 'service_record'];
+			const postpartumAllowed = ['partum', 'postpartum_leave', 'customer', 'service_record', 'postpartum_order'];
+
+			// 房间管理、员工管理仅排房系统管理员可用
+			if (adminOnlyIds.includes(id)) {
+				if (!isRoomSystem || !isAdmin) {
+					wx.showToast({
+						title: isRoomSystem ? '需要管理员权限' : '暂无权限',
+						icon: 'none'
+					});
+					return;
+				}
+			}
 
 			if (isRoomSystem && roleCode !== 'POSTPARTUM' && !roomSystemAllowed.includes(id)) {
 				wx.showToast({
@@ -56,6 +72,7 @@ Component({
 				partum: "/sub-pages/demos/partumcare/service/index",
 				postpartum_leave: "/sub-pages/demos/partumcare/leaveList/index",
 				service_record: "/sub-pages/demos/partumcare/serviceRecord/index",
+				postpartum_order: "/sub-pages/demos/partumcare/salesSection/order/index",
 				nursing: "/sub-pages/nurse-sub/nurse/index/index",
 				track: "/pages/management/newDataAnalysis/newDataAnalysis",
 				settings: {
