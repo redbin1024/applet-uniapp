@@ -167,10 +167,28 @@
 }
 
 .list5_1 {
-	padding: 16rpx 28rpx;
+	padding: 12rpx 24rpx;
 	border-radius: 100rpx;
 	background: linear-gradient(135deg, #2563eb, #3b82f6);
-	font-size: 24rpx;
+	font-size: 22rpx;
 	color: #ffffff;
+	white-space: nowrap;
 	box-shadow: 0 4rpx 10rpx rgba(37, 99, 235, 0.2);
+}
+
+/* 意向标签 + 已成交标记容器 */
+.intent-group {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 8rpx;
+}
+
+/* 已成交标记 */
+.contract-tag {
+	padding: 8rpx 18rpx;
+	border-radius: 6rpx;
+	background: #E7F8F1;
+	color: #0BBD71;
+	font-size: 24rpx;
 }

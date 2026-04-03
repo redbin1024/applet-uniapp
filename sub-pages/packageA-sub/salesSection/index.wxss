@@ -665,16 +665,16 @@
 }
 
 .intent-high {
-  color: #059669;
-  background: #ecfdf5;
+  color: #1456F0;
+  background: #E8EEFF;
 }
 .intent-medium {
-  color: #2563eb;
-  background: #eff6ff;
+  color: #FF6C11;
+  background: #FFF0E7;
 }
 .intent-low {
-  color: #ea580c;
-  background: #fff7ed;
+  color: #0BBD71;
+  background: #E7F8F1;
 }
 
 .item-tracking {
@@ -732,18 +732,37 @@
 
 .view-remark-btn {
   margin: 0;
-  padding: 16rpx 32rpx;
+  padding: 12rpx 24rpx;
   border-radius: 16rpx;
   background: linear-gradient(to right, #3b82f6, #6366f1);
   color: white;
-  font-size: 28rpx;
+  font-size: 24rpx;
   font-weight: 500;
   line-height: 1;
+  white-space: nowrap;
   box-shadow: 0 4rpx 12rpx rgba(59, 130, 246, 0.3);
 }
 
 .view-remark-btn::after {
   display: none;
+}
+
+/* 意向徽章组（意向 + 已成交） */
+.intent-badge-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8rpx;
+}
+
+/* 已成交标记 */
+.contract-badge {
+  padding: 8rpx 20rpx;
+  border-radius: 100rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+  color: #059669;
+  background: #ecfdf5;
 }
 
 /* ===============================

@@ -430,16 +430,19 @@
                   </view>
                 </view>
               </view>
-              <view
-                class="intent-badge {{
-                  item.intentLeve == '高意向'
-                    ? 'intent-high'
-                    : item.intentLeve == '中意向'
-                      ? 'intent-medium'
-                      : 'intent-low'
-                }}"
-                >{{ item.intentLeve }}</view
-              >
+              <view class="intent-badge-group">
+                <view
+                  class="intent-badge {{
+                    item.intentLeve == '高意向'
+                      ? 'intent-high'
+                      : item.intentLeve == '中意向'
+                        ? 'intent-medium'
+                        : 'intent-low'
+                  }}"
+                  >{{ item.intentLeve }}</view
+                >
+                <view wx:if="{{ item.isContract }}" class="contract-badge">已成交</view>
+              </view>
             </view>
 
             <!-- 跟进日志（两种模式共用） -->
@@ -504,7 +507,7 @@
                       ? '#FF6C11'
                       : item.intentLeve == '低意向'
                         ? '#0BBD71'
-                        : '#3f6fff'
+                        : '#1456F0'
                   }}"
                   >{{ item.intentLeve }}</text
                 >
@@ -530,7 +533,7 @@
                 <view class="icon-svg icon-clock"></view>
                 <text>创建时间：{{ item.createTime }}</text>
               </view>
-              <button class="view-remark-btn">查看客户备注</button>
+              <button class="view-remark-btn">备注</button>
             </view>
 
             <!-- 排房或SALES：退回公海 + 写跟进 + 操作按钮行 -->

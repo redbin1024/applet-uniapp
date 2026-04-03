@@ -4,8 +4,11 @@
       <view class="list1_2">{{item.name}}</view>
       <view class="list1_3">{{item.tel}}</view>
     </view>
-    <view class="{{item.intentLeve=='高意向'?'list1_4':item.intentLeve=='中意向'?'list1_8':item.intentLeve=='低意向'?'list1_9':''}}">
-      {{item.intentLeve}}
+    <view class="intent-group">
+      <view class="{{item.intentLeve=='高意向'?'list1_4':item.intentLeve=='中意向'?'list1_8':item.intentLeve=='低意向'?'list1_9':''}}">
+        {{item.intentLeve}}
+      </view>
+      <view wx:if="{{item.isContract}}" class="contract-tag">已成交</view>
     </view>
   </view>
   <view class="list2" wx:if="{{item.intentLeveRecords.length>0}}">
@@ -68,7 +71,7 @@
   </view>
   <view class="list5">
     <view class="list5_1" catchtap="{{isButtonAction ? 'handleTap' : ''}}">
-      查看客户备注
+      备注
     </view>
   </view>
 </view>
