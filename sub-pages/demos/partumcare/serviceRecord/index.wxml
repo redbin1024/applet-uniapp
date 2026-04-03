@@ -107,7 +107,7 @@
 </view>
 
 <!-- ===== 查看签名弹窗 ===== -->
-<van-popup show="{{ showSignature }}" bind:close="closeSignature" custom-style="background: transparent;">
+<van-popup show="{{ showSignature }}" bind:close="closeSignature" lock-scroll custom-style="background: transparent;">
   <view class="signature-wrapper">
     <image class="signature-img" src="{{currentSignature}}" mode="aspectFit" />
     <van-icon name="close" color="#fff" size="30px" custom-class="close-icon" bind:click="closeSignature" />
@@ -115,7 +115,7 @@
 </van-popup>
 
 <!-- ===== 手写签名画板弹窗 ===== -->
-<van-popup show="{{ showSignPad }}" position="bottom" bind:close="closeSignPad" safe-area-inset-bottom custom-style="border-radius: 32rpx 32rpx 0 0; overflow: hidden;">
+<van-popup show="{{ showSignPad }}" position="bottom" bind:close="closeSignPad" lock-scroll safe-area-inset-bottom custom-style="border-radius: 32rpx 32rpx 0 0; overflow: hidden;">
   <view class="sign-pad-container">
     <view class="sign-pad-header">
       <text class="sign-pad-title">客户手写签名</text>
@@ -126,8 +126,9 @@
         class="sign-canvas"
         canvas-id="signatureCanvas"
         bindtouchstart="onSignStart"
-        bindtouchmove="onSignMove"
+        catchtouchmove="onSignMove"
         bindtouchend="onSignEnd"
+        disable-scroll="{{true}}"
       ></canvas>
       <view class="sign-guide-text" wx:if="{{!hasSigned}}">请在此处签名</view>
     </view>
