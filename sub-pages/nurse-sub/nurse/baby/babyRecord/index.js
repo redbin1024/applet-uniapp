@@ -407,7 +407,7 @@ previewImage: function(e) {
 			success(res) {
 			 if (res.confirm) {
 			  wx.navigateTo({
-				url: '/packageA/pages/sign/index?Interface=babyRoutineinsert'+'&from='+JSON.stringify(left.data.from),
+				url: '/sub-pages/packageA-sub/sign/index?Interface=babyRoutineinsert'+'&from='+JSON.stringify(left.data.from),
 			  })
 			 } else if (res.cancel) {
 				axios.post(api.babyRoutineinsert,left.data.from).then(res => {

@@ -241,7 +241,7 @@ Page({
   next(e){
     let archiveId=e.currentTarget.dataset.id
     wx.navigateTo({
-      url: '/packageA/pages/customerArchiveDetails/index?archiveId='+archiveId,
+      url: '/sub-pages/packageA-sub/customerArchiveDetails/index?archiveId='+archiveId,
     })
   },
   onConfirm(value, index) {

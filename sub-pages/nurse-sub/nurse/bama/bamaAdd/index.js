@@ -333,39 +333,34 @@ previewImage: function(e) {
 			  })
 			}
 		})
-	}else{
-		wx.showModal({
-			title: '提示',
-			content: '提交成功，是否去签字',
-			success(res) {
-			 if (res.confirm) {
-			  wx.navigateTo({
-				url: '/packageA/pages/sign/index?Interface=bamaCareinsert'+'&from='+JSON.stringify(left.data.from),
-			  })
-			 } else if (res.cancel) {
-				axios.post(api.bamaCareinsert,left.data.from).then(res => {
-					if(res.data.code==200){
-					  wx.showToast({
-						title:  '提交成功',
-						icon: 'none',
-						duration: 2000//持续的时间
-					  })
-					  setTimeout(()=>{
-						wx.navigateBack({
-						  delta: 1  // 返回的页面数，如果 delta 大于现有页面数，则返回到首页。
+	} else {
+		// 先提交保存数据，再询问是否签字
+		axios.post(api.bamaCareinsert, left.data.from).then(res => {
+			if (res.data.code == 200) {
+				const recordId = res.data.data; // 返回的记录 id
+				wx.showModal({
+					title: '提示',
+					content: '提交成功，是否去签字',
+					success(modal) {
+					if (modal.confirm) {
+						// 去签字：携带记录 id
+						wx.navigateTo({
+							url: '/sub-pages/packageA-sub/sign/index?Interface=bamaCareUpdate&id=' + recordId + '&from=' + JSON.stringify(Object.assign({}, left.data.from, { id: recordId })),
 						});
-					  },2000)
-					}else{
-					  wx.showToast({
-						title:  res.data.msg,
-						icon: 'none',
-						duration: 2000//持续的时间
-					  })
+						} else if (modal.cancel) {
+							// 不签字：直接返回
+							wx.navigateBack({ delta: 1 });
+						}
 					}
-				})
-			 }
+				});
+			} else {
+				wx.showToast({
+					title: res.data.msg,
+					icon: 'none',
+					duration: 2000
+				});
 			}
-		})
+		});
 	}
 
          

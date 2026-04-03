@@ -362,7 +362,7 @@ previewImage: function(e) {
 			success(res) {
 			 if (res.confirm) {
 			  wx.navigateTo({
-				url: '/packageA/pages/sign/index?Interface=babyDiaperinsert'+'&from='+JSON.stringify(left.data.from),
+				url: '/sub-pages/packageA-sub/sign/index?Interface=babyDiaperinsert'+'&from='+JSON.stringify(left.data.from),
 			  })
 			 } else if (res.cancel) {
 				axios.post(api.babyDiaperinsert,left.data.from).then(res => {

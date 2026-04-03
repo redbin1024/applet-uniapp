@@ -279,7 +279,7 @@ previewImage: function(e) {
 			success(res) {
 			 if (res.confirm) {
 			  wx.navigateTo({
-				url: '/packageA/pages/sign/index?Interface=bamaRoundsinsert'+'&from='+JSON.stringify(left.data.from),
+				url: '/sub-pages/packageA-sub/sign/index?Interface=bamaRoundsinsert'+'&from='+JSON.stringify(left.data.from),
 			  })
 			 } else if (res.cancel) {
 				axios.post(api.bamaRoundsinsert,left.data.from).then(res => {

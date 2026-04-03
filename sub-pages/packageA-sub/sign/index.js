@@ -99,7 +99,15 @@ Page({
 	getAdd(){
 		let left=this
 		let Interface=left.data.Interface
-		let siteApi=Interface=='babyFeedingInsert'?api.babyFeedingInsert:Interface=='babyCareInsert'?api.babyCareInsert:Interface=='babyMedicationinsert'?api.babyMedicationinsert:Interface=='babyDiaperinsert'?api.babyDiaperinsert:Interface=='babyRoutineinsert'?api.babyRoutineinsert:Interface=='babyBathinsert'?api.babyBathinsert:Interface=='bamaCareinsert'?api.bamaCareinsert:Interface=='bamaRoundsinsert'?api.bamaRoundsinsert:''  
+		let siteApi=Interface=='babyFeedingInsert'?api.babyFeedingInsert:
+			Interface=='babyCareInsert'?api.babyCareInsert:
+			Interface=='babyMedicationinsert'?api.babyMedicationinsert:
+			Interface=='babyDiaperinsert'?api.babyDiaperinsert:
+			Interface=='babyRoutineinsert'?api.babyRoutineinsert:
+			Interface=='babyBathinsert'?api.babyBathinsert:
+			Interface=='bamaCareinsert'?api.bamaCareinsert:
+			Interface=='bamaCareUpdate'?api.bamaCareUpdate:
+			Interface=='bamaRoundsinsert'?api.bamaRoundsinsert:''
 		console.log(siteApi);
 		axios.post(siteApi,left.data.from).then(res => {
 			if(res.data.code==200){

@@ -158,7 +158,7 @@ Page({
 	let id=e.currentTarget.dataset.id
 	let Interface='bamaRoundsDetail'
 	wx.navigateTo({
-        url: '/packageA/pages/signatureDetails/index?id='+id+'&Interface='+Interface,
+        url: '/sub-pages/packageA-sub/signatureDetails/index?id='+id+'&Interface='+Interface,
       })
   }
 })

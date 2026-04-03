@@ -112,7 +112,7 @@ Page({
     let id=e.currentTarget.dataset.id
     wx.navigateTo({
       // url: '/sub-pages/guest-capital-sub/newGuestCapital/messageNotification/messageNotification?id='+id,
-      url: '/packageA/pages/signDetails/index?id='+id,
+      url: '/sub-pages/packageA-sub/signDetails/index?id='+id,
     })
   },
   phoneCall(e){

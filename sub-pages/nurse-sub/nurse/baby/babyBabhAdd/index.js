@@ -330,7 +330,7 @@ previewImage: function(e) {
 			success(res) {
 			 if (res.confirm) {
 			  wx.navigateTo({
-				url: '/packageA/pages/sign/index?Interface=babyBathinsert'+'&from='+JSON.stringify(left.data.from),
+				url: '/sub-pages/packageA-sub/sign/index?Interface=babyBathinsert'+'&from='+JSON.stringify(left.data.from),
 			  })
 			 } else if (res.cancel) {
 				axios.post(api.babyBathinsert,left.data.from).then(res => {

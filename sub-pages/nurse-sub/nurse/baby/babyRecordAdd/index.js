@@ -347,7 +347,7 @@ previewImage: function(e) {
 			success(res) {
 			 if (res.confirm) {
 			  wx.navigateTo({
-				url: '/packageA/pages/sign/index?Interface=babyFeedingInsert'+'&from='+JSON.stringify(left.data.from),
+				url: '/sub-pages/packageA-sub/sign/index?Interface=babyFeedingInsert'+'&from='+JSON.stringify(left.data.from),
 			  })
 			 } else if (res.cancel) {
 						axios.post(api.babyFeedingInsert,left.data.from).then(res => {
