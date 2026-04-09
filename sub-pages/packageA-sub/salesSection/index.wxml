@@ -35,24 +35,17 @@
         <view class="decor-1"></view>
         <view class="decor-2"></view>
         <view class="banner-content">
-          <text class="banner-subtitle" wx:if="{{ !isRoomSystem }}"
-            >助力商家</text
-          >
-          <text class="banner-subtitle" wx:if="{{ isRoomSystem }}"
-            >高效排房</text
-          >
-          <text class="banner-title" wx:if="{{ !isRoomSystem }}"
-            >高效会员招募</text
-          >
-          <text class="banner-title" wx:if="{{ isRoomSystem }}"
-            >客资智能管理</text
-          >
-          <text class="banner-desc" wx:if="{{ !isRoomSystem }}"
-            >智能化客资管理，提升转化效率</text
-          >
-          <text class="banner-desc" wx:if="{{ isRoomSystem }}"
-            >排房系统客资管理，精准跟进客户</text
-          >
+          <text class="banner-subtitle">{{
+            isRoomSystem ? '高效排房' : '助力商家'
+          }}</text>
+          <text class="banner-title">{{
+            isRoomSystem ? '客资智能管理' : '高效会员招募'
+          }}</text>
+          <text class="banner-desc">{{
+            isRoomSystem
+              ? '排房系统客资管理，精准跟进客户'
+              : '智能化客资管理，提升转化效率'
+          }}</text>
         </view>
         <view class="banner-icon-bg">
           <view class="icon-svg icon-users banner-icon"></view>
@@ -220,47 +213,36 @@
       <view class="tags-card">
         <text class="tags-title">标签分类</text>
         <view class="tags-list">
-          <block wx:if="{{ !showTag }}">
+          <!-- 展开前只显示前5个；展开后全部显示 -->
+          <view
+            class="tag-chip"
+            wx:for="{{ tagGroupList }}"
+            wx:key="index"
+            wx:if="{{ showTag || index <= 4 }}"
+            bindtap="tag"
+            data-name="{{ item.tagName }}"
+            data-num="{{ item.num }}"
+            data-id="{{ item.customerTagId }}"
+          >
+            <text class="tag-label">{{ item.tagName }}</text>
+            <text class="tag-count">{{ item.num }}</text>
+          </view>
+
+          <!-- 展开/收起切换按钮 -->
+          <view
+            class="tag-chip tag-more"
+            bindtap="unfold"
+            wx:if="{{ tagGroupList.length > 4 }}"
+          >
+            <text class="tag-label text-gray-500">{{
+              showTag ? '收起' : '展开'
+            }}</text>
             <view
-              class="tag-chip"
-              wx:for="{{ tagGroup }}"
-              wx:key="index"
-              wx:if="{{ index <= 4 }}"
-              bindtap="tag"
-              data-name="{{ item.tagName }}"
-              data-num="{{ item.num }}"
-              data-id="{{ item.customerTagId }}"
-            >
-              <text class="tag-label">{{ item.tagName }}</text>
-              <text class="tag-count">{{ item.num }}</text>
-            </view>
-            <view
-              class="tag-chip tag-more"
-              bindtap="unfold"
-              wx:if="{{ tagGroup.length > 4 }}"
-            >
-              <text class="tag-label text-gray-500">展开</text>
-              <view class="icon-svg icon-chevron-down text-gray-500"></view>
-            </view>
-          </block>
-          <block wx:if="{{ showTag }}">
-            <view
-              class="tag-chip"
-              wx:for="{{ tagGroup }}"
-              wx:key="index"
-              bindtap="tag"
-              data-name="{{ item.tagName }}"
-              data-num="{{ item.num }}"
-              data-id="{{ item.customerTagId }}"
-            >
-              <text class="tag-label">{{ item.tagName }}</text>
-              <text class="tag-count">{{ item.num }}</text>
-            </view>
-            <view class="tag-chip tag-more" bindtap="unfold">
-              <text class="tag-label text-gray-500">收起</text>
-              <view class="icon-svg icon-chevron-up text-gray-500"></view>
-            </view>
-          </block>
+              class="icon-svg {{
+                showTag ? 'icon-chevron-up' : 'icon-chevron-down'
+              }} text-gray-500"
+            ></view>
+          </view>
         </view>
       </view>
     </view>
@@ -292,11 +274,9 @@
                     ? myStats.mediumIntent
                     : index == 2
                       ? myStats.lowIntent
-                      : index == 3
-                        ? myStats.highIntent +
-                          myStats.mediumIntent +
-                          myStats.lowIntent
-                        : ''
+                      : myStats.highIntent +
+                        myStats.mediumIntent +
+                        myStats.lowIntent
               }})</text
             >
             <view
@@ -308,7 +288,7 @@
         </view>
 
         <!-- 筛选器 — 按 isRoomSystem/isSalesRole 区分 -->
-        <!-- 非排房非SALES：负责人 + 本月/历史 -->
+        <!-- 非排房非SALES：负责人 + 本月/历史 + 导出 -->
         <view class="list-filters" wx:if="{{ !isRoomSystem && !isSalesRole }}">
           <picker
             bindchange="bindPickerChange4"
@@ -338,18 +318,31 @@
               <view class="icon-svg icon-chevron-down"></view>
             </view>
           </picker>
+          <view class="export-btn" bindtap="openExportPanel">
+            <view class="icon-svg icon-download"></view>
+            <text>导出客资</text>
+          </view>
         </view>
 
-        <!-- 排房或SALES：姓名搜索 + 提醒状态 + 本月/历史 -->
-        <view class="list-filters-col" wx:if="{{ isRoomSystem || isSalesRole }}">
-          <view class="search-wrap">
-            <view class="icon-svg icon-search search-icon"></view>
-            <input
-              type="text"
-              placeholder="请输入客户姓名"
-              bindinput="bindInput"
-              class="search-input"
-            />
+        <!-- 排房或SALES：姓名搜索 + 提醒状态 + 本月/历史 + 导出 -->
+        <view
+          class="list-filters-col"
+          wx:if="{{ isRoomSystem || isSalesRole }}"
+        >
+          <view class="search-export-row">
+            <view class="search-wrap">
+              <view class="icon-svg icon-search search-icon"></view>
+              <input
+                type="text"
+                placeholder="请输入客户姓名"
+                bindinput="bindInput"
+                class="search-input"
+              />
+            </view>
+            <view class="export-btn" bindtap="openExportPanel">
+              <view class="icon-svg icon-download"></view>
+              <text>导出客资</text>
+            </view>
           </view>
           <view class="filter-row">
             <picker
@@ -402,21 +395,26 @@
                     <text class="user-name">{{ item.name }}</text>
                     <view class="icon-svg icon-phone"></view>
                     <!-- 排房版或SALES隐藏手机号 -->
-                    <text class="user-phone" wx:if="{{ !isRoomSystem && !isSalesRole }}">{{
-                      item.tel
-                    }}</text>
-                    <text class="user-phone" wx:if="{{ isRoomSystem || isSalesRole }}">{{
-                      filter.toHide(item.tel)
+                    <text class="user-phone">{{
+                      isRoomSystem || isSalesRole
+                        ? filter.toHide(item.tel)
+                        : item.tel
                     }}</text>
                   </view>
                   <!-- 非排房非SALES：显示业务负责人 -->
-                  <view class="user-sales" wx:if="{{ !isRoomSystem && !isSalesRole }}">
+                  <view
+                    class="user-sales"
+                    wx:if="{{ !isRoomSystem && !isSalesRole }}"
+                  >
                     <view class="icon-svg icon-user-small"></view>
                     <text>业务负责人：</text>
                     <text class="sales-name">{{ item.followerName }}</text>
                   </view>
                   <!-- 排房或SALES：显示跟进状态 -->
-                  <view class="user-sales" wx:if="{{ isRoomSystem || isSalesRole }}">
+                  <view
+                    class="user-sales"
+                    wx:if="{{ isRoomSystem || isSalesRole }}"
+                  >
                     <view
                       class="follow-status-tag {{
                         item.leadStatus == 'FOLLOWED_UP'
@@ -441,7 +439,9 @@
                   }}"
                   >{{ item.intentLeve }}</view
                 >
-                <view wx:if="{{ item.isContract }}" class="contract-badge">已成交</view>
+                <view wx:if="{{ item.isContract }}" class="contract-badge"
+                  >已成交</view
+                >
               </view>
             </view>
 
@@ -496,8 +496,11 @@
               </view>
             </view>
 
-            <!-- 排房版或SALES额外信息行（有效/到店/预产时间） -->
-            <view class="item-meta-row" wx:if="{{ isRoomSystem || isSalesRole }}">
+            <!-- 排房版或SALES额外信息行（意向/有效/到店） -->
+            <view
+              class="item-meta-row"
+              wx:if="{{ isRoomSystem || isSalesRole }}"
+            >
               <view class="meta-tag">
                 <text class="meta-label">意向:</text>
                 <text
@@ -528,7 +531,10 @@
 
             <!-- 底部 footer — 按 isRoomSystem/isSalesRole 区分 -->
             <!-- 非排房非SALES：创建时间 + 查看备注 -->
-            <view class="item-footer" wx:if="{{ !isRoomSystem && !isSalesRole }}">
+            <view
+              class="item-footer"
+              wx:if="{{ !isRoomSystem && !isSalesRole }}"
+            >
               <view class="created-time">
                 <view class="icon-svg icon-clock"></view>
                 <text>创建时间：{{ item.createTime }}</text>
@@ -560,7 +566,10 @@
             </view>
 
             <!-- 排房或SALES底部操作按钮（电话/提醒/查看） -->
-            <view class="item-actions" wx:if="{{ isRoomSystem || isSalesRole }}">
+            <view
+              class="item-actions"
+              wx:if="{{ isRoomSystem || isSalesRole }}"
+            >
               <view
                 class="action-item"
                 catchtap="phoneCall"
@@ -603,6 +612,163 @@
           </view>
         </view>
         <!-- /.customer-list -->
+      </view>
+    </view>
+  </view>
+
+  <!-- ======== 导出客资面板 ======== -->
+  <!-- 遮罩 -->
+  <view
+    class="export-mask {{ exportPanelVisible ? 'visible' : '' }}"
+    bindtap="closeExportPanel"
+  ></view>
+
+  <!-- 底部抽屉 -->
+  <view class="export-panel {{ exportPanelVisible ? 'slide-up' : '' }}">
+    <view class="export-panel-header">
+      <text class="export-panel-title">导出客资</text>
+      <view
+        class="icon-svg icon-x export-close"
+        bindtap="closeExportPanel"
+      ></view>
+    </view>
+
+    <!-- 条件：导出范围 -->
+    <view class="export-section">
+      <text class="export-section-label">导出范围</text>
+      <view class="export-chips">
+        <view
+          class="export-chip {{
+            exportForm.noOrder === '' ? 'chip-active' : ''
+          }}"
+          bindtap="setExportRange"
+          data-val=""
+          >全部</view
+        >
+        <view
+          class="export-chip {{
+            exportForm.noOrder === true ? 'chip-active' : ''
+          }}"
+          bindtap="setExportRange"
+          data-val="noOrder"
+          >未生成订单</view
+        >
+      </view>
+    </view>
+
+    <!-- 条件：业务员 -->
+    <view class="export-section">
+      <text class="export-section-label">业务员</text>
+      <picker
+        bindchange="setExportFollower"
+        mode="selector"
+        value="{{ exportFollowerIndex }}"
+        range="{{ exportFollowerList }}"
+        range-key="name"
+      >
+        <view class="export-picker-btn">
+          <text class="export-picker-val">{{
+            exportFollowerList[exportFollowerIndex]
+              ? exportFollowerList[exportFollowerIndex].name
+              : '不限'
+          }}</text>
+          <view class="icon-svg icon-chevron-down"></view>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 条件：意向度 -->
+    <view class="export-section">
+      <text class="export-section-label">意向度</text>
+      <view class="export-chips">
+        <view
+          class="export-chip {{
+            exportForm.intentLeve === '' ? 'chip-active' : ''
+          }}"
+          bindtap="setExportIntent"
+          data-val=""
+          >不限</view
+        >
+        <view
+          wx:for="{{ tabList }}"
+          wx:key="index"
+          wx:if="{{ item.name !== '全部' }}"
+          class="export-chip {{
+            exportForm.intentLeve === item.name ? 'chip-active' : ''
+          }}"
+          bindtap="setExportIntent"
+          data-val="{{ item.name }}"
+          >{{ item.name }}</view
+        >
+      </view>
+    </view>
+
+    <!-- 条件：创建日期 -->
+    <view class="export-section">
+      <text class="export-section-label">创建日期</text>
+      <!-- 快捷选择 -->
+      <view class="export-chips export-date-shortcuts">
+        <view
+          class="export-chip {{
+            exportDateShortcut === '当日' ? 'chip-active' : ''
+          }}"
+          bindtap="setExportDateShortcut"
+          data-label="当日"
+          >当日</view
+        >
+        <view
+          class="export-chip {{
+            exportDateShortcut === '本周' ? 'chip-active' : ''
+          }}"
+          bindtap="setExportDateShortcut"
+          data-label="本周"
+          >本周</view
+        >
+        <view
+          class="export-chip {{
+            exportDateShortcut === '本月' ? 'chip-active' : ''
+          }}"
+          bindtap="setExportDateShortcut"
+          data-label="本月"
+          >本月</view
+        >
+      </view>
+      <!-- 自定义日期范围 -->
+      <view class="export-date-row">
+        <picker
+          mode="date"
+          bindchange="setExportDateStart"
+          value="{{ exportForm.createTimeStart }}"
+        >
+          <view class="export-date-btn">
+            <text class="export-date-val">{{
+              exportForm.createTimeStart || '开始日期'
+            }}</text>
+          </view>
+        </picker>
+        <text class="export-date-sep">—</text>
+        <picker
+          mode="date"
+          bindchange="setExportDateEnd"
+          value="{{ exportForm.createTimeEnd }}"
+        >
+          <view class="export-date-btn">
+            <text class="export-date-val">{{
+              exportForm.createTimeEnd || '结束日期'
+            }}</text>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="export-actions">
+      <view class="export-reset-btn" bindtap="resetExportForm">重置</view>
+      <view
+        class="export-confirm-btn {{ exportLoading ? 'btn-disabled' : '' }}"
+        bindtap="doExport"
+      >
+        {{ exportLoading ? '导出中...' : '确认导出' }}
       </view>
     </view>
   </view>

@@ -13,50 +13,6 @@
 }
 
 /* ===============================
-   Header
-=============================== */
-.header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(20px);
-  border-bottom: 1rpx solid rgba(243, 244, 246, 0.5);
-}
-
-.header-content {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 32rpx;
-}
-
-.back-btn {
-  width: 72rpx;
-  height: 72rpx;
-  border-radius: 50%;
-  background: #f9fafb;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.2s;
-}
-
-.back-btn:active {
-  background: #f3f4f6;
-}
-
-.header-title {
-  font-size: 36rpx;
-  font-weight: 600;
-  color: #111827;
-}
-
-.header-right-placeholder {
-  width: 72rpx;
-}
-
-/* ===============================
    Main Content Area
 =============================== */
 .main-content {
@@ -555,19 +511,24 @@
 
 .list-filters {
   display: flex;
-  padding: 24rpx;
-  gap: 24rpx;
+  flex-wrap: nowrap;
+  align-items: center;
+  padding: 20rpx 24rpx;
+  gap: 16rpx;
   border-bottom: 1rpx solid #f9fafb;
+  overflow: hidden;
 }
 
 .filter-picker-btn {
   flex: 1;
+  min-width: 0;           /* 允许 flex 子项收缩至 0 */
   background: #f9fafb;
-  padding: 16rpx 24rpx;
+  padding: 12rpx 16rpx;
   border-radius: 16rpx;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 6rpx;
+  overflow: hidden;
 }
 
 .filter-picker-btn .icon-chevron-down {
@@ -577,16 +538,21 @@
 }
 
 .filter-label {
-  font-size: 24rpx;
+  font-size: 22rpx;
   color: #9ca3af;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .filter-value {
-  font-size: 28rpx;
+  font-size: 22rpx;
   font-weight: 500;
   color: #374151;
-  margin-left: 12rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   flex: 1;
+  min-width: 0;
 }
 
 .customer-list {
@@ -665,16 +631,16 @@
 }
 
 .intent-high {
-  color: #1456F0;
-  background: #E8EEFF;
+  color: #1456f0;
+  background: #e8eeff;
 }
 .intent-medium {
-  color: #FF6C11;
-  background: #FFF0E7;
+  color: #ff6c11;
+  background: #fff0e7;
 }
 .intent-low {
-  color: #0BBD71;
-  background: #E7F8F1;
+  color: #0bbd71;
+  background: #e7f8f1;
 }
 
 .item-tracking {
@@ -1004,348 +970,239 @@
 }
 
 /* ===============================
-   排房系统专用样式（rs- 前缀）
+   导出按钮（列表筛选区右侧小按钮）
 =============================== */
-
-/* 线索数据区 */
-.rs-thread-section {
-  margin: 24rpx 28rpx 0;
-  background: #fff;
-  border-radius: 28rpx;
-  padding: 28rpx;
-  box-shadow: 0 4rpx 16rpx rgba(37, 99, 235, 0.08);
-}
-
-.rs-section-header {
-  margin-bottom: 24rpx;
-}
-
-.rs-section-title {
-  font-size: 30rpx;
-  font-weight: 700;
-  color: #1c2438;
-  margin-bottom: 16rpx;
-}
-
-.rs-tabs-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.rs-tabs {
-  display: flex;
-  gap: 12rpx;
-}
-
-.rs-tab {
-  font-size: 24rpx;
-  color: #6b7280;
-  padding: 10rpx 22rpx;
-  background: #f3f4f6;
-  border-radius: 100rpx;
-}
-
-.rs-tab-active {
-  font-size: 24rpx;
-  color: #fff;
-  padding: 10rpx 22rpx;
-  background: #2563eb;
-  border-radius: 100rpx;
-  box-shadow: 0 2rpx 8rpx rgba(37, 99, 235, 0.3);
-}
-
-.rs-picker {
+.export-btn {
   display: flex;
   align-items: center;
   gap: 8rpx;
-  background: #f3f4f6;
+  padding: 14rpx 24rpx;
   border-radius: 100rpx;
-  padding: 10rpx 18rpx;
-}
-
-.rs-picker-title {
-  font-size: 24rpx;
-  color: #374151;
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  color: #ffffff;
+  font-size: 20rpx;
   font-weight: 500;
-}
-
-.rs-picker-label {
-  font-size: 22rpx;
-  color: #9ca3af;
-}
-
-.rs-picker-val {
-  font-size: 24rpx;
-  color: #374151;
-  font-weight: 500;
-  margin: 0 4rpx;
-}
-
-/* 线索指标卡片行 */
-.rs-stats-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16rpx;
-}
-
-.rs-stat-card {
-  background: #f8faff;
-  border-radius: 20rpx;
-  padding: 20rpx 16rpx;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  border: 1rpx solid #e8f0fe;
-}
-
-.rs-stat-icon {
-  width: 56rpx;
-  height: 56rpx;
-  margin-bottom: 10rpx;
-}
-
-.rs-stat-num {
-  font-size: 36rpx;
-  font-weight: 700;
-  color: #1c2438;
-  line-height: 1;
-}
-
-.rs-stat-label {
-  display: flex;
-  align-items: center;
-  gap: 6rpx;
-  font-size: 22rpx;
-  color: #6b7280;
-  margin-top: 6rpx;
-}
-
-.rs-arrow-icon {
-  width: 20rpx;
-  height: 20rpx;
-}
-
-/* 快捷操作行 */
-.rs-actions-row {
-  display: flex;
-  gap: 20rpx;
-  margin: 20rpx 28rpx 0;
-}
-
-.rs-action-card {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  gap: 20rpx;
-  background: #fff;
-  border-radius: 24rpx;
-  padding: 28rpx 24rpx;
-  box-shadow: 0 4rpx 16rpx rgba(37, 99, 235, 0.08);
-}
-
-.rs-action-img {
-  width: 68rpx;
-  height: 68rpx;
   flex-shrink: 0;
+  box-shadow: 0 4rpx 12rpx rgba(99, 102, 241, 0.3);
+  transition: opacity 0.2s;
 }
-
-.rs-action-title {
-  font-size: 28rpx;
-  font-weight: 700;
-  color: #1c2438;
-  margin-bottom: 4rpx;
+.export-btn:active {
+  opacity: 0.8;
 }
-
-.rs-action-desc {
-  font-size: 22rpx;
-  color: #a5b0bb;
-}
-
-/* 意向列表区（排房版） */
-.rs-list-section {
-  margin: 20rpx 28rpx 0;
-  background: #fff;
-  border-radius: 28rpx;
-  overflow: hidden;
-  box-shadow: 0 4rpx 16rpx rgba(37, 99, 235, 0.08);
-}
-
-.rs-intent-tabs {
-  display: flex;
-  border-bottom: 1rpx solid #f0f4ff;
-  gap: 0;
-}
-
-.rs-intent-tab {
-  flex: 1;
-  text-align: center;
-  padding: 24rpx 0 20rpx;
-  font-size: 26rpx;
-  color: #6b7280;
-}
-
-.rs-intent-tab-active {
-  flex: 1;
-  text-align: center;
-  padding: 24rpx 0 20rpx;
-  font-size: 26rpx;
-  border-bottom: 4rpx solid currentColor;
-}
-
-.rs-intent-count {
-  font-size: 22rpx;
-  color: #a5b0bb;
-  font-weight: normal;
-  margin-top: 2rpx;
-}
-
-/* 筛选行 */
-.rs-filter-row {
-  padding: 20rpx 24rpx;
-  border-bottom: 1rpx solid #f0f4ff;
-  display: flex;
-  flex-direction: column;
-  gap: 16rpx;
-}
-
-.rs-input-wrap {
-  background: #f8faff;
-  border-radius: 16rpx;
-  padding: 16rpx 24rpx;
-  border: 1rpx solid #e8f0fe;
-}
-
-.rs-input {
-  width: 100%;
-  font-size: 28rpx;
-  color: #1c2438;
-}
-
-.rs-filters {
-  display: flex;
-  gap: 16rpx;
-}
-
-/* 排房版客户卡片 */
-.rs-customer-item {
-  padding: 24rpx 28rpx;
-  border-bottom: 1rpx solid #f0f4ff;
-}
-
-.rs-item-top {
-  margin-bottom: 16rpx;
-}
-
-.rs-item-status {
-  display: flex;
-  align-items: center;
-  gap: 16rpx;
-}
-
-.rs-followed {
-  font-size: 22rpx;
-  color: #059669;
-  background: #ecfdf5;
-  padding: 6rpx 16rpx;
-  border-radius: 100rpx;
-  flex-shrink: 0;
-}
-
-.rs-not-followed {
-  font-size: 22rpx;
-  color: #ea580c;
-  background: #fff7ed;
-  padding: 6rpx 16rpx;
-  border-radius: 100rpx;
-  flex-shrink: 0;
-}
-
-.rs-item-name {
-  font-size: 30rpx;
-  font-weight: 700;
-  color: #1c2438;
-}
-
-.rs-item-phone {
-  font-size: 26rpx;
-  color: #6b7280;
-}
-
-.rs-item-meta {
-  display: flex;
-  align-items: center;
-  gap: 32rpx;
-  margin-bottom: 12rpx;
-}
-
-.rs-item-tag {
-  display: flex;
-  align-items: center;
-  gap: 8rpx;
-  font-size: 26rpx;
-  color: #4b5563;
-}
-
-.rs-meta-icon {
+.export-btn .icon-svg {
   width: 28rpx;
   height: 28rpx;
+  background-color: #ffffff;
 }
 
-.rs-item-footer {
+/* 搜索框 + 导出按钮横排（排房版） */
+.search-export-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+.search-export-row .search-wrap {
+  flex: 1;
+}
+
+/* icon-download mask */
+.icon-download {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/%3E%3Cpolyline points='7 10 12 15 17 10'/%3E%3Cline x1='12' x2='12' y1='15' y2='3'/%3E%3C/svg%3E");
+}
+
+/* ===============================
+   导出面板遮罩
+=============================== */
+.export-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  z-index: 900;
+  pointer-events: none;
+  transition: background 0.3s;
+}
+.export-mask.visible {
+  background: rgba(0, 0, 0, 0.45);
+  pointer-events: auto;
+}
+
+/* ===============================
+   导出底部抽屉面板
+=============================== */
+.export-panel {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 901;
+  background: #ffffff;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 0 0 env(safe-area-inset-bottom);
+  transform: translateY(100%);
+  transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+  box-shadow: 0 -8rpx 40rpx rgba(0, 0, 0, 0.12);
+}
+.export-panel.slide-up {
+  transform: translateY(0);
+}
+
+.export-panel-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin: 16rpx 0 0;
+  padding: 32rpx 40rpx 24rpx;
+  border-bottom: 1rpx solid #f3f4f6;
 }
 
-.rs-sendback {
-  font-size: 24rpx;
-  color: #ef4444;
-  background: #fff1f2;
-  padding: 10rpx 24rpx;
-  border-radius: 100rpx;
+.export-panel-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #111827;
 }
 
-.rs-follow-btn {
+.export-close {
+  width: 36rpx;
+  height: 36rpx;
+  background-color: #9ca3af;
+}
+
+/* icon-x mask */
+.icon-x {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='18' y1='6' x2='6' y2='18'/%3E%3Cline x1='6' y1='6' x2='18' y2='18'/%3E%3C/svg%3E");
+}
+
+/* 每个筛选条件区块 */
+.export-section {
+  padding: 28rpx 40rpx 0;
+}
+
+.export-section-label {
   font-size: 26rpx;
+  font-weight: 600;
+  color: #374151;
+  display: block;
+  margin-bottom: 18rpx;
+}
+
+/* 多选 chip 组 */
+.export-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.export-chip {
+  padding: 14rpx 28rpx;
+  border-radius: 100rpx;
+  font-size: 26rpx;
+  color: #4b5563;
+  background: #f3f4f6;
+  transition: all 0.2s;
+}
+.export-chip:active {
+  opacity: 0.7;
+}
+.export-chip.chip-active {
   color: #2563eb;
   background: #eff6ff;
-  padding: 10rpx 28rpx;
-  border-radius: 100rpx;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 2rpx #3b82f6;
+}
+
+/* 业务员 picker 按钮 */
+.export-picker-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18rpx 24rpx;
+  background: #f9fafb;
+  border-radius: 16rpx;
+  border: 1rpx solid #e5e7eb;
+}
+.export-picker-btn .icon-chevron-down {
+  width: 28rpx;
+  height: 28rpx;
+  background-color: #9ca3af;
+}
+.export-picker-val {
+  font-size: 28rpx;
+  color: #1f2937;
   font-weight: 500;
+  flex: 1;
 }
 
-.rs-item-actions {
+/* 快捷日期 chip 行与 picker 之间的间距 */
+.export-date-shortcuts {
+  margin-bottom: 20rpx;
+}
+
+/* 日期选择行 */
+.export-date-row {
   display: flex;
   align-items: center;
-  justify-content: space-around;
-  margin-top: 20rpx;
-  padding-top: 20rpx;
-  border-top: 1rpx solid #f0f4ff;
+  gap: 16rpx;
+}
+.export-date-btn {
+  flex: 1;
+  padding: 18rpx 24rpx;
+  background: #f9fafb;
+  border-radius: 16rpx;
+  border: 1rpx solid #e5e7eb;
+  text-align: center;
+}
+.export-date-val {
+  font-size: 26rpx;
+  color: #374151;
+}
+.export-date-sep {
+  font-size: 24rpx;
+  color: #9ca3af;
+  flex-shrink: 0;
 }
 
-.rs-btn-list {
+/* 底部操作按钮 */
+.export-actions {
   display: flex;
-  flex-direction: column;
+  gap: 24rpx;
+  padding: 32rpx 40rpx 40rpx;
+  margin-top: 8rpx;
+}
+
+.export-reset-btn {
+  flex: 1;
+  height: 88rpx;
+  border-radius: 100rpx;
+  background: #f3f4f6;
+  color: #374151;
+  font-size: 30rpx;
+  font-weight: 500;
+  display: flex;
   align-items: center;
-  gap: 8rpx;
+  justify-content: center;
+  transition: background 0.2s;
+}
+.export-reset-btn:active {
+  background: #e5e7eb;
 }
 
-.rs-btn-icon {
-  width: 44rpx;
-  height: 44rpx;
+.export-confirm-btn {
+  flex: 2;
+  height: 88rpx;
+  border-radius: 100rpx;
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  color: #ffffff;
+  font-size: 30rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(99, 102, 241, 0.35);
+  transition: opacity 0.2s;
 }
-
-.rs-btn-text {
-  font-size: 22rpx;
-  color: #4b5563;
+.export-confirm-btn:active {
+  opacity: 0.85;
 }
-
-.rs-blue {
-  color: #2563eb;
-}
-
-.rs-red {
-  color: #ef4444;
+.export-confirm-btn.btn-disabled {
+  opacity: 0.6;
+  pointer-events: none;
 }

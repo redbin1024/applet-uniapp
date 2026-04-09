@@ -69,7 +69,14 @@ Component({
 				},
 				order: "/sub-pages/sales-section-sub/salesSection/orderManage/index",
 				room: "/sub-pages/guest-capital-sub/newGuestCapital/newRoom/room",
-				partum: "/sub-pages/demos/partumcare/service/index",
+				partum: {
+				// 管理员点产康管理 → 产康五菜单入口页
+				'ADMIN': "/sub-pages/demos/partumcare/adminPanel/index",
+				'APP_SUPER_ADMIN': "/sub-pages/demos/partumcare/adminPanel/index",
+				'BOSS': "/sub-pages/demos/partumcare/adminPanel/index",
+				// 产康角色直接进产康项目
+				'default': "/sub-pages/demos/partumcare/service/index"
+			},
 				postpartum_leave: "/sub-pages/demos/partumcare/leaveList/index",
 				service_record: "/sub-pages/demos/partumcare/serviceRecord/index",
 				postpartum_order: "/sub-pages/demos/partumcare/salesSection/order/index",

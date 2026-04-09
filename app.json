@@ -136,7 +136,8 @@
         "partumcare/leaveAsk/index",
         "partumcare/leaveList/index",
         "partumcare/therapistLeave/index",
-        "partumcare/adminServiceList/index"
+        "partumcare/adminServiceList/index",
+        "partumcare/adminPanel/index"
       ]
     },
     {

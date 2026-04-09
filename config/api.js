@@ -160,6 +160,7 @@ module.exports = {
   leadStats: baseUrl + 'mp/customer_track/lead_stats',// 客户线索统计
   contractList: baseUrl + 'mp/customer_track/contract_list',// 查询客户签约列表 
   contractDetail: baseUrl + 'mp/customer_track/contract_detail',// 查询客户签约详情
+  customerTrackExport: baseUrl + 'mp/customer_track/export',// 导出客资
 
 
 
