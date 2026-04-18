@@ -6,7 +6,7 @@ Page({
    * 页面的初始数据
    */
   data: {
-    tel:'',
+    tel: '',
     pageList: [],
     actualPaymentType: 0,
     priceList: [
@@ -31,14 +31,12 @@ Page({
       mealId: "",
       roomIndex: "",
       suiteIndex: "",
-      // contractNotes: "",
-      // contractSignDate: "",
-      // serviceStartDate: "",
-      // serviceEndDate: "",
-      // paymentAmount: "",
-      // serviceStartDate: "",
-      // contractDays: "",
     },
+
+    // ===== 拼房相关 =====
+    roomMode: 'single',          // 'single' | 'multi'
+    roomAssignments: [],         // RoomAssignmentBO[]
+    assignmentSuiteIndexes: [],  // 各阶段 picker 下标
   },
 
   /**
@@ -50,7 +48,7 @@ Page({
       customerId: options.customerId,
       id: options.id,
       tapId: options.tapId ? options.tapId : "",
-      'detail.tel':options.tel?options.tel:''
+      'detail.tel': options.tel ? options.tel : ''
     });
 
     // if (options.id) {
@@ -63,7 +61,7 @@ Page({
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
-  onReady() {},
+  onReady() { },
 
   /**
    * 生命周期函数--监听页面显示
@@ -74,7 +72,7 @@ Page({
       capsuleHeight: App.globalData.capsule.height,
       navbarHeight:
         (App.globalData.capsule.top - App.globalData.system.statusBarHeight) *
-          2 +
+        2 +
         App.globalData.capsule.height +
         App.globalData.system.statusBarHeight,
     });
@@ -83,22 +81,22 @@ Page({
   /**
    * 生命周期函数--监听页面隐藏
    */
-  onHide() {},
+  onHide() { },
 
   /**
    * 生命周期函数--监听页面卸载
    */
-  onUnload() {},
+  onUnload() { },
 
   /**
    * 页面相关事件处理函数--监听用户下拉动作
    */
-  onPullDownRefresh() {},
+  onPullDownRefresh() { },
 
   /**
    * 页面上拉触底事件的处理函数
    */
-  onReachBottom() {},
+  onReachBottom() { },
 
   /**
    * 用户点击右上角分享
@@ -108,54 +106,159 @@ Page({
       "detail.suiteIndex": e.detail.value,
     });
   },
-  onShareAppMessage() {},
-  formSubmit(e) {
-    console.log("form发生了submit事件，携带数据为：", this.data.detail.suiteIndex,e.detail.value);
+  onShareAppMessage() { },
 
-    if (this.data.tapId == "") {
+  // ========== 模式切换 ==========
+  switchRoomMode(e) {
+    const mode = e.currentTarget.dataset.mode;
+    if (mode === this.data.roomMode) return;
+    if (mode === 'multi') {
+      const suiteIdx = this.data.detail.suiteIndex;
+      const suite = suiteIdx !== '' && suiteIdx !== -1 ? this.data.suitesList[suiteIdx] : null;
+      const firstAssignment = {
+        roomId: suite ? suite.roomId : '',
+        roomNumber: suite ? suite.roomNumber : '',
+        startDate: this.data.detail.serviceStartDate || '',
+        endDate: '',
+        sortOrder: 1,
+      };
+      this.setData({
+        roomMode: 'multi',
+        roomAssignments: suite ? [firstAssignment] : [],
+        assignmentSuiteIndexes: suite ? [suiteIdx] : [],
+      });
+    } else {
+      this.setData({
+        roomMode: 'single',
+        roomAssignments: [],
+        assignmentSuiteIndexes: [],
+      });
+    }
+  },
+
+  // ========== 拼房：添加阶段 ==========
+  addRoomAssignment() {
+    const assignments = this.data.roomAssignments;
+    const last = assignments[assignments.length - 1];
+    const newItem = {
+      roomId: '',
+      roomNumber: '',
+      startDate: last ? last.endDate : (this.data.detail.serviceStartDate || ''),
+      endDate: '',
+      sortOrder: assignments.length + 1,
+    };
+    this.setData({
+      roomAssignments: [...assignments, newItem],
+      assignmentSuiteIndexes: [...this.data.assignmentSuiteIndexes, ''],
+    });
+  },
+
+  // ========== 拼房：删除阶段 ==========
+  removeRoomAssignment(e) {
+    const idx = e.currentTarget.dataset.index;
+    const assignments = [...this.data.roomAssignments];
+    const indexes = [...this.data.assignmentSuiteIndexes];
+    assignments.splice(idx, 1);
+    indexes.splice(idx, 1);
+    assignments.forEach((item, i) => { item.sortOrder = i + 1; });
+    this.setData({ roomAssignments: assignments, assignmentSuiteIndexes: indexes });
+  },
+
+  // ========== 拼房：选房 ==========
+  bindAssignmentRoomChange(e) {
+    const idx = e.currentTarget.dataset.index;
+    const val = e.detail.value;
+    const suite = this.data.suitesList[val];
+    const assignments = [...this.data.roomAssignments];
+    const indexes = [...this.data.assignmentSuiteIndexes];
+    assignments[idx].roomId = suite.roomId;
+    assignments[idx].roomNumber = suite.roomNumber;
+    indexes[idx] = val;
+    this.setData({ roomAssignments: assignments, assignmentSuiteIndexes: indexes });
+  },
+
+  // ========== 拼房：开始日期 ==========
+  bindAssignmentStartChange(e) {
+    const idx = e.currentTarget.dataset.index;
+    const val = e.detail.value;
+    const assignments = [...this.data.roomAssignments];
+    assignments[idx].startDate = val;
+    if (idx === 0) this.setData({ 'detail.serviceStartDate': val });
+    this.setData({ roomAssignments: assignments });
+    // 自动计算天数
+    this._recalcDays(assignments);
+  },
+
+  // ========== 拼房：结束日期（联动下一阶段） ==========
+  bindAssignmentEndChange(e) {
+    const idx = e.currentTarget.dataset.index;
+    const val = e.detail.value;
+    const assignments = [...this.data.roomAssignments];
+    assignments[idx].endDate = val;
+    if (idx < assignments.length - 1) assignments[idx + 1].startDate = val;
+    if (idx === assignments.length - 1) this.setData({ 'detail.serviceEndDate': val });
+    this.setData({ roomAssignments: assignments });
+    // 自动计算天数
+    this._recalcDays(assignments);
+  },
+
+  // ===== 拼房天数计算辅助方法 =====
+  _recalcDays(assignments) {
+    const first = assignments[0];
+    const last = assignments[assignments.length - 1];
+    if (first && first.startDate && last && last.endDate) {
+      const days = this.getDaysBetween(first.startDate, last.endDate);
+      if (days > 0) {
+        this.setData({ 'detail.contractDays': days });
+      }
+    }
+  },
+
+  // ========== 拼房校验 ==========
+  validateMultiRoom() {
+    const assignments = this.data.roomAssignments;
+    if (assignments.length < 2) {
+      wx.showToast({ title: '拼房模式至少需要两个房间阶段', icon: 'none', duration: 2000 });
+      return false;
+    }
+    for (let i = 0; i < assignments.length; i++) {
+      const a = assignments[i];
+      if (!a.roomId) { wx.showToast({ title: `第${i + 1}阶段请选择房间`, icon: 'none', duration: 2000 }); return false; }
+      if (!a.startDate || !a.endDate) { wx.showToast({ title: `第${i + 1}阶段请完善时间`, icon: 'none', duration: 2000 }); return false; }
+      if (a.startDate >= a.endDate) { wx.showToast({ title: `第${i + 1}阶段结束须晚于开始`, icon: 'none', duration: 2000 }); return false; }
+      if (i < assignments.length - 1 && a.endDate !== assignments[i + 1].startDate) {
+        wx.showToast({ title: `第${i + 1}阶段结束须与第${i + 2}阶段开始衔接`, icon: 'none', duration: 2500 });
+        return false;
+      }
+    }
+    return true;
+  },
+  formSubmit(e) {
+    console.log('form发生了submit事件，携带数据为：', this.data.detail.suiteIndex, e.detail.value);
+    const isMulti = this.data.roomMode === 'multi';
+
+    if (this.data.tapId == '') {
       if (!e.detail.value.tel) {
-        wx.showToast({
-          title: `请填写联系方式`,
-          icon: "none",
-          duration: 2000,
-        });
-        return
+        wx.showToast({ title: '请填写联系方式', icon: 'none', duration: 2000 }); return;
       }
-      if (!this.data.detail.mealId || this.data.detail.mealId==-1) {
-        wx.showToast({
-          title: `请选择套餐`,
-          icon: "none",
-          duration: 2000,
-        });
-        return
+      if (!this.data.detail.mealId || this.data.detail.mealId == -1) {
+        wx.showToast({ title: '请选择套餐', icon: 'none', duration: 2000 }); return;
       }
-      if (!this.data.detail.suiteIndex || this.data.detail.suiteIndex==-1) {
-        wx.showToast({
-          title: `请选择签约房号，若无数据请退出补充`,
-          icon: "none",
-          duration: 2000,
-        });
-        return
+      // 房间校验
+      if (isMulti) {
+        if (!this.validateMultiRoom()) return;
+      } else {
+        if (!this.data.detail.suiteIndex && this.data.detail.suiteIndex !== 0 || this.data.detail.suiteIndex == -1) {
+          wx.showToast({ title: '请选择签约房号，若无数据请退出补充', icon: 'none', duration: 2000 }); return;
+        }
       }
       if (!e.detail.value.serviceStartDate) {
-        wx.showToast({
-          title: `请选择服务开始时间`,
-          icon: "none",
-          duration: 2000,
-        });
-        return
+        wx.showToast({ title: '请选择服务开始时间', icon: 'none', duration: 2000 }); return;
       }
-      
       if (!e.detail.value.serviceEndDate) {
-        wx.showToast({
-          title: `请选择服务结束时间`,
-          icon: "none",
-          duration: 2000,
-        });
-        return
+        wx.showToast({ title: '请选择服务结束时间', icon: 'none', duration: 2000 }); return;
       }
 
-      // 签约
       let param = {
         ...e.detail.value,
         actualPaymentType: this.data.actualPaymentType,
@@ -163,38 +266,33 @@ Page({
         customerId: this.data.customerId,
         mealId: this.data.detail.mealId
           ? this.data.pageList[this.data.detail.mealId].packageId
-          : "",
-        roomId: this.data.detail.suiteIndex
-          ? this.data.suitesList[this.data.detail.suiteIndex].roomId
-          : "",
+          : '',
       };
-     
-      
-    
+
+      if (isMulti) {
+        param.roomAssignments = this.data.roomAssignments.map((a, i) => ({
+          roomId: a.roomId,
+          startDate: a.startDate,
+          endDate: a.endDate,
+          sortOrder: i + 1,
+        }));
+        param.roomId = this.data.roomAssignments[0].roomId;
+      } else {
+        param.roomId = this.data.detail.suiteIndex !== ''
+          ? this.data.suitesList[this.data.detail.suiteIndex].roomId
+          : '';
+      }
+
       axios.post(api.contract, param).then((res) => {
         if (res.data.code == 200) {
-          wx.showToast({
-            title: "签约成功",
-            icon: "success",
-            duration: 2000,
-          });
-          setTimeout(() => {
-            wx.navigateBack({
-              delta: 1,
-            });
-          }, 500);
+          wx.showToast({ title: '签约成功', icon: 'success', duration: 2000 });
+          setTimeout(() => { wx.navigateBack({ delta: 1 }); }, 500);
         } else {
-          wx.showToast({
-            title: `${res.data.msg}`,
-            icon: "none",
-            duration: 2000,
-          });
+          wx.showToast({ title: `${res.data.msg}`, icon: 'none', duration: 2000 });
         }
       });
     } else {
-      this.setData({
-        visibility: true,
-      });
+      this.setData({ visibility: true });
     }
   },
   bindinput(e) {
@@ -380,7 +478,7 @@ Page({
     //   });
     // }
   },
-  inputPrice1(e){
+  inputPrice1(e) {
     this.setData({
       'detail.otherAmount': e.detail.value,
     });

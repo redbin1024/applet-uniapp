@@ -1,7 +1,7 @@
-<!-- <navigation background="{{'#fff'}}" title='录入订单' isSowArrow="{{true}}"></navigation> -->
 <view class="min-h-screen bg-gradient-wrapper">
   <form bindsubmit="formSubmit">
     <view class="form-card">
+      <!-- 客户姓名 -->
       <view class="form_group">
         <view class="form_con">
           <span class="icon">*</span>
@@ -17,6 +17,8 @@
           />
         </view>
       </view>
+
+      <!-- 联系方式 -->
       <view class="form_group">
         <view class="form_con">
           <span class="icon">*</span>
@@ -32,6 +34,8 @@
           />
         </view>
       </view>
+
+      <!-- 线索来源 -->
       <view class="form_group">
         <view class="form_con">
           <span class="icon">*</span>
@@ -56,6 +60,8 @@
           </picker>
         </view>
       </view>
+
+      <!-- 到店情况 -->
       <view class="form_group">
         <view class="form_con">
           <span class="icon">*</span>
@@ -80,6 +86,8 @@
           </picker>
         </view>
       </view>
+
+      <!-- 到店次数 -->
       <view class="form_group" wx:if="{{ isArrivedAtStoreName == '是' }}">
         <view class="form_con">
           <span class="icon">*</span>
@@ -104,6 +112,8 @@
           </picker>
         </view>
       </view>
+
+      <!-- 选择套餐 -->
       <view class="form_group">
         <view class="form_con">
           <span class="icon">*</span>
@@ -127,6 +137,8 @@
           </picker>
         </view>
       </view>
+
+      <!-- 套餐价格 -->
       <view class="form_group">
         <view class="form_con">
           <span class="icon">*</span>
@@ -142,6 +154,8 @@
           />
         </view>
       </view>
+
+      <!-- 收款方式 -->
       <view class="form_group">
         <view class="form_con">
           <span class="icon">*</span>
@@ -166,6 +180,8 @@
           </radio-group>
         </view>
       </view>
+
+      <!-- 实收 -->
       <view class="form_group">
         <view class="form_con">
           <span class="icon"></span>
@@ -182,6 +198,8 @@
           />
         </view>
       </view>
+
+      <!-- 未收 -->
       <view class="form_group">
         <view class="form_con">
           <span class="icon"></span>
@@ -197,6 +215,8 @@
           />
         </view>
       </view>
+
+      <!-- 其他收费 -->
       <view class="form_group">
         <view class="form_con">
           <span class="icon"></span>
@@ -212,30 +232,8 @@
           />
         </view>
       </view>
-      <view class="form_group">
-        <view class="form_con">
-          <span class="icon">*</span>
-          <view class="form_label">入住房号</view>
-        </view>
-        <view class="form_input">
-          <picker
-            bindchange="bindSuiteChange"
-            mode="selector"
-            value="{{ suiteIndex }}"
-            range-key="{{ 'roomNumber' }}"
-            range="{{ suitesList }}"
-            class="picker-wrapper"
-          >
-            <view class="picker">
-              {{ roomNumber || '请选择' }}
-              <image
-                class="right-icon"
-                src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png"
-              />
-            </view>
-          </picker>
-        </view>
-      </view>
+
+      <!-- ========= 服务开始时间 ========= -->
       <view class="form_group">
         <view class="form_con">
           <span class="icon">*</span>
@@ -259,6 +257,8 @@
           </picker>
         </view>
       </view>
+
+      <!-- ========= 服务结束时间 ========= -->
       <view class="form_group">
         <view class="form_con">
           <span class="icon">*</span>
@@ -281,7 +281,171 @@
             </view>
           </picker>
         </view>
+      </view> </view
+    ><!-- /form-card -->
+
+    <!-- ============================================================
+         入住房间模块（独立卡片，支持模式切换）
+    ============================================================ -->
+    <view class="room-card">
+      <!-- 模式切换 Tab -->
+      <view class="room-mode-tabs">
+        <view
+          class="room-mode-tab {{ roomMode === 'single' ? 'active' : '' }}"
+          data-mode="single"
+          bindtap="switchRoomMode"
+          >单房间</view
+        >
+        <view
+          class="room-mode-tab {{ roomMode === 'multi' ? 'active' : '' }}"
+          data-mode="multi"
+          bindtap="switchRoomMode"
+          >拼房模式</view
+        >
       </view>
+
+      <!-- ---- 单房间模式 ---- -->
+      <view wx:if="{{ roomMode === 'single' }}">
+        <view class="room-card-row">
+          <view class="form_con">
+            <span class="icon">*</span>
+            <view class="form_label">入住房号</view>
+          </view>
+          <view class="form_input">
+            <picker
+              bindchange="bindSuiteChange"
+              mode="selector"
+              value="{{ suiteIndex }}"
+              range-key="{{ 'roomNumber' }}"
+              range="{{ suitesList }}"
+              class="picker-wrapper"
+            >
+              <view class="picker">
+                {{ roomNumber || '请选择' }}
+                <image
+                  class="right-icon"
+                  src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png"
+                />
+              </view>
+            </picker>
+          </view>
+        </view>
+      </view>
+
+      <!-- ---- 拼房模式 ---- -->
+      <view wx:if="{{ roomMode === 'multi' }}">
+        <!-- 表头 -->
+        <view class="multi-room-header">
+          <view class="mh-room">房间号</view>
+          <view class="mh-date">开始时间</view>
+          <view class="mh-date">结束时间</view>
+          <view class="mh-del"></view>
+        </view>
+
+        <!-- 阶段列表 -->
+        <block wx:for="{{ roomAssignments }}" wx:key="sortOrder">
+          <view class="multi-room-row {{ index % 2 === 1 ? 'row-alt' : '' }}">
+            <!-- 阶段序号 -->
+            <view class="stage-badge">第{{ item.sortOrder }}段</view>
+            <view class="multi-room-row-body">
+              <!-- 房间选择 -->
+              <picker
+                bindchange="bindAssignmentRoomChange"
+                mode="selector"
+                value="{{ assignmentSuiteIndexes[index] }}"
+                range-key="{{ 'roomNumber' }}"
+                range="{{ suitesList }}"
+                data-index="{{ index }}"
+                class="picker-wrapper"
+              >
+                <view
+                  class="multi-picker {{ item.roomId ? '' : 'placeholder' }}"
+                >
+                  {{ item.roomNumber || '选择房间' }}
+                  <image
+                    class="right-icon"
+                    src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png"
+                  />
+                </view>
+              </picker>
+
+              <!-- 时间行 -->
+              <view class="date-row">
+                <!-- 开始日期 -->
+                <picker
+                  mode="date"
+                  bindchange="bindAssignmentStartChange"
+                  value="{{ item.startDate }}"
+                  data-index="{{ index }}"
+                  class="date-picker-wrapper"
+                >
+                  <view
+                    class="date-picker-view {{
+                      item.startDate ? '' : 'placeholder'
+                    }}"
+                  >
+                    <text class="date-picker-label">入住</text>
+                    <text>{{ item.startDate || '选择' }}</text>
+                  </view>
+                </picker>
+
+                <view class="date-arrow">→</view>
+
+                <!-- 结束日期 -->
+                <picker
+                  mode="date"
+                  bindchange="bindAssignmentEndChange"
+                  value="{{ item.endDate }}"
+                  data-index="{{ index }}"
+                  class="date-picker-wrapper"
+                >
+                  <view
+                    class="date-picker-view {{
+                      item.endDate ? '' : 'placeholder'
+                    }}"
+                  >
+                    <text class="date-picker-label">离开</text>
+                    <text>{{ item.endDate || '选择' }}</text>
+                  </view>
+                </picker>
+              </view>
+            </view>
+
+            <!-- 删除按钮 -->
+            <view
+              class="del-btn"
+              bindtap="removeRoomAssignment"
+              data-index="{{ index }}"
+            >
+              <view class="del-icon">×</view>
+            </view>
+          </view>
+        </block>
+
+        <!-- 添加按钮 -->
+        <view class="add-stage-btn" bindtap="addRoomAssignment">
+          <view class="add-icon">＋</view>
+          <view class="add-text">添加房间阶段</view>
+        </view>
+
+        <!-- 拼房预览 -->
+        <view class="room-preview" wx:if="{{ roomAssignments.length > 0 }}">
+          <text class="preview-label">房间路径：</text>
+          <text class="preview-content">
+            <block wx:for="{{ roomAssignments }}" wx:key="sortOrder"
+              >{{ item.roomNumber || '?'
+              }}{{ index < roomAssignments.length - 1 ? ' → ' : '' }}</block
+            >
+          </text>
+        </view>
+      </view> </view
+    ><!-- /room-card -->
+
+    <!-- ============================================================
+         其余字段卡片
+    ============================================================ -->
+    <view class="form-card mt-card">
+      <!-- 签约时间 -->
       <view class="form_group">
         <view class="form_con">
           <span class="icon">*</span>
@@ -305,6 +469,8 @@
           </picker>
         </view>
       </view>
+
+      <!-- 预产期 -->
       <view class="form_group">
         <view class="form_con">
           <span class="icon"></span>
@@ -328,6 +494,8 @@
           </picker>
         </view>
       </view>
+
+      <!-- 宝妈身份证 -->
       <view class="form_group">
         <view class="form_con">
           <view class="form_label">宝妈身份证</view>
@@ -342,6 +510,8 @@
           />
         </view>
       </view>
+
+      <!-- 宝妈生日 -->
       <view class="form_group">
         <view class="form_con">
           <span class="icon"></span>
@@ -365,6 +535,8 @@
           </picker>
         </view>
       </view>
+
+      <!-- 备注 -->
       <view class="form_group flex-col">
         <view class="form_con full-width">
           <span class="icon"></span>
@@ -379,8 +551,10 @@
             value="{{ contractNotes }}"
           />
         </view>
-      </view>
-    </view>
+      </view> </view
+    ><!-- /form-card -->
+
+    <!-- 提交按钮 -->
     <view class="btn-area">
       <button class="btn_class" formType="submit">确定</button>
     </view>

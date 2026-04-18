@@ -267,11 +267,42 @@
                     style="left: {{ cell.offset }}rpx; width: {{
                       cell.width
                     }}rpx;"
+                    bindtap="room"
+                    data-item="{{ cell }}"
                   >
                     <view class="cell-content">
                       <view class="cell-date">{{ cell.startTime }}</view>
-                      <view class="cell-name">{{ cell.customerName }}</view>
+                      <view class="cell-name">
+                        {{ cell.customerName }}
+                        <!-- 拼房标识 -->
+                        <view
+                          wx:if="{{
+                            cell.roomAssignments &&
+                              cell.roomAssignments.length > 1
+                          }}"
+                          class="cell-multi-badge"
+                          >拼</view
+                        >
+                      </view>
                       <view class="cell-date">{{ cell.endTime }}</view>
+                    </view>
+                    <!-- 拼房路径（宽度足够时显示） -->
+                    <view
+                      wx:if="{{
+                        cell.roomAssignments &&
+                          cell.roomAssignments.length > 1 &&
+                          cell.width > 120
+                      }}"
+                      class="cell-room-path"
+                    >
+                      <block
+                        wx:for="{{ cell.roomAssignments }}"
+                        wx:key="sortOrder"
+                        >{{ item.roomNumber || '?'
+                        }}{{
+                          index < cell.roomAssignments.length - 1 ? '→' : ''
+                        }}</block
+                      >
                     </view>
                   </view>
                 </view>
@@ -293,10 +324,52 @@
       <view class="popList1"> 客户姓名: </view>
       <view class="popList2">{{ roomXX.customerName }}</view>
     </view>
-    <view class="popList">
+
+    <!-- 单房间或拼房展示 -->
+    <view
+      class="popList"
+      wx:if="{{
+        !roomXX.roomAssignments || roomXX.roomAssignments.length <= 1
+      }}"
+    >
       <view class="popList1"> 入住房号: </view>
       <view class="popList2">{{ roomXX.roomNumber }}</view>
     </view>
+    <!-- 拼房标识 + 路径 -->
+    <view
+      wx:if="{{ roomXX.roomAssignments && roomXX.roomAssignments.length > 1 }}"
+    >
+      <view class="popList">
+        <view class="popList1"> 入住房号: </view>
+        <view class="popList2 multi-room-path">
+          <block wx:for="{{ roomXX.roomAssignments }}" wx:key="sortOrder"
+            >{{ item.roomNumber || '?'
+            }}{{
+              index < roomXX.roomAssignments.length - 1 ? ' → ' : ''
+            }}</block
+          >
+        </view>
+      </view>
+      <!-- 阶段明细 -->
+      <view class="popList multi-stage-header">
+        <view class="popList1">拼房详情:</view>
+        <view class="popList2"></view>
+      </view>
+      <view
+        wx:for="{{ roomXX.roomAssignments }}"
+        wx:key="sortOrder"
+        class="popList stage-row"
+      >
+        <view class="stage-badge-sm">第{{ item.sortOrder }}段</view>
+        <view class="stage-info">
+          <view class="stage-room-no">{{ item.roomNumber || '--' }}号房</view>
+          <view class="stage-date"
+            >{{ item.startDate }} — {{ item.endDate }}</view
+          >
+        </view>
+      </view>
+    </view>
+
     <view class="popList" wx:if="{{ roomXX.status == 1 }}">
       <view class="popList1"> 入住时间: </view>
       <view class="popList2">{{ roomXX.checkInDate }}</view>

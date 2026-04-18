@@ -1,160 +1,207 @@
-<view class="main">
-	<view class="list">
-		<view>
-			姓名
-		</view>
-		<view>
-			{{orderDetailList.name?orderDetailList.name:'--'}}
-		</view>
-	</view>
-	<view class="fgx"></view>
-	<view class="list">
-		<view>
-			联系方式
-		</view>
-		<view>
-			{{orderDetailList.tel?orderDetailList.tel:'--'}}
-		</view>
-	</view>
-	<view class="fgx"></view>
-	<view class="list">
-		<view>
-			线索来源
-		</view>
-		<view>
-			{{orderDetailList.source?orderDetailList.source:'--'}}
-		</view>
-	</view>
-	<view class="fgx"></view>
-	<view class="list">
-		<view>
-			是否到店
-		</view>
-		<view>
-			{{orderDetailList.isToStore?'是':'否'}}
-		</view>
-	</view>
-	<view class="fgx"></view>
-	<view class="list">
-		<view>
-			已购套餐
-		</view>
-		<view>
-			{{orderDetailList.mealName?orderDetailList.mealName:''}}
-		</view>
-	</view>
-	<view class="fgx"></view>
-	<view class="list">
-		<view>
-			套餐价格
-		</view>
-		<view>
-			{{orderDetailList.mealAmount?orderDetailList.mealAmount:''}}
-		</view>
-	</view>
-	<view class="fgx"></view>
-	<view class="list">
-		<view>
-			收款方式
-		</view>
-		<view>
-			{{orderDetailList.actualPaymentType==0?'交定金':'交合同金'}}
-		</view>
-	</view>
-	<view class="fgx"></view>
-	<view class="list">
-		<view>
-			实收
-		</view>
-		<view>
-			{{orderDetailList.paymentAmount?orderDetailList.paymentAmount:'--'}}
-		</view>
-	</view>
-	<view class="fgx"></view>
-	<view class="list">
-		<view>
-			未收
-		</view>
-		<view>
-			{{orderDetailList.unpaidAmount?orderDetailList.unpaidAmount:'--'}}
-		</view>
-	</view>
-	<view class="fgx"></view>
+<view class="page-wrapper">
+  <!-- 顶部客户信息卡片 -->
+  <view class="hero-card">
+    <view class="hero-avatar">{{
+      orderDetailList.name ? orderDetailList.name[0] : '?'
+    }}</view>
+    <view class="hero-info">
+      <view class="hero-name">{{ orderDetailList.name || '--' }}</view>
+      <view class="hero-tel">{{ orderDetailList.tel || '--' }}</view>
+    </view>
+    <view
+      class="hero-badge {{
+        orderDetailList.isToStore ? 'badge-green' : 'badge-gray'
+      }}"
+    >
+      {{ orderDetailList.isToStore ? '已到店' : '未到店' }}
+    </view>
+  </view>
 
-	<view class="list">
-		<view>
-			其他收费
-		</view>
-		<view>
-			{{orderDetailList.otherAmount?orderDetailList.otherAmount:'--'}}
-		</view>
-	</view>
-	<view class="fgx"></view>
-	<view class="list">
-		<view>
-			入住房号
-		</view>
-		<view>
-			{{orderDetailList.roomNumber?orderDetailList.roomNumber:'--'}}
-		</view>
-	</view>
-	<view class="fgx"></view>
-	<view class="list">
-		<view>
-			服务开始时间
-		</view>
-		<view>
-			{{orderDetailList.serviceStartDate?orderDetailList.serviceStartDate:'--'}}
-		</view>
-	</view>
-	<view class="fgx"></view>
-	<view class="list">
-		<view>
-			服务结束时间
-		</view>
-		<view>
-			{{orderDetailList.serviceEndDate?orderDetailList.serviceEndDate:'--'}}
-		</view>
-	</view>
-	<view class="fgx"></view>
-	<view class="list">
-		<view>
-			签约时间
-		</view>
-		<view>
-			{{orderDetailList.contractSignDate?orderDetailList.contractSignDate:'--'}}
-		</view>
-	</view>
-	<view class="fgx"></view>
-	<view class="list">
-		<view>
-			宝妈生日
-		</view>
-		<view>
-			{{orderDetailList.momBirthday?orderDetailList.momBirthday:'--'}}
-		</view>
-	</view>
-	<view class="fgx"></view>
-	<view class="list">
-		<view>
-			预产期
-		</view>
-		<view>
-			{{orderDetailList.dueDate?orderDetailList.dueDate:'--'}}
-		</view>
-	</view>
-	<view class="fgx"></view>
-	<view>
-		<view class="title">
-			签约备注
-		</view>
-		<view>
-			<textarea value="{{orderDetailList.contractNotes}}" disabled class="textarea"/>
-		</view>
-	</view>
+  <!-- 套餐信息卡片 -->
+  <view class="section-card">
+    <view class="section-header">
+      <view class="section-dot dot-blue"></view>
+      <view class="section-title">套餐信息</view>
+    </view>
+    <view class="row-group">
+      <view class="info-row">
+        <view class="info-label">已购套餐</view>
+        <view class="info-value primary">{{
+          orderDetailList.mealName || '--'
+        }}</view>
+      </view>
+      <view class="info-row">
+        <view class="info-label">套餐价格</view>
+        <view class="info-value money"
+          >¥ {{ orderDetailList.mealAmount || '--' }}</view
+        >
+      </view>
+      <view class="info-row">
+        <view class="info-label">线索来源</view>
+        <view class="info-value">{{ orderDetailList.source || '--' }}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 收款信息卡片 -->
+  <view class="section-card">
+    <view class="section-header">
+      <view class="section-dot dot-emerald"></view>
+      <view class="section-title">收款信息</view>
+    </view>
+    <view class="row-group">
+      <view class="info-row">
+        <view class="info-label">收款方式</view>
+        <view class="info-value tag-text">{{
+          orderDetailList.actualPaymentType == 0 ? '交定金' : '交合同金'
+        }}</view>
+      </view>
+      <view class="info-row">
+        <view class="info-label">实收金额</view>
+        <view class="info-value money-green"
+          >¥ {{ orderDetailList.paymentAmount || '--' }}</view
+        >
+      </view>
+      <view class="info-row">
+        <view class="info-label">未收金额</view>
+        <view class="info-value money-red"
+          >¥ {{ orderDetailList.unpaidAmount || '--' }}</view
+        >
+      </view>
+      <view class="info-row" wx:if="{{ orderDetailList.otherAmount }}">
+        <view class="info-label">其他收费</view>
+        <view class="info-value">¥ {{ orderDetailList.otherAmount }}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 入住信息卡片 -->
+  <view class="section-card">
+    <view class="section-header">
+      <view class="section-dot dot-purple"></view>
+      <view class="section-title">入住信息</view>
+    </view>
+    <view class="row-group">
+      <!-- 单房间 -->
+      <view
+        class="info-row"
+        wx:if="{{
+          !orderDetailList.roomAssignments ||
+            orderDetailList.roomAssignments.length <= 1
+        }}"
+      >
+        <view class="info-label">入住房号</view>
+        <view class="info-value room-no">{{
+          orderDetailList.roomNumber || '--'
+        }}</view>
+      </view>
+
+      <!-- 拼房模式 -->
+      <view
+        wx:if="{{
+          orderDetailList.roomAssignments &&
+            orderDetailList.roomAssignments.length > 1
+        }}"
+      >
+        <view class="info-row">
+          <view class="info-label">入住房号</view>
+          <view
+            class="info-value"
+            style="flex-direction: column; align-items: flex-end; gap: 6rpx"
+          >
+            <view class="multi-path-text">
+              <block
+                wx:for="{{ orderDetailList.roomAssignments }}"
+                wx:key="sortOrder"
+                >{{ item.roomNumber || '?'
+                }}{{
+                  index < orderDetailList.roomAssignments.length - 1
+                    ? ' → '
+                    : ''
+                }}</block
+              >
+            </view>
+            <view class="multi-tag">拼房</view>
+          </view>
+        </view>
+        <view class="multi-stage-list">
+          <view class="multi-stage-title">换房详情</view>
+          <view
+            class="stage-item"
+            wx:for="{{ orderDetailList.roomAssignments }}"
+            wx:key="sortOrder"
+          >
+            <view class="stage-badge-sm">第{{ item.sortOrder }}段</view>
+            <view class="stage-info">
+              <view class="stage-room-no"
+                >{{ item.roomNumber || '--' }}号房</view
+              >
+              <view class="stage-date"
+                >{{ item.startDate }} — {{ item.endDate }}</view
+              >
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="divider-thin"></view>
+      <view class="date-block">
+        <view class="date-col">
+          <view class="date-label">服务开始</view>
+          <view class="date-value">{{
+            orderDetailList.serviceStartDate || '--'
+          }}</view>
+        </view>
+        <view class="date-arrow-icon">→</view>
+        <view class="date-col">
+          <view class="date-label">服务结束</view>
+          <view class="date-value">{{
+            orderDetailList.serviceEndDate || '--'
+          }}</view>
+        </view>
+      </view>
+      <view class="info-row">
+        <view class="info-label">签约时间</view>
+        <view class="info-value">{{
+          orderDetailList.contractSignDate || '--'
+        }}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 个人信息卡片 -->
+  <view class="section-card">
+    <view class="section-header">
+      <view class="section-dot dot-rose"></view>
+      <view class="section-title">个人信息</view>
+    </view>
+    <view class="row-group">
+      <view class="info-row">
+        <view class="info-label">宝妈生日</view>
+        <view class="info-value">{{
+          orderDetailList.momBirthday || '--'
+        }}</view>
+      </view>
+      <view class="info-row">
+        <view class="info-label">预产期</view>
+        <view class="info-value">{{ orderDetailList.dueDate || '--' }}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 备注卡片 -->
+  <view class="section-card" wx:if="{{ orderDetailList.contractNotes }}">
+    <view class="section-header">
+      <view class="section-dot dot-amber"></view>
+      <view class="section-title">签约备注</view>
+    </view>
+    <view class="notes-box">{{ orderDetailList.contractNotes }}</view>
+  </view>
+
+  <view class="bottom-spacer"></view>
 </view>
-<view class="black">
-</view>
+
+<!-- 底部按钮 -->
 <view class="btn-area">
-	<button class="btn_class" bindtap="next">修改</button>
+  <button class="btn_class" bindtap="next">修改信息</button>
 </view>

@@ -100,7 +100,13 @@
           />
         </view>
       </view>
-      <view class="form_group">
+      <!-- 入住房号：单房间 -->
+      <view
+        class="form_group"
+        wx:if="{{
+          !detail.roomAssignments || detail.roomAssignments.length <= 1
+        }}"
+      >
         <view class="form_con">
           <view class="form_label">入住房号</view>
         </view>
@@ -112,6 +118,53 @@
             value="{{ detail.roomNumber }}"
             placeholder=""
           />
+        </view>
+      </view>
+
+      <!-- 入住房号：拼房模式 -->
+      <view
+        wx:if="{{
+          detail.roomAssignments && detail.roomAssignments.length > 1
+        }}"
+      >
+        <!-- 标题行：路径摘要 -->
+        <view class="form_group">
+          <view class="form_con">
+            <view class="form_label">入住房号</view>
+          </view>
+          <view
+            class="form_input"
+            style="flex-direction: column; align-items: flex-end; gap: 6rpx"
+          >
+            <view class="multi-path-text">
+              <block wx:for="{{ detail.roomAssignments }}" wx:key="sortOrder"
+                >{{ item.roomNumber || '?'
+                }}{{
+                  index < detail.roomAssignments.length - 1 ? ' → ' : ''
+                }}</block
+              >
+            </view>
+            <view class="multi-tag">拼房</view>
+          </view>
+        </view>
+        <!-- 阶段明细展开列表 -->
+        <view class="multi-stage-list">
+          <view class="multi-stage-title">换房详情</view>
+          <view
+            class="stage-item"
+            wx:for="{{ detail.roomAssignments }}"
+            wx:key="sortOrder"
+          >
+            <view class="stage-badge-sm">第{{ item.sortOrder }}段</view>
+            <view class="stage-info">
+              <view class="stage-room-no"
+                >{{ item.roomNumber || '--' }}号房</view
+              >
+              <view class="stage-date"
+                >{{ item.startDate }} — {{ item.endDate }}</view
+              >
+            </view>
+          </view>
         </view>
       </view>
       <view class="form_group">
