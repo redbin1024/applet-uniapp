@@ -124,9 +124,10 @@
               </view>
               <text class="amount-text">实收金额</text>
             </view>
-            <text class="amount-value"
-              >¥{{ item.paymentAmount || '0.00' }}</text
-            >
+            <view class="amount-right">
+              <text class="amount-value">¥{{ item.paymentAmount || '0.00' }}</text>
+              <text class="stay-days-chip" wx:if="{{ item.stayDays }}">已住 {{ item.stayDays }} 天</text>
+            </view>
           </view>
 
           <!-- Info Grid -->

@@ -29,23 +29,15 @@
       </view>
     </block>
 
-    <!-- ② Banner — 文案按 isRoomSystem 区分（两种模式相同卡片样式） -->
+    <!-- ② Banner -->
     <view class="banner-section">
       <view class="banner-card">
         <view class="decor-1"></view>
         <view class="decor-2"></view>
         <view class="banner-content">
-          <text class="banner-subtitle">{{
-            isRoomSystem ? '高效排房' : '助力商家'
-          }}</text>
-          <text class="banner-title">{{
-            isRoomSystem ? '客资智能管理' : '高效会员招募'
-          }}</text>
-          <text class="banner-desc">{{
-            isRoomSystem
-              ? '排房系统客资管理，精准跟进客户'
-              : '智能化客资管理，提升转化效率'
-          }}</text>
+          <text class="banner-subtitle">助力商家</text>
+          <text class="banner-title">高效会员招募</text>
+          <text class="banner-desc">智能化客资管理，提升转化效率</text>
         </view>
         <view class="banner-icon-bg">
           <view class="icon-svg icon-users banner-icon"></view>
@@ -169,9 +161,9 @@
       </view>
     </view>
 
-    <!-- ④ 快捷操作 — 按 isRoomSystem/isSalesRole 显示不同入口 -->
-    <!-- 非排房非SALES：客户公海 / 订单查看 / 客户存档 -->
-    <view class="quick-actions" wx:if="{{ !isRoomSystem && !isSalesRole }}">
+    <!-- ④ 快捷操作 — 按 isSalesRole 显示不同入口 -->
+    <!-- 非SALES：客户公海 / 订单查看 / 客户存档 -->
+    <view class="quick-actions" wx:if="{{ !isSalesRole }}">
       <view class="action-btn" bindtap="highSeas">
         <view class="action-icon-wrapper grad-blue-indigo">
           <view class="icon-svg icon-users text-white"></view>
@@ -192,8 +184,8 @@
       </view>
     </view>
 
-    <!-- 排房或SALES：客资录入 / 订单管理 -->
-    <view class="quick-actions" wx:if="{{ isRoomSystem || isSalesRole }}">
+    <!-- SALES：客资录入 / 订单管理 -->
+    <view class="quick-actions" wx:if="{{ isSalesRole }}">
       <view class="action-btn" bindtap="highSeas">
         <view class="action-icon-wrapper grad-blue-indigo">
           <view class="icon-svg icon-user-plus text-white"></view>
@@ -208,8 +200,8 @@
       </view>
     </view>
 
-    <!-- ⑤ 标签分类 — 仅非排房非SALES显示 -->
-    <view class="tags-section" wx:if="{{ !isRoomSystem && !isSalesRole }}">
+    <!-- ⑤ 标签分类 — 仅非SALES显示 -->
+    <view class="tags-section" wx:if="{{ !isSalesRole }}">
       <view class="tags-card">
         <text class="tags-title">标签分类</text>
         <view class="tags-list">
@@ -247,7 +239,7 @@
       </view>
     </view>
 
-    <!-- ⑥ 客户列表（相同卡片样式，内部字段/动作按 isRoomSystem 区分） -->
+    <!-- ⑥ 客户列表（内部字段/动作按 isSalesRole 区分） -->
     <view class="list-section">
       <view class="list-card">
         <!-- Tab 栏（两种模式相同） -->
@@ -287,9 +279,9 @@
           </view>
         </view>
 
-        <!-- 筛选器 — 按 isRoomSystem/isSalesRole 区分 -->
-        <!-- 非排房非SALES：负责人 + 本月/历史 + 导出 -->
-        <view class="list-filters" wx:if="{{ !isRoomSystem && !isSalesRole }}">
+        <!-- 筛选器 — 按 isSalesRole 区分 -->
+        <!-- 非SALES：负责人 + 本月/历史 + 导出 -->
+        <view class="list-filters" wx:if="{{ !isSalesRole }}">
           <picker
             bindchange="bindPickerChange4"
             mode="selector"
@@ -324,10 +316,10 @@
           </view>
         </view>
 
-        <!-- 排房或SALES：姓名搜索 + 提醒状态 + 本月/历史 + 导出 -->
+        <!-- SALES：姓名搜索 + 提醒状态 + 本月/历史 + 导出 -->
         <view
           class="list-filters-col"
-          wx:if="{{ isRoomSystem || isSalesRole }}"
+          wx:if="{{ isSalesRole }}"
         >
           <view class="search-export-row">
             <view class="search-wrap">
@@ -394,26 +386,24 @@
                   <view class="user-name-phone">
                     <text class="user-name">{{ item.name }}</text>
                     <view class="icon-svg icon-phone"></view>
-                    <!-- 排房版或SALES隐藏手机号 -->
+                    <!-- SALES隐藏手机号 -->
                     <text class="user-phone">{{
-                      isRoomSystem || isSalesRole
-                        ? filter.toHide(item.tel)
-                        : item.tel
+                      isSalesRole ? filter.toHide(item.tel) : item.tel
                     }}</text>
                   </view>
-                  <!-- 非排房非SALES：显示业务负责人 -->
+                  <!-- 非SALES：显示业务负责人 -->
                   <view
                     class="user-sales"
-                    wx:if="{{ !isRoomSystem && !isSalesRole }}"
+                    wx:if="{{ !isSalesRole }}"
                   >
                     <view class="icon-svg icon-user-small"></view>
                     <text>业务负责人：</text>
                     <text class="sales-name">{{ item.followerName }}</text>
                   </view>
-                  <!-- 排房或SALES：显示跟进状态 -->
+                  <!-- SALES：显示跟进状态 -->
                   <view
                     class="user-sales"
-                    wx:if="{{ isRoomSystem || isSalesRole }}"
+                    wx:if="{{ isSalesRole }}"
                   >
                     <view
                       class="follow-status-tag {{
@@ -496,10 +486,10 @@
               </view>
             </view>
 
-            <!-- 排房版或SALES额外信息行（意向/有效/到店） -->
+            <!-- SALES额外信息行（意向/有效/到店） -->
             <view
               class="item-meta-row"
-              wx:if="{{ isRoomSystem || isSalesRole }}"
+              wx:if="{{ isSalesRole }}"
             >
               <view class="meta-tag">
                 <text class="meta-label">意向:</text>
@@ -529,11 +519,11 @@
               </view>
             </view>
 
-            <!-- 底部 footer — 按 isRoomSystem/isSalesRole 区分 -->
-            <!-- 非排房非SALES：创建时间 + 查看备注 -->
+            <!-- 底部 footer — 按 isSalesRole 区分 -->
+            <!-- 非SALES：创建时间 + 查看备注 -->
             <view
               class="item-footer"
-              wx:if="{{ !isRoomSystem && !isSalesRole }}"
+              wx:if="{{ !isSalesRole }}"
             >
               <view class="created-time">
                 <view class="icon-svg icon-clock"></view>
@@ -542,8 +532,8 @@
               <button class="view-remark-btn">备注</button>
             </view>
 
-            <!-- 排房或SALES：退回公海 + 写跟进 + 操作按钮行 -->
-            <view class="item-footer" wx:if="{{ isRoomSystem || isSalesRole }}">
+            <!-- SALES：退回公海 + 写跟进 + 操作按钮行 -->
+            <view class="item-footer" wx:if="{{ isSalesRole }}">
               <view class="created-time">
                 <view class="icon-svg icon-clock"></view>
                 <text>预产：{{ item.dueDate ? item.dueDate : '-' }}</text>
@@ -565,10 +555,10 @@
               </view>
             </view>
 
-            <!-- 排房或SALES底部操作按钮（电话/提醒/查看） -->
+            <!-- SALES底部操作按钮（电话/提醒/查看） -->
             <view
               class="item-actions"
-              wx:if="{{ isRoomSystem || isSalesRole }}"
+              wx:if="{{ isSalesRole }}"
             >
               <view
                 class="action-item"

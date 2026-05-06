@@ -317,41 +317,106 @@ let datess=this.getOccupationStyless(lastMonth,lastMonths)
      }
  })
  },
+ // 内存缓存：{ "${suitesId}|${year}|${month}": rawListData }
+ _checkinCache: {},
+ _checkinLastSuiteId: undefined,
  checkinStatus(){
   let left=this
-  let data={
-  }
+  // 解析当前选中的基准年月（API month 为 0-11）
+  let baseYear, baseMonth0
   if (left.data.date3) {
-    let date=left.data.date3.split('-')
-    data.year=date[0]
-    data.month=date[1]-1
+    const parts = left.data.date3.split('-')
+    baseYear = Number(parts[0])
+    baseMonth0 = Number(parts[1]) - 1
+  } else {
+    baseYear = Number(left.data.year)
+    baseMonth0 = Number(left.data.month) - 1
   }
-  if(left.data.date3=='请选择时间'||left.data.date3==''){
-    data.month=left.data.month-1
-    data.year=left.data.year
+  const suitesId = left.data.suiteId || ''
+  // 条件（suiteId）变化时清空缓存
+  if (left._checkinLastSuiteId !== suitesId) {
+    left._checkinCache = {}
+    left._checkinLastSuiteId = suitesId
   }
-  if(left.data.suiteId){
-    data.suitesId=left.data.suiteId
+
+  // 当前月及前三和后三月共 7 个月
+  const targets = []
+  for (let offset = -3; offset <= 3; offset++) {
+    let y = baseYear
+    let m = baseMonth0 + offset
+    while (m < 0) { m += 12; y -= 1 }
+    while (m > 11) { m -= 12; y += 1 }
+    targets.push({ year: y, month: m })
   }
- axios.get(api.checkinStatus,data).then(res => {
-   if(res.data.code==200){
-     let listData=res.data.data
-     listData.forEach(item => {
-       item.checkOutDates=item.checkOutDate?item.checkOutDate.slice(5):''
-       item.reservationStarts=item.reservationStart?item.reservationStart.slice(5):''
-       item.reservationEnds=item.reservationEnd?item.reservationEnd.slice(5):''
-     });
-     left.setData({
-      checkinStatusList:listData
-     })
-   }else{
-     wx.showToast({
-       title: res.data.msg,
-       icon: 'none',
-       duration: 2000//持续的时间
-     })
-   } 
-})
+
+  const fetchOne = (t) => {
+    const key = `${suitesId}|${t.year}|${t.month}`
+    // 命中缓存（包含进行中的 Promise）：直接复用，避免并发重复请求
+    if (left._checkinCache[key]) {
+      return left._checkinCache[key]
+    }
+    const params = { year: t.year, month: t.month }
+    if (suitesId) params.suitesId = suitesId
+    const p = axios.get(api.checkinStatus, params).then(res => {
+      if (res.data.code == 200) {
+        return res.data.data || []
+      } else {
+        wx.showToast({ title: res.data.msg, icon: 'none', duration: 2000 })
+        // 失败不缓存，允许下次重试
+        delete left._checkinCache[key]
+        return []
+      }
+    }).catch(() => {
+      delete left._checkinCache[key]
+      return []
+    })
+    left._checkinCache[key] = p
+    return p
+  }
+
+  Promise.all(targets.map(fetchOne)).then(results => {
+    // 合并并按 (roomId+customerId+checkInDate) 去重，避免同一记录跨月重复
+    const seen = {}
+    const merged = []
+    results.forEach(arr => {
+      arr.forEach(it => {
+        const dedupKey = `${it.roomId}|${it.customerId || ''}|${it.checkInDate || it.reservationStart || ''}`
+        if (seen[dedupKey]) return
+        seen[dedupKey] = true
+        merged.push(Object.assign({}, it, {
+          checkOutDates: it.checkOutDate ? it.checkOutDate.slice(5) : '',
+          reservationStarts: it.reservationStart ? it.reservationStart.slice(5) : '',
+          reservationEnds: it.reservationEnd ? it.reservationEnd.slice(5) : '',
+        }))
+      })
+    })
+
+    // 按房间号分组：同一房号若有多个住客（拼房）合并为一个卡片
+    const groupMap = {}
+    const order = []
+    merged.forEach(it => {
+      const key = it.roomNumber != null ? String(it.roomNumber) : ('rid_' + it.roomId)
+      if (!groupMap[key]) {
+        groupMap[key] = { roomNumber: it.roomNumber, roomId: it.roomId, _items: [] }
+        order.push(key)
+      }
+      groupMap[key]._items.push(it)
+    })
+    const mergedList = order.map(k => {
+      const g = groupMap[k]
+      const occupied = g._items.filter(x => x.customerName)
+      if (occupied.length >= 2) {
+        return {
+          roomNumber: g.roomNumber,
+          roomId: g.roomId,
+          status: 'shared',
+          customers: occupied,
+        }
+      }
+      return occupied[0] || g._items[0]
+    })
+    left.setData({ checkinStatusList: mergedList })
+  })
  },
  occupationRange(){
   let left=this

@@ -57,7 +57,6 @@ Page({
    * 页面的初始数据
    */
   data: {
-    isRoomSystem: false,
     isSalesRole: false,
     keyword: '',
     currentIndex: 0,
@@ -102,7 +101,6 @@ Page({
     myStats: {},
     statusBarHeight: 0,
     navBarHeight: 44,
-    // 排房版专用
     remindList: ['全部', '已提醒', '未提醒'],
     remindIndex: 0,
     searchName: '',
@@ -132,7 +130,6 @@ Page({
       navBarHeight = menuButtonInfo.height + (menuButtonInfo.top - sysInfo.statusBarHeight) * 2;
     } catch (err) {}
 
-    const isRoomSystem = wx.getStorageSync('isRoomSystem') || false;
     const roleCode = wx.getStorageSync('roleCode');
     const isSalesRole = roleCode === 'SALES' || roleCode === 'SALES_MANAGER';
 
@@ -142,7 +139,6 @@ Page({
     this.setData({
       statusBarHeight: sysInfo.statusBarHeight,
       navBarHeight,
-      isRoomSystem,
       isSalesRole,
       'exportForm.createTimeStart': monthRange.start,
       'exportForm.createTimeEnd': monthRange.end,
@@ -423,7 +419,7 @@ Page({
   },
 
   highSeas() {
-    if (this.data.isSalesRole || this.data.isRoomSystem) {
+    if (this.data.isSalesRole) {
       wx.navigateTo({
         url: '/sub-pages/sales-section-sub/salesSection/addCustom/index',
         events: {
@@ -439,7 +435,7 @@ Page({
   },
 
   highSeas1() {
-    if (this.data.isSalesRole || this.data.isRoomSystem) {
+    if (this.data.isSalesRole) {
       wx.navigateTo({ url: '/sub-pages/sales-section-sub/salesSection/orderManage/index' });
     } else {
       wx.navigateTo({ url: '/sub-pages/guest-capital-sub/newGuestCapital/signContract/signContract' });
@@ -464,7 +460,7 @@ Page({
     wx.navigateTo({ url: '/sub-pages/packageA-sub/customerArchive/index' });
   },
 
-  // ========== 排房版 / SALES 专用方法 ==========
+  // ========== SALES 专用方法 ==========
   onItemTap(e) {
     const id = e.currentTarget.dataset.id || e.currentTarget.dataset.customerid;
     if (this.data.isSalesRole) {

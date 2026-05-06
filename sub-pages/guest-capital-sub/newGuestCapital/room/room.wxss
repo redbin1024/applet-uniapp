@@ -370,6 +370,90 @@ swiper {
 	font-size: 24rpx;
 }
 
+/* ===== 拼房：同一房间多住客卡片 ===== */
+.roomShared_1 {
+	width: 160rpx;
+	min-height: 160rpx;
+	border: 2rpx solid #6C5BFF;
+	border-radius: 4rpx;
+	margin-top: 20rpx;
+	margin-right: 8rpx;
+	background: #ffffff;
+	overflow: hidden;
+	box-sizing: border-box;
+}
+
+.roomShared_head {
+	height: 48rpx;
+	background: #6C5BFF;
+	color: #ffffff;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 10rpx;
+}
+
+.roomShared_room {
+	font-size: 28rpx;
+	font-weight: bold;
+}
+
+.roomShared_tag {
+	font-size: 18rpx;
+	padding: 2rpx 10rpx;
+	background: rgba(255, 255, 255, 0.25);
+	border-radius: 999rpx;
+	line-height: 1.4;
+}
+
+.roomShared_body {
+	background: #F4F2FF;
+}
+
+.roomShared_item {
+	padding: 8rpx 10rpx;
+	border-top: 1rpx dashed rgba(108, 91, 255, 0.25);
+	text-align: left;
+}
+
+.roomShared_item:first-child {
+	border-top: none;
+}
+
+.roomShared_name {
+	font-size: 22rpx;
+	font-weight: 600;
+	color: #333;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.roomShared_date {
+	font-size: 18rpx;
+	color: #666;
+	margin-top: 2rpx;
+}
+
+/* 状态色条：使用左侧色条区分入住/待入住/保留 */
+.roomShared_status_1 {
+	border-left: 4rpx solid #F84343;
+	background: rgba(248, 67, 67, 0.06);
+}
+.roomShared_status_1 .roomShared_name { color: #F84343; }
+
+.roomShared_status_2 {
+	border-left: 4rpx solid #FFAD2F;
+	background: rgba(255, 173, 47, 0.08);
+}
+.roomShared_status_2 .roomShared_name { color: #B07219; }
+
+.roomShared_status_3 {
+	border-left: 4rpx solid #5ACD74;
+	background: rgba(90, 205, 116, 0.08);
+}
+.roomShared_status_3 .roomShared_name { color: #2E8C44; }
+
 .popUp {
 	position: fixed;
 	left: 0;

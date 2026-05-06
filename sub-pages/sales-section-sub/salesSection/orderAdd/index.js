@@ -68,7 +68,7 @@ Page({
       this._fillFromItem(itemRaw, options.typeIf);
 
       // 再用接口拉取完整数据（含 roomAssignments 等完整字段）
-      axios.get(api.contractDetail, { id: contractId }).then((res) => {
+      axios.get(api.contractDetail, { customerContractId: contractId }).then((res) => {
         if (res.data.code == 200) {
           const item = res.data.data;
           this._fillFromItem(item, options.typeIf);
