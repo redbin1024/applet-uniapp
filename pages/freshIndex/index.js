@@ -197,6 +197,13 @@ Page({
     });
   },
 
+  /** 跳转至物料库存主页 */
+  onGoMaterial() {
+    wx.navigateTo({
+      url: '/sub-pages/material-sub/material/index/index',
+    });
+  },
+
   /** 退出登录：弹窗确认后清除本地缓存并跳转登录页 */
   onQuitTap() {
     wx.showModal({

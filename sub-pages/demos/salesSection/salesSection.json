@@ -1,8 +1,0 @@
-{
-  "usingComponents": {
-    "navigation": "/components/navigation/navigation",
-    "c-fab": "/components/movableArea/movableArea",
-    "ec-canvas": "/sub-pages/demos/components/ec-canvas/ec-canvas"
-  },
-  "navigationStyle": "custom"
-}

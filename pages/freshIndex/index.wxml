@@ -147,6 +147,21 @@
     </view>
   </view>
 
+  <!-- ===== 物料库存快捷入口 ===== -->
+  <view class="nurse-material-quick-bar" bindtap="onGoMaterial">
+    <view class="quick-bar-left">
+      <view class="quick-bar-icon-wrapper">📦</view>
+      <view class="quick-bar-text">
+        <view class="quick-bar-title">物料库存与现场出库</view>
+        <view class="quick-bar-desc">查看可用物料，快速登记消耗出库</view>
+      </view>
+    </view>
+    <view class="quick-bar-right">
+      <text class="quick-bar-link">立即前往</text>
+      <text class="quick-bar-arrow">→</text>
+    </view>
+  </view>
+
   <!-- ===== 在院客户网格列表 ===== -->
   <view class="nurse-list-section">
     <view class="menu-header">

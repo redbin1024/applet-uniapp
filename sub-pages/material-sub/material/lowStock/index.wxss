@@ -1,0 +1,268 @@
+page {
+  background-color: #f7f9fc;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: 0 !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+}
+
+/* ===== 告警横幅 ===== */
+.alert-banner {
+  margin: 30rpx;
+  background: linear-gradient(135deg, #fff5f5 0%, #ffe3e3 100%);
+  border: 1rpx solid #ffa8a8;
+  border-radius: 24rpx;
+  padding: 30rpx;
+  display: flex;
+  gap: 20rpx;
+  box-sizing: border-box;
+  box-shadow: 0 4rpx 12rpx rgba(255, 107, 107, 0.05);
+}
+
+.alert-icon-box {
+  font-size: 36rpx;
+  line-height: 1.2;
+}
+
+.alert-text-box {
+  flex: 1;
+}
+
+.alert-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #e03131;
+  margin-bottom: 6rpx;
+}
+
+.alert-desc {
+  font-size: 22rpx;
+  color: #c92a2a;
+  line-height: 1.4;
+}
+
+/* ===== 预警卡片 ===== */
+.warn-list-scroll {
+  flex: 1;
+  height: 0;
+}
+
+.warn-list {
+  padding: 0 30rpx;
+  box-sizing: border-box;
+}
+
+.warn-card {
+  background-color: #ffffff;
+  border-radius: 24rpx;
+  padding: 30rpx;
+  margin-bottom: 24rpx;
+  border: 2rpx solid #ffc9c9;
+  box-shadow: 0 8rpx 20rpx rgba(250, 82, 82, 0.03);
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+
+.warn-card:active {
+  transform: scale(0.99);
+  opacity: 0.95;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.mat-code {
+  font-size: 20rpx;
+  color: #adb5bd;
+  font-family: monospace;
+}
+
+.status-dot-pulse {
+  width: 12rpx;
+  height: 12rpx;
+  background-color: #fa5252;
+  border-radius: 50%;
+  animation: pulse-red 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse-red {
+  0% {
+    transform: scale(0.9);
+    box-shadow: 0 0 0 0 rgba(250, 82, 82, 0.7);
+  }
+  70% {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 8rpx rgba(250, 82, 82, 0);
+  }
+  100% {
+    transform: scale(0.9);
+    box-shadow: 0 0 0 0 rgba(250, 82, 82, 0);
+  }
+}
+
+.mat-name {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #212529;
+  margin-bottom: 12rpx;
+}
+
+.mat-desc {
+  display: flex;
+  gap: 12rpx;
+  margin-bottom: 30rpx;
+}
+
+.meta-tag {
+  font-size: 20rpx;
+  color: #fa5252;
+  background-color: #fff5f5;
+  padding: 4rpx 16rpx;
+  border-radius: 8rpx;
+}
+
+.spec-tag {
+  color: #495057;
+  background-color: #e9ecef;
+}
+
+.card-footer {
+  border-top: 1rpx solid #f1f3f5;
+  padding-top: 20rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.stock-compare {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.stock-val {
+  display: flex;
+  align-items: baseline;
+}
+
+.stock-num {
+  font-size: 40rpx;
+  font-weight: 800;
+}
+
+.stock-unit {
+  font-size: 24rpx;
+  font-weight: 600;
+  margin-left: 4rpx;
+}
+
+.text-red {
+  color: #fa5252;
+}
+
+.arrow-indicator {
+  font-size: 32rpx;
+  color: #dee2e6;
+  font-weight: bold;
+}
+
+.safety-val {
+  color: #868e96;
+}
+
+.labels-box {
+  display: flex;
+  gap: 72rpx;
+  font-size: 18rpx;
+  color: #adb5bd;
+  padding-left: 4rpx;
+}
+
+.label-red {
+  color: #fa5252;
+}
+
+.label-gray {
+  color: #868e96;
+}
+
+/* 空白占位 */
+.empty-box {
+  padding: 120rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-img {
+  width: 240rpx;
+  height: 240rpx;
+  margin-bottom: 24rpx;
+  opacity: 0.6;
+}
+
+.empty-text {
+  font-size: 26rpx;
+  color: #adb5bd;
+}
+
+.loading-more {
+  text-align: center;
+  padding: 30rpx 0;
+  font-size: 24rpx;
+  color: #adb5bd;
+}
+
+/* ===== 底部悬浮按钮 ===== */
+.footer-btn-holder {
+  height: 140rpx;
+}
+
+.footer-action-wrapper {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 140rpx;
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  padding: 0 40rpx;
+  box-sizing: border-box;
+  z-index: 90;
+}
+
+.footer-action-wrapper .action-btn {
+  width: 100%;
+  height: 90rpx;
+  background: linear-gradient(135deg, #fa5252 0%, #e03131 100%);
+  color: #ffffff;
+  border-radius: 45rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 20rpx rgba(250, 82, 82, 0.3);
+}
+
+.footer-action-wrapper .action-btn:active {
+  transform: scale(0.98);
+  opacity: 0.95;
+}

@@ -111,7 +111,7 @@ Page({
     let babyType=e.currentTarget.dataset.type
     if (babyType==7) {
       wx.navigateTo({
-        url: '/sub-pages/demos/dataLogging/index?customerId='+this.data.customerId+'&sourceType=2',
+        url: '/sub-pages/nurse-sub/nurse/dataLogging/index?customerId='+this.data.customerId+'&sourceType=2',
       })
     }else if(babyType==8){
       wx.navigateTo({

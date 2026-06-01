@@ -65,26 +65,26 @@ Page({
   },
   dataMessage(){//员工分析
     wx.navigateTo({
-      url: '/sub-pages/demos/employeeAnalysis/index',
+      url: '/sub-pages/analysis-sub/employeeAnalysis/index',
     })
     // wx.navigateTo({
     //   url: '/sub-pages/demos/dataMessage/dataMessage',
     // })
     // wx.navigateTo({
-    //   url: '/sub-pages/guest-capital-sub/newGuestCapital/employee/employee',
+    //   url: '/sub-pages/guest-capital-sub/employee/employee',
     // })
   },
   channelAnalysis(){//渠道分析
     
     wx.navigateTo({
-      url: '/sub-pages/demos/channelAnalys/index',
+      url: '/sub-pages/analysis-sub/channelAnalys/index',
     })
     // wx.navigateTo({
     //   url: '/sub-pages/demos/channelAnalysis/channelAnalysis',
       
     // })
     // wx.navigateTo({
-    //   url: '/sub-pages/guest-capital-sub/newGuestCapital/channel/channel',
+    //   url: '/sub-pages/guest-capital-sub/channel/channel',
     // })
   },
   customer(){

@@ -428,6 +428,16 @@ module.exports = {
   CKcreate: baseUrl + "mp/postpartum-appointment/create", //创建预约
   availableTherapists: baseUrl + "mp/postpartum-appointment/available_therapists", //查询指定日期可用产康师列表
   CKsignpackageProjects: baseUrl + "mp/postpartum-appointment/sign_package_projects", //套餐内可预约项目列表
+
+  // 物料库存
+  materialList: baseUrl + "mp/material/list", // 物料分页（带库存）
+  materialDetail: baseUrl + "mp/material/detail", // 物料详情, 拼接 /{id}
+  materialLowStock: baseUrl + "mp/material/lowStock", // 低库存列表
+  materialStockOut: baseUrl + "mp/material/stockOut", // 房间/会所出库
+  materialRecordList: baseUrl + "mp/material/record/list", // 流水分页
+  materialStatsOverview: baseUrl + "mp/material/stats/overview", // 总览看板
+  materialStatsRoom: baseUrl + "mp/material/stats/room", // 单房间消耗, 拼接 /{roomId}
+  materialStatsContract: baseUrl + "mp/material/stats/contract", // 合同消耗, 拼接 /{contractId}
 };
 
 

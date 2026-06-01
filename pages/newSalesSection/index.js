@@ -510,27 +510,27 @@ Page({
     const item = e.currentTarget.dataset.item
     const customerId = e.currentTarget.dataset.customerid
     wx.navigateTo({
-      url: '/sub-pages/guest-capital-sub/newGuestCapital/clientDetails/clientDetails?customerId=' + customerId,
+      url: '/sub-pages/guest-capital-sub/clientDetails/clientDetails?customerId=' + customerId,
     })
   },
   mkList() {//毛客列表
     wx.navigateTo({
-      url: '/sub-pages/guest-capital-sub/newGuestCapital/mkList/mkList?newMonth=' + this.data.newMonth + '&year=' + this.data.year,
+      url: '/sub-pages/guest-capital-sub/mkList/mkList?newMonth=' + this.data.newMonth + '&year=' + this.data.year,
     })
   },
   effective() {//有效
     wx.navigateTo({
-      url: '/sub-pages/guest-capital-sub/newGuestCapital/effective/effective?newMonth=' + this.data.newMonth + '&year=' + this.data.year,
+      url: '/sub-pages/guest-capital-sub/effective/effective?newMonth=' + this.data.newMonth + '&year=' + this.data.year,
     })
   },
   reachtheStore() {//到店
     wx.navigateTo({
-      url: '/sub-pages/guest-capital-sub/newGuestCapital/ddList/ddList?newMonth=' + this.data.newMonth + '&year=' + this.data.year,
+      url: '/sub-pages/guest-capital-sub/ddList/ddList?newMonth=' + this.data.newMonth + '&year=' + this.data.year,
     })
   },
   transaction() {//成交
     wx.navigateTo({
-      url: '/sub-pages/guest-capital-sub/newGuestCapital/transaction/transaction?newMonth=' + this.data.newMonth + '&year=' + this.data.year,
+      url: '/sub-pages/guest-capital-sub/transaction/transaction?newMonth=' + this.data.newMonth + '&year=' + this.data.year,
     })
   },
   highSeas() {
@@ -629,7 +629,7 @@ Page({
   },
   inform() {//消息通知
     wx.navigateTo({
-      url: '/sub-pages/guest-capital-sub/newGuestCapital/inform/inform',
+      url: '/sub-pages/guest-capital-sub/inform/inform',
     })
   },
   followup() {

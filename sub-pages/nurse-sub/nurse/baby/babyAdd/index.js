@@ -318,7 +318,7 @@ Page({
           success(modal) {
             if (modal.confirm) {
               wx.navigateTo({
-                url: '/sub-pages/packageA-sub/sign/index?Interface=babyCareUpdate&id=' + recordId
+                url: '/sub-pages/sales-section-sub/salesSection/sign/index?Interface=babyCareUpdate&id=' + recordId
                   + '&from=' + JSON.stringify(Object.assign({}, left.data.from, { id: recordId })),
               });
             } else {

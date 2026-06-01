@@ -249,7 +249,7 @@ Page({
 	let id=e.currentTarget.dataset.id
 	let Interface=this.data.babyType==1?'babyFeedingGetDetail':this.data.babyType==2?'babyCareDetail':this.data.babyType==3?'babyMedicationGetDetail':this.data.babyType==4?'babyDiaperDetail':this.data.babyType==5?'babyRoutineDetail':this.data.babyType==6?'babyBathDetail':''
 	wx.navigateTo({
-        url: '/sub-pages/packageA-sub/signatureDetails/index?id='+id+'&Interface='+Interface,
+        url: '/sub-pages/sales-section-sub/salesSection/signatureDetails/index?id='+id+'&Interface='+Interface,
       })
   }
 })

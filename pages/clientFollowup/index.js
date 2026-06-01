@@ -242,7 +242,7 @@ Page({
   remark(e){
     const customerId = e.currentTarget.dataset.id
     wx.navigateTo({
-      url: '/sub-pages/guest-capital-sub/newGuestCapital/clientDetails/clientDetails?customerId='+customerId,
+      url: '/sub-pages/guest-capital-sub/clientDetails/clientDetails?customerId='+customerId,
     })
   }
 })

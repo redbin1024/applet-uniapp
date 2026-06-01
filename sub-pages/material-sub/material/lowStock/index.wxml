@@ -1,0 +1,67 @@
+<navigation background="#ffffff" color="#000000" title="库存预警" isSowArrow="{{true}}"></navigation>
+
+<view class="container" style="padding-top: {{statusBarHeight + 44}}px;">
+  <!-- ===== 红色警告横幅 ===== -->
+  <view class="alert-banner">
+    <view class="alert-icon-box">⚠️</view>
+    <view class="alert-text-box">
+      <view class="alert-title">低库存红色预警</view>
+      <view class="alert-desc">以下物料当前可用库存已低于安全备货线，请避免过量领用，并及时在后台发起补货申请。</view>
+    </view>
+  </view>
+
+  <!-- ===== 预警列表滚动区 ===== -->
+  <scroll-view class="warn-list-scroll" scroll-y="true">
+    <view class="warn-list">
+      <view class="warn-card" wx:for="{{warnList}}" wx:key="materialId" bindtap="showSuggest" data-id="{{item.materialId}}">
+        <view class="card-header">
+          <view class="mat-code">编码: {{item.materialCode}}</view>
+          <view class="status-dot-pulse"></view>
+        </view>
+        <view class="card-body">
+          <view class="mat-name">{{item.materialName}}</view>
+          <view class="mat-desc" wx:if="{{item.spec || item.category}}">
+            <text class="meta-tag">{{item.category || '未分类'}}</text>
+            <text class="meta-tag spec-tag" wx:if="{{item.spec}}">{{item.spec}}</text>
+          </view>
+        </view>
+        <view class="card-footer">
+          <view class="stock-compare">
+            <view class="stock-val text-red">
+              <text class="stock-num">{{item.quantity}}</text>
+              <text class="stock-unit">{{item.unit}}</text>
+            </view>
+            <view class="arrow-indicator">→</view>
+            <view class="stock-val safety-val">
+              <text class="stock-num">{{item.safetyStock}}</text>
+              <text class="stock-unit">{{item.unit}}</text>
+            </view>
+          </view>
+          <view class="labels-box">
+            <text class="label-red">当前库存</text>
+            <text class="label-gray">安全水位</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 空白占位 -->
+      <view class="empty-box" wx:if="{{warnList.length === 0 && !loading}}">
+        <image class="empty-img" src="http://cdn.xiaodingdang1.com/2024/11/29/51a2818c5f7f43f3b10068cda58d9e90.png" mode="aspectFit"></image>
+        <text class="empty-text">当前无库存预警物料，状态良好</text>
+      </view>
+
+      <!-- 加载状态 -->
+      <view class="loading-more" wx:if="{{loading}}">
+        <text>加载中...</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- ===== 底部操作按钮 ===== -->
+  <view class="footer-btn-holder"></view>
+  <view class="footer-action-wrapper">
+    <button class="action-btn" bindtap="goStockOut">
+      前往出库登记页
+    </button>
+  </view>
+</view>

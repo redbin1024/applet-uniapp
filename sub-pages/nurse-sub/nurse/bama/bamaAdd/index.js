@@ -345,7 +345,7 @@ previewImage: function(e) {
 					if (modal.confirm) {
 						// 去签字：携带记录 id
 						wx.navigateTo({
-							url: '/sub-pages/packageA-sub/sign/index?Interface=bamaCareUpdate&id=' + recordId + '&from=' + JSON.stringify(Object.assign({}, left.data.from, { id: recordId })),
+							url: '/sub-pages/sales-section-sub/salesSection/sign/index?Interface=bamaCareUpdate&id=' + recordId + '&from=' + JSON.stringify(Object.assign({}, left.data.from, { id: recordId })),
 						});
 						} else if (modal.cancel) {
 							// 不签字：直接返回

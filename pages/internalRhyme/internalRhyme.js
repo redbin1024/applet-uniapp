@@ -133,7 +133,7 @@ Page({
             duration: 2000//持续的时间
           })
           wx.redirectTo({
-            url: '/sub-pages/guest-capital-sub/newGuestCapital/index/index',
+            url: '/sub-pages/guest-capital-sub/index/index',
           })
         }else{
           wx.showToast({

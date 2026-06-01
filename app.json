@@ -30,6 +30,7 @@
     "pages/newTailAfter/tag/tag",
     "pages/newTailAfter/systemScheme/systemScheme",
     "pages/newTailAfter/expertConsultation/expertConsultation",
+    "pages/newTailAfter/professionalSpeech/professionalSpeech",
     "pages/newTailAfter/eventReminder/eventReminder",
     "pages/newTailAfter/roomManagement/roomManagement",
     "pages/newTailAfter/followUp/followUp",
@@ -56,7 +57,6 @@
     "pages/newsRoom/index/index",
     "pages/newsRoom/entrance/entrance",
     "pages/newsRoom/channel/channel",
-    "pages/newsRoom/entranceIndex/entranceIndex",
     "pages/management/customer/customer",
     "pages/complaint/complaintList/complaint",
     "pages/complaint/feedback/feedback",
@@ -87,28 +87,14 @@
     "pages/management/babyInvitation/index",
     "pages/management/newDataAnalysis/newDataAnalysis",
     "pages/customerMenu/add/index",
-    "pages/customerMenu/save/index"
+    "pages/customerMenu/save/index",
+    "pages/ground/ground",
+    "pages/believeconfiguration/index"
   ],
   "subPackages": [
     {
-      "root": "sub-pages/demos",
+      "root": "sub-pages/partumcare-sub",
       "pages": [
-        "dataMessage/dataMessage",
-        "salesSection/salesSection",
-        "analysis/index",
-        "channelAnalysis/channelAnalysis",
-        "IntentionRatio/IntentionRatio",
-        "channelincome/channelincome",
-        "tabDetails/tabDetails",
-        "cueData/cueData",
-        "amount/amount",
-        "guestCapital/guestCapital",
-        "dataMessageS/dataMessage",
-        "newDataAnalysis/newDataAnalysis",
-        "employeeAnalysis/index",
-        "channelAnalys/index",
-        "dataLogging/index",
-        "dataAnalysis/index",
         "partumcare/index/index",
         "partumcare/projectAdd/index",
         "partumcare/comboAdd/index",
@@ -141,22 +127,6 @@
       ]
     },
     {
-      "root": "sub-pages/packageA-sub",
-      "pages": [
-        "ground/ground",
-        "salesSection/index",
-        "signDetails/index",
-        "sign/index",
-        "signatureDetails/index",
-        "customerArchive/index",
-        "customerArchiveDetails/index",
-        "birthdayReminder/index",
-        "babyDetails/index",
-        "menuDetails/index",
-        "believeconfiguration/index"
-      ]
-    },
-    {
       "root": "sub-pages/nurse-sub",
       "pages": [
         "nurse/index/index",
@@ -180,33 +150,38 @@
         "nurse/baby/logDetails/index",
         "nurse/baby/bathtubDetails/index",
         "nurse/bama/roundsDetails/index",
-        "nurse/bama/careDetails/index"
+        "nurse/bama/careDetails/index",
+        "nurse/dataLogging/index",
+        "nurse/baby/babyDetails/index",
+        "nurse/menuDetails/index"
       ]
     },
     {
       "root": "sub-pages/guest-capital-sub",
       "pages": [
-        "newGuestCapital/my/my",
-        "newGuestCapital/guestCapital/guestCapital",
-        "newGuestCapital/room/room",
-        "newGuestCapital/inform/inform",
-        "newGuestCapital/dataMessage/dataMessage",
-        "newGuestCapital/customerDetails/customerDetails",
-        "newGuestCapital/signContract/signContract",
-        "newGuestCapital/messageNotification/messageNotification",
-        "newGuestCapital/blankPage/blankPage",
-        "newGuestCapital/mkList/mkList",
-        "newGuestCapital/effective/effective",
-        "newGuestCapital/transaction/transaction",
-        "newGuestCapital/clientDetails/clientDetails",
-        "newGuestCapital/channel/channel",
-        "newGuestCapital/employee/employee",
-        "newGuestCapital/roomDetails/roomDetails",
-        "newGuestCapital/ddList/ddList",
-        "newGuestCapital/orderDetil/orderDetil",
-        "newGuestCapital/newRoom/room",
-        "newGuestCapital/newOrderDetil/orderDetil",
-        "newGuestCapital/newRoom/fullScreen/index"
+        "my/my",
+        "guestCapital/guestCapital",
+        "room/room",
+        "inform/inform",
+        "dataMessage/dataMessage",
+        "customerDetails/customerDetails",
+        "signContract/signContract",
+        "messageNotification/messageNotification",
+        "blankPage/blankPage",
+        "mkList/mkList",
+        "effective/effective",
+        "transaction/transaction",
+        "clientDetails/clientDetails",
+        "channel/channel",
+        "employee/employee",
+        "ddList/ddList",
+        "orderDetil/orderDetil",
+        "newRoom/room",
+        "newOrderDetil/orderDetil",
+        "newRoom/fullScreen/index",
+        "customerArchive/index",
+        "customerArchiveDetails/index",
+        "birthdayReminder/index"
       ]
     },
     {
@@ -225,17 +200,41 @@
         "salesSection/inlet/index",
         "salesSection/remind/index",
         "salesSection/person/index",
-        "salesSection/mySigning/index"
+        "salesSection/mySigning/index",
+        "salesSection/guestCapital/index",
+        "salesSection/index",
+        "salesSection/sign/index",
+        "salesSection/signDetails/index",
+        "salesSection/signatureDetails/index"
       ]
     },
     {
       "root": "sub-pages/boss-terminal-sub",
       "pages": [
-        "bossTerminal/index/index",
-        "bossTerminal/list/list",
-        "bossTerminal/roomManagement/roomManagement",
-        "bossTerminal/my/my",
-        "bossTerminal/listDetails/listDetails"
+        "index/index",
+        "list/list",
+        "roomManagement/roomManagement",
+        "my/my",
+        "listDetails/listDetails"
+      ]
+    },
+    {
+      "root": "sub-pages/analysis-sub",
+      "pages": [
+        "newDataAnalysis/newDataAnalysis",
+        "analysis/index",
+        "dataAnalysis/index",
+        "employeeAnalysis/index",
+        "channelAnalys/index"
+      ]
+    },
+    {
+      "root": "sub-pages/material-sub",
+      "pages": [
+        "material/index/index",
+        "material/stockOut/index",
+        "material/record/index",
+        "material/lowStock/index"
       ]
     }
   ],
@@ -256,7 +255,9 @@
   },
   "componentFramework": "glass-easel",
   "sitemapLocation": "sitemap.json",
-  "requiredPrivateInfos": ["getLocation"],
+  "requiredPrivateInfos": [
+    "getLocation"
+  ],
   "permission": {
     "scope.userLocation": {
       "desc": "你的位置信息将用于小程序位置接口的效果展示"

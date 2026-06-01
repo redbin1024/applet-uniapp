@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "navigation": "/components/navigation/navigation",
+    "c-fab": "/components/movableArea/movableArea",
+    "ec-canvas": "/components/ec-canvas/ec-canvas"
+  },
+  "navigationStyle": "custom"
+}

@@ -87,6 +87,10 @@
   background: linear-gradient(135deg, #8b5cf6, #9333ea);
   box-shadow: 0 8rpx 20rpx rgba(139, 92, 246, 0.25);
 }
+.grad-teal {
+  background: linear-gradient(135deg, #14b8a6, #0f766e);
+  box-shadow: 0 8rpx 20rpx rgba(20, 184, 166, 0.25);
+}
 
 /* SVG Icon Base */
 .icon-svg {
@@ -133,6 +137,9 @@
 }
 .icon-calendar {
   -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='4' rx='2' ry='2'/%3E%3Cline x1='16' x2='16' y1='2' y2='6'/%3E%3Cline x1='8' x2='8' y1='2' y2='6'/%3E%3Cline x1='3' x2='21' y1='10' y2='10'/%3E%3C/svg%3E");
+}
+.icon-archive {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='5' x='2' y='3' rx='1'/%3E%3Cpath d='M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8'/%3E%3Cline x1='10' x2='14' y1='12' y2='12'/%3E%3C/svg%3E");
 }
 
 .card-title {

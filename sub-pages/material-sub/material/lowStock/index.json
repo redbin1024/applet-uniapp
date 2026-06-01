@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "低库存预警列表",
+  "usingComponents": {
+    "navigation": "/components/navigation/navigation"
+  },
+  "navigationStyle": "custom"
+}

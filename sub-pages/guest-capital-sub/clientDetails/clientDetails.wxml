@@ -1,0 +1,178 @@
+<!-- sub-pages/guest-capital-sub/clientDetails/clientDetails.wxml -->
+<view class="main">
+	<view class="info-card">
+	<view class="list">
+		<view class="list1">
+		姓名
+	</view>
+	<view class="list2">
+		{{customerDetail.name?customerDetail.name:'--'}}
+	</view>
+	</view>
+	<view class="fgx"></view>
+	<view class="list">
+		<view class="list1">
+			联系方式
+		</view>
+		<view class="list2">
+			{{customerDetail.tel?customerDetail.tel:'--'}}
+		</view>
+	</view>
+	<view class="fgx" wx:if="{{customerDetail.wechat}}"></view>
+	<view class="list" wx:if="{{customerDetail.wechat}}">
+		<view class="list1">
+			微信号
+		</view>
+		<view class="list2">
+			{{customerDetail.wechat||'--'}}
+		</view>
+	</view>
+	<view class="fgx"></view>
+	<view class="list">
+		<view class="list1" id="list1">
+			线索来源
+		</view>
+		<view class="list2" id="list1">
+			{{customerDetail.source?customerDetail.source:'--'}}
+		</view>
+	</view>
+	<view class="fgx"></view>
+	<view class="list">
+		<view class="list1">
+			预产期
+		</view>
+		<view class="list2">
+			{{customerDetail.dueDate?customerDetail.dueDate:'--'}}
+		</view>
+	</view>
+	<view class="fgx"></view>
+	<view class="list">
+		<view class="list1" id="list1">
+			是否为有效客户
+		</view>
+		<view class="list2" id="list1">
+			{{customerDetail.isValid?'是':customerDetail.isValid==null?'待定':'否'}}
+		</view>
+	</view>
+	<view class="fgx"></view>
+	<view class="list">
+		<view class="list1">
+			到店情况
+		</view>
+		<view class="list2">
+			{{customerDetail.isToStore?'是':'否'}}
+		</view>
+	</view>
+	<view class="fgx"></view>
+	<view class="list" wx:if="{{customerDetail.isToStore}}">
+		<view class="list1">
+			到店次数
+		</view>
+		<view class="list2">
+			{{customerDetail.arrivedAtStoreNumber||'--'}}
+		</view>
+	</view>
+	<view class="fgx" wx:if="{{customerDetail.isToStore}}"></view>
+	<view class="list">
+		<view class="list1">
+			年龄
+		</view>
+		<view class="list2">
+			{{customerDetail.age?customerDetail.age:'--'}}
+		</view>
+	</view>
+	<view class="fgx"></view>
+	<view class="list">
+		<view class="list1">
+			宝妈身份证
+		</view>
+		<view class="list2">
+			{{customerDetail.idCard||'--'}}
+		</view>
+	</view>
+	<view class="fgx"></view>
+	<view class="list">
+		<view class="list1">
+			宝妈生日
+		</view>
+		<view class="list2">
+			{{customerDetail.birthday?customerDetail.birthday:'--'}}
+		</view>
+	</view>
+	<view class="fgx"></view>
+	<view class="list">
+		<view class="list1">
+			地址
+		</view>
+		<view class="list2">
+			{{customerDetail.address?customerDetail.address:'--'}}
+		</view>
+	</view>
+	<view class="fgx"></view>
+	<view class="list">
+		<view class="list1">
+			创建时间
+		</view>
+		<view class="list2">
+			{{customerDetail.createTime?customerDetail.createTime:'--'}}
+		</view>
+	</view>
+	<view class="fgx"></view>
+	<view class="list" wx:if="{{customerDetail.notes}}">
+		<view class="list1">
+			备注
+		</view>
+		<view class="list2">
+			{{customerDetail.notes}}
+		</view>
+	</view>
+	</view>
+
+	<view class="log-card">
+		<view class="list" style="padding-bottom: 0;">
+			<view class="list1">
+				跟进记录
+			</view>
+		</view>
+		<view class="followUpLogs">
+			<view wx:for="{{customerDetail.followUpLogs}}" wx:key="index">
+				<view class="list3">
+					<view class="list3_1">
+						{{item.followUpDate}}
+					</view>
+					<view class="list3_2">
+						{{item.customerTagName}}
+					</view>
+				</view>
+				<view class="list4">
+					{{item.notes}}
+				</view>
+			</view>
+		</view>
+		<view class="unfold" bindtap="onClickEx" wx:if="{{followList.length > 1}}">
+			<view class="unfold1">
+				{{isExpant ? '展开' : '收回'}}
+			</view>
+			<image
+				src="http://cdn.xiaodingdang1.com/2024/09/04/57905075dca143319f6b2e6dbf3f7b70.png"
+				mode=""
+				style="width: 22rpx; height: 14rpx"
+			/>
+		</view>
+	</view>
+
+	<view class="black"></view>
+
+	<!-- 底部按钮区域：管理员有删除 + 签约 + 修改 -->
+	<view class="btn btn-three" wx:if="{{justsee==0}}">
+		<view class="btn1" bindtap="delete">
+			删除
+		</view>
+		<view class="btn3" bindtap="onJumpSign">
+			签约
+		</view>
+		<view class="btn2" bindtap="update">
+			修改
+		</view>
+	</view>
+</view>

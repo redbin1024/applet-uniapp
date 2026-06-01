@@ -44,6 +44,16 @@
     <view class="card-title">产康订单</view>
     <view class="card-desc">查看管理产康订单</view>
   </view>
+
+  <!-- 6. 物料库存 -->
+  <view class="tenant-card" bindtap="onMenuClick" data-id="material">
+    <view class="icon-wrapper grad-teal">
+      <!-- 强制触发WXSS重新加载的注释 -->
+      <view class="icon-svg icon-archive"></view>
+    </view>
+    <view class="card-title">物料库存</view>
+    <view class="card-desc">库存出库与预警查询</view>
+  </view>
 </view>
 
 <!-- ======= 其他角色通用菜单网格 ======= -->
@@ -213,5 +223,15 @@
     <view class="card-desc">{{
       isRoomSystem ? '暂未开放' : '专业月嫂外派服务'
     }}</view>
+  </view>
+
+  <!-- 10. 物料库存 -->
+  <view class="tenant-card" bindtap="onMenuClick" data-id="material">
+    <view class="icon-wrapper grad-teal">
+      <!-- 强制触发通用卡片WXSS重新加载的注释 -->
+      <view class="icon-svg icon-archive"></view>
+    </view>
+    <view class="card-title">物料库存</view>
+    <view class="card-desc">库存出库与预警查询</view>
   </view>
 </view>

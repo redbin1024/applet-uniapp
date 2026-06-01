@@ -149,7 +149,7 @@ Component({
           break;
         case 7: // 宝妈护理
           wx.navigateTo({
-            url: `/sub-pages/demos/dataLogging/index?customerId=${customerId}&sourceType=2`,
+            url: `/sub-pages/nurse-sub/nurse/dataLogging/index?customerId=${customerId}&sourceType=2`,
           });
           break;
         case 8: // 宝妈记录
@@ -180,7 +180,7 @@ Component({
           break;
         case 7: // 宝妈护理
           wx.navigateTo({
-            url: `/sub-pages/demos/dataLogging/index?customerId=${customerId}&sourceType=1`,
+            url: `/sub-pages/nurse-sub/nurse/dataLogging/index?customerId=${customerId}&sourceType=1`,
           });
           break;
         case 8: // 宝妈记录

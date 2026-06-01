@@ -1,4 +1,4 @@
-// sub-pages/guest-capital-sub/newGuestCapital/index/index.js
+// sub-pages/guest-capital-sub/index/index.js
 const axios = require('../../../../utils/request.js').default;
 const api = require('../../../../config/api.js');
 const App = getApp();
@@ -102,13 +102,13 @@ Page({
   guestCapital() {
     //客资跟踪
     wx.navigateTo({
-      url: "/sub-pages/demos/salesSection/salesSection",
+      url: "/sub-pages/sales-section-sub/salesSection/guestCapital/index",
     });
   },
   room() {
     //房态管理
     wx.navigateTo({
-      url: "/sub-pages/guest-capital-sub/newGuestCapital/room/room?tab=sale",
+      url: "/sub-pages/guest-capital-sub/room/room?tab=sale",
     });
   },
   onClick(e) {
@@ -116,16 +116,16 @@ Page({
     let url = "";
     switch (index) {
       case 0:
-        url = "/sub-pages/demos/salesSection/salesSection";
+        url = "/sub-pages/sales-section-sub/salesSection/guestCapital/index";
         break;
       case 1:
-        url = "/sub-pages/guest-capital-sub/newGuestCapital/room/room?tab=sale";
+        url = "/sub-pages/guest-capital-sub/room/room?tab=sale";
         break;
       case 2:
         url = "/sub-pages/sales-section-sub/salesSection/enter/index";
         break;
       case 3:
-        url = "/sub-pages/demos/analysis/index";
+        url = "/sub-pages/analysis-sub/analysis/index";
     }
     wx.navigateTo({
       url: url,

@@ -31,8 +31,8 @@ Component({
 
 			const adminOnlyIds = ['room_manage', 'employee'];
 			const isAdmin = ['ADMIN', 'APP_SUPER_ADMIN', 'BOSS'].includes(roleCode);
-			const roomSystemAllowed = ['customer', 'order', 'room', 'room_manage', 'employee'];
-			const postpartumAllowed = ['partum', 'postpartum_leave', 'customer', 'service_record', 'postpartum_order'];
+			const roomSystemAllowed = ['customer', 'order', 'room', 'room_manage', 'employee', 'material'];
+			const postpartumAllowed = ['partum', 'postpartum_leave', 'customer', 'service_record', 'postpartum_order', 'material'];
 
 			// 房间管理、员工管理仅排房系统管理员可用
 			if (adminOnlyIds.includes(id)) {
@@ -63,23 +63,23 @@ Component({
 
 			const routeMap = {
 				customer: {
-					'SALES': "/sub-pages/packageA-sub/salesSection/index",
-					'POSTPARTUM': "/sub-pages/demos/partumcare/salesSection/index/index",
-					'default': "/sub-pages/packageA-sub/salesSection/index"
+					'SALES': "/sub-pages/sales-section-sub/salesSection/index",
+					'POSTPARTUM': "/sub-pages/partumcare-sub/partumcare/salesSection/index/index",
+					'default': "/sub-pages/sales-section-sub/salesSection/index"
 				},
 				order: "/sub-pages/sales-section-sub/salesSection/orderManage/index",
-				room: "/sub-pages/guest-capital-sub/newGuestCapital/newRoom/room",
+				room: "/sub-pages/guest-capital-sub/newRoom/room",
 				partum: {
 				// 管理员点产康管理 → 产康五菜单入口页
-				'ADMIN': "/sub-pages/demos/partumcare/adminPanel/index",
-				'APP_SUPER_ADMIN': "/sub-pages/demos/partumcare/adminPanel/index",
-				'BOSS': "/sub-pages/demos/partumcare/adminPanel/index",
+				'ADMIN': "/sub-pages/partumcare-sub/partumcare/adminPanel/index",
+				'APP_SUPER_ADMIN': "/sub-pages/partumcare-sub/partumcare/adminPanel/index",
+				'BOSS': "/sub-pages/partumcare-sub/partumcare/adminPanel/index",
 				// 产康角色直接进产康项目
-				'default': "/sub-pages/demos/partumcare/service/index"
+				'default': "/sub-pages/partumcare-sub/partumcare/service/index"
 			},
-				postpartum_leave: "/sub-pages/demos/partumcare/leaveList/index",
-				service_record: "/sub-pages/demos/partumcare/serviceRecord/index",
-				postpartum_order: "/sub-pages/demos/partumcare/salesSection/order/index",
+				postpartum_leave: "/sub-pages/partumcare-sub/partumcare/leaveList/index",
+				service_record: "/sub-pages/partumcare-sub/partumcare/serviceRecord/index",
+				postpartum_order: "/sub-pages/partumcare-sub/partumcare/salesSection/order/index",
 				nursing: "/sub-pages/nurse-sub/nurse/index/index",
 				track: "/pages/management/newDataAnalysis/newDataAnalysis",
 				settings: {
@@ -89,9 +89,10 @@ Component({
 				room_manage: "/pages/newsRoom/index/index",
 				employee: "/pages/newLogin/employeeManagement/employeeManagement",
 				analytics: {
-					'SALES': "/sub-pages/demos/dataAnalysis/index",
+					'SALES': "/sub-pages/analysis-sub/dataAnalysis/index",
 					'default': "/pages/dataAnalysis/index"
-				}
+				},
+				material: "/sub-pages/material-sub/material/index/index"
 			};
 
 			const route = routeMap[id];

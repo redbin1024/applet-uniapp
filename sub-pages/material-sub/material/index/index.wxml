@@ -1,0 +1,111 @@
+<navigation background="#ffffff" color="#000000" title="物料库存" isSowArrow="{{true}}"></navigation>
+
+<view class="container" style="padding-top: {{statusBarHeight + 44}}px;">
+  <!-- ===== 顶部看板区 ===== -->
+  <view class="stats-card-container">
+    <view class="stats-row">
+      <view class="stats-card main-stats">
+        <view class="stats-label">库存总价值</view>
+        <view class="stats-value">¥{{overviewData.totalStockValue || '0.00'}}</view>
+        <view class="stats-footer">共 {{overviewData.materialTypeCount || 0}} 种物料</view>
+      </view>
+      <view class="stats-card warn-stats {{overviewData.lowStockCount > 0 ? 'active' : ''}}" bindtap="goLowStockList">
+        <view class="stats-label">低库存预警</view>
+        <view class="stats-value-row">
+          <view class="stats-value warn-text">{{overviewData.lowStockCount || 0}}</view>
+          <view class="warn-dot-pulse" wx:if="{{overviewData.lowStockCount > 0}}"></view>
+        </view>
+        <view class="stats-footer">点击查看明细</view>
+      </view>
+    </view>
+    <view class="stats-row second-row">
+      <view class="stats-card-mini">
+        <text class="mini-label">本月出库金额</text>
+        <text class="mini-value font-orange">¥{{overviewData.monthOutAmount || '0.00'}}</text>
+      </view>
+      <view class="stats-card-mini">
+        <text class="mini-label">本月入库金额</text>
+        <text class="mini-value font-green">¥{{overviewData.monthInAmount || '0.00'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 搜索与分类 Tab ===== -->
+  <view class="sticky-header">
+    <view class="search-bar-wrapper">
+      <view class="search-input-box">
+        <image class="search-icon" src="http://cdn.xiaodingdang1.com/2025/02/13/3c0f1227b93d45bf883579f8c5f8925d.png" mode="aspectFit"></image>
+        <input class="search-input" type="text" placeholder="搜索物料名称/编码" value="{{searchKeyword}}" bindinput="onSearchInput" bindconfirm="onSearchConfirm" confirm-type="search"/>
+        <view class="clear-icon" wx:if="{{searchKeyword}}" bindtap="onClearSearch">✕</view>
+      </view>
+    </view>
+
+    <!-- 横向分类 Tab -->
+    <scroll-view class="category-tabs" scroll-x="true" scroll-with-animation="true">
+      <view class="tab-item {{selectedCategory === '' ? 'active' : ''}}" bindtap="onTabChange" data-category="">全部</view>
+      <view class="tab-item {{selectedCategory === 'low' ? 'active' : ''}}" bindtap="onTabChange" data-category="low">低于安全库存</view>
+      <view class="tab-item {{selectedCategory === item ? 'active' : ''}}" wx:for="{{categories}}" wx:key="*this" bindtap="onTabChange" data-category="{{item}}">
+        {{item}}
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- ===== 物料库存列表 ===== -->
+  <scroll-view class="material-list-scroll" scroll-y="true" refresher-enabled="true" refresher-triggered="{{refreshing}}" bindrefresherrefresh="onPullDownRefresh" bindscrolltolower="onReachBottom">
+    <view class="material-list">
+      <view class="material-card {{item.lowStock ? 'card-warn-border' : ''}}" wx:for="{{materialList}}" wx:key="materialId" bindtap="goMaterialDetail" data-id="{{item.materialId}}">
+        <view class="card-header">
+          <view class="code-tag">{{item.materialCode}}</view>
+          <view class="warn-badge" wx:if="{{item.lowStock}}">低于预警值</view>
+        </view>
+        <view class="card-body">
+          <view class="material-name">{{item.materialName}}</view>
+          <view class="spec-text" wx:if="{{item.spec}}">规格：{{item.spec}}</view>
+          <view class="brand-text" wx:if="{{item.brand || item.category}}">
+            <text class="meta-tag">{{item.category}}</text>
+            <text class="meta-tag brand-tag" wx:if="{{item.brand}}">{{item.brand}}</text>
+          </view>
+        </view>
+        <view class="card-footer">
+          <view class="price-section">
+            <text class="price-label">成本单价：</text>
+            <text class="price-val">¥{{item.costPrice}}</text>
+          </view>
+          <view class="stock-section">
+            <view class="stock-num {{item.lowStock ? 'text-red font-bold' : ''}}">
+              {{item.quantity}} <text class="unit-text">{{item.unit}}</text>
+            </view>
+            <view class="safety-text">安全库存: {{item.safetyStock || 0}}</view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 空白占位页 -->
+      <view class="empty-box" wx:if="{{materialList.length === 0 && !loading}}">
+        <image class="empty-img" src="http://cdn.xiaodingdang1.com/2024/11/29/51a2818c5f7f43f3b10068cda58d9e90.png" mode="aspectFit"></image>
+        <text class="empty-text">暂无相关物料库存信息</text>
+      </view>
+
+      <!-- 加载中/没有更多 -->
+      <view class="loading-more" wx:if="{{loading}}">
+        <text class="loading-dot">加载中...</text>
+      </view>
+      <view class="no-more" wx:if="{{!hasMore && materialList.length > 0}}">
+        <text>已经到底啦 ~</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- ===== 底部浮动操作按钮 ===== -->
+  <view class="action-bar-holder"></view>
+  <view class="action-bar-wrapper">
+    <view class="action-btn secondary-btn" bindtap="goRecordList">
+      <image class="btn-icon" src="http://cdn.xiaodingdang1.com/2025/06/23/ceaa09c459884bc6871319d99e21cafd.png" mode="aspectFit"></image>
+      <text>出入库流水</text>
+    </view>
+    <view class="action-btn primary-btn" bindtap="goStockOut">
+      <text class="plus-symbol">＋</text>
+      <text>现场出库登记</text>
+    </view>
+  </view>
+</view>

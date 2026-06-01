@@ -67,7 +67,7 @@ Page({
   },
   channelAnalysis(){//房态管理
     // wx.navigateTo({
-    //   url: '/sub-pages/guest-capital-sub/newGuestCapital/room/room',
+    //   url: '/sub-pages/guest-capital-sub/room/room',
     // })
     wx.navigateTo({
       url: '/pages/newLogin/employeeManagement/employeeManagement',
@@ -113,26 +113,26 @@ Page({
   remind(){
 	  //生日提醒
 	  wx.navigateTo({
-		url: '/sub-pages/packageA-sub/birthdayReminder/index',
+		url: '/sub-pages/guest-capital-sub/birthdayReminder/index',
 	  })
   },
   pregnancy(){
 	  //产康配置
 	  wx.navigateTo({
-		url: '/sub-pages/demos/partumcare/index/index',
+		url: '/sub-pages/partumcare-sub/partumcare/index/index',
 	  })
 
   },
   leave(){
     //产康请假
     wx.navigateTo({
-      url: '/sub-pages/demos/partumcare/therapistLeave/index',
+      url: '/sub-pages/partumcare-sub/partumcare/therapistLeave/index',
     })
   },
   serve(){
     //服务记录
     wx.navigateTo({
-      url: '/sub-pages/demos/partumcare/adminServiceList/index',
+      url: '/sub-pages/partumcare-sub/partumcare/adminServiceList/index',
     })
   },
 })

@@ -1,0 +1,85 @@
+<navigation background="#ffffff" color="#000000" title="出入库流水" isSowArrow="{{true}}"></navigation>
+
+<view class="container" style="padding-top: {{statusBarHeight + 44}}px;">
+  <!-- ===== 筛选栏 ===== -->
+  <view class="filter-sticky">
+    <view class="filter-row">
+      <!-- 快速时间切换 -->
+      <view class="time-tabs">
+        <view class="time-tab-item {{timeTab === '' ? 'active' : ''}}" bindtap="onTimeTabChange" data-tab="">全部</view>
+        <view class="time-tab-item {{timeTab === 'today' ? 'active' : ''}}" bindtap="onTimeTabChange" data-tab="today">今天</view>
+        <view class="time-tab-item {{timeTab === 'month' ? 'active' : ''}}" bindtap="onTimeTabChange" data-tab="month">本月</view>
+      </view>
+      
+      <!-- 业务类型下拉 -->
+      <picker bindchange="onBizTypeChange" value="{{bizIndex}}" range="{{bizTypeList}}" range-key="name">
+        <view class="biz-picker">
+          <text>{{selectedBizType ? selectedBizType.name : '业务类型'}}</text>
+          <view class="arrow-down-icon"></view>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- ===== 流水日志列表 ===== -->
+  <scroll-view class="record-list-scroll" scroll-y="true" refresher-enabled="true" refresher-triggered="{{refreshing}}" bindrefresherrefresh="onPullDownRefresh" bindscrolltolower="onReachBottom">
+    <view class="record-list">
+      <view class="record-card" wx:for="{{recordList}}" wx:key="id">
+        <view class="card-top-row">
+          <view class="record-no">NO.{{item.recordNo || '--'}}</view>
+          <view class="biz-type-badge type-color-{{item.bizType}}">
+            {{item.bizTypeName || '未知变动'}}
+          </view>
+        </view>
+        <view class="card-mid-row">
+          <view class="mat-name-box">
+            <view class="mat-name">{{item.materialName}}</view>
+            <view class="mat-code" wx:if="{{item.materialCode}}">编码: {{item.materialCode}}</view>
+          </view>
+          <!-- 变动数量 -->
+          <view class="qty-badge {{item.direction === 1 ? 'qty-in' : 'qty-out'}}">
+            {{item.direction === 1 ? '+' : '-'}}{{item.quantity}}{{item.unit || '件'}}
+          </view>
+        </view>
+        <view class="card-bottom-row">
+          <view class="info-grid">
+            <view class="info-cell" wx:if="{{item.roomNumber}}">
+              <text class="cell-label">出库房号：</text>
+              <text class="cell-value room-highlight">{{item.roomNumber}}房</text>
+            </view>
+            <view class="info-cell" wx:if="{{item.customerName}}">
+              <text class="cell-label">关联客户：</text>
+              <text class="cell-value">{{item.customerName}}</text>
+            </view>
+            <view class="info-cell">
+              <text class="cell-label">操作人员：</text>
+              <text class="cell-value">{{item.operatorName || '系统'}}</text>
+            </view>
+            <view class="info-cell full-width">
+              <text class="cell-label">发生时间：</text>
+              <text class="cell-value">{{item.occurTime || '--'}}</text>
+            </view>
+            <view class="info-cell full-width" wx:if="{{item.remark}}">
+              <text class="cell-label">出库备注：</text>
+              <text class="cell-value remark-value">“{{item.remark}}”</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 空白占位 -->
+      <view class="empty-box" wx:if="{{recordList.length === 0 && !loading}}">
+        <image class="empty-img" src="http://cdn.xiaodingdang1.com/2024/11/29/51a2818c5f7f43f3b10068cda58d9e90.png" mode="aspectFit"></image>
+        <text class="empty-text">暂无相关出入库变动流水</text>
+      </view>
+
+      <!-- 加载状态 -->
+      <view class="loading-more" wx:if="{{loading}}">
+        <text>加载中...</text>
+      </view>
+      <view class="no-more" wx:if="{{!hasMore && recordList.length > 0}}">
+        <text>已经加载完所有流水 ~</text>
+      </view>
+    </view>
+  </scroll-view>
+</view>

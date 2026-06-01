@@ -173,7 +173,7 @@ wx.getSystemInfo({
     //   url: '/pages/management/dataAnalysisDetails/dataAnalysisDetails?userId='+userId,
     // })
     wx.navigateTo({
-      url: '/sub-pages/demos/newDataAnalysis/newDataAnalysis?userId='+userId+'&item='+JSON.stringify(item),
+      url: '/sub-pages/analysis-sub/newDataAnalysis/newDataAnalysis?userId='+userId+'&item='+JSON.stringify(item),
     })
   },
   getuserStatsList(){//查询微信访问用户列表
