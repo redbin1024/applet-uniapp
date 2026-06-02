@@ -1,7 +1,7 @@
 {
   "usingComponents": {
     "navigation": "/components/navigation/navigation",
-    "ec-canvas": "/components/ec-canvas/ec-canvas"
+    "ec-canvas": "/sub-pages/ec-canvas-sub/ec-canvas/ec-canvas"
   },
   "navigationStyle": "custom"
 }

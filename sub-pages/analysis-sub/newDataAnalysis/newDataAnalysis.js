@@ -1,7 +1,7 @@
 // pages/management/customer/customer.js
 const axios = require('../../../utils/request.js').default;
 const api = require('../../../config/api.js');
-import * as echarts from '../../../components/ec-canvas/echarts';
+import * as echarts from '../../../ec-canvas-sub/ec-canvas/echarts';
 let chart = null; //echarts实例
 Page({
 

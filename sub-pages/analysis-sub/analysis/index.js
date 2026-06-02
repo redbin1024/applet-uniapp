@@ -1,4 +1,4 @@
-import * as echarts from '../../../components/ec-canvas/echarts';
+import * as echarts from '../../ec-canvas-sub/ec-canvas/echarts';
 
 function initChart(canvas, width, height) {
   const chart = echarts.init(canvas, null, {

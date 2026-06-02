@@ -236,6 +236,10 @@
         "material/record/index",
         "material/lowStock/index"
       ]
+    },
+    {
+      "root": "sub-pages/ec-canvas-sub",
+      "pages": []
     }
   ],
   "window": {
