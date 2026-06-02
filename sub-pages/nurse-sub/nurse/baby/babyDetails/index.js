@@ -1,18 +1,23 @@
-// sub-pages/nurse-sub/nurse/baby/babyDetails/index.js
+const axios = require('../../../../../utils/request.js').default;
+const api = require('../../../../../config/api.js');
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
-
+	detailsList:'',
+	name:''
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+	  this.setData({
+		  name:options.name
+	  })
+  this.bamaCareDetail(options.customerId)
   },
 
   /**
@@ -62,5 +67,36 @@ Page({
    */
   onShareAppMessage() {
 
-  }
+  },
+  bamaCareDetail(id){
+    let left=this
+    let data={
+		customerId:id
+    }
+    axios.get(api.getDetailByCustomerId,data).then(res => {
+        if(res.data.code==200){
+		  let data=res.data.data
+		  if(res.data.data.length>0){
+			left.setData({
+				detailsList:data[0]
+			  })
+		  }
+          
+        }else{
+          wx.showToast({
+            title:  res.data.msg,
+            icon: 'none',
+            duration: 2000//持续的时间
+          })
+        }
+    })
+  },
+  previewImage: function(e) {
+    var current = e.currentTarget.dataset.src;
+    var url = e.currentTarget.dataset.url;
+    wx.previewImage({
+      current: current, // 当前显示图片的http链接
+      urls: url// 需要预览的图片http链接列表
+    })
+    },
 })

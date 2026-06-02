@@ -1,2 +1,110 @@
-<!--sub-pages/guest-capital-sub/customerArchiveDetails/index.wxml-->
-<text>sub-pages/guest-capital-sub/customerArchiveDetails/index.wxml</text>
+<view class="main">
+<view class="details">
+ <view class="details1">
+	 <view>{{archiveGetDetail.name?archiveGetDetail.name:'--'}}</view>
+	 <view class="phone">{{archiveGetDetail.tel?archiveGetDetail.tel:'--'}}</view>
+ </view>
+ <view class="fgx"></view>
+ <view class="details2">
+	 <view>
+		 <text class="details2_1">线索来源：</text>
+		 <text class="details2_2">{{archiveGetDetail.source?archiveGetDetail.source:'--'}}</text>
+		 </view>
+		 <view>
+			<text class="details2_1">创建人：</text>
+			<text class="details2_3">{{archiveGetDetail.createByName?archiveGetDetail.createByName:'--'}}</text>
+		 </view>
+	 
+ </view>
+ <view class="details3">
+	<text class="details2_1">创建日期：</text>
+	<text class="details2_3">{{archiveGetDetail.archiveTime?archiveGetDetail.archiveTime:'--'}}</text>
+ </view>
+</view>
+<view class="details">
+<view class="iocnTitle">销售</view>
+<view class="icon">
+<view class="icon1" bindtap="nextDetails" data-type="1">
+	<image src="http://cdn.xiaodingdang1.com/2025/07/24/9329df533cda4f03ae22b1a4b14613b6.png" mode="" style="width: 70rpx;height: 70rpx;border-radius: 100rpx;"/>
+	<view class="iocnTitle1">客户信息</view>
+</view>
+<view class="icon1" bindtap="nextDetails" data-type="2">
+	<image src="http://cdn.xiaodingdang1.com/2025/07/24/71bef24247e548d48904bf960eb32d8b.png" mode="" style="width: 70rpx;height: 70rpx;border-radius: 100rpx;"/>
+	<view class="iocnTitle1">订单详情</view>
+</view>
+</view>
+</view>
+<view class="details">
+	<view class="iocnTitle">宝妈护理</view>
+	<view class="icon">
+	<view class="icon1"  bindtap="nextDetails" data-type="3">
+		<image src="http://cdn.xiaodingdang1.com/2025/07/24/36c96cc5f95c4b17bbaf5d88b667fbcc.png" mode="" style="width: 70rpx;height: 70rpx;border-radius: 100rpx;"/>
+		<view class="iocnTitle1">宝妈护理</view>
+	</view>
+	<view class="icon1" bindtap="nextDetails" data-type="4">
+		<image src="http://cdn.xiaodingdang1.com/2025/07/24/9b1dabfed2e242ea9d616b2a750e2ec2.png" mode="" style="width: 70rpx;height: 70rpx;border-radius: 100rpx;"/>
+		<view class="iocnTitle1">宝妈记录</view>
+	</view>
+	</view>
+	</view>
+	<view class="details">
+		<view class="iocnTitle">宝宝护理</view>
+		<view class="icon">
+		<view class="icon1"  bindtap="nextDetails" data-type="5">
+			<image src="http://cdn.xiaodingdang1.com/2025/07/24/767f635a861e46db96fc662cd749b2d2.png" mode="" style="width: 70rpx;height: 70rpx;border-radius: 100rpx;"/>
+			<view class="iocnTitle1">宝宝信息</view>
+		</view>
+		<view class="icon1" bindtap="nextDetails" data-type="6">
+			<image src="http://cdn.xiaodingdang1.com/2025/07/24/80770a625b6d4fe3a0f810d9e92ff480.png" mode="" style="width: 70rpx;height: 70rpx;border-radius: 100rpx;"/>
+			<view class="iocnTitle1">宝宝护理</view>
+		</view>
+		<view class="icon1" bindtap="nextDetails" data-type="7">
+			<image src="http://cdn.xiaodingdang1.com/2025/07/24/cd9bae724e81400cb4a1cd0263cda5a3.png" mode="" style="width: 70rpx;height: 70rpx;border-radius: 100rpx;"/>
+			<view class="iocnTitle1">宝宝记录</view>
+		</view>
+		<view class="icon1" bindtap="nextDetails" data-type="8">
+			<image src="http://cdn.xiaodingdang1.com/2025/07/24/f26282d5256b48a49fdfb3115cfc05bb.png" mode="" style="width: 70rpx;height: 70rpx;border-radius: 100rpx;"/>
+			<view class="iocnTitle1">喂奶记录</view>
+		</view>
+		<view class="icon1" bindtap="nextDetails" data-type="9">
+			<image src="http://cdn.xiaodingdang1.com/2025/07/24/23f992354ed245c2aed9cf5be0f9ceca.png" mode="" style="width: 70rpx;height: 70rpx;border-radius: 100rpx;"/>
+			<view class="iocnTitle1">更换尿布</view>
+		</view>
+		<view class="icon1" bindtap="nextDetails" data-type="10">
+			<image src="http://cdn.xiaodingdang1.com/2025/07/24/7d6a045cc9ca4293b51aa8fadd6a5db7.png" mode="" style="width: 70rpx;height: 70rpx;border-radius: 100rpx;"/>
+			<view class="iocnTitle1">宝宝洗澡</view>
+		</view>
+		<view class="icon1" bindtap="nextDetails" data-type="11">
+			<image src="http://cdn.xiaodingdang1.com/2025/07/24/468c7df8b9764c0a8b96a63b073df92b.png" mode="" style="width: 70rpx;height: 70rpx;border-radius: 100rpx;"/>
+			<view class="iocnTitle1">宝宝用药</view>
+		</view>
+		<view class="icon1" bindtap="nextDetails" data-type="12">
+			<image src="http://cdn.xiaodingdang1.com/2025/07/24/a1d9551ea0af43b7abedcfea07ed542b.png" mode="" style="width: 70rpx;height: 70rpx;border-radius: 100rpx;"/>
+			<view class="iocnTitle1">数据记录</view>
+		</view>
+		</view>
+		</view>
+		<view class="details">
+			<view class="iocnTitle">膳食</view>
+			<view class="icon">
+			<view class="icon1" bindtap="nextDetails" data-type="13">
+				<image src="http://cdn.xiaodingdang1.com/2025/07/24/8e27a86f6f3d460eaeac2c8fa50f2f39.png" mode="" style="width: 70rpx;height: 70rpx;border-radius: 100rpx;"/>
+				<view class="iocnTitle1">膳食记录</view>
+			</view>
+			</view>
+			</view>
+<view class="follow-up-record">
+	<view class="iocnTitle">跟进记录</view>
+	<view class="timeline">
+	  <block wx:for="{{records}}" wx:key="index">
+		<view class="timeline-item">
+		  <view class="timeline-circle"></view>
+		  <view class="timeline-content">
+			<view class="timeline-content1">{{item.notes}}</view>
+			<view class="timestamp">{{item.followUpDate}}</view>
+		  </view>
+		</view>
+	  </block>
+	</view>
+  </view>
+</view>

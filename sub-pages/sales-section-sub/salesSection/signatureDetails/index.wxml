@@ -1,2 +1,17 @@
-<!--sub-pages/sales-section-sub/salesSection/signatureDetails/index.wxml-->
-<text>sub-pages/sales-section-sub/salesSection/signatureDetails/index.wxml</text>
+<view class="sign">
+  <view class="title">请在虚线部分签字</view>
+
+  <canvas
+    canvas-id="signatureCanvas"
+    disable-scroll="true"
+    bindtouchstart="touchStart"
+    bindtouchmove="touchMove"
+    bindtouchend="touchEnd"
+    style="height:{{canvasHeight}}px;"
+  ></canvas>
+
+  <view class="buttons">
+    <button bindtap="clearSignature">清除</button>
+    <button bindtap="saveSignature">提交签字</button>
+  </view>
+</view>

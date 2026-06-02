@@ -1,3 +1,5 @@
 {
-  "usingComponents": {}
-}
+	"usingComponents": {},
+	"navigationBarTitleText": "电子签名",
+	"disableScrollByUser": true
+  }

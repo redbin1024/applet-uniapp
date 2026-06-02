@@ -1,2 +1,103 @@
-<!--sub-pages/nurse-sub/nurse/menuDetails/index.wxml-->
-<text>sub-pages/nurse-sub/nurse/menuDetails/index.wxml</text>
+<view class="mainss">
+	<!-- <view class="headss">
+		<view class="head-tab">
+		   <view wx:for="{{listTab}}" wx:key="index" class="{{index==tabIndex?'activeTab':'head-tab1'}}" bindtap="listTab" data-index="{{index}}">{{item}}</view>
+		</view>
+		<view class="head-time">
+		 <view class="head-time1" bindtap="prevMonth">
+			 <image src="http://cdn.xiaodingdang1.com/2025/06/25/75e64c7243c247c9b1edcb23a495f381.png" mode="" style="width: 20rpx;height: 28rpx;"/>
+		 </view>
+		 <view class="head-time2">
+			<text>{{currentYear}}年{{currentMonth}}月</text>
+		 </view>
+		 <view class="head-time1" bindtap="nextMonth">
+			<image src="http://cdn.xiaodingdang1.com/2025/06/25/edaefae8de0e47faadb5b369ec3c7599.png" mode="" style="width: 20rpx;height: 28rpx;"/>
+		</view>
+		</view>
+	</view> -->
+	
+	<view class="calendar-container">
+		<!-- 月份切换区 -->
+		<view class="header">
+		  <button bindtap="prevMonth">◀</button>
+		  <text>{{currentYear}}年{{currentMonth}}月</text>
+		  <button bindtap="nextMonth">▶</button>
+		</view>
+		<!-- 星期标题 -->
+		<view class="week-header">
+		  <view wx:for="{{['日','一','二','三','四','五','六']}}" wx:key="*this">{{item}}</view>
+		</view>
+	  
+		<!-- 日期网格 -->
+		<view class="days-grid">
+		  <view 
+			wx:for="{{daysArray}}" 
+			wx:key="date"
+			class="day-cell {{item.isCurrentMonth?'':'other-month'}} {{item.isToday?'today':''}}"
+			bindtap="handleDayTap"
+			data-date="{{item.fullDate}}" data-index="{{index}}">
+			{{item.day}}
+			<view wx:if="{{item.hasEvent}}" class="event-mark"></view>
+		  </view>
+		</view>
+	  </view>
+	  <view>
+	<view class="mealType">
+	  <view class="mealType1">
+		  <view class="mealType-1">
+			  <image src="http://cdn.xiaodingdang1.com/2025/06/25/e0ade65201284f299c70b4a84123f32a.png" mode="" style="width: 24rpx;height: 25rpx;"/>
+		  </view>
+		  <view class="mealType-2">早餐</view>
+	  </view>
+	  <view class="mealType-3">
+		  <textarea placeholder="菜品名" class="textarea" value="{{myMenuData.breakfast}}"  disabled></textarea>
+	  </view>
+	</view>
+	<view class="mealType">
+		<view class="mealType1">
+			<view class="mealType-1">
+				<image src="http://cdn.xiaodingdang1.com/2025/06/25/f4e91d464b27475eba5b6edc472d8ba0.png" mode="" style="width: 24rpx;height: 25rpx;"/>
+			</view>
+			<view class="mealType-2">午餐</view>
+		</view>
+		<view class="mealType-3">
+			<textarea placeholder="菜品名" class="textarea" value="{{myMenuData.lunch}}"  disabled></textarea>
+		</view>
+	  </view>
+	  <view class="mealType">
+		<view class="mealType1">
+			<view class="mealType-1">
+				<image src="http://cdn.xiaodingdang1.com/2025/06/25/4834040060d445108bfd5bc0698846c7.png" mode="" style="width: 24rpx;height: 25rpx;"/>
+			</view>
+			<view class="mealType-2">下午茶</view>
+		</view>
+		<view class="mealType-3">
+			<textarea placeholder="菜品名" class="textarea" value="{{myMenuData.afternoonTea}}" disabled></textarea>
+		</view>
+	  </view>
+	  <view class="mealType">
+		<view class="mealType1">
+			<view class="mealType-1">
+				<image src="http://cdn.xiaodingdang1.com/2025/06/25/5fb06e8f8b2f47259324439440d689e2.png" mode="" style="width: 24rpx;height: 25rpx;"/>
+			</view>
+			<view class="mealType-2">晚餐</view>
+		</view>
+		<view class="mealType-3">
+			<textarea placeholder="菜品名" class="textarea" value="{{myMenuData.dinner}}" disabled></textarea>
+		</view>
+	  </view>
+	  <view class="mealType">
+		<view class="mealType1">
+			<view class="mealType-1">
+				<image src="http://cdn.xiaodingdang1.com/2025/06/25/3b2d575060cd4b9987a51653558db53a.png" mode="" style="width: 24rpx;height: 25rpx;"/>
+			</view>
+			<view class="mealType-2">夜宵</view>
+		</view>
+		<view class="mealType-3">
+			<textarea placeholder="菜品名" class="textarea" value="{{myMenuData.nightSnack}}" disabled></textarea>
+		</view>
+	  </view>
+	</view>
+	</view>
+	
+	

@@ -1,66 +1,93 @@
-// sub-pages/guest-capital-sub/birthdayReminder/index.js
+const axios = require('../../../../utils/request.js').default;
+const api = require('../../../config/api.js');
+const App = getApp();
 Page({
-
   /**
    * 页面的初始数据
    */
   data: {
-
+    pageSize: 10,
+    pageNum: 1,
+    types: '',
+    myPageList: [],
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+    this.getList();
   },
 
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
-  onReady() {
-
-  },
+  onReady() {},
 
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow() {
-
-  },
+  onShow() {},
 
   /**
    * 生命周期函数--监听页面隐藏
    */
-  onHide() {
-
-  },
+  onHide() {},
 
   /**
    * 生命周期函数--监听页面卸载
    */
-  onUnload() {
-
-  },
+  onUnload() {},
 
   /**
    * 页面相关事件处理函数--监听用户下拉动作
    */
-  onPullDownRefresh() {
-
-  },
+  onPullDownRefresh() {},
 
   /**
    * 页面上拉触底事件的处理函数
    */
   onReachBottom() {
-
+    if (this.data.types == 1) {
+      this.setData({
+        pageNum: this.data.pageNum + 1,
+      });
+      this.getList();
+    }
   },
 
   /**
    * 用户点击右上角分享
    */
-  onShareAppMessage() {
-
-  }
-})
+  onShareAppMessage() {},
+  getList() {
+    //渠道列表
+    let left = this;
+    let data = {
+      pageSize: left.data.pageSize,
+      pageNum: left.data.pageNum,
+    };
+    axios.get(api.reminderPage, data).then((res) => {
+      if (res.data.code == 200) {
+        let data = res.data.rows;
+        let types = data.length == 10 ? 1 : 2;
+        let dtnow;
+        if (left.data.pageNum == 1) {
+          dtnow = [];
+        } else {
+          dtnow = left.data.myPageList;
+        }
+        left.setData({
+          myPageList: dtnow.concat(data),
+          types: types,
+        });
+      } else {
+        wx.showToast({
+          title: res.data.msg,
+          icon: 'none',
+          duration: 2000, //持续的时间
+        });
+      }
+    });
+  },
+});

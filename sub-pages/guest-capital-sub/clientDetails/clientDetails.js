@@ -1,6 +1,6 @@
 // sub-pages/guest-capital-sub/clientDetails/clientDetails.js
-const axios = require('../../../../utils/request.js').default;
-const api = require('../../../../config/api.js');
+const axios = require('../../../utils/request.js').default;
+const api = require('../../../config/api.js');
 Page({
 
   /**

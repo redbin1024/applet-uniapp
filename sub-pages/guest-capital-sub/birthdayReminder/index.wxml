@@ -1,2 +1,12 @@
-<!--sub-pages/guest-capital-sub/birthdayReminder/index.wxml-->
-<text>sub-pages/guest-capital-sub/birthdayReminder/index.wxml</text>
+<view class="main">
+<view class="content" wx:for="{{myPageList}}" wx:key="index">
+	<view class="content1">
+		<view class="fgx"></view>
+		<view class="content2">
+			<view class="content2_1">{{item.userName}}{{item.userTel}}</view>
+			<view class="content2_2">推送时间:{{item.reminderDate}}</view>
+		</view>
+	</view>
+	<view class="black"></view>
+</view>
+</view>

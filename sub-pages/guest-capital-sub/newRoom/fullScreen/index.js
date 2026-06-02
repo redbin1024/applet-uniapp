@@ -1,6 +1,6 @@
 // sub-pages/guest-capital-sub/room/room.js
-const axios = require('../../../../../utils/request.js').default;
-const api = require('../../../../../config/api.js');
+const axios = require('../../../../utils/request.js').default;
+const api = require('../../../../config/api.js');
 const Utils = require('../utils.js');
 const NO_PREV_PAGE = -1
 const NO_NEXT_PAGE = -2

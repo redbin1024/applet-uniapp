@@ -4,8 +4,8 @@
 // 	"currentPage": 1,
 // 	"list": []
 // }
-const axios = require('../../../../utils/request.js').default;
-const api = require('../../../../config/api.js');
+const axios = require('../../../utils/request.js').default;
+const api = require('../../../config/api.js');
 
 var TOTAL = 200;
 var KNOWN_INDEX = 100;

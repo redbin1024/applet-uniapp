@@ -1,6 +1,6 @@
 // sub-pages/boss-terminal-sub/listDetails/listDetails.js
-const axios = require('../../../../utils/request.js').default;
-const api = require('../../../../config/api.js');
+const axios = require('../../../utils/request.js').default;
+const api = require('../../../config/api.js');
 Page({
 
   /**
