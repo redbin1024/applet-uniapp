@@ -9,6 +9,9 @@ Page({
     roomIndex: -1,
     selectedRoom: null,
 
+    showRoomPicker: false,
+    tempSelectedRoom: null,
+
     selectedItems: [], // 出库物料明细 { materialId, materialName, spec, unit, quantity, outQty, remark }
     globalRemark: '',
 
@@ -81,13 +84,29 @@ Page({
     });
   },
 
-  /** 选择房间变化 */
-  onRoomPickerChange(e) {
-    const index = e.detail.value;
-    const room = this.data.roomList[index];
+  openRoomPicker() {
+    this.setData({ showRoomPicker: true, tempSelectedRoom: this.data.selectedRoom });
+  },
+
+  closeRoomPicker() {
+    this.setData({ showRoomPicker: false });
+  },
+
+  onRoomSelectInDrawer(e) {
+    this.setData({ tempSelectedRoom: e.currentTarget.dataset.room });
+  },
+
+  confirmRoomSelect() {
+    if (!this.data.tempSelectedRoom) {
+      wx.showToast({ title: '请先选择一个房间', icon: 'none' });
+      return;
+    }
+    const room = this.data.tempSelectedRoom;
+    const index = this.data.roomList.findIndex(r => r.roomId === room.roomId);
     this.setData({
       roomIndex: index,
-      selectedRoom: room
+      selectedRoom: room,
+      showRoomPicker: false
     }, () => {
       this.checkSubmitStatus();
     });

@@ -96,6 +96,49 @@ page {
   opacity: 0.5;
 }
 
+.drawer-room-content {
+  height: auto;
+  max-height: 65vh;
+}
+
+.drawer-room-body {
+  flex: 1;
+  padding: 30rpx 40rpx;
+  box-sizing: border-box;
+}
+
+.room-tag-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.room-tag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16rpx 28rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #475569;
+  background-color: #f1f5f9;
+  border: 2rpx solid #e2e8f0;
+  border-radius: 16rpx;
+  transition: all 0.2s ease;
+}
+
+.room-tag.tag-active {
+  color: #ffffff;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border-color: #10b981;
+  box-shadow: 0 4rpx 12rpx rgba(16, 185, 129, 0.3);
+}
+
+.room-tag:active {
+  transform: scale(0.95);
+  opacity: 0.9;
+}
+
 /* ===== 物料明细卡片 ===== */
 .detail-card {
   background-color: #ffffff;

@@ -16,15 +16,13 @@
   <!-- ===== 房间选择（房间消耗专属） ===== -->
   <view class="form-card" wx:if="{{consumeType === 1}}">
     <view class="card-header-title">出库目标房间</view>
-    <picker bindchange="onRoomPickerChange" value="{{roomIndex}}" range="{{roomList}}" range-key="roomNumber">
-      <view class="room-picker-cell">
-        <view class="picker-label">目标房间</view>
-        <view class="picker-value-box">
-          <text class="picker-val {{selectedRoom ? 'selected' : ''}}">{{selectedRoom ? selectedRoom.roomNumber + ' 房' : '请选择目标房间'}}</text>
-          <image class="arrow-icon" src="http://cdn.xiaodingdang1.com/2024/10/14/1f406838ff8344a8bb4bdf7a8cd5c64c.png" mode="aspectFit"></image>
-        </view>
+    <view class="room-picker-cell" bindtap="openRoomPicker">
+      <view class="picker-label">目标房间</view>
+      <view class="picker-value-box">
+        <text class="picker-val {{selectedRoom ? 'selected' : ''}}">{{selectedRoom ? selectedRoom.roomNumber + ' 房' : '请选择目标房间'}}</text>
+        <image class="arrow-icon" src="http://cdn.xiaodingdang1.com/2024/10/14/1f406838ff8344a8bb4bdf7a8cd5c64c.png" mode="aspectFit"></image>
       </view>
-    </picker>
+    </view>
   </view>
 
   <!-- ===== 物料明细卡片 ===== -->
@@ -128,5 +126,35 @@
       </view>
     </view>
   </view>
+
+  <!-- ===== 房间选择半屏抽屉（多列标签） ===== -->
+  <view class="drawer-overlay" wx:if="{{showRoomPicker}}" bindtap="closeRoomPicker">
+    <view class="drawer-content drawer-room-content" catchtap="stopBubble">
+      <view class="drawer-header">
+        <text class="drawer-title">选择目标房间</text>
+        <view class="drawer-close-btn" bindtap="closeRoomPicker">✕</view>
+      </view>
+
+      <scroll-view class="drawer-room-body" scroll-y="true">
+        <view class="room-tag-grid">
+          <view class="room-tag {{tempSelectedRoom && tempSelectedRoom.roomId === item.roomId ? 'tag-active' : ''}}"
+                wx:for="{{roomList}}" wx:key="roomId"
+                bindtap="onRoomSelectInDrawer" data-room="{{item}}">
+            {{item.roomNumber}}房
+          </view>
+        </view>
+        <view class="drawer-empty" wx:if="{{roomList.length === 0}}">
+          暂无房间数据
+        </view>
+      </scroll-view>
+
+      <view class="drawer-footer">
+        <button class="drawer-confirm-btn" bindtap="confirmRoomSelect">
+          确定选择
+        </button>
+      </view>
+    </view>
+  </view>
+
 </view>
 <!-- 强刷WXSS样式的注释 -->
