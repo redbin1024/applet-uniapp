@@ -1,4 +1,4 @@
-<wxs src="../../wxs/filter.wxs" module="filter"></wxs>
+<wxs src="../../../wxs/filter.wxs" module="filter"></wxs>
 
 <view class="page-container">
   <navigation

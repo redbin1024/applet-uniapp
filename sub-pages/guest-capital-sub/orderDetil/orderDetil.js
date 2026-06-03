@@ -1,5 +1,5 @@
-const axios = require('../../../../utils/request.js').default;
-const api = require('../../../../config/api.js');
+const axios = require('../../../utils/request.js').default;
+const api = require('../../../config/api.js');
 const App = getApp();
 Page({
   /**

@@ -1,7 +1,19 @@
 const axios = require('../../../../utils/request.js').default;
 const api = require('../../../../config/api.js');
-import * as echarts from '../../../ec-canvas-sub/ec-canvas/echarts';
+let echarts = null; // 异步加载 echarts 实例
 let chart = null; //echarts实例
+function getEcharts(callback) {
+  if (echarts) {
+    callback();
+  } else {
+    require.async('../../../ec-canvas-sub/ec-canvas/echarts.js').then(module => {
+      echarts = module;
+      callback();
+    }).catch(err => {
+      console.error("加载 echarts 失败:", err);
+    });
+  }
+}
 Page({
 
   /**
@@ -115,15 +127,17 @@ this.getBabyAnalysis(this.data.babyId)
         if(this.chart){
           chart.clear(); 
         }
-        this.echartsComponnets7.init((canvas, width, height,dpr) => {
-          // 初始化图表
-          chart = echarts.init(canvas, null, {
-            width: width,
-            height: height,
-            devicePixelRatio: dpr //清晰度 使canvas的图表更加清晰
+        getEcharts(() => {
+          this.echartsComponnets7.init((canvas, width, height,dpr) => {
+            // 初始化图表
+            chart = echarts.init(canvas, null, {
+              width: width,
+              height: height,
+              devicePixelRatio: dpr //清晰度 使canvas的图表更加清晰
+            });
+            chart.setOption(this.getOptions2())
+            return chart;
           });
-          chart.setOption(this.getOptions2())
-          return chart;
         });
       },
       getOptions2(){
@@ -173,15 +187,17 @@ this.getBabyAnalysis(this.data.babyId)
         if(this.chart){
           chart.clear(); 
         }
-        this.echartsComponnets8.init((canvas, width, height,dpr) => {
-          // 初始化图表
-          chart = echarts.init(canvas, null, {
-            width: width,
-            height: height,
-            devicePixelRatio: dpr //清晰度 使canvas的图表更加清晰
+        getEcharts(() => {
+          this.echartsComponnets8.init((canvas, width, height,dpr) => {
+            // 初始化图表
+            chart = echarts.init(canvas, null, {
+              width: width,
+              height: height,
+              devicePixelRatio: dpr //清晰度 使canvas的图表更加清晰
+            });
+            chart.setOption(this.getOptions3())
+            return chart;
           });
-          chart.setOption(this.getOptions3())
-          return chart;
         });
       },
       getOptions3(){
@@ -229,15 +245,17 @@ this.getBabyAnalysis(this.data.babyId)
         if(this.chart){
           chart.clear(); 
         }
-        this.echartsComponnets9.init((canvas, width, height,dpr) => {
-          // 初始化图表
-          chart = echarts.init(canvas, null, {
-            width: width,
-            height: height,
-            devicePixelRatio: dpr //清晰度 使canvas的图表更加清晰
+        getEcharts(() => {
+          this.echartsComponnets9.init((canvas, width, height,dpr) => {
+            // 初始化图表
+            chart = echarts.init(canvas, null, {
+              width: width,
+              height: height,
+              devicePixelRatio: dpr //清晰度 使canvas的图表更加清晰
+            });
+            chart.setOption(this.getOptions4())
+            return chart;
           });
-          chart.setOption(this.getOptions4())
-          return chart;
         });
       },
       getOptions4(){
@@ -285,15 +303,17 @@ this.getBabyAnalysis(this.data.babyId)
           if(this.chart){
             chart.clear(); 
           }
-          this.echartsComponnets6.init((canvas, width, height,dpr) => {
-            // 初始化图表
-            chart = echarts.init(canvas, null, {
-              width: width,
-              height: height,
-              devicePixelRatio: dpr //清晰度 使canvas的图表更加清晰
+          getEcharts(() => {
+            this.echartsComponnets6.init((canvas, width, height,dpr) => {
+              // 初始化图表
+              chart = echarts.init(canvas, null, {
+                width: width,
+                height: height,
+                devicePixelRatio: dpr //清晰度 使canvas的图表更加清晰
+              });
+              chart.setOption(this.getOptions5())
+              return chart;
             });
-            chart.setOption(this.getOptions5())
-            return chart;
           });
         },
         getOptions5(){

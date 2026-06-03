@@ -1,6 +1,12 @@
-import * as echarts from '../../ec-canvas-sub/ec-canvas/echarts';
+let echarts = null;
+require.async('../../ec-canvas-sub/ec-canvas/echarts.js').then(module => {
+  echarts = module;
+}).catch(err => {
+  console.error("加载 echarts 失败:", err);
+});
 
 function initChart(canvas, width, height) {
+  if (!echarts) return null;
   const chart = echarts.init(canvas, null, {
     width: width,
     height: height
@@ -57,6 +63,7 @@ function initChart(canvas, width, height) {
   return chart;
 }
 function histogram(canvas, width, height) {
+  if (!echarts) return null;
   const chart = echarts.init(canvas, null, {
     width: width,
     height: height
@@ -92,6 +99,7 @@ function histogram(canvas, width, height) {
   return chart;
 }
 function combo(canvas, width, height) {
+  if (!echarts) return null;
   const chart = echarts.init(canvas, null, {
     width: width,
     height: height
@@ -127,6 +135,7 @@ function combo(canvas, width, height) {
   return chart;
 }
 function staff(canvas, width, height) {
+  if (!echarts) return null;
   const chart = echarts.init(canvas, null, {
     width: width,
     height: height

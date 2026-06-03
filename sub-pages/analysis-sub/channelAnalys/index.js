@@ -1,7 +1,19 @@
 const axios = require('../../../utils/request.js').default;
 const api = require('../../../config/api.js');
-import * as echarts from '../../ec-canvas-sub/ec-canvas/echarts';
+let echarts = null; // 异步加载 echarts 实例
 let chart = null; //echarts实例
+function getEcharts(callback) {
+  if (echarts) {
+    callback();
+  } else {
+    require.async('../../ec-canvas-sub/ec-canvas/echarts.js').then(module => {
+      echarts = module;
+      callback();
+    }).catch(err => {
+      console.error("加载 echarts 失败:", err);
+    });
+  }
+}
 Page({
 
   /**
@@ -175,68 +187,76 @@ initCharts3() {
   if(this.chart){
     chart.clear(); 
   }
-  this.echartsComponnets3.init((canvas, width, height,dpr) => {
-    // 初始化图表
-    chart = echarts.init(canvas, null, {
-      width: width,
-      height: height,
-      devicePixelRatio: dpr //清晰度 使canvas的图表更加清晰
+  getEcharts(() => {
+    this.echartsComponnets3.init((canvas, width, height,dpr) => {
+      // 初始化图表
+      chart = echarts.init(canvas, null, {
+        width: width,
+        height: height,
+        devicePixelRatio: dpr //清晰度 使canvas的图表更加清晰
+      });
+      chart.setOption(this.getOptions3())
+      return chart;
     });
-    chart.setOption(this.getOptions3())
-    return chart;
   });
 },
-         //初始化echarts图表
+          //初始化echarts图表
 initCharts() {
   //如果是二次赋值，就需要先清空，避免bug
   if(this.chart){
     chart.clear(); 
   }
-  this.echartsComponnets5.init((canvas, width, height,dpr) => {
-    // 初始化图表
-    chart = echarts.init(canvas, null, {
-      width: width,
-      height: height,
-      devicePixelRatio: dpr //清晰度 使canvas的图表更加清晰
+  getEcharts(() => {
+    this.echartsComponnets5.init((canvas, width, height,dpr) => {
+      // 初始化图表
+      chart = echarts.init(canvas, null, {
+        width: width,
+        height: height,
+        devicePixelRatio: dpr //清晰度 使canvas的图表更加清晰
+      });
+      chart.setOption(this.getOptions())
+      return chart;
     });
-    chart.setOption(this.getOptions())
-    return chart;
   });
 },
-           //初始化echarts图表
+            //初始化echarts图表
 initCharts1() {
   //如果是二次赋值，就需要先清空，避免bug
   if(this.chart){
     chart.clear(); 
   }
-  this.echartsComponnets1.init((canvas, width, height,dpr) => {
-    // 初始化图表
-    chart = echarts.init(canvas, null, {
-      width: width,
-      height: height,
-      devicePixelRatio: dpr //清晰度 使canvas的图表更加清晰
+  getEcharts(() => {
+    this.echartsComponnets1.init((canvas, width, height,dpr) => {
+      // 初始化图表
+      chart = echarts.init(canvas, null, {
+        width: width,
+        height: height,
+        devicePixelRatio: dpr //清晰度 使canvas的图表更加清晰
+      });
+      chart.setOption(this.getOptions1())
+      return chart;
     });
-    chart.setOption(this.getOptions1())
-    return chart;
   });
 },
-           //初始化echarts图表
-           initCharts2() {
-            //如果是二次赋值，就需要先清空，避免bug
-            if(this.chart){
-              chart.clear(); 
-            }
-            this.echartsComponnets7.init((canvas, width, height,dpr) => {
-              // 初始化图表
-              chart = echarts.init(canvas, null, {
-                width: width,
-                height: height,
-                devicePixelRatio: dpr //清晰度 使canvas的图表更加清晰
-              });
-              chart.setOption(this.getOptions2())
-              return chart;
-            });
-          },
+            //初始化echarts图表
+            initCharts2() {
+             //如果是二次赋值，就需要先清空，避免bug
+             if(this.chart){
+               chart.clear(); 
+             }
+             getEcharts(() => {
+               this.echartsComponnets7.init((canvas, width, height,dpr) => {
+                 // 初始化图表
+                 chart = echarts.init(canvas, null, {
+                   width: width,
+                   height: height,
+                   devicePixelRatio: dpr //清晰度 使canvas的图表更加清晰
+                 });
+                 chart.setOption(this.getOptions2())
+                 return chart;
+               });
+             });
+           },
           getOptions2(){
             var option = {
 				xAxis: [

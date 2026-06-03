@@ -1,6 +1,6 @@
 // packageA/sub-pages/sales-section-sub/salesSection/index.js
-const axios = require('../../utils/request.js').default;
-const api = require('../../config/api.js');
+const axios = require('../../../utils/request.js').default;
+const api = require('../../../config/api.js');
 
 let scrolling = false;
 

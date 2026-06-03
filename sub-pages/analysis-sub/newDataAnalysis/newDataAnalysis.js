@@ -1,8 +1,20 @@
 // pages/management/customer/customer.js
 const axios = require('../../../utils/request.js').default;
 const api = require('../../../config/api.js');
-import * as echarts from '../../../ec-canvas-sub/ec-canvas/echarts';
+let echarts = null; // 异步加载 echarts 实例
 let chart = null; //echarts实例
+function getEcharts(callback) {
+  if (echarts) {
+    callback();
+  } else {
+    require.async('../../ec-canvas-sub/ec-canvas/echarts.js').then(module => {
+      echarts = module;
+      callback();
+    }).catch(err => {
+      console.error("加载 echarts 失败:", err);
+    });
+  }
+}
 Page({
 
   /**
@@ -349,15 +361,17 @@ trajectoryTop(){//客户轨迹分析-头部信息
           if(this.chart){
             chart.clear(); 
           }
-          this.echartsComponnets2.init((canvas, width, height,dpr) => {
-            // 初始化图表
-            chart = echarts.init(canvas, null, {
-              width: width,
-              height: height,
-              devicePixelRatio: dpr //清晰度 使canvas的图表更加清晰
+          getEcharts(() => {
+            this.echartsComponnets2.init((canvas, width, height,dpr) => {
+              // 初始化图表
+              chart = echarts.init(canvas, null, {
+                width: width,
+                height: height,
+                devicePixelRatio: dpr //清晰度 使canvas的图表更加清晰
+              });
+              chart.setOption(this.getOptions2())
+              return chart;
             });
-            chart.setOption(this.getOptions2())
-            return chart;
           });
         },
          //初始化echarts图表
@@ -366,15 +380,17 @@ trajectoryTop(){//客户轨迹分析-头部信息
           if(this.chart){
             chart.clear(); 
           }
-          this.echartsComponnets1.init((canvas, width, height,dpr) => {
-            // 初始化图表
-            chart = echarts.init(canvas, null, {
-              width: width,
-              height: height,
-              devicePixelRatio: dpr //清晰度 使canvas的图表更加清晰
+          getEcharts(() => {
+            this.echartsComponnets1.init((canvas, width, height,dpr) => {
+              // 初始化图表
+              chart = echarts.init(canvas, null, {
+                width: width,
+                height: height,
+                devicePixelRatio: dpr //清晰度 使canvas的图表更加清晰
+              });
+              chart.setOption(this.getOptions1())
+              return chart;
             });
-            chart.setOption(this.getOptions1())
-            return chart;
           });
         },
         getOptions1(){
