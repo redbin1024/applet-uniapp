@@ -4,5 +4,8 @@
     "c-fab": "/components/movableArea/movableArea",
     "ec-canvas": "/sub-pages/ec-canvas-sub/ec-canvas/ec-canvas"
   },
-  "navigationStyle": "custom"
+  "navigationStyle": "custom",
+  "componentPlaceholder": {
+    "ec-canvas": "view"
+  }
 }
