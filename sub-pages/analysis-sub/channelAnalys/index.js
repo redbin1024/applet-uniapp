@@ -110,18 +110,13 @@ Page({
    */
   onLoad(options) {
     this.getCustomerSourceList()//线索来源tab
-    this.echartsComponnets1 = this.selectComponent('#mychart-dom-bars2');
-    this.echartsComponnets2 = this.selectComponent('#mychart-dom-bars3');
-    // this.echartsComponnets3 = this.selectComponent('#mychart-dom-bars4');
-
-
   },
 
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
   onReady() {
-
+    this.cacheChartComponents();
   },
 
   /**
@@ -181,14 +176,40 @@ Page({
       showTag:!this.data.showTag
     })
   },
+cacheChartComponents() {
+  this.echartsComponnets1 = this.selectComponent('#mychart-dom-bars2');
+  this.echartsComponnets2 = this.selectComponent('#mychart-dom-bars3');
+  this.echartsComponnets3 = this.selectComponent('#mychart-dom-bars4');
+  this.echartsComponnets7 = this.selectComponent('#mychart-dom-bars7');
+  this.echartsComponnets5 = this.selectComponent('#mychart-dom-bars6');
+},
+ensureChartComponent(key, selector, retryMethod, retryCount) {
+  const component = this[key] || this.selectComponent(selector);
+  if (component) {
+    this[key] = component;
+    return component;
+  }
+  if (typeof retryMethod === 'function' && retryCount < 3) {
+    setTimeout(() => {
+      wx.nextTick(() => {
+        retryMethod.call(this, retryCount + 1);
+      });
+    }, 50);
+  }
+  return null;
+},
              //初始化echarts图表
-initCharts3() { 
+initCharts3(retryCount = 0) { 
+  const component = this.ensureChartComponent('echartsComponnets3', '#mychart-dom-bars4', this.initCharts3, retryCount);
+  if (!component) {
+    return;
+  }
   //如果是二次赋值，就需要先清空，避免bug
   if(this.chart){
     chart.clear(); 
   }
   getEcharts(() => {
-    this.echartsComponnets3.init((canvas, width, height,dpr) => {
+    component.init((canvas, width, height,dpr) => {
       // 初始化图表
       chart = echarts.init(canvas, null, {
         width: width,
@@ -201,13 +222,17 @@ initCharts3() {
   });
 },
           //初始化echarts图表
-initCharts() {
+initCharts(retryCount = 0) {
+  const component = this.ensureChartComponent('echartsComponnets5', '#mychart-dom-bars6', this.initCharts, retryCount);
+  if (!component) {
+    return;
+  }
   //如果是二次赋值，就需要先清空，避免bug
   if(this.chart){
     chart.clear(); 
   }
   getEcharts(() => {
-    this.echartsComponnets5.init((canvas, width, height,dpr) => {
+    component.init((canvas, width, height,dpr) => {
       // 初始化图表
       chart = echarts.init(canvas, null, {
         width: width,
@@ -220,13 +245,17 @@ initCharts() {
   });
 },
             //初始化echarts图表
-initCharts1() {
+initCharts1(retryCount = 0) {
+  const component = this.ensureChartComponent('echartsComponnets1', '#mychart-dom-bars2', this.initCharts1, retryCount);
+  if (!component) {
+    return;
+  }
   //如果是二次赋值，就需要先清空，避免bug
   if(this.chart){
     chart.clear(); 
   }
   getEcharts(() => {
-    this.echartsComponnets1.init((canvas, width, height,dpr) => {
+    component.init((canvas, width, height,dpr) => {
       // 初始化图表
       chart = echarts.init(canvas, null, {
         width: width,
@@ -239,13 +268,17 @@ initCharts1() {
   });
 },
             //初始化echarts图表
-            initCharts2() {
+            initCharts2(retryCount = 0) {
+             const component = this.ensureChartComponent('echartsComponnets7', '#mychart-dom-bars7', this.initCharts2, retryCount);
+             if (!component) {
+               return;
+             }
              //如果是二次赋值，就需要先清空，避免bug
              if(this.chart){
                chart.clear(); 
              }
              getEcharts(() => {
-               this.echartsComponnets7.init((canvas, width, height,dpr) => {
+               component.init((canvas, width, height,dpr) => {
                  // 初始化图表
                  chart = echarts.init(canvas, null, {
                    width: width,
@@ -559,10 +592,11 @@ getOptions() {
       tabsIndex: index,
     })
     if(index==1){
-      this.getSourceDar()
-      this.echartsComponnets7 = this.selectComponent('#mychart-dom-bars7');
-      this.getStoreDay()
-      this.echartsComponnets5 = this.selectComponent('#mychart-dom-bars6');
+      wx.nextTick(() => {
+        this.cacheChartComponents();
+        this.getSourceDar()
+        this.getStoreDay()
+      });
     }
   },
   getStoreDay(){//每日客户统计

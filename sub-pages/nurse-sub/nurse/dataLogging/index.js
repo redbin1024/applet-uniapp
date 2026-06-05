@@ -60,10 +60,6 @@ Page({
       time:time
     })
     this.getDetailByCustomerId(options.customerId)
-    this.echartsComponnets7 = this.selectComponent('#mychart-dom-bars7');
-    this.echartsComponnets8 = this.selectComponent('#mychart-dom-bars8');
-    this.echartsComponnets9 = this.selectComponent('#mychart-dom-bars9');
-    this.echartsComponnets6 = this.selectComponent('#mychart-dom-bars6');
 
   },
 
@@ -71,7 +67,7 @@ Page({
    * 生命周期函数--监听页面初次渲染完成
    */
   onReady() {
-
+    this.cacheChartComponents();
   },
 
   /**
@@ -121,132 +117,154 @@ this.setData({
 })
 this.getBabyAnalysis(this.data.babyId)
   },
-      //初始化echarts图表
-      initCharts2() {
-        //如果是二次赋值，就需要先清空，避免bug
-        if(this.chart){
-          chart.clear(); 
-        }
-        getEcharts(() => {
-          this.echartsComponnets7.init((canvas, width, height,dpr) => {
-            // 初始化图表
-            chart = echarts.init(canvas, null, {
-              width: width,
-              height: height,
-              devicePixelRatio: dpr //清晰度 使canvas的图表更加清晰
-            });
-            chart.setOption(this.getOptions2())
-            return chart;
-          });
+  cacheChartComponents() {
+    this.echartsComponnets7 = this.selectComponent('#mychart-dom-bars7');
+    this.echartsComponnets8 = this.selectComponent('#mychart-dom-bars8');
+    this.echartsComponnets9 = this.selectComponent('#mychart-dom-bars9');
+    this.echartsComponnets6 = this.selectComponent('#mychart-dom-bars6');
+  },
+  getChartComponent(key, selector) {
+    if (!this[key]) {
+      this[key] = this.selectComponent(selector);
+    }
+    return this[key];
+  },
+  //初始化echarts图表
+  initCharts2() {
+    const component = this.getChartComponent('echartsComponnets7', '#mychart-dom-bars7');
+    if (!component) {
+      return;
+    }
+    //如果是二次赋值，就需要先清空，避免bug
+    if(this.chart){
+      chart.clear(); 
+    }
+    getEcharts(() => {
+      component.init((canvas, width, height,dpr) => {
+        // 初始化图表
+        chart = echarts.init(canvas, null, {
+          width: width,
+          height: height,
+          devicePixelRatio: dpr //清晰度 使canvas的图表更加清晰
         });
+        chart.setOption(this.getOptions2())
+        return chart;
+      });
+    });
+  },
+  getOptions2(){
+    var option = {
+      xAxis: {
+        type: 'category',
+        boundaryGap: false,
+        data:this.data.sourceList
       },
-      getOptions2(){
-        var option = {
-          xAxis: {
-            type: 'category',
-            boundaryGap: false,
-            data:this.data.sourceList
-          },
-          yAxis: [
-            {
-              type: 'value',
-              name: '(md/dl)',
-              axisLabel: {
-                formatter: '{value}',
-                interval:0,//这个参数：0代表下面的所有文本都显示，1就是隔一个显示。。。
-                rotate:-30//数字可以根据自己需要的来写，负数是指往右倾斜，正数就是往左倾斜
-              }
-            }
-          ],
-          series: [
-            {
-              data: this.data.amountLists,
-              type: 'line',
-              areaStyle: {
-                color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
-                  offset: 0,
-                  color: '#D2ECFF' // 红色开始
-              }, {
-                  offset: 1,
-                  color: '#ffffff' // 绿色结束
-              }])
-              },
-              itemStyle: {
-                color: "#3F6FFF",
-            }
-            }
-          ]
-      };
-        return option;
-      },
-     
-
-      //初始化echarts图表
-      initCharts3() {
-        //如果是二次赋值，就需要先清空，避免bug
-        if(this.chart){
-          chart.clear(); 
+      yAxis: [
+        {
+          type: 'value',
+          name: '(md/dl)',
+          axisLabel: {
+            formatter: '{value}',
+            interval:0,//这个参数：0代表下面的所有文本都显示，1就是隔一个显示。。。
+            rotate:-30//数字可以根据自己需要的来写，负数是指往右倾斜，正数就是往左倾斜
+          }
         }
-        getEcharts(() => {
-          this.echartsComponnets8.init((canvas, width, height,dpr) => {
-            // 初始化图表
-            chart = echarts.init(canvas, null, {
-              width: width,
-              height: height,
-              devicePixelRatio: dpr //清晰度 使canvas的图表更加清晰
-            });
-            chart.setOption(this.getOptions3())
-            return chart;
-          });
-        });
-      },
-      getOptions3(){
-        var option = {
-          xAxis: {
-            type: 'category',
-            boundaryGap: false,
-            data:this.data.sourceList1
+      ],
+      series: [
+        {
+          data: this.data.amountLists,
+          type: 'line',
+          areaStyle: {
+            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
+              offset: 0,
+              color: '#D2ECFF' // 红色开始
+          }, {
+              offset: 1,
+              color: '#ffffff' // 绿色结束
+          }])
           },
-          yAxis: [
-            {
-              type: 'value',
-              name: 'kg',
-              axisLabel: {
-                formatter: '{value}',
-                interval:0,//这个参数：0代表下面的所有文本都显示，1就是隔一个显示。。。
-                rotate:-30//数字可以根据自己需要的来写，负数是指往右倾斜，正数就是往左倾斜
-              }
-            }
-          ],
-          series: [
-            {
-              data: this.data.amountLists1,
-              type: 'line',
-              areaStyle: {
-                color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
-                  offset: 0,
-                  color: '#D2ECFF' // 红色开始
-              }, {
-                  offset: 1,
-                  color: '#ffffff' // 绿色结束
-              }])
-              },
-              itemStyle: {
-                color: "#3F6FFF",
-            }
-            }
-          ]
-      };
-        return option;
+          itemStyle: {
+            color: "#3F6FFF",
+        }
+        }
+      ]
+  };
+    return option;
+  },
+  //初始化echarts图表
+  initCharts3() {
+    const component = this.getChartComponent('echartsComponnets8', '#mychart-dom-bars8');
+    if (!component) {
+      return;
+    }
+    //如果是二次赋值，就需要先清空，避免bug
+    if(this.chart){
+      chart.clear(); 
+    }
+    getEcharts(() => {
+      component.init((canvas, width, height,dpr) => {
+        // 初始化图表
+        chart = echarts.init(canvas, null, {
+          width: width,
+          height: height,
+          devicePixelRatio: dpr //清晰度 使canvas的图表更加清晰
+        });
+        chart.setOption(this.getOptions3())
+        return chart;
+      });
+    });
+  },
+  getOptions3(){
+    var option = {
+      xAxis: {
+        type: 'category',
+        boundaryGap: false,
+        data:this.data.sourceList1
       },
+      yAxis: [
+        {
+          type: 'value',
+          name: 'kg',
+          axisLabel: {
+            formatter: '{value}',
+            interval:0,//这个参数：0代表下面的所有文本都显示，1就是隔一个显示。。。
+            rotate:-30//数字可以根据自己需要的来写，负数是指往右倾斜，正数就是往左倾斜
+          }
+        }
+      ],
+      series: [
+        {
+          data: this.data.amountLists1,
+          type: 'line',
+          areaStyle: {
+            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
+              offset: 0,
+              color: '#D2ECFF' // 红色开始
+          }, {
+              offset: 1,
+              color: '#ffffff' // 绿色结束
+          }])
+          },
+          itemStyle: {
+            color: "#3F6FFF",
+        }
+        }
+      ]
+  };
+    return option;
+  },
       //初始化echarts图表
       initCharts4() {
+        const component = this.getChartComponent('echartsComponnets9', '#mychart-dom-bars9');
+        if (!component) {
+          return;
+        }
         //如果是二次赋值，就需要先清空，避免bug
         if(this.chart){
           chart.clear(); 
         }
         getEcharts(() => {
-          this.echartsComponnets9.init((canvas, width, height,dpr) => {
+          component.init((canvas, width, height,dpr) => {
             // 初始化图表
             chart = echarts.init(canvas, null, {
               width: width,
@@ -299,12 +317,16 @@ this.getBabyAnalysis(this.data.babyId)
       },
         //初始化echarts图表
         initCharts5() {
+          const component = this.getChartComponent('echartsComponnets6', '#mychart-dom-bars6');
+          if (!component) {
+            return;
+          }
           //如果是二次赋值，就需要先清空，避免bug
           if(this.chart){
             chart.clear(); 
           }
           getEcharts(() => {
-            this.echartsComponnets6.init((canvas, width, height,dpr) => {
+            component.init((canvas, width, height,dpr) => {
               // 初始化图表
               chart = echarts.init(canvas, null, {
                 width: width,

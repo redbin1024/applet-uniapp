@@ -1,174 +1,192 @@
 let echarts = null;
+const pendingChartInitializers = [];
+
+function runChartInitializer(initializer) {
+  if (echarts) {
+    return initializer();
+  }
+  pendingChartInitializers.push(initializer);
+  return null;
+}
+
 require.async('../../ec-canvas-sub/ec-canvas/echarts.js').then(module => {
   echarts = module;
+  while (pendingChartInitializers.length) {
+    const initializer = pendingChartInitializers.shift();
+    initializer();
+  }
 }).catch(err => {
   console.error("加载 echarts 失败:", err);
 });
 
 function initChart(canvas, width, height) {
-  if (!echarts) return null;
-  const chart = echarts.init(canvas, null, {
-    width: width,
-    height: height
-  });
-  canvas.setChart(chart);
+  return runChartInitializer(() => {
+    const chart = echarts.init(canvas, null, {
+      width: width,
+      height: height
+    });
+    canvas.setChart(chart);
 
-  var option = {
-    title: {
-      text: '',
-      left: 'center'
-    },
-    tooltip: {
-      trigger: 'item'
-    },
-    legend: {
-      orient: '',
-      x: 'right', // 可设定图例在左、右、居中
-      y: 'center', // 可设定图例在上、下、居中
-      left: 'right'
-    },
-    series: [
-      {
-        name: 'Access From',
-        type: 'pie',
-        radius: '50%',
-        center: ['30%', '50%'], // 调整图位置，[0]左右，[1]上下
-        data: [
-          { value: 60, name: '套餐收入' },
-          { value: 15, name: '定金收入' },
-          { value: 15, name: '增值服务' },
-          { value: 15, name: '其他收入' },
-        ],
-        emphasis: {
-          itemStyle: {
-            shadowBlur: 10,
-            shadowOffsetX: 0,
-            shadowColor: 'rgba(0, 0, 0, 0.5)'
-          }
-        },
-        labelLine: {
-          normal: {
-            show: false,
-          }
-        },
-        label: {
-          normal: {
-            show: false,
-          }
-        },
-      }
-    ]
-  };
-  chart.setOption(option);
-  return chart;
+    var option = {
+      title: {
+        text: '',
+        left: 'center'
+      },
+      tooltip: {
+        trigger: 'item'
+      },
+      legend: {
+        orient: '',
+        x: 'right', // 可设定图例在左、右、居中
+        y: 'center', // 可设定图例在上、下、居中
+        left: 'right'
+      },
+      series: [
+        {
+          name: 'Access From',
+          type: 'pie',
+          radius: '50%',
+          center: ['30%', '50%'], // 调整图位置，[0]左右，[1]上下
+          data: [
+            { value: 60, name: '套餐收入' },
+            { value: 15, name: '定金收入' },
+            { value: 15, name: '增值服务' },
+            { value: 15, name: '其他收入' },
+          ],
+          emphasis: {
+            itemStyle: {
+              shadowBlur: 10,
+              shadowOffsetX: 0,
+              shadowColor: 'rgba(0, 0, 0, 0.5)'
+            }
+          },
+          labelLine: {
+            normal: {
+              show: false,
+            }
+          },
+          label: {
+            normal: {
+              show: false,
+            }
+          },
+        }
+      ]
+    };
+    chart.setOption(option);
+    return chart;
+  });
 }
 function histogram(canvas, width, height) {
-  if (!echarts) return null;
-  const chart = echarts.init(canvas, null, {
-    width: width,
-    height: height
-  });
-  canvas.setChart(chart);
+  return runChartInitializer(() => {
+    const chart = echarts.init(canvas, null, {
+      width: width,
+      height: height
+    });
+    canvas.setChart(chart);
 
-  var option = {
-    xAxis: {
-      type: 'category',
-      data: ['美团', '抖音', '私流', '线下', '其他']
-    },
-    yAxis: {
-      type: 'value'
-    },
-    series: [
-      {
-        data: [15, 12, 15, 12, 14],
-        type: 'bar',
-        itemStyle: {
-          color: new echarts.graphic.LinearGradient(
-            0, 0, 0, 1, // 渐变方向：从上到下
-            [
-              { offset: 0, color: '#0050FF' },
-              { offset: 0.5, color: '#66DEFE' },
-              { offset: 1, color: '#66DEFE' }
-            ]
-          )
+    var option = {
+      xAxis: {
+        type: 'category',
+        data: ['美团', '抖音', '私流', '线下', '其他']
+      },
+      yAxis: {
+        type: 'value'
+      },
+      series: [
+        {
+          data: [15, 12, 15, 12, 14],
+          type: 'bar',
+          itemStyle: {
+            color: new echarts.graphic.LinearGradient(
+              0, 0, 0, 1, // 渐变方向：从上到下
+              [
+                { offset: 0, color: '#0050FF' },
+                { offset: 0.5, color: '#66DEFE' },
+                { offset: 1, color: '#66DEFE' }
+              ]
+            )
+          }
         }
-      }
-    ]
-  };
-  chart.setOption(option);
-  return chart;
+      ]
+    };
+    chart.setOption(option);
+    return chart;
+  });
 }
 function combo(canvas, width, height) {
-  if (!echarts) return null;
-  const chart = echarts.init(canvas, null, {
-    width: width,
-    height: height
-  });
-  canvas.setChart(chart);
+  return runChartInitializer(() => {
+    const chart = echarts.init(canvas, null, {
+      width: width,
+      height: height
+    });
+    canvas.setChart(chart);
 
-  var option = {
-    xAxis: {
-      type: 'category',
-      data: ['套餐A', '套餐B', '套餐C', '套餐D', '套餐E']
-    },
-    yAxis: {
-      type: 'value'
-    },
-    series: [
-      {
-        data: [15, 12, 15, 12, 14],
-        type: 'bar',
-        itemStyle: {
-          color: new echarts.graphic.LinearGradient(
-            0, 0, 0, 1, // 渐变方向：从上到下
-            [
-              { offset: 0, color: '#0050FF' },
-              { offset: 0.5, color: '#66DEFE' },
-              { offset: 1, color: '#66DEFE' }
-            ]
-          )
+    var option = {
+      xAxis: {
+        type: 'category',
+        data: ['套餐A', '套餐B', '套餐C', '套餐D', '套餐E']
+      },
+      yAxis: {
+        type: 'value'
+      },
+      series: [
+        {
+          data: [15, 12, 15, 12, 14],
+          type: 'bar',
+          itemStyle: {
+            color: new echarts.graphic.LinearGradient(
+              0, 0, 0, 1, // 渐变方向：从上到下
+              [
+                { offset: 0, color: '#0050FF' },
+                { offset: 0.5, color: '#66DEFE' },
+                { offset: 1, color: '#66DEFE' }
+              ]
+            )
+          }
         }
-      }
-    ]
-  };
-  chart.setOption(option);
-  return chart;
+      ]
+    };
+    chart.setOption(option);
+    return chart;
+  });
 }
 function staff(canvas, width, height) {
-  if (!echarts) return null;
-  const chart = echarts.init(canvas, null, {
-    width: width,
-    height: height
-  });
-  canvas.setChart(chart);
+  return runChartInitializer(() => {
+    const chart = echarts.init(canvas, null, {
+      width: width,
+      height: height
+    });
+    canvas.setChart(chart);
 
-  var option = {
-    xAxis: {
-      type: 'category',
-      data: ['小李', '小杨', '小李', '小王', '小郭']
-    },
-    yAxis: {
-      type: 'value'
-    },
-    series: [
-      {
-        data: [15, 12, 15, 12, 14],
-        type: 'bar',
-        itemStyle: {
-          color: new echarts.graphic.LinearGradient(
-            0, 0, 0, 1, // 渐变方向：从上到下
-            [
-              { offset: 0, color: '#0050FF' },
-              { offset: 0.5, color: '#66DEFE' },
-              { offset: 1, color: '#66DEFE' }
-            ]
-          )
+    var option = {
+      xAxis: {
+        type: 'category',
+        data: ['小李', '小杨', '小李', '小王', '小郭']
+      },
+      yAxis: {
+        type: 'value'
+      },
+      series: [
+        {
+          data: [15, 12, 15, 12, 14],
+          type: 'bar',
+          itemStyle: {
+            color: new echarts.graphic.LinearGradient(
+              0, 0, 0, 1, // 渐变方向：从上到下
+              [
+                { offset: 0, color: '#0050FF' },
+                { offset: 0.5, color: '#66DEFE' },
+                { offset: 1, color: '#66DEFE' }
+              ]
+            )
+          }
         }
-      }
-    ]
-  };
-  chart.setOption(option);
-  return chart;
+      ]
+    };
+    chart.setOption(option);
+    return chart;
+  });
 }
 Page({
 

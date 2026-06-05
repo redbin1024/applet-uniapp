@@ -71,15 +71,13 @@ Page({
    this.collect()//收藏
    this.trajectoryTop()
   //  this.forward()
-  this.echartsComponnets1 = this.selectComponent('#mychart-dom-bars2');
-  this.echartsComponnets2 = this.selectComponent('#mychart-dom-bars1');
   },
 
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
   onReady() {
-
+    this.cacheChartComponents();
   },
 
   /**
@@ -135,6 +133,25 @@ Page({
         wzColor:''
       })
     }
+  },
+  cacheChartComponents() {
+    this.echartsComponnets1 = this.selectComponent('#mychart-dom-bars2');
+    this.echartsComponnets2 = this.selectComponent('#mychart-dom-bars1');
+  },
+  ensureChartComponent(key, selector, retryMethod, retryCount) {
+    const component = this[key] || this.selectComponent(selector);
+    if (component) {
+      this[key] = component;
+      return component;
+    }
+    if (typeof retryMethod === 'function' && retryCount < 3) {
+      setTimeout(() => {
+        wx.nextTick(() => {
+          retryMethod.call(this, retryCount + 1);
+        });
+      }, 50);
+    }
+    return null;
   },
   changeType: function (e) {
     let {
@@ -356,13 +373,17 @@ trajectoryTop(){//客户轨迹分析-头部信息
 },
 
          //初始化echarts图表
-         initCharts2() {
+         initCharts2(retryCount = 0) {
+          const component = this.ensureChartComponent('echartsComponnets2', '#mychart-dom-bars1', this.initCharts2, retryCount);
+          if (!component) {
+            return;
+          }
           //如果是二次赋值，就需要先清空，避免bug
           if(this.chart){
             chart.clear(); 
           }
           getEcharts(() => {
-            this.echartsComponnets2.init((canvas, width, height,dpr) => {
+            component.init((canvas, width, height,dpr) => {
               // 初始化图表
               chart = echarts.init(canvas, null, {
                 width: width,
@@ -375,13 +396,17 @@ trajectoryTop(){//客户轨迹分析-头部信息
           });
         },
          //初始化echarts图表
-         initCharts1() {
+         initCharts1(retryCount = 0) {
+          const component = this.ensureChartComponent('echartsComponnets1', '#mychart-dom-bars2', this.initCharts1, retryCount);
+          if (!component) {
+            return;
+          }
           //如果是二次赋值，就需要先清空，避免bug
           if(this.chart){
             chart.clear(); 
           }
           getEcharts(() => {
-            this.echartsComponnets1.init((canvas, width, height,dpr) => {
+            component.init((canvas, width, height,dpr) => {
               // 初始化图表
               chart = echarts.init(canvas, null, {
                 width: width,

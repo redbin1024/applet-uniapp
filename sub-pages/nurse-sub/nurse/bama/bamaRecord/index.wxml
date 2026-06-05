@@ -9,18 +9,21 @@
 			</view>
 		</view>
 		<view class="list1"> 
-		<view bindtap="nextDetails" data-id="{{item.id}}">
+		<view bindtap="nextDetails" data-id="{{item.id}}" class="info_wrap">
 		<view class="list_1">
-			<view>
-				<text class="list_2"> 宝妈名称：</text><text class="list_3">{{item.momName}}</text>
+			<view class="info_item">
+				<text class="list_2">宝妈名称</text><text class="list_3">{{item.momName||'--'}}</text>
 			</view>
-			<view>
-				<text class="list_2">入住时间：</text><text class="list_3">{{item.startTime}}</text>
+			<view class="info_item">
+				<text class="list_2">入住时间</text><text class="list_3 meta_value">{{item.startTime||'--'}}</text>
 			</view>
 		</view>
 		<view class="list_1">
-			<view>
-				<text class="list_2"> 创建时间：</text><text class="list_3">{{item.createTime}}</text>
+			<view class="info_item">
+				<text class="list_2">创建时间</text><text class="list_3 meta_value">{{item.createTime||'--'}}</text>
+			</view>
+			<view class="info_item">
+				<text class="list_2">记录时间</text><text class="list_3 meta_value">{{item.recordTime?item.recordTime:'--'}}</text>
 			</view>
 		</view>
 	</view>
@@ -39,7 +42,7 @@
 		</view>
 	</view>
 </view>
-<view style="height: 150rpx;" wx:if="{{sourceType==1}}">
+<view class="bottom_placeholder" wx:if="{{sourceType==1}}">
 	
 </view>
 <view class="btns" wx:if="{{sourceType==1}}">
