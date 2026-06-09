@@ -1,4 +1,25 @@
 <view class="main">
+  <!-- 筛选工具条 -->
+  <view class="filter-bar">
+    <!-- 负责人筛选 -->
+    <picker bindchange="bindFollowerChange" range="{{followerList}}" range-key="name" value="{{followerIndex}}" class="filter-picker">
+      <view class="filter-item">
+        <text class="filter-label">负责人：</text>
+        <text class="filter-val">{{followerName}}</text>
+        <view class="arrow-down"></view>
+      </view>
+    </picker>
+
+    <!-- 意向度筛选 -->
+    <picker bindchange="bindIntentChange" range="{{intentList}}" value="{{intentIndex}}" class="filter-picker">
+      <view class="filter-item">
+        <text class="filter-label">意向度：</text>
+        <text class="filter-val">{{intentName}}</text>
+        <view class="arrow-down"></view>
+      </view>
+    </picker>
+  </view>
+
 	<view class="list">
 			<guest-card wx:for="{{myPageList}}" wx:key="index" item="{{item}}" data-item="{{item}}" data-customerid="{{item.customerId}}" isButtonAction="{{true}}" bind:action="popUpShow" />
 		</view>

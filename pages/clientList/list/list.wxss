@@ -76,8 +76,8 @@
 .filter-picker-inner {
   display: flex;
   align-items: center;
-  gap: 12rpx;
-  padding: 20rpx 24rpx;
+  gap: 8rpx;
+  padding: 20rpx 12rpx;
 }
 
 .filter-icon {
@@ -87,9 +87,12 @@
 
 .filter-value {
   flex: 1;
-  font-size: 28rpx;
+  font-size: 26rpx;
   color: #374151;
   font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .filter-picker-btn .icon-chevron-down {
@@ -586,4 +589,26 @@
 
 .text-blue-600 {
   background-color: #2563eb;
+}
+
+/* 删除按钮样式 */
+.action-btn-danger {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  padding: 14rpx 32rpx;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  background: #fef2f2;
+  color: #ef4444;
+  border: 1rpx solid #fee2e2;
+}
+.action-btn-danger:active {
+  background: #fee2e2;
+}
+.action-btn-danger .action-icon {
+  background-color: #ef4444;
+  width: 28rpx;
+  height: 28rpx;
 }

@@ -5,7 +5,9 @@
     <view class="section-title">基本信息</view>
 
     <view class="form-row">
-      <view class="form-label">姓名</view>
+      <view class="form-label">
+        <text class="required-star">*</text>姓名
+      </view>
       <view class="form-input">
         <input type="text" value="{{from.name}}" placeholder="请输入客户姓名" bindinput="bindInput" data-name="from.name" />
       </view>
@@ -21,9 +23,7 @@
     </view>
 
     <view class="form-row">
-      <view class="form-label">
-        <text class="required-star">*</text>微信号
-      </view>
+      <view class="form-label">微信号</view>
       <view class="form-input">
         <input type="text" value="{{from.wechat}}" placeholder="请输入微信号" bindinput="bindInput" data-name="from.wechat" />
       </view>
@@ -61,9 +61,7 @@
     </view>
 
     <view class="form-row">
-      <view class="form-label">
-        <text class="required-star">*</text>是否有效
-      </view>
+      <view class="form-label">是否有效</view>
       <view class="form-input">
         <picker bindchange="bindPickerChange1" range="{{isArrivedList}}" mode="selector" mode:value="{{index1}}" range-key="name">
           <view class="picker">
@@ -75,9 +73,7 @@
     </view>
 
     <view class="form-row">
-      <view class="form-label">
-        <text class="required-star">*</text>意向度
-      </view>
+      <view class="form-label">意向度</view>
       <view class="form-input">
         <picker bindchange="bindPickerChange2" range="{{intentionalityList}}" mode="selector" mode:value="{{index2}}" range-key="name">
           <view class="picker">
@@ -94,9 +90,7 @@
     <view class="section-title">到店信息</view>
 
     <view class="form-row">
-      <view class="form-label">
-        <text class="required-star">*</text>到店情况
-      </view>
+      <view class="form-label">到店情况</view>
       <view class="form-input">
         <picker bindchange="bindPickerChange4" range="{{isArrivedList}}" mode="selector" mode:value="{{index3}}" range-key="name">
           <view class="picker">

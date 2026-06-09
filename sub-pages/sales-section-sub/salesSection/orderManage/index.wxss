@@ -704,3 +704,103 @@ page {
   background: linear-gradient(to right, #3b82f6, #2563eb);
   color: #fff;
 }
+
+/* ===============================
+   Amount Cards (Collect & Unpaid)
+   =============================== */
+.amount-cards-row {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 8rpx;
+}
+.amount-card-box {
+  flex: 1;
+  padding: 16rpx 20rpx;
+  border-radius: 24rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+.bg-collect {
+  background: linear-gradient(to right bottom, #fffbeb, #fff7ed);
+  border: 2rpx solid #fcd34d;
+}
+.bg-unpaid {
+  background: linear-gradient(to right bottom, #fef2f2, #fff5f5);
+  border: 2rpx solid #fca5a5;
+}
+.amount-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+.amount-card-icon {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bg-collect-icon {
+  background: linear-gradient(to bottom right, #fbbf24, #f97316);
+}
+.bg-unpaid-icon {
+  background: linear-gradient(to bottom right, #f87171, #ef4444);
+}
+.amount-card-title {
+  font-size: 22rpx;
+  color: #6b7280;
+  font-weight: 500;
+}
+.amount-card-body {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8rpx;
+}
+.amount-card-val {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+.text-collect {
+  color: #d97706;
+}
+.text-unpaid {
+  color: #dc2626;
+}
+.stay-days-chip {
+  font-size: 18rpx;
+  font-weight: 500;
+  color: #d97706;
+  background: #fef3c7;
+  border: 1rpx solid #fcd34d;
+  padding: 2rpx 10rpx;
+  border-radius: 999rpx;
+  line-height: 1.2;
+}
+
+/* ===============================
+   Amount Container & Discount Card
+   =============================== */
+.amount-cards-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  margin-bottom: 8rpx;
+}
+.full-width-card {
+  width: 100%;
+  box-sizing: border-box;
+}
+.bg-discount {
+  background: linear-gradient(to right bottom, #f0fdf4, #ecfdf5);
+  border: 2rpx solid #a7f3d0;
+}
+.bg-discount-icon {
+  background: linear-gradient(to bottom right, #34d399, #059669);
+}
+.text-discount {
+  color: #059669;
+}

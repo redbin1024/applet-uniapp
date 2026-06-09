@@ -623,25 +623,64 @@
       ></view>
     </view>
 
-    <!-- 条件：导出范围 -->
+    <!-- 条件：有效状态 -->
     <view class="export-section">
-      <text class="export-section-label">导出范围</text>
+      <text class="export-section-label">有效状态</text>
       <view class="export-chips">
         <view
           class="export-chip {{
-            exportForm.noOrder === '' ? 'chip-active' : ''
+            exportForm.isValid === '' ? 'chip-active' : ''
           }}"
-          bindtap="setExportRange"
+          bindtap="setExportIsValid"
           data-val=""
-          >全部</view
+          >不限</view
         >
         <view
           class="export-chip {{
-            exportForm.noOrder === true ? 'chip-active' : ''
+            exportForm.isValid === true ? 'chip-active' : ''
           }}"
-          bindtap="setExportRange"
-          data-val="noOrder"
-          >未生成订单</view
+          bindtap="setExportIsValid"
+          data-val="{{ true }}"
+          >有效</view
+        >
+        <view
+          class="export-chip {{
+            exportForm.isValid === false ? 'chip-active' : ''
+          }}"
+          bindtap="setExportIsValid"
+          data-val="{{ false }}"
+          >无效</view
+        >
+      </view>
+    </view>
+
+    <!-- 条件：签约状态 -->
+    <view class="export-section">
+      <text class="export-section-label">签约状态</text>
+      <view class="export-chips">
+        <view
+          class="export-chip {{
+            exportForm.isContract === '' ? 'chip-active' : ''
+          }}"
+          bindtap="setExportIsContract"
+          data-val=""
+          >不限</view
+        >
+        <view
+          class="export-chip {{
+            exportForm.isContract === true ? 'chip-active' : ''
+          }}"
+          bindtap="setExportIsContract"
+          data-val="{{ true }}"
+          >已签约</view
+        >
+        <view
+          class="export-chip {{
+            exportForm.isContract === false ? 'chip-active' : ''
+          }}"
+          bindtap="setExportIsContract"
+          data-val="{{ false }}"
+          >未签约</view
         >
       </view>
     </view>

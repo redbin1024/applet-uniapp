@@ -10,22 +10,22 @@ Page({
     from:{
       notes:'',
       idCard:'',
-     name:'',
-     tel:'',
-     wechat:'',
-     source:'',
-     isValid:'',
-     isToStore:'',
-     arrivedAtStoreNumber:'',
-     age:'',
-     address:'',
-     momBirthday:'',
-     dueDate:'',
-     customerOperateBO:{
-      followUpLog:'',
-      customerTagId:'',
-      intentLeve:''
-     }
+      name:'',
+      tel:'',
+      wechat:'',
+      source:'',
+      isValid:'true',
+      isToStore:'',
+      arrivedAtStoreNumber:'',
+      age:'',
+      address:'',
+      momBirthday:'',
+      dueDate:'',
+      customerOperateBO:{
+        followUpLog:'',
+        customerTagId:'',
+        intentLeve:'低意向'
+      }
     },
     isToStore:'',
     ifisArrivedAtStore:'',
@@ -46,8 +46,8 @@ Page({
         checked:0
       },
     ],
-    index1:'',
-    isArrivedAtStoreName:'',
+    index1:0,
+    isArrivedAtStoreName:'是',
     intentionalityList:[
       {
         name:'高意向'
@@ -59,8 +59,8 @@ Page({
         name:'低意向'
       }
     ],
-    index2:'',
-    intentionality:'',
+    index2:2,
+    intentionality:'低意向',
     NumberList:[
       {
         name:'一次到店'
@@ -271,44 +271,27 @@ bindInput(e){//输入框
 confirm(){
   //确定
   let data=this.data.from
-  console.log(data.tel);
-//   if(data.tel==''){
-//     wx.showToast({
-//       title:  '请填写联系方式',
-//       icon: 'none',
-//       duration: 2000//持续的时间
-//     })
-//     return
-//   }
-  if(data.source==''){
+  if (!data.name || data.name.trim() === '') {
+    wx.showToast({
+      title:  '请填写客户姓名',
+      icon: 'none',
+      duration: 2000
+    })
+    return
+  }
+  if (!data.tel || data.tel.trim() === '') {
+    wx.showToast({
+      title:  '请填写联系方式',
+      icon: 'none',
+      duration: 2000
+    })
+    return
+  }
+  if (!data.source || data.source.trim() === '') {
     wx.showToast({
       title:  '请选择线索来源',
       icon: 'none',
-      duration: 2000//持续的时间
-    })
-    return
-  }
-  if(data.isValid==''){
-    wx.showToast({
-      title:  '请选择是否有效',
-      icon: 'none',
-      duration: 2000//持续的时间
-    })
-    return
-  }
-  if(this.data.intentionality==''){
-    wx.showToast({
-      title:  '请选择意向度',
-      icon: 'none',
-      duration: 2000//持续的时间
-    })
-    return
-  }
-  if(data.isToStore==''){
-    wx.showToast({
-      title:  '请选择是否到店',
-      icon: 'none',
-      duration: 2000//持续的时间
+      duration: 2000
     })
     return
   }

@@ -111,11 +111,12 @@ Page({
     exportFollowerList: [{ name: '不限', userId: '' }],
     exportDateShortcut: '本月',   // '当日' | '本周' | '本月' | ''（自定义）
     exportForm: {
-      noOrder: '',
       followerId: '',
       intentLeve: '',
       createTimeStart: '',   // onLoad 时初始化为本月
       createTimeEnd: '',
+      isValid: '',
+      isContract: '',
     },
   },
 
@@ -400,7 +401,7 @@ Page({
 
   mkList() {
     const { newMonth, year } = this.data;
-    wx.navigateTo({ url: `/sub-pages/guest-capital-sub/mkList/mkList?newMonth=${newMonth}&year=${year}` });
+    wx.navigateTo({ url: `/sub-pages/guest-capital-sub/mkList/mkList?newMonth=${newMonth}&year=${year}&customerType=0` });
   },
 
   effective() {
@@ -447,7 +448,28 @@ Page({
   },
 
   followup() {
-    const url = this.data.isSalesRole ? '/pages/clientFollowups/index' : '/pages/clientFollowup/index';
+    const { newMonth, year } = this.data;
+    let startTime = '';
+    let endTime = '';
+    if (newMonth == -3) {
+      const range = getDayRange();
+      startTime = range.start;
+      endTime = range.end;
+    } else if (newMonth == -1) {
+      const range = getMonthRange();
+      startTime = range.start;
+      endTime = range.end;
+    } else if (newMonth != -2 && newMonth !== '') {
+      const m = String(newMonth).padStart(2, '0');
+      startTime = `${year}-${m}-01`;
+      const lastDay = new Date(year, newMonth, 0).getDate();
+      endTime = `${year}-${m}-${String(lastDay).padStart(2, '0')}`;
+    }
+
+    const params = `?startTime=${startTime}&endTime=${endTime}`;
+    const url = this.data.isSalesRole 
+      ? `/pages/clientFollowups/index${params}` 
+      : `/pages/clientFollowup/index${params}`;
     wx.navigateTo({ url });
   },
 
@@ -551,18 +573,14 @@ Page({
       exportFollowerIndex: 0,
       exportDateShortcut: '本月',
       exportForm: {
-        noOrder: '',
         followerId: '',
         intentLeve: '',
         createTimeStart: getMonthRange().start,
         createTimeEnd: getMonthRange().end,
+        isValid: '',
+        isContract: '',
       },
     });
-  },
-
-  setExportRange(e) {
-    const val = e.currentTarget.dataset.val;
-    this.setData({ 'exportForm.noOrder': val === 'noOrder' ? true : '' });
   },
 
   setExportFollower(e) {
@@ -576,6 +594,14 @@ Page({
 
   setExportIntent(e) {
     this.setData({ 'exportForm.intentLeve': e.currentTarget.dataset.val });
+  },
+
+  setExportIsValid(e) {
+    this.setData({ 'exportForm.isValid': e.currentTarget.dataset.val });
+  },
+
+  setExportIsContract(e) {
+    this.setData({ 'exportForm.isContract': e.currentTarget.dataset.val });
   },
 
   setExportDateStart(e) {
@@ -614,15 +640,16 @@ Page({
     if (this.data.exportLoading) return;
     this.setData({ exportLoading: true });
 
-    const { noOrder, followerId, intentLeve, createTimeStart, createTimeEnd } = this.data.exportForm;
+    const { followerId, intentLeve, createTimeStart, createTimeEnd, isValid, isContract } = this.data.exportForm;
 
     // 构建 query string（仅传有值的参数）
     const params = {};
-    if (noOrder === true)  params.noOrder = true;
     if (followerId)        params.followerId = followerId;
     if (intentLeve)        params.intentLeve = intentLeve;
     if (createTimeStart)   params.createTimeStart = createTimeStart;
     if (createTimeEnd)     params.createTimeEnd   = createTimeEnd;
+    if (isValid !== '')    params.isValid = isValid;
+    if (isContract !== '') params.isContract = isContract;
 
     const queryStr = Object.keys(params)
       .map(k => `${k}=${encodeURIComponent(params[k])}`)

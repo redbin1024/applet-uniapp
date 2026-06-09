@@ -18,7 +18,7 @@ Page({
     followerId:'',
     followerList:[],
     intentLeve:'全部',
-    isAllocation:1,
+    isAllocation:-1,
     label:'',
     showIndex:null,
     show:false,
@@ -62,7 +62,14 @@ Page({
       }
     ],
     tabIndex: 0,
-    selName:''
+    selName:'',
+    assignList: [
+      { name: '全部', val: -1 },
+      { name: '已分配', val: 2 },
+      { name: '未分配', val: 1 }
+    ],
+    assignIndex: 0,
+    assignName: '分配'
   },
 
   /**
@@ -167,6 +174,17 @@ Page({
     })
     this.getList()
   },
+  bindAssignChange(e) {
+    const idx = e.detail.value;
+    const assignItem = this.data.assignList[idx];
+    this.setData({
+      assignIndex: idx,
+      assignName: assignItem.name,
+      isAllocation: assignItem.val,
+      pageNum: 1
+    });
+    this.getList();
+  },
   deleteDate(){
     this.setData({
       date:'',
@@ -211,9 +229,9 @@ Page({
 			pageSize:left.data.pageSize,
 			pageNum:left.data.pageNum
     }
-    // if(left.data.isAllocation!=-1){
-    //   data.isAllocation=left.data.isAllocation
-    // }
+    if(left.data.isAllocation!=-1){
+      data.isAllocation=left.data.isAllocation
+    }
     if(left.data.selName!=''){
       data.name=left.data.selName
     }
@@ -418,6 +436,41 @@ Page({
     wx.navigateTo({
       url: '/sub-pages/sales-section-sub/salesSection/editCustom/index?id='+id,
     })
+  },
+  deleteCustomer(e) {
+    let id = e.currentTarget.dataset.id;
+    let left = this;
+    wx.showModal({
+      title: '提示',
+      content: '确定删除这个客户吗？',
+      success: function(res) {
+        if (res.confirm) {
+          left.getCustomerDelete(id);
+        }
+      }
+    });
+  },
+  getCustomerDelete(customerId) {
+    let data = {
+      customerId: customerId
+    };
+    axios.get(api.customerTrackDelete, data).then(res => {
+      if (res.data.code == 200) {
+        wx.showToast({
+          title: '删除成功',
+          icon: 'success',
+          duration: 2000
+        });
+        this.setData({ pageNum: 1 });
+        this.getList();
+      } else {
+        wx.showToast({
+          title: res.data.msg,
+          icon: 'none',
+          duration: 2000
+        });
+      }
+    });
   },
   getSeasTotal(){//公海数量查询
     let left=this

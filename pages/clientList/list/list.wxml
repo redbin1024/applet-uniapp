@@ -32,6 +32,22 @@
         </view>
       </picker>
 
+      <!-- 分配状态筛选 -->
+      <picker
+        bindchange="bindAssignChange"
+        mode="selector"
+        value="{{ assignIndex }}"
+        range="{{ assignList }}"
+        range-key="name"
+        class="filter-picker-btn"
+      >
+        <view class="filter-picker-inner">
+          <view class="icon-svg icon-check-square filter-icon"></view>
+          <text class="filter-value">{{ assignName || '分配' }}</text>
+          <view class="icon-svg icon-chevron-down"></view>
+        </view>
+      </picker>
+
       <!-- 月份筛选 -->
       <view class="filter-picker-btn date-filter-btn">
         <picker
@@ -43,7 +59,7 @@
         >
           <view class="filter-picker-inner">
             <view class="icon-svg icon-calendar filter-icon"></view>
-            <text class="filter-value">{{ date ? date : '选择月份' }}</text>
+            <text class="filter-value">{{ date ? date : '月份' }}</text>
             <view class="icon-svg icon-chevron-down"></view>
           </view>
         </picker>
@@ -144,6 +160,14 @@
           >
             <view class="icon-svg icon-user-plus action-icon"></view>
             <text>分配</text>
+          </view>
+          <view
+            class="action-btn-danger"
+            catchtap="deleteCustomer"
+            data-id="{{ item.customerId }}"
+          >
+            <view class="icon-svg icon-x-circle action-icon"></view>
+            <text>删除</text>
           </view>
           <view
             class="action-btn-primary"

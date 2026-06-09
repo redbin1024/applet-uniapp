@@ -29,9 +29,9 @@ const clientConfig = {
  * 测试环境配置（开发版、体验版使用）
  */
 const testConfig = {
-  baseUrl: 'https://test-api.xiaodingdang1.com/',
-  BaseUrl: 'https://test-api.xiaodingdang1.com/',
-  base_Url: 'https://test-api.xiaodingdang1.com/',
+  baseUrl: 'https://admin-api.xiaodingdang1.com/',
+  BaseUrl: 'https://admin-api.xiaodingdang1.com/',
+  base_Url: 'https://admin-api.xiaodingdang1.com/',
   env: 'test',
 };
 

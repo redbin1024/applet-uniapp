@@ -15,7 +15,15 @@ Page({
       year:'',
       source:'',
       followerId:'',
-      toLoad:false
+      toLoad:false,
+      followerList: [{ name: '全部', userId: '' }],
+      followerIndex: 0,
+      followerName: '全部',
+      intentList: ['全部', '高意向', '中意向', '低意向'],
+      intentIndex: 0,
+      intentName: '全部',
+      intentLeve: '',
+      customerType: 0
   },
 
   /**
@@ -26,8 +34,10 @@ Page({
       newMonth:options.newMonth,
       year:options.year,
       source:options.source,
-      followerId:options.followerId
+      followerId:options.followerId || '',
+      customerType: options.customerType !== undefined ? Number(options.customerType) : 0
     })
+    this.getFollowers()
     this.getList()
   },
 
@@ -92,7 +102,7 @@ Page({
     let data={
       pageSize:left.data.pageSize,
       pageNum:left.data.pageNum,
-      customerType:1
+      customerType:left.data.customerType
     }
     if (left.data.newMonth == -3) {
       data.queryPeriod = 2;
@@ -108,6 +118,9 @@ Page({
     }
     if(left.data.followerId){
       data.followerId=left.data.followerId
+    }
+    if (left.data.intentLeve && left.data.intentLeve !== '全部') {
+      data.intentLeve = left.data.intentLeve;
     }
     if (left.data.newMonth != -2 && left.data.newMonth != -1&& left.data.newMonth != -3) {
       data.queryPeriod = 1;
@@ -161,5 +174,49 @@ Page({
     wx.navigateTo({
       url: '/sub-pages/guest-capital-sub/clientDetails/clientDetails?customerId='+customerId,
     })
+  },
+  getFollowers() {
+    axios.get(api.salesOptions).then(res => {
+      if (res.data.code == 200) {
+        const list = res.data.data || [];
+        const followerList = [{ name: '全部', userId: '' }, ...list];
+        let followerIndex = 0;
+        let followerName = '全部';
+        if (this.data.followerId) {
+          const idx = followerList.findIndex(item => item.userId == this.data.followerId);
+          if (idx !== -1) {
+            followerIndex = idx;
+            followerName = followerList[idx].name;
+          }
+        }
+        this.setData({
+          followerList,
+          followerIndex,
+          followerName
+        });
+      }
+    });
+  },
+  bindFollowerChange(e) {
+    const idx = e.detail.value;
+    const follower = this.data.followerList[idx];
+    this.setData({
+      followerIndex: idx,
+      followerName: follower.name,
+      followerId: follower.userId,
+      pageNum: 1
+    });
+    this.getList();
+  },
+  bindIntentChange(e) {
+    const idx = e.detail.value;
+    const intent = this.data.intentList[idx];
+    this.setData({
+      intentIndex: idx,
+      intentName: intent,
+      intentLeve: intent,
+      pageNum: 1
+    });
+    this.getList();
   },
 })

@@ -31,8 +31,18 @@ Component({
 
 			const adminOnlyIds = ['room_manage', 'employee'];
 			const isAdmin = ['ADMIN', 'APP_SUPER_ADMIN', 'BOSS'].includes(roleCode);
-			const roomSystemAllowed = ['customer', 'order', 'room', 'room_manage', 'employee', 'material'];
+			const roomSystemAllowed = ['customer', 'order', 'room', 'room_manage', 'employee', 'material', 'analytics'];
 			const postpartumAllowed = ['partum', 'postpartum_leave', 'customer', 'service_record', 'postpartum_order', 'material'];
+			const salesManagerAllowed = ['customer', 'order', 'room', 'analytics'];
+
+			// 销售主管仅允许访问指定菜单
+			if (roleCode === 'SALES_MANAGER' && !salesManagerAllowed.includes(id)) {
+				wx.showToast({
+					title: '暂无权限',
+					icon: 'none'
+				});
+				return;
+			}
 
 			// 房间管理、员工管理仅排房系统管理员可用
 			if (adminOnlyIds.includes(id)) {
@@ -45,7 +55,7 @@ Component({
 				}
 			}
 
-			if (isRoomSystem && roleCode !== 'POSTPARTUM' && !roomSystemAllowed.includes(id)) {
+			if (isRoomSystem && roleCode !== 'POSTPARTUM' && roleCode !== 'SALES_MANAGER' && !roomSystemAllowed.includes(id)) {
 				wx.showToast({
 					title: '暂无权限',
 					icon: 'none'
@@ -64,6 +74,7 @@ Component({
 			const routeMap = {
 				customer: {
 					'SALES': "/sub-pages/sales-section-sub/salesSection/index",
+					'SALES_MANAGER': "/sub-pages/sales-section-sub/salesSection/index",
 					'POSTPARTUM': "/sub-pages/partumcare-sub/partumcare/salesSection/index/index",
 					'default': "/sub-pages/sales-section-sub/salesSection/index"
 				},
@@ -84,12 +95,14 @@ Component({
 				track: "/pages/management/newDataAnalysis/newDataAnalysis",
 				settings: {
 					'SALES': "/pages/backstage/index",
+					'SALES_MANAGER': "/pages/backstage/index",
 					'default': "/pages/HTconfiguration/index"
 				},
 				room_manage: "/pages/newsRoom/index/index",
 				employee: "/pages/newLogin/employeeManagement/employeeManagement",
 				analytics: {
 					'SALES': "/sub-pages/analysis-sub/dataAnalysis/index",
+					'SALES_MANAGER': "/sub-pages/analysis-sub/dataAnalysis/index",
 					'default': "/pages/dataAnalysis/index"
 				},
 				material: "/sub-pages/material-sub/material/index/index"

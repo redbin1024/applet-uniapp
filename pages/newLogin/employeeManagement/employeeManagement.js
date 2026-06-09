@@ -57,6 +57,10 @@ Page({
         type:'ADMIN'
       },
       {
+        name:'销售主管录入',
+        type:'SALES_MANAGER'
+      },
+      {
         name:'销售录入',
         type:'SALES'
       },

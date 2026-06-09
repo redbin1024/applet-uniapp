@@ -47,6 +47,7 @@ Page({
     updateId: '',
     disabledShow: false,
     unpaidAmount: '',
+    discountedAmount: '',
 
     // ===== 拼房相关 =====
     roomMode: 'single',   // 'single' | 'multi'
@@ -113,6 +114,7 @@ Page({
       roomId: item.roomId || '',
       disabledShow: true,
       unpaidAmount: item.unpaidAmount || '',
+      discountedAmount: item.discountedAmount || '',
       roomMode: hasMulti ? 'multi' : 'single',
       roomAssignments: hasMulti ? item.roomAssignments : [],
       assignmentSuiteIndexes: hasMulti ? item.roomAssignments.map(() => '') : [],
@@ -266,8 +268,27 @@ Page({
       this.setData({ roomAssignments: assignments });
     }
   },
+  calculateUnpaid() {
+    const discounted = parseFloat(this.data.discountedAmount);
+    const payment = parseFloat(this.data.paymentAmount);
+    if (!isNaN(discounted) && !isNaN(payment)) {
+      const unpaid = (discounted - payment).toFixed(2);
+      this.setData({ unpaidAmount: unpaid });
+    } else if (!isNaN(discounted)) {
+      this.setData({ unpaidAmount: discounted.toFixed(2) });
+    } else {
+      this.setData({ unpaidAmount: '' });
+    }
+  },
   inputPrice(e) {
-    this.setData({ paymentAmount: e.detail.value });
+    this.setData({ paymentAmount: e.detail.value }, () => {
+      this.calculateUnpaid();
+    });
+  },
+  inputDiscountedPrice(e) {
+    this.setData({ discountedAmount: e.detail.value }, () => {
+      this.calculateUnpaid();
+    });
   },
   bindEndChange(e) {
     this.setData({ serviceEndDate: e.detail.value });
@@ -393,12 +414,16 @@ Page({
   },
 
   bindPickerChange(e) {
+    const pkg = this.data.pageList[e.detail.value];
     this.setData({
       mealId: e.detail.value,
       suiteIndex: '',
-      packageName: this.data.pageList[e.detail.value].packageName,
-      packagePrice: this.data.pageList[e.detail.value].packagePrice,
-      suitesId: this.data.pageList[e.detail.value].suiteId,
+      packageName: pkg.packageName,
+      packagePrice: pkg.packagePrice,
+      suitesId: pkg.suiteId,
+      discountedAmount: pkg.packagePrice,
+    }, () => {
+      this.calculateUnpaid();
     });
     this.getSuitesList();
   },

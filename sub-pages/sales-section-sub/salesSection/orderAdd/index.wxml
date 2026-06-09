@@ -155,6 +155,24 @@
         </view>
       </view>
 
+      <!-- 优惠后金额 -->
+      <view class="form_group">
+        <view class="form_con">
+          <span class="icon">*</span>
+          <view class="form_label">优惠后金额</view>
+        </view>
+        <view class="form_input">
+          <input
+            class="weui-input"
+            type="digit"
+            name="discountedAmount"
+            bindinput="inputDiscountedPrice"
+            value="{{ discountedAmount }}"
+            placeholder="请输入优惠后金额"
+          />
+        </view>
+      </view>
+
       <!-- 收款方式 -->
       <view class="form_group">
         <view class="form_con">
@@ -211,7 +229,8 @@
             type="digit"
             name="unpaidAmount"
             value="{{ unpaidAmount }}"
-            placeholder="请输入"
+            disabled
+            placeholder="自动计算"
           />
         </view>
       </view>

@@ -56,6 +56,45 @@
   </view>
 </view>
 
+<!-- ======= SALES_MANAGER 销售主管专属菜单 ======= -->
+<view wx:elif="{{roleCode === 'SALES_MANAGER'}}" class="tenant-grid">
+  <!-- 1. 客资管理 -->
+  <view class="tenant-card" bindtap="onMenuClick" data-id="customer">
+    <view class="icon-wrapper grad-blue">
+      <view class="icon-svg icon-users"></view>
+    </view>
+    <view class="card-title">客资管理</view>
+    <view class="card-desc">智能化帮您更快成交</view>
+  </view>
+
+  <!-- 2. 订单管理 -->
+  <view class="tenant-card" bindtap="onMenuClick" data-id="order">
+    <view class="icon-wrapper grad-emerald">
+      <view class="icon-svg icon-clipboard"></view>
+    </view>
+    <view class="card-title">订单管理</view>
+    <view class="card-desc">高效订单处理流程</view>
+  </view>
+
+  <!-- 3. 房态管理 -->
+  <view class="tenant-card" bindtap="onMenuClick" data-id="room">
+    <view class="icon-wrapper grad-amber">
+      <view class="icon-svg icon-home"></view>
+    </view>
+    <view class="card-title">房态管理</view>
+    <view class="card-desc">智能化排房系统</view>
+  </view>
+
+  <!-- 4. 数据分析 -->
+  <view class="tenant-card" bindtap="onMenuClick" data-id="analytics">
+    <view class="icon-wrapper grad-rose">
+      <view class="icon-svg icon-barchart"></view>
+    </view>
+    <view class="card-title">数据分析</view>
+    <view class="card-desc">多维度数据驾驶舱</view>
+  </view>
+</view>
+
 <!-- ======= 其他角色通用菜单网格 ======= -->
 <view wx:else class="tenant-grid">
   <!-- 1. 客资管理 -->
@@ -85,12 +124,12 @@
     <view class="card-desc">智能化排房系统</view>
   </view>
 
-  <!-- 4. 房间管理（排房系统管理员专属，非管理员禁用） -->
+  <!-- 4. 房间管理（排房系统管理员专属） / 后台配置（非排房系统或非管理员） -->
   <view
     class="tenant-card {{ isRoomSystem && !isAdmin ? 'is-disabled' : '' }}"
     bindtap="onMenuClick"
     data-id="room_manage"
-    wx:if="{{ isRoomSystem }}"
+    wx:if="{{ isRoomSystem && isAdmin }}"
   >
     <view class="lock-badge" wx:if="{{ !isAdmin }}"
       ><view class="icon-lock"></view
@@ -102,7 +141,7 @@
     <view class="card-desc">{{ isAdmin ? '排房系统房间配置' : '需要管理员权限' }}</view>
   </view>
 
-  <!-- 4b. 后台配置（非排房系统） -->
+  <!-- 4b. 后台配置（非排房系统，或排房系统非管理员） -->
   <view class="tenant-card" bindtap="onMenuClick" data-id="settings" wx:else>
     <view class="icon-wrapper grad-indigo">
       <view class="icon-svg icon-settings"></view>
@@ -111,12 +150,12 @@
     <view class="card-desc">系统参数基础设置</view>
   </view>
 
-  <!-- 5. 员工管理（排房系统管理员专属，非管理员禁用） -->
+  <!-- 5. 员工管理（排房系统管理员专属） / 数据分析（非排房系统或非管理员） -->
   <view
     class="tenant-card {{ isRoomSystem && !isAdmin ? 'is-disabled' : '' }}"
     bindtap="onMenuClick"
     data-id="employee"
-    wx:if="{{ isRoomSystem }}"
+    wx:if="{{ isRoomSystem && isAdmin }}"
   >
     <view class="lock-badge" wx:if="{{ !isAdmin }}"
       ><view class="icon-lock"></view
@@ -128,7 +167,7 @@
     <view class="card-desc">{{ isAdmin ? '管理员工账号权限' : '需要管理员权限' }}</view>
   </view>
 
-  <!-- 5b. 数据分析（非排房系统） -->
+  <!-- 5b. 数据分析（非排房系统，或排房系统非管理员） -->
   <view class="tenant-card" bindtap="onMenuClick" data-id="analytics" wx:else>
     <view class="icon-wrapper grad-rose">
       <view class="icon-svg icon-barchart"></view>

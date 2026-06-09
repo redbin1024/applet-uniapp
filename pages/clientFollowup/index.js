@@ -29,6 +29,12 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    if (options.startTime && options.endTime) {
+      this.setData({
+        startTime: options.startTime,
+        endTime: options.endTime
+      })
+    }
     this.getList()
     this.followedLogsNumber()
     let that = this;

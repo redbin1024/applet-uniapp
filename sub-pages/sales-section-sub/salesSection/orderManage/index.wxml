@@ -116,17 +116,48 @@
 
         <!-- Card Body -->
         <view class="card-body">
-          <!-- Amount Row -->
-          <view class="amount-row">
-            <view class="amount-label">
-              <view class="amount-icon-wrapper">
-                <view class="icon-svg icon-credit-card max-icon"></view>
+          <!-- Amount Row Container -->
+          <view class="amount-cards-container">
+            <!-- 优惠后金额卡片 -->
+            <view class="amount-card-box bg-discount full-width-card">
+              <view class="amount-card-header">
+                <view class="amount-card-icon bg-discount-icon">
+                  <view class="icon-svg icon-credit-card max-icon"></view>
+                </view>
+                <text class="amount-card-title">优惠后金额</text>
               </view>
-              <text class="amount-text">实收金额</text>
+              <view class="amount-card-body">
+                <text class="amount-card-val text-discount">¥{{ item.discountedAmount || '0.00' }}</text>
+                <text class="stay-days-chip" wx:if="{{ item.stayDays }}">已住 {{ item.stayDays }} 天</text>
+              </view>
             </view>
-            <view class="amount-right">
-              <text class="amount-value">¥{{ item.paymentAmount || '0.00' }}</text>
-              <text class="stay-days-chip" wx:if="{{ item.stayDays }}">已住 {{ item.stayDays }} 天</text>
+
+            <view class="amount-cards-row">
+              <!-- 实收金额卡片 -->
+              <view class="amount-card-box bg-collect">
+                <view class="amount-card-header">
+                  <view class="amount-card-icon bg-collect-icon">
+                    <view class="icon-svg icon-credit-card max-icon"></view>
+                  </view>
+                  <text class="amount-card-title">实收金额</text>
+                </view>
+                <view class="amount-card-body">
+                  <text class="amount-card-val text-collect">¥{{ item.paymentAmount || '0.00' }}</text>
+                </view>
+              </view>
+
+              <!-- 未收金额卡片 -->
+              <view class="amount-card-box bg-unpaid">
+                <view class="amount-card-header">
+                  <view class="amount-card-icon bg-unpaid-icon">
+                    <view class="icon-svg icon-credit-card max-icon"></view>
+                  </view>
+                  <text class="amount-card-title">未收金额</text>
+                </view>
+                <view class="amount-card-body">
+                  <text class="amount-card-val text-unpaid">¥{{ item.unpaidAmount || '0.00' }}</text>
+                </view>
+              </view>
             </view>
           </view>
 
