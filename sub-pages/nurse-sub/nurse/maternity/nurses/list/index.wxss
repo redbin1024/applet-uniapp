@@ -1,0 +1,252 @@
+@import "../../theme.wxss";
+
+.maternity-container {
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.filter-tabs {
+  display: flex;
+  gap: 16rpx;
+  padding: 0 12rpx 12rpx;
+}
+
+.tab-item {
+  padding: 14rpx 26rpx;
+  font-size: 24rpx;
+  border-radius: 999rpx;
+  color: #64748B;
+  background-color: #f2f5f8;
+  text-align: center;
+}
+
+.tab-item.active {
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #3f6fff 0%, #5a8dff 100%);
+  font-weight: 600;
+}
+
+.nurse-page-content {
+  padding-bottom: 150rpx;
+}
+
+.compact-heading {
+  margin: 0 8rpx 18rpx;
+}
+
+.list-container {
+  padding: 0;
+  box-sizing: border-box;
+  height: calc(100vh - 260rpx);
+}
+
+.nurse-card {
+  background-color: #FFFFFF;
+  border-radius: 32rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 12rpx 28rpx rgba(15, 23, 42, 0.05);
+  border: 1rpx solid rgba(226, 232, 240, 0.9);
+}
+
+.nurse-card:active {
+  transform: scale(0.992);
+}
+
+.nurse-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 20rpx;
+}
+
+.nurse-avatar {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 50%;
+  background-color: #F1F5F9;
+  border: 4rpx solid #EFF6FF;
+  flex-shrink: 0;
+}
+
+.nurse-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.nurse-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.nurse-name {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #0F172A;
+  max-width: 180rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stars {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.status-tag {
+  margin-left: auto;
+  min-width: 84rpx;
+  height: 44rpx;
+  padding: 0 18rpx;
+  border-radius: 999rpx;
+  font-size: 20rpx;
+  font-weight: 500;
+  line-height: 44rpx;
+  text-align: center;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.status-tag.online {
+  background-color: #ECFDF5;
+  color: #10B981;
+}
+
+.status-tag.offline {
+  background-color: #F1F5F9;
+  color: #64748B;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  margin-top: 10rpx;
+}
+
+.info-text {
+  font-size: 24rpx;
+  color: #64748B;
+}
+
+.profile-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 200px;
+}
+
+.price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16rpx;
+  border-top: 1rpx dashed #dbe5f0;
+  padding-top: 14rpx;
+}
+
+.category-name {
+  font-size: 22rpx;
+  color: #94A3B8;
+}
+
+.price-symbol {
+  font-size: 22rpx;
+  font-weight: 700;
+  color: #3B82F6;
+}
+
+.price-val {
+  font-size: 36rpx;
+  font-weight: 800;
+  color: #3B82F6;
+  margin-left: 4rpx;
+}
+
+.price-unit {
+  font-size: 20rpx;
+  color: #64748B;
+  margin-left: 2rpx;
+}
+
+.card-actions {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 20rpx;
+  border-top: 1rpx solid #edf2f7;
+  padding-top: 18rpx;
+}
+
+.action-btn {
+  flex: 1;
+  height: 68rpx;
+  border-radius: 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.edit-btn {
+  border: 1px solid #CBD5E1;
+  color: #334155;
+  background-color: #FFFFFF;
+}
+
+.edit-btn:active {
+  background-color: #F8FAFC;
+}
+
+.status-btn.on {
+  background-color: #3B82F6;
+  color: #FFFFFF;
+}
+
+.status-btn.on:active {
+  background-color: #2563EB;
+}
+
+.status-btn.off {
+  border: 1px solid #FCA5A5;
+  color: #EF4444;
+  background-color: #FEF2F2;
+}
+
+.status-btn.off:active {
+  background-color: #FEE2E2;
+}
+
+.fab-btn {
+  z-index: 10;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 160rpx;
+  gap: 16rpx;
+  background: #ffffff;
+  border-radius: 32rpx;
+  min-height: 420rpx;
+}
+
+.empty-text {
+  font-size: 26rpx;
+  color: #94A3B8;
+}
+
+.list-footer {
+  padding: 12rpx 0 24rpx;
+  text-align: center;
+}
+
+.footer-text {
+  font-size: 22rpx;
+  color: #94A3B8;
+}

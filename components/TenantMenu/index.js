@@ -92,6 +92,7 @@ Component({
 				service_record: "/sub-pages/partumcare-sub/partumcare/serviceRecord/index",
 				postpartum_order: "/sub-pages/partumcare-sub/partumcare/salesSection/order/index",
 				nursing: "/sub-pages/nurse-sub/nurse/index/index",
+				nanny: "/sub-pages/nurse-sub/nurse/maternity/admin/index",
 				track: "/pages/management/newDataAnalysis/newDataAnalysis",
 				settings: {
 					'SALES': "/pages/backstage/index",

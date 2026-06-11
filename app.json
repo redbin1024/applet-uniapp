@@ -153,7 +153,16 @@
         "nurse/bama/careDetails/index",
         "nurse/dataLogging/index",
         "nurse/baby/babyDetails/index",
-        "nurse/menuDetails/index"
+        "nurse/menuDetails/index",
+        "nurse/maternity/admin/index",
+        "nurse/maternity/nurses/list/index",
+        "nurse/maternity/nurses/edit/index",
+        "nurse/maternity/packages/list/index",
+        "nurse/maternity/packages/edit/index",
+        "nurse/maternity/orders/list/index",
+        "nurse/maternity/orders/new/index",
+        "nurse/maternity/orders/detail/index",
+        "nurse/maternity/orders/log/index"
       ]
     },
     {

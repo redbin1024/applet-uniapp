@@ -1,0 +1,107 @@
+<view class="maternity-container page-shell">
+  <view class="page-content nurse-page-content">
+    <view class="section-heading compact-heading">
+      <view class="section-heading-title">月嫂管理</view>
+      <view class="section-heading-desc">共 {{filteredNurses.length}} 位</view>
+    </view>
+
+    <view class="toolbar-card toolbar-inline">
+      <van-search
+        value="{{ searchQuery }}"
+        placeholder="搜索月嫂姓名、电话、区域"
+        bind:change="onSearchChange"
+        bind:clear="onSearchClear"
+        background="#FFFFFF"
+      />
+
+      <view class="filter-tabs">
+        <view 
+          class="tab-item {{statusFilter === 'all' ? 'active' : ''}}" 
+          bindtap="changeTab" 
+          data-value="all"
+        >全部</view>
+        <view 
+          class="tab-item {{statusFilter === 'online' ? 'active' : ''}}" 
+          bindtap="changeTab" 
+          data-value="online"
+        >已上线</view>
+        <view 
+          class="tab-item {{statusFilter === 'offline' ? 'active' : ''}}" 
+          bindtap="changeTab" 
+          data-value="offline"
+        >已下线</view>
+      </view>
+    </view>
+
+    <scroll-view scroll-y class="list-container" bindscrolltolower="onScrollToLower">
+    <view class="nurse-card" wx:for="{{filteredNurses}}" wx:key="id">
+      <view class="nurse-header">
+        <image class="nurse-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+        <view class="nurse-meta">
+          <view class="nurse-title-row">
+            <text class="nurse-name">{{item.name}}</text>
+            <view class="stars">
+              <van-icon name="star" color="#FBBF24" size="12px" wx:for="{{item.rating}}" wx:key="*this" wx:for-item="star" />
+            </view>
+            <view class="status-tag {{item.status === 'online' ? 'online' : 'offline'}}">
+              {{item.status === 'online' ? '上线' : '下线'}}
+            </view>
+          </view>
+
+          <view class="info-row" wx:if="{{item.phone}}">
+            <van-icon name="phone-o" color="#64748B" size="14px" />
+            <text class="info-text">{{item.phone}}</text>
+          </view>
+          <view class="info-row" wx:if="{{item.serviceMode}}">
+            <van-icon name="service-o" color="#64748B" size="14px" />
+            <text class="info-text">{{item.serviceMode}}</text>
+          </view>
+          <view class="info-row" wx:if="{{item.profile}}">
+            <van-icon name="description" color="#64748B" size="14px" />
+            <text class="info-text profile-ellipsis">{{item.profile}}</text>
+          </view>
+
+          <view class="price-row">
+            <text class="category-name">{{item.category === 'gold' ? '金牌月嫂' : (item.category === 'silver' ? '银牌月嫂' : item.category === 'nanny' ? '育儿嫂' : item.category)}}</text>
+            <view wx:if="{{item.price > 0}}">
+              <text class="price-symbol">¥</text>
+              <text class="price-val">{{item.price}}</text>
+              <text class="price-unit">/月</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 操作按钮栏 -->
+      <view class="card-actions">
+        <view class="action-btn edit-btn" bindtap="goToEdit" data-id="{{item.id}}">
+          <van-icon name="edit" size="14px" />
+          <text>编辑</text>
+        </view>
+        <view 
+          class="action-btn status-btn {{item.status === 'online' ? 'off' : 'on'}}" 
+          bindtap="toggleStatus" 
+          data-id="{{item.id}}"
+        >
+          <text>{{item.status === 'online' ? '下线' : '上线'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{filteredNurses.length === 0}}">
+      <van-icon name="friends-o" size="48px" color="#CBD5E1" />
+      <text class="empty-text">暂无月嫂</text>
+    </view>
+    <view class="list-footer" wx:if="{{filteredNurses.length > 0}}">
+      <text class="footer-text" wx:if="{{loadingMore}}">加载中...</text>
+      <text class="footer-text" wx:elif="{{!hasMore}}">没有更多了</text>
+      <text class="footer-text" wx:else>上拉继续加载</text>
+    </view>
+    </scroll-view>
+
+    <view class="fab-btn floating-add-btn" bindtap="goToAdd">
+      <van-icon name="plus" size="24px" color="#FFFFFF" />
+    </view>
+  </view>
+</view>

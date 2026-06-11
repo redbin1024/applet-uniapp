@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "编辑月嫂",
+  "navigationBarBackgroundColor": "#3B82F6",
+  "navigationBarTextStyle": "white",
+  "usingComponents": {
+    "van-icon": "@vant/weapp/icon/index",
+    "van-switch": "@vant/weapp/switch/index"
+  }
+}

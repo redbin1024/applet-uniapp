@@ -1,0 +1,206 @@
+<view class="maternity-container page-shell">
+  <view class="status-banner">
+    <view class="status-banner-header">
+      <view class="status-text">{{statusMap[order.status]}}</view>
+      <view class="status-order-no">{{order.orderNo}}</view>
+    </view>
+    <view class="steps-container">
+      <view class="step-item" wx:for="{{steps}}" wx:key="index">
+        <view class="step-node {{index <= activeStep ? 'active' : ''}}">
+          <text class="step-num">{{index + 1}}</text>
+        </view>
+        <text class="step-label {{index <= activeStep ? 'active' : ''}}">{{item.text}}</text>
+        <view class="step-line {{index < activeStep ? 'active' : ''}}" wx:if="{{index < steps.length - 1}}"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="details-body page-content">
+    <!-- 订单基本信息 -->
+    <view class="section-card">
+      <view class="section-title">订单信息</view>
+      <view class="info-list">
+        <view class="info-item">
+          <text class="info-label">订单编号</text>
+          <text class="info-val monospace">{{order.orderNo}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">订单来源</text>
+          <view class="source-tag {{order.source === 'miniapp' ? 'miniapp' : 'admin'}}">
+            {{order.source === 'miniapp' ? '小程序预约' : '管理员录入'}}
+          </view>
+        </view>
+        <view class="info-item">
+          <text class="info-label">客户姓名</text>
+          <text class="info-val font-semibold">{{order.customerName}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">联系电话</text>
+          <view class="phone-link" bindtap="callPhone" data-phone="{{order.customerPhone}}">
+            <van-icon name="phone-o" color="#3B82F6" size="14px" />
+            <text class="phone-num">{{order.customerPhone}}</text>
+          </view>
+        </view>
+        <view class="info-item-vertical">
+          <text class="info-label">上门地址</text>
+          <text class="info-val text-right mt-1">{{order.address}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">服务套餐</text>
+          <text class="info-val">{{order.packageName}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">服务时间</text>
+          <text class="info-val">{{order.startDate}} 至 {{order.endDate}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">订单金额</text>
+          <text class="amount-val">¥{{order.amount}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">签约礼品</text>
+          <text class="info-val">{{order.giftName || '无'}}</text>
+        </view>
+        <view class="info-item-vertical">
+          <text class="info-label">备注</text>
+          <text class="info-val text-right mt-1">{{order.remark || '无'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">创建时间</text>
+          <text class="info-val">{{order.createdAt}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 指派月嫂信息 -->
+    <view class="section-card" wx:if="{{nurse}}">
+      <view class="section-title">月嫂信息</view>
+      <view class="nurse-row">
+        <image class="nurse-avatar" src="{{nurse.avatar}}"></image>
+        <view class="nurse-meta">
+          <view class="nurse-title-row">
+            <text class="nurse-name">{{nurse.name}}</text>
+            <view class="stars">
+              <van-icon name="star" color="#FBBF24" size="12px" wx:for="{{nurse.rating}}" wx:key="*this" />
+            </view>
+          </view>
+          <view class="nurse-phone-row" bindtap="callPhone" data-phone="{{nurse.phone}}">
+            <van-icon name="phone-o" color="#3B82F6" size="13px" />
+            <text class="nurse-phone">{{nurse.phone}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="section-card" wx:else>
+      <view class="section-title">月嫂信息</view>
+      <view class="unassigned-box">
+        <van-icon name="warning-o" color="#EF4444" size="24px" />
+        <text class="unassigned-text">此订单尚未指派月嫂</text>
+      </view>
+    </view>
+
+    <!-- 服务日志（时间轴） -->
+    <view class="section-card">
+      <view class="section-header-row">
+        <view class="section-title">服务日志</view>
+        <text class="add-log-btn" bindtap="goToAddLog" wx:if="{{order.status === 'in-service'}}">录入日志</text>
+      </view>
+      <view class="log-timeline" wx:if="{{logs.length > 0}}">
+        <view class="timeline-item" wx:for="{{logs}}" wx:key="id" wx:for-index="idx">
+          <!-- 点与线 -->
+          <view class="timeline-dot"></view>
+          <view class="timeline-line" wx:if="{{idx < logs.length - 1}}"></view>
+          
+          <view class="log-item-content">
+            <view class="log-time-row">
+              <van-icon name="calendar-o" color="#94A3B8" size="13px" />
+              <text class="log-date">{{item.date}}</text>
+              <van-icon name="clock-o" color="#94A3B8" size="13px" class="ml-2" />
+              <text class="log-time">{{item.createdAt}}</text>
+            </view>
+            <text class="log-desc">{{item.content}}</text>
+            <view class="log-photos" wx:if="{{item.photos && item.photos.length > 0}}">
+              <image 
+                class="log-photo-img" 
+                src="{{photo}}" 
+                mode="aspectFill" 
+                wx:for="{{item.photos}}" 
+                wx:for-item="photo" 
+                wx:key="*this"
+                bindtap="previewImage"
+                data-current="{{photo}}"
+                data-urls="{{item.photos}}"
+              ></image>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="empty-timeline" wx:else>
+        <van-icon name="clock-o" size="28px" color="#CBD5E1" />
+        <text class="empty-timeline-text">暂无服务日志</text>
+      </view>
+    </view>
+
+    <!-- 客户评价 -->
+    <view class="section-card" wx:if="{{order.status === 'completed'}}">
+      <view class="section-title">客户评价</view>
+      <view class="review-box" wx:if="{{reviews.length > 0}}">
+        <view class="review-item" wx:for="{{reviews}}" wx:key="id">
+          <view class="review-header">
+            <view class="review-user">
+              <image class="review-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+              <view class="review-user-meta">
+                <text class="review-nickname">{{item.nickname}}</text>
+                <view class="stars">
+                  <van-icon name="star" color="#FBBF24" size="14px" wx:for="{{item.rating}}" wx:key="*this" />
+                </view>
+              </view>
+            </view>
+            <text class="review-date">{{item.createdAt}}</text>
+          </view>
+          <view class="review-content">{{item.content}}</view>
+          <view class="review-photos" wx:if="{{item.photos.length > 0}}">
+            <image
+              class="review-photo-img"
+              src="{{photo}}"
+              mode="aspectFill"
+              wx:for="{{item.photos}}"
+              wx:for-item="photo"
+              wx:key="*this"
+              bindtap="previewImage"
+              data-current="{{photo}}"
+              data-urls="{{item.photos}}"
+            ></image>
+          </view>
+          <view class="reply-box" wx:if="{{item.reply}}">
+            <view class="reply-title">商家回复 · {{item.replyTime}}</view>
+            <view class="reply-content">{{item.reply}}</view>
+          </view>
+        </view>
+        <view class="review-footer">
+          <text class="review-footer-text" wx:if="{{reviewLoadingMore}}">加载中...</text>
+          <text class="review-footer-text" wx:elif="{{!reviewHasMore}}">没有更多评价了</text>
+          <text class="review-footer-text" wx:else>下拉页面底部继续加载</text>
+        </view>
+      </view>
+      <view class="empty-timeline" wx:else>
+        <van-icon name="comment-o" size="28px" color="#CBD5E1" />
+        <text class="empty-timeline-text">暂无客户评价</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部固定操作按钮区 -->
+  <view class="bottom-bar page-bottom-bar" wx:if="{{order.status === 'pending' || order.status === 'confirmed' || order.status === 'in-service'}}">
+    <block wx:if="{{order.status === 'pending'}}">
+      <button class="btn btn-outline" bindtap="updateStatus" data-status="cancelled">取消订单</button>
+      <button class="btn btn-primary" bindtap="updateStatus" data-status="confirmed">确认订单</button>
+    </block>
+    <block wx:elif="{{order.status === 'confirmed'}}">
+      <button class="btn btn-primary w-full" bindtap="updateStatus" data-status="in-service">开始服务</button>
+    </block>
+    <block wx:elif="{{order.status === 'in-service'}}">
+      <button class="btn btn-green w-full" bindtap="updateStatus" data-status="completed">完成订单</button>
+    </block>
+  </view>
+</view>

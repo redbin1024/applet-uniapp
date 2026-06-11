@@ -36,6 +36,12 @@ module.exports = {
   reviewInfo: baseUrl + "mp/review/info", //查询商家总体评价详情
   mobileNannyPage: baseUrl + "mp/mobile_nanny/page", //分页查询移动月嫂列表
   mobileNannyInfo: baseUrl + "mp/mobile_nanny/info", //查询移动月嫂信息
+  mobileNannyAdd: baseUrl + "mp/mobile_nanny/add", //新增移动月嫂
+  mobileNannyUpdate: baseUrl + "mp/mobile_nanny/update", //修改移动月嫂
+  mobileNannyDelete: baseUrl + "mp/mobile_nanny/delete", //删除移动月嫂
+  mobileNannyReviews: baseUrl + "mp/mobile_nanny/reviews", //分页查询月嫂评价
+  mobileNannyReplyReview: baseUrl + "mp/mobile_nanny/reply_review", //商家回复评价
+  mobileNannyPackages: baseUrl + "mp/mobile_nanny/packages", //查询所有启用套餐
   feedPostInfo: baseUrl + "mp/feed_post/info", //查询动态详情
   hotList: baseUrl + "mp/topic/hot_list", //热门话题列表
   topicInfo: baseUrl + "mp/topic/info", //查询话题详情
@@ -225,6 +231,11 @@ module.exports = {
   mpList: baseUrl + "mp/package/mpList", //查询房型列表
   packageSave: baseUrl + "mp/package/save", //新增修改套餐
   packageRemove: baseUrl + "mp/package/remove", //删除套餐 
+  nannyPackageAdd: baseUrl + "mp/nanny_package/add", //新增月嫂套餐
+  nannyPackageUpdate: baseUrl + "mp/nanny_package/update", //修改月嫂套餐
+  nannyPackagePage: baseUrl + "mp/nanny_package/page", //分页查询月嫂套餐
+  nannyPackageDetail: baseUrl + "mp/nanny_package/detail", //查询月嫂套餐详情
+  nannyPackageDelete: baseUrl + "mp/nanny_package/delete", //删除月嫂套餐
 
   //渠道分析
   customerStatsLead: baseUrl + "mp/customer_stats/lead", //客户线索统计 
@@ -438,6 +449,18 @@ module.exports = {
   materialStatsOverview: baseUrl + "mp/material/stats/overview", // 总览看板
   materialStatsRoom: baseUrl + "mp/material/stats/room", // 单房间消耗, 拼接 /{roomId}
   materialStatsContract: baseUrl + "mp/material/stats/contract", // 合同消耗, 拼接 /{contractId}
-};
 
+  // 上门月嫂订单API
+  nannyOrderAdd: baseUrl + "mp/nanny_order/add", // 创建订单
+  nannyOrderUpdate: baseUrl + "mp/nanny_order/update", // 修改订单
+  nannyOrderReserve: baseUrl + "mp/nanny_order/reserve", // 提交预约
+  nannyOrderPage: baseUrl + "mp/nanny_order/page", // 分页查询订单
+  nannyOrderDetail: baseUrl + "mp/nanny_order/detail", // 查询订单详情
+  nannyOrderDelete: baseUrl + "mp/nanny_order/delete", // 删除订单
+  nannyOrderConfirm: baseUrl + "mp/nanny_order/confirm", // 确认订单
+  nannyOrderCancel: baseUrl + "mp/nanny_order/cancel", // 取消订单
+  nannyOrderStartService: baseUrl + "mp/nanny_order/start_service", // 开始服务
+  nannyOrderComplete: baseUrl + "mp/nanny_order/complete", // 完成订单
+  nannyOrderServiceLogs: baseUrl + "mp/nanny_order/service_logs", // 查询日志列表
+};
 

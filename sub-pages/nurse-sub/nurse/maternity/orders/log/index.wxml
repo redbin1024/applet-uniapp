@@ -1,0 +1,65 @@
+<view class="maternity-container page-shell">
+  <view class="page-content form-page-content">
+  <view class="section-heading compact-heading" wx:if="{{order}}">
+    <view class="section-heading-title">录入服务日志</view>
+    <view class="section-heading-desc">{{order.customerName}} | {{order.orderNo}}</view>
+  </view>
+
+  <form bindsubmit="onFormSubmit">
+    <view class="section-card space-y">
+      <!-- 服务日期 -->
+      <view class="form-item">
+        <text class="form-label">服务日期 <text class="required">*</text></text>
+        <picker mode="date" value="{{date}}" bindchange="onDateChange">
+          <view class="picker-value">
+            <text class="selected-text">{{date}}</text>
+            <van-icon name="arrow" color="#94A3B8" size="14px" />
+          </view>
+        </picker>
+      </view>
+
+      <!-- 服务内容 -->
+      <view class="form-item-vertical">
+        <text class="form-label">服务内容 <text class="required">*</text></text>
+        <textarea 
+          class="form-textarea lg" 
+          name="content" 
+          placeholder="请记录今日服务内容，如宝宝日常护理、宝妈调理、今日膳食等..." 
+        />
+      </view>
+
+      <!-- 照片上传 -->
+      <view class="form-item-vertical no-border">
+        <text class="form-label">服务照片（最多9张）</text>
+        <view class="photo-grid mt-2">
+          <view class="photo-item" wx:for="{{photos}}" wx:key="*this" wx:for-index="idx">
+            <image class="photo-img" src="{{item}}" mode="aspectFill"></image>
+            <view class="photo-delete" catchtap="removePhoto" data-index="{{idx}}">
+              <van-icon name="cross" color="#FFFFFF" size="10px" />
+            </view>
+          </view>
+          <view class="upload-btn" bindtap="addPhoto" wx:if="{{photos.length < 9}}">
+            <van-icon name="photograph" size="24px" color="#94A3B8" />
+            <text class="upload-text">上传</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 备注 -->
+      <view class="form-item-vertical border-top">
+        <text class="form-label">备注</text>
+        <textarea 
+          class="form-textarea sm" 
+          name="remark" 
+          placeholder="选填，可记录特殊情况或注意事项..." 
+        />
+      </view>
+    </view>
+
+    <!-- 底部固定保存按钮 -->
+    <view class="bottom-bar page-bottom-bar">
+      <button class="save-btn primary-action" form-type="submit">提交日志</button>
+    </view>
+  </form>
+  </view>
+</view>

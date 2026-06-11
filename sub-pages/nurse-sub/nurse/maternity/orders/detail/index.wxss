@@ -1,0 +1,538 @@
+@import "../../theme.wxss";
+
+.maternity-container {
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.status-banner {
+  margin: 24rpx 24rpx 0;
+  border-radius: 32rpx;
+  padding: 28rpx;
+  background: #ffffff;
+  box-shadow: 0 12rpx 28rpx rgba(15, 23, 42, 0.05);
+  border: 1rpx solid rgba(226, 232, 240, 0.9);
+  color: #1e293b;
+}
+
+.status-banner-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.status-text {
+  font-size: 34rpx;
+  font-weight: 800;
+  color: #243142;
+}
+
+.status-order-no {
+  font-size: 22rpx;
+  color: #7a8798;
+  font-family: monospace;
+}
+
+.steps-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24rpx;
+  position: relative;
+}
+
+.step-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  position: relative;
+  z-index: 2;
+}
+
+.step-node {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background-color: #dbeafe;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-node.active {
+  background-color: #3b82f6;
+}
+
+.step-num {
+  font-size: 20rpx;
+  font-weight: bold;
+  color: #3B82F6;
+}
+
+.step-node.active .step-num {
+  color: #ffffff;
+}
+
+.step-label {
+  font-size: 20rpx;
+  color: #94a3b8;
+  margin-top: 10rpx;
+  font-weight: 500;
+}
+
+.step-label.active {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.step-line {
+  position: absolute;
+  left: calc(50% + 20rpx);
+  top: 18rpx;
+  width: calc(100% - 40rpx);
+  height: 4rpx;
+  background-color: #dbeafe;
+  z-index: 1;
+}
+
+.step-line.active {
+  background-color: #3b82f6;
+}
+
+.details-body {
+  padding-top: 24rpx;
+  padding-bottom: 180rpx;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.section-card {
+  background-color: #FFFFFF;
+  border-radius: 32rpx;
+  padding: 28rpx;
+  box-shadow: 0 12rpx 28rpx rgba(15, 23, 42, 0.05);
+  border: 1rpx solid rgba(226, 232, 240, 0.9);
+}
+
+.section-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.add-log-btn {
+  font-size: 13px;
+  color: #3B82F6;
+  font-weight: 600;
+  padding: 4px 8px;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1E293B;
+  margin-bottom: 12px;
+  padding-left: 2px;
+}
+
+.section-header-row .section-title {
+  margin-bottom: 0;
+}
+
+.info-list > .info-item:last-child {
+  border-bottom: none;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #F8FAFC;
+}
+
+.info-item-vertical {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 0;
+  border-bottom: 1px solid #F8FAFC;
+}
+
+.info-label {
+  font-size: 13px;
+  color: #64748B;
+  flex-shrink: 0;
+}
+
+.info-val {
+  font-size: 13px;
+  color: #1E293B;
+  font-weight: 500;
+}
+
+.info-val.monospace {
+  font-family: monospace;
+}
+
+.source-tag {
+  min-width: 112rpx;
+  height: 40rpx;
+  padding: 0 14rpx;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 40rpx;
+  text-align: center;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.source-tag.miniapp {
+  background-color: #ECFDF5;
+  color: #10B981;
+}
+
+.source-tag.admin {
+  background-color: #EFF6FF;
+  color: #3B82F6;
+}
+
+.phone-link {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.phone-num {
+  font-size: 13px;
+  color: #3B82F6;
+  font-weight: 600;
+}
+
+.amount-val {
+  font-size: 15px;
+  font-weight: 700;
+  color: #3B82F6;
+}
+
+/* Nurse Info */
+.nurse-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nurse-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: #F1F5F9;
+  border: 1.5px solid #EFF6FF;
+}
+
+.nurse-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.nurse-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nurse-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.stars {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.nurse-phone-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.nurse-phone {
+  font-size: 13px;
+  color: #3B82F6;
+  font-weight: 600;
+}
+
+.unassigned-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 0;
+  gap: 8px;
+}
+
+.unassigned-text {
+  font-size: 13px;
+  color: #EF4444;
+  font-weight: 600;
+}
+
+/* Timeline */
+.log-timeline {
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 20px;
+  padding-bottom: 20px;
+  min-height: 60px;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #3B82F6;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 2px #3B82F6;
+  z-index: 5;
+}
+
+.timeline-line {
+  position: absolute;
+  left: 4px;
+  top: 12px;
+  width: 2px;
+  height: 100%;
+  background-color: #E2E8F0;
+  z-index: 1;
+}
+
+.log-item-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.log-time-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.log-date, .log-time {
+  font-size: 12px;
+  color: #94A3B8;
+  margin-left: 4px;
+}
+
+.ml-2 {
+  margin-left: 8px;
+}
+
+.log-desc {
+  font-size: 13px;
+  color: #334155;
+  line-height: 1.6;
+}
+
+.log-photos {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.log-photo-img {
+  width: 60px;
+  height: 60px;
+  border-radius: 6px;
+  background-color: #F1F5F9;
+}
+
+.empty-timeline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 0;
+  gap: 8px;
+}
+
+.empty-timeline-text {
+  font-size: 13px;
+  color: #94A3B8;
+}
+
+/* Review */
+.review-box {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.review-item {
+  padding-bottom: 14px;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.review-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.review-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.review-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.review-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #F1F5F9;
+}
+
+.review-user-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.review-nickname {
+  font-size: 13px;
+  color: #0F172A;
+  font-weight: 600;
+}
+
+.review-date {
+  font-size: 12px;
+  color: #94A3B8;
+}
+
+.review-content {
+  font-size: 13px;
+  color: #334155;
+  line-height: 1.6;
+}
+
+.review-photos {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.review-photo-img {
+  width: 60px;
+  height: 60px;
+  border-radius: 6px;
+  background-color: #F1F5F9;
+}
+
+.reply-box {
+  background-color: #F8FAFC;
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 12px;
+  border: 1px solid #F1F5F9;
+}
+
+.reply-title {
+  font-size: 11px;
+  color: #94A3B8;
+  margin-bottom: 4px;
+}
+
+.reply-content {
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.review-footer {
+  padding-top: 4px;
+  text-align: center;
+}
+
+.review-footer-text {
+  font-size: 12px;
+  color: #94A3B8;
+}
+
+/* Bottom Bar */
+.bottom-bar {
+  display: flex;
+  gap: 18rpx;
+}
+
+.btn {
+  flex: 1;
+  height: 44px;
+  border-radius: 100px;
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  margin: 0 !important;
+  line-height: 1;
+}
+
+.btn::after {
+  border: none;
+}
+
+.btn-outline {
+  border: 1px solid #CBD5E1;
+  color: #334155;
+  background-color: #FFFFFF;
+}
+
+.btn-outline:active {
+  background-color: #F8FAFC;
+}
+
+.btn-primary {
+  background-color: #3B82F6;
+  color: #FFFFFF;
+}
+
+.btn-primary:active {
+  background-color: #2563EB;
+}
+
+.btn-green {
+  background-color: #10B981;
+  color: #FFFFFF;
+}
+
+.btn-green:active {
+  background-color: #059669;
+}
+
+.w-full {
+  width: 100% !important;
+}

@@ -1,0 +1,88 @@
+<view class="maternity-container page-shell">
+  <view class="page-content form-page-content">
+  <view class="section-heading compact-heading">
+    <view class="section-heading-title">{{id ? '编辑套餐' : '新增套餐'}}</view>
+    <view class="section-heading-desc">维护名称、价格与服务天数</view>
+  </view>
+  <form bindsubmit="onFormSubmit">
+    <!-- 基本信息 -->
+    <view class="section-card space-y">
+      <view class="form-item">
+        <text class="form-label">套餐名称 <text class="required">*</text></text>
+        <input 
+          class="form-input" 
+          name="name" 
+          value="{{name}}" 
+          placeholder="请输入套餐名称" 
+        />
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">套餐价格 <text class="required">*</text></text>
+        <view class="input-wrapper-right">
+          <text class="prefix-text">¥</text>
+          <input 
+            class="form-input pr-12" 
+            name="price" 
+            value="{{price}}" 
+            type="number" 
+            placeholder="请输入价格" 
+          />
+        </view>
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">服务天数 <text class="required">*</text></text>
+        <view class="input-wrapper-right">
+          <input 
+            class="form-input pr-12" 
+            name="days" 
+            value="{{days}}" 
+            type="number" 
+            placeholder="请输入天数" 
+          />
+          <text class="suffix-text">天</text>
+        </view>
+      </view>
+
+      <view class="form-item-vertical">
+        <text class="form-label">服务内容描述</text>
+        <textarea 
+          class="form-textarea" 
+          name="description" 
+          value="{{description}}" 
+          placeholder="请输入服务内容描述..." 
+        />
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">排序</text>
+        <input 
+          class="form-input" 
+          name="sort" 
+          value="{{sort}}" 
+          type="number" 
+          placeholder="数字越小越靠前" 
+        />
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">状态</text>
+        <view class="status-switch-row">
+          <text class="switch-status-text">{{isActive ? '启用' : '停用'}}</text>
+          <switch 
+            checked="{{isActive}}" 
+            color="#3B82F6" 
+            bindchange="onActiveChange" 
+          />
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部固定按钮 -->
+    <view class="bottom-bar page-bottom-bar">
+      <button class="save-btn primary-action" form-type="submit">保存</button>
+    </view>
+  </form>
+  </view>
+</view>

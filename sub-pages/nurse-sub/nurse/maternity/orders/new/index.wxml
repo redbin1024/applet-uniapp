@@ -1,0 +1,193 @@
+<view class="maternity-container page-shell">
+  <view class="page-content form-page-content">
+  <view class="section-heading compact-heading">
+    <view class="section-heading-title">新建订单</view>
+    <view class="section-heading-desc">录入客户与服务信息</view>
+  </view>
+  <form bindsubmit="onFormSubmit">
+    <!-- 客户信息 -->
+    <view class="section-card">
+      <view class="section-title">客户信息</view>
+      <view class="form-list">
+        <view class="form-item">
+          <text class="form-label">客户姓名 <text class="required">*</text></text>
+          <input class="form-input" name="customerName" placeholder="请输入客户姓名" />
+        </view>
+        <view class="form-item">
+          <text class="form-label">联系电话 <text class="required">*</text></text>
+          <input class="form-input" name="customerPhone" type="number" placeholder="请输入联系电话" />
+        </view>
+        <view class="form-item">
+          <text class="form-label">上门地址 <text class="required">*</text></text>
+          <input class="form-input" name="address" placeholder="请输入上门服务地址" />
+        </view>
+      </view>
+    </view>
+
+    <!-- 服务信息 -->
+    <view class="section-card">
+      <view class="section-title">服务信息</view>
+      <view class="form-list">
+        <!-- 指派月嫂 -->
+        <view class="form-item" bindtap="openNurseModal">
+          <text class="form-label">指派月嫂 <text class="required">*</text></text>
+          <view class="picker-value">
+            <block wx:if="{{selectedNurse}}">
+              <image class="mini-avatar" src="{{selectedNurse.avatar}}"></image>
+              <text class="selected-text">{{selectedNurse.name}}</text>
+            </block>
+            <text class="placeholder" wx:else>点击选择月嫂</text>
+            <van-icon name="arrow" color="#94A3B8" size="14px" />
+          </view>
+        </view>
+
+        <!-- 选择套餐 -->
+        <view class="form-item" bindtap="openPackageModal">
+          <text class="form-label">选择套餐 <text class="required">*</text></text>
+          <view class="picker-value">
+            <block wx:if="{{selectedPackage}}">
+              <text class="selected-text">{{selectedPackage.name}}</text>
+            </block>
+            <text class="placeholder" wx:else>点击选择套餐</text>
+            <van-icon name="arrow" color="#94A3B8" size="14px" />
+          </view>
+        </view>
+
+        <!-- 日期选择 -->
+        <view class="form-item">
+          <text class="form-label">服务开始日期 <text class="required">*</text></text>
+          <picker mode="date" value="{{startDate}}" bindchange="onStartDateChange">
+            <view class="picker-value">
+              <text class="{{startDate ? 'selected-text' : 'placeholder'}}">{{startDate ? startDate : '请选择开始日期'}}</text>
+              <van-icon name="arrow" color="#94A3B8" size="14px" />
+            </view>
+          </picker>
+        </view>
+
+        <view class="form-item">
+          <text class="form-label">服务结束日期 <text class="required">*</text></text>
+          <picker mode="date" value="{{endDate}}" bindchange="onEndDateChange">
+            <view class="picker-value">
+              <text class="{{endDate ? 'selected-text' : 'placeholder'}}">{{endDate ? endDate : '请选择结束日期'}}</text>
+              <van-icon name="arrow" color="#94A3B8" size="14px" />
+            </view>
+          </picker>
+        </view>
+      </view>
+    </view>
+
+    <!-- 费用信息 -->
+    <view class="section-card">
+      <view class="section-title">费用信息</view>
+      <view class="form-list">
+        <view class="form-item">
+          <text class="form-label">订单金额 <text class="required">*</text></text>
+          <view class="price-input-wrapper">
+            <text class="price-prefix">¥</text>
+            <input 
+              class="form-input pl-6" 
+              name="amount" 
+              value="{{amount}}" 
+              type="number" 
+              placeholder="选择套餐后自动填入" 
+            />
+          </view>
+        </view>
+
+        <view class="form-item-vertical">
+          <text class="form-label">备注</text>
+          <textarea class="form-textarea" name="remark" placeholder="请输入备注信息..." />
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部固定按钮 -->
+    <view class="bottom-bar page-bottom-bar">
+      <button class="save-btn primary-action" form-type="submit">保存</button>
+    </view>
+  </form>
+
+  <!-- 自定义月嫂选择弹窗 -->
+  <view class="popup-mask {{showNurseModal ? 'show' : ''}}" bindtap="closeNurseModal" catchtouchmove="preventTouch">
+    <view class="popup-content" catchtap="preventBubble">
+      <view class="popup-header">
+        <text class="popup-title">选择指派月嫂</text>
+        <van-icon name="cross" size="20px" color="#64748B" bindtap="closeNurseModal" />
+      </view>
+      <!-- 搜索月嫂 -->
+      <view class="popup-search-box">
+        <van-search
+          value="{{ nurseSearch }}"
+          placeholder="输入姓名搜索月嫂"
+          bind:change="onNurseSearchChange"
+          bind:clear="onNurseSearchClear"
+          background="#FFFFFF"
+        />
+      </view>
+      <scroll-view scroll-y class="popup-list" bindscrolltolower="onNurseScrollToLower">
+        <view 
+          class="popup-item {{tempNurseId === item.id ? 'active' : ''}}" 
+          wx:for="{{filteredNurses}}" 
+          wx:key="id"
+          bindtap="selectNurse"
+          data-id="{{item.id}}"
+        >
+          <image class="popup-avatar" src="{{item.avatar}}"></image>
+          <view class="popup-meta">
+            <text class="popup-name">{{item.name}}</text>
+            <view class="popup-stars">
+              <van-icon name="star" color="#FBBF24" size="12px" wx:for="{{item.rating}}" wx:key="*this" />
+            </view>
+          </view>
+          <van-icon name="success" color="#3B82F6" size="20px" wx:if="{{tempNurseId === item.id}}" />
+        </view>
+        <view class="empty-state" wx:if="{{filteredNurses.length === 0}}">
+          <text class="empty-text">未找到在线的月嫂</text>
+        </view>
+        <view class="popup-footer-hint" wx:if="{{filteredNurses.length > 0}}">
+          <text class="popup-footer-text" wx:if="{{nurseLoadingMore}}">加载中...</text>
+          <text class="popup-footer-text" wx:elif="{{!nurseHasMore}}">没有更多月嫂了</text>
+          <text class="popup-footer-text" wx:else>上拉继续加载</text>
+        </view>
+      </scroll-view>
+      <view class="popup-footer">
+        <button class="popup-confirm-btn" bindtap="confirmNurseSelection">确定</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 自定义套餐选择弹窗 -->
+  <view class="popup-mask {{showPackageModal ? 'show' : ''}}" bindtap="closePackageModal" catchtouchmove="preventTouch">
+    <view class="popup-content" catchtap="preventBubble">
+      <view class="popup-header">
+        <text class="popup-title">选择服务套餐</text>
+        <van-icon name="cross" size="20px" color="#64748B" bindtap="closePackageModal" />
+      </view>
+      <scroll-view scroll-y class="popup-list pt-4">
+        <view 
+          class="popup-item justify-between {{tempPackageId === item.id ? 'active' : ''}}" 
+          wx:for="{{packages}}" 
+          wx:key="id"
+          bindtap="selectPackage"
+          data-id="{{item.id}}"
+        >
+          <view class="pkg-info">
+            <text class="popup-pkg-name">{{item.name}}</text>
+            <text class="popup-pkg-days">/ {{item.days}}天</text>
+          </view>
+          <view class="pkg-price-row">
+            <text class="popup-pkg-price">¥{{item.price}}</text>
+            <van-icon name="success" color="#3B82F6" size="20px" wx:if="{{tempPackageId === item.id}}" class="ml-2" />
+          </view>
+        </view>
+        <view class="empty-state" wx:if="{{packages.length === 0}}">
+          <text class="empty-text">暂无启用的套餐</text>
+        </view>
+      </scroll-view>
+      <view class="popup-footer">
+        <button class="popup-confirm-btn" bindtap="confirmPackageSelection">确定</button>
+      </view>
+    </view>
+  </view>
+  </view>
+</view>
