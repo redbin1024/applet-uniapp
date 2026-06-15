@@ -21,6 +21,8 @@ Page({
       address:'',
       momBirthday:'',
       dueDate:'',
+      entryTime:'',
+      isPaidLead: false,
       customerOperateBO:{
         followUpLog:'',
         customerTagId:'',
@@ -79,7 +81,9 @@ Page({
       },
     ],
     index3:'',
-    index4:''
+    index4:'',
+    isPaidLeadList: ["是", "否"],
+    isPaidIndex: 1
   },
 
   /**
@@ -92,6 +96,14 @@ Page({
     this.getCustomerDetail(options.customerId)
    }
    
+   const today = new Date();
+   const year = today.getFullYear();
+   const month = String(today.getMonth() + 1).padStart(2, '0');
+   const day = String(today.getDate()).padStart(2, '0');
+   const formattedDate = `${year}-${month}-${day}`;
+   this.setData({
+     'from.entryTime': formattedDate
+   });
   },
 
   /**
@@ -203,6 +215,18 @@ Page({
     'from.momBirthday':e.detail.value,
   })
 },
+ bindPickerEntryTimeChange: function(e) {
+  this.setData({
+    'from.entryTime': e.detail.value
+  })
+},
+ bindPickerPaidChange: function(e) {
+  const idx = e.detail.value;
+  this.setData({
+    isPaidIndex: idx,
+    'from.isPaidLead': idx == 0 ? true : false
+  })
+},
 tag(e){
   //标签选择
   let index=e.currentTarget.dataset.index
@@ -219,7 +243,16 @@ unfold(){
 },
 getadd(){//新增
   let left=this
-  axios.post(api.createCustomer,this.data.from).then(res => {
+  const now = new Date();
+  const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+  const entryTimeFull = left.data.from.entryTime ? `${left.data.from.entryTime} ${timeStr}` : undefined;
+
+  const submitData = {
+    ...left.data.from,
+    entryTime: entryTimeFull
+  };
+
+  axios.post(api.createCustomer, submitData).then(res => {
     if(res.data.code==200){
       wx.showToast({
         title:  '新增成功',

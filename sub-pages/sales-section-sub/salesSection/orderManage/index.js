@@ -98,15 +98,7 @@ Page({
       visibility: false,
     });
   },
-  onFooterBtn(e) {
-    // let id = e.currentTarget.dataset.id;
-    // switch (id) {
-    //   case 2:
-        // wx.navigateTo({
-        //   url: "/sub-pages/sales-section-sub/salesSection/viewDetail/index",
-        // });
-    // }
-  },
+
   onCheck() {
     wx.navigateTo({
       url: "/sub-pages/sales-section-sub/salesSection/orderAdd/index?typeIf=2",

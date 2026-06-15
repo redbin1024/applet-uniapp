@@ -83,6 +83,17 @@
         </picker>
       </view>
     </view>
+    <view class="form-row">
+      <view class="form-label">是否付费客资</view>
+      <view class="form-input">
+        <picker bindchange="bindPickerPaidChange" value="{{isPaidIndex}}" range="{{isPaidLeadList}}">
+          <view class="picker">
+            <text class="{{isPaidLeadList[isPaidIndex] ? '' : 'picker-placeholder'}}">{{isPaidLeadList[isPaidIndex] || '请选择'}}</text>
+            <image class="right-icon" src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
+          </view>
+        </picker>
+      </view>
+    </view>
   </view>
 
   <!-- 到店信息 -->
@@ -148,6 +159,17 @@
       <view class="form-label">地址</view>
       <view class="form-input">
         <input type="text" value="{{from.address}}" placeholder="请输入地址" bindinput="bindInput" data-name="from.address" />
+      </view>
+    </view>
+    <view class="form-row">
+      <view class="form-label">录入时间<text style="color: red; margin-left: 10rpx;">(可修改)</text></view>
+      <view class="form-input">
+        <picker mode="date" bindchange="bindPickerEntryTimeChange" value="{{from.entryTime}}">
+          <view class="picker">
+            <text class="{{from.entryTime ? '' : 'picker-placeholder'}}">{{from.entryTime || '请选择'}}</text>
+            <image class="right-icon" src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
+          </view>
+        </picker>
       </view>
     </view>
   </view>

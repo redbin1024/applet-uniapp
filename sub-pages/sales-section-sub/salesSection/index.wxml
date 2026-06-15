@@ -161,9 +161,9 @@
       </view>
     </view>
 
-    <!-- ④ 快捷操作 — 按 isSalesRole 显示不同入口 -->
-    <!-- 非SALES：客户公海 / 订单查看 / 客户存档 -->
-    <view class="quick-actions" wx:if="{{ !isSalesRole }}">
+    <!-- ① 快捷操作 — 按 isSalesRole 显示不同入口 -->
+    <!-- 非SALES：客户公海 / 订单查看 / 客户存档 / 客户轨迹 -->
+    <view class="quick-actions actions-count-4" wx:if="{{ !isSalesRole }}">
       <view class="action-btn" bindtap="highSeas">
         <view class="action-icon-wrapper grad-blue-indigo">
           <view class="icon-svg icon-users text-white"></view>
@@ -182,10 +182,16 @@
         </view>
         <text class="action-title">客户存档</text>
       </view>
+      <view class="action-btn" bindtap="trajectoryList">
+        <view class="action-icon-wrapper grad-amber-orange">
+          <view class="icon-svg icon-activity text-white"></view>
+        </view>
+        <text class="action-title">客户轨迹</text>
+      </view>
     </view>
 
-    <!-- SALES：客资录入 / 订单管理 -->
-    <view class="quick-actions" wx:if="{{ isSalesRole }}">
+    <!-- SALES：客资录入 / 订单管理 / 客户轨迹 -->
+    <view class="quick-actions actions-count-3" wx:if="{{ isSalesRole }}">
       <view class="action-btn" bindtap="highSeas">
         <view class="action-icon-wrapper grad-blue-indigo">
           <view class="icon-svg icon-user-plus text-white"></view>
@@ -197,6 +203,12 @@
           <view class="icon-svg icon-clipboard text-white"></view>
         </view>
         <text class="action-title">订单管理</text>
+      </view>
+      <view class="action-btn" bindtap="trajectoryList">
+        <view class="action-icon-wrapper grad-amber-orange">
+          <view class="icon-svg icon-activity text-white"></view>
+        </view>
+        <text class="action-title">客户轨迹</text>
       </view>
     </view>
 

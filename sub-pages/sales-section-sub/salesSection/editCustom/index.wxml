@@ -71,6 +71,17 @@
           </picker>
         </view>
       </view>
+      <view class="form_group">
+        <view class="form_label">是否付费客资</view>
+        <view class="form_input">
+          <picker bindchange="bindPickerPaidChange" value="{{isPaidIndex}}" range="{{isPaidLeadList}}">
+            <view class="picker">
+              <text class="{{isPaidLeadList[isPaidIndex] ? '' : 'picker-placeholder'}}">{{isPaidLeadList[isPaidIndex] || '请选择'}}</text>
+              <image class="right-icon" src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
+            </view>
+          </picker>
+        </view>
+      </view>
     </view>
 
     <!-- 到店信息 -->
@@ -138,8 +149,15 @@
     <view class="section-card">
       <view class="section-title">其他信息</view>
       <view class="form_group">
-        <view class="form_label-muted">创建时间</view>
-        <view class="form-readonly">{{deatil.createTime || '--'}}</view>
+        <view class="form_label">录入时间<text style="color: red; margin-left: 10rpx;">(可修改)</text></view>
+        <view class="form_input">
+          <picker mode="date" bindchange="bindPickerEntryTimeChange" value="{{entryTime}}">
+            <view class="picker">
+              <text class="{{entryTime ? '' : 'picker-placeholder'}}">{{entryTime || '请选择'}}</text>
+              <image class="right-icon" src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
+            </view>
+          </picker>
+        </view>
       </view>
       <view class="form_group" style="flex-direction: column; align-items: flex-start;">
         <view class="form_label">备注</view>

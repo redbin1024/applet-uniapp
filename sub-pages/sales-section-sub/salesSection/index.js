@@ -132,7 +132,7 @@ Page({
     } catch (err) {}
 
     const roleCode = wx.getStorageSync('roleCode');
-    const isSalesRole = roleCode === 'SALES' || roleCode === 'SALES_MANAGER';
+    const isSalesRole = roleCode === 'SALES';
 
     // 导出面板默认本月时间范围
     const monthRange = getMonthRange();
@@ -480,6 +480,10 @@ Page({
 
   archived() {
     wx.navigateTo({ url: '/sub-pages/guest-capital-sub/customerArchive/index' });
+  },
+  
+  trajectoryList() {
+    wx.navigateTo({ url: '/sub-pages/sales-section-sub/salesSection/trajectoryList/index' });
   },
 
   // ========== SALES 专用方法 ==========

@@ -1,6 +1,8 @@
 node_modules
 .DS_Store
-new_project
+new_project*/
 .agent
 .trae/
 tests/
+design*/
+uploads/*

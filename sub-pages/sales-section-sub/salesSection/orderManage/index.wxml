@@ -57,7 +57,7 @@
   <!-- Order List -->
   <view class="order-list">
     <block wx:for="{{ list }}" wx:key="index">
-      <view class="order-card" bindtap="onFooterBtn" data-id="{{ index }}">
+      <view class="order-card">
         <!-- Card Header -->
         <view
           class="card-header {{
@@ -122,7 +122,7 @@
             <view class="amount-card-box bg-discount full-width-card">
               <view class="amount-card-header">
                 <view class="amount-card-icon bg-discount-icon">
-                  <view class="icon-svg icon-credit-card max-icon"></view>
+                  <view class="icon-svg icon-wallet max-icon"></view>
                 </view>
                 <text class="amount-card-title">优惠后金额</text>
               </view>
@@ -137,7 +137,7 @@
               <view class="amount-card-box bg-collect">
                 <view class="amount-card-header">
                   <view class="amount-card-icon bg-collect-icon">
-                    <view class="icon-svg icon-credit-card max-icon"></view>
+                    <view class="icon-svg icon-coins max-icon"></view>
                   </view>
                   <text class="amount-card-title">实收金额</text>
                 </view>
@@ -150,7 +150,7 @@
               <view class="amount-card-box bg-unpaid">
                 <view class="amount-card-header">
                   <view class="amount-card-icon bg-unpaid-icon">
-                    <view class="icon-svg icon-credit-card max-icon"></view>
+                    <view class="icon-svg icon-receipt max-icon"></view>
                   </view>
                   <text class="amount-card-title">未收金额</text>
                 </view>
@@ -165,9 +165,7 @@
           <view class="info-grid">
             <view class="info-item">
               <view class="info-icon-wrapper bg-purple-100">
-                <view
-                  class="icon-svg icon-user max-icon text-purple-600"
-                ></view>
+                <view class="icon-svg icon-user max-icon text-purple-600"></view>
               </view>
               <view class="info-content">
                 <text class="info-title">签约人</text>
@@ -184,10 +182,26 @@
               </view>
             </view>
             <view class="info-item">
+              <view class="info-icon-wrapper bg-amber-100">
+                <view class="icon-svg icon-calendar max-icon text-amber-600"></view>
+              </view>
+              <view class="info-content">
+                <text class="info-title">预产期</text>
+                <text class="info-val">{{ item.dueDate || '-' }}</text>
+              </view>
+            </view>
+            <view class="info-item">
+              <view class="info-icon-wrapper bg-teal-100">
+                <view class="icon-svg icon-clock max-icon text-teal-600"></view>
+              </view>
+              <view class="info-content">
+                <text class="info-title">录入时间</text>
+                <text class="info-val">{{ item.entryTime || item.createTime || '-' }}</text>
+              </view>
+            </view>
+            <view class="info-item">
               <view class="info-icon-wrapper bg-emerald-100">
-                <view
-                  class="icon-svg icon-calendar max-icon text-emerald-600"
-                ></view>
+                <view class="icon-svg icon-calendar max-icon text-emerald-600"></view>
               </view>
               <view class="info-content">
                 <text class="info-title">签约时间</text>

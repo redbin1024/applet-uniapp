@@ -462,5 +462,7 @@ module.exports = {
   nannyOrderStartService: baseUrl + "mp/nanny_order/start_service", // 开始服务
   nannyOrderComplete: baseUrl + "mp/nanny_order/complete", // 完成订单
   nannyOrderServiceLogs: baseUrl + "mp/nanny_order/service_logs", // 查询日志列表
+  trajectoryPage: baseUrl + "mp/customer_track/trajectory_page", // 分页查询客户轨迹列表
+  trajectoryDetail: baseUrl + "mp/customer_track/trajectory_detail", // 查询客户轨迹详情
 };
 

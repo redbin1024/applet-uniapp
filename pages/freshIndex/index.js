@@ -11,8 +11,8 @@ const MAIN_PAGE_ROLES = ['SALES', 'BOSS', 'SALES_MANAGER', 'ADMIN', 'POSTPARTUM'
  * 1 = 管理员/老板  2 = 销售  3 = 其他
  */
 function resolveCodeType(roleCode) {
-  if (['ADMIN', 'APP_SUPER_ADMIN', 'BOSS'].includes(roleCode)) return 1;
-  if (['SALES', 'SALES_MANAGER'].includes(roleCode)) return 2;
+  if (['ADMIN', 'APP_SUPER_ADMIN', 'BOSS', 'SALES_MANAGER'].includes(roleCode)) return 1;
+  if (['SALES'].includes(roleCode)) return 2;
   return 3;
 }
 

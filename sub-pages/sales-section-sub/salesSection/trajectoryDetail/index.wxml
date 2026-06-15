@@ -1,0 +1,268 @@
+<navigation background="{{bgColor}}" color="{{wzColor}}" title="客户轨迹分析" isSowArrow="{{true}}"></navigation>
+
+<view class="container">
+  <!-- Tab 导航栏 -->
+  <view class="tab-header">
+    <view 
+      class="tab-item {{activeTab === 'overview' ? 'active' : ''}}" 
+      bindtap="onTabChange" 
+      data-tab="overview"
+    >
+      <text class="tab-text">行为总览</text>
+      <view class="active-line" wx:if="{{activeTab === 'overview'}}"></view>
+    </view>
+    <view 
+      class="tab-item {{activeTab === 'social' ? 'active' : ''}}" 
+      bindtap="onTabChange" 
+      data-tab="social"
+    >
+      <text class="tab-text">动态与笔记</text>
+      <view class="active-line" wx:if="{{activeTab === 'social'}}"></view>
+    </view>
+    <view 
+      class="tab-item {{activeTab === 'timeline' ? 'active' : ''}}" 
+      bindtap="onTabChange" 
+      data-tab="timeline"
+    >
+      <text class="tab-text">访问轨迹</text>
+      <view class="active-line" wx:if="{{activeTab === 'timeline'}}"></view>
+    </view>
+  </view>
+
+  <!-- 内容滑动/滚动区 -->
+  <scroll-view class="content-scroll" scroll-y>
+    
+    <!-- ========================================== -->
+    <!-- Tab 1: 行为总览 -->
+    <!-- ========================================== -->
+    <view class="tab-content overview-tab" wx:if="{{activeTab === 'overview'}}">
+      
+      <!-- 累计访问大字卡片 -->
+      <view class="metrics-row">
+        <view class="metric-card bg-grad-blue">
+          <text class="metric-label">累计访问</text>
+          <view class="metric-value-wrap">
+            <text class="metric-value">{{ljfw.number || 0}}</text>
+            <text class="metric-unit">次</text>
+          </view>
+        </view>
+        <view class="metric-card bg-grad-purple">
+          <text class="metric-label">访问总时长</text>
+          <view class="metric-value-wrap">
+            <text class="metric-time">{{ljfw.durationStrMinute || '0秒'}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 最后访问卡片 -->
+      <view class="card last-visit-card">
+        <view class="card-title-row">
+          <view class="title-decor"></view>
+          <text class="card-title">最近一次访问</text>
+        </view>
+        <view class="last-visit-body" wx:if="{{zhfw.title && zhfw.title !== '暂无'}}">
+          <view class="last-visit-page">
+            <view class="icon-svg icon-file-text"></view>
+            <text class="page-name">{{zhfw.title}}</text>
+          </view>
+          <view class="last-visit-time">
+            <view class="icon-svg icon-clock-small"></view>
+            <text class="time-text">{{zhfw.lastTime}}</text>
+          </view>
+        </view>
+        <view class="empty-hint" wx:else>暂无最近访问记录</view>
+      </view>
+
+      <!-- 排行榜 (Top 3) 行 -->
+      <view class="rank-row">
+        <!-- 访问最多 Top 3 -->
+        <view class="rank-card">
+          <view class="card-title-row">
+            <view class="title-decor"></view>
+            <text class="card-title">最常访问页面 (Top 3)</text>
+          </view>
+          <view class="rank-list" wx:if="{{fwzd && fwzd.length > 0}}">
+            <view class="rank-item" wx:for="{{fwzd}}" wx:key="index" wx:if="{{index < 3}}">
+              <view class="rank-medal medal-{{index + 1}}">{{index + 1}}</view>
+              <view class="rank-info">
+                <text class="page-title">{{item.title}}</text>
+                <text class="page-val">{{item.number}} 次</text>
+              </view>
+            </view>
+          </view>
+          <view class="empty-hint" wx:else>暂无排名数据</view>
+        </view>
+
+        <!-- 停留最长 Top 3 -->
+        <view class="rank-card">
+          <view class="card-title-row">
+            <view class="title-decor"></view>
+            <text class="card-title">停留时间最长 (Top 3)</text>
+          </view>
+          <view class="rank-list" wx:if="{{fwsj && fwsj.length > 0}}">
+            <view class="rank-item" wx:for="{{fwsj}}" wx:key="index" wx:if="{{index < 3}}">
+              <view class="rank-medal medal-{{index + 1}}">{{index + 1}}</view>
+              <view class="rank-info">
+                <text class="page-title">{{item.title}}</text>
+                <text class="page-val">{{item.durationStrMinute}}</text>
+              </view>
+            </view>
+          </view>
+          <view class="empty-hint" wx:else>暂无排名数据</view>
+        </view>
+      </view>
+
+      <!-- 模块访问频率-次数对比 -->
+      <view class="card comparison-card">
+        <view class="card-title-row">
+          <view class="title-decor"></view>
+          <text class="card-title">各模块访问次数对比</text>
+        </view>
+        <view class="comparison-list" wx:if="{{fwplcs && fwplcs.length > 0}}">
+          <view class="comparison-item" wx:for="{{fwplcs}}" wx:key="index">
+            <view class="module-info-row">
+              <text class="module-name">{{item.title}}</text>
+              <text class="module-val">{{item.number}}次</text>
+            </view>
+            <view class="progress-track">
+              <view class="progress-bar bar-orange" style="width: {{item.percent}}%"></view>
+            </view>
+          </view>
+        </view>
+        <view class="empty-hint" wx:else>暂无统计数据</view>
+      </view>
+
+      <!-- 模块访问频率-时长对比 -->
+      <view class="card comparison-card">
+        <view class="card-title-row">
+          <view class="title-decor"></view>
+          <text class="card-title">各模块访问停留时长对比</text>
+        </view>
+        <view class="comparison-list" wx:if="{{fwplsj && fwplsj.length > 0}}">
+          <view class="comparison-item" wx:for="{{fwplsj}}" wx:key="index">
+            <view class="module-info-row">
+              <text class="module-name">{{item.title}}</text>
+              <text class="module-val">{{item.durationStrMinute}}</text>
+            </view>
+            <view class="progress-track">
+              <view class="progress-bar bar-purple" style="width: {{item.percent}}%"></view>
+            </view>
+          </view>
+        </view>
+        <view class="empty-hint" wx:else>暂无统计数据</view>
+      </view>
+
+    </view>
+
+    <!-- ========================================== -->
+    <!-- Tab 2: 动态与笔记 -->
+    <!-- ========================================== -->
+    <view class="tab-content social-tab" wx:if="{{activeTab === 'social'}}">
+      
+      <!-- 社区动态统计卡片 -->
+      <view class="card social-section-card">
+        <view class="card-title-row">
+          <view class="title-decor decor-emerald"></view>
+          <text class="card-title">社区动态访问分析</text>
+        </view>
+        
+        <view class="social-grid">
+          <view class="social-stat-box">
+            <text class="social-stat-label">社区访问次数</text>
+            <text class="social-stat-val text-emerald">{{(fwcsDynamics && fwcsDynamics[0] && fwcsDynamics[0].number) || 0}}次</text>
+          </view>
+          <view class="social-stat-box">
+            <text class="social-stat-label">停留总时长</text>
+            <text class="social-stat-val text-emerald">{{(fwsjDynamics && fwsjDynamics[0] && fwsjDynamics[0].durationStrMinute) || '0秒'}}</text>
+          </view>
+        </view>
+
+        <!-- 社区最后访问 -->
+        <view class="social-last-visit" wx:if="{{zhfwDynamics}}">
+          <text class="social-sub-title">最近访问社区模块</text>
+          <view class="social-last-visit-box">
+            <view class="icon-svg icon-compass"></view>
+            <text class="module-title">{{zhfwDynamics.title == 'community' ? '宝妈社区' : zhfwDynamics.title}}</text>
+            <text class="last-time">{{zhfwDynamics.lastTime}}</text>
+          </view>
+        </view>
+
+        <!-- 社区最后访问的动态详情 -->
+        <view class="social-dynamic-detail" wx:if="{{zhfwdtDynamics}}">
+          <text class="social-sub-title">最近访问动态摘要</text>
+          <view class="dynamic-paper">
+            <view class="paper-header">
+              <view class="icon-svg icon-book-open"></view>
+              <text class="paper-time">{{zhfwdtDynamics.lastTime}} (停留{{zhfwdtDynamics.durationStrMinute}})</text>
+            </view>
+            <text class="paper-desc">“{{zhfwdtDynamics.description || '暂无文字摘要'}}”</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 服务笔记统计卡片 -->
+      <view class="card notes-section-card">
+        <view class="card-title-row">
+          <view class="title-decor decor-rose"></view>
+          <text class="card-title">服务笔记访问分析</text>
+        </view>
+
+        <view class="notes-grid" wx:if="{{bjNumber && bjNumber.length > 0}}">
+          <view class="note-platform-card" wx:for="{{bjNumber}}" wx:key="index">
+            <view class="platform-header">
+              <view class="platform-logo red-badge">{{item.title}}</view>
+              <text class="platform-count">{{item.number}} 次访问</text>
+            </view>
+            <!-- 对应时间 -->
+            <view class="platform-time-row" wx:for="{{bjTime}}" wx:for-item="timeItem" wx:key="timeIndex" wx:if="{{timeItem.title === item.title}}">
+              <text class="time-label">总停留:</text>
+              <text class="time-val">{{timeItem.durationStrMinute}}</text>
+            </view>
+            <view class="platform-time-row" wx:for="{{bjTime}}" wx:for-item="timeItem" wx:key="timeIndex" wx:if="{{timeItem.title === item.title}}">
+              <text class="time-label">最近访问:</text>
+              <text class="time-val">{{timeItem.lastTime}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="empty-hint" wx:else>暂无服务笔记访问数据</view>
+      </view>
+
+    </view>
+
+    <!-- ========================================== -->
+    <!-- Tab 3: 访问轨迹 -->
+    <!-- ========================================== -->
+    <view class="tab-content timeline-tab" wx:if="{{activeTab === 'timeline'}}">
+      
+      <view class="timeline-container" wx:if="{{fwxq && fwxq.length > 0}}">
+        <view class="timeline-item" wx:for="{{fwxq}}" wx:key="index">
+          <!-- 左侧轴线及节点 -->
+          <view class="timeline-left">
+            <view class="timeline-node"></view>
+            <view class="timeline-line" wx:if="{{index !== fwxq.length - 1}}"></view>
+          </view>
+          <!-- 右侧卡片 -->
+          <view class="timeline-right">
+            <view class="timeline-card">
+              <view class="timeline-card-header">
+                <text class="page-title">{{item.title}}</text>
+                <view class="duration-badge">{{item.durationStrMinute}}</view>
+              </view>
+              <view class="timeline-card-footer">
+                <view class="icon-svg icon-clock-gray"></view>
+                <text class="time-text">{{item.lastTime}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+      
+      <view class="empty-state" wx:else>
+        <image src="http://cdn.xiaodingdang1.com/2024/11/29/51a2818c5f7f43f3b10068cda58d9e90.png" class="empty-img" />
+        <text class="empty-text">暂无详细访问轨迹</text>
+      </view>
+
+    </view>
+
+  </scroll-view>
+</view>

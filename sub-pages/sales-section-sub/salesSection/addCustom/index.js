@@ -78,7 +78,12 @@ Page({
     capsuleHeight: "", //胶囊高度
     navbarHeight: "", //导航栏高度
     addTag:false,
-    notes:''
+    notes:'',
+    entryTime: '',
+    isPaidLeadList: ["是", "否"],
+    isPaidIndex: 1,
+    salesList: [],
+    salesIndex: ""
   },
 
   /**
@@ -86,7 +91,17 @@ Page({
    */
   onLoad(options) {
     this.getTags();
-    this.getList()
+    this.getList();
+    this.getSalesList();
+
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+    const day = String(today.getDate()).padStart(2, '0');
+    const formattedDate = `${year}-${month}-${day}`;
+    this.setData({
+      entryTime: formattedDate
+    });
   },
 
   /**
@@ -227,6 +242,13 @@ Page({
       return
     }
 
+    const now = new Date();
+    const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+    const entryTimeFull = this.data.entryTime ? `${this.data.entryTime} ${timeStr}` : undefined;
+
+    const selectedSale = this.data.salesList[this.data.salesIndex];
+    const followerId = (selectedSale && selectedSale.userId) ? selectedSale.userId : undefined;
+
     let param = {
       name: dataForm.name,
       birthday: dataForm.birthday,
@@ -237,6 +259,9 @@ Page({
       idCard: dataForm.idCard,
       wechat: dataForm.wechat,
       notes:dataForm.notes,
+      entryTime: entryTimeFull,
+      isPaidLead: this.data.isPaidIndex == 0 ? true : false,
+      followerId: followerId,
       customerOperateBO: {
         followUpLog: dataForm.followUpLog,
         customerTagId: this.data.activeLabel,
@@ -281,6 +306,23 @@ Page({
   }, 500),
 
   formReset() {
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+    const day = String(today.getDate()).padStart(2, '0');
+    const formattedDate = `${year}-${month}-${day}`;
+
+    let defaultSalesIndex = 0;
+    const roleCode = wx.getStorageSync('roleCode');
+    const isSalesRole = roleCode === 'SALES' || roleCode === 'SALES_MANAGER';
+    if (isSalesRole && this.data.salesList && this.data.salesList.length > 0) {
+      const currentUserId = wx.getStorageSync('userId');
+      const myIndex = this.data.salesList.findIndex(item => item.userId === currentUserId);
+      if (myIndex !== -1) {
+        defaultSalesIndex = myIndex;
+      }
+    }
+
     this.setData({
       date: "",
       momdate: "",
@@ -295,7 +337,22 @@ Page({
       age: "",
       idCard:"",
       wechat: "",
-      notes:''
+      notes:'',
+      entryTime: formattedDate,
+      isPaidIndex: 1,
+      salesIndex: defaultSalesIndex
+    });
+  },
+  bindPickerPaidChange: function (e) {
+    console.log("picker发送选择改变，携带值为", e.detail.value);
+    this.setData({
+      isPaidIndex: e.detail.value,
+    });
+  },
+  bindPickerEntryTimeChange: function (e) {
+    console.log("picker发送选择改变，携带值为", e.detail.value);
+    this.setData({
+      entryTime: e.detail.value,
     });
   },
   bindPickerDateChange: function (e) {
@@ -452,5 +509,41 @@ Page({
             })
           }
     })
+  },
+  bindPickerSalesChange(e) {
+    console.log("picker发送选择改变，携带值为", e.detail.value);
+    this.setData({
+      salesIndex: e.detail.value,
+    });
+  },
+  getSalesList() {
+    axios.get(api.salesOptions).then(res => {
+      if (res.data.code == 200) {
+        const list = res.data.data || [];
+        const salesList = [{ name: '暂无', userId: '' }, ...list];
+        let salesIndex = 0;
+        const roleCode = wx.getStorageSync('roleCode');
+        const isSalesRole = roleCode === 'SALES' || roleCode === 'SALES_MANAGER';
+        if (isSalesRole) {
+          const currentUserId = wx.getStorageSync('userId');
+          const myIndex = salesList.findIndex(item => item.userId === currentUserId);
+          if (myIndex !== -1) {
+            salesIndex = myIndex;
+          }
+        }
+        this.setData({
+          salesList: salesList,
+          salesIndex: salesIndex
+        });
+      } else {
+        wx.showToast({
+          title: res.data.msg || '获取销售列表失败',
+          icon: 'none',
+          duration: 2000
+        });
+      }
+    }).catch(err => {
+      console.error(err);
+    });
   }
 });

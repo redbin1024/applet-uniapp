@@ -44,6 +44,9 @@ Page({
     custom: ["是", "否", "待定"],
     isArrivedList: ["是", "否"],
     date: "",
+    entryTime: "",
+    isPaidLeadList: ["是", "否"],
+    isPaidIndex: 1,
   },
 
   /**
@@ -154,8 +157,28 @@ Page({
       "deatil.birthday": e.detail.value,
     });
   },
+  bindPickerEntryTimeChange: function (e) {
+    this.setData({
+      entryTime: e.detail.value,
+    });
+  },
+  bindPickerPaidChange: function (e) {
+    this.setData({
+      isPaidIndex: e.detail.value,
+    });
+  },
   formSubmit(e) {
     console.log("form发生了submit事件，携带数据为：", e.detail.value);
+    const timeVal = this.data.deatil.entryTime || this.data.deatil.createTime;
+    let originTimeStr = "00:00:00";
+    if (timeVal && timeVal.length >= 19) {
+      originTimeStr = timeVal.substring(11, 19);
+    } else {
+      const now = new Date();
+      originTimeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+    }
+    const entryTimeFull = this.data.entryTime ? `${this.data.entryTime} ${originTimeStr}` : undefined;
+
     const param = {
       ...e.detail.value,
       isToStore: e.detail.value.isToStore == "是" ? true : false,
@@ -169,7 +192,9 @@ Page({
       customerId: this.data.customerId,
       source:this.data.source?this.data.source:this.data.deatil.source ,
       arrivedAtStoreNumber:this.data.arrivedAtStoreNumber,
-      intentLeve:this.data.intentLeve
+      intentLeve:this.data.intentLeve,
+      entryTime: entryTimeFull,
+      isPaidLead: this.data.isPaidIndex == 0 ? true : false
     };
     console.log(param);
     // return
@@ -198,8 +223,16 @@ Page({
     let left=this
     axios.get(api.customerDetail, data).then((res) => {
       if (res.data.code == 200) {
+        const timeVal = res.data.data.entryTime || res.data.data.createTime;
+        let entryTimeDate = "";
+        if (timeVal) {
+          entryTimeDate = timeVal.substring(0, 10);
+        }
+        const isPaid = res.data.data.isPaidLead;
         this.setData({
           deatil: res.data.data,
+          entryTime: entryTimeDate,
+          isPaidIndex: isPaid === true ? 0 : 1,
           followList: res.data.data.followUpLogs,
           customIndex:
             res.data.data.isValid == null
