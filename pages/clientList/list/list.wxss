@@ -3,7 +3,7 @@
 =============================== */
 .page-container {
   min-height: 100vh;
-  background: #eff6ff;
+  background: var(--color-background);
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
@@ -132,19 +132,21 @@
 =============================== */
 .customer-item {
   position: relative;
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(8px);
-  border-radius: 28rpx;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1rpx solid var(--glass-border);
+  border-radius: var(--radius-lg);
   padding: 32rpx;
-  border: 1rpx solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
-  transition: all 0.2s;
+  box-shadow: var(--shadow-md);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   overflow: hidden;
 }
 
 .customer-item:active {
-  background: rgba(249, 250, 251, 0.9);
-  transform: scale(0.99);
+  transform: translateY(2rpx);
+  box-shadow: var(--shadow-sm);
+  background: rgba(255, 255, 255, 0.85);
 }
 
 /* Checkbox */
@@ -325,17 +327,36 @@
   display: flex;
   justify-content: flex-end;
   gap: 16rpx;
+  flex-wrap: wrap;
 }
 
 .action-btn-secondary,
-.action-btn-primary {
+.action-btn-primary,
+.action-btn-danger,
+.action-btn-trajectory {
   display: flex;
   align-items: center;
   gap: 10rpx;
-  padding: 14rpx 32rpx;
+  padding: 14rpx 28rpx;
   border-radius: 16rpx;
-  font-size: 28rpx;
+  font-size: 26rpx;
   font-weight: 500;
+  transition: all 150ms ease;
+}
+
+.action-btn-trajectory {
+  background: rgba(8, 145, 178, 0.08);
+  color: var(--color-primary);
+  border: 1rpx solid rgba(8, 145, 178, 0.2);
+}
+
+.action-btn-trajectory:active {
+  background: rgba(8, 145, 178, 0.15);
+  transform: translateY(2rpx);
+}
+
+.action-btn-trajectory .action-icon {
+  background-color: var(--color-primary);
 }
 
 .action-btn-secondary {
@@ -344,10 +365,21 @@
   border: 1rpx solid #bae6fd;
 }
 
+.action-btn-secondary:active {
+  background: #e0f2fe;
+  transform: translateY(2rpx);
+}
+
 .action-btn-primary {
   background: linear-gradient(135deg, #3b82f6, #6366f1);
   color: #ffffff;
-  box-shadow: 0 4rpx 12rpx rgba(59, 130, 246, 0.3);
+  box-shadow: 0 4rpx 12rpx rgba(59, 130, 246, 0.25);
+}
+
+.action-btn-primary:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 2rpx 6rpx rgba(59, 130, 246, 0.15);
+  opacity: 0.95;
 }
 
 .action-icon {
@@ -593,22 +625,20 @@
 
 /* 删除按钮样式 */
 .action-btn-danger {
-  display: flex;
-  align-items: center;
-  gap: 10rpx;
-  padding: 14rpx 32rpx;
-  border-radius: 16rpx;
-  font-size: 28rpx;
-  font-weight: 500;
   background: #fef2f2;
   color: #ef4444;
   border: 1rpx solid #fee2e2;
 }
 .action-btn-danger:active {
   background: #fee2e2;
+  transform: translateY(2rpx);
 }
 .action-btn-danger .action-icon {
   background-color: #ef4444;
   width: 28rpx;
   height: 28rpx;
+}
+
+.icon-activity {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='22 12 18 12 15 21 9 3 6 12 2 12'/%3E%3C/svg%3E");
 }

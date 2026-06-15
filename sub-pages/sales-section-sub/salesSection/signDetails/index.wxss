@@ -1,49 +1,141 @@
 .main {
-  background: linear-gradient(to top, #f3f3f3, #3f8ef5);
+  min-height: 100vh;
+  background: var(--color-background);
   padding: 40rpx 24rpx 0 24rpx;
+  box-sizing: border-box;
 }
+
 .basicInformation {
-  background: #fff;
-  border-radius: 18rpx;
-  padding: 24rpx 28rpx;
-  margin-bottom: 20rpx;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1rpx solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 30rpx 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: var(--shadow-md);
 }
+
 .title {
-  color: #333333;
+  color: var(--color-text);
   font-size: 32rpx;
   font-weight: bold;
-  margin-bottom: 26rpx;
+  margin-bottom: 24rpx;
 }
+
 .fgx {
-  background: #ebebeb;
-  height: 1rpx;
+  background: rgba(22, 78, 99, 0.06);
+  height: 2rpx;
 }
+
 .list {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   font-size: 28rpx;
-  font-weight: bold;
-  margin: 26rpx 0;
+  margin: 24rpx 0;
 }
+
 .list_1 {
-  color: #828282;
+  color: var(--color-gray-600);
+  font-weight: 500;
 }
+
 .list_2 {
-  color: #333333;
+  color: var(--color-text);
+  font-weight: 600;
 }
+
+/* 备注文本域 */
+.notes-textarea {
+  padding: 24rpx;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1rpx solid rgba(8, 145, 178, 0.15);
+  border-radius: var(--radius-md);
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 26rpx;
+  color: var(--color-text);
+}
+
+/* 物料消耗表格 */
+.material-table {
+  padding: 20rpx 0 0;
+}
+
+.material-header {
+  display: flex;
+  font-size: 24rpx;
+  color: var(--color-gray-400);
+  padding-bottom: 12rpx;
+  border-bottom: 2rpx solid rgba(22, 78, 99, 0.06);
+  margin-bottom: 12rpx;
+}
+
+.material-row {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  font-size: 26rpx;
+  border-bottom: 1rpx dashed rgba(22, 78, 99, 0.04);
+}
+
+.col-name, 
+.material-name {
+  flex: 2;
+}
+
+.col-qty, 
+.material-qty {
+  flex: 1;
+  text-align: center;
+}
+
+.col-amount, 
+.material-amount {
+  flex: 1;
+  text-align: right;
+}
+
+.material-name {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.material-qty {
+  color: var(--color-gray-600);
+}
+
+.material-amount {
+  color: var(--color-error);
+  font-weight: bold;
+}
+
+/* 取消订单按钮 */
 .btn {
   position: fixed;
-  bottom: 30rpx;
-  width: 90%;
-  height: 80rpx;
+  bottom: 48rpx;
+  left: 32rpx;
+  right: 32rpx;
+  height: 88rpx;
   text-align: center;
-  line-height: 80rpx;
-  border-radius: 80rpx;
-  background: #3f6fff;
+  line-height: 88rpx;
+  border-radius: var(--radius-round);
+  background: linear-gradient(135deg, var(--color-error), #f87171);
   color: #fff;
   font-size: 28rpx;
-  margin-left: 5%;
+  font-weight: bold;
+  box-shadow: 0 8rpx 20rpx rgba(239, 68, 68, 0.25);
+  transition: all 150ms ease;
+  z-index: 10;
 }
+
+.btn:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 4rpx 10rpx rgba(239, 68, 68, 0.15);
+  opacity: 0.95;
+}
+
 .blank {
   height: 180rpx;
 }

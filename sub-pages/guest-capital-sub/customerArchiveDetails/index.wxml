@@ -1,25 +1,24 @@
 <view class="main">
 <view class="details">
- <view class="details1">
-	 <view>{{archiveGetDetail.name?archiveGetDetail.name:'--'}}</view>
-	 <view class="phone">{{archiveGetDetail.tel?archiveGetDetail.tel:'--'}}</view>
- </view>
- <view class="fgx"></view>
- <view class="details2">
-	 <view>
-		 <text class="details2_1">线索来源：</text>
-		 <text class="details2_2">{{archiveGetDetail.source?archiveGetDetail.source:'--'}}</text>
-		 </view>
-		 <view>
-			<text class="details2_1">创建人：</text>
-			<text class="details2_3">{{archiveGetDetail.createByName?archiveGetDetail.createByName:'--'}}</text>
-		 </view>
-	 
- </view>
- <view class="details3">
-	<text class="details2_1">创建日期：</text>
-	<text class="details2_3">{{archiveGetDetail.archiveTime?archiveGetDetail.archiveTime:'--'}}</text>
- </view>
+   <view class="details1">
+	 <view class="listName">{{archiveGetDetail.name?archiveGetDetail.name:'--'}}</view>
+	 <view class="listPhone">{{archiveGetDetail.tel?archiveGetDetail.tel:'--'}}</view>
+   </view>
+   <view class="fgx"></view>
+   <view class="meta-grid">
+	 <view class="meta-item">
+		 <text class="meta-label">线索来源：</text>
+		 <text class="meta-value">{{archiveGetDetail.source?archiveGetDetail.source:'--'}}</text>
+	 </view>
+	 <view class="meta-item">
+		<text class="meta-label">创建人：</text>
+		<text class="meta-value">{{archiveGetDetail.createByName?archiveGetDetail.createByName:'--'}}</text>
+	 </view>
+	 <view class="meta-item meta-item-wide">
+		<text class="meta-label">创建日期：</text>
+		<text class="meta-value">{{archiveGetDetail.archiveTime?archiveGetDetail.archiveTime:'--'}}</text>
+	 </view>
+   </view>
 </view>
 <view class="details">
 <view class="iocnTitle">销售</view>

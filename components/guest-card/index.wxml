@@ -12,23 +12,13 @@
     </view>
   </view>
   <view class="list2" wx:if="{{item.intentLeveRecords.length>0}}">
-    <view class="list8_1" > 
-      <view class="list2_1">
-        <view class="list2_5">
-          操作日志:
-        </view>
-        <view class="list2_4">
-          {{item.intentLeveRecords[item.intentLeveRecords.length-1].note}}
-        </view>
-      </view>
-      <view class="list2_2">
-        <view class="list2_6">
-          操作时间:
-        </view>
-        <view class="list2_3">
-          {{item.intentLeveRecords[item.intentLeveRecords.length-1].createTime}}
-        </view>
-      </view>
+    <view class="log-row">
+      <text class="log-label">操作日志：</text>
+      <text class="log-value">{{item.intentLeveRecords[item.intentLeveRecords.length-1].note}}</text>
+    </view>
+    <view class="log-row">
+      <text class="log-label">操作时间：</text>
+      <text class="log-value">{{item.intentLeveRecords[item.intentLeveRecords.length-1].createTime}}</text>
     </view>
   </view>
   
@@ -70,6 +60,9 @@
     </view>
   </view>
   <view class="list5">
+    <view class="trajectory-btn" catchtap="onJumpTrajectory" wx:if="{{item.hasTrack}}">
+      轨迹
+    </view>
     <view class="list5_1" catchtap="{{isButtonAction ? 'handleTap' : ''}}">
       备注
     </view>

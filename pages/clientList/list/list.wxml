@@ -152,6 +152,15 @@
         <!-- 操作按钮区 -->
         <view class="item-actions">
           <view
+            class="action-btn-trajectory"
+            wx:if="{{ item.hasTrack }}"
+            catchtap="onJumpTrajectory"
+            data-id="{{ item.customerId }}"
+          >
+            <view class="icon-svg icon-activity action-icon"></view>
+            <text>轨迹</text>
+          </view>
+          <view
             class="action-btn-secondary"
             wx:if="{{ !item.followerId }}"
             catchtap="allocation"

@@ -70,9 +70,9 @@ Page({
 
   // 获取销售人员列表
   getSalesList() {
-    axios.get(api.userPage, { pageNum: 1, pageSize: 100 }).then(res => {
+    axios.get(api.salesOptions).then(res => {
       if (res.data.code == 200) {
-        const list = res.data.rows || [];
+        const list = res.data.data || [];
         this.setData({
           salesList: [{ name: '全部跟进人', userId: '' }, ...list]
         });

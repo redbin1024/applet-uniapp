@@ -498,5 +498,11 @@ Page({
       pageNum:1
     })
     this.getList()
+  },
+  onJumpTrajectory(e) {
+    let id = e.currentTarget.dataset.id;
+    wx.navigateTo({
+      url: `/sub-pages/sales-section-sub/salesSection/trajectoryDetail/index?customerId=${id}`
+    });
   }
 })

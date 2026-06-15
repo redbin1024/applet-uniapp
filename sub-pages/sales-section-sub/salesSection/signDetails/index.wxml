@@ -154,25 +154,24 @@
 		<view class="title">
 			签约备注
 		</view>
-		<textarea value="{{contractDetail.contractNotes}}" maxlength="1000" placeholder="这是一条签约备注" style="padding:24rpx 24rpx;background: #EEF1F6;border-radius: 20rpx;width: 94%;"/>
+		<textarea class="notes-textarea" value="{{contractDetail.contractNotes}}" maxlength="1000" placeholder="这是一条签约备注" />
 	</view>
 
-	<!-- 合同物料消耗卡片 -->
 	<view class="basicInformation" wx:if="{{ customerContractId && materialConsumeList.length > 0 }}">
 		<view class="title">
 			合同物料消耗
 		</view>
 		<view class="fgx"></view>
-		<view style="padding: 20rpx 0;">
-			<view style="display: flex; font-size: 24rpx; color: #94a3b8; padding-bottom: 12rpx; border-bottom: 1rpx solid #eef1f6; margin-bottom: 12rpx;">
-				<view style="flex: 2;">物料名称</view>
-				<view style="flex: 1; text-align: center;">消耗数量</view>
-				<view style="flex: 1; text-align: right;">消耗金额</view>
+		<view class="material-table">
+			<view class="material-header">
+				<view class="col-name">物料名称</view>
+				<view class="col-qty">消耗数量</view>
+				<view class="col-amount">消耗金额</view>
 			</view>
-			<view wx:for="{{materialConsumeList}}" wx:key="materialId" style="display: flex; align-items: center; padding: 16rpx 0; font-size: 26rpx; border-bottom: 1rpx dashed #f8fafc;">
-				<view style="flex: 2; color: #1e293b; font-weight: 500;">{{item.materialName}}</view>
-				<view style="flex: 1; text-align: center; color: #475569;">{{item.totalQuantity}} {{item.unit}}</view>
-				<view style="flex: 1; text-align: right; color: #ef4444; font-weight: 600;">¥{{item.totalAmount}}</view>
+			<view class="material-row" wx:for="{{materialConsumeList}}" wx:key="materialId">
+				<view class="material-name">{{item.materialName}}</view>
+				<view class="material-qty">{{item.totalQuantity}} {{item.unit}}</view>
+				<view class="material-amount">¥{{item.totalAmount}}</view>
 			</view>
 		</view>
 	</view>

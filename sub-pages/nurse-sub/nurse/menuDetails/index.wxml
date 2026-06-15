@@ -18,10 +18,14 @@
 	
 	<view class="calendar-container">
 		<!-- 月份切换区 -->
-		<view class="header">
-		  <button bindtap="prevMonth">◀</button>
-		  <text>{{currentYear}}年{{currentMonth}}月</text>
-		  <button bindtap="nextMonth">▶</button>
+		<view class="calendar-header-row">
+		  <view class="header-btn" bindtap="prevMonth">
+			  <view class="icon-svg icon-chevron-left"></view>
+		  </view>
+		  <text class="header-title">{{currentYear}}年{{currentMonth}}月</text>
+		  <view class="header-btn" bindtap="nextMonth">
+			  <view class="icon-svg icon-chevron-right"></view>
+		  </view>
 		</view>
 		<!-- 星期标题 -->
 		<view class="week-header">

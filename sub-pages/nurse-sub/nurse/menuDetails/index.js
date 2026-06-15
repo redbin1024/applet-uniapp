@@ -30,12 +30,27 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-	this.generateCalendarData();
+	let today = new Date();
+	let year = today.getFullYear();
+	let month = today.getMonth() + 1;
+	let dateStr = `${year}-${month.toString().padStart(2, '0')}-${today.getDate().toString().padStart(2, '0')}`;
+	if (options.date) {
+		let parts = options.date.split('-');
+		if (parts.length === 3) {
+			year = parseInt(parts[0]);
+			month = parseInt(parts[1]);
+			dateStr = options.date;
+		}
+	}
 	this.setData({
-		customerId:options.customerId
-	})
-	this.getStandardMenu(this.data.date)
-	// this.getRoomCustomer(this.data.date)
+		currentYear: year,
+		currentMonth: month,
+		date: dateStr,
+		'form.menuDate': dateStr,
+		customerId: options.customerId || ''
+	});
+	this.generateCalendarData();
+	this.getStandardMenu(this.data.date);
   },
 
   /**
@@ -197,7 +212,6 @@ searchInput(e) {
   },
    // 生成日历数据
   generateCalendarData() {
-	  let time='2025-07-26'
     const { currentYear, currentMonth } = this.data;
     const days = [];
     const firstDay = new Date(currentYear, currentMonth - 1, 1);
@@ -205,19 +219,20 @@ searchInput(e) {
     const startWeekDay = firstDay.getDay();
     const totalDays = lastDay.getDate();
 	const today = new Date();
-	const dateStr = `${today.getFullYear()}-${(today.getMonth()+1).toString().padStart(2,'0')}-${today.getDate().toString().padStart(2,'0')}`
-	 this.setData({
-		date:dateStr,
-		'form.menuDate':dateStr
-	 })
     // 添加上月残余日期
     const prevMonthDays = new Date(currentYear, currentMonth - 1, 0).getDate();
+    let prevYear = currentYear;
+    let prevMonth = currentMonth - 1;
+    if (prevMonth === 0) {
+      prevYear--;
+      prevMonth = 12;
+    }
     for (let i = startWeekDay - 1; i >= 0; i--) {
       days.push(this.createDayData(
         prevMonthDays - i,
         false,
-        currentYear,
-        currentMonth - 1
+        prevYear,
+        prevMonth
       ));
     }
 
@@ -236,12 +251,18 @@ searchInput(e) {
 
     // 添加下月开头日期
     const remaining = 42 - days.length;
+    let nextYear = currentYear;
+    let nextMonth = currentMonth + 1;
+    if (nextMonth === 13) {
+      nextYear++;
+      nextMonth = 1;
+    }
     for (let i = 1; i <= remaining; i++) {
       days.push(this.createDayData(
         i,
         false,
-        currentYear,
-        currentMonth + 1
+        nextYear,
+        nextMonth
       ));
     }
     this.setData({ daysArray: days });
@@ -249,11 +270,14 @@ searchInput(e) {
 
   // 创建单日数据对象
   createDayData(day, isCurrentMonth, year, month, isToday = false) {
+    const formatYear = year;
+    const formatMonth = month.toString().padStart(2, '0');
+    const formatDay = day.toString().padStart(2, '0');
     return {
       day,
       isCurrentMonth,
       isToday,
-      fullDate: `${year}-${month}-${day}`,
+      fullDate: `${formatYear}-${formatMonth}-${formatDay}`,
       hasEvent: Math.random() > 0.7 // 模拟事件标记
     };
   },

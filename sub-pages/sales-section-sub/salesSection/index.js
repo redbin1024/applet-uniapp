@@ -486,6 +486,13 @@ Page({
     wx.navigateTo({ url: '/sub-pages/sales-section-sub/salesSection/trajectoryList/index' });
   },
 
+  onJumpTrajectory(e) {
+    const id = e.currentTarget.dataset.id;
+    wx.navigateTo({
+      url: `/sub-pages/sales-section-sub/salesSection/trajectoryDetail/index?customerId=${id}`
+    });
+  },
+
   // ========== SALES 专用方法 ==========
   onItemTap(e) {
     const id = e.currentTarget.dataset.id || e.currentTarget.dataset.customerid;

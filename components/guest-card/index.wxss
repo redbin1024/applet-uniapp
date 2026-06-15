@@ -1,9 +1,19 @@
 .list1 {
-	background: #ffffff;
-	border-radius: 30rpx;
+	background: var(--glass-bg);
+	backdrop-filter: var(--glass-blur);
+	-webkit-backdrop-filter: var(--glass-blur);
+	border: 1rpx solid var(--glass-border);
+	border-radius: var(--radius-lg);
 	padding: 30rpx;
 	margin-bottom: 24rpx;
-	box-shadow: 0 8rpx 24rpx rgba(37, 99, 235, 0.08);
+	box-shadow: var(--shadow-md);
+	transition: all 0.2s ease;
+}
+
+.list1:active {
+	background: rgba(255, 255, 255, 0.85);
+	transform: translateY(2rpx);
+	box-shadow: var(--shadow-sm);
 }
 
 .list1_1 {
@@ -53,43 +63,34 @@
 }
 
 .list2 {
-	background: #f8fafc;
-	padding: 16rpx 20rpx;
-	border-radius: 12rpx;
+	background: rgba(8, 145, 178, 0.04);
+	border-left: 6rpx solid var(--color-primary);
+	padding: 16rpx 24rpx;
+	border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 	margin: 24rpx 0;
 	font-size: 24rpx; 
-	color: #475569;
-}
-.list8_1{
+	color: var(--color-text);
 	display: flex;
-	width: 100%;
+	flex-direction: column;
+	gap: 10rpx;
 }
 
-.list2_1 {
+.log-row {
 	display: flex;
-	width: 50%;
+	align-items: flex-start;
+	line-height: 1.4;
 }
 
-.list2_2 {
-	display: flex;
-	width: 60%;
+.log-label {
+	color: var(--color-gray-600);
+	flex-shrink: 0;
+	font-weight: 500;
 }
 
-.list2_5 {
-	width: 50%;
-}
-
-.list2_4 {
-	width: 50%;
-}
-
-.list2_6 {
-	width: 30%;
-}
-
-.list2_3 {
-	width: 70%;
-	overflow: hidden;
+.log-value {
+	color: var(--color-text);
+	flex: 1;
+	word-break: break-all;
 }
 
 
@@ -163,17 +164,43 @@
 .list5 {
 	display: flex;
 	justify-content: flex-end;
-	margin-top: 20rpx;
+	align-items: center;
+	margin-top: 24rpx;
+	gap: 16rpx;
 }
 
 .list5_1 {
-	padding: 12rpx 24rpx;
-	border-radius: 100rpx;
-	background: linear-gradient(135deg, #2563eb, #3b82f6);
+	padding: 12rpx 32rpx;
+	border-radius: var(--radius-round);
+	background: linear-gradient(135deg, #3b82f6, #6366f1);
 	font-size: 22rpx;
 	color: #ffffff;
 	white-space: nowrap;
-	box-shadow: 0 4rpx 10rpx rgba(37, 99, 235, 0.2);
+	box-shadow: 0 4rpx 12rpx rgba(59, 130, 246, 0.25);
+	transition: all 150ms ease;
+}
+
+.list5_1:active {
+	transform: translateY(2rpx);
+	box-shadow: 0 2rpx 6rpx rgba(59, 130, 246, 0.15);
+	opacity: 0.95;
+}
+
+.trajectory-btn {
+	padding: 12rpx 32rpx;
+	border-radius: var(--radius-round);
+	background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+	font-size: 22rpx;
+	color: #ffffff;
+	white-space: nowrap;
+	box-shadow: 0 4rpx 12rpx rgba(8, 145, 178, 0.25);
+	transition: all 150ms ease;
+}
+
+.trajectory-btn:active {
+	transform: translateY(2rpx);
+	box-shadow: 0 2rpx 6rpx rgba(8, 145, 178, 0.15);
+	opacity: 0.95;
 }
 
 /* 意向标签 + 已成交标记容器 */

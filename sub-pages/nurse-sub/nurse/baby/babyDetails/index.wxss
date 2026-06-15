@@ -1,90 +1,72 @@
-.main{
-	background: #EFF2F5;
-	padding: 24rpx 24rpx;
+.main {
+  min-height: 100vh;
+  background: var(--color-background);
+  padding: 24rpx;
+  box-sizing: border-box;
 }
-.content{
-	background: #fff;
-	border-radius: 18rpx;
-	padding: 24rpx 28rpx;
-	margin-bottom: 24rpx;
+
+.content {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1rpx solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 16rpx 32rpx;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 24rpx;
 }
-.title{
-	color: #333333;
-	font-size: 32rpx;
-	font-weight: bold;
+
+.title {
+  color: var(--color-text);
+  font-size: 30rpx;
+  font-weight: bold;
+  margin: 28rpx 0 12rpx;
 }
-.fgx{
-	background: #EBEBEB;
-	height: 1rpx;
-	width: 100%;
-	margin: 26rpx 0;
+
+.fgx {
+  background: rgba(22, 78, 99, 0.05);
+  height: 2rpx;
+  width: 100%;
 }
-.list{
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	font-size: 28rpx;
+
+.list {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 0;
+  font-size: 28rpx;
 }
-.list_1{
-	color: #828282;
-	width: 30%;
+
+.list_1 {
+  color: var(--color-gray-600);
+  font-weight: 500;
+  width: 35%;
 }
-.list_2{
-	color: #333333;
-	width: 70%;
-	text-align: right
+
+.list_2 {
+  color: var(--color-text);
+  font-weight: 600;
+  width: 65%;
+  text-align: right;
 }
-.list_2 input{
-	text-align: right
-}
-.checkboxGroup{
-	display: flex;
-	flex-wrap: wrap;
-}
-.weui-cell{
+
+/* 照片三列响应式网格 */
+.chooseImg2 {
   display: grid;
-  grid-template-columns: repeat(3, 1fr); /* 每行三个等宽列 */
-	gap: 10px; /* 行与列之间的间隔 */
-	margin-bottom: 15rpx;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20rpx;
+  margin-top: 20rpx;
+  margin-bottom: 24rpx;
 }
-.textarea{
-	background: #F7F7F7;
-	width: 94%;
-	padding: 24rpx 24rpx;
-	color: #9C9C9C;
-	border-radius: 30rpx;
-	margin: 20rpx 0;
+
+.chooseImg {
+  width: 100%;
+  aspect-ratio: 1;
 }
-.chooseImg2{
-	display: grid;
-  grid-template-columns: repeat(3, 1fr); /* 每行三个等宽列 */
-	gap: 10px; /* 行与列之间的间隔 */
-	flex-wrap: wrap;
-}
-.chooseImg{
-	width: 198rpx;
-	height: 198rpx;
-	margin-top: 20rpx;
-}
-.chooseImg1{
-	width: 100%;
-	height: 100%;
-	border-radius: 15rpx;
-}
-.btns{
-	background: #ffffff;
-	padding:20rpx 24rpx 70rpx 24rpx;
-	background: #ffffff;
-	position: fixed;
-	bottom: 0;
-	width: 100%;
-}
-.btns1{
-	width: 93%;
-	background: #3F6FFF;
-	height: 80rpx;
-	color: #ffffff;
-	border-radius: 100rpx;
-	text-align: center;
-	line-height: 80rpx;
+
+.chooseImg1 {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-md);
+  box-shadow: 0 4rpx 10rpx rgba(8, 145, 178, 0.08);
 }

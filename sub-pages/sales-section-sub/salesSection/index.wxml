@@ -532,7 +532,7 @@
             </view>
 
             <!-- 底部 footer — 按 isSalesRole 区分 -->
-            <!-- 非SALES：创建时间 + 查看备注 -->
+            <!-- 非SALES：创建时间 + 查看备注 + 轨迹 -->
             <view
               class="item-footer"
               wx:if="{{ !isSalesRole }}"
@@ -541,7 +541,10 @@
                 <view class="icon-svg icon-clock"></view>
                 <text>创建时间：{{ item.createTime }}</text>
               </view>
-              <button class="view-remark-btn">备注</button>
+              <view style="display: flex; gap: 16rpx; align-items: center;">
+                <button class="view-remark-btn view-trajectory-btn" catchtap="onJumpTrajectory" data-id="{{ item.customerId }}" wx:if="{{ item.hasTrack }}">轨迹</button>
+                <button class="view-remark-btn">备注</button>
+              </view>
             </view>
 
             <!-- SALES：退回公海 + 写跟进 + 操作按钮行 -->
@@ -609,6 +612,15 @@
                   src="http://cdn.xiaodingdang1.com/2024/09/03/5a320bad32d4401fad58d8d4acc1c0d9.png"
                 ></image>
                 <text class="action-text">查看</text>
+              </view>
+              <view
+                class="action-item"
+                catchtap="onJumpTrajectory"
+                data-id="{{ item.customerId }}"
+                wx:if="{{ item.hasTrack }}"
+              >
+                <view class="action-icon icon-svg icon-activity" style="background-color: #0891b2;"></view>
+                <text class="action-text text-blue-600" style="color: #0891b2;">轨迹</text>
               </view>
             </view>
           </view>

@@ -729,6 +729,11 @@
   display: none;
 }
 
+.view-trajectory-btn {
+  background: linear-gradient(to right, #0891b2, #22d3ee) !important;
+  box-shadow: 0 4rpx 12rpx rgba(8, 145, 178, 0.3) !important;
+}
+
 /* 意向徽章组（意向 + 已成交） */
 .intent-badge-group {
   display: flex;
