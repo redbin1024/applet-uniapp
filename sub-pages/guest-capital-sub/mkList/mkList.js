@@ -23,7 +23,8 @@ Page({
       intentIndex: 0,
       intentName: '全部',
       intentLeve: '',
-      customerType: 0
+      customerType: 0,
+      keyword: ''
   },
 
   /**
@@ -122,6 +123,9 @@ Page({
     if (left.data.intentLeve && left.data.intentLeve !== '全部') {
       data.intentLeve = left.data.intentLeve;
     }
+    if (left.data.keyword) {
+      data.keyword = left.data.keyword;
+    }
     if (left.data.newMonth != -2 && left.data.newMonth != -1&& left.data.newMonth != -3) {
       data.queryPeriod = 1;
       if(left.data.year==1){
@@ -215,6 +219,24 @@ Page({
       intentIndex: idx,
       intentName: intent,
       intentLeve: intent,
+      pageNum: 1
+    });
+    this.getList();
+  },
+  onSearchInput(e) {
+    this.setData({
+      keyword: e.detail.value
+    });
+  },
+  onSearchConfirm() {
+    this.setData({
+      pageNum: 1
+    });
+    this.getList();
+  },
+  onClearSearch() {
+    this.setData({
+      keyword: '',
       pageNum: 1
     });
     this.getList();

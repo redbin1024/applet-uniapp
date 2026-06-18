@@ -60,6 +60,31 @@
           </picker>
         </view>
       </view>
+      <!-- 跟进人 -->
+      <view class="form_group">
+        <view class="form_con">
+          <span class="icon"></span>
+          <view class="form_label">跟进人</view>
+        </view>
+        <view class="form_input">
+          <picker
+            bindchange="bindPickerSalesChange"
+            range="{{ salesList }}"
+            mode="selector"
+            value="{{ salesIndex }}"
+            range-key="name"
+            class="picker-wrapper"
+          >
+            <view class="picker">
+              {{ salesList[salesIndex].name || '选择跟进人' }}
+              <image
+                class="right-icon"
+                src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png"
+              />
+            </view>
+          </picker>
+        </view>
+      </view>
 
       <!-- 到店情况 -->
       <view class="form_group">

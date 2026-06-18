@@ -54,6 +54,9 @@ Page({
     roomAssignments: [],  // RoomAssignmentBO[]
     // 各阶段的房间选择下标（与 roomAssignments 同步）
     assignmentSuiteIndexes: [],
+    followerId: '',
+    salesList: [],
+    salesIndex: '',
   },
 
   /**
@@ -61,6 +64,7 @@ Page({
    */
   onLoad(options) {
     this.getList();
+    this.getSalesList();
     if (options.item) {
       const itemRaw = JSON.parse(options.item);
       const contractId = itemRaw.id;
@@ -118,6 +122,9 @@ Page({
       roomMode: hasMulti ? 'multi' : 'single',
       roomAssignments: hasMulti ? item.roomAssignments : [],
       assignmentSuiteIndexes: hasMulti ? item.roomAssignments.map(() => '') : [],
+      followerId: item.followerId || '',
+    }, () => {
+      this.updateSalesIndex();
     });
   },
 
@@ -374,10 +381,13 @@ Page({
       }
     }
 
+    const selectedSale = this.data.salesList[this.data.salesIndex];
+    const followerId = (selectedSale && selectedSale.userId) ? selectedSale.userId : undefined;
+
     let param = {
       ...e.detail.value,
       mealId: this.data.mealId ? this.data.pageList[this.data.mealId].packageId : '',
-      followerId: wx.getStorageSync('userId'),
+      followerId: followerId,
       source: this.data.source,
       isToStore: this.data.isToStore,
       arrivedAtStoreNumber: this.data.arrivedAtStoreNumber,
@@ -492,4 +502,54 @@ Page({
       }
     });
   },
+  bindPickerSalesChange(e) {
+    console.log("picker发送选择改变，携带值为", e.detail.value);
+    const value = e.detail.value;
+    const selectedSale = this.data.salesList[value];
+    const followerId = (selectedSale && selectedSale.userId) ? selectedSale.userId : '';
+    this.setData({
+      salesIndex: value,
+      followerId: followerId
+    });
+  },
+  getSalesList() {
+    axios.get(api.salesOptions).then(res => {
+      if (res.data.code == 200) {
+        const list = res.data.data || [];
+        const salesList = [{ name: '暂无', userId: '' }, ...list];
+        this.setData({
+          salesList: salesList
+        }, () => {
+          this.updateSalesIndex();
+        });
+      } else {
+        wx.showToast({
+          title: res.data.msg || '获取销售列表失败',
+          icon: 'none',
+          duration: 2000
+        });
+      }
+    }).catch(err => {
+      console.error(err);
+    });
+  },
+  updateSalesIndex() {
+    if (this.data.salesList && this.data.salesList.length > 0) {
+      const targetFollowerId = this.data.followerId || wx.getStorageSync('userId');
+      const idx = this.data.salesList.findIndex(item => item.userId === targetFollowerId);
+      if (idx !== -1) {
+        this.setData({ salesIndex: idx });
+      } else {
+        const roleCode = wx.getStorageSync('roleCode');
+        const isSalesRole = roleCode === 'SALES' || roleCode === 'SALES_MANAGER';
+        if (isSalesRole) {
+          const currentUserId = wx.getStorageSync('userId');
+          const roleIndex = this.data.salesList.findIndex(item => item.userId === currentUserId);
+          if (roleIndex !== -1) {
+            this.setData({ salesIndex: roleIndex });
+          }
+        }
+      }
+    }
+  }
 });

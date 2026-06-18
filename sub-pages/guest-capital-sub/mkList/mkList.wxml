@@ -1,4 +1,21 @@
 <view class="main">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input-wrap">
+      <input
+        class="search-input"
+        type="text"
+        placeholder="搜索客户姓名或手机号"
+        placeholder-class="search-placeholder"
+        value="{{keyword}}"
+        bindinput="onSearchInput"
+        bindconfirm="onSearchConfirm"
+      />
+      <view class="clear-icon" wx:if="{{keyword}}" bindtap="onClearSearch">×</view>
+    </view>
+    <view class="search-btn" bindtap="onSearchConfirm">搜索</view>
+  </view>
+
   <!-- 筛选工具条 -->
   <view class="filter-bar">
     <!-- 负责人筛选 -->

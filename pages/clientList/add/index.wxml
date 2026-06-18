@@ -94,6 +94,17 @@
         </picker>
       </view>
     </view>
+    <view class="form-row">
+      <view class="form-label">跟进人</view>
+      <view class="form-input">
+        <picker bindchange="bindPickerSalesChange" value="{{salesIndex}}" range="{{salesList}}" range-key="name">
+          <view class="picker">
+            <text class="{{salesList[salesIndex].name ? '' : 'picker-placeholder'}}">{{salesList[salesIndex].name || '请选择跟进人'}}</text>
+            <image class="right-icon" src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png" />
+          </view>
+        </picker>
+      </view>
+    </view>
   </view>
 
   <!-- 到店信息 -->

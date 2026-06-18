@@ -23,6 +23,7 @@ Page({
       dueDate:'',
       entryTime:'',
       isPaidLead: false,
+      followerId: '',
       customerOperateBO:{
         followUpLog:'',
         customerTagId:'',
@@ -83,7 +84,9 @@ Page({
     index3:'',
     index4:'',
     isPaidLeadList: ["是", "否"],
-    isPaidIndex: 1
+    isPaidIndex: 1,
+    salesList: [],
+    salesIndex: ''
   },
 
   /**
@@ -92,6 +95,7 @@ Page({
   onLoad(options) {
    this.getSourceList()
    this.getTagsList()
+   this.getSalesList()
    if(options.customerId){
     this.getCustomerDetail(options.customerId)
    }
@@ -351,4 +355,48 @@ getTagsList(){//查询客户标签列表
         }
   })
 },
+bindPickerSalesChange(e) {
+  console.log("picker发送选择改变，携带值为", e.detail.value);
+  const value = e.detail.value;
+  const selectedSale = this.data.salesList[value];
+  const followerId = (selectedSale && selectedSale.userId) ? selectedSale.userId : '';
+  this.setData({
+    salesIndex: value,
+    'from.followerId': followerId
+  });
+},
+getSalesList() {
+  let left = this;
+  axios.get(api.salesOptions).then(res => {
+    if (res.data.code == 200) {
+      const list = res.data.data || [];
+      const salesList = [{ name: '暂无', userId: '' }, ...list];
+      let salesIndex = 0;
+      const roleCode = wx.getStorageSync('roleCode');
+      const isSalesRole = roleCode === 'SALES' || roleCode === 'SALES_MANAGER';
+      if (isSalesRole) {
+        const currentUserId = wx.getStorageSync('userId');
+        const myIndex = salesList.findIndex(item => item.userId === currentUserId);
+        if (myIndex !== -1) {
+          salesIndex = myIndex;
+        }
+      }
+      const selectedSale = salesList[salesIndex];
+      const followerId = (selectedSale && selectedSale.userId) ? selectedSale.userId : '';
+      left.setData({
+        salesList: salesList,
+        salesIndex: salesIndex,
+        'from.followerId': followerId
+      });
+    } else {
+      wx.showToast({
+        title: res.data.msg || '获取销售列表失败',
+        icon: 'none',
+        duration: 2000
+      });
+    }
+  }).catch(err => {
+    console.error(err);
+  });
+}
 })
