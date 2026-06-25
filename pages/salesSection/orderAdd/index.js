@@ -62,7 +62,8 @@ Page({
     typeIf:'',
     updateId:'',
     disabledShow:false,
-    unpaidAmount:''
+    unpaidAmount:'',
+    entryTime:''
   },
 
   /**
@@ -100,7 +101,8 @@ Page({
         updateId:item.id,
         roomId:item.roomId,
         disabledShow:true,
-        unpaidAmount:item.unpaidAmount
+        unpaidAmount:item.unpaidAmount,
+        entryTime:item.entryTime ? item.entryTime.substring(0, 10) : ''
       })
 	  this.getSuitesList();
 	  console.log(this.data.roomId);
@@ -185,6 +187,11 @@ Page({
       serviceEndDate: e.detail.value,
     });
   },
+  bindPickerEntryTimeChange(e) {
+    this.setData({
+      entryTime: e.detail.value,
+    });
+  },
   bindPickerMomChange(e) {
     this.setData({
 		birthday: e.detail.value,
@@ -218,7 +225,8 @@ Page({
         followerId:wx.getStorageSync('userId'),
         source:this.data.source,
         isToStore:this.data.isToStore,
-        arrivedAtStoreNumber:this.data.arrivedAtStoreNumber
+        arrivedAtStoreNumber:this.data.arrivedAtStoreNumber,
+        entryTime:this.data.entryTime || undefined
     };
     delete param.price;
     // return;

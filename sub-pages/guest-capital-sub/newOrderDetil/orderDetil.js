@@ -80,6 +80,15 @@ Page({
     axios.get(api.getOrderDetail,data).then(res => {
       if(res.data.code==200){
         let item=res.data.data
+        if (item) {
+          if (item.entryTime) {
+            item.entryTimeShow = item.entryTime.substring(0, 10);
+          } else if (item.createTime) {
+            item.entryTimeShow = item.createTime.substring(0, 10);
+          } else {
+            item.entryTimeShow = '';
+          }
+        }
         left.setData({
           orderDetailList:item,
           roomId:item.roomId || ''

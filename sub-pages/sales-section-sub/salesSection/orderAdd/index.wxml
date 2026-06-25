@@ -86,6 +86,30 @@
         </view>
       </view>
 
+      <!-- 客资录入时间 -->
+      <view class="form_group">
+        <view class="form_con">
+          <span class="icon"></span>
+          <view class="form_label">客资录入时间</view>
+        </view>
+        <view class="form_input">
+          <picker
+            bindchange="bindPickerEntryTimeChange"
+            mode="date"
+            value="{{ entryTime }}"
+            class="picker-wrapper"
+          >
+            <view class="picker">
+              {{ entryTime || '选择客资录入时间' }}
+              <image
+                class="right-icon"
+                src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png"
+              />
+            </view>
+          </picker>
+        </view>
+      </view>
+
       <!-- 到店情况 -->
       <view class="form_group">
         <view class="form_con">

@@ -186,6 +186,10 @@
         <view class="info-label">预产期</view>
         <view class="info-value">{{ orderDetailList.dueDate || '--' }}</view>
       </view>
+      <view class="info-row">
+        <view class="info-label">客资录入时间</view>
+        <view class="info-value">{{ orderDetailList.entryTimeShow || '--' }}</view>
+      </view>
     </view>
   </view>
 

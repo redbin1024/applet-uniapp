@@ -42,6 +42,22 @@
 				</view>
 			</view>
 		</view>
+
+		<!-- 自定义起止时间选择器 -->
+		<view class="custom-date-row" wx:if="{{ timeTabIndex == 2 }}">
+			<picker mode="date" value="{{ startDate }}" bindchange="bindStartDateChange">
+				<view class="date-picker-box">
+					{{ startDate || '开始日期' }}
+				</view>
+			</picker>
+			<text class="date-sep">至</text>
+			<picker mode="date" value="{{ endDate }}" bindchange="bindEndDateChange">
+				<view class="date-picker-box">
+					{{ endDate || '结束日期' }}
+				</view>
+			</picker>
+		</view>
+
 		<view class="threadData1_5">
 			<view class="threadData1" bindtap="mkList">
 				<view>
@@ -137,17 +153,14 @@
 				<view>
 					<image src="http://cdn.xiaodingdang1.com/2025/01/13/7f1882ed4db842999dd0175e4ae46e94.png" mode="" style="width: 64rpx;height: 64rpx;"/>
 				</view>
-				<view class="threadData1_4">
-					<view class="threadData1_2">
-						{{leadStats.amount}}
+				<view class="threadData1_4 threadData-double">
+					<view class="threadData-row">
+						<text class="double-text-label">合同:</text>
+						<text class="double-text-val">¥{{filter.toWan(leadStats.amount)}}</text>
 					</view>
-					<view class="threadData1_1">
-						<view class="threadData1_3">
-							金额
-						</view>
-						<!-- <view class="threadData1_4">
-							<image src="http://cdn.xiaodingdang1.com/2025/01/13/d2c389aa792047a08ae99d21d5e73312.png" mode="" style="width: 23rpx;height: 23rpx;"/>
-						</view> -->
+					<view class="threadData-row">
+						<text class="double-text-label">实收:</text>
+						<text class="double-text-val">¥{{filter.toWan(leadStats.receivedAmount)}}</text>
 					</view>
 				</view>
 			</view>

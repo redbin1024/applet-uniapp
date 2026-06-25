@@ -90,8 +90,11 @@ Page({
     timeTabList: [
       { month: -3, name: '今日' },
       { month: -1, name: '本月' },
+      { month: 5, name: '自定义' },
     ],
     showTag: false,
+    startDate: '',
+    endDate: '',
     tabList: [
       { name: '高意向', activeColor: '#3F6FFF' },
       { name: '中意向', activeColor: '#F84343' },
@@ -197,6 +200,20 @@ Page({
   timeTab(e) {
     const { index, month } = e.currentTarget.dataset;
     this.setData({ timeTabIndex: index, newMonth: month, choicename: '历史' });
+    if (month == 5) {
+      if (!this.data.startDate || !this.data.endDate) {
+        const today = getDateStr(new Date());
+        this.setData({ startDate: today, endDate: today });
+      }
+    }
+    this.getnewLeadStats();
+  },
+  bindStartDateChange(e) {
+    this.setData({ startDate: e.detail.value });
+    this.getnewLeadStats();
+  },
+  bindEndDateChange(e) {
+    this.setData({ endDate: e.detail.value });
     this.getnewLeadStats();
   },
 
@@ -221,18 +238,24 @@ Page({
    * newMonth: -1 本月  -2 历史  -3 当天  其余为具体月份数字
    */
   getnewLeadStats() {
-    const { newMonth, year } = this.data;
+    const { newMonth, year, timeTabIndex, startDate, endDate } = this.data;
     const data = {};
 
-    // 快捷标签映射
-    const periodMap = { '-3': 2, '-1': 0, '-2': 1 };
-    if (periodMap[newMonth] !== undefined) {
-      data.queryPeriod = periodMap[newMonth];
+    if (timeTabIndex == 2) {
+      data.queryPeriod = 5;
+      data.startDate = startDate ? startDate + ' 00:00:00' : undefined;
+      data.endDate = endDate ? endDate + ' 23:59:59' : undefined;
     } else {
-      // 具体月份（Picker 选中）
-      data.queryPeriod = 1;
-      data.year = newMonth == 1 ? year - 1 : year;
-      data.month = newMonth == 1 ? 12 : newMonth - 1;
+      // 快捷标签映射
+      const periodMap = { '-3': 2, '-1': 0, '-2': 1 };
+      if (periodMap[newMonth] !== undefined) {
+        data.queryPeriod = periodMap[newMonth];
+      } else {
+        // 具体月份（Picker 选中）
+        data.queryPeriod = 1;
+        data.year = newMonth == 1 ? year - 1 : year;
+        data.month = newMonth == 1 ? 12 : newMonth - 1;
+      }
     }
 
     axios.get(api.leadStats, data).then(res => {

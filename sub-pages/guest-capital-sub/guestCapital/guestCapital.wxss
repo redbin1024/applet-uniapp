@@ -143,6 +143,31 @@
   font-weight: bold;
 }
 
+.guest-double-money {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+  justify-content: center;
+}
+
+.guest-money-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 6rpx;
+}
+
+.guest-money-label {
+  font-size: 20rpx;
+  color: #666666;
+}
+
+.guest-money-value {
+  color: #ff6c11;
+  font-size: 26rpx;
+  font-weight: bold;
+}
+
 .contentTab {
   display: flex;
   align-items: center;

@@ -27,6 +27,16 @@
       </view>
     </picker>
     <view class="form-divider"></view>
+    <picker mode="date" bindchange="bindEntryTimeChange" value="{{entryTime}}" disabled="{{type == 2}}">
+      <view class="form-row form-picker-row">
+        <view class="form-label">客资录入时间</view>
+        <view class="form-picker-val">
+          <text class="{{entryTime ? 'form-val' : 'form-placeholder'}}">{{entryTime || '请选择'}}</text>
+          <van-icon name="arrow" color="#c0c4cc" size="28rpx" />
+        </view>
+      </view>
+    </picker>
+    <view class="form-divider"></view>
     <picker mode="date" bindchange="bindBirthdayChange" value="{{birthday}}" disabled="{{type == 2}}">
       <view class="form-row form-picker-row">
         <view class="form-label">宝妈生日</view>

@@ -53,7 +53,13 @@ Page({
         month: -1,
         name: '本月',
       },
+      {
+        month: 5,
+        name: '自定义',
+      },
     ],
+    startDate: '',
+    endDate: '',
     tagList: [
       {
         name: '预算低',
@@ -209,7 +215,25 @@ Page({
       newMonth: month,
       choicename: '历史'
     })
+    if (month == 5) {
+      if (!this.data.startDate || !this.data.endDate) {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        const today = `${y}-${m}-${d}`;
+        this.setData({ startDate: today, endDate: today });
+      }
+    }
     this.getnewLeadStats()
+  },
+  bindStartDateChange(e) {
+    this.setData({ startDate: e.detail.value });
+    this.getnewLeadStats();
+  },
+  bindEndDateChange(e) {
+    this.setData({ endDate: e.detail.value });
+    this.getnewLeadStats();
   },
   unfold() {
     this.setData({
@@ -237,25 +261,30 @@ Page({
     let left = this
     let data = {
     }
-    if (left.data.newMonth == -3) {
-      data.queryPeriod = 2;
-    }
-    if (left.data.newMonth == -1) {
-      data.queryPeriod = 0;
-    }
-    if (left.data.newMonth == -2) {
-      data.queryPeriod = 1;
-    }
-    if (left.data.newMonth != -2 && left.data.newMonth != -1 && left.data.newMonth != -3) {
-      data.queryPeriod = 1
-      if (left.data.newMonth == 1) {
-        data.month = 12
-        data.year = left.data.year - 1
-      } else {
-        data.month = left.data.newMonth - 1
-        data.year = left.data.year
+    if (left.data.timeTabIndex == 2) {
+      data.queryPeriod = 5;
+      data.startDate = left.data.startDate ? left.data.startDate + ' 00:00:00' : undefined;
+      data.endDate = left.data.endDate ? left.data.endDate + ' 23:59:59' : undefined;
+    } else {
+      if (left.data.newMonth == -3) {
+        data.queryPeriod = 2;
       }
-
+      if (left.data.newMonth == -1) {
+        data.queryPeriod = 0;
+      }
+      if (left.data.newMonth == -2) {
+        data.queryPeriod = 1;
+      }
+      if (left.data.newMonth != -2 && left.data.newMonth != -1 && left.data.newMonth != -3) {
+        data.queryPeriod = 1
+        if (left.data.newMonth == 1) {
+          data.month = 12
+          data.year = left.data.year - 1
+        } else {
+          data.month = left.data.newMonth - 1
+          data.year = left.data.year
+        }
+      }
     }
     axios.get(api.leadStats, data).then(res => {
       if (res.data.code == 200) {

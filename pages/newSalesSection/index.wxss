@@ -114,6 +114,48 @@
 .threadData1_4 {
   margin-left: 6rpx;
 }
+.threadData-double {
+  display: flex;
+  flex-direction: column;
+  gap: 2rpx;
+  justify-content: center;
+}
+.threadData-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4rpx;
+}
+.double-text-label {
+  font-size: 18rpx;
+  color: #696d6e;
+}
+.double-text-val {
+  color: #ff715b;
+  font-size: 22rpx;
+  font-weight: bold;
+}
+.custom-date-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f3f4f6;
+  border-radius: 20rpx;
+  padding: 16rpx 32rpx;
+  margin-bottom: 24rpx;
+  box-sizing: border-box;
+}
+
+.date-picker-box {
+  font-size: 26rpx;
+  color: #3b82f6;
+  font-weight: 500;
+}
+
+.date-sep {
+  font-size: 24rpx;
+  color: #9ca3af;
+}
+
 .threadData1_5 {
   width: 100%;
   display: flex;

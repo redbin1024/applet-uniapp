@@ -24,7 +24,8 @@ Page({
     region: [], // For region picker
     notes: '',
     id: '',
-    type: ''
+    type: '',
+    entryTime: ''
   },
 
   /**
@@ -68,7 +69,8 @@ Page({
                   birthday: data.birthday || '',
                   address: data.address || '',
                   notes: data.notes || '',
-                  selectedItems: items
+                  selectedItems: items,
+                  entryTime: data.entryTime ? data.entryTime.substring(0, 10) : ''
               });
               
               // If sourceId is needed for logic, we might need to find it from sourceList after list is loaded
@@ -136,6 +138,10 @@ Page({
     this.setData({ actualPayment: e.detail.value });
   },
 
+  bindEntryTimeChange(e) {
+    this.setData({ entryTime: e.detail.value });
+  },
+
   bindBirthdayChange(e) {
     this.setData({ birthday: e.detail.value });
   },
@@ -155,7 +161,7 @@ Page({
   },
 
   submit() {
-    const { name, tel, wechat, sourceId, sourceName, packageName, price, actualPayment, birthday, address, notes, selectedItems } = this.data;
+    const { name, tel, wechat, sourceId, sourceName, packageName, price, actualPayment, birthday, address, notes, selectedItems, entryTime } = this.data;
 
     if (!name) {
       wx.showToast({ title: '请输入客户姓名', icon: 'none' });
@@ -205,7 +211,8 @@ Page({
       actualAmount: actualPayment, // Assuming actualAmount is the field for 实收
       birthday: birthday,
       address: address,
-      notes: notes
+      notes: notes,
+      entryTime: entryTime || undefined
     };
 
     // Use getOrderAdd API or getOrderUpdateCK API based on id presence

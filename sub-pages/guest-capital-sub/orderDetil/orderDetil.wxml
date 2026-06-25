@@ -56,6 +56,26 @@
       </view>
 
       <view class="form-row">
+        <view class="form-label">客资录入时间</view>
+        <view class="form-input-wrap">
+          <picker
+            bindchange="bindEntryTimeChange"
+            mode="date"
+            value="{{ entryTime }}"
+            disabled="{{ disabledShow }}"
+          >
+            <view class="picker-val {{ entryTime ? '' : 'ph' }}">
+              {{ entryTime || '选择客资录入时间' }}
+              <image
+                class="arrow-icon"
+                src="http://cdn.xiaodingdang1.com/2024/09/04/ee87229d50f747f8adb589cec3c0a335.png"
+              />
+            </view>
+          </picker>
+        </view>
+      </view>
+
+      <view class="form-row">
         <view class="form-label"><text class="required">*</text>到店情况</view>
         <view class="form-input-wrap">
           <picker

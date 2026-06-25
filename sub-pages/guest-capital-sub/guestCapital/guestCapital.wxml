@@ -1,3 +1,4 @@
+<wxs src="../../../wxs/filter.wxs" module="filter"></wxs>
 <navigation background="{{bgColor}}" title='客资跟踪' isSowArrow="{{true}}"></navigation>
 <view style="{{rool?'position: fixed;width: 100%;':''}}">
 <scroll-view class="main" scroll-y style="height:{{windowHeight}}px">
@@ -93,14 +94,15 @@
 				 </view>
 			 </view>
 			 <view class="inform2_4">
-				 <view class="inform2_5">
-					金额
-				 </view>
-				 <view class="inform2_6">
-					 <view class="inform2_7">
-						{{leadStats.amount}}
+				 <view class="guest-double-money">
+					 <view class="guest-money-row">
+						 <text class="guest-money-label">合同:</text>
+						 <text class="guest-money-value">¥{{filter.toWan(leadStats.amount)}}</text>
 					 </view>
-					 <!-- <image src="http://cdn.xiaodingdang1.com/2024/09/02/97a256628cbc4f1c9e8c25150b71f98d.png" mode="" style="width: 6rpx;height: 13rpx;"/> -->
+					 <view class="guest-money-row">
+						 <text class="guest-money-label">实收:</text>
+						 <text class="guest-money-value">¥{{filter.toWan(leadStats.receivedAmount)}}</text>
+					 </view>
 				 </view>
 			 </view>
 			</view>

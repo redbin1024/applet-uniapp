@@ -63,7 +63,8 @@ Page({
     typeIf:'',
     updateId:'',
     disabledShow:false,
-    unpaidAmount:''
+    unpaidAmount:'',
+    entryTime:''
   },
 
   /**
@@ -148,6 +149,11 @@ Page({
       serviceEndDate: e.detail.value,
     });
   },
+  bindEntryTimeChange(e) {
+    this.setData({
+      entryTime: e.detail.value,
+    });
+  },
   bindPickerMomChange(e) {
     this.setData({
       momBirthday: e.detail.value,
@@ -180,7 +186,8 @@ Page({
         source:this.data.source,
         isToStore:this.data.isToStore,
         arrivedAtStoreNumber:this.data.arrivedAtStoreNumber,
-        id:this.data.updateId
+        id:this.data.updateId,
+        entryTime:this.data.entryTime || undefined
     };
     delete param.price;
     // return;
@@ -360,7 +367,8 @@ Page({
             roomId:item.roomId,
             disabledShow:true,
             unpaidAmount:item.unpaidAmount,
-            mealId:item.mealId
+            mealId:item.mealId,
+            entryTime:item.entryTime ? item.entryTime.substring(0, 10) : (item.createTime ? item.createTime.substring(0, 10) : "")
           })
           left.getSuitesList()
     left.getPageList();

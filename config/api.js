@@ -379,6 +379,20 @@ module.exports = {
   getRoomCustomer: baseUrl + "mp/daily/menu/getRoomCustomer", //获取入住宝妈列表
   getCustomerMenu: baseUrl + "mp/daily/menu/getCustomerMenu", //获取客户个性化餐单
   getCustomerMenuClean: baseUrl + "mp/daily/menu/getCustomerMenuClean", //清除客户个性化餐单
+  // 模板管理相关接口
+  mealTemplateCreate: baseUrl + "biz/meal/template/create", //创建模板
+  mealTemplateUpdate: baseUrl + "biz/meal/template/update", //更新模板
+  mealTemplateDelete: baseUrl + "biz/meal/template/delete", //删除模板
+  mealTemplateDetail: baseUrl + "biz/meal/template/detail", //模板详情
+  mealTemplateList: baseUrl + "biz/meal/template/list", //模板列表
+  mealTemplateSaveAs: baseUrl + "biz/meal/template/saveAs", //另存为模板
+  mealTemplateApply: baseUrl + "biz/meal/template/apply", //套用模板
+  // 批量操作相关接口
+  menuCopyRange: baseUrl + "mp/daily/menu/copyRange", //通用复制
+  menuCopyByWeekday: baseUrl + "mp/daily/menu/copyByWeekday", //按星期复制
+  generateFromStandard: baseUrl + "mp/daily/menu/generateFromStandard", //一键生成客户餐单
+  batchReplaceMeal: baseUrl + "mp/daily/menu/batchReplaceMeal", //批量替换某餐
+  batchClean: baseUrl + "mp/daily/menu/batchClean", //批量清空
   suiteStatus: baseUrl + "mp/room/suiteStatus", //查询套餐占用状态
   archivePage: baseUrl + "mp/customers/archive/page", //分页查询客户存档
   archiveGetDetail: baseUrl + "mp/customers/archive/getDetail", //获取客户存档详情

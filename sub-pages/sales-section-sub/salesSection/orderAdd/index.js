@@ -57,6 +57,7 @@ Page({
     followerId: '',
     salesList: [],
     salesIndex: '',
+    entryTime: '',
   },
 
   /**
@@ -123,6 +124,7 @@ Page({
       roomAssignments: hasMulti ? item.roomAssignments : [],
       assignmentSuiteIndexes: hasMulti ? item.roomAssignments.map(() => '') : [],
       followerId: item.followerId || '',
+      entryTime: item.entryTime ? item.entryTime.substring(0, 10) : '',
     }, () => {
       this.updateSalesIndex();
     });
@@ -306,6 +308,9 @@ Page({
       this.setData({ roomAssignments: assignments });
     }
   },
+  bindPickerEntryTimeChange(e) {
+    this.setData({ entryTime: e.detail.value });
+  },
   bindPickerMomChange(e) {
     this.setData({ birthday: e.detail.value });
   },
@@ -391,6 +396,7 @@ Page({
       source: this.data.source,
       isToStore: this.data.isToStore,
       arrivedAtStoreNumber: this.data.arrivedAtStoreNumber,
+      entryTime: this.data.entryTime || undefined,
     };
     delete param.price;
 

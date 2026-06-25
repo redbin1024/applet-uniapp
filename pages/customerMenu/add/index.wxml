@@ -1,139 +1,518 @@
 <view class="mainss">
-<view class="headss">
-	<view class="head-tab">
-       <view wx:for="{{listTab}}" wx:key="index" class="{{index==tabIndex?'activeTab':'head-tab1'}}" bindtap="listTab" data-index="{{index}}">{{item}}</view>
-	</view>
-	<view class="head-time">
-     <view class="head-time1" bindtap="prevMonth">
-		 <image src="http://cdn.xiaodingdang1.com/2025/06/25/75e64c7243c247c9b1edcb23a495f381.png" mode="" style="width: 20rpx;height: 28rpx;"/>
-	 </view>
-	 <view class="head-time2">
-		<text>{{currentYear}}年{{currentMonth}}月</text>
-	 </view>
-	 <view class="head-time1" bindtap="nextMonth">
-		<image src="http://cdn.xiaodingdang1.com/2025/06/25/edaefae8de0e47faadb5b369ec3c7599.png" mode="" style="width: 20rpx;height: 28rpx;"/>
-	</view>
-	</view>
+  <!-- ===== 顶部状态与操作面板 ===== -->
+  <view class="headss">
+    <view class="head-tab">
+      <view wx:for="{{listTab}}" wx:key="index" class="{{index==tabIndex?'activeTab':'head-tab1'}}" bindtap="listTab" data-index="{{index}}">{{item}}</view>
+    </view>
+    <view class="head-time">
+      <view class="head-time1" bindtap="prevMonth">
+        <image src="http://cdn.xiaodingdang1.com/2025/06/25/75e64c7243c247c9b1edcb23a495f381.png" style="width: 20rpx;height: 28rpx;"/>
+      </view>
+      <view class="head-time2">
+        <text>{{currentYear}}年{{currentMonth}}月</text>
+      </view>
+      <view class="head-time1" bindtap="nextMonth">
+        <image src="http://cdn.xiaodingdang1.com/2025/06/25/edaefae8de0e47faadb5b369ec3c7599.png" style="width: 20rpx;height: 28rpx;"/>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 快捷操作按钮组（标准餐单下展示） ===== -->
+  <view class="quick-actions" wx:if="{{tabIndex == 0}}">
+    <view class="action-btn-item btn-secondary" bindtap="openModal" data-type="templateList">
+      <text class="btn-icon">🗂</text>
+      <text>模板库</text>
+    </view>
+    <view class="action-btn-item btn-secondary" bindtap="openModal" data-type="saveAsTemplate">
+      <text class="btn-icon">💾</text>
+      <text>另存模板</text>
+    </view>
+    <view class="action-btn-item {{isBatchMode ? 'btn-primary-active' : 'btn-secondary'}}" bindtap="toggleBatchMode">
+      <text class="btn-icon">⚡</text>
+      <text>{{isBatchMode ? '退出批量' : '批量复制'}}</text>
+    </view>
+  </view>
+
+  <scroll-view scroll-y="true" style="height: {{scrollViewHeight+'px'}};" id="scrollView">
+    <!-- ===== 日历网格 ===== -->
+    <view class="calendar-container {{isBatchMode ? 'calendar-batch-mode' : ''}}">
+      <view class="week-header">
+        <view wx:for="{{['日','一','二','三','四','五','六']}}" wx:key="*this">{{item}}</view>
+      </view>
+      
+      <view class="days-grid">
+        <view 
+          wx:for="{{daysArray}}" 
+          wx:key="fullDate"
+          class="day-cell {{item.isCurrentMonth?'':'other-month'}} {{item.isToday?'today':''}} {{item.isSelected?'selected':''}}"
+          bindtap="handleDayTap"
+          data-date="{{item.fullDate}}" 
+          data-index="{{index}}">
+          <view class="day-num">{{item.day}}</view>
+          <view class="event-mark" wx:if="{{item.hasEvent}}"></view>
+          <view class="batch-select-badge" wx:if="{{isBatchMode && item.isSelected}}">✓</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- ===== 批量模式引导提示 ===== -->
+    <view class="batch-guide-card" wx:if="{{isBatchMode && tabIndex == 0}}">
+      <view class="guide-title">💡 批量编辑模式中</view>
+      <view class="guide-desc">请在上方日历中点击选择多个日期（已选 <text class="highlight">{{selectedDates.length}}</text> 天），然后使用页面底部的批量操作工具。</view>
+    </view>
+    
+    <!-- ===== 选项一：录入与展示餐单 (tabIndex == 0) ===== -->
+    <view wx:if="{{tabIndex==0 && !isBatchMode}}" class="mealTypeList">
+      <!-- 早餐 -->
+      <view class="mealType">
+        <view class="mealType1">
+          <view class="mealType-1">🌅</view>
+          <view class="mealType-2">早餐</view>
+        </view>
+        <view class="mealType-3">
+          <textarea auto-height="{{true}}" hold-keyboard="{{true}}" placeholder="请输入早餐品名" class="textarea" value="{{myMenuData.breakfast}}" bindinput="searchInput" data-name="form.breakfast"></textarea>
+        </view>
+      </view>
+
+      <!-- 上午茶 -->
+      <view class="mealType">
+        <view class="mealType1">
+          <view class="mealType-1">🍵</view>
+          <view class="mealType-2">上午茶</view>
+        </view>
+        <view class="mealType-3">
+          <textarea auto-height="{{true}}" hold-keyboard="{{true}}" placeholder="请输入上午茶品名" class="textarea" value="{{myMenuData.morningTea}}" bindinput="searchInput" data-name="form.morningTea"></textarea>
+        </view>
+      </view>
+
+      <!-- 午餐 -->
+      <view class="mealType">
+        <view class="mealType1">
+          <view class="mealType-1">☀️</view>
+          <view class="mealType-2">午餐</view>
+        </view>
+        <view class="mealType-3">
+          <textarea auto-height="{{true}}" hold-keyboard="{{true}}" placeholder="请输入午餐品名" class="textarea" value="{{myMenuData.lunch}}" bindinput="searchInput" data-name="form.lunch"></textarea>
+        </view>
+      </view>
+
+      <!-- 下午茶 -->
+      <view class="mealType">
+        <view class="mealType1">
+          <view class="mealType-1">🍰</view>
+          <view class="mealType-2">下午茶</view>
+        </view>
+        <view class="mealType-3">
+          <textarea auto-height="{{true}}" hold-keyboard="{{true}}" placeholder="请输入下午茶品名" class="textarea" value="{{myMenuData.afternoonTea}}" bindinput="searchInput" data-name="form.afternoonTea"></textarea>
+        </view>
+      </view>
+
+      <!-- 晚餐 -->
+      <view class="mealType">
+        <view class="mealType1">
+          <view class="mealType-1">🌙</view>
+          <view class="mealType-2">晚餐</view>
+        </view>
+        <view class="mealType-3">
+          <textarea auto-height="{{true}}" hold-keyboard="{{true}}" cursor-spacing="100" placeholder="请输入晚餐品名" class="textarea" value="{{myMenuData.dinner}}" bindinput="searchInput" data-name="form.dinner"></textarea>
+        </view>
+      </view>
+
+      <!-- 夜宵 -->
+      <view class="mealType">
+        <view class="mealType1">
+          <view class="mealType-1">🥛</view>
+          <view class="mealType-2">夜宵</view>
+        </view>
+        <view class="mealType-3">
+          <textarea auto-height="{{true}}" hold-keyboard="{{true}}" cursor-spacing="100" placeholder="请输入夜宵品名" class="textarea" value="{{myMenuData.nightSnack}}" bindinput="searchInput" data-name="form.nightSnack"></textarea>
+        </view>
+      </view>
+
+      <view class="black"></view>
+    </view>
+
+    <!-- ===== 选项二：客户餐单列表 (tabIndex == 1) ===== -->
+    <view class="customer-list" wx:if="{{tabIndex==1}}">
+      <view class="customer-list1">
+        <view class="hue2">
+          <view class="hue"></view>
+          <view class="huetitle">定制餐单</view>
+        </view>
+        <view class="hue2">
+          <view class="hue1"></view>
+          <view class="huetitle">会所餐单</view>
+        </view>
+      </view>
+      
+      <view class="customer-list3">
+        <view class="customer-card-wrap" wx:for="{{roomList}}" wx:key="customerId">
+          <view class="card-quick-gen" wx:if="{{item.status==0}}" catchtap="onGenerateFromStandardClick" data-id="{{item.customerId}}">
+            一键生成
+          </view>
+          
+          <view class="{{item.status==1?'customer-list2':'customer-list2-1'}}" bindtap="nextadd" data-id="{{item.customerId}}" data-number="{{item.roomNumber}}">
+            <view class="{{item.status==1?'numss':'numss-1'}}">{{item.roomNumber}}</view>
+            <view class="{{item.status==1?'customer-list4':'customer-list5'}}">
+              <view class="status-icon-row">
+                <view wx:if="{{item.status==1}}" class="icon-group">
+                  <image src="http://cdn.xiaodingdang1.com/2025/06/26/847b5a77f8d448a5a51dd32da1012772.png" style="width: 48rpx;height: 48rpx; margin-right:8rpx;" catchtap="roomDelete" data-id="{{item.customerId}}"/>
+                  <image src="http://cdn.xiaodingdang1.com/2025/06/26/d22457da674b47d4911053210891a325.png" style="width: 48rpx;height: 48rpx;"/>
+                </view>
+                <view wx:if="{{item.status==0}}">
+                  <image src="http://cdn.xiaodingdang1.com/2025/06/26/15d64f4ecc5149d6a36cb171af9bb528.png" style="width: 48rpx;height: 48rpx;"/>
+                </view>
+              </view>
+              <view class="{{item.status==1?'customer-list4-1':'customer-list4-1-1'}}">{{item.customerName || '--'}}</view>
+              <view class="{{item.status==1?'customer-list4-2':'customer-list4-2-2'}}">{{item.startDate || '--'}}</view>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="black"></view>
+    </view>
+  </scroll-view>
+
+  <!-- ===== 底部操作栏 ===== -->
+  <view class="bottomSave" wx:if="{{tabIndex==0 && !isBatchMode}}" bindtap="save">
+    <view class="save">保存当前餐单</view>
+  </view>
+
+  <view class="bottomSave batch-toolbar" wx:if="{{isBatchMode}}">
+    <view class="batch-btn btn-action-copy" bindtap="openModal" data-type="batchCopy">
+      📦 批量复制
+    </view>
+    <view class="batch-btn btn-action-replace" bindtap="openModal" data-type="batchReplace">
+      ✏️ 批量修改
+    </view>
+    <view class="batch-btn btn-action-clean" bindtap="submitBatchClean">
+      🗑 批量清空
+    </view>
+  </view>
 </view>
 
-<view class="calendar-container">
-	<!-- 月份切换区 -->
-	<!-- <view class="header">
-	  <button bindtap="prevMonth">◀</button>
-	  <text>{{currentYear}}年{{currentMonth}}月</text>
-	  <button bindtap="nextMonth">▶</button>
-	</view> -->
+<!-- ===================== 毛玻璃弹窗组件系统 ===================== -->
+<view class="glass-modal-mask" wx:if="{{modalType}}" bindtap="closeModal">
   
-	<!-- 星期标题 -->
-	<view class="week-header">
-	  <view wx:for="{{['日','一','二','三','四','五','六']}}" wx:key="*this">{{item}}</view>
-	</view>
-  
-	<!-- 日期网格 -->
-	<view class="days-grid">
-	  <view 
-		wx:for="{{daysArray}}" 
-		wx:key="date"
-		class="day-cell {{item.isCurrentMonth?'':'other-month'}} {{item.isToday?'today':''}}"
-		bindtap="handleDayTap"
-		data-date="{{item.fullDate}}" data-index="{{index}}">
-		{{item.day}}
-		<view wx:if="{{item.hasEvent}}" class="event-mark"></view>
-	  </view>
-	</view>
-  </view>
-  
-  <view wx:if="{{tabIndex==0}}">
-<view class="mealType">
-  <view class="mealType1">
-	  <view class="mealType-1">
-		  <image src="http://cdn.xiaodingdang1.com/2025/06/25/e0ade65201284f299c70b4a84123f32a.png" mode="" style="width: 24rpx;height: 25rpx;"/>
-	  </view>
-	  <view class="mealType-2">早餐</view>
-  </view>
-  <view class="mealType-3">
-	  <textarea placeholder="请输入菜品名" class="textarea" value="{{myMenuData.breakfast}}"  bindinput ="searchInput" data-name="form.breakfast"></textarea>
-  </view>
-</view>
-<view class="mealType">
-	<view class="mealType1">
-		<view class="mealType-1">
-			<image src="http://cdn.xiaodingdang1.com/2025/06/25/f4e91d464b27475eba5b6edc472d8ba0.png" mode="" style="width: 24rpx;height: 25rpx;"/>
-		</view>
-		<view class="mealType-2">午餐</view>
-	</view>
-	<view class="mealType-3">
-		<textarea placeholder="请输入菜品名" class="textarea" value="{{myMenuData.lunch}}"  bindinput ="searchInput" data-name="form.lunch"></textarea>
-	</view>
-  </view>
-  <view class="mealType">
-	<view class="mealType1">
-		<view class="mealType-1">
-			<image src="http://cdn.xiaodingdang1.com/2025/06/25/4834040060d445108bfd5bc0698846c7.png" mode="" style="width: 24rpx;height: 25rpx;"/>
-		</view>
-		<view class="mealType-2">下午茶</view>
-	</view>
-	<view class="mealType-3">
-		<textarea placeholder="请输入菜品名" class="textarea" value="{{myMenuData.afternoonTea}}"  bindinput ="searchInput" data-name="form.afternoonTea"></textarea>
-	</view>
-  </view>
-  <view class="mealType">
-	<view class="mealType1">
-		<view class="mealType-1">
-			<image src="http://cdn.xiaodingdang1.com/2025/06/25/5fb06e8f8b2f47259324439440d689e2.png" mode="" style="width: 24rpx;height: 25rpx;"/>
-		</view>
-		<view class="mealType-2">晚餐</view>
-	</view>
-	<view class="mealType-3">
-		<textarea placeholder="请输入菜品名" class="textarea" value="{{myMenuData.dinner}}"  bindinput ="searchInput" data-name="form.dinner"></textarea>
-	</view>
-  </view>
-  <view class="mealType">
-	<view class="mealType1">
-		<view class="mealType-1">
-			<image src="http://cdn.xiaodingdang1.com/2025/06/25/3b2d575060cd4b9987a51653558db53a.png" mode="" style="width: 24rpx;height: 25rpx;"/>
-		</view>
-		<view class="mealType-2">夜宵</view>
-	</view>
-	<view class="mealType-3">
-		<textarea placeholder="请输入菜品名" class="textarea" value="{{myMenuData.nightSnack}}"  bindinput ="searchInput" data-name="form.nightSnack"></textarea>
-	</view>
-  </view>
-  <view class="black"></view>
-</view>
-  <view class="customer-list" wx:if="{{tabIndex==1}}">
-	<view class="customer-list1">
-		<view class="hue2">
-			<view class="hue"></view>
-			<view class="huetitle">定制餐单</view>
-		</view>
-		<view class="hue2">
-		   <view class="hue1"></view>
-		   <view class="huetitle">会所餐单</view>
-	   </view>
-	</view>
-	<view class="customer-list3" >
-	   <view class="{{item.status==1?'customer-list2':'customer-list2-1'}}" wx:for="{{roomList}}" wx:key="index" bindtap="nextadd" data-id="{{item.customerId}}" data-number="{{item.roomNumber}}">
-		   <view class="{{item.status==1?'numss':'numss-1'}}">{{item.roomNumber}}</view>
-		   <view class="{{item.status==1?'customer-list4':'customer-list5'}}">
-			  <view wx:if="{{item.status==1}}">
-				  <image src="http://cdn.xiaodingdang1.com/2025/06/26/847b5a77f8d448a5a51dd32da1012772.png" mode="" style="width: 60rpx;height: 60rpx;" wx:if="{{item.status==1}}" catchtap="roomDelete" data-id="{{item.customerId}}"/>
-				  <image src="http://cdn.xiaodingdang1.com/2025/06/26/d22457da674b47d4911053210891a325.png" mode=""  style="width: 60rpx;height: 60rpx;margin-left: 11rpx;"/>
-			  </view>
-			  <view wx:if="{{item.status==0}}">
-				<image src="http://cdn.xiaodingdang1.com/2025/06/26/15d64f4ecc5149d6a36cb171af9bb528.png" mode=""  style="width: 60rpx;height: 60rpx;"/>
-			</view>
-			  <view class="{{item.status==1?'customer-list4-1':'customer-list4-1-1'}}">{{item.customerName}}</view>
-			  <view class="{{item.status==1?'customer-list4-2':'customer-list4-2-2'}}"customer-list4-2>{{item.startDate}}</view>
-		   </view>
-		</view>
+  <!-- A. 模板库列表弹窗 -->
+  <view class="glass-modal-content modal-large" wx:if="{{modalType === 'templateList'}}" catchtap="none">
+    <view class="modal-header">
+      <text class="modal-title">餐单模板库</text>
+      <view class="modal-close" bindtap="closeModal">×</view>
+    </view>
+    
+    <view class="search-section">
+      <input type="text" class="modal-input search-input" placeholder="🔍 搜索模板名称" value="{{templateSearchName}}" bindinput="onTemplateSearchInput"/>
+      <view class="type-filters">
+        <view class="filter-tag {{templateFilterType === '' ? 'filter-active' : ''}}" bindtap="filterTemplateType" data-type="">全部</view>
+        <view class="filter-tag {{templateFilterType === 'DAY' ? 'filter-active' : ''}}" bindtap="filterTemplateType" data-type="DAY">日模板</view>
+        <view class="filter-tag {{templateFilterType === 'WEEK' ? 'filter-active' : ''}}" bindtap="filterTemplateType" data-type="WEEK">周模板</view>
+        <view class="filter-tag {{templateFilterType === 'MONTH' ? 'filter-active' : ''}}" bindtap="filterTemplateType" data-type="MONTH">月模板</view>
+      </view>
+    </view>
 
-	</view>
+    <scroll-view scroll-y="true" class="modal-list-scroll">
+      <view class="template-empty" wx:if="{{templateList.length === 0}}">
+        <text>📭 暂无相关模板，可点击上方「另存模板」创建</text>
+      </view>
+      <view class="template-card" wx:for="{{templateList}}" wx:key="templateId">
+        <view class="card-top">
+          <view class="card-name-row">
+            <text class="template-name">{{item.templateName}}</text>
+            <view class="preset-tag" wx:if="{{item.isPreset}}">平台</view>
+            <view class="custom-tag" wx:else>自建</view>
+          </view>
+          <text class="template-type-badge">{{item.templateType === 'DAY' ? '日' : (item.templateType === 'WEEK' ? '周' : '月')}}模板 ({{item.cycleLength}}天)</text>
+        </view>
+        <view class="template-desc" wx:if="{{item.description}}">{{item.description}}</view>
+        <view class="template-tags-row">
+          <text class="tag-item" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">#{{tag}}</text>
+        </view>
+        <view class="card-bottom">
+          <text class="use-count">🔥 已使用 {{item.useCount || 0}} 次</text>
+          <view class="card-actions">
+            <view class="action-item delete-action" wx:if="{{!item.isPreset}}" catchtap="onDeleteTemplate" data-id="{{item.templateId}}" data-name="{{item.templateName}}">删除</view>
+            <view class="action-item apply-action" catchtap="onApplyTemplateClick" data-item="{{item}}">套用模板</view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- B. 另存为模板弹窗 -->
+  <view class="glass-modal-content" wx:if="{{modalType === 'saveAsTemplate'}}" catchtap="none">
+    <view class="modal-header">
+      <text class="modal-title">另存当前餐单为模板</text>
+      <view class="modal-close" bindtap="closeModal">×</view>
+    </view>
+    
+    <view class="modal-form">
+      <view class="form-row">
+        <text class="form-label">模板名称 <text class="required">*</text></text>
+        <input type="text" class="modal-input" placeholder="输入模板名称 (≤100字)" value="{{saveTemplateForm.templateName}}" bindinput="onSaveTemplateFormInput" data-field="templateName"/>
+      </view>
+
+      <view class="form-row">
+        <text class="form-label">模板类型</text>
+        <radio-group class="form-radio-group" bindchange="onSaveTemplateFormInput" data-field="templateType">
+          <label class="radio-label"><radio value="DAY" checked="{{saveTemplateForm.templateType === 'DAY'}}"/> 日</label>
+          <label class="radio-label"><radio value="WEEK" checked="{{saveTemplateForm.templateType === 'WEEK'}}"/> 周</label>
+          <label class="radio-label"><radio value="MONTH" checked="{{saveTemplateForm.templateType === 'MONTH'}}"/> 月</label>
+        </radio-group>
+      </view>
+
+      <view class="form-row">
+        <text class="form-label">模板标签</text>
+        <input type="text" class="modal-input" placeholder="输入标签，用逗号分隔，如: 顺产,催乳" value="{{saveTemplateForm.tags}}" bindinput="onSaveTemplateFormInput" data-field="tags"/>
+      </view>
+
+      <view class="form-row">
+        <text class="form-label">说明描述</text>
+        <textarea class="modal-textarea" placeholder="请输入模板描述 (≤500字)" value="{{saveTemplateForm.description}}" bindinput="onSaveTemplateFormInput" data-field="description"></textarea>
+      </view>
+
+      <view class="form-row">
+        <text class="form-label">数据来源时间段 <text class="required">*</text></text>
+        <view class="range-pickers">
+          <picker mode="date" value="{{saveTemplateForm.startDate}}" bindchange="onSaveTemplateFormInput" data-field="startDate">
+            <view class="date-pick-box">{{saveTemplateForm.startDate}}</view>
+          </picker>
+          <text class="range-split">至</text>
+          <picker mode="date" value="{{saveTemplateForm.endDate}}" bindchange="onSaveTemplateFormInput" data-field="endDate">
+            <view class="date-pick-box">{{saveTemplateForm.endDate}}</view>
+          </picker>
+        </view>
+      </view>
+
+      <view class="modal-footer-btns">
+        <view class="modal-btn btn-cancel" bindtap="closeModal">取消</view>
+        <view class="modal-btn btn-submit" bindtap="submitSaveAsTemplate">确定保存</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- C. 套用模板配置弹窗 -->
+  <view class="glass-modal-content" wx:if="{{modalType === 'applyTemplate'}}" catchtap="none">
+    <view class="modal-header">
+      <text class="modal-title">套用模板《{{selectedTemplate.templateName}}》</text>
+      <view class="modal-close" bindtap="closeModal">×</view>
+    </view>
+
+    <view class="modal-form">
+      <view class="form-row">
+        <text class="form-label">目标客户</text>
+        <picker mode="selector" range="{{roomList}}" range-key="customerName" bindchange="onApplyTemplateFormInput" data-field="targetCustomerIndex">
+          <view class="date-pick-box select-picker-box">
+            {{applyTemplateForm.targetCustomerIndex >= 0 ? roomList[applyTemplateForm.targetCustomerIndex].customerName : '为空表示套用为全店标准餐单'}}
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-row">
+        <text class="form-label">套用日期范围 <text class="required">*</text></text>
+        <view class="range-pickers">
+          <picker mode="date" value="{{applyTemplateForm.startDate}}" bindchange="onApplyTemplateFormInput" data-field="startDate">
+            <view class="date-pick-box">{{applyTemplateForm.startDate}}</view>
+          </picker>
+          <text class="range-split">至</text>
+          <picker mode="date" value="{{applyTemplateForm.endDate}}" bindchange="onApplyTemplateFormInput" data-field="endDate">
+            <view class="date-pick-box">{{applyTemplateForm.endDate}}</view>
+          </picker>
+        </view>
+      </view>
+
+      <view class="form-row">
+        <text class="form-label">冲突策略</text>
+        <view class="override-modes">
+          <view class="mode-item {{applyTemplateForm.overrideMode === 'SKIP' ? 'mode-active' : ''}}" bindtap="selectApplyOverrideMode" data-mode="SKIP">
+            <text class="mode-title">SKIP 跳过</text>
+            <text class="mode-desc">保护已有内容</text>
+          </view>
+          <view class="mode-item {{applyTemplateForm.overrideMode === 'OVERWRITE' ? 'mode-active' : ''}}" bindtap="selectApplyOverrideMode" data-mode="OVERWRITE">
+            <text class="mode-title">OVERWRITE 覆盖</text>
+            <text class="mode-desc">替换所有数据</text>
+          </view>
+          <view class="mode-item {{applyTemplateForm.overrideMode === 'MERGE' ? 'mode-active' : ''}}" bindtap="selectApplyOverrideMode" data-mode="MERGE">
+            <text class="mode-title">MERGE 合并</text>
+            <text class="mode-desc">仅填充空缺字段</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="modal-footer-btns">
+        <view class="modal-btn btn-cancel" bindtap="openModal" data-type="templateList">返回</view>
+        <view class="modal-btn btn-submit" bindtap="submitApplyTemplate">开始套用</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- D. 批量复制配置弹窗 -->
+  <view class="glass-modal-content" wx:if="{{modalType === 'batchCopy'}}" catchtap="none">
+    <view class="modal-header">
+      <text class="modal-title">批量复制餐单</text>
+      <view class="modal-close" bindtap="closeModal">×</view>
+    </view>
+
+    <view class="modal-form">
+      <view class="copy-type-tabs">
+        <view class="copy-tab-btn {{batchCopyForm.type === 'range' ? 'copy-tab-active' : ''}}" bindtap="switchBatchCopyType" data-type="range">范围段复制</view>
+        <view class="copy-tab-btn {{batchCopyForm.type === 'weekday' ? 'copy-tab-active' : ''}}" bindtap="switchBatchCopyType" data-type="weekday">按星期复制</view>
+      </view>
+
+      <view class="copy-section-content" wx:if="{{batchCopyForm.type === 'range'}}">
+        <view class="form-row">
+          <text class="form-label">源日期范围 <text class="required">*</text></text>
+          <view class="range-pickers">
+            <picker mode="date" value="{{batchCopyForm.sourceStartDate}}" bindchange="onBatchCopyInput" data-field="sourceStartDate">
+              <view class="date-pick-box">{{batchCopyForm.sourceStartDate}}</view>
+            </picker>
+            <text class="range-split">至</text>
+            <picker mode="date" value="{{batchCopyForm.sourceEndDate}}" bindchange="onBatchCopyInput" data-field="sourceEndDate">
+              <view class="date-pick-box">{{batchCopyForm.sourceEndDate}}</view>
+            </picker>
+          </view>
+        </view>
+        <view class="form-row">
+          <text class="form-label">目标起始日期 <text class="required">*</text></text>
+          <picker mode="date" value="{{batchCopyForm.targetStartDate}}" bindchange="onBatchCopyInput" data-field="targetStartDate">
+            <view class="date-pick-box">{{batchCopyForm.targetStartDate}}</view>
+          </picker>
+          <text class="tip-msg">后端自动算得结束日期为天数相同区间</text>
+        </view>
+      </view>
+
+      <view class="copy-section-content" wx:if="{{batchCopyForm.type === 'weekday'}}">
+        <view class="form-row">
+          <text class="form-label">源日期 <text class="required">*</text></text>
+          <picker mode="date" value="{{batchCopyForm.sourceDate}}" bindchange="onBatchCopyInput" data-field="sourceDate">
+            <view class="date-pick-box">{{batchCopyForm.sourceDate}}</view>
+          </picker>
+        </view>
+        <view class="form-row">
+          <text class="form-label">目标范围 <text class="required">*</text></text>
+          <view class="range-pickers">
+            <picker mode="date" value="{{batchCopyForm.targetStartDate}}" bindchange="onBatchCopyInput" data-field="targetStartDate">
+              <view class="date-pick-box">{{batchCopyForm.targetStartDate}}</view>
+            </picker>
+            <text class="range-split">至</text>
+            <picker mode="date" value="{{batchCopyForm.targetEndDate}}" bindchange="onBatchCopyInput" data-field="targetEndDate">
+              <view class="date-pick-box">{{batchCopyForm.targetEndDate}}</view>
+            </picker>
+          </view>
+        </view>
+      </view>
+
+      <view class="form-row" wx:if="{{batchCopyForm.type === 'range'}}">
+        <text class="form-label">复制的餐次 (默认全复制)</text>
+        <view class="field-mask-group">
+          <view class="mask-chip {{batchCopyForm.fieldMask.indexOf('BREAKFAST') > -1 ? 'mask-chip-active' : ''}}" bindtap="toggleFieldMask" data-field="BREAKFAST">早餐</view>
+          <view class="mask-chip {{batchCopyForm.fieldMask.indexOf('MORNING_TEA') > -1 ? 'mask-chip-active' : ''}}" bindtap="toggleFieldMask" data-field="MORNING_TEA">上午茶</view>
+          <view class="mask-chip {{batchCopyForm.fieldMask.indexOf('LUNCH') > -1 ? 'mask-chip-active' : ''}}" bindtap="toggleFieldMask" data-field="LUNCH">午餐</view>
+          <view class="mask-chip {{batchCopyForm.fieldMask.indexOf('AFTERNOON_TEA') > -1 ? 'mask-chip-active' : ''}}" bindtap="toggleFieldMask" data-field="AFTERNOON_TEA">下午茶</view>
+          <view class="mask-chip {{batchCopyForm.fieldMask.indexOf('DINNER') > -1 ? 'mask-chip-active' : ''}}" bindtap="toggleFieldMask" data-field="DINNER">晚餐</view>
+          <view class="mask-chip {{batchCopyForm.fieldMask.indexOf('NIGHT_SNACK') > -1 ? 'mask-chip-active' : ''}}" bindtap="toggleFieldMask" data-field="NIGHT_SNACK">夜宵</view>
+        </view>
+      </view>
+
+      <view class="form-row">
+        <text class="form-label">冲突策略</text>
+        <view class="override-modes">
+          <view class="mode-item {{batchCopyForm.overrideMode === 'SKIP' ? 'mode-active' : ''}}" bindtap="quickSetData" data-val="SKIP" data-target="batchCopyForm.overrideMode">
+            <text class="mode-title">SKIP</text>
+          </view>
+          <view class="mode-item {{batchCopyForm.overrideMode === 'OVERWRITE' ? 'mode-active' : ''}}" bindtap="quickSetData" data-val="OVERWRITE" data-target="batchCopyForm.overrideMode">
+            <text class="mode-title">OVERWRITE</text>
+          </view>
+          <view class="mode-item {{batchCopyForm.overrideMode === 'MERGE' ? 'mode-active' : ''}}" bindtap="quickSetData" data-val="MERGE" data-target="batchCopyForm.overrideMode">
+            <text class="mode-title">MERGE</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="modal-footer-btns">
+        <view class="modal-btn btn-cancel" bindtap="closeModal">取消</view>
+        <view class="modal-btn btn-submit" bindtap="submitBatchCopy">确定复制</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- E. 批量修改某餐弹窗 -->
+  <view class="glass-modal-content" wx:if="{{modalType === 'batchReplace'}}" catchtap="none">
+    <view class="modal-header">
+      <text class="modal-title">批量修改特定餐次 (已选{{selectedDates.length}}天)</text>
+      <view class="modal-close" bindtap="closeModal">×</view>
+    </view>
+
+    <view class="modal-form">
+      <view class="form-row">
+        <text class="form-label">选择替换的餐次 <text class="required">*</text></text>
+        <view class="field-mask-group">
+          <view class="mask-chip {{batchReplaceForm.mealType === 'BREAKFAST' ? 'mask-chip-active' : ''}}" bindtap="selectReplaceMealType" data-type="BREAKFAST">早餐</view>
+          <view class="mask-chip {{batchReplaceForm.mealType === 'MORNING_TEA' ? 'mask-chip-active' : ''}}" bindtap="selectReplaceMealType" data-type="MORNING_TEA">上午茶</view>
+          <view class="mask-chip {{batchReplaceForm.mealType === 'LUNCH' ? 'mask-chip-active' : ''}}" bindtap="selectReplaceMealType" data-type="LUNCH">午餐</view>
+          <view class="mask-chip {{batchReplaceForm.mealType === 'AFTERNOON_TEA' ? 'mask-chip-active' : ''}}" bindtap="selectReplaceMealType" data-type="AFTERNOON_TEA">下午茶</view>
+          <view class="mask-chip {{batchReplaceForm.mealType === 'DINNER' ? 'mask-chip-active' : ''}}" bindtap="selectReplaceMealType" data-type="DINNER">晚餐</view>
+          <view class="mask-chip {{batchReplaceForm.mealType === 'NIGHT_SNACK' ? 'mask-chip-active' : ''}}" bindtap="selectReplaceMealType" data-type="NIGHT_SNACK">夜宵</view>
+        </view>
+      </view>
+
+      <view class="form-row">
+        <text class="form-label">替换内容</text>
+        <textarea class="modal-textarea" placeholder="输入新的餐品品名 (留空代表清空该餐)" value="{{batchReplaceForm.content}}" bindinput="onBatchReplaceInput" data-field="content"></textarea>
+      </view>
+
+      <view class="form-row">
+        <label class="checkbox-row-label">
+          <checkbox value="true" checked="{{batchReplaceForm.createIfMissing}}" bindchange="quickSetData" data-target="batchReplaceForm.createIfMissing"/>
+          若日期没有餐单记录，则自动先建空记录
+        </label>
+      </view>
+
+      <view class="modal-footer-btns">
+        <view class="modal-btn btn-cancel" bindtap="closeModal">取消</view>
+        <view class="modal-btn btn-submit" bindtap="submitBatchReplace">确定修改</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- F. 一键生成客户餐单弹窗 -->
+  <view class="glass-modal-content" wx:if="{{modalType === 'generateCustomer'}}" catchtap="none">
+    <view class="modal-header">
+      <text class="modal-title">一键从标准餐单生成客户餐单</text>
+      <view class="modal-close" bindtap="closeModal">×</view>
+    </view>
+
+    <view class="modal-form">
+      <view class="form-row">
+        <text class="form-label">生成时间范围 <text class="required">*</text></text>
+        <view class="range-pickers">
+          <picker mode="date" value="{{generateCustomerForm.startDate}}" bindchange="onGenerateCustomerFormInput" data-field="startDate">
+            <view class="date-pick-box">{{generateCustomerForm.startDate}}</view>
+          </picker>
+          <text class="range-split">至</text>
+          <picker mode="date" value="{{generateCustomerForm.endDate}}" bindchange="onGenerateCustomerFormInput" data-field="endDate">
+            <view class="date-pick-box">{{generateCustomerForm.endDate}}</view>
+          </picker>
+        </view>
+      </view>
+
+      <view class="form-row">
+        <text class="form-label">冲突策略</text>
+        <view class="override-modes">
+          <view class="mode-item {{generateCustomerForm.overrideMode === 'SKIP' ? 'mode-active' : ''}}" bindtap="quickSetData" data-val="SKIP" data-target="generateCustomerForm.overrideMode">
+            <text class="mode-title">SKIP 跳过</text>
+          </view>
+          <view class="mode-item {{generateCustomerForm.overrideMode === 'OVERWRITE' ? 'mode-active' : ''}}" bindtap="quickSetData" data-val="OVERWRITE" data-target="generateCustomerForm.overrideMode">
+            <text class="mode-title">OVERWRITE 覆盖</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="modal-footer-btns">
+        <view class="modal-btn btn-cancel" bindtap="closeModal">取消</view>
+        <view class="modal-btn btn-submit" bindtap="submitGenerateCustomer">确定生成</view>
+      </view>
+    </view>
+  </view>
 
 </view>
-</view>
-<view class="bottomSave" wx:if="{{tabIndex==0}}" bindtap="save">
-    <view class="save">
-		保存
-	</view>
-  </view>
