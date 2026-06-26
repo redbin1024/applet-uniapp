@@ -95,6 +95,18 @@
   </view>
 </view>
 
+<!-- ======= CHEF 厨师专属菜单 ======= -->
+<view wx:elif="{{roleCode === 'CHEF'}}" class="tenant-grid">
+  <!-- 1. 餐单管理 -->
+  <view class="tenant-card" bindtap="onMenuClick" data-id="menu_manage">
+    <view class="icon-wrapper grad-violet">
+      <view class="icon-svg icon-clipboard"></view>
+    </view>
+    <view class="card-title">餐单管理</view>
+    <view class="card-desc">配置标准餐单与客户餐单</view>
+  </view>
+</view>
+
 <!-- ======= 其他角色通用菜单网格 ======= -->
 <view wx:else class="tenant-grid">
   <!-- 1. 客资管理 -->
@@ -122,6 +134,20 @@
     </view>
     <view class="card-title">房态管理</view>
     <view class="card-desc">智能化排房系统</view>
+  </view>
+
+  <!-- 3b. 餐单管理（管理员专属） -->
+  <view
+    class="tenant-card"
+    bindtap="onMenuClick"
+    data-id="menu_manage"
+    wx:if="{{ isAdmin }}"
+  >
+    <view class="icon-wrapper grad-violet">
+      <view class="icon-svg icon-clipboard"></view>
+    </view>
+    <view class="card-title">餐单管理</view>
+    <view class="card-desc">配置标准餐单与客户餐单</view>
   </view>
 
   <!-- 4. 房间管理（排房系统管理员专属） / 后台配置（非排房系统或非管理员） -->

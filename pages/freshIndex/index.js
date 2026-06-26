@@ -68,6 +68,17 @@ Page({
     this._initUserState();
     this._fetchNurseData();
     this._fetchWxTemplate();
+
+    // 覆盖全局 overShare 的分享逻辑，确保包含最新的 companyName 状态
+    const shareCallback = () => {
+      const title = this.data.isRoomSystem ? '排房系统' : (this.data.companyName || '宝妈小叮当');
+      return {
+        title: title,
+        path: '/pages/freshIndex/index'
+      };
+    };
+    this.onShareAppMessage = shareCallback;
+    this.onShareTimeline = shareCallback;
   },
 
   // ─────────────────────────────────────────────
@@ -183,13 +194,6 @@ Page({
   // 主页面事件
   // ─────────────────────────────────────────────
 
-  /** 跳转到投诉/提醒列表 */
-  onComplaintTap() {
-    wx.navigateTo({
-      url: `/pages/complaint/complaintList/complaint?ifType=${this.data.codeType}`,
-    });
-  },
-
   /** 跳转到设置页 */
   onInstallTap() {
     wx.navigateTo({
@@ -224,6 +228,28 @@ Page({
   // ─────────────────────────────────────────────
   // 工具方法
   // ─────────────────────────────────────────────
+
+  /**
+   * 用户点击右上角分享
+   */
+  onShareAppMessage(options) {
+    const title = this.data.isRoomSystem ? '排房系统' : (this.data.companyName || '宝妈小叮当');
+    return {
+      title: title,
+      path: '/pages/freshIndex/index'
+    };
+  },
+
+  /**
+   * 分享到朋友圈
+   */
+  onShareTimeline() {
+    const title = this.data.isRoomSystem ? '排房系统' : (this.data.companyName || '宝妈小叮当');
+    return {
+      title: title,
+      path: '/pages/freshIndex/index'
+    };
+  },
 
   /** 展示轻提示 */
   _showToast(msg) {

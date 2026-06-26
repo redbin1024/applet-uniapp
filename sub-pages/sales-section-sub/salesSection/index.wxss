@@ -244,10 +244,51 @@
   color: #9ca3af;
 }
 
-.stats-grid {
+.stats-grid-top {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.stats-grid-bottom {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16rpx;
+}
+
+/* 对四列小卡片进行单独微调，防止拥挤 */
+.stats-grid-bottom .stat-item {
+  padding: 20rpx 14rpx;
+  border-radius: 20rpx;
+}
+
+.stats-grid-bottom .stat-icon-wrapper {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 12rpx;
+}
+
+.stats-grid-bottom .stat-icon-wrapper .icon-svg {
+  width: 26rpx;
+  height: 26rpx;
+}
+
+.stats-grid-bottom .stat-chevron {
+  width: 24rpx;
+  height: 24rpx;
+  display: block; /* 显式恢复显示小箭头 */
+}
+
+.stats-grid-bottom .stat-value {
+  font-size: 38rpx;
+  margin-top: 12rpx;
+  font-weight: bold;
+}
+
+.stats-grid-bottom .stat-label {
+  font-size: 22rpx;
+  margin-top: 4rpx;
 }
 
 .stat-item {
@@ -353,34 +394,66 @@
   margin-top: 4rpx;
 }
 
-/* ===== 排列金额新样式 ===== */
+/* ===== 左右布局大卡片新样式 ===== */
 .stat-item-double {
-  padding: 24rpx 16rpx;
+  padding: 28rpx 16rpx; /* 调整左右内边距释放空间，高度适度宽裕 */
+  position: relative; /* 为小箭头绝对定位做铺垫 */
+}
+
+/* 箭头在右侧正中间定位 */
+.stat-item-double .stat-chevron {
+  position: absolute;
+  right: 16rpx; /* 移到贴近内边距边缘，腾出左侧空间 */
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24rpx;
+  height: 24rpx;
+}
+
+.stat-double-content {
+  display: flex;
+  align-items: center;
+  gap: 12rpx; /* 缩减图标与数据间隙，释放横向空间 */
+}
+
+/* 双行卡片图标缩放到 52rpx */
+.stat-item-double .stat-icon-wrapper {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 12rpx;
+}
+
+.stat-item-double .stat-icon-wrapper .icon-svg {
+  width: 26rpx;
+  height: 26rpx;
 }
 
 .stat-double-values {
-  margin-top: 12rpx;
   display: flex;
   flex-direction: column;
-  gap: 8rpx;
+  gap: 10rpx; /* 行距微调，饱满有度 */
+  margin-top: 0;
 }
 
 .stat-double-row {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: 8rpx; /* 标签和值之间的间隙设为 8rpx，非常紧凑 */
   line-height: 1.2;
 }
 
 .double-label {
-  font-size: 20rpx;
+  font-size: 24rpx; /* 标签字号设为 24rpx */
   color: #6b7280;
   font-weight: 500;
+  white-space: nowrap; /* 强制禁止折行 */
 }
 
 .double-value {
-  font-size: 26rpx;
+  font-size: 32rpx; /* 数值字号设为 32rpx */
   font-weight: bold;
+  white-space: nowrap; /* 强制禁止折行 */
 }
 
 /* ===============================

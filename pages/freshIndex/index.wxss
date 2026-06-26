@@ -102,8 +102,8 @@
   justify-content: center;
 }
 .logout-icon {
-  width: 32rpx;
-  height: 32rpx;
+  width: 48rpx;
+  height: 48rpx;
 }
 
 /* Hero Section */
@@ -885,3 +885,22 @@
 .chef-content-offset {
   height: 160rpx;
 }
+
+/* 重置微信小程序 button 默认的边框和间距，使分享按钮与“提醒”、“设置”完美统一 */
+.share-btn-reset {
+  margin: 0 !important;
+  padding: 12rpx 24rpx !important;
+  background: #f1f5f9 !important;
+  border-radius: 100rpx !important;
+  line-height: normal !important;
+  border: none !important;
+  font-weight: normal !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+}
+.share-btn-reset::after {
+  border: none !important;
+}
+

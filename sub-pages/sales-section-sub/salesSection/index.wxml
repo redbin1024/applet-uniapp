@@ -62,20 +62,6 @@
                 >{{ item.name }}</view
               >
             </view>
-            <picker
-              bindchange="bindPickerChange3"
-              mode="selector"
-              value="{{ indexSel2 }}"
-              range="{{ cloeList1 }}"
-              range-key="name"
-              class="date-picker"
-            >
-              <view class="date-picker-inner">
-                <text class="icon-svg icon-calendar"></text>
-                <text class="date-text">{{ choicename }}</text>
-                <text class="icon-svg icon-chevron-down"></text>
-              </view>
-            </picker>
           </view>
         </view>
 
@@ -94,20 +80,46 @@
           </picker>
         </view>
 
-        <view class="stats-grid">
-          <view class="stat-item" bindtap="mkList">
-            <view class="stat-top">
+        <view class="stats-grid-top">
+          <view class="stat-item stat-item-double" bindtap="mkList">
+            <view class="stat-double-content">
               <view class="stat-icon-wrapper bg-blue-50">
                 <view class="icon-svg icon-user-plus text-blue-600"></view>
               </view>
-              <view class="icon-svg icon-chevron-right stat-chevron"></view>
+              <view class="stat-double-values">
+                <view class="stat-double-row text-blue-600">
+                  <text class="double-label">总客:</text>
+                  <text class="double-value">{{ leadStats.totalLeads || 0 }}</text>
+                </view>
+                <view class="stat-double-row text-blue-600">
+                  <text class="double-label">毛客:</text>
+                  <text class="double-value">{{ leadStats.leads || 0 }}</text>
+                </view>
+              </view>
             </view>
-            <view class="stat-value text-blue-600">{{
-              leadStats.leads || 0
-            }}</view>
-            <view class="stat-label">毛客</view>
+            <view class="icon-svg icon-chevron-right stat-chevron"></view>
           </view>
 
+          <view class="stat-item stat-item-double">
+            <view class="stat-double-content">
+              <view class="stat-icon-wrapper bg-rose-50">
+                <view class="icon-svg icon-dollar-sign text-rose-600"></view>
+              </view>
+              <view class="stat-double-values">
+                <view class="stat-double-row text-rose-600">
+                  <text class="double-label">合同:</text>
+                  <text class="double-value">¥{{ filter.toWan(leadStats.amount) }}</text>
+                </view>
+                <view class="stat-double-row text-rose-600">
+                  <text class="double-label">实收:</text>
+                  <text class="double-value">¥{{ filter.toWan(leadStats.receivedAmount) }}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view class="stats-grid-bottom">
           <view class="stat-item" bindtap="followup">
             <view class="stat-top">
               <view class="stat-icon-wrapper bg-indigo-50">
@@ -158,24 +170,6 @@
               leadStats.deals || 0
             }}</view>
             <view class="stat-label">成交</view>
-          </view>
-
-          <view class="stat-item stat-item-double">
-            <view class="stat-top">
-              <view class="stat-icon-wrapper bg-rose-50">
-                <view class="icon-svg icon-dollar-sign text-rose-600"></view>
-              </view>
-            </view>
-            <view class="stat-double-values">
-              <view class="stat-double-row text-rose-600">
-                <text class="double-label">合同:</text>
-                <text class="double-value">¥{{ filter.toWan(leadStats.amount) }}</text>
-              </view>
-              <view class="stat-double-row text-rose-600">
-                <text class="double-label">实收:</text>
-                <text class="double-value">¥{{ filter.toWan(leadStats.receivedAmount) }}</text>
-              </view>
-            </view>
           </view>
         </view>
       </view>
@@ -312,39 +306,55 @@
         </view>
 
         <!-- 筛选器 — 按 isSalesRole 区分 -->
-        <!-- 非SALES：负责人 + 本月/历史 + 导出 -->
-        <view class="list-filters" wx:if="{{ !isSalesRole }}">
-          <picker
-            bindchange="bindPickerChange4"
-            mode="selector"
-            value="{{ choiceIndex1 }}"
-            range="{{ userPage }}"
-            range-key="name"
-          >
-            <view class="filter-picker-btn">
-              <text class="filter-label">筛选:</text>
-              <text class="filter-value">{{ nickname }}</text>
-              <view class="icon-svg icon-chevron-down"></view>
+        <!-- 非SALES：姓名搜索 + 导出 + 负责人 + 本月/自定义 -->
+        <view
+          class="list-filters-col"
+          wx:if="{{ !isSalesRole }}"
+        >
+          <view class="search-export-row">
+            <view class="search-wrap">
+              <view class="icon-svg icon-search search-icon"></view>
+              <input
+                type="text"
+                placeholder="请输入客户姓名"
+                bindinput="bindInput"
+                class="search-input"
+              />
             </view>
-          </picker>
-          <picker
-            bindchange="bindPickerChange5"
-            mode="selector"
-            value="{{ choiceIndex2 }}"
-            range="{{ downList }}"
-            range-key="name"
-          >
-            <view class="filter-picker-btn">
-              <text class="filter-label">筛选:</text>
-              <text class="filter-value">{{
-                timeCycle == 'month' ? '本月' : '历史'
-              }}</text>
-              <view class="icon-svg icon-chevron-down"></view>
+            <view class="export-btn" bindtap="openExportPanel">
+              <view class="icon-svg icon-download"></view>
+              <text>导出客资</text>
             </view>
-          </picker>
-          <view class="export-btn" bindtap="openExportPanel">
-            <view class="icon-svg icon-download"></view>
-            <text>导出客资</text>
+          </view>
+          <view class="filter-row">
+            <picker
+              bindchange="bindPickerChange4"
+              mode="selector"
+              value="{{ choiceIndex1 }}"
+              range="{{ userPage }}"
+              range-key="name"
+            >
+              <view class="filter-picker-btn">
+                <text class="filter-label">筛选:</text>
+                <text class="filter-value">{{ nickname }}</text>
+                <view class="icon-svg icon-chevron-down"></view>
+              </view>
+            </picker>
+            <picker
+              bindchange="bindPickerChange5"
+              mode="selector"
+              value="{{ choiceIndex2 }}"
+              range="{{ downList }}"
+              range-key="name"
+            >
+              <view class="filter-picker-btn">
+                <text class="filter-label">筛选:</text>
+                <text class="filter-value">{{
+                  timeCycle == 'month' ? '本月' : '自定义'
+                }}</text>
+                <view class="icon-svg icon-chevron-down"></view>
+              </view>
+            </picker>
           </view>
         </view>
 
@@ -390,12 +400,27 @@
               <view class="filter-picker-btn">
                 <text class="filter-label">筛选:</text>
                 <text class="filter-value">{{
-                  timeCycle == 'month' ? '本月' : '历史'
+                  timeCycle == 'month' ? '本月' : '自定义'
                 }}</text>
                 <view class="icon-svg icon-chevron-down"></view>
               </view>
             </picker>
           </view>
+        </view>
+
+        <!-- 列表自定义起止时间选择器 -->
+        <view class="custom-date-row" wx:if="{{ timeCycle == 'custom' }}" style="margin: 16rpx 24rpx 24rpx 24rpx;">
+          <picker mode="date" value="{{ listStartDate }}" bindchange="bindListStartDateChange">
+            <view class="date-picker-box">
+              {{ listStartDate || '开始日期' }}
+            </view>
+          </picker>
+          <text class="date-sep">至</text>
+          <picker mode="date" value="{{ listEndDate }}" bindchange="bindListEndDateChange">
+            <view class="date-picker-box">
+              {{ listEndDate || '结束日期' }}
+            </view>
+          </picker>
         </view>
 
         <!-- 客户列表 -->

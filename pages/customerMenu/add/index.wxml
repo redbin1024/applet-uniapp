@@ -20,16 +20,13 @@
   <!-- ===== 快捷操作按钮组（标准餐单下展示） ===== -->
   <view class="quick-actions" wx:if="{{tabIndex == 0}}">
     <view class="action-btn-item btn-secondary" bindtap="openModal" data-type="templateList">
-      <text class="btn-icon">🗂</text>
       <text>模板库</text>
     </view>
     <view class="action-btn-item btn-secondary" bindtap="openModal" data-type="saveAsTemplate">
-      <text class="btn-icon">💾</text>
       <text>另存模板</text>
     </view>
     <view class="action-btn-item {{isBatchMode ? 'btn-primary-active' : 'btn-secondary'}}" bindtap="toggleBatchMode">
-      <text class="btn-icon">⚡</text>
-      <text>{{isBatchMode ? '退出批量' : '批量复制'}}</text>
+      <text>{{isBatchMode ? '退出批量' : '批量操作'}}</text>
     </view>
   </view>
 

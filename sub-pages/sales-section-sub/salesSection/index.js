@@ -63,8 +63,10 @@ Page({
     intentLeve: '高意向',
     downList: [
       { name: '本月', timeCycle: 'month' },
-      { name: '历史', timeCycle: '' },
+      { name: '自定义', timeCycle: 'custom' },
     ],
+    listStartDate: '',
+    listEndDate: '',
     timeCycle: 'month',
     pageSize: 10,
     pageNum: 1,
@@ -76,14 +78,9 @@ Page({
     nickname: '负责人',
     userPage: [],
     tagGroupList: [],   // 原 tagGroup 数据（避免与方法名冲突）
-    indexSel: 0,
     queryPeriod: 0,
-    choiceIndex: -1,
-    choicename: '历史',
     newMonth: -1,
     year: '',
-    cloeList: [],
-    cloeList1: [],
     leadStats: {},
     getMyReminders: [],
     timeTabIndex: 1,
@@ -146,9 +143,10 @@ Page({
       isSalesRole,
       'exportForm.createTimeStart': monthRange.start,
       'exportForm.createTimeEnd': monthRange.end,
+      listStartDate: monthRange.start,
+      listEndDate: monthRange.end,
     });
 
-    this.getDateSixMonthsBefore();
     this.getMyReminders();
     this.getnewLeadStats();
     this.fetchTagGroup();
@@ -199,7 +197,7 @@ Page({
   // ---- UI 交互 ----
   timeTab(e) {
     const { index, month } = e.currentTarget.dataset;
-    this.setData({ timeTabIndex: index, newMonth: month, choicename: '历史' });
+    this.setData({ timeTabIndex: index, newMonth: month });
     if (month == 5) {
       if (!this.data.startDate || !this.data.endDate) {
         const today = getDateStr(new Date());
@@ -268,47 +266,7 @@ Page({
     });
   },
 
-  getDateSixMonthsBefore() {
-    const dateOptions1 = [];
-    const dateOptions = [{ month: -1, name: '本月' }];
 
-    const now = new Date();
-    let year = now.getFullYear();
-    let mon = now.getMonth() + 1;
-
-    for (let i = 0; i < 6; i++) {
-      if (mon <= 0) {
-        year -= 1;
-        mon += 12;
-      }
-      const monStr = mon < 10 ? '0' + mon : String(mon);
-      const entry = { name: `${year}-${monStr}`, year, month: mon };
-      dateOptions.push(entry);
-      dateOptions1.push(entry);
-      mon -= 1;
-    }
-
-    const historyEntry = { month: -2, name: '历史' };
-    dateOptions.push(historyEntry);
-    dateOptions1.push(historyEntry);
-
-    this.setData({ cloeList: dateOptions, cloeList1: dateOptions1 });
-  },
-
-  bindPickerChange3(e) {
-    const value = e.detail.value;
-    const item = this.data.cloeList1[value];
-    this.setData({
-      indexSel: value,
-      queryPeriod: value,
-      choiceIndex: value,
-      choicename: item.name,
-      newMonth: item.month,
-      year: item.year,
-      timeTabIndex: -1,
-    });
-    this.getnewLeadStats();
-  },
 
   /** 标签分类统计（原方法名 tagGroup 与数据字段冲突，改为 fetchTagGroup） */
   fetchTagGroup() {
@@ -355,14 +313,20 @@ Page({
     const { pageSize, pageNum, timeCycle, userId, intentLeve, isSalesRole, keyword, remindIndex } = this.data;
     const data = { pageSize, pageNum };
 
-    if (timeCycle)                 data.timeCycle = timeCycle;
+    if (timeCycle) {
+      if (timeCycle === 'custom') {
+        if (this.data.listStartDate) data.createTimeStart = this.data.listStartDate + ' 00:00:00';
+        if (this.data.listEndDate)   data.createTimeEnd   = this.data.listEndDate + ' 23:59:59';
+      } else {
+        data.timeCycle = timeCycle;
+      }
+    }
     if (userId)                    data.followerId = userId;
     if (intentLeve !== '全部')     data.intentLeve = intentLeve;
+    if (keyword)                   data.name = keyword;
 
     // SALES 角色专用参数
     if (isSalesRole) {
-      if (keyword) data.name = keyword;
-
       const remindMap = { '1': true, '2': false };
       const reminderStatus = remindMap[String(remindIndex)];
       if (reminderStatus !== undefined) data.reminderStatus = reminderStatus;
@@ -389,15 +353,27 @@ Page({
   bindPickerChange5(e) {
     const value = e.detail.value;
     const { timeCycle } = this.data.downList[value];
-    this.setData({ timeCycle, choiceIndex2: value });
+    this.setData({ timeCycle, choiceIndex2: value, pageNum: 1 });
     this.getList();
     this.getmyStats();
+  },
+
+  bindListStartDateChange(e) {
+    this.setData({ listStartDate: e.detail.value, pageNum: 1 });
+    this.getList();
+  },
+
+  bindListEndDateChange(e) {
+    this.setData({ listEndDate: e.detail.value, pageNum: 1 });
+    this.getList();
   },
 
   /** 我的客户统计 */
   getmyStats() {
     const data = {};
-    if (this.data.timeCycle) data.timeCycle = this.data.timeCycle;
+    if (this.data.timeCycle && this.data.timeCycle !== 'custom') {
+      data.timeCycle = this.data.timeCycle;
+    }
 
     axios.get(api.myStats, data).then(res => {
       if (res.data.code == 200) {

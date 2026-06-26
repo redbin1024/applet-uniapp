@@ -31,7 +31,7 @@ Component({
 
 			const adminOnlyIds = ['room_manage', 'employee'];
 			const isAdmin = ['ADMIN', 'APP_SUPER_ADMIN', 'BOSS'].includes(roleCode);
-			const roomSystemAllowed = ['customer', 'order', 'room', 'room_manage', 'employee', 'material', 'analytics'];
+			const roomSystemAllowed = ['customer', 'order', 'room', 'room_manage', 'employee', 'material', 'analytics', 'menu_manage'];
 			const postpartumAllowed = ['partum', 'postpartum_leave', 'customer', 'service_record', 'postpartum_order', 'material'];
 			const salesManagerAllowed = ['customer', 'order', 'room', 'analytics'];
 
@@ -53,6 +53,15 @@ Component({
 					});
 					return;
 				}
+			}
+
+			// 餐单管理仅管理员与厨师可用
+			if (id === 'menu_manage' && !isAdmin && roleCode !== 'CHEF') {
+				wx.showToast({
+					title: '需要管理员权限',
+					icon: 'none'
+				});
+				return;
 			}
 
 			if (isRoomSystem && roleCode !== 'POSTPARTUM' && roleCode !== 'SALES_MANAGER' && !roomSystemAllowed.includes(id)) {
@@ -106,7 +115,8 @@ Component({
 					'SALES_MANAGER': "/sub-pages/analysis-sub/dataAnalysis/index",
 					'default': "/pages/dataAnalysis/index"
 				},
-				material: "/sub-pages/material-sub/material/index/index"
+				material: "/sub-pages/material-sub/material/index/index",
+				menu_manage: "/pages/customerMenu/add/index"
 			};
 
 			const route = routeMap[id];

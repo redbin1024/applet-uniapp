@@ -391,6 +391,40 @@ Page({
     this.setData({ modalType: type });
     if (type === 'templateList') {
       this.getTemplateList();
+    } else if (type === 'batchCopy') {
+      const { selectedDates, date } = this.data;
+      if (selectedDates && selectedDates.length > 0) {
+        const sortedDates = [...selectedDates].sort((a, b) => new Date(a) - new Date(b));
+        const minDate = sortedDates[0];
+        const maxDate = sortedDates[sortedDates.length - 1];
+        this.setData({
+          'batchCopyForm.sourceStartDate': minDate,
+          'batchCopyForm.sourceEndDate': maxDate,
+          'batchCopyForm.sourceDate': minDate,
+        });
+      } else {
+        this.setData({
+          'batchCopyForm.sourceStartDate': date,
+          'batchCopyForm.sourceEndDate': date,
+          'batchCopyForm.sourceDate': date,
+        });
+      }
+    } else if (type === 'saveAsTemplate') {
+      const { selectedDates, date } = this.data;
+      if (selectedDates && selectedDates.length > 0) {
+        const sortedDates = [...selectedDates].sort((a, b) => new Date(a) - new Date(b));
+        const minDate = sortedDates[0];
+        const maxDate = sortedDates[sortedDates.length - 1];
+        this.setData({
+          'saveTemplateForm.startDate': minDate,
+          'saveTemplateForm.endDate': maxDate,
+        });
+      } else {
+        this.setData({
+          'saveTemplateForm.startDate': date,
+          'saveTemplateForm.endDate': date,
+        });
+      }
     }
   },
 
@@ -501,7 +535,9 @@ Page({
       selectedTemplate: item,
       modalType: 'applyTemplate',
       'applyTemplateForm.templateId': item.templateId,
-      'applyTemplateForm.targetCustomerId': ''
+      'applyTemplateForm.targetCustomerId': '',
+      'applyTemplateForm.startDate': this.data.date,
+      'applyTemplateForm.endDate': this.data.date
     });
   },
 
