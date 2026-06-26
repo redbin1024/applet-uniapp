@@ -318,23 +318,7 @@
         </view>
       </view>
 
-      <view class="form-row">
-        <text class="form-label">冲突策略</text>
-        <view class="override-modes">
-          <view class="mode-item {{applyTemplateForm.overrideMode === 'SKIP' ? 'mode-active' : ''}}" bindtap="selectApplyOverrideMode" data-mode="SKIP">
-            <text class="mode-title">SKIP 跳过</text>
-            <text class="mode-desc">保护已有内容</text>
-          </view>
-          <view class="mode-item {{applyTemplateForm.overrideMode === 'OVERWRITE' ? 'mode-active' : ''}}" bindtap="selectApplyOverrideMode" data-mode="OVERWRITE">
-            <text class="mode-title">OVERWRITE 覆盖</text>
-            <text class="mode-desc">替换所有数据</text>
-          </view>
-          <view class="mode-item {{applyTemplateForm.overrideMode === 'MERGE' ? 'mode-active' : ''}}" bindtap="selectApplyOverrideMode" data-mode="MERGE">
-            <text class="mode-title">MERGE 合并</text>
-            <text class="mode-desc">仅填充空缺字段</text>
-          </view>
-        </view>
-      </view>
+
 
       <view class="modal-footer-btns">
         <view class="modal-btn btn-cancel" bindtap="openModal" data-type="templateList">返回</view>
@@ -411,20 +395,7 @@
         </view>
       </view>
 
-      <view class="form-row">
-        <text class="form-label">冲突策略</text>
-        <view class="override-modes">
-          <view class="mode-item {{batchCopyForm.overrideMode === 'SKIP' ? 'mode-active' : ''}}" bindtap="quickSetData" data-val="SKIP" data-target="batchCopyForm.overrideMode">
-            <text class="mode-title">SKIP</text>
-          </view>
-          <view class="mode-item {{batchCopyForm.overrideMode === 'OVERWRITE' ? 'mode-active' : ''}}" bindtap="quickSetData" data-val="OVERWRITE" data-target="batchCopyForm.overrideMode">
-            <text class="mode-title">OVERWRITE</text>
-          </view>
-          <view class="mode-item {{batchCopyForm.overrideMode === 'MERGE' ? 'mode-active' : ''}}" bindtap="quickSetData" data-val="MERGE" data-target="batchCopyForm.overrideMode">
-            <text class="mode-title">MERGE</text>
-          </view>
-        </view>
-      </view>
+
 
       <view class="modal-footer-btns">
         <view class="modal-btn btn-cancel" bindtap="closeModal">取消</view>
@@ -493,17 +464,7 @@
         </view>
       </view>
 
-      <view class="form-row">
-        <text class="form-label">冲突策略</text>
-        <view class="override-modes">
-          <view class="mode-item {{generateCustomerForm.overrideMode === 'SKIP' ? 'mode-active' : ''}}" bindtap="quickSetData" data-val="SKIP" data-target="generateCustomerForm.overrideMode">
-            <text class="mode-title">SKIP 跳过</text>
-          </view>
-          <view class="mode-item {{generateCustomerForm.overrideMode === 'OVERWRITE' ? 'mode-active' : ''}}" bindtap="quickSetData" data-val="OVERWRITE" data-target="generateCustomerForm.overrideMode">
-            <text class="mode-title">OVERWRITE 覆盖</text>
-          </view>
-        </view>
-      </view>
+
 
       <view class="modal-footer-btns">
         <view class="modal-btn btn-cancel" bindtap="closeModal">取消</view>

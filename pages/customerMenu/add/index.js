@@ -52,7 +52,7 @@ Page({
     applyTemplateForm: {
       startDate: '',
       endDate: '',
-      overrideMode: 'SKIP',
+      overrideMode: 'OVERWRITE',
       targetCustomerId: ''
     },
 
@@ -66,7 +66,7 @@ Page({
       targetStartDate: '',
       sourceDate: '', // 星期复制用
       targetEndDate: '', // 星期复制用
-      overrideMode: 'SKIP',
+      overrideMode: 'OVERWRITE',
       fieldMask: ['BREAKFAST', 'MORNING_TEA', 'LUNCH', 'AFTERNOON_TEA', 'DINNER', 'NIGHT_SNACK'] // 默认全部复制
     },
     batchReplaceForm: {
@@ -78,7 +78,7 @@ Page({
       targetCustomerId: '',
       startDate: '',
       endDate: '',
-      overrideMode: 'SKIP'
+      overrideMode: 'OVERWRITE'
     }
   },
 
@@ -531,13 +531,21 @@ Page({
   // 触发套用
   onApplyTemplateClick(e) {
     const item = e.currentTarget.dataset.item;
+    const { selectedDates, date } = this.data;
+    let startDate = date;
+    let endDate = date;
+    if (selectedDates && selectedDates.length > 0) {
+      const sortedDates = [...selectedDates].sort((a, b) => new Date(a) - new Date(b));
+      startDate = sortedDates[0];
+      endDate = sortedDates[sortedDates.length - 1];
+    }
     this.setData({
       selectedTemplate: item,
       modalType: 'applyTemplate',
       'applyTemplateForm.templateId': item.templateId,
       'applyTemplateForm.targetCustomerId': '',
-      'applyTemplateForm.startDate': this.data.date,
-      'applyTemplateForm.endDate': this.data.date
+      'applyTemplateForm.startDate': startDate,
+      'applyTemplateForm.endDate': endDate
     });
   },
 
@@ -548,11 +556,7 @@ Page({
     this.setData({ [`applyTemplateForm.${field}`]: val });
   },
 
-  // 策略选择
-  selectApplyOverrideMode(e) {
-    const mode = e.currentTarget.dataset.mode;
-    this.setData({ 'applyTemplateForm.overrideMode': mode });
-  },
+
 
   // 确定套用
   submitApplyTemplate() {
