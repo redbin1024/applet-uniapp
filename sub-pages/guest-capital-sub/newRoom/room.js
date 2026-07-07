@@ -47,7 +47,9 @@ Page({
     currentIndex: 0,
     swiperDuration: "250",
     currentPage: 1,
-    pageSize: 10,
+    // 每页月份数与 swiper 一次显示的屏数（SWIPER_LENGTH=3）保持一致，
+    // 避免进入页面时一次性请求整页(10个月)甚至跨临界的两页(20个月)房态数据
+    pageSize: 3,
     total: 0,
     requesting: false,
     currentYear: new Date().getFullYear(),
@@ -154,7 +156,7 @@ Page({
       });
     }
     this.gethouseTypeList()
-    this.occupationRange()
+    // 默认在"入住查询"tab，房态管理表格数据(occupationRange)延迟到切换该 tab 时再请求
     const currentDate = new Date(); // 当前日期和时间
     const previousMonthDate = this.getPreviousMonth(currentDate);
     var y = currentDate.getFullYear()
