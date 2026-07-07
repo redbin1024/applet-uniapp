@@ -194,7 +194,7 @@
         <view class="form-label">实收</view>
         <view class="form-input-wrap">
           <input
-            type="number"
+            type="digit"
             name="paymentAmount"
             bindinput="inputPrice"
             value="{{ paymentAmount }}"
@@ -209,7 +209,7 @@
         <view class="form-label">未收</view>
         <view class="form-input-wrap">
           <input
-            type="number"
+            type="digit"
             name="unpaidAmount"
             value="{{ unpaidAmount }}"
             placeholder="请输入"
@@ -223,7 +223,7 @@
         <view class="form-label">其他收费</view>
         <view class="form-input-wrap">
           <input
-            type="number"
+            type="digit"
             name="otherAmount"
             value="{{ otherAmount }}"
             placeholder="请输入"

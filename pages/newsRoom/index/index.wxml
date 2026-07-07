@@ -175,7 +175,7 @@
       <view class="floors_1">
         <view class="floors_2">套餐价格</view>
         <view class="floor">
-          <input type="text" placeholder="请填写套餐价格" value="{{from2.packagePrice}}" style="width:80%;" bindinput="bindInput" data-name="from2.packagePrice"/>
+          <input type="digit" placeholder="请填写套餐价格" value="{{from2.packagePrice}}" style="width:80%;" bindinput="bindInput" data-name="from2.packagePrice"/>
         </view>
       </view>
       <view class="floors_1">

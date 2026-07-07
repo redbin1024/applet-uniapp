@@ -52,7 +52,7 @@
                 </view>
 
                 <input name="paymentAmount" bindinput="inputPrice" value="{{ detail.paymentAmount }}"
-                    style="width: 120rpx" placeholder="请输入" />
+                    style="width: 120rpx" placeholder="请输入" type="digit" />
             </view>
         </view>
         <view class="spice"> </view>
@@ -61,7 +61,7 @@
                 <view class="form_label">未收</view>
             </view>
             <view class="form_input">
-                <input type="number" name="unpaidAmount" placeholder="请输入"  value="{{ detail.unpaidAmount }}" />
+                <input type="digit" name="unpaidAmount" placeholder="请输入"  value="{{ detail.unpaidAmount }}" />
             </view>
         </view>
         <view class="spice"> </view>
@@ -70,7 +70,7 @@
                 <view class="form_label">其他费用</view>
             </view>
             <view class="form_input">
-                <input name="otherAmount" placeholder="请输入" bindinput="inputPrice1"  value="{{detail.otherAmount }}" />
+                <input name="otherAmount" placeholder="请输入" bindinput="inputPrice1"  value="{{detail.otherAmount }}" type="digit" />
             </view>
         </view>
         <view class="spice"> </view>

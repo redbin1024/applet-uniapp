@@ -69,7 +69,7 @@
             class="form-input pl-6" 
             name="price" 
             value="{{price}}" 
-            type="number" 
+            type="digit" 
             placeholder="请输入价格" 
           />
         </view>

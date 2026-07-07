@@ -145,7 +145,7 @@
                 <view class="form_label">实收</view>
             </view>
             <view class="form_input">
-                <input type="number" name="paymentAmount" bindinput="inputPrice" value="{{  paymentAmount }}" 
+                <input type="digit" name="paymentAmount" bindinput="inputPrice" value="{{  paymentAmount }}" 
                     placeholder="请输入" />
             </view>
         </view>
@@ -155,7 +155,7 @@
                 <view class="form_label">未收</view>
             </view>
             <view class="form_input">
-                <input type="number" name="unpaidAmount"  value="{{  unpaidAmount }}" 
+                <input type="digit" name="unpaidAmount"  value="{{  unpaidAmount }}" 
                     placeholder="请输入" />
             </view>
         </view>
@@ -165,7 +165,7 @@
                 <view class="form_label">其他收费</view>
             </view>
             <view class="form_input">
-                <input type="number" name="otherAmount" value="{{  otherAmount }}" 
+                <input type="digit" name="otherAmount" value="{{  otherAmount }}" 
                     placeholder="请输入" />
             </view>
         </view>

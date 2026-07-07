@@ -161,7 +161,7 @@
         {{ tapId == 0? "请输入合同金金额" : "确认客户已到店吗？" }}
       </view>
       <view class="input_close" wx:if="{{ tapId == 0 }}">
-        <input wx:if="{{ tapId == 0}}" value="{{ amount }}" placeholder="请输入合同金金额" class="input_pop"
+        <input wx:if="{{ tapId == 0}}" value="{{ amount }}" placeholder="请输入合同金金额" class="input_pop" type="digit"
           bindinput="bindinput" />
         <view class="imgTap" bindtap="onCloseInput">
           <image src="http://cdn.xiaodingdang1.com/2024/09/10/3469cfd0a0e3491c88d7d41f10e6ee59.png"></image>

@@ -150,7 +150,6 @@
               class="action-btn btn-danger"
               bindtap="employeeDel"
               data-id="{{ item.employeeId }}"
-              wx:if="{{ roleCode == 'NURSE' }}"
             >
               <view class="icon-svg icon-trash action-icon"></view>
               <text>删除</text>

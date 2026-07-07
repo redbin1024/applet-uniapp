@@ -25,7 +25,7 @@
             class="form-input pr-12" 
             name="price" 
             value="{{price}}" 
-            type="number" 
+            type="digit" 
             placeholder="请输入价格" 
           />
         </view>
