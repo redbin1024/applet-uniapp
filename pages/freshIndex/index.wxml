@@ -253,3 +253,5 @@
   </view>
 
 </view>
+
+<ai-assistant wx:if="{{ aiAssistantEnabled }}"></ai-assistant>

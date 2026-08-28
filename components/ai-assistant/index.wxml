@@ -1,0 +1,184 @@
+<view class="assistant-root">
+  <button
+    wx:if="{{ !expanded }}"
+    class="assistant-launcher"
+    bindtap="onLauncherTap"
+    aria-label="打开 AI 经营助手"
+  >
+    <view class="launcher-pulse"></view>
+    <view class="launcher-mark">AI</view>
+    <view class="launcher-copy">
+      <text class="launcher-title">经营助手</text>
+      <text class="launcher-subtitle">随时问数据</text>
+    </view>
+  </button>
+
+  <view wx:if="{{ expanded }}" class="assistant-mask" catchtap="onCloseTap"></view>
+
+  <view wx:if="{{ expanded }}" class="assistant-panel" catchtap="stopPropagation">
+    <view class="assistant-header">
+      <view class="header-identity">
+        <view class="header-mark">AI</view>
+        <view>
+          <view class="header-title">小叮当经营助手</view>
+          <view class="header-status">
+            <view class="status-dot"></view>
+            <text>数据查询 · 客资录入 · 经营分析</text>
+          </view>
+        </view>
+      </view>
+      <view class="header-actions">
+        <button class="icon-button" bindtap="onHistoryTap" aria-label="会话历史">时</button>
+        <button class="icon-button close-button" bindtap="onCloseTap" aria-label="关闭">×</button>
+      </view>
+    </view>
+
+    <scroll-view
+      class="message-list"
+      scroll-y
+      scroll-with-animation
+      scroll-into-view="{{ scrollIntoView }}"
+    >
+      <view class="welcome-card" wx:if="{{ !messages.length && !loadingHistory }}">
+        <view class="welcome-eyebrow">AI BUSINESS COPILOT</view>
+        <view class="welcome-title">今天想了解什么？</view>
+        <view class="welcome-desc">
+          我可以查询真实经营数据、总结客资表现，也可以在你确认后录入新客资。
+        </view>
+      </view>
+
+      <view class="loading-state" wx:if="{{ loadingHistory }}">
+        <view class="loading-spinner"></view>
+        <text>正在准备会话…</text>
+      </view>
+
+      <view
+        wx:for="{{ messages }}"
+        wx:key="id"
+        class="message-row {{ item.role === 'user' ? 'message-row-user' : '' }}"
+      >
+        <block wx:if="{{ item.role === 'assistant' }}">
+          <view class="message-avatar">AI</view>
+          <view class="message-bubble assistant-bubble">
+            <text class="message-text">{{ item.content }}</text>
+            <view class="typing-dots" wx:if="{{ item.streaming && !item.content }}">
+              <view></view><view></view><view></view>
+            </view>
+          </view>
+        </block>
+
+        <block wx:elif="{{ item.role === 'user' }}">
+          <view class="message-bubble user-bubble">
+            <text class="message-text">{{ item.content }}</text>
+          </view>
+        </block>
+
+        <block wx:else>
+          <view class="action-card">
+            <view class="action-card-head">
+              <view class="action-icon">录</view>
+              <view class="action-heading">
+                <view class="action-title">{{ item.title }}</view>
+                <view class="action-description">{{ item.description }}</view>
+              </view>
+            </view>
+            <view class="action-preview">
+              <view class="preview-row" wx:for="{{ item.previewItems }}" wx:for-item="preview" wx:key="key">
+                <text class="preview-label">{{ preview.label }}</text>
+                <text class="preview-value">{{ preview.value }}</text>
+              </view>
+            </view>
+            <view class="action-result" wx:if="{{ item.status !== 'PENDING' }}">
+              {{ item.status === 'EXECUTED' ? (item.resultMessage || '已执行') : '已取消' }}
+            </view>
+            <view class="action-buttons" wx:if="{{ item.status === 'PENDING' }}">
+              <button
+                class="action-button secondary-button"
+                data-id="{{ item.actionId }}"
+                loading="{{ actionBusyId === item.actionId }}"
+                disabled="{{ !!actionBusyId }}"
+                bindtap="onCancelAction"
+              >取消</button>
+              <button
+                class="action-button primary-button"
+                data-id="{{ item.actionId }}"
+                loading="{{ actionBusyId === item.actionId }}"
+                disabled="{{ !!actionBusyId }}"
+                bindtap="onConfirmAction"
+              >确认录入</button>
+            </view>
+          </view>
+        </block>
+      </view>
+      <view id="{{ scrollIntoView }}" class="scroll-anchor"></view>
+    </scroll-view>
+
+    <scroll-view class="suggestion-list" scroll-x enhanced show-scrollbar="{{ false }}">
+      <view class="suggestion-track">
+        <button
+          wx:for="{{ suggestions }}"
+          wx:key="*this"
+          class="suggestion-chip"
+          data-text="{{ item }}"
+          disabled="{{ sending }}"
+          bindtap="onSuggestionTap"
+        >{{ item }}</button>
+      </view>
+    </scroll-view>
+
+    <view class="composer">
+      <textarea
+        class="composer-input"
+        value="{{ inputValue }}"
+        placeholder="输入问题，例如“总结本月经营情况”"
+        placeholder-class="composer-placeholder"
+        auto-height
+        maxlength="4000"
+        disabled="{{ sending }}"
+        bindinput="onInput"
+        confirm-type="send"
+        bindconfirm="onSendTap"
+      ></textarea>
+      <button
+        class="send-button {{ inputValue && !sending ? 'send-button-active' : '' }}"
+        disabled="{{ !inputValue || sending }}"
+        loading="{{ sending }}"
+        bindtap="onSendTap"
+        aria-label="发送"
+      >{{ sending ? '' : '↑' }}</button>
+    </view>
+    <view class="assistant-footnote">AI 内容仅供经营参考，写入操作需由你确认</view>
+
+    <view class="history-layer" wx:if="{{ historyVisible }}">
+      <view class="history-header">
+        <view>
+          <view class="history-title">历史会话</view>
+          <view class="history-subtitle">最近 50 个对话</view>
+        </view>
+        <button class="icon-button close-button" bindtap="onHistoryClose">×</button>
+      </view>
+      <button class="new-conversation-button" bindtap="onNewConversationTap" disabled="{{ sending }}">
+        <text class="new-conversation-plus">＋</text>
+        新建对话
+      </button>
+      <scroll-view class="history-list" scroll-y>
+        <view class="history-empty" wx:if="{{ !conversations.length && !loadingHistory }}">
+          暂无历史会话
+        </view>
+        <view
+          wx:for="{{ conversations }}"
+          wx:key="conversationId"
+          class="history-item {{ item.conversationId === conversationId ? 'history-item-active' : '' }}"
+          data-id="{{ item.conversationId }}"
+          bindtap="onConversationTap"
+        >
+          <view class="history-item-icon">对</view>
+          <view class="history-item-copy">
+            <view class="history-item-title">{{ item.title || '新对话' }}</view>
+            <view class="history-item-time">{{ item.updateTime || item.createTime }}</view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>
