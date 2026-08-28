@@ -1,5 +1,6 @@
 const api = require('../config/api.js');
 const request = require('../utils/request.js').default;
+const { createUtf8StreamDecoder } = require('../utils/utf8StreamDecoder.js');
 
 function getHeaders() {
   const headers = {
@@ -44,7 +45,7 @@ function cancelAction(actionId) {
 }
 
 function streamChat({ conversationId, userMessage, onMessage, onAction, onError, onComplete }) {
-  const decoder = new TextDecoder('utf-8');
+  const decoder = createUtf8StreamDecoder();
   let buffer = '';
   let rawText = '';
   let parsedEventCount = 0;
