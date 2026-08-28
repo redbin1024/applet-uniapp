@@ -28,6 +28,8 @@ Page({
       },
     ],
     isToStore:'',
+    validIndex:-1,
+    validList:["有效","无效","不变更"],
     reachIndex:-1,
     reachList:[
       {
@@ -62,7 +64,6 @@ Page({
         text: "这是一条跟进记条跟进记录这是一条跟",
       },
     ],
-    signinShow: false,
     followData: {},
     pageSize: 10,
     pageNum: 1,
@@ -160,6 +161,12 @@ Page({
       numberIndex: id,
     });
   },
+  onClickValid(e){
+    let id = e.currentTarget.dataset.id;
+    this.setData({
+      validIndex: id,
+    });
+  },
   onClickReach(e){
     let id = e.currentTarget.dataset.id;
     let index = e.currentTarget.dataset.index;
@@ -174,22 +181,20 @@ Page({
       intentionActive: id,
     });
   },
-  closeTap() {
-    this.setData({
-      signinShow: false,
-    });
-  },
   formSubmit(e) {
     console.log("form发生了submit事件，携带数据为：", e.detail.value);
-    this.setData({
-      signinShow: !this.data.signinShow,
-    });
     let param = {
       followUpLog: e.detail.value.follow,
       intentLeve: this.data.intentionList[this.data.intentionActive],
       customerId: this.data.customerId,
       customerTagId: this.data.listId,
       isToStore:this.data.isToStore,
+      isValid:
+        this.data.validIndex == 0
+          ? true
+          : this.data.validIndex == 1
+          ? false
+          : null,
     };
     if(this.data.isToStore==1){
       param.arrivedAtStoreNumber=this.data.arrivedAtStoreNumber
@@ -197,14 +202,15 @@ Page({
     axios.post(api.customerOperate, param).then((res) => {
       if (res.data.code == 200) {
         wx.showToast({
-          title: "操作成功",
+          title: "提交成功",
           icon: "success",
           duration: 2000,
         });
-
-        // wx.navigateBack({
-        //   delta: 1,
-        // });
+        setTimeout(() => {
+          wx.navigateBack({
+            delta: 1,
+          });
+        }, 2000);
       } else {
         wx.showToast({
           title: `${res.data.msg}`,
@@ -213,54 +219,6 @@ Page({
         });
       }
     });
-  },
-  systemScheme(e) {
-    //系统方案
-    let type = e.currentTarget.dataset.type;
-
-    if (type == 1) {
-      let listData = this.data.labelList[this.data.listIndex].solution;
-
-      wx.navigateTo({
-        url:
-          "/pages/newTailAfter/systemScheme/systemScheme?listData=" +
-          JSON.stringify(listData),
-      });
-    }
-    if (type == 2) {
-      let listData = this.data.labelList[this.data.listIndex].expertList;
-      console.log(listData, "list2");
-      if (listData.length >= 1) {
-        wx.navigateTo({
-          url:
-            "/pages/newTailAfter/expertConsultation/expertConsultation?listData=" +
-            JSON.stringify(listData),
-        });
-      } else {
-        wx.showToast({
-          title: `暂无数据`,
-          icon: "none",
-          duration: 2000,
-        });
-      }
-    }
-    if (type == 3) {
-      let listData = this.data.labelList[this.data.listIndex].professionalList;
-      console.log(listData, "list3");
-      if (listData.length >= 1) {
-        wx.navigateTo({
-          url:
-            "/pages/newTailAfter/professionalSpeech/professionalSpeech?listData=" +
-            JSON.stringify(listData),
-        });
-      } else {
-        wx.showToast({
-          title: `暂无数据`,
-          icon: "none",
-          duration: 2000,
-        });
-      }
-    }
   },
   getTags() {
     axios
