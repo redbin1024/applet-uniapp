@@ -57,9 +57,13 @@ Component({
     suggestions: SUGGESTIONS,
     scrollIntoView: '',
     actionBusyId: '',
+    panelTop: 96, // 面板顶部初始值（px），attached 阶段按胶囊按钮精确计算
   },
 
   lifetimes: {
+    attached() {
+      this.calculatePanelTop();
+    },
     detached() {
       if (this.streamTask) {
         this.streamTask.abort();
@@ -69,6 +73,27 @@ Component({
   },
 
   methods: {
+    /**
+     * 计算面板顶部偏移，使头部关闭/历史按钮避开右上角微信胶囊按钮
+     * 以胶囊底部为基准再留出一段安全间距，保证任何机型都不会被遮挡
+     */
+    calculatePanelTop() {
+      let panelTop = 96;
+      try {
+        const sysInfo = wx.getSystemInfoSync();
+        // 兜底：状态栏高度基础上的估算值
+        panelTop = (sysInfo.statusBarHeight || 24) + 60;
+        const capsule = wx.getMenuButtonBoundingClientRect();
+        if (capsule && capsule.bottom) {
+          // 胶囊底部再拉开 20px 间距
+          panelTop = capsule.bottom + 20;
+        }
+      } catch (err) {
+        console.warn('[ai-assistant] 计算面板顶部失败:', err);
+      }
+      this.setData({ panelTop });
+    },
+
     onLauncherTap() {
       this.setData({ expanded: true });
       return this.ensureConversation().then(() => this.scrollToBottom()).catch(error => {
@@ -81,6 +106,8 @@ Component({
     },
 
     stopPropagation() {},
+
+    noop() {},
 
     ensureConversation() {
       if (this.conversationReady) {

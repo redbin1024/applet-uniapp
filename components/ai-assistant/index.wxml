@@ -1,38 +1,60 @@
 <view class="assistant-root">
+
+  <!-- ===== 悬浮 AI 猫头按钮 ===== -->
   <button
     wx:if="{{ !expanded }}"
     class="assistant-launcher"
     bindtap="onLauncherTap"
     aria-label="打开 AI 经营助手"
   >
-    <view class="launcher-pulse"></view>
-    <view class="launcher-mark">AI</view>
-    <view class="launcher-copy">
-      <text class="launcher-title">经营助手</text>
-      <text class="launcher-subtitle">随时问数据</text>
+    <view class="launcher-float">
+      <view class="pulse-ring"></view>
+      <view class="pulse-ring pulse-ring-2"></view>
+      <view class="launcher-face">
+        <view class="launcher-spec"></view>
+        <view class="cat-asset launcher-cat"></view>
+      </view>
+    </view>
+    <view class="launcher-tag">
+      <text>叮当猫</text>
     </view>
   </button>
 
-  <view wx:if="{{ expanded }}" class="assistant-mask" catchtap="onCloseTap"></view>
+  <!-- ===== 展开后的遮罩 ===== -->
+  <view wx:if="{{ expanded }}" class="assistant-mask" catchtap="onCloseTap" catchtouchmove="noop"></view>
 
-  <view wx:if="{{ expanded }}" class="assistant-panel" catchtap="stopPropagation">
+  <!-- ===== 对话面板 ===== -->
+  <view wx:if="{{ expanded }}" class="assistant-panel" style="top: {{ panelTop }}px;" catchtap="stopPropagation" catchtouchmove="noop">
+
+    <!-- 头部（蓝色渐变） -->
     <view class="assistant-header">
-      <view class="header-identity">
-        <view class="header-mark">AI</view>
-        <view>
-          <view class="header-title">小叮当经营助手</view>
-          <view class="header-status">
-            <view class="status-dot"></view>
-            <text>数据查询 · 客资录入 · 经营分析</text>
+      <view class="header-spec"></view>
+      <view class="header-inner">
+        <view class="header-identity">
+          <view class="header-mascot">
+            <view class="header-mascot-spec"></view>
+            <view class="cat-asset header-cat"></view>
+          </view>
+          <view class="header-copy">
+            <view class="header-title-row">
+              <text class="header-title">小叮当经营助手</text>
+              <view class="status-dot"></view>
+            </view>
+            <text class="header-status">数据查询 · 客资录入 · 经营分析</text>
           </view>
         </view>
-      </view>
-      <view class="header-actions">
-        <button class="icon-button" bindtap="onHistoryTap" aria-label="会话历史">时</button>
-        <button class="icon-button close-button" bindtap="onCloseTap" aria-label="关闭">×</button>
+        <view class="header-actions">
+          <button class="header-btn" bindtap="onHistoryTap" aria-label="会话历史">
+            <view class="icon-asset icon-clock"></view>
+          </button>
+          <button class="header-btn" bindtap="onCloseTap" aria-label="关闭">
+            <view class="icon-asset icon-close"></view>
+          </button>
+        </view>
       </view>
     </view>
 
+    <!-- 消息列表 -->
     <scroll-view
       class="message-list"
       scroll-y
@@ -40,10 +62,14 @@
       scroll-into-view="{{ scrollIntoView }}"
     >
       <view class="welcome-card" wx:if="{{ !messages.length && !loadingHistory }}">
-        <view class="welcome-eyebrow">AI BUSINESS COPILOT</view>
-        <view class="welcome-title">今天想了解什么？</view>
+        <view class="welcome-blob"></view>
+        <view class="welcome-eyebrow">
+          <view class="welcome-eyebrow-dot"></view>
+          <text>智能经营伙伴</text>
+        </view>
+        <view class="welcome-title">你好，我是小叮当</view>
         <view class="welcome-desc">
-          我可以查询真实经营数据、总结客资表现，也可以在你确认后录入新客资。
+          我可以帮你查询经营数据、录入客户资料、分析渠道表现。试试下面的快捷提问，或直接告诉我需求。
         </view>
       </view>
 
@@ -58,7 +84,9 @@
         class="message-row {{ item.role === 'user' ? 'message-row-user' : '' }}"
       >
         <block wx:if="{{ item.role === 'assistant' }}">
-          <view class="message-avatar">AI</view>
+          <view class="message-avatar">
+            <view class="cat-asset msg-cat"></view>
+          </view>
           <view class="message-bubble assistant-bubble">
             <text class="message-text">{{ item.content }}</text>
             <view class="typing-dots" wx:if="{{ item.streaming && !item.content }}">
@@ -76,7 +104,9 @@
         <block wx:else>
           <view class="action-card">
             <view class="action-card-head">
-              <view class="action-icon">录</view>
+              <view class="action-icon">
+                <view class="icon-asset icon-useradd"></view>
+              </view>
               <view class="action-heading">
                 <view class="action-title">{{ item.title }}</view>
                 <view class="action-description">{{ item.description }}</view>
@@ -113,6 +143,7 @@
       <view id="{{ scrollIntoView }}" class="scroll-anchor"></view>
     </scroll-view>
 
+    <!-- 快捷提问 -->
     <scroll-view class="suggestion-list" scroll-x enhanced show-scrollbar="{{ false }}">
       <view class="suggestion-track">
         <button
@@ -126,6 +157,7 @@
       </view>
     </scroll-view>
 
+    <!-- 输入区 -->
     <view class="composer">
       <textarea
         class="composer-input"
@@ -145,17 +177,22 @@
         loading="{{ sending }}"
         bindtap="onSendTap"
         aria-label="发送"
-      >{{ sending ? '' : '↑' }}</button>
+      >
+        <view class="icon-asset icon-send" wx:if="{{ !sending }}"></view>
+      </button>
     </view>
     <view class="assistant-footnote">AI 内容仅供经营参考，写入操作需由你确认</view>
 
+    <!-- 历史会话层 -->
     <view class="history-layer" wx:if="{{ historyVisible }}">
       <view class="history-header">
         <view>
           <view class="history-title">历史会话</view>
           <view class="history-subtitle">最近 50 个对话</view>
         </view>
-        <button class="icon-button close-button" bindtap="onHistoryClose">×</button>
+        <button class="icon-button" bindtap="onHistoryClose">
+          <view class="icon-asset icon-close"></view>
+        </button>
       </view>
       <button class="new-conversation-button" bindtap="onNewConversationTap" disabled="{{ sending }}">
         <text class="new-conversation-plus">＋</text>
@@ -172,7 +209,9 @@
           data-id="{{ item.conversationId }}"
           bindtap="onConversationTap"
         >
-          <view class="history-item-icon">对</view>
+          <view class="history-item-icon">
+            <view class="icon-asset icon-chat"></view>
+          </view>
           <view class="history-item-copy">
             <view class="history-item-title">{{ item.title || '新对话' }}</view>
             <view class="history-item-time">{{ item.updateTime || item.createTime }}</view>
@@ -180,5 +219,6 @@
         </view>
       </scroll-view>
     </view>
+
   </view>
 </view>
