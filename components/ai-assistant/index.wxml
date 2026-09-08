@@ -44,9 +44,6 @@
           </view>
         </view>
         <view class="header-actions">
-          <button class="header-btn" bindtap="onHistoryTap" aria-label="会话历史">
-            <view class="icon-asset icon-clock"></view>
-          </button>
           <button class="header-btn" bindtap="onCloseTap" aria-label="关闭">
             <view class="icon-asset icon-close"></view>
           </button>
@@ -58,7 +55,7 @@
     <scroll-view
       class="message-list"
       scroll-y
-      scroll-with-animation
+      scroll-with-animation="{{ scrollWithAnimation }}"
       scroll-into-view="{{ scrollIntoView }}"
     >
       <view class="welcome-card" wx:if="{{ !messages.length && !loadingHistory }}">
@@ -182,43 +179,6 @@
       </button>
     </view>
     <view class="assistant-footnote">AI 内容仅供经营参考，写入操作需由你确认</view>
-
-    <!-- 历史会话层 -->
-    <view class="history-layer" wx:if="{{ historyVisible }}">
-      <view class="history-header">
-        <view>
-          <view class="history-title">历史会话</view>
-          <view class="history-subtitle">最近 50 个对话</view>
-        </view>
-        <button class="icon-button" bindtap="onHistoryClose">
-          <view class="icon-asset icon-close"></view>
-        </button>
-      </view>
-      <button class="new-conversation-button" bindtap="onNewConversationTap" disabled="{{ sending }}">
-        <text class="new-conversation-plus">＋</text>
-        新建对话
-      </button>
-      <scroll-view class="history-list" scroll-y>
-        <view class="history-empty" wx:if="{{ !conversations.length && !loadingHistory }}">
-          暂无历史会话
-        </view>
-        <view
-          wx:for="{{ conversations }}"
-          wx:key="conversationId"
-          class="history-item {{ item.conversationId === conversationId ? 'history-item-active' : '' }}"
-          data-id="{{ item.conversationId }}"
-          bindtap="onConversationTap"
-        >
-          <view class="history-item-icon">
-            <view class="icon-asset icon-chat"></view>
-          </view>
-          <view class="history-item-copy">
-            <view class="history-item-title">{{ item.title || '新对话' }}</view>
-            <view class="history-item-time">{{ item.updateTime || item.createTime }}</view>
-          </view>
-        </view>
-      </scroll-view>
-    </view>
 
   </view>
 </view>

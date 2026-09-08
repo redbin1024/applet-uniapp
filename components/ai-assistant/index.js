@@ -47,15 +47,14 @@ function formatAssistantContent(content) {
 Component({
   data: {
     expanded: false,
-    historyVisible: false,
     loadingHistory: false,
     sending: false,
     inputValue: '',
     conversationId: '',
-    conversations: [],
     messages: [],
     suggestions: SUGGESTIONS,
     scrollIntoView: '',
+    scrollWithAnimation: true,
     actionBusyId: '',
     panelTop: 96, // 面板顶部初始值（px），attached 阶段按胶囊按钮精确计算
   },
@@ -95,14 +94,22 @@ Component({
     },
 
     onLauncherTap() {
-      this.setData({ expanded: true });
-      return this.ensureConversation().then(() => this.scrollToBottom()).catch(error => {
-        this.showError(error);
+      const hasMessages = this.data.messages.length > 0;
+      // 已有消息（复用会话）：面板一打开即定位到底部；并延迟再定位一次兜底，
+      // 避免首次挂载时 scroll-into-view 未生效导致停留在顶部
+      this.setData({
+        expanded: true,
+        scrollWithAnimation: false,
+        scrollIntoView: hasMessages ? `message_anchor_${Date.now()}` : '',
       });
+      if (hasMessages) {
+        setTimeout(() => this.setData({ scrollIntoView: `message_anchor_${Date.now()}` }), 60);
+      }
+      return this.ensureConversation().catch(error => this.showError(error));
     },
 
     onCloseTap() {
-      this.setData({ expanded: false, historyVisible: false });
+      this.setData({ expanded: false });
     },
 
     stopPropagation() {},
@@ -120,7 +127,6 @@ Component({
       this.conversationReady = assistantApi.listConversations()
         .then(conversations => {
           const list = conversations || [];
-          this.setData({ conversations: list });
           if (list.length) {
             const conversationId = list[0].conversationId;
             this.setData({ conversationId });
@@ -137,12 +143,9 @@ Component({
 
     createConversation() {
       return assistantApi.createConversation().then(conversation => {
-        const conversations = [conversation].concat(this.data.conversations || []);
         this.setData({
           conversationId: conversation.conversationId,
-          conversations,
           messages: [],
-          historyVisible: false,
         });
         return conversation.conversationId;
       });
@@ -153,44 +156,26 @@ Component({
       return assistantApi.listMessages(conversationId)
         .then(page => {
           const records = (page && (page.records || page.rows)) || [];
-          const messages = records.slice().reverse().map(item => ({
+          // 按后端返回顺序展示，无需再 reverse：最新消息位于列表底部，符合聊天习惯
+          const messages = records.map(item => ({
             id: `history_${item.messageId}`,
             role: item.type === 'USER' ? 'user' : 'assistant',
             content: item.type === 'USER'
               ? (item.content || '') : formatAssistantContent(item.content),
           }));
-          this.setData({ messages });
-          this.scrollToBottom();
+          // 消息与锚点同一次 setData 渲染：scroll-view 已在加载态挂载，
+          // 渲染时即滚动到底部；关闭动画避免"滚动过程"，也不留顶部闪烁
+          this.setData({
+            messages,
+            loadingHistory: false,
+            scrollWithAnimation: false,
+            scrollIntoView: `message_anchor_${Date.now()}`,
+          });
         })
-        .finally(() => this.setData({ loadingHistory: false }));
-    },
-
-    onHistoryTap() {
-      this.setData({ historyVisible: true, loadingHistory: true });
-      assistantApi.listConversations()
-        .then(conversations => this.setData({ conversations: conversations || [] }))
-        .catch(error => this.showError(error))
-        .finally(() => this.setData({ loadingHistory: false }));
-    },
-
-    onHistoryClose() {
-      this.setData({ historyVisible: false });
-    },
-
-    onConversationTap(e) {
-      if (this.data.sending) return;
-      const conversationId = e.currentTarget.dataset.id;
-      if (!conversationId) return;
-      this.setData({ conversationId, historyVisible: false });
-      this.loadMessages(conversationId).catch(error => this.showError(error));
-    },
-
-    onNewConversationTap() {
-      if (this.data.sending) return;
-      this.setData({ loadingHistory: true });
-      this.createConversation()
-        .catch(error => this.showError(error))
-        .finally(() => this.setData({ loadingHistory: false }));
+        .catch(error => {
+          this.setData({ loadingHistory: false });
+          throw error;
+        });
     },
 
     onInput(e) {
@@ -319,9 +304,8 @@ Component({
 
     scrollToBottom() {
       const anchor = `message_anchor_${Date.now()}`;
-      this.setData({ scrollIntoView: '' }, () => {
-        this.setData({ scrollIntoView: anchor });
-      });
+      // 追加/流式输出：新锚点每次唯一，开启动画平滑跟随到底
+      this.setData({ scrollWithAnimation: true, scrollIntoView: anchor });
     },
 
     showError(error) {
