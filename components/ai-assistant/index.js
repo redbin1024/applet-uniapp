@@ -196,19 +196,22 @@ Component({
     sendMessage(rawText) {
       const text = (rawText || '').trim();
       if (!text || this.data.sending) return;
-      this.ensureConversation().then(conversationId => {
-        const assistantMessageId = messageId('assistant');
-        const messages = this.data.messages.concat([
-          { id: messageId('user'), role: 'user', content: text },
-          { id: assistantMessageId, role: 'assistant', content: '', streaming: true },
-        ]);
-        this.setData({
-          messages,
-          inputValue: '',
-          sending: true,
-        });
-        this.scrollToBottom();
 
+      // 先落占位气泡再建会话：让“正在思考中”在等待会话/接口时即刻可见，
+      // 同时 sending 同步置位，避免建会话期间重复发送
+      const assistantMessageId = messageId('assistant');
+      const messages = this.data.messages.concat([
+        { id: messageId('user'), role: 'user', content: text },
+        { id: assistantMessageId, role: 'assistant', content: '', streaming: true },
+      ]);
+      this.setData({
+        messages,
+        inputValue: '',
+        sending: true,
+      });
+      this.scrollToBottom();
+
+      this.ensureConversation().then(conversationId => {
         this.streamTask = assistantApi.streamChat({
           conversationId,
           userMessage: text,
@@ -220,7 +223,11 @@ Component({
             this.showError(error);
           },
         });
-      }).catch(error => this.showError(error));
+      }).catch(error => {
+        // 消息已上屏，这里补一条失败文案，避免气泡永远停留在“正在思考中”
+        this.finishStream(assistantMessageId, '抱歉，会话初始化失败，请稍后再试。');
+        this.showError(error);
+      });
     },
 
     appendAssistantChunk(id, chunk) {

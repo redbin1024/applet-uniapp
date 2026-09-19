@@ -3,16 +3,10 @@ button::after {
 }
 
 /* ===================== SVG ASSETS (data-uri backgrounds) ===================== */
-.cat-asset,
 .icon-asset {
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
-}
-
-/* AI 猫咪助手（launcher / header / 消息头像） */
-.cat-asset {
-  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgMjQwIDI0MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJvZHkiIHgxPSIwIiB5MT0iMCIgeDI9IjAuODUiIHkyPSIxIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM2M2Q5ZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI0NSUiIHN0b3AtY29sb3I9IiMyZjZiZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMzMxOTllIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJpcmlzIiBjeD0iNTAlIiBjeT0iNDIlIiByPSI2MiUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZWFmZmZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMzglIiBzdG9wLWNvbG9yPSIjNWZmMGZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzBlN2RiYSIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZWFyR2xvdyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjOGZmMGZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzJiZDhkMCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iaGFsbyIgY3g9IjUwJSIgY3k9IjUwJSIgcj0iNTAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzY3ZThmOSIgc3RvcC1vcGFjaXR5PSIwLjUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMjJkM2VlIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJuZW9uIiB4PSItNDAlIiB5PSItNDAlIiB3aWR0aD0iMTgwJSIgaGVpZ2h0PSIxODAlIj4KICAgICAgPGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMy4yIiByZXN1bHQ9ImIiLz4KICAgICAgPGZlTWVyZ2U+PGZlTWVyZ2VOb2RlIGluPSJiIi8+PGZlTWVyZ2VOb2RlIGluPSJTb3VyY2VHcmFwaGljIi8+PC9mZU1lcmdlPgogICAgPC9maWx0ZXI+CiAgICA8ZmlsdGVyIGlkPSJzb2Z0IiB4PSItNDAlIiB5PSItNDAlIiB3aWR0aD0iMTgwJSIgaGVpZ2h0PSIxODAlIj4KICAgICAgPGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMS40Ii8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CgogIDxjaXJjbGUgY3g9IjEyMCIgY3k9IjEyMiIgcj0iMTEwIiBmaWxsPSJ1cmwoI2hhbG8pIi8+CgogIAogIDxnIHN0cm9rZT0iIzdmZTZmZiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9IjAuODUiIGZpbGw9Im5vbmUiIGZpbHRlcj0idXJsKCNzb2Z0KSI+CiAgICA8cGF0aCBkPSJNNTIgNzggTDM0IDY2Ii8+CiAgICA8cGF0aCBkPSJNMTg4IDc4IEwyMDYgNjYiLz4KICAgIDxwYXRoIGQ9Ik0zNCA2NiBhMyAzIDAgMSAxIC4xIDAiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPC9nPgoKICAKICA8cGF0aCBkPSJNNTYgOTYgTDYwIDMwIEwxMTQgNjIgUTEyMCA1NCAxMjYgNjIgTDE4MCAzMCBMMTg0IDk2CiAgICAgICAgICAgQzE5MiAxMTQgMTk0IDEzMiAxODggMTUyIEMxNzggMTg2IDE1MiAyMDQgMTIwIDIwNAogICAgICAgICAgIEM4OCAyMDQgNjIgMTg2IDUyIDE1MiBDNDYgMTMyIDQ4IDExNCA1NiA5NiBaIgogICAgICAgIGZpbGw9InVybCgjYm9keSkiIHN0cm9rZT0iIzlmZThmZiIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik02NCA3NiBMNzEgNDIgTDEwNCA2NCBaIiBmaWxsPSJ1cmwoI2Vhckdsb3cpIiBvcGFjaXR5PSIwLjg1Ii8+CiAgPHBhdGggZD0iTTE3NiA3NiBMMTY5IDQyIEwxMzYgNjQgWiIgZmlsbD0idXJsKCNlYXJHbG93KSIgb3BhY2l0eT0iMC44NSIvPgogIAogIDxjaXJjbGUgY3g9IjYyIiBjeT0iMzYiIHI9IjQuNSIgZmlsbD0iI2E5ZjJmZiIgZmlsdGVyPSJ1cmwoI25lb24pIi8+CiAgPGNpcmNsZSBjeD0iMTc4IiBjeT0iMzYiIHI9IjQuNSIgZmlsbD0iI2E5ZjJmZiIgZmlsdGVyPSJ1cmwoI25lb24pIi8+CgogIAogIDxnIGZpbHRlcj0idXJsKCNuZW9uKSI+CiAgICA8cGF0aCBkPSJNMTIwIDcwIEwxMzAgODAgTDEyMCA5MCBMMTEwIDgwIFoiIGZpbGw9IiM3ZmYwZmYiIG9wYWNpdHk9IjAuOTUiLz4KICAgIDxwYXRoIGQ9Ik0xMjAgNzQgTDEyNiA4MCBMMTIwIDg2IEwxMTQgODAgWiIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC45Ii8+CiAgPC9nPgogIDxwYXRoIGQ9Ik0xMjAgNzYgdjggTTExNiA4MCBoOCIgc3Ryb2tlPSIjZGZmYWZmIiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIwLjkiLz4KCiAgCiAgPGcgZmlsdGVyPSJ1cmwoI25lb24pIj4KICAgIDxlbGxpcHNlIGN4PSI5MCIgY3k9IjEyNCIgcng9IjIwIiByeT0iMjQiIGZpbGw9IiM1ZmYwZmYiIG9wYWNpdHk9IjAuMzIiLz4KICAgIDxlbGxpcHNlIGN4PSIxNTAiIGN5PSIxMjQiIHJ4PSIyMCIgcnk9IjI0IiBmaWxsPSIjNWZmMGZmIiBvcGFjaXR5PSIwLjMyIi8+CiAgPC9nPgoKICAKICA8Zz4KICAgIAogICAgPHBhdGggZD0iTTcyIDEyNCBROTAgMTAwIDEwOCAxMjQgUTkwIDEzNCA3MiAxMjQgWiIgZmlsbD0iIzA3MTYzOCIgc3Ryb2tlPSIjYTllY2ZmIiBzdHJva2Utd2lkdGg9IjIuMiIvPgogICAgPHBhdGggZD0iTTEzMiAxMjQgUTE1MCAxMDAgMTY4IDEyNCBRMTUwIDEzNCAxMzIgMTI0IFoiIGZpbGw9IiMwNzE2MzgiIHN0cm9rZT0iI2E5ZWNmZiIgc3Ryb2tlLXdpZHRoPSIyLjIiLz4KICAgIAogICAgPGNpcmNsZSBjeD0iOTAiIGN5PSIxMjMiIHI9IjkiIGZpbGw9InVybCgjaXJpcykiIGZpbHRlcj0idXJsKCNuZW9uKSIvPgogICAgPGNpcmNsZSBjeD0iMTUwIiBjeT0iMTIzIiByPSI5IiBmaWxsPSJ1cmwoI2lyaXMpIiBmaWx0ZXI9InVybCgjbmVvbikiLz4KICAgIAogICAgPHBhdGggZD0iTTg4IDExNyBsMS42IDMgMy40IC41IC0yLjUgMi40IC42IDMuNCAtMy4xIC0xLjcgLTMgMS43IC42IC0zLjQgLTIuNSAtMi40IDMuNCAtLjUgWiIgZmlsbD0iI2ZmZmZmZiIvPgogICAgPGNpcmNsZSBjeD0iOTUiIGN5PSIxMjEiIHI9IjIiIGZpbGw9IiNlYWZmZmYiLz4KICAgIDxwYXRoIGQ9Ik0xNDggMTE3IGwxLjYgMyAzLjQgLjUgLTIuNSAyLjQgLjYgMy40IC0zLjEgLTEuNyAtMyAxLjcgLjYgLTMuNCAtMi41IC0yLjQgMy40IC0uNSBaIiBmaWxsPSIjZmZmZmZmIi8+CiAgICA8Y2lyY2xlIGN4PSIxNTUiIGN5PSIxMjEiIHI9IjIiIGZpbGw9IiNlYWZmZmYiLz4KICA8L2c+CgogIAogIDxwYXRoIGQ9Ik0xMTQgMTQ2IFExMjAgMTQyIDEyNiAxNDYgTDEyMCAxNTQgWiIgZmlsbD0iI2ZmYzJkNiIvPgogIDxwYXRoIGQ9Ik0xMjAgMTU0IFExMTIgMTY1IDEwMyAxNjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M4ZjJmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0xMjAgMTU0IFExMjggMTY1IDEzNyAxNjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M4ZjJmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgoKICAKICA8ZWxsaXBzZSBjeD0iNzYiIGN5PSIxNTIiIHJ4PSIxMiIgcnk9IjciIGZpbGw9IiM2ZmU2ZmYiIG9wYWNpdHk9IjAuMyIgZmlsdGVyPSJ1cmwoI3NvZnQpIi8+CiAgPGVsbGlwc2UgY3g9IjE2NCIgY3k9IjE1MiIgcng9IjEyIiByeT0iNyIgZmlsbD0iIzZmZTZmZiIgb3BhY2l0eT0iMC4zIiBmaWx0ZXI9InVybCgjc29mdCkiLz4KCiAgCiAgPGcgc3Ryb2tlPSIjOGZmMGZmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC45MiIgZmlsbD0ibm9uZSI+CiAgICA8cGF0aCBkPSJNNTggMTMwIEwzNCAxMjQiLz4KICAgIDxwYXRoIGQ9Ik02MCAxNDYgTDM2IDE0NSIvPgogICAgPHBhdGggZD0iTTE4MiAxMzAgTDIwNiAxMjQiLz4KICAgIDxwYXRoIGQ9Ik0xODAgMTQ2IEwyMDQgMTQ1Ii8+CiAgPC9nPgogIDxnIGZpbGw9IiNiOWY0ZmYiIGZpbHRlcj0idXJsKCNzb2Z0KSI+CiAgICA8Y2lyY2xlIGN4PSIzNCIgY3k9IjEyNCIgcj0iMyIvPjxjaXJjbGUgY3g9IjM2IiBjeT0iMTQ1IiByPSIzIi8+CiAgICA8Y2lyY2xlIGN4PSIyMDYiIGN5PSIxMjQiIHI9IjMiLz48Y2lyY2xlIGN4PSIyMDQiIGN5PSIxNDUiIHI9IjMiLz4KICA8L2c+Cjwvc3ZnPgo=");
 }
 
 .icon-close {
@@ -49,49 +43,19 @@ button::after {
 
 .launcher-float {
   position: relative;
-  width: 120rpx;
-  height: 120rpx;
+  width: 160rpx;
+  height: 160rpx;
   animation: cat-float 4.5s ease-in-out infinite;
 }
 
-/* 声纳脉冲光环 */
-.pulse-ring {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 3rpx solid rgba(34, 211, 238, 0.45);
-  animation: cat-ring 2.6s ease-out infinite;
-}
-.pulse-ring-2 {
-  animation-delay: 1.3s;
-}
-
-/* 玻璃发光圆形按钮 */
-.launcher-face {
-  position: absolute;
-  inset: 8rpx;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #3b82f6 0%, #1e3a8a 60%, #0b1c4a 100%);
-  box-shadow: 0 16rpx 40rpx -12rpx rgba(34, 102, 220, 0.55), inset 0 0 0 2rpx rgba(103, 232, 249, 0.35);
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-}
-.launcher-face:active {
-  transform: scale(0.94);
-}
-/* 高光 */
-.launcher-spec {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 20%, rgba(103, 232, 249, 0.6), rgba(103, 232, 249, 0) 55%);
-}
-/* 猫咪 */
+/* 猫咪即按钮本体：无圆底、无光环、无描边 */
 .launcher-cat {
-  position: relative;
-  width: 78rpx;
-  height: 78rpx;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.16s ease;
+}
+.launcher-float:active .launcher-cat {
+  transform: scale(0.94);
 }
 
 .launcher-tag {
@@ -162,27 +126,15 @@ button::after {
   min-width: 0;
 }
 .header-mascot {
-  position: relative;
-  width: 84rpx;
-  height: 84rpx;
-  border-radius: 24rpx;
-  background: rgba(255, 255, 255, 0.12);
-  border: 2rpx solid rgba(103, 232, 249, 0.5);
-  backdrop-filter: blur(6rpx);
+  width: 88rpx;
+  height: 88rpx;
   display: grid;
   place-items: center;
-  overflow: hidden;
   flex-shrink: 0;
 }
-.header-mascot-spec {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 28% 18%, rgba(103, 232, 249, 0.5), rgba(103, 232, 249, 0) 60%);
-}
 .header-cat {
-  position: relative;
-  width: 62rpx;
-  height: 62rpx;
+  width: 88rpx;
+  height: 88rpx;
 }
 .header-copy {
   min-width: 0;
@@ -328,20 +280,18 @@ button::after {
   justify-content: flex-end;
 }
 /* 助手消息头像（猫咪） */
+/* 头像即猫咪本体：无方底、无描边。宽度参与消息行布局，
+   改动需同步 .action-card 的 margin-left（头像宽 + 14rpx 间距） */
 .message-avatar {
-  width: 58rpx;
-  min-width: 58rpx;
-  height: 58rpx;
-  border-radius: 18rpx;
-  background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
-  border: 1rpx solid rgba(34, 211, 238, 0.35);
+  width: 64rpx;
+  min-width: 64rpx;
+  height: 64rpx;
   display: grid;
   place-items: center;
-  overflow: hidden;
 }
 .msg-cat {
-  width: 42rpx;
-  height: 42rpx;
+  width: 64rpx;
+  height: 64rpx;
 }
 
 .message-bubble {
@@ -370,11 +320,24 @@ button::after {
   word-break: break-word;
 }
 
+/* 等待首个 token 期间：呼吸点 + “正在思考中” */
+.thinking-hint {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+}
+.thinking-label {
+  font-size: 25rpx;
+  line-height: 1.4;
+  color: #8d9aae;
+  animation: thinking-pulse 1.6s ease-in-out infinite;
+}
 .typing-dots {
   height: 28rpx;
   display: flex;
   align-items: center;
   gap: 8rpx;
+  flex-shrink: 0;
 }
 .typing-dots view {
   width: 9rpx;
@@ -388,8 +351,8 @@ button::after {
 
 /* 录入确认卡 */
 .action-card {
-  width: calc(100% - 72rpx);
-  margin-left: 72rpx;
+  width: calc(100% - 78rpx);
+  margin-left: 78rpx;
   border-radius: 26rpx;
   background: #fff;
   border: 2rpx solid #e5edfb;
@@ -578,14 +541,14 @@ button::after {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-8rpx); }
 }
-@keyframes cat-ring {
-  0% { transform: scale(0.85); opacity: 0.6; }
-  100% { transform: scale(1.45); opacity: 0; }
-}
 @keyframes cat-spin {
   to { transform: rotate(360deg); }
 }
 @keyframes typing-dot {
   0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
   30% { transform: translateY(-7rpx); opacity: 1; }
+}
+@keyframes thinking-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
 }

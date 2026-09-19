@@ -8,12 +8,7 @@
     aria-label="打开 AI 经营助手"
   >
     <view class="launcher-float">
-      <view class="pulse-ring"></view>
-      <view class="pulse-ring pulse-ring-2"></view>
-      <view class="launcher-face">
-        <view class="launcher-spec"></view>
-        <view class="cat-asset launcher-cat"></view>
-      </view>
+      <image class="launcher-cat" src="/components/ai-assistant/images/dingdang-avatar.png" mode="aspectFit" />
     </view>
     <view class="launcher-tag">
       <text>叮当猫</text>
@@ -32,8 +27,7 @@
       <view class="header-inner">
         <view class="header-identity">
           <view class="header-mascot">
-            <view class="header-mascot-spec"></view>
-            <view class="cat-asset header-cat"></view>
+            <image class="header-cat" src="/components/ai-assistant/images/dingdang-avatar.png" mode="aspectFit" />
           </view>
           <view class="header-copy">
             <view class="header-title-row">
@@ -82,12 +76,15 @@
       >
         <block wx:if="{{ item.role === 'assistant' }}">
           <view class="message-avatar">
-            <view class="cat-asset msg-cat"></view>
+            <image class="msg-cat" src="/components/ai-assistant/images/dingdang-avatar.png" mode="aspectFit" />
           </view>
           <view class="message-bubble assistant-bubble">
             <text class="message-text">{{ item.content }}</text>
-            <view class="typing-dots" wx:if="{{ item.streaming && !item.content }}">
-              <view></view><view></view><view></view>
+            <view class="thinking-hint" wx:if="{{ item.streaming && !item.content }}">
+              <text class="thinking-label">正在思考中</text>
+              <view class="typing-dots">
+                <view></view><view></view><view></view>
+              </view>
             </view>
           </view>
         </block>
