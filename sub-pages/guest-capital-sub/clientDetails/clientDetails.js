@@ -98,6 +98,16 @@ Page({
     });
   },
 
+  // 点击联系方式拨号
+  phoneCall() {
+    const tel = this.data.customerDetail && this.data.customerDetail.tel;
+    if (!tel) {
+      wx.showToast({ title: '暂无联系方式', icon: 'none' });
+      return;
+    }
+    wx.makePhoneCall({ phoneNumber: String(tel) });
+  },
+
   // 跟进记录展开/收起
   onClickEx() {
     this.setData({

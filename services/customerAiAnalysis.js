@@ -1,0 +1,159 @@
+/**
+ * 客资 AI 分析（移动端）
+ *
+ * POST /mp/ai/customer-analysis/{customerId}
+ *
+ * 为什么不用 utils/request.js：
+ * 该文件在 statusCode=200 且 body.code===401 时既不 resolve 也不 reject，
+ * 只清 token 并跳转登录页。本接口首次生成可能耗时 30-60 秒，一旦走到这个分支，
+ * 调用方的加载态会永久卡死且没有任何回调能恢复。
+ * 所以这里直连 wx.request，自己保证 Promise 必定 settle。
+ */
+const api = require('../config/api.js');
+
+// 与管理端保持一致，不放大：超时只代表客户端不再等待，后端多半仍在生成
+const TIMEOUT = 60000;
+
+const ERROR_KIND = {
+  BUSINESS: 'business',   // HTTP 200，业务码非 0/200（含「该客资正在分析中」）
+  AUTH: 'auth',           // 未登录 / 登录过期
+  FORBIDDEN: 'forbidden', // 角色不足
+  TIMEOUT: 'timeout',     // 客户端超时
+  NETWORK: 'network',     // 其他网络失败
+  HTTP: 'http',           // 其他 HTTP 异常 / 响应体不可解析
+};
+
+function getHeaders() {
+  const headers = {
+    'content-type': 'application/json',
+    'Clientid': '428a8310cd442757ae699df5d894f051',
+    'content-language': 'zh_CN',
+  };
+  const token = wx.getStorageSync('token');
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+  return headers;
+}
+
+function makeError(kind, message, code) {
+  const error = new Error(message);
+  error.kind = kind;
+  error.code = code;
+  return error;
+}
+
+function redirectToLogin() {
+  wx.removeStorageSync('token');
+  wx.redirectTo({ url: '/pages/newLogin/login/login' });
+}
+
+/**
+ * 唯一的 id 转换入口。长整型 ID 全程按字符串传递，
+ * 禁止 Number()/parseInt()/算术运算，否则会丢精度。
+ */
+function toIdString(value) {
+  if (value === undefined || value === null) return '';
+  return typeof value === 'string' ? value : String(value);
+}
+
+/**
+ * @param {string|number} customerId 客资 ID（按字符串使用）
+ * @returns {Promise<Object>} 成功 resolve 后端 data 原样返回；
+ *                            失败必定 reject(Error)，错误对象带 kind 字段
+ */
+function analyzeCustomer(customerId) {
+  const id = toIdString(customerId);
+  if (!id) {
+    return Promise.reject(makeError(ERROR_KIND.BUSINESS, '缺少客资标识'));
+  }
+
+  return new Promise((resolve, reject) => {
+    try {
+      wx.request({
+        url: `${api.customerAiAnalysis}/${id}`,
+        method: 'POST',
+        header: getHeaders(),
+        timeout: TIMEOUT,
+        success(res) {
+          const body = res.data;
+          const code = body && body.code;
+
+          // 未登录：HTTP 401 或业务码 401。
+          // 注意必须先 reject —— utils/request.js 就是漏了这一步才导致调用方悬空
+          if (res.statusCode === 401 || code === 401) {
+            redirectToLogin();
+            reject(makeError(ERROR_KIND.AUTH, '登录已过期，请重新登录', code));
+            return;
+          }
+
+          if (res.statusCode === 403 || code === 403) {
+            reject(makeError(
+              ERROR_KIND.FORBIDDEN,
+              (body && body.msg) || '当前角色无权查看该客资分析',
+              code
+            ));
+            return;
+          }
+
+          if (res.statusCode !== 200) {
+            reject(makeError(
+              ERROR_KIND.HTTP,
+              `服务请求失败（${res.statusCode}）`,
+              res.statusCode
+            ));
+            return;
+          }
+
+          if (!body || typeof body !== 'object') {
+            reject(makeError(ERROR_KIND.HTTP, '响应数据异常，请稍后重试'));
+            return;
+          }
+
+          if (body.code !== 0 && body.code !== 200) {
+            // 业务失败按 msg 展示，包含「该客资正在分析中…」这类并发提示
+            reject(makeError(
+              ERROR_KIND.BUSINESS,
+              body.msg || '请求失败，请稍后重试',
+              body.code
+            ));
+            return;
+          }
+
+          if (!body.data) {
+            reject(makeError(ERROR_KIND.BUSINESS, body.msg || '暂无分析结果', body.code));
+            return;
+          }
+
+          resolve(body.data);
+        },
+        fail(err) {
+          const errMsg = (err && err.errMsg) || '';
+          if (errMsg.indexOf('timeout') > -1) {
+            // 超时不等于后端已取消：模型通常仍在生成并会写入缓存，
+            // 所以文案要引导用户稍后手动重试，而不是宣告失败
+            reject(makeError(
+              ERROR_KIND.TIMEOUT,
+              '分析超时。模型可能仍在生成，请稍后点击重试，已生成的结果会被复用'
+            ));
+            return;
+          }
+          if (errMsg.indexOf('abort') > -1) {
+            reject(makeError(ERROR_KIND.NETWORK, '请求已取消'));
+            return;
+          }
+          reject(makeError(ERROR_KIND.NETWORK, '网络异常，请检查网络后重试'));
+        },
+      });
+    } catch (error) {
+      // wx.request 在 url 非法等情况下会同步抛，兜住以保证 Promise 必定 settle
+      reject(makeError(ERROR_KIND.NETWORK, '请求发起失败，请稍后重试'));
+    }
+  });
+}
+
+module.exports = {
+  analyzeCustomer,
+  ERROR_KIND,
+  toIdString,
+};

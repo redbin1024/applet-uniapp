@@ -720,6 +720,14 @@
   display: flex;
   align-items: center;
   gap: 24rpx;
+  flex: 1;          /* 让左侧占满剩余宽度，而不是把右侧徽章挤到边缘 */
+  min-width: 0;     /* flex 子项默认 min-width:auto，不置 0 则无法收缩 */
+}
+
+/* 原本无样式，是 flex 收缩链的断点：不加则内层文字撑开、压到右侧徽章 */
+.user-details {
+  flex: 1;
+  min-width: 0;
 }
 
 .avatar-bg {
@@ -730,18 +738,34 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .user-name-phone {
   display: flex;
   align-items: center;
   gap: 16rpx;
+  min-width: 0;
+  flex-wrap: wrap;   /* 姓名 + 号码放不下时，号码整体换到第二行，不省略 */
 }
 
 .user-name {
   font-size: 32rpx;
   font-weight: 600;
   color: #111827;
+  flex-shrink: 0;    /* 姓名优先完整显示 */
+  max-width: 100%;   /* 超长姓名自身换行，而不是撑破容器 */
+}
+
+/* 手机号整体（图标 + 号码），无号码时整块不渲染；点击拨号 */
+.phone-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  flex-shrink: 0;    /* 号码不压缩、不省略，放不下就整块换行 */
+}
+.phone-wrap:active {
+  opacity: 0.6;
 }
 
 .user-phone {
@@ -752,10 +776,12 @@
 .user-sales {
   display: flex;
   align-items: center;
-  gap: 8rpx;
+  gap: 4rpx 8rpx;
   margin-top: 8rpx;
   font-size: 24rpx;
   color: #6b7280;
+  min-width: 0;
+  flex-wrap: wrap;   /* 同上：负责人姓名过长时换行，不省略 */
 }
 
 .sales-name {
@@ -826,6 +852,8 @@
   justify-content: space-between;
   align-items: center;
   padding-left: 104rpx;
+  flex-wrap: wrap;        /* 放不下时按钮组整体换行，而不是在组内逐个堆叠 */
+  gap: 12rpx 16rpx;
 }
 
 .created-time {
@@ -834,6 +862,15 @@
   gap: 8rpx;
   font-size: 22rpx;
   color: #9ca3af;
+  /* 用 1 1 auto 而非 flex:1：flex:1 的 basis 为 0，会把时间挤到极窄再让按钮挤上来 */
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* 非销售角色的底部按钮组：换行后靠右对齐 */
+.footer-btns-right {
+  margin-left: auto;
+  flex-shrink: 0;
 }
 
 .view-remark-btn {
@@ -864,6 +901,8 @@
   flex-direction: column;
   align-items: flex-end;
   gap: 8rpx;
+  flex-shrink: 0;      /* 徽章不被左侧内容压缩 */
+  margin-left: 16rpx;  /* 与姓名/电话保持最小间距，避免贴在一起 */
 }
 
 /* 已成交标记 */
@@ -1353,4 +1392,456 @@
 .export-confirm-btn.btn-disabled {
   opacity: 0.6;
   pointer-events: none;
+}
+
+/* ===============================
+   客资 AI 分析
+   =============================== */
+
+/* 非销售角色底部按钮：AI分析（覆盖 .view-remark-btn 的渐变） */
+.view-ai-btn {
+  background: linear-gradient(to right, #7c3aed, #a855f7) !important;
+  box-shadow: 0 4rpx 12rpx rgba(124, 58, 237, 0.3) !important;
+}
+
+/* icon-robot mask */
+.icon-robot {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 8V4H8'/%3E%3Crect width='16' height='12' x='4' y='8' rx='2'/%3E%3Cpath d='M2 14h2'/%3E%3Cpath d='M20 14h2'/%3E%3Cpath d='M15 13v2'/%3E%3Cpath d='M9 13v2'/%3E%3C/svg%3E");
+}
+
+/* icon-refresh mask */
+.icon-refresh {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8'/%3E%3Cpath d='M21 3v5h-5'/%3E%3C/svg%3E");
+}
+
+/* 遮罩：高于导出面板的 900/901，避免两个抽屉层级打架 */
+.ai-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  z-index: 902;
+  pointer-events: none;
+  transition: background 0.3s;
+}
+.ai-mask.visible {
+  background: rgba(0, 0, 0, 0.45);
+  pointer-events: auto;
+}
+
+/* 面板：现有导出抽屉靠内容撑开、不滚动，这里必须自己限高 + 内部滚动 */
+.ai-panel {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 903;
+  box-sizing: border-box;
+  height: 82vh;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: #ffffff;
+  border-radius: 32rpx 32rpx 0 0;
+  box-shadow: 0 -8rpx 40rpx rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  transform: translateY(100%);
+  transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.ai-panel.slide-up {
+  transform: translateY(0);
+}
+
+/* 头部 */
+.ai-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  padding: 32rpx 40rpx 20rpx;
+  flex-shrink: 0;
+}
+.ai-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  min-width: 0;
+}
+.ai-title-icon {
+  width: 36rpx;
+  height: 36rpx;
+  background-color: #7c3aed;
+  flex-shrink: 0;
+}
+.ai-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #111827;
+  white-space: nowrap;
+}
+.ai-customer-name {
+  font-size: 24rpx;
+  color: #9ca3af;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ai-close {
+  width: 36rpx;
+  height: 36rpx;
+  background-color: #9ca3af;
+  flex-shrink: 0;
+}
+
+/* 工具栏 */
+.ai-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  padding: 0 40rpx 20rpx;
+  border-bottom: 1rpx solid #f3f4f6;
+  flex-shrink: 0;
+}
+.ai-meta {
+  font-size: 22rpx;
+  color: #9ca3af;
+  min-width: 0;
+}
+.ai-refresh {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 10rpx 22rpx;
+  border-radius: 100rpx;
+  border: 1rpx solid #e5e7eb;
+  font-size: 24rpx;
+  color: #4b5563;
+  flex-shrink: 0;
+}
+.ai-refresh .icon-svg {
+  width: 26rpx;
+  height: 26rpx;
+  background-color: currentColor;
+}
+/* .btn-disabled 在页面里是 .export-confirm-btn 专属的复合选择器，这里另起一条 */
+.ai-refresh.btn-disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* 加载态 / 错误态 */
+.ai-state {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20rpx;
+  padding: 60rpx 60rpx 120rpx;
+}
+.ai-spinner {
+  width: 56rpx;
+  height: 56rpx;
+  border: 6rpx solid #dbeafe;
+  border-top-color: #7c3aed;
+  border-radius: 50%;
+  animation: ai-spin 0.8s linear infinite;
+}
+.ai-state-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #374151;
+  text-align: center;
+}
+.ai-state-sub {
+  font-size: 22rpx;
+  color: #9ca3af;
+  text-align: center;
+}
+.ai-error-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #111827;
+}
+.ai-error-msg {
+  font-size: 25rpx;
+  color: #6b7280;
+  line-height: 1.7;
+  text-align: center;
+}
+.ai-retry-btn {
+  margin-top: 12rpx;
+  padding: 18rpx 64rpx;
+  border-radius: 100rpx;
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  color: #ffffff;
+  font-size: 27rpx;
+  font-weight: 600;
+}
+
+/* 当前判断 */
+.ai-summary {
+  padding: 24rpx 40rpx;
+  background: #f8fafc;
+  border-left: 6rpx solid #7c3aed;
+  flex-shrink: 0;
+}
+.ai-summary-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-bottom: 12rpx;
+}
+.ai-summary-label {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #111827;
+}
+.ai-summary-text {
+  display: block;
+  font-size: 26rpx;
+  color: #374151;
+  line-height: 1.7;
+}
+
+/* 标签 */
+.ai-tag {
+  padding: 4rpx 16rpx;
+  border-radius: 100rpx;
+  font-size: 22rpx;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.ai-intent-high { color: #059669; background: #ecfdf5; }
+.ai-intent-medium { color: #ea580c; background: #fff7ed; }
+.ai-intent-unknown { color: #6b7280; background: #f3f4f6; }
+.ai-stage-tag { color: #2563eb; background: #eff6ff; }
+.ai-priority-high { color: #ef4444; background: #fff1f2; }
+.ai-priority-medium { color: #ea580c; background: #fff7ed; }
+.ai-priority-low { color: #6b7280; background: #f3f4f6; }
+
+/* 三个 Tab */
+.ai-tabs {
+  display: flex;
+  align-items: center;
+  border-bottom: 1rpx solid #f3f4f6;
+  flex-shrink: 0;
+}
+.ai-tab {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 0 20rpx;
+  font-size: 27rpx;
+  color: #6b7280;
+  position: relative;
+}
+.ai-tab.active {
+  color: #2563eb;
+  font-weight: 600;
+}
+.ai-tab.active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 48rpx;
+  height: 5rpx;
+  border-radius: 100rpx;
+  background: #2563eb;
+}
+
+/* 可滚动主体：min-height:0 是关键，否则 flex 子项不收缩、scroll-view 失效 */
+.ai-body {
+  flex: 1;
+  min-height: 0;
+  padding: 8rpx 40rpx 32rpx;
+  box-sizing: border-box;
+}
+
+/* 区块 */
+.ai-section {
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f3f4f6;
+}
+.ai-section:last-child {
+  border-bottom: 0;
+}
+.ai-section-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 18rpx;
+}
+.ai-text {
+  display: block;
+  font-size: 26rpx;
+  color: #374151;
+  line-height: 1.7;
+}
+.ai-empty {
+  display: block;
+  font-size: 24rpx;
+  color: #9ca3af;
+  padding: 20rpx 0;
+}
+
+/* 行动建议卡片 */
+.ai-rec-item {
+  padding: 22rpx;
+  margin-bottom: 16rpx;
+  border: 1rpx solid #e5e7eb;
+  border-radius: 20rpx;
+  background: #ffffff;
+}
+.ai-rec-item:last-child {
+  margin-bottom: 0;
+}
+.ai-rec-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+.ai-rec-index {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 50%;
+  background: #7c3aed;
+  color: #ffffff;
+  font-size: 22rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.ai-rec-title {
+  font-size: 27rpx;
+  font-weight: 600;
+  color: #111827;
+  flex: 1;
+  min-width: 0;
+}
+.ai-rec-reason {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 23rpx;
+  color: #9ca3af;
+  line-height: 1.6;
+}
+.ai-rec-action {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: #374151;
+  line-height: 1.7;
+}
+
+/* 风险提示 */
+.ai-risk-item {
+  padding: 18rpx 22rpx;
+  margin-bottom: 12rpx;
+  border-radius: 16rpx;
+  background: #fffbeb;
+  border-left: 6rpx solid #f59e0b;
+  font-size: 25rpx;
+  color: #b45309;
+  line-height: 1.6;
+}
+.ai-risk-item:last-child {
+  margin-bottom: 0;
+}
+
+/* 画像 */
+.ai-tag-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+}
+.ai-profile-tag {
+  padding: 6rpx 20rpx;
+  border-radius: 100rpx;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 23rpx;
+}
+.ai-bullet-item {
+  position: relative;
+  padding-left: 26rpx;
+  margin-bottom: 12rpx;
+  font-size: 26rpx;
+  color: #374151;
+  line-height: 1.7;
+}
+.ai-bullet-item::before {
+  content: '';
+  position: absolute;
+  left: 6rpx;
+  top: 16rpx;
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: #93c5fd;
+}
+
+/* 话术卡片 */
+.ai-talk-item {
+  padding: 22rpx;
+  margin-bottom: 16rpx;
+  border: 1rpx solid #e5e7eb;
+  border-radius: 20rpx;
+  background: #ffffff;
+}
+.ai-talk-item:last-child {
+  margin-bottom: 0;
+}
+.ai-talk-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+.ai-talk-head-left {
+  min-width: 0;
+}
+.ai-talk-scenario {
+  display: block;
+  font-size: 27rpx;
+  font-weight: 600;
+  color: #111827;
+}
+.ai-talk-objective {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #9ca3af;
+}
+.ai-talk-copy {
+  flex-shrink: 0;
+  padding: 8rpx 26rpx;
+  border-radius: 100rpx;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 23rpx;
+}
+.ai-talk-content {
+  display: block;
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  color: #374151;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+/* 依据说明 */
+.ai-basis {
+  padding: 24rpx 0 8rpx;
+  font-size: 22rpx;
+  color: #9ca3af;
+  line-height: 1.6;
+}
+
+@keyframes ai-spin {
+  to { transform: rotate(360deg); }
 }

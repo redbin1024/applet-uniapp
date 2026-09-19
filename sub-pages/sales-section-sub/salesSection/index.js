@@ -1,6 +1,7 @@
 // packageA/sub-pages/sales-section-sub/salesSection/index.js
 const axios = require('../../../utils/request.js').default;
 const api = require('../../../config/api.js');
+const { analyzeCustomer, ERROR_KIND } = require('../../../services/customerAiAnalysis.js');
 
 let scrolling = false;
 
@@ -49,6 +50,133 @@ function getWeekRange() {
 function getDayRange() {
   const today = getDateStr(new Date());
   return { start: today, end: today };
+}
+
+// ---- 客资 AI 分析：常量与纯函数 ----
+
+/** 前端内存复用窗口，与后端缓存窗口保持一致 */
+const AI_REUSE_MS = 10 * 60 * 1000;
+
+/**
+ * 空值兜底。后端既可能返回 JS 的 null，也可能返回字符串 "null"，
+ * WXML 会把后者原样渲染出来，卡片上就会出现 "null"。
+ */
+function safeText(value) {
+  if (value === null || value === undefined) return '';
+  const text = String(value).trim();
+  return (text === 'null' || text === 'undefined') ? '' : text;
+}
+
+/**
+ * 列表项展示字段归一化。在数据层做掉，WXML 里就不用堆三元表达式。
+ * 刻意不动 customerId —— 长整型必须保持原样。
+ */
+function normalizeCustomerDisplay(item) {
+  item.name = safeText(item.name) || '未命名客户';
+  item.tel = safeText(item.tel);
+  item.followerName = safeText(item.followerName);
+  item.intentLeve = safeText(item.intentLeve);
+  item.createTime = safeText(item.createTime);
+  item.dueDate = safeText(item.dueDate);
+  return item;
+}
+
+/**
+ * 长整型 ID 按字符串传递，禁止 Number()/parseInt()/算术运算，否则会丢精度
+ */
+function toIdString(value) {
+  if (value === undefined || value === null) return '';
+  return typeof value === 'string' ? value : String(value);
+}
+
+/** 集合字段补齐为空数组，并剔除空串 */
+function toStrArray(list) {
+  if (!Array.isArray(list)) return [];
+  return list
+    .filter(it => it !== undefined && it !== null && String(it).trim() !== '')
+    .map(it => String(it));
+}
+
+/**
+ * analyzedAt 形如 'yyyy-MM-dd HH:mm:ss'，转 'MM-DD HH:mm'。
+ * 不能用 new Date(str)：iOS 对带空格的该格式解析不可靠，这里手工切片。
+ */
+function formatAnalyzedAt(value) {
+  const s = value ? String(value) : '';
+  return /^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}/.test(s) ? s.slice(5, 16) : '';
+}
+
+/** 意向度配色：含「高」绿、含「中」橙，其余灰。注意别复用列表徽章的 .intent-* */
+function intentClassOf(level) {
+  const s = level ? String(level) : '';
+  if (s.indexOf('高') > -1) return 'ai-intent-high';
+  if (s.indexOf('中') > -1) return 'ai-intent-medium';
+  return 'ai-intent-unknown';
+}
+
+/** 建议优先级，未知一律按 MEDIUM 处理 */
+function priorityMetaOf(priority) {
+  const map = {
+    HIGH: { label: '优先', cls: 'ai-priority-high' },
+    MEDIUM: { label: '建议', cls: 'ai-priority-medium' },
+    LOW: { label: '可选', cls: 'ai-priority-low' },
+  };
+  return map[String(priority || '').toUpperCase()] || map.MEDIUM;
+}
+
+/**
+ * 错误文案：业务失败原样展示后端 msg（含「该客资正在分析中…」），
+ * 其余按错误类型给可操作的提示
+ */
+function resolveAiErrorMessage(error) {
+  if (error && error.kind === ERROR_KIND.AUTH) return '登录已过期，请重新登录';
+  // 其余都是 service 层写好的可操作文案：业务失败即后端 msg
+  return (error && error.message) || '请稍后重试';
+}
+
+/**
+ * 归一化分析结果：集合补空数组 + 预计算展示字段。
+ * 小程序 WXML 不能调函数，所有 class/label 必须在这里算好。
+ * 刻意不返回 customerId —— 面板身份一律用入参字符串，
+ * 避免后端若以 JSON number 返回长整型时，精度已丢的值反过来污染标识。
+ */
+function normalizeAiResult(raw) {
+  const data = raw || {};
+  const profile = data.profile || {};
+  const recommendations = Array.isArray(data.recommendations) ? data.recommendations : [];
+  const talkTracks = Array.isArray(data.talkTracks) ? data.talkTracks : [];
+
+  return {
+    customerName: String(data.customerName || '').trim(),
+    followUpCount: Number(data.followUpCount) || 0,
+    analyzedAtShort: formatAnalyzedAt(data.analyzedAt),
+    summary: String(profile.summary || '').trim() || '现有信息不足，建议先补充客户需求。',
+    intentLevel: String(profile.intentLevel || '').trim() || '意向未知',
+    intentClass: intentClassOf(profile.intentLevel),
+    salesStage: String(profile.salesStage || '').trim() || '阶段待判断',
+    tags: toStrArray(profile.tags),
+    keyNeeds: toStrArray(profile.keyNeeds),
+    objections: toStrArray(profile.objections),
+    recommendations: recommendations.map((it, index) => {
+      const meta = priorityMetaOf(it && it.priority);
+      return {
+        index: index + 1,
+        title: String((it && it.title) || '').trim() || '跟进建议',
+        reason: String((it && it.reason) || '').trim(),
+        action: String((it && it.action) || '').trim() || '建议结合实际情况确认下一步。',
+        priorityLabel: meta.label,
+        priorityClass: meta.cls,
+      };
+    }),
+    talkTracks: talkTracks.map(it => ({
+      scenario: String((it && it.scenario) || '').trim() || '沟通话术',
+      objective: String((it && it.objective) || '').trim(),
+      content: String((it && it.content) || '').trim() || '暂无话术内容',
+    })),
+    riskAlerts: toStrArray(data.riskAlerts),
+    nextFollowUpTiming: String(data.nextFollowUpTiming || '').trim(),
+    basisStatement: String(data.basisStatement || '').trim(),
+  };
 }
 
 Page({
@@ -118,6 +246,14 @@ Page({
       isValid: '',
       isContract: '',
     },
+    // ---- 客资 AI 分析抽屉 ----
+    aiPanelVisible: false,
+    aiLoading: false,
+    aiError: '',          // 非空即错误态
+    aiResult: null,       // 归一化后的报告，null 表示尚未拿到结果
+    aiTab: 'advice',      // 'advice' | 'profile' | 'talk'
+    aiCustomerId: '',     // 字符串！绝不被后端返回值覆盖
+    aiCustomerName: '',
   },
 
   /**
@@ -147,6 +283,10 @@ Page({
       listEndDate: monthRange.end,
     });
 
+    // 客资 AI 分析：内存缓存 + 请求代际号（均不进 data）
+    this.aiCache = {};   // { [customerId字符串]: { result, fetchedAt } }
+    this.aiSeq = 0;      // 递增作废在途响应，避免切客资后旧结果写入新面板
+
     this.getMyReminders();
     this.getnewLeadStats();
     this.fetchTagGroup();
@@ -166,7 +306,12 @@ Page({
   },
 
   onHide() {},
-  onUnload() {},
+
+  onUnload() {
+    // 作废在途请求，避免页面销毁后回调仍触发 setData；内存缓存随页面释放
+    this.aiSeq = (this.aiSeq || 0) + 1;
+    this.aiCache = {};
+  },
   onPullDownRefresh() {},
 
   onPageScroll(e) {
@@ -336,7 +481,10 @@ Page({
     axios.get(apiUrl, data).then(res => {
       if (res.data.code == 200) {
         const rows = res.data.rows;
-        rows.forEach(item => { item.check = false; });
+        rows.forEach(item => {
+          item.check = false;
+          normalizeCustomerDisplay(item);
+        });
 
         const base = pageNum === 1 ? [] : this.data.myPageList;
         this.setData({
@@ -555,7 +703,12 @@ Page({
   },
 
   phoneCall(e) {
-    wx.makePhoneCall({ phoneNumber: e.currentTarget.dataset.tel });
+    const tel = e.currentTarget.dataset.tel;
+    if (!tel) {
+      wx.showToast({ title: '暂无联系方式', icon: 'none' });
+      return;
+    }
+    wx.makePhoneCall({ phoneNumber: String(tel) });
   },
 
   bindInput(e) {
@@ -568,6 +721,109 @@ Page({
     this.getList();
     this.getmyStats();
   },
+
+  // ========== 客资 AI 分析 ==========
+  /**
+   * 两处入口共用：销售角色的操作行 + 非销售角色的底部按钮
+   */
+  onAiAnalysis(e) {
+    const customerId = toIdString(e.currentTarget.dataset.id);
+    if (!customerId) return;
+    const customerName = e.currentTarget.dataset.name || '';
+
+    // 同一客资且面板已开：只保证可见，不重复发请求
+    if (this.data.aiPanelVisible && this.data.aiCustomerId === customerId) return;
+
+    this.aiSeq = (this.aiSeq || 0) + 1;   // 切客资，作废在途响应
+    this.setData({
+      aiPanelVisible: true,
+      aiTab: 'advice',
+      aiCustomerId: customerId,
+      aiCustomerName: customerName,
+      aiError: '',
+      aiResult: null,
+      aiLoading: false,
+    });
+    this.loadAiAnalysis(customerId, false);
+  },
+
+  closeAiPanel() {
+    // 不清结果、不清缓存：重开同一客资可瞬时复原
+    this.setData({ aiPanelVisible: false });
+  },
+
+  switchAiTab(e) {
+    const tab = e.currentTarget.dataset.tab;
+    if (tab && tab !== this.data.aiTab) {
+      this.setData({ aiTab: tab });
+    }
+  },
+
+  /**
+   * @param {string} customerId 字符串 ID
+   * @param {boolean} force 为 true 时绕过前端内存复用，重新拉取（后端会重读资料）
+   */
+  loadAiAnalysis(customerId, force) {
+    const key = toIdString(customerId);
+    if (!key) return;
+    if (this.data.aiLoading) return;   // 防重复点击
+
+    if (!force) {
+      const cached = this.aiCache && this.aiCache[key];
+      if (cached && Date.now() - cached.fetchedAt < AI_REUSE_MS) {
+        this.setData({ aiResult: cached.result, aiError: '', aiLoading: false });
+        return;
+      }
+    }
+
+    const seq = this.aiSeq;
+    // 刷新时保留旧报告继续可读，只在按钮上体现「分析中…」；
+    // 首次请求无旧报告，走全屏加载态
+    this.setData({ aiLoading: true, aiError: '' });
+
+    analyzeCustomer(key)
+      .then(data => {
+        if (seq !== this.aiSeq) return;   // 已切客资，丢弃
+        const result = normalizeAiResult(data);
+        this.aiCache = this.aiCache || {};
+        this.aiCache[key] = { result, fetchedAt: Date.now() };
+        this.setData({ aiLoading: false, aiError: '', aiResult: result });
+      })
+      .catch(error => {
+        if (seq !== this.aiSeq) return;
+        // 失败不展示成功报告（含客资不存在、无权访问、重复提交、模型不可用）。
+        // 同时丢弃该客资的缓存，否则关掉重开会"复活"上一次的旧报告
+        if (this.aiCache) delete this.aiCache[key];
+        this.setData({
+          aiLoading: false,
+          aiResult: null,
+          aiError: resolveAiErrorMessage(error),
+        });
+      });
+  },
+
+  /**
+   * 「刷新分析」与错误态「重试」共用：强制重读，不做自动重试
+   */
+  refreshAiAnalysis() {
+    const customerId = this.data.aiCustomerId;
+    if (!customerId || this.data.aiLoading) return;
+    this.loadAiAnalysis(customerId, true);
+  },
+
+  copyTalkTrack(e) {
+    const content = e.currentTarget.dataset.content;
+    if (!content) return;
+    wx.setClipboardData({
+      data: content,
+      success() {
+        wx.showToast({ title: '话术已复制', icon: 'none', duration: 1600 });
+      },
+    });
+  },
+
+  /** 遮罩与面板的 catchtouchmove，阻止背景列表滚动穿透 */
+  noop() {},
 
   // ========== 导出客资 ==========
   openExportPanel() {

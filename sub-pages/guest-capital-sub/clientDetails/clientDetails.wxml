@@ -14,7 +14,7 @@
 		<view class="list1">
 			联系方式
 		</view>
-		<view class="list2">
+		<view class="list2 {{customerDetail.tel ? 'is-callable' : ''}}" bindtap="phoneCall">
 			{{customerDetail.tel?customerDetail.tel:'--'}}
 		</view>
 	</view>

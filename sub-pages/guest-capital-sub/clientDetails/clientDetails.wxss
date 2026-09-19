@@ -38,6 +38,15 @@ page {
   word-break: break-all;
 }
 
+/* 有号码时联系方式可点击拨号，用蓝色给出可点提示 */
+.list2.is-callable {
+  color: #2563eb;
+  font-weight: 500;
+}
+.list2.is-callable:active {
+  opacity: 0.6;
+}
+
 /* 蓝色高亮标签 */
 #list1 {
   color: #0058bc;

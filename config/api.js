@@ -483,5 +483,9 @@ module.exports = {
   assistantConversations: baseUrl + "mp/ai/assistant/conversations",
   assistantChat: baseUrl + "mp/ai/assistant/chat",
   assistantActions: baseUrl + "mp/ai/assistant/actions",
+
+  // 移动端客资 AI 分析
+  // 拼接 /{customerId}。customerId 是长整型，调用方必须用字符串拼接，禁止 Number()/parseInt()
+  customerAiAnalysis: baseUrl + "mp/ai/customer-analysis",
 };
 
