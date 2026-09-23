@@ -59,8 +59,10 @@
                 bindtap="timeTab"
                 data-index="{{ index }}"
                 data-month="{{ item.month }}"
-                >{{ item.name }}</view
               >
+                <text>{{ item.name }}</text>
+                <view class="filter-tab-line"></view>
+              </view>
             </view>
           </view>
         </view>
@@ -80,110 +82,98 @@
           </picker>
         </view>
 
-        <view class="stats-grid-top">
-          <view class="stat-item stat-item-double" bindtap="mkList">
-            <view class="stat-double-content">
-              <view class="stat-icon-wrapper bg-blue-50">
-                <view class="icon-svg icon-user-plus text-blue-600"></view>
-              </view>
-              <view class="stat-double-values">
-                <view class="stat-double-row text-blue-600">
-                  <text class="double-label">总客:</text>
-                  <text class="double-value">{{ leadStats.totalLeads || 0 }}</text>
-                </view>
-                <view class="stat-double-row text-blue-600">
-                  <text class="double-label">毛客:</text>
-                  <text class="double-value">{{ leadStats.leads || 0 }}</text>
-                </view>
-              </view>
+        <!-- 转化漏斗：2×2 四宫格。①→④ 就是客资的流转顺序，
+             递进关系靠两样东西表达：序号标出先后，进度条一律按「占总客」画，
+             四根条依次变短，一眼看出每一级漏掉多少 -->
+        <view class="funnel-grid">
+          <view class="funnel-cell" bindtap="mkList">
+            <view class="funnel-head">
+              <text class="funnel-step">①</text>
+              <text class="funnel-label">总客</text>
+              <text class="funnel-pct">{{ funnelPct.total }}%</text>
             </view>
-            <view class="icon-svg icon-chevron-right stat-chevron"></view>
+            <text class="funnel-value text-blue-600">{{ leadStats.totalLeads || 0 }}</text>
+            <view class="funnel-bar">
+              <view class="funnel-fill fill-blue" style="width: {{ funnelPct.total }}%"></view>
+            </view>
           </view>
 
-          <view class="stat-item stat-item-double">
-            <view class="stat-double-content">
-              <view class="stat-icon-wrapper bg-rose-50">
-                <view class="icon-svg icon-dollar-sign text-rose-600"></view>
-              </view>
-              <view class="stat-double-values">
-                <view class="stat-double-row text-rose-600">
-                  <text class="double-label">合同:</text>
-                  <text class="double-value">¥{{ filter.toWan(leadStats.amount) }}</text>
-                </view>
-                <view class="stat-double-row text-rose-600">
-                  <text class="double-label">实收:</text>
-                  <text class="double-value">¥{{ filter.toWan(leadStats.receivedAmount) }}</text>
-                </view>
-              </view>
+          <view class="funnel-cell" bindtap="effective">
+            <view class="funnel-head">
+              <text class="funnel-step">②</text>
+              <text class="funnel-label">有效</text>
+              <text class="funnel-pct">{{ funnelPct.valid }}%</text>
+            </view>
+            <text class="funnel-value text-emerald-600">{{ leadStats.validLeads || 0 }}</text>
+            <view class="funnel-bar">
+              <view class="funnel-fill fill-emerald" style="width: {{ funnelPct.valid }}%"></view>
+            </view>
+          </view>
+
+          <view class="funnel-cell" bindtap="reachtheStore">
+            <view class="funnel-head">
+              <text class="funnel-step">③</text>
+              <text class="funnel-label">到店</text>
+              <text class="funnel-pct">{{ funnelPct.arrival }}%</text>
+            </view>
+            <text class="funnel-value text-violet-600">{{ leadStats.arrivals || 0 }}</text>
+            <view class="funnel-bar">
+              <view class="funnel-fill fill-violet" style="width: {{ funnelPct.arrival }}%"></view>
+            </view>
+          </view>
+
+          <view class="funnel-cell" bindtap="transaction">
+            <view class="funnel-head">
+              <text class="funnel-step">④</text>
+              <text class="funnel-label">成交</text>
+              <text class="funnel-pct">{{ funnelPct.deal }}%</text>
+            </view>
+            <text class="funnel-value text-rose-600">{{ leadStats.deals || 0 }}</text>
+            <view class="funnel-bar">
+              <view class="funnel-fill fill-rose" style="width: {{ funnelPct.deal }}%"></view>
             </view>
           </view>
         </view>
 
-        <view class="stats-grid-bottom">
-          <view class="stat-item" bindtap="followup">
-            <view class="stat-top">
-              <view class="stat-icon-wrapper bg-indigo-50">
-                <view class="icon-svg icon-trending-up text-indigo-600"></view>
-              </view>
-              <view class="icon-svg icon-chevron-right stat-chevron"></view>
-            </view>
-            <view class="stat-value text-indigo-600">{{
-              leadStats.followUp || 0
-            }}</view>
-            <view class="stat-label">跟进</view>
+        <!-- 金额：单位是元不是人，不混进上面的漏斗，发丝线划界独立一行 -->
+        <view class="stats-money">
+          <view class="money-cell">
+            <text class="money-label">合同金额</text>
+            <text class="money-value text-amber-600">¥{{ filter.toWan(leadStats.amount) }}</text>
           </view>
-
-          <view class="stat-item" bindtap="effective">
-            <view class="stat-top">
-              <view class="stat-icon-wrapper bg-cyan-50">
-                <view class="icon-svg icon-user-check text-cyan-600"></view>
-              </view>
-              <view class="icon-svg icon-chevron-right stat-chevron"></view>
-            </view>
-            <view class="stat-value text-cyan-600">{{
-              leadStats.validLeads || 0
-            }}</view>
-            <view class="stat-label">有效</view>
-          </view>
-
-          <view class="stat-item" bindtap="reachtheStore">
-            <view class="stat-top">
-              <view class="stat-icon-wrapper bg-emerald-50">
-                <view class="icon-svg icon-store text-emerald-600"></view>
-              </view>
-              <view class="icon-svg icon-chevron-right stat-chevron"></view>
-            </view>
-            <view class="stat-value text-emerald-600">{{
-              leadStats.arrivals || 0
-            }}</view>
-            <view class="stat-label">到店</view>
-          </view>
-
-          <view class="stat-item" bindtap="transaction">
-            <view class="stat-top">
-              <view class="stat-icon-wrapper bg-amber-50">
-                <view class="icon-svg icon-handshake text-amber-600"></view>
-              </view>
-              <view class="icon-svg icon-chevron-right stat-chevron"></view>
-            </view>
-            <view class="stat-value text-amber-600">{{
-              leadStats.deals || 0
-            }}</view>
-            <view class="stat-label">成交</view>
+          <view class="money-cell">
+            <text class="money-label">实收金额</text>
+            <text class="money-value text-amber-600">¥{{ filter.toWan(leadStats.receivedAmount) }}</text>
           </view>
         </view>
       </view>
     </view>
 
-    <!-- ① 快捷操作 — 按 isSalesRole 显示不同入口 -->
-    <!-- 非SALES：客户公海 / 订单查看 / 客户存档 / 客户轨迹 -->
-    <view class="quick-actions actions-count-4" wx:if="{{ !isSalesRole }}">
+    <!-- ① 快捷操作 — 按角色显示不同入口 -->
+    <!-- 管理员：员工分析 / 渠道分析 / 客户公海 -->
+    <view class="quick-actions" wx:if="{{ isAdmin && !isSalesRole }}">
+      <view class="action-btn" bindtap="employeeAnalysis">
+        <view class="action-icon-wrapper grad-emerald-teal">
+          <view class="icon-svg icon-user-check text-white"></view>
+        </view>
+        <text class="action-title">员工分析</text>
+      </view>
+      <view class="action-btn" bindtap="channelAnalysis">
+        <view class="action-icon-wrapper grad-violet-purple">
+          <view class="icon-svg icon-barchart text-white"></view>
+        </view>
+        <text class="action-title">渠道分析</text>
+      </view>
       <view class="action-btn" bindtap="highSeas">
         <view class="action-icon-wrapper grad-blue-indigo">
           <view class="icon-svg icon-users text-white"></view>
         </view>
         <text class="action-title">客户公海</text>
       </view>
+    </view>
+
+    <!-- 其他非SALES：订单查看 / 客户存档 / 客户公海 -->
+    <view class="quick-actions" wx:if="{{ !isSalesRole && !isAdmin }}">
       <view class="action-btn" bindtap="highSeas1">
         <view class="action-icon-wrapper grad-emerald-teal">
           <view class="icon-svg icon-clipboard text-white"></view>
@@ -196,16 +186,16 @@
         </view>
         <text class="action-title">客户存档</text>
       </view>
-      <view class="action-btn" bindtap="trajectoryList">
-        <view class="action-icon-wrapper grad-amber-orange">
-          <view class="icon-svg icon-activity text-white"></view>
+      <view class="action-btn" bindtap="highSeas">
+        <view class="action-icon-wrapper grad-blue-indigo">
+          <view class="icon-svg icon-users text-white"></view>
         </view>
-        <text class="action-title">客户轨迹</text>
+        <text class="action-title">客户公海</text>
       </view>
     </view>
 
-    <!-- SALES：客资录入 / 订单管理 / 客户轨迹 -->
-    <view class="quick-actions actions-count-3" wx:if="{{ isSalesRole }}">
+    <!-- SALES：客资录入 / 订单管理 -->
+    <view class="quick-actions actions-count-2" wx:if="{{ isSalesRole }}">
       <view class="action-btn" bindtap="highSeas">
         <view class="action-icon-wrapper grad-blue-indigo">
           <view class="icon-svg icon-user-plus text-white"></view>
@@ -217,12 +207,6 @@
           <view class="icon-svg icon-clipboard text-white"></view>
         </view>
         <text class="action-title">订单管理</text>
-      </view>
-      <view class="action-btn" bindtap="trajectoryList">
-        <view class="action-icon-wrapper grad-amber-orange">
-          <view class="icon-svg icon-activity text-white"></view>
-        </view>
-        <text class="action-title">客户轨迹</text>
       </view>
     </view>
 
@@ -306,7 +290,7 @@
         </view>
 
         <!-- 筛选器 — 按 isSalesRole 区分 -->
-        <!-- 非SALES：姓名搜索 + 导出 + 负责人 + 本月/自定义 -->
+        <!-- 非SALES：姓名搜索 + 导出 + 负责人 + 本月/历史 -->
         <view
           class="list-filters-col"
           wx:if="{{ !isSalesRole }}"
@@ -350,7 +334,7 @@
               <view class="filter-picker-btn">
                 <text class="filter-label">筛选:</text>
                 <text class="filter-value">{{
-                  timeCycle == 'month' ? '本月' : '自定义'
+                  timeCycle == 'month' ? '本月' : '历史'
                 }}</text>
                 <view class="icon-svg icon-chevron-down"></view>
               </view>
@@ -400,7 +384,7 @@
               <view class="filter-picker-btn">
                 <text class="filter-label">筛选:</text>
                 <text class="filter-value">{{
-                  timeCycle == 'month' ? '本月' : '自定义'
+                  timeCycle == 'month' ? '本月' : '历史'
                 }}</text>
                 <view class="icon-svg icon-chevron-down"></view>
               </view>
@@ -598,7 +582,6 @@
               <view class="footer-btns footer-btns-right">
                 <button class="view-remark-btn view-trajectory-btn" catchtap="onJumpTrajectory" data-id="{{ item.customerId }}" wx:if="{{ item.hasTrack }}">轨迹</button>
                 <button class="view-remark-btn">备注</button>
-                <button class="view-remark-btn view-ai-btn" catchtap="onAiAnalysis" data-id="{{ item.customerId }}" data-name="{{ item.name }}">AI分析</button>
               </view>
             </view>
 
@@ -676,15 +659,6 @@
               >
                 <view class="action-icon icon-svg icon-activity" style="background-color: #0891b2;"></view>
                 <text class="action-text text-blue-600" style="color: #0891b2;">轨迹</text>
-              </view>
-              <view
-                class="action-item"
-                catchtap="onAiAnalysis"
-                data-id="{{ item.customerId }}"
-                data-name="{{ item.name }}"
-              >
-                <view class="action-icon icon-svg icon-robot" style="background-color: #7c3aed;"></view>
-                <text class="action-text" style="color: #7c3aed;">AI分析</text>
               </view>
             </view>
           </view>
@@ -890,189 +864,4 @@
     </view>
   </view>
 
-  <!-- ======== 客资 AI 分析抽屉 ======== -->
-  <!-- 遮罩 -->
-  <view
-    class="ai-mask {{ aiPanelVisible ? 'visible' : '' }}"
-    bindtap="closeAiPanel"
-    catchtouchmove="noop"
-  ></view>
-
-  <view
-    class="ai-panel {{ aiPanelVisible ? 'slide-up' : '' }}"
-    catchtouchmove="noop"
-  >
-    <!-- 头部 -->
-    <view class="ai-header">
-      <view class="ai-title-wrap">
-        <view class="icon-svg icon-robot ai-title-icon"></view>
-        <text class="ai-title">AI 销售分析</text>
-        <text class="ai-customer-name" wx:if="{{ aiCustomerName }}">{{ aiCustomerName }}</text>
-      </view>
-      <view class="icon-svg icon-x ai-close" bindtap="closeAiPanel"></view>
-    </view>
-
-    <!-- 工具栏 -->
-    <view class="ai-toolbar">
-      <text class="ai-meta" wx:if="{{ aiResult }}">
-        基于 {{ aiResult.followUpCount }} 条跟进记录<text wx:if="{{ aiResult.analyzedAtShort }}"> · {{ aiResult.analyzedAtShort }}</text>
-      </text>
-      <text class="ai-meta" wx:else>读取最近跟进记录生成分析</text>
-      <view
-        class="ai-refresh {{ aiLoading ? 'btn-disabled' : '' }}"
-        bindtap="refreshAiAnalysis"
-      >
-        <view class="icon-svg icon-refresh"></view>
-        <text>{{ aiLoading ? '分析中...' : '刷新分析' }}</text>
-      </view>
-    </view>
-
-    <!-- 加载态（仅首次，无旧报告时占满主体） -->
-    <view class="ai-state" wx:if="{{ aiLoading && !aiResult }}">
-      <view class="ai-spinner"></view>
-      <text class="ai-state-title">正在梳理客户需求与跟进脉络</text>
-      <text class="ai-state-sub">首次生成约需 30–60 秒，请勿关闭</text>
-    </view>
-
-    <!-- 错误态 -->
-    <view class="ai-state" wx:elif="{{ aiError }}">
-      <view class="ai-error-title">暂时无法生成分析</view>
-      <text class="ai-error-msg">{{ aiError }}</text>
-      <view class="ai-retry-btn" bindtap="refreshAiAnalysis">重试</view>
-    </view>
-
-    <block wx:elif="{{ aiResult }}">
-      <!-- 当前判断 -->
-      <view class="ai-summary">
-        <view class="ai-summary-head">
-          <text class="ai-summary-label">当前判断</text>
-          <view class="ai-tag {{ aiResult.intentClass }}">{{ aiResult.intentLevel }}</view>
-          <view class="ai-tag ai-stage-tag">{{ aiResult.salesStage }}</view>
-        </view>
-        <text class="ai-summary-text">{{ aiResult.summary }}</text>
-      </view>
-
-      <!-- 三个 Tab -->
-      <view class="ai-tabs">
-        <view
-          class="ai-tab {{ aiTab === 'advice' ? 'active' : '' }}"
-          data-tab="advice"
-          bindtap="switchAiTab"
-        >销售建议</view>
-        <view
-          class="ai-tab {{ aiTab === 'profile' ? 'active' : '' }}"
-          data-tab="profile"
-          bindtap="switchAiTab"
-        >客户画像</view>
-        <view
-          class="ai-tab {{ aiTab === 'talk' ? 'active' : '' }}"
-          data-tab="talk"
-          bindtap="switchAiTab"
-        >推荐话术</view>
-      </view>
-
-      <scroll-view class="ai-body" scroll-y>
-        <!-- Tab 1 销售建议 -->
-        <block wx:if="{{ aiTab === 'advice' }}">
-          <view class="ai-section">
-            <view class="ai-section-title">下一步行动</view>
-            <block wx:if="{{ aiResult.recommendations.length }}">
-              <view
-                class="ai-rec-item"
-                wx:for="{{ aiResult.recommendations }}"
-                wx:key="index"
-              >
-                <view class="ai-rec-head">
-                  <view class="ai-rec-index">{{ item.index }}</view>
-                  <text class="ai-rec-title">{{ item.title }}</text>
-                  <view class="ai-tag {{ item.priorityClass }}">{{ item.priorityLabel }}</view>
-                </view>
-                <text class="ai-rec-reason" wx:if="{{ item.reason }}">判断依据：{{ item.reason }}</text>
-                <text class="ai-rec-action">{{ item.action }}</text>
-              </view>
-            </block>
-            <text class="ai-empty" wx:else>暂无明确行动建议</text>
-          </view>
-
-          <view class="ai-section" wx:if="{{ aiResult.nextFollowUpTiming }}">
-            <view class="ai-section-title">建议联系时机</view>
-            <text class="ai-text">{{ aiResult.nextFollowUpTiming }}</text>
-          </view>
-
-          <view class="ai-section" wx:if="{{ aiResult.riskAlerts.length }}">
-            <view class="ai-section-title">需要留意</view>
-            <view
-              class="ai-risk-item"
-              wx:for="{{ aiResult.riskAlerts }}"
-              wx:key="index"
-            >{{ item }}</view>
-          </view>
-        </block>
-
-        <!-- Tab 2 客户画像 -->
-        <block wx:elif="{{ aiTab === 'profile' }}">
-          <view class="ai-section">
-            <view class="ai-section-title">画像标签</view>
-            <view class="ai-tag-wrap" wx:if="{{ aiResult.tags.length }}">
-              <view
-                class="ai-profile-tag"
-                wx:for="{{ aiResult.tags }}"
-                wx:key="index"
-              >{{ item }}</view>
-            </view>
-            <text class="ai-empty" wx:else>暂无足够信息形成标签</text>
-          </view>
-
-          <view class="ai-section">
-            <view class="ai-section-title">核心需求</view>
-            <view
-              class="ai-bullet-item"
-              wx:for="{{ aiResult.keyNeeds }}"
-              wx:key="index"
-            >{{ item }}</view>
-            <text class="ai-empty" wx:if="{{ !aiResult.keyNeeds.length }}">尚未识别</text>
-          </view>
-
-          <view class="ai-section">
-            <view class="ai-section-title">顾虑与异议</view>
-            <view
-              class="ai-bullet-item"
-              wx:for="{{ aiResult.objections }}"
-              wx:key="index"
-            >{{ item }}</view>
-            <text class="ai-empty" wx:if="{{ !aiResult.objections.length }}">暂无明确记录</text>
-          </view>
-        </block>
-
-        <!-- Tab 3 推荐话术 -->
-        <block wx:else>
-          <view class="ai-section">
-            <block wx:if="{{ aiResult.talkTracks.length }}">
-              <view
-                class="ai-talk-item"
-                wx:for="{{ aiResult.talkTracks }}"
-                wx:key="index"
-              >
-                <view class="ai-talk-head">
-                  <view class="ai-talk-head-left">
-                    <text class="ai-talk-scenario">{{ item.scenario }}</text>
-                    <text class="ai-talk-objective" wx:if="{{ item.objective }}">目的：{{ item.objective }}</text>
-                  </view>
-                  <view
-                    class="ai-talk-copy"
-                    catchtap="copyTalkTrack"
-                    data-content="{{ item.content }}"
-                  >复制</view>
-                </view>
-                <text class="ai-talk-content">{{ item.content }}</text>
-              </view>
-            </block>
-            <text class="ai-empty" wx:else>暂无推荐话术</text>
-          </view>
-        </block>
-
-        <view class="ai-basis" wx:if="{{ aiResult.basisStatement }}">AI 分析依据：{{ aiResult.basisStatement }}</view>
-      </scroll-view>
-    </block>
-  </view>
 </view>

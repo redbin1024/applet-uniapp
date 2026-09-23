@@ -1,7 +1,6 @@
 // packageA/sub-pages/sales-section-sub/salesSection/index.js
 const axios = require('../../../utils/request.js').default;
 const api = require('../../../config/api.js');
-const { analyzeCustomer, ERROR_KIND } = require('../../../services/customerAiAnalysis.js');
 
 let scrolling = false;
 
@@ -11,6 +10,31 @@ let scrolling = false;
  */
 function showError(msg) {
   wx.showToast({ title: msg, icon: 'none', duration: 2000 });
+}
+
+/**
+ * 空值兜底。后端既可能返回 JS 的 null，也可能返回字符串 "null"，
+ * WXML 会把后者原样渲染出来，卡片上就会出现 "null"。
+ */
+function safeText(value) {
+  if (value === null || value === undefined) return '';
+  const text = String(value).trim();
+  return (text === 'null' || text === 'undefined') ? '' : text;
+}
+
+/**
+ * 列表项展示字段归一化。在数据层做掉，WXML 里就不用堆三元表达式。
+ * 刻意不动 customerId —— 长整型必须保持原样。
+ * 注意：这是「列表」用的，与客资 AI 分析无关（原先被放在 AI 段注释下，容易误认）。
+ */
+function normalizeCustomerDisplay(item) {
+  item.name = safeText(item.name) || '未命名客户';
+  item.tel = safeText(item.tel);
+  item.followerName = safeText(item.followerName);
+  item.intentLeve = safeText(item.intentLeve);
+  item.createTime = safeText(item.createTime);
+  item.dueDate = safeText(item.dueDate);
+  return item;
 }
 
 /**
@@ -52,133 +76,6 @@ function getDayRange() {
   return { start: today, end: today };
 }
 
-// ---- 客资 AI 分析：常量与纯函数 ----
-
-/** 前端内存复用窗口，与后端缓存窗口保持一致 */
-const AI_REUSE_MS = 10 * 60 * 1000;
-
-/**
- * 空值兜底。后端既可能返回 JS 的 null，也可能返回字符串 "null"，
- * WXML 会把后者原样渲染出来，卡片上就会出现 "null"。
- */
-function safeText(value) {
-  if (value === null || value === undefined) return '';
-  const text = String(value).trim();
-  return (text === 'null' || text === 'undefined') ? '' : text;
-}
-
-/**
- * 列表项展示字段归一化。在数据层做掉，WXML 里就不用堆三元表达式。
- * 刻意不动 customerId —— 长整型必须保持原样。
- */
-function normalizeCustomerDisplay(item) {
-  item.name = safeText(item.name) || '未命名客户';
-  item.tel = safeText(item.tel);
-  item.followerName = safeText(item.followerName);
-  item.intentLeve = safeText(item.intentLeve);
-  item.createTime = safeText(item.createTime);
-  item.dueDate = safeText(item.dueDate);
-  return item;
-}
-
-/**
- * 长整型 ID 按字符串传递，禁止 Number()/parseInt()/算术运算，否则会丢精度
- */
-function toIdString(value) {
-  if (value === undefined || value === null) return '';
-  return typeof value === 'string' ? value : String(value);
-}
-
-/** 集合字段补齐为空数组，并剔除空串 */
-function toStrArray(list) {
-  if (!Array.isArray(list)) return [];
-  return list
-    .filter(it => it !== undefined && it !== null && String(it).trim() !== '')
-    .map(it => String(it));
-}
-
-/**
- * analyzedAt 形如 'yyyy-MM-dd HH:mm:ss'，转 'MM-DD HH:mm'。
- * 不能用 new Date(str)：iOS 对带空格的该格式解析不可靠，这里手工切片。
- */
-function formatAnalyzedAt(value) {
-  const s = value ? String(value) : '';
-  return /^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}/.test(s) ? s.slice(5, 16) : '';
-}
-
-/** 意向度配色：含「高」绿、含「中」橙，其余灰。注意别复用列表徽章的 .intent-* */
-function intentClassOf(level) {
-  const s = level ? String(level) : '';
-  if (s.indexOf('高') > -1) return 'ai-intent-high';
-  if (s.indexOf('中') > -1) return 'ai-intent-medium';
-  return 'ai-intent-unknown';
-}
-
-/** 建议优先级，未知一律按 MEDIUM 处理 */
-function priorityMetaOf(priority) {
-  const map = {
-    HIGH: { label: '优先', cls: 'ai-priority-high' },
-    MEDIUM: { label: '建议', cls: 'ai-priority-medium' },
-    LOW: { label: '可选', cls: 'ai-priority-low' },
-  };
-  return map[String(priority || '').toUpperCase()] || map.MEDIUM;
-}
-
-/**
- * 错误文案：业务失败原样展示后端 msg（含「该客资正在分析中…」），
- * 其余按错误类型给可操作的提示
- */
-function resolveAiErrorMessage(error) {
-  if (error && error.kind === ERROR_KIND.AUTH) return '登录已过期，请重新登录';
-  // 其余都是 service 层写好的可操作文案：业务失败即后端 msg
-  return (error && error.message) || '请稍后重试';
-}
-
-/**
- * 归一化分析结果：集合补空数组 + 预计算展示字段。
- * 小程序 WXML 不能调函数，所有 class/label 必须在这里算好。
- * 刻意不返回 customerId —— 面板身份一律用入参字符串，
- * 避免后端若以 JSON number 返回长整型时，精度已丢的值反过来污染标识。
- */
-function normalizeAiResult(raw) {
-  const data = raw || {};
-  const profile = data.profile || {};
-  const recommendations = Array.isArray(data.recommendations) ? data.recommendations : [];
-  const talkTracks = Array.isArray(data.talkTracks) ? data.talkTracks : [];
-
-  return {
-    customerName: String(data.customerName || '').trim(),
-    followUpCount: Number(data.followUpCount) || 0,
-    analyzedAtShort: formatAnalyzedAt(data.analyzedAt),
-    summary: String(profile.summary || '').trim() || '现有信息不足，建议先补充客户需求。',
-    intentLevel: String(profile.intentLevel || '').trim() || '意向未知',
-    intentClass: intentClassOf(profile.intentLevel),
-    salesStage: String(profile.salesStage || '').trim() || '阶段待判断',
-    tags: toStrArray(profile.tags),
-    keyNeeds: toStrArray(profile.keyNeeds),
-    objections: toStrArray(profile.objections),
-    recommendations: recommendations.map((it, index) => {
-      const meta = priorityMetaOf(it && it.priority);
-      return {
-        index: index + 1,
-        title: String((it && it.title) || '').trim() || '跟进建议',
-        reason: String((it && it.reason) || '').trim(),
-        action: String((it && it.action) || '').trim() || '建议结合实际情况确认下一步。',
-        priorityLabel: meta.label,
-        priorityClass: meta.cls,
-      };
-    }),
-    talkTracks: talkTracks.map(it => ({
-      scenario: String((it && it.scenario) || '').trim() || '沟通话术',
-      objective: String((it && it.objective) || '').trim(),
-      content: String((it && it.content) || '').trim() || '暂无话术内容',
-    })),
-    riskAlerts: toStrArray(data.riskAlerts),
-    nextFollowUpTiming: String(data.nextFollowUpTiming || '').trim(),
-    basisStatement: String(data.basisStatement || '').trim(),
-  };
-}
-
 Page({
 
   /**
@@ -186,12 +83,13 @@ Page({
    */
   data: {
     isSalesRole: false,
+    isAdmin: false,
     keyword: '',
     currentIndex: 0,
     intentLeve: '高意向',
     downList: [
       { name: '本月', timeCycle: 'month' },
-      { name: '自定义', timeCycle: 'custom' },
+      { name: '历史', timeCycle: 'custom' },
     ],
     listStartDate: '',
     listEndDate: '',
@@ -210,12 +108,13 @@ Page({
     newMonth: -1,
     year: '',
     leadStats: {},
+    funnelPct: { total: 0, valid: 0, arrival: 0, deal: 0 },// 四宫格进度条占比，由 leadStats 算出
     getMyReminders: [],
     timeTabIndex: 1,
     timeTabList: [
       { month: -3, name: '今日' },
       { month: -1, name: '本月' },
-      { month: 5, name: '自定义' },
+      { month: 5, name: '历史' },
     ],
     showTag: false,
     startDate: '',
@@ -246,14 +145,6 @@ Page({
       isValid: '',
       isContract: '',
     },
-    // ---- 客资 AI 分析抽屉 ----
-    aiPanelVisible: false,
-    aiLoading: false,
-    aiError: '',          // 非空即错误态
-    aiResult: null,       // 归一化后的报告，null 表示尚未拿到结果
-    aiTab: 'advice',      // 'advice' | 'profile' | 'talk'
-    aiCustomerId: '',     // 字符串！绝不被后端返回值覆盖
-    aiCustomerName: '',
   },
 
   /**
@@ -269,6 +160,8 @@ Page({
 
     const roleCode = wx.getStorageSync('roleCode');
     const isSalesRole = roleCode === 'SALES';
+    // 管理员（老板/超管）看的是分析类入口，口径与 TenantMenu 里的 isAdmin 一致
+    const isAdmin = ['ADMIN', 'APP_SUPER_ADMIN', 'BOSS'].includes(roleCode);
 
     // 导出面板默认本月时间范围
     const monthRange = getMonthRange();
@@ -277,6 +170,7 @@ Page({
       statusBarHeight: sysInfo.statusBarHeight,
       navBarHeight,
       isSalesRole,
+      isAdmin,
       'exportForm.createTimeStart': monthRange.start,
       'exportForm.createTimeEnd': monthRange.end,
       listStartDate: monthRange.start,
@@ -403,12 +297,38 @@ Page({
 
     axios.get(api.leadStats, data).then(res => {
       if (res.data.code == 200) {
-        this.setData({ leadStats: res.data.data });
+        const leadStats = res.data.data || {};
+        this.setData({
+          leadStats,
+          funnelPct: this.buildFunnelPct(leadStats),
+        });
         wx.hideLoading();
       } else {
         showError(res.data.msg);
       }
     });
+  },
+
+  /**
+   * 算四宫格里进度条的占比。四根条必须共用同一个基准（总客），
+   * 「依次变短」才成立 —— 所以这里算的是占总客的比例，不是环比上一级。
+   * 放在 JS 里算是因为要防除零、要取整，WXML 的 {{}} 做不了。
+   */
+  buildFunnelPct(stats = {}) {
+    const base = Number(stats.totalLeads) || 0;
+    const share = (value) => {
+      if (!base) return 0;
+      const v = Number(value) || 0;
+      if (v <= 0) return 0;
+      // 下限 2：占比再小也留一丝可见的条，否则末级永远是一条空槽
+      return Math.max(2, Math.min(100, Math.round((v / base) * 100)));
+    };
+    return {
+      total: base ? 100 : 0,
+      valid: share(stats.validLeads),
+      arrival: share(stats.arrivals),
+      deal: share(stats.deals),
+    };
   },
 
 
@@ -594,32 +514,6 @@ Page({
     wx.navigateTo({ url: '/sub-pages/guest-capital-sub/inform/inform' });
   },
 
-  followup() {
-    const { newMonth, year } = this.data;
-    let startTime = '';
-    let endTime = '';
-    if (newMonth == -3) {
-      const range = getDayRange();
-      startTime = range.start;
-      endTime = range.end;
-    } else if (newMonth == -1) {
-      const range = getMonthRange();
-      startTime = range.start;
-      endTime = range.end;
-    } else if (newMonth != -2 && newMonth !== '') {
-      const m = String(newMonth).padStart(2, '0');
-      startTime = `${year}-${m}-01`;
-      const lastDay = new Date(year, newMonth, 0).getDate();
-      endTime = `${year}-${m}-${String(lastDay).padStart(2, '0')}`;
-    }
-
-    const params = `?startTime=${startTime}&endTime=${endTime}`;
-    const url = this.data.isSalesRole 
-      ? `/pages/clientFollowups/index${params}` 
-      : `/pages/clientFollowup/index${params}`;
-    wx.navigateTo({ url });
-  },
-
   tag(e) {
     const { name, num, id } = e.currentTarget.dataset;
     wx.navigateTo({ url: `/pages/classifyTag/index?name=${name}&num=${num}&id=${id}` });
@@ -628,9 +522,14 @@ Page({
   archived() {
     wx.navigateTo({ url: '/sub-pages/guest-capital-sub/customerArchive/index' });
   },
-  
-  trajectoryList() {
-    wx.navigateTo({ url: '/sub-pages/sales-section-sub/salesSection/trajectoryList/index' });
+
+  // 管理员专属入口，落点与 pages/dataAnalysis/index 的两张分析卡一致
+  employeeAnalysis() {
+    wx.navigateTo({ url: '/sub-pages/analysis-sub/employeeAnalysis/index' });
+  },
+
+  channelAnalysis() {
+    wx.navigateTo({ url: '/sub-pages/analysis-sub/channelAnalys/index' });
   },
 
   onJumpTrajectory(e) {
@@ -721,109 +620,6 @@ Page({
     this.getList();
     this.getmyStats();
   },
-
-  // ========== 客资 AI 分析 ==========
-  /**
-   * 两处入口共用：销售角色的操作行 + 非销售角色的底部按钮
-   */
-  onAiAnalysis(e) {
-    const customerId = toIdString(e.currentTarget.dataset.id);
-    if (!customerId) return;
-    const customerName = e.currentTarget.dataset.name || '';
-
-    // 同一客资且面板已开：只保证可见，不重复发请求
-    if (this.data.aiPanelVisible && this.data.aiCustomerId === customerId) return;
-
-    this.aiSeq = (this.aiSeq || 0) + 1;   // 切客资，作废在途响应
-    this.setData({
-      aiPanelVisible: true,
-      aiTab: 'advice',
-      aiCustomerId: customerId,
-      aiCustomerName: customerName,
-      aiError: '',
-      aiResult: null,
-      aiLoading: false,
-    });
-    this.loadAiAnalysis(customerId, false);
-  },
-
-  closeAiPanel() {
-    // 不清结果、不清缓存：重开同一客资可瞬时复原
-    this.setData({ aiPanelVisible: false });
-  },
-
-  switchAiTab(e) {
-    const tab = e.currentTarget.dataset.tab;
-    if (tab && tab !== this.data.aiTab) {
-      this.setData({ aiTab: tab });
-    }
-  },
-
-  /**
-   * @param {string} customerId 字符串 ID
-   * @param {boolean} force 为 true 时绕过前端内存复用，重新拉取（后端会重读资料）
-   */
-  loadAiAnalysis(customerId, force) {
-    const key = toIdString(customerId);
-    if (!key) return;
-    if (this.data.aiLoading) return;   // 防重复点击
-
-    if (!force) {
-      const cached = this.aiCache && this.aiCache[key];
-      if (cached && Date.now() - cached.fetchedAt < AI_REUSE_MS) {
-        this.setData({ aiResult: cached.result, aiError: '', aiLoading: false });
-        return;
-      }
-    }
-
-    const seq = this.aiSeq;
-    // 刷新时保留旧报告继续可读，只在按钮上体现「分析中…」；
-    // 首次请求无旧报告，走全屏加载态
-    this.setData({ aiLoading: true, aiError: '' });
-
-    analyzeCustomer(key)
-      .then(data => {
-        if (seq !== this.aiSeq) return;   // 已切客资，丢弃
-        const result = normalizeAiResult(data);
-        this.aiCache = this.aiCache || {};
-        this.aiCache[key] = { result, fetchedAt: Date.now() };
-        this.setData({ aiLoading: false, aiError: '', aiResult: result });
-      })
-      .catch(error => {
-        if (seq !== this.aiSeq) return;
-        // 失败不展示成功报告（含客资不存在、无权访问、重复提交、模型不可用）。
-        // 同时丢弃该客资的缓存，否则关掉重开会"复活"上一次的旧报告
-        if (this.aiCache) delete this.aiCache[key];
-        this.setData({
-          aiLoading: false,
-          aiResult: null,
-          aiError: resolveAiErrorMessage(error),
-        });
-      });
-  },
-
-  /**
-   * 「刷新分析」与错误态「重试」共用：强制重读，不做自动重试
-   */
-  refreshAiAnalysis() {
-    const customerId = this.data.aiCustomerId;
-    if (!customerId || this.data.aiLoading) return;
-    this.loadAiAnalysis(customerId, true);
-  },
-
-  copyTalkTrack(e) {
-    const content = e.currentTarget.dataset.content;
-    if (!content) return;
-    wx.setClipboardData({
-      data: content,
-      success() {
-        wx.showToast({ title: '话术已复制', icon: 'none', duration: 1600 });
-      },
-    });
-  },
-
-  /** 遮罩与面板的 catchtouchmove，阻止背景列表滚动穿透 */
-  noop() {},
 
   // ========== 导出客资 ==========
   openExportPanel() {
