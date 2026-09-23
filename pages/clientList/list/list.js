@@ -18,7 +18,7 @@ Page({
     followerId:'',
     followerList:[],
     intentLeve:'全部',
-    isAllocation:-1,
+    isAllocation:1,// 默认只显示未分配
     label:'',
     showIndex:null,
     show:false,
@@ -68,8 +68,8 @@ Page({
       { name: '已分配', val: 2 },
       { name: '未分配', val: 1 }
     ],
-    assignIndex: 0,
-    assignName: '分配'
+    assignIndex: 2,// 与 isAllocation 保持一致：默认选中「未分配」
+    assignName: '未分配'
   },
 
   /**
