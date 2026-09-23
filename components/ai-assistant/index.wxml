@@ -15,33 +15,20 @@
     </view>
   </button>
 
-  <!-- ===== 展开后的遮罩 ===== -->
-  <view wx:if="{{ expanded }}" class="assistant-mask" catchtap="onCloseTap" catchtouchmove="noop"></view>
+  <!-- ===== 对话面板（全屏，无遮罩：面板即整屏） ===== -->
+  <view wx:if="{{ expanded }}" class="assistant-panel" catchtap="stopPropagation" catchtouchmove="noop">
 
-  <!-- ===== 对话面板 ===== -->
-  <view wx:if="{{ expanded }}" class="assistant-panel" style="top: {{ panelTop }}px;" catchtap="stopPropagation" catchtouchmove="noop">
-
-    <!-- 头部（蓝色渐变） -->
-    <view class="assistant-header">
-      <view class="header-spec"></view>
+    <!-- 头部：浅色简化标题栏。顶部与胶囊同高对齐，右侧让出胶囊宽度 -->
+    <view
+      class="assistant-header"
+      style="padding-top: {{ headerTop }}px; padding-right: {{ capsuleReserve }}px;"
+    >
       <view class="header-inner">
         <view class="header-identity">
-          <view class="header-mascot">
-            <image class="header-cat" src="/components/ai-assistant/images/dingdang-avatar.png" mode="aspectFit" />
-          </view>
-          <view class="header-copy">
-            <view class="header-title-row">
-              <text class="header-title">小叮当经营助手</text>
-              <view class="status-dot"></view>
-            </view>
-            <text class="header-status">数据查询 · 客资录入 · 经营分析</text>
-          </view>
+          <image class="header-cat" src="/components/ai-assistant/images/dingdang-avatar.png" mode="aspectFit" />
+          <text class="header-title">小叮当</text>
         </view>
-        <view class="header-actions">
-          <button class="header-btn" bindtap="onCloseTap" aria-label="关闭">
-            <view class="icon-asset icon-close"></view>
-          </button>
-        </view>
+        <button class="header-btn" bindtap="onCloseTap" aria-label="退出">退出</button>
       </view>
     </view>
 
@@ -53,11 +40,6 @@
       scroll-into-view="{{ scrollIntoView }}"
     >
       <view class="welcome-card" wx:if="{{ !messages.length && !loadingHistory }}">
-        <view class="welcome-blob"></view>
-        <view class="welcome-eyebrow">
-          <view class="welcome-eyebrow-dot"></view>
-          <text>智能经营伙伴</text>
-        </view>
         <view class="welcome-title">你好，我是小叮当</view>
         <view class="welcome-desc">
           我可以帮你查询经营数据、录入客户资料、分析渠道表现。试试下面的快捷提问，或直接告诉我需求。

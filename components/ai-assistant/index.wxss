@@ -9,10 +9,6 @@ button::after {
   background-size: contain;
 }
 
-.icon-close {
-  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi4zIiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik03IDdsMTAgMTBNMTcgN0w3IDE3Ii8+PC9zdmc+");
-}
-
 .icon-send {
   background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMiAxOVY1Ii8+PHBhdGggZD0iTTYgMTFsNi02IDYgNiIvPjxwYXRoIGQ9Ik0xMiA1aC4wMSIvPjwvc3ZnPg==");
 }
@@ -69,48 +65,26 @@ button::after {
   border: 1rpx solid rgba(59, 130, 246, 0.18);
 }
 
-/* ===================== MASK & PANEL ===================== */
-.assistant-mask {
-  position: fixed;
-  inset: 0;
-  z-index: 1090;
-  background: rgba(15, 37, 87, 0.42);
-  backdrop-filter: blur(10rpx);
-}
-
+/* ===================== PANEL ===================== */
+/* 全屏铺满：不再有左右/底部留白和圆角。
+   状态栏区域由 .assistant-header 的浅色底覆盖，头部内容靠 inline 的 padding-top 让开胶囊 */
 .assistant-panel {
   position: fixed;
+  inset: 0;
   z-index: 1100;
-  left: 20rpx;
-  right: 20rpx;
-  bottom: calc(16rpx + env(safe-area-inset-bottom));
-  border-radius: 36rpx;
   overflow: hidden;
   background: linear-gradient(160deg, #f8fafc 0%, #eff6ff 55%, #e7f0ff 100%);
-  box-shadow: 0 30rpx 90rpx rgba(13, 27, 55, 0.3);
   display: flex;
   flex-direction: column;
 }
 
-/* ===================== HEADER（蓝色渐变） ===================== */
+/* ===================== HEADER（浅色简化标题栏） ===================== */
 .assistant-header {
   position: relative;
-  padding: 28rpx 28rpx 26rpx;
-  background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
-  border-radius: 0 0 28rpx 28rpx;
-  box-shadow: 0 10rpx 30rpx -12rpx rgba(30, 58, 138, 0.4);
+  padding: 20rpx 28rpx 18rpx;
+  background: rgba(255, 255, 255, 0.86);
+  border-bottom: 1rpx solid rgba(15, 37, 87, 0.06);
   flex-shrink: 0;
-  overflow: hidden;
-}
-.header-spec {
-  position: absolute;
-  top: -40rpx;
-  right: -30rpx;
-  width: 260rpx;
-  height: 260rpx;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, rgba(34, 211, 238, 0.45), rgba(34, 211, 238, 0) 60%);
-  pointer-events: none;
 }
 .header-inner {
   position: relative;
@@ -122,74 +96,43 @@ button::after {
 .header-identity {
   display: flex;
   align-items: center;
-  gap: 18rpx;
+  gap: 14rpx;
   min-width: 0;
-}
-.header-mascot {
-  width: 88rpx;
-  height: 88rpx;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
 }
 .header-cat {
-  width: 88rpx;
-  height: 88rpx;
-}
-.header-copy {
-  min-width: 0;
-}
-.header-title-row {
-  display: flex;
-  align-items: center;
-  gap: 12rpx;
+  width: 64rpx;
+  height: 64rpx;
+  flex-shrink: 0;
 }
 .header-title {
-  color: #fff;
-  font-size: 32rpx;
-  font-weight: 750;
+  color: #0f2557;
+  font-size: 30rpx;
+  font-weight: 600;
   line-height: 1.3;
   white-space: nowrap;
 }
-.status-dot {
-  width: 14rpx;
-  height: 14rpx;
-  border-radius: 50%;
-  background: #22d3ee;
-  box-shadow: 0 0 12rpx #22d3ee;
-}
-.header-status {
-  display: block;
-  margin-top: 6rpx;
-  color: rgba(255, 255, 255, 0.78);
-  font-size: 21rpx;
-}
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 12rpx;
-  flex-shrink: 0;
-}
+/* 退出按钮：胶囊形，比原图标按钮更大更好点 */
 .header-btn {
-  width: 62rpx;
-  min-width: 62rpx;
-  height: 62rpx;
+  width: auto;
+  min-width: 128rpx;
+  height: 68rpx;
   margin: 0;
-  padding: 0;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1rpx solid rgba(255, 255, 255, 0.28);
+  padding: 0 32rpx;
+  border-radius: 100rpx;
+  background: rgba(15, 37, 87, 0.06);
+  border: 1rpx solid rgba(15, 37, 87, 0.08);
+  color: #0f2557;
+  font-size: 27rpx;
+  font-weight: 600;
+  line-height: 1;
   display: flex;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
+  flex-shrink: 0;
 }
 .header-btn:active {
-  background: rgba(255, 255, 255, 0.3);
-}
-.icon-close {
-  width: 36rpx;
-  height: 36rpx;
+  background: rgba(15, 37, 87, 0.14);
 }
 
 /* ===================== MESSAGE LIST ===================== */
@@ -200,54 +143,25 @@ button::after {
   padding: 26rpx 26rpx 12rpx;
 }
 
-/* welcome 引导卡 */
+/* welcome 引导卡：淡化处理，与助手气泡同族的白底卡 */
 .welcome-card {
   position: relative;
   margin: 10rpx 6rpx 30rpx;
-  padding: 36rpx;
-  border-radius: 32rpx;
-  background: linear-gradient(135deg, #3b82f6 0%, #1e3a8a 100%);
-  color: #fff;
-  box-shadow: 0 16rpx 40rpx -16rpx rgba(30, 58, 138, 0.5);
-  overflow: hidden;
-}
-.welcome-blob {
-  position: absolute;
-  top: -40rpx;
-  right: -30rpx;
-  width: 200rpx;
-  height: 200rpx;
-  border-radius: 50%;
-  background: rgba(34, 211, 238, 0.28);
-  filter: blur(40rpx);
-}
-.welcome-eyebrow {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 10rpx;
-  color: #22d3ee;
-  font-size: 21rpx;
-  font-weight: 700;
-  letter-spacing: 2rpx;
-}
-.welcome-eyebrow-dot {
-  width: 12rpx;
-  height: 12rpx;
-  border-radius: 50%;
-  background: #22d3ee;
-  box-shadow: 0 0 10rpx #22d3ee;
+  padding: 30rpx 32rpx;
+  border-radius: 26rpx;
+  background: #fff;
+  border: 1rpx solid #edf1f8;
+  box-shadow: 0 8rpx 28rpx rgba(30, 58, 138, 0.06);
 }
 .welcome-title {
-  position: relative;
-  margin-top: 16rpx;
-  font-size: 38rpx;
-  font-weight: 760;
+  font-size: 30rpx;
+  font-weight: 650;
+  color: #0f2557;
+  line-height: 1.4;
 }
 .welcome-desc {
-  position: relative;
-  margin-top: 14rpx;
-  color: rgba(255, 255, 255, 0.85);
+  margin-top: 12rpx;
+  color: #728097;
   font-size: 24rpx;
   line-height: 1.65;
 }
@@ -528,8 +442,9 @@ button::after {
   box-shadow: 0 8rpx 24rpx -8rpx rgba(37, 99, 235, 0.65);
 }
 
+/* 面板改为全屏后，底部安全区改由脚注承担（原先是面板下沿留的） */
 .assistant-footnote {
-  padding: 12rpx 20rpx 16rpx;
+  padding: 12rpx 20rpx calc(16rpx + env(safe-area-inset-bottom));
   color: #9aa5b7;
   font-size: 18rpx;
   text-align: center;

@@ -56,12 +56,13 @@ Component({
     scrollIntoView: '',
     scrollWithAnimation: true,
     actionBusyId: '',
-    panelTop: 96, // 面板顶部初始值（px），attached 阶段按胶囊按钮精确计算
+    headerTop: 48, // 头部内容顶部偏移（px），attached 阶段按胶囊精确计算
+    capsuleReserve: 100, // 头部右侧给胶囊让出的宽度（px），同样 attached 阶段计算
   },
 
   lifetimes: {
     attached() {
-      this.calculatePanelTop();
+      this.calculateHeaderTop();
     },
     detached() {
       if (this.streamTask) {
@@ -73,24 +74,29 @@ Component({
 
   methods: {
     /**
-     * 计算面板顶部偏移，使头部关闭/历史按钮避开右上角微信胶囊按钮
-     * 以胶囊底部为基准再留出一段安全间距，保证任何机型都不会被遮挡
+     * 计算头部内容的避让参数。面板是全屏的，头部浅色底铺到屏幕顶部（含状态栏区域），
+     * 所以算的不是面板上沿，而是：
+     * - headerTop：内容行顶部。与胶囊同高对齐，而不是被压到胶囊下面 —— 压下去会在
+     *   头部上方空出一大条
+     * - capsuleReserve：右侧让给胶囊的宽度，关闭按钮才能紧贴胶囊左边而不被遮挡
      */
-    calculatePanelTop() {
-      let panelTop = 96;
+    calculateHeaderTop() {
+      let headerTop = 0;
+      let capsuleReserve = 0;
       try {
         const sysInfo = wx.getSystemInfoSync();
-        // 兜底：状态栏高度基础上的估算值
-        panelTop = (sysInfo.statusBarHeight || 24) + 60;
+        // 兜底：状态栏下方 4px；右侧按典型胶囊宽 + 右边距 + 间距估算
+        headerTop = (sysInfo.statusBarHeight || 24) + 4;
+        capsuleReserve = 100;
         const capsule = wx.getMenuButtonBoundingClientRect();
         if (capsule && capsule.bottom) {
-          // 胶囊底部再拉开 20px 间距
-          panelTop = capsule.bottom + 20;
+          headerTop = capsule.top;
+          capsuleReserve = sysInfo.windowWidth - capsule.left + 16;
         }
       } catch (err) {
-        console.warn('[ai-assistant] 计算面板顶部失败:', err);
+        console.warn('[ai-assistant] 计算头部安全区失败:', err);
       }
-      this.setData({ panelTop });
+      this.setData({ headerTop, capsuleReserve });
     },
 
     onLauncherTap() {
