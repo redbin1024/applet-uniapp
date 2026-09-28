@@ -699,3 +699,80 @@ page {
 .icon-x {
   -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='18' y1='6' x2='6' y2='18'/%3E%3Cline x1='6' y1='6' x2='18' y2='18'/%3E%3C/svg%3E");
 }
+
+/* ===============================
+   流式：思考过程 / 断流横幅
+   =============================== */
+
+.ai-thinking {
+  flex-shrink: 0;
+  margin: 0 40rpx 12rpx;
+  padding: 20rpx 24rpx;
+  background: #f5f3ff;
+  border-radius: 20rpx;
+  max-height: 220rpx;
+  overflow: hidden;
+}
+
+.ai-thinking-head {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #6d28d9;
+  margin-bottom: 10rpx;
+}
+
+.ai-thinking-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #8b5cf6;
+  animation: ai-thinking-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes ai-thinking-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.ai-thinking-text {
+  display: block;
+  font-size: 24rpx;
+  line-height: 1.6;
+  color: #7c3aed;
+  word-break: break-all;
+}
+
+.ai-error-banner {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  margin: 0 40rpx 12rpx;
+  padding: 18rpx 24rpx;
+  background: #fef2f2;
+  border-radius: 20rpx;
+}
+
+.ai-error-banner-text {
+  flex: 1;
+  font-size: 24rpx;
+  line-height: 1.5;
+  color: #b91c1c;
+}
+
+.ai-error-banner-btn {
+  flex-shrink: 0;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  border-radius: 100rpx;
+  padding: 10rpx 28rpx;
+}
+
+.ai-error-banner-btn:active {
+  opacity: 0.85;
+}

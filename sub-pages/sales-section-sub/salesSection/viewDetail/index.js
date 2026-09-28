@@ -1,7 +1,12 @@
 const axios = require('../../../../utils/request.js').default;
 const api = require('../../../../config/api.js');
 const App = getApp();
-const { analyzeCustomer, ERROR_KIND } = require('../../../../services/customerAiAnalysis.js');
+const {
+  analyzeCustomer,
+  streamAnalyzeCustomer,
+  supportsChunkedRequest,
+  ERROR_KIND,
+} = require('../../../../services/customerAiAnalysis.js');
 
 // ---- 客资 AI 分析：常量与纯函数（自 salesSection 迁移） ----
 
@@ -65,43 +70,74 @@ function resolveAiErrorMessage(error) {
  * 小程序 WXML 不能调函数，所有 class/label 必须在这里算好。
  * 刻意不返回 customerId —— 面板身份一律用入参字符串，
  * 避免后端若以 JSON number 返回长整型时，精度已丢的值反过来污染标识。
+ *
+ * @param {Object} raw 后端结果，流式时可能是只到了一部分字段的中间态
+ * @param {Object} [options]
+ * @param {boolean} [options.partial] 流式中间态：不填「暂无信息」类占位文案，
+ *                                    避免还没生成到就提前展示兜底结论
  */
-function normalizeAiResult(raw) {
+function normalizeAiResult(raw, options) {
+  const partial = !!(options && options.partial);
   const data = raw || {};
   const profile = data.profile || {};
   const recommendations = Array.isArray(data.recommendations) ? data.recommendations : [];
   const talkTracks = Array.isArray(data.talkTracks) ? data.talkTracks : [];
+  const summary = String(profile.summary || '').trim();
+  const intentLevel = String(profile.intentLevel || '').trim();
+  const salesStage = String(profile.salesStage || '').trim();
+  const tags = toStrArray(profile.tags);
+  const keyNeeds = toStrArray(profile.keyNeeds);
+  const objections = toStrArray(profile.objections);
+  const riskAlerts = toStrArray(data.riskAlerts);
+  const nextFollowUpTiming = String(data.nextFollowUpTiming || '').trim();
+  const basisStatement = String(data.basisStatement || '').trim();
+
+  const normalizedRecommendations = recommendations.map((it, index) => {
+    const meta = priorityMetaOf(it && it.priority);
+    return {
+      index: index + 1,
+      title: String((it && it.title) || '').trim() || '跟进建议',
+      reason: String((it && it.reason) || '').trim(),
+      action: String((it && it.action) || '').trim() || (partial ? '' : '建议结合实际情况确认下一步。'),
+      priorityLabel: meta.label,
+      priorityClass: meta.cls,
+    };
+  });
+  const normalizedTalkTracks = talkTracks.map(it => ({
+    scenario: String((it && it.scenario) || '').trim() || '沟通话术',
+    objective: String((it && it.objective) || '').trim(),
+    content: String((it && it.content) || '').trim() || (partial ? '' : '暂无话术内容'),
+  }));
 
   return {
     customerName: String(data.customerName || '').trim(),
     followUpCount: Number(data.followUpCount) || 0,
     analyzedAtShort: formatAnalyzedAt(data.analyzedAt),
-    summary: String(profile.summary || '').trim() || '现有信息不足，建议先补充客户需求。',
-    intentLevel: String(profile.intentLevel || '').trim() || '意向未知',
-    intentClass: intentClassOf(profile.intentLevel),
-    salesStage: String(profile.salesStage || '').trim() || '阶段待判断',
-    tags: toStrArray(profile.tags),
-    keyNeeds: toStrArray(profile.keyNeeds),
-    objections: toStrArray(profile.objections),
-    recommendations: recommendations.map((it, index) => {
-      const meta = priorityMetaOf(it && it.priority);
-      return {
-        index: index + 1,
-        title: String((it && it.title) || '').trim() || '跟进建议',
-        reason: String((it && it.reason) || '').trim(),
-        action: String((it && it.action) || '').trim() || '建议结合实际情况确认下一步。',
-        priorityLabel: meta.label,
-        priorityClass: meta.cls,
-      };
-    }),
-    talkTracks: talkTracks.map(it => ({
-      scenario: String((it && it.scenario) || '').trim() || '沟通话术',
-      objective: String((it && it.objective) || '').trim(),
-      content: String((it && it.content) || '').trim() || '暂无话术内容',
-    })),
-    riskAlerts: toStrArray(data.riskAlerts),
-    nextFollowUpTiming: String(data.nextFollowUpTiming || '').trim(),
-    basisStatement: String(data.basisStatement || '').trim(),
+    summary: summary || (partial ? '' : '现有信息不足，建议先补充客户需求。'),
+    intentLevel,
+    intentClass: intentLevel ? intentClassOf(intentLevel) : '',
+    salesStage: salesStage || (partial ? '' : '阶段待判断'),
+    tags,
+    keyNeeds,
+    objections,
+    recommendations: normalizedRecommendations,
+    talkTracks: normalizedTalkTracks,
+    riskAlerts,
+    nextFollowUpTiming,
+    basisStatement,
+    hasContent: !!(
+      summary
+      || intentLevel
+      || salesStage
+      || tags.length
+      || keyNeeds.length
+      || objections.length
+      || normalizedRecommendations.length
+      || normalizedTalkTracks.length
+      || riskAlerts.length
+      || nextFollowUpTiming
+      || basisStatement
+    ),
   };
 }
 
@@ -125,6 +161,9 @@ Page({
     aiLoading: false,
     aiError: '',          // 非空即错误态
     aiResult: null,       // 归一化后的报告，null 表示尚未拿到结果
+    aiResultVisible: false, // 是否渲染结果主体（流式期间先到字段才置 true）
+    aiThinking: '',       // 流式思考片段，按到达顺序拼接（不进结果）
+    aiStreaming: false,   // 是否正在流式生成
     aiTab: 'advice',      // 'advice' | 'profile' | 'talk'
     aiCustomerId: '',     // 字符串！绝不被后端返回值覆盖
     aiCustomerName: '',
@@ -182,7 +221,10 @@ Page({
   /**
    * 生命周期函数--监听页面卸载
    */
-  onUnload() {},
+  onUnload() {
+    // 关闭页面即中止在途生成，服务端检测到断线后会取消上游
+    this.beginAiRequest();
+  },
 
   /**
    * 页面相关事件处理函数--监听用户下拉动作
@@ -234,7 +276,8 @@ Page({
     // 同一客资且面板已开：只保证可见，不重复发请求
     if (this.data.aiPanelVisible && this.data.aiCustomerId === customerId) return;
 
-    this.aiSeq = (this.aiSeq || 0) + 1;   // 切客资，作废在途响应
+    this.beginAiRequest();   // 切客资，中止并作废在途响应
+    this.aiThinkingFull = '';
     this.setData({
       aiPanelVisible: true,
       aiTab: 'advice',
@@ -242,6 +285,9 @@ Page({
       aiCustomerName: customerName,
       aiError: '',
       aiResult: null,
+      aiResultVisible: false,
+      aiThinking: '',
+      aiStreaming: false,
       aiLoading: false,
     });
     this.loadAiAnalysis(customerId, false);
@@ -271,35 +317,122 @@ Page({
     if (!force) {
       const cached = this.aiCache && this.aiCache[key];
       if (cached && Date.now() - cached.fetchedAt < AI_REUSE_MS) {
-        this.setData({ aiResult: cached.result, aiError: '', aiLoading: false });
+        this.setData({
+          aiResult: cached.result,
+          aiResultVisible: true,
+          aiError: '',
+          aiLoading: false,
+          aiStreaming: false,
+          aiThinking: '',
+        });
         return;
       }
     }
 
-    const seq = this.aiSeq;
+    const seq = this.beginAiRequest();
     // 刷新时保留旧报告继续可读，只在按钮上体现「分析中…」；
-    // 首次请求无旧报告，走全屏加载态
-    this.setData({ aiLoading: true, aiError: '' });
+    // 首次请求无旧报告，走全屏加载态。
+    // 流式时思考过程与 section 会持续到来，界面始终有反馈，不再干等 30-60 秒
+    this.aiRawResult = {};
+    this.aiThinkingFull = '';
+    this.setData({ aiLoading: true, aiError: '', aiThinking: '', aiStreaming: false });
 
+    if (!supportsChunkedRequest()) {
+      this.loadAiAnalysisSync(key, seq);
+      return;
+    }
+
+    const isCurrent = () => seq === this.aiSeq;
+    this.setData({ aiStreaming: true });
+    this.aiTask = streamAnalyzeCustomer(key, {
+      onThinking: text => {
+        if (!isCurrent()) return;
+        // 面板高度有限，只把尾部片段放进 data 展示；完整思考不进入结果
+        this.aiThinkingFull = (this.aiThinkingFull || '') + text;
+        this.setData({ aiThinking: this.aiThinkingFull.slice(-400) });
+      },
+      onSection: (field, value) => {
+        if (!isCurrent()) return;
+        // section 只带一个顶层字段，合并进原始结果后按同一套规则归一化
+        this.aiRawResult = Object.assign({}, this.aiRawResult, { [field]: value });
+        this.applyAiResult(this.aiRawResult, true);
+      },
+      onResult: data => {
+        if (!isCurrent()) return;
+        this.aiTask = null;
+        this.aiRawResult = data || {};
+        const result = this.applyAiResult(data, false);
+        this.aiCache = this.aiCache || {};
+        this.aiCache[key] = { result, fetchedAt: Date.now() };
+        this.setData({ aiLoading: false, aiStreaming: false, aiError: '', aiThinking: '' });
+      },
+      onError: error => {
+        if (!isCurrent()) return;
+        this.aiTask = null;
+        this.handleAiError(key, error);
+      },
+    });
+  },
+
+  /** 基础库不支持分块接收时退回同步接口 */
+  loadAiAnalysisSync(key, seq) {
     analyzeCustomer(key)
       .then(data => {
         if (seq !== this.aiSeq) return;   // 已切客资，丢弃
-        const result = normalizeAiResult(data);
+        const result = this.applyAiResult(data, false);
         this.aiCache = this.aiCache || {};
         this.aiCache[key] = { result, fetchedAt: Date.now() };
-        this.setData({ aiLoading: false, aiError: '', aiResult: result });
+        this.setData({ aiLoading: false, aiStreaming: false, aiError: '' });
       })
       .catch(error => {
         if (seq !== this.aiSeq) return;
-        // 失败不展示成功报告（含客资不存在、无权访问、重复提交、模型不可用）。
-        // 同时丢弃该客资的缓存，否则关掉重开会"复活"上一次的旧报告
-        if (this.aiCache) delete this.aiCache[key];
-        this.setData({
-          aiLoading: false,
-          aiResult: null,
-          aiError: resolveAiErrorMessage(error),
-        });
+        this.handleAiError(key, error);
       });
+  },
+
+  /**
+   * 写入归一化结果。partial=true 时不填「暂无信息」占位文案，
+   * 且只有真的拿到字段才显示结果主体，避免流式途中出现空壳。
+   */
+  applyAiResult(raw, partial) {
+    const result = normalizeAiResult(raw, { partial });
+    this.setData({
+      aiResult: result,
+      aiResultVisible: partial ? result.hasContent : true,
+    });
+    return result;
+  },
+
+  handleAiError(key, error) {
+    // 只收到部分 section 后断流：保留已展示内容，标记未完成，不自动重试
+    const incomplete = !!(error && error.kind === ERROR_KIND.INCOMPLETE);
+    if (incomplete && this.data.aiResultVisible) {
+      this.setData({
+        aiLoading: false,
+        aiStreaming: false,
+        aiError: resolveAiErrorMessage(error),
+      });
+      return;
+    }
+    // 其余失败不展示成功报告（含客资不存在、无权访问、重复提交、模型不可用）。
+    // 同时丢弃该客资的缓存，否则关掉重开会"复活"上一次的旧报告
+    if (this.aiCache) delete this.aiCache[key];
+    this.setData({
+      aiLoading: false,
+      aiStreaming: false,
+      aiThinking: '',
+      aiResult: null,
+      aiResultVisible: false,
+      aiError: resolveAiErrorMessage(error),
+    });
+  },
+
+  /** 作废在途请求：切换客资 / 重新分析 / 离开页面时调用 */
+  beginAiRequest() {
+    this.aiSeq = (this.aiSeq || 0) + 1;
+    if (this.aiTask && this.aiTask.abort) this.aiTask.abort();
+    this.aiTask = null;
+    return this.aiSeq;
   },
 
   /**

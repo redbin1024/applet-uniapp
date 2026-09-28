@@ -1,6 +1,26 @@
 const axios = require('../../../../utils/request.js').default;
 const api = require('../../../../config/api.js');
+const {
+  streamFollowUpAdvice,
+  adviseFollowUp,
+  supportsChunkedRequest,
+  createAdvice,
+  mergeAdviceSection,
+  adviceFromResult,
+  ERROR_KIND,
+} = require('../../../../services/customerFollowUpAdvice.js');
 const App = getApp();
+
+/** 思考过程只作过程提示，模型可能连续输出数千字：只保留尾部，避免撑破固定高度的卡片 */
+const THINKING_TAIL_LIMIT = 200;
+
+/** 错误文案：业务失败原样展示后端 msg，其余给可操作提示 */
+function resolveAdviceErrorMessage(error) {
+  if (!error) return '请稍后重试';
+  if (error.kind === ERROR_KIND.AUTH) return '登录已过期，请重新登录';
+  return error.message || '请稍后重试';
+}
+
 Page({
   /**
    * 页面的初始数据
@@ -72,6 +92,15 @@ Page({
     capsuleTop: "", //胶囊距离屏幕顶部的距离
     capsuleHeight: "", //胶囊高度
     navbarHeight: "", //导航栏高度
+    // ---- 写跟进 AI 点评 ----
+    followContent: '',        // textarea 受控值，AI 点评的输入
+    aiAdviceStatus: 'idle',   // 'idle' | 'streaming' | 'done' | 'error'
+    aiAdvice: null,           // 归一化后的点评结果，section 事件增量合并
+    aiAdviceThinking: '',     // 思考片段，只保留尾部 THINKING_TAIL_LIMIT 个字符（不进结果）
+    aiAdviceThinkingTrimmed: false, // 思考片段是否已被截断（截断时前缀省略号）
+
+    aiAdviceError: '',        // 非空即错误态
+    aiAdvicePartial: false,   // 错误时是否已展示过部分结果（断流未完成）
   },
 
   /**
@@ -121,7 +150,10 @@ Page({
   /**
    * 生命周期函数--监听页面卸载
    */
-  onUnload() {},
+  onUnload() {
+    // 关闭页面即中止在途生成，服务端检测到断线后会取消上游
+    this.abortAdvice();
+  },
 
   /**
    * 页面相关事件处理函数--监听用户下拉动作
@@ -181,6 +213,153 @@ Page({
       intentionActive: id,
     });
   },
+
+  // ========== 写跟进 AI 点评（流式） ==========
+  onFollowInput(e) {
+    const value = e.detail.value;
+    if (value === this.data.followContent) return;
+    const patch = { followContent: value };
+    // 输入变了，旧点评不再对应当前文字：作废在途请求并清空展示
+    if (this.data.aiAdviceStatus !== 'idle') {
+      this.abortAdvice();
+      patch.aiAdviceStatus = 'idle';
+      patch.aiAdvice = null;
+      patch.aiAdviceThinking = '';
+      patch.aiAdviceThinkingTrimmed = false;
+      patch.aiAdviceError = '';
+      patch.aiAdvicePartial = false;
+    }
+    this.setData(patch);
+  },
+
+  /** 作废在途请求：切换内容、重新分析、离开页面时调用 */
+  abortAdvice() {
+    this.aiAdviceSeq = (this.aiAdviceSeq || 0) + 1;
+    if (this.adviceTask && this.adviceTask.abort) {
+      this.adviceTask.abort();
+    }
+    this.adviceTask = null;
+  },
+
+  runAiAdvice() {
+    const content = (this.data.followContent || '').trim();
+    if (!content) {
+      wx.showToast({ title: '请先填写跟进内容', icon: 'none', duration: 1600 });
+      return;
+    }
+    if (this.data.aiAdviceStatus === 'streaming') return;   // 进行中不重复提交
+    const now = Date.now();
+    if (this.aiAdviceTappedAt && now - this.aiAdviceTappedAt < 600) return;  // 按钮防抖
+    this.aiAdviceTappedAt = now;
+
+    this.abortAdvice();          // 重新分析先中止上一条
+    if (!supportsChunkedRequest()) {
+      this.runAiAdviceSync(content);
+      return;
+    }
+
+    const seq = this.aiAdviceSeq;
+    const isCurrent = () => seq === this.aiAdviceSeq;
+    this.setData({
+      aiAdviceStatus: 'streaming',
+      aiAdvice: createAdvice(),
+      aiAdviceThinking: '',
+      aiAdviceThinkingTrimmed: false,
+      aiAdviceError: '',
+      aiAdvicePartial: false,
+    });
+
+    this.adviceTask = streamFollowUpAdvice({
+      content,
+      onThinking: text => {
+        if (!isCurrent()) return;
+        const merged = this.data.aiAdviceThinking + text;
+        const patch = { aiAdviceThinking: merged.slice(-THINKING_TAIL_LIMIT) };
+        if (merged.length > THINKING_TAIL_LIMIT) patch.aiAdviceThinkingTrimmed = true;
+        this.setData(patch);
+      },
+      onSection: (field, value) => {
+        if (!isCurrent()) return;
+        const next = mergeAdviceSection(this.data.aiAdvice || createAdvice(), field, value);
+        const patch = { aiAdvice: next };
+        // 结果已经开始返回，思考过程让位给结果
+        if (next.hasContent) {
+          patch.aiAdviceThinking = '';
+          patch.aiAdviceThinkingTrimmed = false;
+        }
+        this.setData(patch);
+      },
+      onResult: data => {
+        if (!isCurrent()) return;
+        this.adviceTask = null;
+        this.setData({
+          aiAdvice: adviceFromResult(data),
+          aiAdviceStatus: 'done',
+          aiAdviceError: '',
+          aiAdviceThinking: '',
+          aiAdviceThinkingTrimmed: false,
+        });
+      },
+      onError: error => {
+        if (!isCurrent()) return;
+        this.handleAdviceError(error);
+      },
+    });
+  },
+
+  /** 基础库不支持分块接收时退回同步接口，保证功能可用 */
+  runAiAdviceSync(content) {
+    const seq = this.aiAdviceSeq;
+    const isCurrent = () => seq === this.aiAdviceSeq;
+    this.setData({
+      aiAdviceStatus: 'streaming',
+      aiAdvice: createAdvice(),
+      aiAdviceThinking: '',
+      aiAdviceThinkingTrimmed: false,
+      aiAdviceError: '',
+      aiAdvicePartial: false,
+    });
+    adviseFollowUp(content)
+      .then(data => {
+        if (!isCurrent()) return;
+        this.setData({ aiAdvice: adviceFromResult(data), aiAdviceStatus: 'done', aiAdviceError: '' });
+      })
+      .catch(error => {
+        if (!isCurrent()) return;
+        this.handleAdviceError(error);
+      });
+  },
+
+  handleAdviceError(error) {
+    this.adviceTask = null;
+    const partial = !!(this.data.aiAdvice && this.data.aiAdvice.hasContent);
+    this.setData({
+      aiAdviceStatus: 'error',
+      aiAdviceError: resolveAdviceErrorMessage(error),
+      // 只收到部分 section 就断流：保留已展示内容并标记为未完成，不自动重试
+      aiAdvicePartial: partial,
+    });
+  },
+
+  /** 把润色后的内容填回跟进输入框（不新增事实，可直接保存） */
+  applyPolishedContent() {
+    const polished = this.data.aiAdvice && this.data.aiAdvice.polishedContent;
+    if (!polished) return;
+    this.setData({ followContent: polished });
+    wx.showToast({ title: '已填入跟进内容', icon: 'none', duration: 1600 });
+  },
+
+  copyAdviceText(e) {
+    const text = e.currentTarget.dataset.text;
+    if (!text) return;
+    wx.setClipboardData({
+      data: text,
+      success() {
+        wx.showToast({ title: '话术已复制', icon: 'none', duration: 1600 });
+      },
+    });
+  },
+
   formSubmit(e) {
     console.log("form发生了submit事件，携带数据为：", e.detail.value);
     let param = {

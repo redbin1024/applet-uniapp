@@ -213,7 +213,8 @@
 
     <!-- 工具栏 -->
     <view class="ai-toolbar">
-      <text class="ai-meta" wx:if="{{ aiResult }}">
+      <text class="ai-meta" wx:if="{{ aiStreaming }}">AI 正在生成，内容实时更新</text>
+      <text class="ai-meta" wx:elif="{{ aiResultVisible }}">
         基于 {{ aiResult.followUpCount }} 条跟进记录<text wx:if="{{ aiResult.analyzedAtShort }}"> · {{ aiResult.analyzedAtShort }}</text>
       </text>
       <text class="ai-meta" wx:else>读取最近跟进记录生成分析</text>
@@ -226,29 +227,44 @@
       </view>
     </view>
 
-    <!-- 加载态（仅首次，无旧报告时占满主体） -->
-    <view class="ai-state" wx:if="{{ aiLoading && !aiResult }}">
-      <view class="ai-spinner"></view>
-      <text class="ai-state-title">正在梳理客户需求与跟进脉络</text>
-      <text class="ai-state-sub">首次生成约需 30–60 秒，请勿关闭</text>
+    <!-- 流式思考过程：不属于结果，只做过程反馈 -->
+    <view class="ai-thinking" wx:if="{{ aiThinking }}">
+      <view class="ai-thinking-head">
+        <view class="ai-thinking-dot"></view>
+        <text>AI 思考过程</text>
+      </view>
+      <text class="ai-thinking-text">{{ aiThinking }}</text>
     </view>
 
-    <!-- 错误态 -->
-    <view class="ai-state" wx:elif="{{ aiError }}">
+    <!-- 断流/失败但已有部分内容：横幅提示，不遮挡已生成的结果 -->
+    <view class="ai-error-banner" wx:if="{{ aiError && aiResultVisible }}">
+      <text class="ai-error-banner-text">结果未生成完整：{{ aiError }}</text>
+      <view class="ai-error-banner-btn" bindtap="refreshAiAnalysis">重试</view>
+    </view>
+
+    <!-- 加载态（仅首次，还没有任何可见内容时占满主体） -->
+    <view class="ai-state" wx:if="{{ aiLoading && !aiResultVisible }}">
+      <view class="ai-spinner"></view>
+      <text class="ai-state-title">正在梳理客户需求与跟进脉络</text>
+      <text class="ai-state-sub">结果会实时出现，请勿关闭</text>
+    </view>
+
+    <!-- 错误态：没有可展示的内容 -->
+    <view class="ai-state" wx:elif="{{ aiError && !aiResultVisible }}">
       <view class="ai-error-title">暂时无法生成分析</view>
       <text class="ai-error-msg">{{ aiError }}</text>
       <view class="ai-retry-btn" bindtap="refreshAiAnalysis">重试</view>
     </view>
 
-    <block wx:elif="{{ aiResult }}">
+    <block wx:elif="{{ aiResultVisible }}">
       <!-- 当前判断 -->
-      <view class="ai-summary">
+      <view class="ai-summary" wx:if="{{ aiResult.summary || aiResult.intentLevel || aiResult.salesStage }}">
         <view class="ai-summary-head">
           <text class="ai-summary-label">当前判断</text>
-          <view class="ai-tag {{ aiResult.intentClass }}">{{ aiResult.intentLevel }}</view>
-          <view class="ai-tag ai-stage-tag">{{ aiResult.salesStage }}</view>
+          <view class="ai-tag {{ aiResult.intentClass }}" wx:if="{{ aiResult.intentLevel }}">{{ aiResult.intentLevel }}</view>
+          <view class="ai-tag ai-stage-tag" wx:if="{{ aiResult.salesStage }}">{{ aiResult.salesStage }}</view>
         </view>
-        <text class="ai-summary-text">{{ aiResult.summary }}</text>
+        <text class="ai-summary-text" wx:if="{{ aiResult.summary }}">{{ aiResult.summary }}</text>
       </view>
 
       <!-- 三个 Tab -->
@@ -287,10 +303,10 @@
                   <view class="ai-tag {{ item.priorityClass }}">{{ item.priorityLabel }}</view>
                 </view>
                 <text class="ai-rec-reason" wx:if="{{ item.reason }}">判断依据：{{ item.reason }}</text>
-                <text class="ai-rec-action">{{ item.action }}</text>
+                <text class="ai-rec-action" wx:if="{{ item.action }}">{{ item.action }}</text>
               </view>
             </block>
-            <text class="ai-empty" wx:else>暂无明确行动建议</text>
+            <text class="ai-empty" wx:elif="{{ !aiStreaming }}">暂无明确行动建议</text>
           </view>
 
           <view class="ai-section" wx:if="{{ aiResult.nextFollowUpTiming }}">
@@ -319,7 +335,7 @@
                 wx:key="index"
               >{{ item }}</view>
             </view>
-            <text class="ai-empty" wx:else>暂无足够信息形成标签</text>
+            <text class="ai-empty" wx:elif="{{ !aiStreaming }}">暂无足够信息形成标签</text>
           </view>
 
           <view class="ai-section">
@@ -329,7 +345,7 @@
               wx:for="{{ aiResult.keyNeeds }}"
               wx:key="index"
             >{{ item }}</view>
-            <text class="ai-empty" wx:if="{{ !aiResult.keyNeeds.length }}">尚未识别</text>
+            <text class="ai-empty" wx:if="{{ !aiStreaming && !aiResult.keyNeeds.length }}">尚未识别</text>
           </view>
 
           <view class="ai-section">
@@ -339,7 +355,7 @@
               wx:for="{{ aiResult.objections }}"
               wx:key="index"
             >{{ item }}</view>
-            <text class="ai-empty" wx:if="{{ !aiResult.objections.length }}">暂无明确记录</text>
+            <text class="ai-empty" wx:if="{{ !aiStreaming && !aiResult.objections.length }}">暂无明确记录</text>
           </view>
         </block>
 
@@ -363,10 +379,10 @@
                     data-content="{{ item.content }}"
                   >复制</view>
                 </view>
-                <text class="ai-talk-content">{{ item.content }}</text>
+                <text class="ai-talk-content" wx:if="{{ item.content }}">{{ item.content }}</text>
               </view>
             </block>
-            <text class="ai-empty" wx:else>暂无推荐话术</text>
+            <text class="ai-empty" wx:elif="{{ !aiStreaming }}">暂无推荐话术</text>
           </view>
         </block>
 

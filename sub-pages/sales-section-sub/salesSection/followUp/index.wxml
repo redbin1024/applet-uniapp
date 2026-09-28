@@ -122,14 +122,113 @@
       <view class="card">
         <view class="card-header">
           <view class="card-title">写跟进</view>
+          <view
+            class="ai-entry {{ !followContent || aiAdviceStatus === 'streaming' ? 'ai-entry-disabled' : '' }}"
+            bindtap="runAiAdvice"
+          >
+            <view class="icon-svg icon-sparkles ai-entry-icon"></view>
+            <text>{{ aiAdviceStatus === 'streaming' ? '点评中…' : 'AI 点评' }}</text>
+          </view>
         </view>
         <textarea
           class="follow-textarea"
           maxlength="150"
           name="follow"
+          value="{{ followContent }}"
+          bindinput="onFollowInput"
           placeholder="请填写本次跟进内容..."
           placeholder-class="textarea-placeholder"
         />
+
+        <!-- ======== 跟进 AI 点评（固定高度，内部滚动，避免流式渲染时页面跳动） ======== -->
+        <scroll-view class="ai-advice" scroll-y wx:if="{{ aiAdviceStatus !== 'idle' }}">
+          <!-- 错误 / 断流未完成 -->
+          <view class="ai-advice-error" wx:if="{{ aiAdviceStatus === 'error' }}">
+            <view class="ai-advice-error-text">
+              {{ aiAdvicePartial ? '结果未生成完整：' : '' }}{{ aiAdviceError }}
+            </view>
+            <view class="ai-advice-retry" bindtap="runAiAdvice">重试</view>
+          </view>
+
+          <!-- 思考过程：只作过程提示，结果开始返回后即清空（不进入结果） -->
+          <view class="ai-thinking" wx:if="{{ aiAdviceThinking }}">
+            <view class="ai-thinking-head">
+              <view class="ai-thinking-dot"></view>
+              <text>AI 思考过程</text>
+            </view>
+            <text class="ai-thinking-text">{{ aiAdviceThinkingTrimmed ? '…' : '' }}{{ aiAdviceThinking }}</text>
+          </view>
+
+          <!-- 等待首个片段 -->
+          <view
+            class="ai-advice-waiting"
+            wx:if="{{ aiAdviceStatus === 'streaming' && !aiAdviceThinking && !aiAdvice.hasContent }}"
+          >
+            <view class="ai-spinner"></view>
+            <text>正在分析中…</text>
+          </view>
+
+          <!-- 点评结果（section 增量渲染） -->
+          <block wx:if="{{ aiAdvice && aiAdvice.hasContent }}">
+            <view class="ai-advice-summary">
+              <view class="ai-advice-summary-head">
+                <view
+                  class="ai-quality {{ aiAdvice.qualityClass }}"
+                  wx:if="{{ aiAdvice.qualityLevel }}"
+                >{{ aiAdvice.qualityLevel }}</view>
+                <text class="ai-advice-summary-label">记录点评</text>
+              </view>
+              <text class="ai-advice-summary-text" wx:if="{{ aiAdvice.summary }}">{{ aiAdvice.summary }}</text>
+            </view>
+
+            <view class="ai-advice-section" wx:if="{{ aiAdvice.strengths.length }}">
+              <view class="ai-advice-section-title">写得好的地方</view>
+              <view class="ai-advice-line" wx:for="{{ aiAdvice.strengths }}" wx:key="index">
+                <view class="ai-advice-bullet ai-advice-bullet-good"></view>
+                <text class="ai-advice-line-text">{{ item }}</text>
+              </view>
+            </view>
+
+            <view class="ai-advice-section" wx:if="{{ aiAdvice.gaps.length }}">
+              <view class="ai-advice-section-title">缺失或含糊的信息</view>
+              <view class="ai-gap-item" wx:for="{{ aiAdvice.gaps }}" wx:key="index">
+                <text class="ai-gap-point">{{ item.point }}</text>
+                <text class="ai-gap-suggestion" wx:if="{{ item.suggestion }}">下次这样问：{{ item.suggestion }}</text>
+              </view>
+            </view>
+
+            <view class="ai-advice-section" wx:if="{{ aiAdvice.suggestions.length }}">
+              <view class="ai-advice-section-title">下一步跟进动作</view>
+              <view class="ai-suggest-item" wx:for="{{ aiAdvice.suggestions }}" wx:key="index">
+                <view class="ai-suggest-head">
+                  <view class="ai-suggest-index">{{ index + 1 }}</view>
+                  <text class="ai-suggest-title">{{ item.title }}</text>
+                </view>
+                <text class="ai-suggest-action" wx:if="{{ item.action }}">{{ item.action }}</text>
+              </view>
+            </view>
+
+            <view class="ai-advice-section" wx:if="{{ aiAdvice.talkTracks.length }}">
+              <view class="ai-advice-section-title">可直接使用的话术</view>
+              <view class="ai-talk-item" wx:for="{{ aiAdvice.talkTracks }}" wx:key="index">
+                <view class="ai-talk-head">
+                  <text class="ai-talk-scenario">{{ item.scenario }}</text>
+                  <view class="ai-talk-copy" data-text="{{ item.content }}" bindtap="copyAdviceText">复制</view>
+                </view>
+                <text class="ai-talk-objective" wx:if="{{ item.objective }}">目标：{{ item.objective }}</text>
+                <text class="ai-talk-content">{{ item.content }}</text>
+              </view>
+            </view>
+
+            <view class="ai-advice-section" wx:if="{{ aiAdvice.polishedContent }}">
+              <view class="ai-advice-section-title">润色后的跟进内容</view>
+              <text class="ai-polished-text">{{ aiAdvice.polishedContent }}</text>
+              <view class="ai-apply-btn" bindtap="applyPolishedContent">填入跟进内容</view>
+            </view>
+
+            <text class="ai-advice-basis" wx:if="{{ aiAdvice.basisStatement }}">{{ aiAdvice.basisStatement }}</text>
+          </block>
+        </scroll-view>
       </view>
 
       <!-- 跟进历史 -->

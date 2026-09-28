@@ -487,5 +487,12 @@ module.exports = {
   // 移动端客资 AI 分析
   // 拼接 /{customerId}。customerId 是长整型，调用方必须用字符串拼接，禁止 Number()/parseInt()
   customerAiAnalysis: baseUrl + "mp/ai/customer-analysis",
-};
+  // 流式接口：拼接 /{customerId}/stream，SSE 事件协议同客资跟进点评
+  customerAiAnalysisStream: baseUrl + "mp/ai/customer-analysis",
 
+  // 移动端客资跟进 AI 点评
+  // 只分析传入的一段跟进文字，不需要客资 ID，也不占用客资分析缓存。
+  // 同步接口兼容旧客户端；流式接口为推荐方式（Accept: text/event-stream）
+  customerFollowUpAdvice: baseUrl + "mp/ai/customer-follow-up/advice",
+  customerFollowUpAdviceStream: baseUrl + "mp/ai/customer-follow-up/advice/stream",
+};

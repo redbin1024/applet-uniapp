@@ -10,6 +10,12 @@
  * 所以这里直连 wx.request，自己保证 Promise 必定 settle。
  */
 const api = require('../config/api.js');
+const {
+  ERROR_KIND: SSE_ERROR_KIND,
+  supportsChunkedRequest,
+  isEndpointMissing,
+  openSseStream,
+} = require('../utils/sseStream.js');
 
 // 与管理端保持一致，不放大：超时只代表客户端不再等待，后端多半仍在生成
 const TIMEOUT = 60000;
@@ -21,6 +27,7 @@ const ERROR_KIND = {
   TIMEOUT: 'timeout',     // 客户端超时
   NETWORK: 'network',     // 其他网络失败
   HTTP: 'http',           // 其他 HTTP 异常 / 响应体不可解析
+  INCOMPLETE: SSE_ERROR_KIND.INCOMPLETE, // 流已结束但没收到 result
 };
 
 function getHeaders() {
@@ -33,6 +40,13 @@ function getHeaders() {
   if (token) {
     headers.Authorization = `Bearer ${token}`;
   }
+  return headers;
+}
+
+function streamHeaders() {
+  const headers = getHeaders();
+  // 建流成功是 text/event-stream；建流前的登录、角色、参数错误仍是普通 JSON
+  headers.Accept = 'text/event-stream, application/json';
   return headers;
 }
 
@@ -152,8 +166,96 @@ function analyzeCustomer(customerId) {
   });
 }
 
+/**
+ * 客资分析流式版（推荐）。
+ *
+ * 优先 POST /{customerId}/stream；若该路径在网关或服务端还不存在
+ * （404 / 405 / 501），退回同一个同步路径并带 Accept 头。服务端若忽略
+ * Accept 继续返回普通 JSON，utils/sseStream.js 会把该 JSON 当成一次完整
+ * 的 result，行为等价于旧的同步接口 —— 不会产生第二次模型调用。
+ *
+ * @param {string|number} customerId 客资 ID（按字符串使用）
+ * @param {Object} handlers
+ * @param {Function} [handlers.onStart]    ({ contentChars })
+ * @param {Function} [handlers.onThinking] (text) 思考片段，按到达顺序拼接
+ * @param {Function} [handlers.onSection]  (field, value) 一个完整顶层字段
+ * @param {Function} [handlers.onResult]   (data) 完整结果，字段与同步接口 data 一致
+ * @param {Function} [handlers.onError]    (Error) 带 kind
+ * @param {Function} [handlers.onComplete] () 仅在收到 result 后回调
+ * @returns {{ abort: Function }}
+ */
+function streamAnalyzeCustomer(customerId, handlers) {
+  const opts = handlers || {};
+  const id = toIdString(customerId);
+  if (!id) {
+    setTimeout(() => {
+      if (opts.onError) opts.onError(makeError(ERROR_KIND.BUSINESS, '缺少客资标识'));
+    }, 0);
+    return { abort() {} };
+  }
+
+  const state = { aborted: false, task: null };
+
+  function open(url, allowFallback) {
+    if (state.aborted) return;
+    state.task = openSseStream({
+      url,
+      header: streamHeaders(),
+      onEvent(evt) {
+        if (state.aborted) return true;
+        if (evt.event === 'start') {
+          if (opts.onStart) opts.onStart(evt.data || {});
+          return true;
+        }
+        // 心跳只用于重置连接空闲计时，不代表生成进度
+        if (evt.event === 'heartbeat') return true;
+        if (evt.event === 'thinking') {
+          const text = evt.data && evt.data.text;
+          if (text && opts.onThinking) opts.onThinking(String(text));
+          return true;
+        }
+        if (evt.event === 'section') {
+          const field = evt.data && evt.data.field;
+          if (field && opts.onSection) opts.onSection(field, evt.data.value);
+          return true;
+        }
+        if (evt.event === 'result') {
+          if (opts.onResult) opts.onResult(evt.data || {});
+          return true;
+        }
+        if (evt.event === 'error') {
+          const message = (evt.data && evt.data.message) || 'AI分析暂时不可用，请稍后重试';
+          if (opts.onError) opts.onError(makeError(ERROR_KIND.BUSINESS, message));
+          return false;   // 终止本次流，释放心跳与超时计时
+        }
+        return true;
+      },
+      onError(error) {
+        if (state.aborted) return;
+        if (allowFallback && isEndpointMissing(error && error.status)) {
+          open(`${api.customerAiAnalysis}/${id}`, false);
+          return;
+        }
+        if (opts.onError) opts.onError(error);
+      },
+      onComplete: opts.onComplete,
+    });
+  }
+
+  open(`${api.customerAiAnalysisStream}/${id}/stream`, true);
+
+  return {
+    abort() {
+      state.aborted = true;
+      if (state.task && state.task.abort) state.task.abort();
+    },
+  };
+}
+
 module.exports = {
   analyzeCustomer,
+  streamAnalyzeCustomer,
   ERROR_KIND,
   toIdString,
+  supportsChunkedRequest,
 };
