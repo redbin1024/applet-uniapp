@@ -69,10 +69,14 @@ function getAppConfig() {
   console.log('当前小程序环境版本:', envVersion);
 
   // 开发版和体验版使用测试环境，正式版使用生产环境
-  const config = envVersion === 'release' ? proConfig : testConfig;
+  const envEnum = {
+    develop: testConfig,
+    trial: testConfig,
+    release: proConfig,
+  };
 
   return {
-    ...config,
+    ...envEnum[envVersion],
     envVersion,
     toshopConfig: toshopConfig[envVersion] || toshopConfig.release,
   };
