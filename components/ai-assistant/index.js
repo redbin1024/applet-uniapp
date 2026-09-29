@@ -118,6 +118,17 @@ Component({
       this.setData({ expanded: false });
     },
 
+    /**
+     * 原生 page-container 拦到返回（右滑 / 安卓物理键 / 左上角返回）时触发。
+     * 此时小程序已把容器的 show 置为 false，这里把面板状态同步收起来，
+     * 否则数据仍是 true，下次再展开时 setData 值没变、面板就弹不出来了。
+     */
+    onBackClose() {
+      if (this.data.expanded) {
+        this.setData({ expanded: false });
+      }
+    },
+
     stopPropagation() {},
 
     noop() {},

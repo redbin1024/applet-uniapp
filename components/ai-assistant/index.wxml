@@ -160,4 +160,17 @@
     <view class="assistant-footnote">AI 内容仅供经营参考，写入操作需由你确认</view>
 
   </view>
+
+  <!-- 原生 page-container：只用它的「返回先关卡」能力。
+       面板展开时 show 为 true，用户右滑 / 安卓物理返回 / 点左上角返回，
+       小程序会把它自动置为 false 并触发 beforeleave —— 我们借这个事件收起面板，
+       而不是退出当前页面。面板本体仍是自绘的固定定位层，视觉与动画不受影响。
+       注意：每页最多 1 个 page-container；基础库 < 2.16.0 上它不生效（降级为无拦截，面板照常可用） -->
+  <page-container
+    show="{{ expanded }}"
+    overlay="{{ false }}"
+    position="bottom"
+    close-on-slide-down="{{ false }}"
+    bind:beforeleave="onBackClose"
+  />
 </view>

@@ -318,28 +318,133 @@
   mask-size: cover;
 }
 
-/* 固定高度：流式渲染时卡片不随内容增高，超出的内容在卡片内上下滚动
-   注意：这里不要再写 overflow，避免覆盖 scroll-view 自身的滚动 */
-.ai-advice {
-  margin-top: 24rpx;
-  height: 560rpx;
+/* 全屏窗口：铺满导航栏以下的整屏，滑入滑出。
+   页面用的是原生导航栏，所以 top:0 已经是标题栏下方，不用再避让胶囊 */
+.ai-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
   box-sizing: border-box;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
-.ai-advice-waiting {
+.ai-panel.slide-up {
+  transform: translateY(0);
+}
+
+/* 头部：浅色标题栏 + 右侧退出，与「小叮当」AI 助手面板同一套视觉 */
+.ai-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  padding: 24rpx 32rpx;
+  background: rgba(255, 255, 255, 0.86);
+  border-bottom: 1rpx solid rgba(15, 37, 87, 0.06);
+  flex-shrink: 0;
+}
+
+.ai-panel-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  min-width: 0;
+}
+
+.ai-panel-title-icon {
+  width: 36rpx;
+  height: 36rpx;
+  background-color: #7c3aed;
+  flex-shrink: 0;
+}
+
+.ai-panel-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #0f2557;
+  white-space: nowrap;
+}
+
+.ai-exit {
+  flex-shrink: 0;
+  min-width: 128rpx;
+  height: 68rpx;
+  padding: 0 32rpx;
+  border-radius: 100rpx;
+  background: rgba(15, 37, 87, 0.06);
+  border: 1rpx solid rgba(15, 37, 87, 0.08);
+  color: #0f2557;
+  font-size: 27rpx;
+  font-weight: 600;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 16rpx;
-  height: 100%;
+}
+
+.ai-exit:active {
+  opacity: 0.7;
+}
+
+/* 结果主体：固定占满剩余高度，内容再长也只在这里滚 */
+.ai-panel-body {
+  flex: 1;
+  min-height: 0;
+  padding: 24rpx 32rpx calc(40rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+
+/* 还没有任何结果内容时：加载 / 失败 / 生成为空都占满主体居中 */
+.ai-panel-state {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20rpx;
+  padding: 60rpx 60rpx 160rpx;
+}
+
+.ai-state-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.ai-state-sub {
+  font-size: 24rpx;
+  color: #9ca3af;
+}
+
+.ai-state-msg {
   font-size: 26rpx;
+  line-height: 1.6;
   color: #6b7280;
+  text-align: center;
+}
+
+.ai-state-btn {
+  margin-top: 8rpx;
+  font-size: 27rpx;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  border-radius: 100rpx;
+  padding: 16rpx 48rpx;
+}
+
+.ai-state-btn:active {
+  opacity: 0.85;
 }
 
 .ai-spinner {
-  width: 36rpx;
-  height: 36rpx;
-  border: 5rpx solid #dbeafe;
+  width: 56rpx;
+  height: 56rpx;
+  border: 6rpx solid #dbeafe;
   border-top-color: #7c3aed;
   border-radius: 50%;
   animation: ai-advice-spin 0.8s linear infinite;
@@ -351,12 +456,14 @@
   }
 }
 
+/* 钉在头部下方，不随结果滚动。高度由 JS 的尾部截断（200 字）兜住，这里不再限高，
+   否则会把最新的思考内容裁掉 */
 .ai-thinking {
+  flex-shrink: 0;
+  margin: 24rpx 32rpx 0;
+  padding: 20rpx 24rpx;
   background: #f5f3ff;
   border-radius: 20rpx;
-  padding: 20rpx 24rpx;
-  margin-bottom: 20rpx;
-  overflow: hidden;
 }
 
 .ai-thinking-head {

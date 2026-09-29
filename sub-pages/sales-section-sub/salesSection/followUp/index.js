@@ -94,6 +94,7 @@ Page({
     navbarHeight: "", //导航栏高度
     // ---- 写跟进 AI 点评 ----
     followContent: '',        // textarea 受控值，AI 点评的输入
+    aiAdvicePanelVisible: false, // 全屏点评窗口是否展开
     aiAdviceStatus: 'idle',   // 'idle' | 'streaming' | 'done' | 'error'
     aiAdvice: null,           // 归一化后的点评结果，section 事件增量合并
     aiAdviceThinking: '',     // 思考片段，只保留尾部 THINKING_TAIL_LIMIT 个字符（不进结果）
@@ -219,9 +220,10 @@ Page({
     const value = e.detail.value;
     if (value === this.data.followContent) return;
     const patch = { followContent: value };
-    // 输入变了，旧点评不再对应当前文字：作废在途请求并清空展示
+    // 输入变了，旧点评不再对应当前文字：作废在途请求并清空展示（窗口一并收起）
     if (this.data.aiAdviceStatus !== 'idle') {
       this.abortAdvice();
+      patch.aiAdvicePanelVisible = false;
       patch.aiAdviceStatus = 'idle';
       patch.aiAdvice = null;
       patch.aiAdviceThinking = '';
@@ -231,6 +233,25 @@ Page({
     }
     this.setData(patch);
   },
+
+  /** 收起全屏点评窗口：不中止在途生成，点「AI 点评」可随时展开回来看 */
+  closeAiPanel() {
+    this.setData({ aiAdvicePanelVisible: false });
+  },
+
+  /**
+   * 原生 page-container 拦到返回（右滑 / 安卓物理键 / 左上角返回）时触发。
+   * 此时小程序已把容器的 show 置为 false，这里把窗口状态同步收起来，
+   * 否则数据仍是 true，下次点「AI 点评」setData 值没变、窗口就弹不出来了。
+   */
+  onAiAdviceBackClose() {
+    if (this.data.aiAdvicePanelVisible) {
+      this.setData({ aiAdvicePanelVisible: false });
+    }
+  },
+
+  /** 全屏窗口内的 catchtouchmove 占位，挡住穿透到页面滚动的触摸 */
+  noop() {},
 
   /** 作废在途请求：切换内容、重新分析、离开页面时调用 */
   abortAdvice() {
@@ -242,12 +263,22 @@ Page({
   },
 
   runAiAdvice() {
+    // 生成中：只把窗口重新展开，不重复提交，避免打断在途结果
+    if (this.data.aiAdviceStatus === 'streaming') {
+      this.setData({ aiAdvicePanelVisible: true });
+      return;
+    }
     const content = (this.data.followContent || '').trim();
     if (!content) {
       wx.showToast({ title: '请先填写跟进内容', icon: 'none', duration: 1600 });
       return;
     }
-    if (this.data.aiAdviceStatus === 'streaming') return;   // 进行中不重复提交
+    // 内容没变且已有结果：直接展开看上次结果，不再调一次模型。
+    // 改了文字会由 onFollowInput 重置回 idle，所以 done 一定对应当前文字
+    if (this.data.aiAdviceStatus === 'done' && this.data.aiAdvice && this.data.aiAdvice.hasContent) {
+      this.setData({ aiAdvicePanelVisible: true });
+      return;
+    }
     const now = Date.now();
     if (this.aiAdviceTappedAt && now - this.aiAdviceTappedAt < 600) return;  // 按钮防抖
     this.aiAdviceTappedAt = now;
@@ -261,6 +292,7 @@ Page({
     const seq = this.aiAdviceSeq;
     const isCurrent = () => seq === this.aiAdviceSeq;
     this.setData({
+      aiAdvicePanelVisible: true,
       aiAdviceStatus: 'streaming',
       aiAdvice: createAdvice(),
       aiAdviceThinking: '',
@@ -312,6 +344,7 @@ Page({
     const seq = this.aiAdviceSeq;
     const isCurrent = () => seq === this.aiAdviceSeq;
     this.setData({
+      aiAdvicePanelVisible: true,
       aiAdviceStatus: 'streaming',
       aiAdvice: createAdvice(),
       aiAdviceThinking: '',
