@@ -30,7 +30,25 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.02);
+  box-shadow: 0 8rpx 24rpx rgba(37, 99, 235, 0.1);
+  transition: box-shadow 0.2s ease;
+}
+
+.remind:active {
+  box-shadow: 0 2rpx 8rpx rgba(37, 99, 235, 0.08);
+}
+
+.remind-right {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+/* 右箭头：把「这行可以点」直接画出来，比阴影更明确 */
+.remind .remind-arrow {
+  width: 24rpx;
+  height: 24rpx;
+  background-color: #9ca3af;
 }
 
 .remind-left {
@@ -249,12 +267,22 @@
   padding: 22rpx 24rpx 24rpx;
   border-radius: 24rpx;
   background: #ffffff;
-  box-shadow: 0 2rpx 8rpx rgba(15, 23, 42, 0.05);
-  transition: transform 0.15s ease;
+  box-shadow: 0 10rpx 28rpx rgba(37, 99, 235, 0.12), 0 2rpx 6rpx rgba(15, 23, 42, 0.05);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .funnel-cell:active {
   transform: scale(0.98);
+  box-shadow: 0 4rpx 12rpx rgba(37, 99, 235, 0.1);
+}
+
+/* 箭头与百分比同排：百分比靠右、箭头贴边，暗示点进去看明细
+   权重盖过下方通用的 .icon-svg，否则尺寸和颜色会被重置 */
+.funnel-head .funnel-arrow {
+  width: 24rpx;
+  height: 24rpx;
+  flex-shrink: 0;
+  background-color: #94a3b8;
 }
 
 .funnel-head {
@@ -370,6 +398,9 @@
 .text-rose-600 {
   color: #e11d48;
 }
+.text-cyan-600 {
+  color: #0891b2;
+}
 
 /* ===============================
    Quick Actions
@@ -393,13 +424,14 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  border: 1rpx solid rgba(255, 255, 255, 0.8);
-  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.02);
-  transition: transform 0.3s;
+  border: 1rpx solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10rpx 28rpx rgba(37, 99, 235, 0.12), 0 2rpx 6rpx rgba(15, 23, 42, 0.04);
+  transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .action-btn:active {
   transform: translateY(4rpx);
+  box-shadow: 0 4rpx 12rpx rgba(37, 99, 235, 0.1);
 }
 
 .action-icon-wrapper {
@@ -960,10 +992,12 @@
 }
 
 /* ===== 跟进状态标签（排房版 item-header 内） ===== */
+/* 与管理员卡片的意向/已成交徽章同尺寸 */
 .follow-status-tag {
-  font-size: 22rpx;
-  padding: 4rpx 16rpx;
+  font-size: 24rpx;
+  padding: 8rpx 20rpx;
   border-radius: 100rpx;
+  font-weight: 500;
 }
 
 .tag-followed {
@@ -994,7 +1028,7 @@
 }
 
 .meta-label {
-  color: #9ca3af;
+  color: #6b7280;
 }
 
 .meta-val {
@@ -1002,20 +1036,44 @@
   font-weight: 500;
 }
 
+/* 与顶部意向徽章同一套语义色，避免卡片里出现两套颜色口径 */
+.meta-high {
+  color: #1456f0;
+}
+.meta-medium {
+  color: #ff6c11;
+}
+.meta-low {
+  color: #0bbd71;
+}
+.meta-yes {
+  color: #059669;
+}
+.meta-muted {
+  color: #9ca3af;
+  font-weight: 400;
+}
+
 /* ===== 底部 footer 按钮组（排房版） ===== */
 .footer-btns {
   display: flex;
   align-items: center;
   gap: 16rpx;
+  /* 按钮组换到下一行时也靠右，与管理员卡片的按钮落点一致 */
+  margin-left: auto;
 }
 
+/* 与管理员卡片的 .view-remark-btn 同一套尺寸：圆角、内边距、字号、行高一致 */
 .footer-tag-btn {
   font-size: 24rpx;
-  padding: 10rpx 24rpx;
-  border-radius: 100rpx;
+  font-weight: 500;
+  line-height: 1;
+  padding: 12rpx 24rpx;
+  border-radius: 16rpx;
   position: relative;
   z-index: 10;
   pointer-events: auto;
+  white-space: nowrap;
 }
 
 .btn-sendback {
@@ -1024,9 +1082,37 @@
 }
 
 .btn-follow {
-  color: #2563eb;
-  background: #eff6ff;
+  color: #ffffff;
+  background: linear-gradient(to right, #3b82f6, #6366f1);
+  box-shadow: 0 4rpx 12rpx rgba(59, 130, 246, 0.3);
+}
+
+/* 卡片 AI 分析入口：紫色区别于蓝色「写跟进」，点击进写跟进页并定位到输入区 */
+.ai-analysis-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6rpx;
+  padding: 12rpx 24rpx;
+  border-radius: 16rpx;
+  font-size: 24rpx;
   font-weight: 500;
+  line-height: 1;
+  color: #ffffff;
+  background: linear-gradient(135deg, #8b5cf6, #6366f1);
+  box-shadow: 0 4rpx 12rpx rgba(99, 102, 241, 0.28);
+  position: relative;
+  z-index: 10;
+  white-space: nowrap;
+}
+
+.ai-analysis-btn:active {
+  opacity: 0.85;
+}
+
+.ai-analysis-btn .ai-analysis-icon {
+  width: 24rpx;
+  height: 24rpx;
+  background-color: currentColor;
 }
 
 /* ===== 底部操作按钮行（电话/提醒/查看） ===== */
@@ -1034,26 +1120,36 @@
   display: flex;
   align-items: center;
   justify-content: space-around;
-  padding: 16rpx 0 4rpx;
-  border-top: 1rpx solid #f9fafb;
-  margin-top: 16rpx;
+  padding: 20rpx 0 4rpx;
+  border-top: 1rpx solid #f3f4f6;
+  margin-top: 20rpx;
 }
 
 .action-item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6rpx;
+  gap: 8rpx;
 }
 
+/* 与页面其余图标同一套 SVG mask，不再用彩色 PNG */
 .action-icon {
-  width: 44rpx;
-  height: 44rpx;
+  width: 36rpx;
+  height: 36rpx;
 }
 
 .action-text {
   font-size: 22rpx;
-  color: #4b5563;
+  color: #6b7280;
+}
+
+/* lucide bell / eye */
+.icon-bell {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9'/%3E%3Cpath d='M10.3 21a1.94 1.94 0 0 0 3.4 0'/%3E%3C/svg%3E");
+}
+
+.icon-eye {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
 }
 
 /* icon-search mask */

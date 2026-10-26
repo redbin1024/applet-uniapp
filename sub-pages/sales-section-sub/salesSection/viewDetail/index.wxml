@@ -151,18 +151,44 @@
 				跟进记录
 			</view>
 		</view>
-		<view class="followUpLogs">
-			<view wx:for="{{deatil.followUpLogs}}" wx:key="index">
-				<view class="list3">
-					<view class="list3_1">
-						{{item.followUpDate}}
+		<!-- 跟进记录：与写跟进页同一套时间线 -->
+		<view class="timeline">
+			<view class="step" wx:for="{{deatil.followUpLogs}}" wx:key="index">
+				<view class="item_left">
+					<view class="iconbox">
+						<view class="circle"></view>
 					</view>
-					<view class="list3_2">
-						{{item.customerTagName}}
-					</view>
+					<view
+						class="line"
+						hidden="{{ index == deatil.followUpLogs.length - 1 }}"
+					></view>
 				</view>
-				<view class="list4">
-					{{item.notes}}
+				<view class="item_right">
+					<view class="item_title">
+						<text>{{item.followUpDate}}</text>
+						<view class="record-tag" wx:if="{{item.customerTagName}}">
+							{{item.customerTagName}}
+						</view>
+					</view>
+					<view class="item_content">
+						<view class="cntext" wx:if="{{item.notes}}">
+							{{item.notes}}
+						</view>
+						<!-- 每条记录独立分析：只把这条的 notes 交给模型 -->
+						<view
+							class="record-ai"
+							wx:if="{{item.notes}}"
+							catchtap="openRecordAdvice"
+							data-index="{{index}}"
+						>
+							<view class="icon-svg icon-sparkles record-ai-icon"></view>
+							<text>{{
+								raStatus === 'streaming' && raRecordIndex === index
+									? '分析中…'
+									: 'AI 分析'
+							}}</text>
+						</view>
+					</view>
 				</view>
 			</view>
 		</view>
@@ -389,5 +415,120 @@
         <view class="ai-basis" wx:if="{{ aiResult.basisStatement }}">AI 分析依据：{{ aiResult.basisStatement }}</view>
       </scroll-view>
     </block>
+  </view>
+
+  <!-- ======== 单条跟进记录 AI 分析（与写跟进页同一套点评） ======== -->
+  <view
+    class="ai-mask {{ raPanelVisible ? 'visible' : '' }}"
+    bindtap="closeRecordAdvice"
+    catchtouchmove="noop"
+  ></view>
+
+  <view class="ai-panel {{ raPanelVisible ? 'slide-up' : '' }}" catchtouchmove="noop">
+    <view class="ai-header">
+      <view class="ai-title-wrap">
+        <view class="icon-svg icon-sparkles ai-title-icon"></view>
+        <text class="ai-title">记录 AI 分析</text>
+        <text class="ai-customer-name" wx:if="{{ raRecordDate }}">{{ raRecordDate }}</text>
+      </view>
+      <view class="icon-svg icon-x ai-close" bindtap="closeRecordAdvice"></view>
+    </view>
+
+    <!-- 思考过程 -->
+    <view class="ai-thinking" wx:if="{{ raThinking }}">
+      <view class="ai-thinking-head">
+        <view class="ai-thinking-dot"></view>
+        <text>AI 思考过程</text>
+      </view>
+      <text class="ai-thinking-text">{{ raThinkingTrimmed ? '…' : '' }}{{ raThinking }}</text>
+    </view>
+
+    <!-- 还没有结果：加载 / 失败 / 空结果 -->
+    <view class="ai-state" wx:if="{{ raStatus !== 'idle' && !(raAdvice && raAdvice.hasContent) }}">
+      <block wx:if="{{ raStatus === 'error' }}">
+        <view class="ai-error-title">暂时无法生成分析</view>
+        <text class="ai-error-msg">{{ raError }}</text>
+        <view class="ai-retry-btn" bindtap="retryRecordAdvice">重试</view>
+      </block>
+      <block wx:elif="{{ raStatus === 'done' }}">
+        <view class="ai-error-title">本次没有生成有效分析</view>
+        <text class="ai-error-msg">可以稍后重新分析这条记录</text>
+        <view class="ai-retry-btn" bindtap="retryRecordAdvice">重新分析</view>
+      </block>
+      <block wx:else>
+        <view class="ai-spinner"></view>
+        <text class="ai-state-title">正在分析这条跟进记录</text>
+        <text class="ai-state-sub">结果会实时出现，请勿关闭</text>
+      </block>
+    </view>
+
+    <scroll-view class="ai-body" scroll-y wx:elif="{{ raStatus !== 'idle' }}">
+      <!-- 断流但已有部分结果 -->
+      <view class="ai-error-banner" wx:if="{{ raStatus === 'error' }}">
+        <text class="ai-error-banner-text">{{ raPartial ? '结果未生成完整：' : '' }}{{ raError }}</text>
+        <view class="ai-error-banner-btn" bindtap="retryRecordAdvice">重试</view>
+      </view>
+
+      <!-- 排序与写跟进页一致：话术 → 下一步动作 → 其余 -->
+      <view class="ai-section" wx:if="{{ raAdvice.talkTracks.length }}">
+        <view class="ai-section-title">可直接使用的话术</view>
+        <view class="ai-talk-item" wx:for="{{ raAdvice.talkTracks }}" wx:key="index">
+          <view class="ai-talk-head">
+            <view class="ai-talk-head-left">
+              <text class="ai-talk-scenario">{{ item.scenario }}</text>
+              <text class="ai-talk-objective" wx:if="{{ item.objective }}">目标：{{ item.objective }}</text>
+            </view>
+            <view
+              class="ai-talk-copy"
+              catchtap="copyTalkTrack"
+              data-content="{{ item.content }}"
+            >复制</view>
+          </view>
+          <text class="ai-talk-content" wx:if="{{ item.content }}">{{ item.content }}</text>
+        </view>
+      </view>
+
+      <view class="ai-section" wx:if="{{ raAdvice.suggestions.length }}">
+        <view class="ai-section-title">下一步跟进动作</view>
+        <view class="ai-rec-item" wx:for="{{ raAdvice.suggestions }}" wx:key="index">
+          <view class="ai-rec-head">
+            <view class="ai-rec-index">{{ index + 1 }}</view>
+            <text class="ai-rec-title">{{ item.title }}</text>
+          </view>
+          <text class="ai-rec-action" wx:if="{{ item.action }}">{{ item.action }}</text>
+        </view>
+      </view>
+
+      <view class="ai-summary ra-summary" wx:if="{{ raAdvice.summary || raAdvice.qualityLevel }}">
+        <view class="ai-summary-head">
+          <text class="ai-summary-label">记录点评</text>
+          <view class="ai-tag {{ raAdvice.qualityClass }}" wx:if="{{ raAdvice.qualityLevel }}">{{ raAdvice.qualityLevel }}</view>
+        </view>
+        <text class="ai-summary-text" wx:if="{{ raAdvice.summary }}">{{ raAdvice.summary }}</text>
+      </view>
+
+      <view class="ai-section" wx:if="{{ raAdvice.strengths.length }}">
+        <view class="ai-section-title">写得好的地方</view>
+        <view class="ra-line" wx:for="{{ raAdvice.strengths }}" wx:key="index">
+          <view class="ra-dot"></view>
+          <text class="ra-line-text">{{ item }}</text>
+        </view>
+      </view>
+
+      <view class="ai-section" wx:if="{{ raAdvice.gaps.length }}">
+        <view class="ai-section-title">缺失或含糊的信息</view>
+        <view class="ra-gap" wx:for="{{ raAdvice.gaps }}" wx:key="index">
+          <text class="ra-gap-point">{{ item.point }}</text>
+          <text class="ra-gap-suggestion" wx:if="{{ item.suggestion }}">下次这样问：{{ item.suggestion }}</text>
+        </view>
+      </view>
+
+      <view class="ai-section" wx:if="{{ raAdvice.polishedContent }}">
+        <view class="ai-section-title">润色后的跟进内容</view>
+        <text class="ra-polished">{{ raAdvice.polishedContent }}</text>
+      </view>
+
+      <view class="ai-basis" wx:if="{{ raAdvice.basisStatement }}">AI 分析依据：{{ raAdvice.basisStatement }}</view>
+    </scroll-view>
   </view>
 </view>

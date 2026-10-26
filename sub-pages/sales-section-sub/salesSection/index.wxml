@@ -25,7 +25,10 @@
           ></image>
           <text class="remind-text">{{ item.note }}</text>
         </view>
-        <text class="remind-time">{{ item.reminderDate }}</text>
+        <view class="remind-right">
+          <text class="remind-time">{{ item.reminderDate }}</text>
+          <view class="icon-svg icon-chevron-right remind-arrow"></view>
+        </view>
       </view>
     </block>
 
@@ -91,6 +94,7 @@
               <text class="funnel-step">①</text>
               <text class="funnel-label">总客</text>
               <text class="funnel-pct">{{ funnelPct.total }}%</text>
+              <view class="icon-svg icon-chevron-right funnel-arrow"></view>
             </view>
             <text class="funnel-value text-blue-600">{{ leadStats.totalLeads || 0 }}</text>
             <view class="funnel-bar">
@@ -103,6 +107,7 @@
               <text class="funnel-step">②</text>
               <text class="funnel-label">有效</text>
               <text class="funnel-pct">{{ funnelPct.valid }}%</text>
+              <view class="icon-svg icon-chevron-right funnel-arrow"></view>
             </view>
             <text class="funnel-value text-emerald-600">{{ leadStats.validLeads || 0 }}</text>
             <view class="funnel-bar">
@@ -115,6 +120,7 @@
               <text class="funnel-step">③</text>
               <text class="funnel-label">到店</text>
               <text class="funnel-pct">{{ funnelPct.arrival }}%</text>
+              <view class="icon-svg icon-chevron-right funnel-arrow"></view>
             </view>
             <text class="funnel-value text-violet-600">{{ leadStats.arrivals || 0 }}</text>
             <view class="funnel-bar">
@@ -127,6 +133,7 @@
               <text class="funnel-step">④</text>
               <text class="funnel-label">成交</text>
               <text class="funnel-pct">{{ funnelPct.deal }}%</text>
+              <view class="icon-svg icon-chevron-right funnel-arrow"></view>
             </view>
             <text class="funnel-value text-rose-600">{{ leadStats.deals || 0 }}</text>
             <view class="funnel-bar">
@@ -536,36 +543,35 @@
               </view>
             </view>
 
-            <!-- SALES额外信息行（意向/有效/到店） -->
+            <!-- SALES额外信息行（意向/有效/到店）— 与管理员视图同一套文字规格 -->
             <view
               class="item-meta-row"
               wx:if="{{ isSalesRole }}"
             >
               <view class="meta-tag">
-                <text class="meta-label">意向:</text>
+                <text class="meta-label">意向：</text>
                 <text
-                  class="meta-val"
-                  style="color:{{
+                  class="meta-val {{
                     item.intentLeve == '中意向'
-                      ? '#FF6C11'
+                      ? 'meta-medium'
                       : item.intentLeve == '低意向'
-                        ? '#0BBD71'
-                        : '#1456F0'
+                        ? 'meta-low'
+                        : 'meta-high'
                   }}"
                   >{{ item.intentLeve }}</text
                 >
               </view>
               <view class="meta-tag">
-                <text class="meta-label">有效:</text>
-                <text class="meta-val">{{ item.isValid ? '是' : '否' }}</text>
+                <text class="meta-label">有效：</text>
+                <text class="meta-val {{ item.isValid ? 'meta-yes' : 'meta-muted' }}">{{
+                  item.isValid ? '是' : '否'
+                }}</text>
               </view>
               <view class="meta-tag">
-                <text class="meta-label">到店:</text>
-                <text
-                  class="meta-val"
-                  style="color:{{ item.isToStore ? '#646A73' : '#3f6fff' }}"
-                  >{{ item.isToStore ? '是' : '否' }}</text
-                >
+                <text class="meta-label">到店：</text>
+                <text class="meta-val {{ item.isToStore ? 'meta-yes' : 'meta-muted' }}">{{
+                  item.isToStore ? '是' : '否'
+                }}</text>
               </view>
             </view>
 
@@ -580,6 +586,16 @@
                 <text>创建时间：{{ item.createTime || '-' }}</text>
               </view>
               <view class="footer-btns footer-btns-right">
+                <view
+                  class="ai-analysis-btn"
+                  catchtap="onAiAnalysis"
+                  data-customer-id="{{ item.customerId }}"
+                  data-intent-leve="{{ item.intentLeve }}"
+                  data-tag-id="{{ item.customerTagId }}"
+                >
+                  <view class="icon-svg icon-sparkles ai-analysis-icon"></view>
+                  <text>AI 分析</text>
+                </view>
                 <button class="view-remark-btn view-trajectory-btn" catchtap="onJumpTrajectory" data-id="{{ item.customerId }}" wx:if="{{ item.hasTrack }}">轨迹</button>
                 <button class="view-remark-btn">备注</button>
               </view>
@@ -600,6 +616,16 @@
                   >退回公海</view
                 >
                 <view
+                  class="ai-analysis-btn"
+                  catchtap="onAiAnalysis"
+                  data-customer-id="{{ item.customerId }}"
+                  data-intent-leve="{{ item.intentLeve }}"
+                  data-tag-id="{{ item.customerTagId }}"
+                >
+                  <view class="icon-svg icon-sparkles ai-analysis-icon"></view>
+                  <text>AI 分析</text>
+                </view>
+                <view
                   class="footer-tag-btn btn-follow"
                   catchtap="onClick"
                   data-item="{{ item }}"
@@ -618,11 +644,8 @@
                 catchtap="phoneCall"
                 data-tel="{{ item.tel }}"
               >
-                <image
-                  class="action-icon"
-                  src="http://cdn.xiaodingdang1.com/2024/09/03/eb550760ef044972ac1ad62d5cb209d7.png"
-                ></image>
-                <text class="action-text text-blue-600">打电话</text>
+                <view class="icon-svg action-icon icon-phone text-blue-600"></view>
+                <text class="action-text">打电话</text>
               </view>
               <view
                 class="action-item"
@@ -631,11 +654,8 @@
                 data-id="{{ item.reminderId }}"
                 data-customerId="{{ item.customerId }}"
               >
-                <image
-                  class="action-icon"
-                  src="http://cdn.xiaodingdang1.com/2024/09/03/75be7bd5aaaf4687b42b8f542231e9bb.png"
-                ></image>
-                <text class="action-text text-rose-600">{{
+                <view class="icon-svg action-icon icon-bell text-amber-600"></view>
+                <text class="action-text">{{
                   item.reminderId ? '修改提醒' : '创建提醒'
                 }}</text>
               </view>
@@ -645,10 +665,7 @@
                 data-index="2"
                 data-id="{{ item.customerId }}"
               >
-                <image
-                  class="action-icon"
-                  src="http://cdn.xiaodingdang1.com/2024/09/03/5a320bad32d4401fad58d8d4acc1c0d9.png"
-                ></image>
+                <view class="icon-svg action-icon icon-eye text-gray-500"></view>
                 <text class="action-text">查看</text>
               </view>
               <view
@@ -657,8 +674,8 @@
                 data-id="{{ item.customerId }}"
                 wx:if="{{ item.hasTrack }}"
               >
-                <view class="action-icon icon-svg icon-activity" style="background-color: #0891b2;"></view>
-                <text class="action-text text-blue-600" style="color: #0891b2;">轨迹</text>
+                <view class="icon-svg action-icon icon-activity text-cyan-600"></view>
+                <text class="action-text">轨迹</text>
               </view>
             </view>
           </view>

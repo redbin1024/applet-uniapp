@@ -7,10 +7,28 @@ const {
   supportsChunkedRequest,
   ERROR_KIND,
 } = require('../../../../services/customerAiAnalysis.js');
+const {
+  streamFollowUpAdvice,
+  adviseFollowUp,
+  createAdvice,
+  mergeAdviceSection,
+  adviceFromResult,
+  MAX_CONTENT_CHARS,
+} = require('../../../../services/customerFollowUpAdvice.js');
 
 // ---- 客资 AI 分析：常量与纯函数（自 salesSection 迁移） ----
 
 const AI_REUSE_MS = 10 * 60 * 1000;
+
+/** 单条记录点评的思考过程只留尾部，面板高度有限 */
+const ADVICE_THINKING_TAIL_LIMIT = 200;
+
+/** 记录点评错误文案：业务失败原样展示后端 msg */
+function resolveAdviceErrorMessage(error) {
+  if (!error) return '请稍后重试';
+  if (error.kind === ERROR_KIND.AUTH) return '登录已过期，请重新登录';
+  return error.message || '请稍后重试';
+}
 
 /**
  * 长整型 ID 按字符串传递，禁止 Number()/parseInt()/算术运算，否则会丢精度
@@ -167,16 +185,30 @@ Page({
     aiTab: 'advice',      // 'advice' | 'profile' | 'talk'
     aiCustomerId: '',     // 字符串！绝不被后端返回值覆盖
     aiCustomerName: '',
+
+    // ---- 单条跟进记录 AI 分析（与写跟进页同一套流式点评） ----
+    raPanelVisible: false,
+    raStatus: 'idle',     // 'idle' | 'streaming' | 'done' | 'error'
+    raAdvice: null,       // 归一化后的点评结果
+    raThinking: '',
+    raThinkingTrimmed: false,
+    raError: '',
+    raPartial: false,     // 错误时是否已展示部分结果
+    raRecordDate: '',     // 面板副标题：这条记录的日期
+    raRecordIndex: -1,    // 当前点评的记录下标，用于按钮「分析中…」
+    raRecordKey: '',      // 记录身份（日期 + 内容），用于缓存与复用
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    // 单条记录点评缓存：key 为「日期 + 内容」，记录对象不原地修改
+    this.raCache = {};
     this.setData({
       customerId: options.id,
     });
-    
+
   },
   onClickEx() {
     this.setData({
@@ -224,6 +256,7 @@ Page({
   onUnload() {
     // 关闭页面即中止在途生成，服务端检测到断线后会取消上游
     this.beginAiRequest();
+    this.abortRecordAdvice();
   },
 
   /**
@@ -442,6 +475,195 @@ Page({
     const customerId = this.data.aiCustomerId;
     if (!customerId || this.data.aiLoading) return;
     this.loadAiAnalysis(customerId, true);
+  },
+
+  // ========== 单条跟进记录 AI 分析 ==========
+  /** 记录身份：日期 + 内容。列表展开/收起会改变下标，不能用下标做缓存键 */
+  recordAdviceKey(record) {
+    const date = record && record.followUpDate ? String(record.followUpDate) : '';
+    const notes = record && record.notes ? String(record.notes) : '';
+    return date + '\u0001' + notes;
+  },
+
+  openRecordAdvice(e) {
+    const index = Number(e.currentTarget.dataset.index);
+    const list = this.data.deatil.followUpLogs || [];
+    const record = list[index];
+    const content = ((record && record.notes) || '').trim();
+    if (!content) {
+      wx.showToast({ title: '这条记录没有跟进内容', icon: 'none', duration: 1600 });
+      return;
+    }
+    if (content.length > MAX_CONTENT_CHARS) {
+      wx.showToast({
+        title: `记录超过 ${MAX_CONTENT_CHARS} 字，无法分析`,
+        icon: 'none',
+        duration: 2000,
+      });
+      return;
+    }
+    const key = this.recordAdviceKey(record);
+    const date = record.followUpDate || '';
+    this.raContent = content;
+
+    // 同一条记录正在生成：只把面板重新展开
+    if (this.data.raStatus === 'streaming' && this.data.raRecordKey === key) {
+      this.setData({ raPanelVisible: true });
+      return;
+    }
+
+    const cached = this.raCache && this.raCache[key];
+    if (cached && cached.advice && cached.advice.hasContent) {
+      this.abortRecordAdvice();   // 收起别的在途请求
+      this.setData({
+        raPanelVisible: true,
+        raStatus: 'done',
+        raAdvice: cached.advice,
+        raThinking: '',
+        raThinkingTrimmed: false,
+        raError: '',
+        raPartial: false,
+        raRecordDate: date,
+        raRecordIndex: index,
+        raRecordKey: key,
+      });
+      return;
+    }
+    this.submitRecordAdvice(content, key, date, index);
+  },
+
+  closeRecordAdvice() {
+    // 不中止在途生成：关掉再点开还能接着看
+    this.setData({ raPanelVisible: false });
+  },
+
+  /** 按当前记录重新分析，丢弃旧结果 */
+  retryRecordAdvice() {
+    const content = (this.raContent || '').trim();
+    if (!content) {
+      wx.showToast({ title: '这条记录没有跟进内容', icon: 'none', duration: 1600 });
+      return;
+    }
+    if (this.raCache && this.data.raRecordKey) delete this.raCache[this.data.raRecordKey];
+    this.submitRecordAdvice(
+      content,
+      this.data.raRecordKey,
+      this.data.raRecordDate,
+      this.data.raRecordIndex
+    );
+  },
+
+  submitRecordAdvice(content, key, date, index) {
+    this.abortRecordAdvice();
+    if (!supportsChunkedRequest()) {
+      this.submitRecordAdviceSync(content, key, date, index);
+      return;
+    }
+
+    const seq = this.raSeq;
+    const isCurrent = () => seq === this.raSeq;
+    this.setData({
+      raPanelVisible: true,
+      raStatus: 'streaming',
+      raAdvice: createAdvice(),
+      raThinking: '',
+      raThinkingTrimmed: false,
+      raError: '',
+      raPartial: false,
+      raRecordDate: date,
+      raRecordIndex: index,
+      raRecordKey: key,
+    });
+
+    this.raTask = streamFollowUpAdvice({
+      content,
+      onThinking: text => {
+        if (!isCurrent()) return;
+        const merged = this.data.raThinking + text;
+        const patch = { raThinking: merged.slice(-ADVICE_THINKING_TAIL_LIMIT) };
+        if (merged.length > ADVICE_THINKING_TAIL_LIMIT) patch.raThinkingTrimmed = true;
+        this.setData(patch);
+      },
+      onSection: (field, value) => {
+        if (!isCurrent()) return;
+        const next = mergeAdviceSection(this.data.raAdvice || createAdvice(), field, value);
+        const patch = { raAdvice: next };
+        // 结果开始返回，思考过程让位
+        if (next.hasContent) {
+          patch.raThinking = '';
+          patch.raThinkingTrimmed = false;
+        }
+        this.setData(patch);
+      },
+      onResult: data => {
+        if (!isCurrent()) return;
+        this.raTask = null;
+        const advice = adviceFromResult(data);
+        this.cacheRecordAdvice(key, advice);
+        this.setData({
+          raAdvice: advice,
+          raStatus: 'done',
+          raError: '',
+          raThinking: '',
+          raThinkingTrimmed: false,
+        });
+      },
+      onError: error => {
+        if (!isCurrent()) return;
+        this.handleRecordAdviceError(error);
+      },
+    });
+  },
+
+  /** 基础库不支持分块接收时退回同步接口 */
+  submitRecordAdviceSync(content, key, date, index) {
+    const seq = this.raSeq;
+    const isCurrent = () => seq === this.raSeq;
+    this.setData({
+      raPanelVisible: true,
+      raStatus: 'streaming',
+      raAdvice: createAdvice(),
+      raThinking: '',
+      raThinkingTrimmed: false,
+      raError: '',
+      raPartial: false,
+      raRecordDate: date,
+      raRecordIndex: index,
+      raRecordKey: key,
+    });
+    adviseFollowUp(content)
+      .then(data => {
+        if (!isCurrent()) return;
+        const advice = adviceFromResult(data);
+        this.cacheRecordAdvice(key, advice);
+        this.setData({ raAdvice: advice, raStatus: 'done', raError: '' });
+      })
+      .catch(error => {
+        if (!isCurrent()) return;
+        this.handleRecordAdviceError(error);
+      });
+  },
+
+  cacheRecordAdvice(key, advice) {
+    if (!key || !advice || !advice.hasContent) return;  // 空结果不缓存，允许重试
+    if (!this.raCache) this.raCache = {};
+    this.raCache[key] = { advice };
+  },
+
+  handleRecordAdviceError(error) {
+    this.raTask = null;
+    const partial = !!(this.data.raAdvice && this.data.raAdvice.hasContent);
+    this.setData({
+      raStatus: 'error',
+      raError: resolveAdviceErrorMessage(error),
+      raPartial: partial,
+    });
+  },
+
+  abortRecordAdvice() {
+    this.raSeq = (this.raSeq || 0) + 1;
+    if (this.raTask && this.raTask.abort) this.raTask.abort();
+    this.raTask = null;
   },
 
   copyTalkTrack(e) {

@@ -601,6 +601,14 @@ Page({
     });
   },
 
+  /** 卡片「AI 分析」：进写跟进页并直接定位到 AI 点评输入区 */
+  onAiAnalysis(e) {
+    const { customerId, intentLeve, tagId } = e.currentTarget.dataset;
+    wx.navigateTo({
+      url: `/sub-pages/sales-section-sub/salesSection/followUp/index?customerId=${customerId}&intentLeve=${intentLeve}&customerTagId=${tagId}&scrollToAi=1`,
+    });
+  },
+
   phoneCall(e) {
     const tel = e.currentTarget.dataset.tel;
     if (!tel) {

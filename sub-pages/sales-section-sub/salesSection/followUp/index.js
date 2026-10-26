@@ -7,6 +7,7 @@ const {
   createAdvice,
   mergeAdviceSection,
   adviceFromResult,
+  MAX_CONTENT_CHARS,
   ERROR_KIND,
 } = require('../../../../services/customerFollowUpAdvice.js');
 const App = getApp();
@@ -100,6 +101,11 @@ Page({
     aiAdviceThinking: '',     // 思考片段，只保留尾部 THINKING_TAIL_LIMIT 个字符（不进结果）
     aiAdviceThinkingTrimmed: false, // 思考片段是否已被截断（截断时前缀省略号）
 
+    // 当前点评的是哪份文字：'draft' 写跟进草稿 / 'record' 某条历史跟进
+    aiAdviceSource: 'draft',
+    aiAdviceRecordIndex: -1,  // 历史记录在 stepList 中的下标，草稿为 -1
+    aiAdviceContext: '',      // 窗口副标题，记录点评时显示日期
+
     aiAdviceError: '',        // 非空即错误态
     aiAdvicePartial: false,   // 错误时是否已展示过部分结果（断流未完成）
   },
@@ -108,6 +114,12 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    // 点评结果缓存，避免同一段文字被重复分析：
+    // 历史记录按 stepList 下标存，草稿按当前文字校验（改字即失效）
+    this.recordAdviceCache = {};
+    this.draftAdviceCache = null;
+    // 从客资卡片「AI 分析」进入时带 scrollToAi=1，首屏渲染后定位到写跟进输入区
+    this.scrollToAiEntry = options.scrollToAi === '1';
     this.setData({
       listId: options.customerTagId,
       customerId: options.customerId,
@@ -126,7 +138,45 @@ Page({
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
-  onReady() {},
+  onReady() {
+    if (this.scrollToAiEntry) {
+      // 标签和跟进历史是异步渲染的，会改变页面高度和卡片位置：
+      // 先滚一次保证进入动画结束时已在目标区，数据回来后由 scheduleScrollToAdviceInput 再校正
+      this.aiScrollUntil = Date.now() + 3000;
+      this.scheduleScrollToAdviceInput();
+    }
+  },
+
+  /**
+   * 防抖重排滚动：每次数据回来都重新计时，最后一次才落地。
+   * 只从进入页面的 3 秒窗口内响应，避免之后新增标签等操作把页面拽走
+   */
+  scheduleScrollToAdviceInput() {
+    if (!this.scrollToAiEntry) return;
+    if (!this.aiScrollUntil || Date.now() > this.aiScrollUntil) return;
+    if (this.aiScrollTimer) clearTimeout(this.aiScrollTimer);
+    this.aiScrollTimer = setTimeout(() => {
+      this.aiScrollTimer = null;
+      this.scrollToAdviceInput();
+    }, 150);
+  },
+
+  /** 滚到写跟进输入区：AI 点评入口和 textarea 在同一张卡片里 */
+  scrollToAdviceInput() {
+    const query = wx.createSelectorQuery();
+    query.select('#follow-input-card').boundingClientRect();
+    query.selectViewport().scrollOffset();
+    query.exec((res) => {
+      const rect = res && res[0];
+      const viewport = res && res[1];
+      if (!rect || !viewport) return;
+      // 留 24px 呼吸位，卡片标题不会被系统状态栏贴住
+      wx.pageScrollTo({
+        scrollTop: Math.max(0, viewport.scrollTop + rect.top - 24),
+        duration: 300,
+      });
+    });
+  },
 
   /**
    * 生命周期函数--监听页面显示
@@ -154,6 +204,7 @@ Page({
   onUnload() {
     // 关闭页面即中止在途生成，服务端检测到断线后会取消上游
     this.abortAdvice();
+    if (this.aiScrollTimer) clearTimeout(this.aiScrollTimer);
   },
 
   /**
@@ -219,10 +270,13 @@ Page({
   onFollowInput(e) {
     const value = e.detail.value;
     if (value === this.data.followContent) return;
+    this.draftAdviceCache = null;   // 文字变了，草稿点评缓存随即失效
     const patch = { followContent: value };
-    // 输入变了，旧点评不再对应当前文字：作废在途请求并清空展示（窗口一并收起）
-    if (this.data.aiAdviceStatus !== 'idle') {
+    // 只有当前展示的是「草稿点评」时才需要作废：输入变了，旧点评不再对应当前文字。
+    // 历史记录点评与 textarea 无关，改文字不影响它，保留下来可继续查看
+    if (this.data.aiAdviceSource === 'draft' && this.data.aiAdviceStatus !== 'idle') {
       this.abortAdvice();
+      this.aiAdviceContent = '';
       patch.aiAdvicePanelVisible = false;
       patch.aiAdviceStatus = 'idle';
       patch.aiAdvice = null;
@@ -262,10 +316,125 @@ Page({
     this.adviceTask = null;
   },
 
+  /** 草稿「AI 点评」入口 */
   runAiAdvice() {
-    // 生成中：只把窗口重新展开，不重复提交，避免打断在途结果
-    if (this.data.aiAdviceStatus === 'streaming') {
+    const content = (this.data.followContent || '').trim();
+    // 当前展示的就是草稿点评：生成中或已有结果都只把窗口重新展开，不重复提交
+    if (this.data.aiAdviceSource === 'draft') {
+      if (this.data.aiAdviceStatus === 'streaming') {
+        this.setData({ aiAdvicePanelVisible: true });
+        return;
+      }
+      // 结果必须对应当前文字：applyPolishedContent 直接改 followContent，
+      // 不会走 onFollowInput，所以这里不能只看 status==='done'
+      if (
+        this.data.aiAdviceStatus === 'done'
+        && this.data.aiAdvice
+        && this.data.aiAdvice.hasContent
+        && this.aiAdviceContent === content
+      ) {
+        this.setData({ aiAdvicePanelVisible: true });
+        return;
+      }
+    }
+    if (!content) {
+      wx.showToast({ title: '请先填写跟进内容', icon: 'none', duration: 1600 });
+      return;
+    }
+    // 当前展示的是某条记录的点评，但这段草稿之前分析过：直接展示草稿的旧结果
+    const draftCache = this.draftAdviceCache;
+    if (draftCache && draftCache.content === content && draftCache.advice && draftCache.advice.hasContent) {
+      this.abortAdvice();
+      this.aiAdviceContent = content;
+      this.setData({
+        aiAdvicePanelVisible: true,
+        aiAdviceSource: 'draft',
+        aiAdviceRecordIndex: -1,
+        aiAdviceContext: '',
+        aiAdviceStatus: 'done',
+        aiAdvice: draftCache.advice,
+        aiAdviceThinking: '',
+        aiAdviceThinkingTrimmed: false,
+        aiAdviceError: '',
+        aiAdvicePartial: false,
+      });
+      return;
+    }
+    if (this.shouldThrottleAdviceTap('draft')) return;   // 按钮防抖
+    this.submitAdvice(content, { source: 'draft', recordIndex: -1, context: '' });
+  },
+
+  /**
+   * 历史跟进记录「AI 分析」入口。
+   * 每条记录各自独立：同一时间只保留一份在途请求，切换记录会中止上一条；
+   * 已出结果的记录会缓存，再次点击直接展示，不重复调模型。
+   */
+  runRecordAdvice(e) {
+    const index = Number(e.currentTarget.dataset.index);
+    const record = this.data.stepList[index];
+    const content = ((record && record.notes) || '').trim();
+    if (!content) {
+      wx.showToast({ title: '这条记录没有跟进内容', icon: 'none', duration: 1600 });
+      return;
+    }
+    if (content.length > MAX_CONTENT_CHARS) {
+      wx.showToast({
+        title: `记录超过 ${MAX_CONTENT_CHARS} 字，无法分析`,
+        icon: 'none',
+        duration: 2000,
+      });
+      return;
+    }
+    const context = this.recordAdviceContext(record);
+
+    // 同一条记录正在生成：只把窗口重新展开
+    if (
+      this.data.aiAdviceSource === 'record'
+      && this.data.aiAdviceRecordIndex === index
+      && this.data.aiAdviceStatus === 'streaming'
+    ) {
       this.setData({ aiAdvicePanelVisible: true });
+      return;
+    }
+    if (this.shouldThrottleAdviceTap('record:' + index)) return;
+
+    const cached = this.recordAdviceCache && this.recordAdviceCache[index];
+    if (cached && cached.content === content && cached.advice && cached.advice.hasContent) {
+      this.abortAdvice();   // 收起别的在途请求，直接展示缓存结果
+      this.aiAdviceContent = content;
+      this.setData({
+        aiAdvicePanelVisible: true,
+        aiAdviceSource: 'record',
+        aiAdviceRecordIndex: index,
+        aiAdviceContext: context,
+        aiAdviceStatus: 'done',
+        aiAdvice: cached.advice,
+        aiAdviceThinking: '',
+        aiAdviceThinkingTrimmed: false,
+        aiAdviceError: '',
+        aiAdvicePartial: false,
+      });
+      return;
+    }
+    this.submitAdvice(content, { source: 'record', recordIndex: index, context });
+  },
+
+  /** 窗口内「重试 / 重新分析」：按当前来源重新提交，不复用已完成结果 */
+  retryAdvice() {
+    if (this.data.aiAdviceSource === 'record') {
+      const index = this.data.aiAdviceRecordIndex;
+      const record = this.data.stepList[index];
+      const content = ((record && record.notes) || '').trim();
+      if (!content) {
+        wx.showToast({ title: '这条记录没有跟进内容', icon: 'none', duration: 1600 });
+        return;
+      }
+      if (this.recordAdviceCache) delete this.recordAdviceCache[index];  // 丢弃上次结果
+      this.submitAdvice(content, {
+        source: 'record',
+        recordIndex: index,
+        context: this.recordAdviceContext(record),
+      });
       return;
     }
     const content = (this.data.followContent || '').trim();
@@ -273,19 +442,32 @@ Page({
       wx.showToast({ title: '请先填写跟进内容', icon: 'none', duration: 1600 });
       return;
     }
-    // 内容没变且已有结果：直接展开看上次结果，不再调一次模型。
-    // 改了文字会由 onFollowInput 重置回 idle，所以 done 一定对应当前文字
-    if (this.data.aiAdviceStatus === 'done' && this.data.aiAdvice && this.data.aiAdvice.hasContent) {
-      this.setData({ aiAdvicePanelVisible: true });
-      return;
-    }
-    const now = Date.now();
-    if (this.aiAdviceTappedAt && now - this.aiAdviceTappedAt < 600) return;  // 按钮防抖
-    this.aiAdviceTappedAt = now;
+    this.submitAdvice(content, { source: 'draft', recordIndex: -1, context: '' });
+  },
 
+  /** 窗口副标题：让用户知道这条点评对应哪天的记录 */
+  recordAdviceContext(record) {
+    const date = record && record.followUpDate ? String(record.followUpDate).trim() : '';
+    return date ? date + ' 的跟进记录' : '历史跟进记录';
+  },
+
+  /** 同一个入口 600ms 内重复点击直接忽略；草稿与各条记录之间互不影响 */
+  shouldThrottleAdviceTap(key) {
+    const now = Date.now();
+    const throttled = this.aiAdviceTapKey === key
+      && this.aiAdviceTappedAt
+      && now - this.aiAdviceTappedAt < 600;
+    this.aiAdviceTapKey = key;
+    this.aiAdviceTappedAt = now;
+    return throttled;
+  },
+
+  /** 统一提交流程：草稿点评和历史记录点评共用，meta 记录来源用于缓存与窗口标题 */
+  submitAdvice(content, meta) {
     this.abortAdvice();          // 重新分析先中止上一条
+    this.aiAdviceContent = content;
     if (!supportsChunkedRequest()) {
-      this.runAiAdviceSync(content);
+      this.runAdviceSync(content, meta);
       return;
     }
 
@@ -293,6 +475,9 @@ Page({
     const isCurrent = () => seq === this.aiAdviceSeq;
     this.setData({
       aiAdvicePanelVisible: true,
+      aiAdviceSource: meta.source,
+      aiAdviceRecordIndex: meta.recordIndex,
+      aiAdviceContext: meta.context || '',
       aiAdviceStatus: 'streaming',
       aiAdvice: createAdvice(),
       aiAdviceThinking: '',
@@ -324,8 +509,10 @@ Page({
       onResult: data => {
         if (!isCurrent()) return;
         this.adviceTask = null;
+        const advice = adviceFromResult(data);
+        this.cacheAdviceResult(meta, content, advice);
         this.setData({
-          aiAdvice: adviceFromResult(data),
+          aiAdvice: advice,
           aiAdviceStatus: 'done',
           aiAdviceError: '',
           aiAdviceThinking: '',
@@ -339,12 +526,27 @@ Page({
     });
   },
 
+  /** 缓存点评结果：记录按下标存，草稿按文字校验（改字由 onFollowInput 失效） */
+  cacheAdviceResult(meta, content, advice) {
+    if (!meta || !advice || !advice.hasContent) return;   // 空结果不缓存，允许下次重试
+    if (meta.source === 'record') {
+      if (meta.recordIndex < 0) return;
+      if (!this.recordAdviceCache) this.recordAdviceCache = {};
+      this.recordAdviceCache[meta.recordIndex] = { content, advice };
+      return;
+    }
+    this.draftAdviceCache = { content, advice };
+  },
+
   /** 基础库不支持分块接收时退回同步接口，保证功能可用 */
-  runAiAdviceSync(content) {
+  runAdviceSync(content, meta) {
     const seq = this.aiAdviceSeq;
     const isCurrent = () => seq === this.aiAdviceSeq;
     this.setData({
       aiAdvicePanelVisible: true,
+      aiAdviceSource: meta.source,
+      aiAdviceRecordIndex: meta.recordIndex,
+      aiAdviceContext: meta.context || '',
       aiAdviceStatus: 'streaming',
       aiAdvice: createAdvice(),
       aiAdviceThinking: '',
@@ -355,7 +557,9 @@ Page({
     adviseFollowUp(content)
       .then(data => {
         if (!isCurrent()) return;
-        this.setData({ aiAdvice: adviceFromResult(data), aiAdviceStatus: 'done', aiAdviceError: '' });
+        const advice = adviceFromResult(data);
+        this.cacheAdviceResult(meta, content, advice);
+        this.setData({ aiAdvice: advice, aiAdviceStatus: 'done', aiAdviceError: '' });
       })
       .catch(error => {
         if (!isCurrent()) return;
@@ -376,10 +580,40 @@ Page({
 
   /** 把润色后的内容填回跟进输入框（不新增事实，可直接保存） */
   applyPolishedContent() {
+    // 历史记录点评的润色稿不属于当前草稿，不允许覆盖正在写的内容
+    if (this.data.aiAdviceSource !== 'draft') return;
     const polished = this.data.aiAdvice && this.data.aiAdvice.polishedContent;
     if (!polished) return;
     this.setData({ followContent: polished });
     wx.showToast({ title: '已填入跟进内容', icon: 'none', duration: 1600 });
+  },
+
+  /**
+   * 提交成功后留在本页：清空草稿与点评态，并作废记录缓存（列表马上会重建）。
+   * 只清「刚提交的那段文字」：请求在途期间用户可能又输入了新内容，不能覆盖
+   */
+  resetAfterSubmit(submittedContent) {
+    this.abortAdvice();
+    this.recordAdviceCache = {};
+    this.draftAdviceCache = null;
+    this.aiAdviceContent = '';
+    const patch = {
+      pageNum: 1,
+      aiAdvicePanelVisible: false,
+      aiAdviceStatus: 'idle',
+      aiAdvice: null,
+      aiAdviceThinking: '',
+      aiAdviceThinkingTrimmed: false,
+      aiAdviceSource: 'draft',
+      aiAdviceRecordIndex: -1,
+      aiAdviceContext: '',
+      aiAdviceError: '',
+      aiAdvicePartial: false,
+    };
+    if (this.data.followContent === submittedContent) {
+      patch.followContent = '';
+    }
+    this.setData(patch);
   },
 
   copyAdviceText(e) {
@@ -395,8 +629,9 @@ Page({
 
   formSubmit(e) {
     console.log("form发生了submit事件，携带数据为：", e.detail.value);
+    const submittedContent = e.detail.value.follow;
     let param = {
-      followUpLog: e.detail.value.follow,
+      followUpLog: submittedContent,
       intentLeve: this.data.intentionList[this.data.intentionActive],
       customerId: this.data.customerId,
       customerTagId: this.data.listId,
@@ -418,11 +653,9 @@ Page({
           icon: "success",
           duration: 2000,
         });
-        setTimeout(() => {
-          wx.navigateBack({
-            delta: 1,
-          });
-        }, 2000);
+        // 留在本页继续跟进：清空输入与 AI 状态，再重新拉一次跟进历史
+        this.resetAfterSubmit(submittedContent);
+        this.followedLogs(this.data.customerId, true);   // 静默刷新，保住"提交成功"提示
       } else {
         wx.showToast({
           title: `${res.data.msg}`,
@@ -449,6 +682,7 @@ Page({
             followList: res.data.data.slice(0,5),
             recoverList:res.data.data
           });
+          this.scheduleScrollToAdviceInput();   // 标签区渲染后重新定位
         }
       })
       .catch((error) => {});
@@ -460,11 +694,13 @@ Page({
       listId: item.id,
     });
   },
-  followedLogs(id) {
+  followedLogs(id, silent) {
     //分页查询跟进记录列表
-    wx.showLoading({
-      title: "加载中",
-    });
+    if (!silent) {
+      wx.showLoading({
+        title: "加载中",
+      });
+    }
     let _this = this;
     let data = {
       pageSize: _this.data.pageSize,
@@ -488,14 +724,25 @@ Page({
           stepList: dtnow.concat(data),
           types: types,
         });
-        wx.hideLoading();
+        if (!silent) wx.hideLoading();
+        this.scheduleScrollToAdviceInput();   // 列表渲染后重新定位
       } else {
+        if (!silent) wx.hideLoading();
         wx.showToast({
           title: res.data.msg,
           icon: "none",
           duration: 2000, //持续的时间
         });
       }
+    })
+    .catch(() => {
+      // 非 200 等异常不会走 then，loading 必须在这里收掉
+      if (!silent) wx.hideLoading();
+      wx.showToast({
+        title: '跟进记录加载失败，请稍后重试',
+        icon: 'none',
+        duration: 2000,
+      });
     });
   },
   addTag(){
