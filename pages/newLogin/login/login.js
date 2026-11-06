@@ -129,12 +129,9 @@ Page({
   },
   log() {
     if (!this.data.checkedShow) {
-      wx.showToast({
-        title: '请阅读协议并确认勾选',
-        icon: 'none',
-        duration: 2000//持续的时间
+      this.setData({
+        checkedShow: true
       })
-      return
     }
     if (this.data.userName == '') {
       wx.showToast({
