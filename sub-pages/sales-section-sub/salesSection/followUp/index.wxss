@@ -3,26 +3,55 @@
 =============================== */
 .page-container {
   min-height: 100vh;
-  background: #eff6ff;
   box-sizing: border-box;
+  /* 顶部两团冷色光晕 + 纵向浅渐变，给表单页一点「智能体」氛围 */
+  background:
+    radial-gradient(120% 60% at 0% 0%, rgba(99, 102, 241, 0.16) 0%, rgba(99, 102, 241, 0) 55%),
+    radial-gradient(110% 55% at 100% 6%, rgba(34, 211, 238, 0.14) 0%, rgba(34, 211, 238, 0) 60%),
+    linear-gradient(180deg, #f4f6ff 0%, #f7f8fc 45%, #f4f2ff 100%);
   font-family:
     -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
     Arial, sans-serif;
 }
 
+/* 底部留白要覆盖固定提交栏的实际高度：
+   栏体 = 20rpx + 按钮（约 120rpx）+ 20rpx + 安全区，
+   原来写死 180rpx，遇到带 Home 指示条的机型会盖住最后一条记录的按钮 */
 .main-content {
-  padding: 24rpx 24rpx 180rpx;
+  padding: 24rpx 24rpx calc(200rpx + env(safe-area-inset-bottom));
 }
 
 /* ===============================
    Card
 =============================== */
 .card {
-  background: #ffffff;
+  position: relative;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1rpx solid rgba(99, 102, 241, 0.1);
   border-radius: 32rpx;
   padding: 32rpx;
   margin-bottom: 24rpx;
-  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.02);
+  box-shadow:
+    0 20rpx 48rpx -30rpx rgba(30, 41, 99, 0.45),
+    0 2rpx 8rpx rgba(15, 23, 42, 0.02);
+  overflow: hidden;
+}
+
+/* 卡片顶部一条极细的流光边，替代普通描边 */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2rpx;
+  background: linear-gradient(
+    90deg,
+    rgba(99, 102, 241, 0) 0%,
+    rgba(99, 102, 241, 0.5) 28%,
+    rgba(34, 211, 238, 0.45) 68%,
+    rgba(99, 102, 241, 0) 100%
+  );
 }
 
 .card-header {
@@ -32,9 +61,26 @@
 }
 
 .card-title {
-  font-size: 32rpx;
-  font-weight: 600;
-  color: #1f2937;
+  position: relative;
+  padding-left: 24rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #101a3a;
+  letter-spacing: 0.5rpx;
+}
+
+/* 标题左侧的渐变竖条，全页统一的 AI 视觉记号 */
+.card-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8rpx;
+  height: 28rpx;
+  border-radius: 8rpx;
+  background: linear-gradient(180deg, #6366f1 0%, #22d3ee 100%);
+  box-shadow: 0 0 12rpx rgba(99, 102, 241, 0.5);
 }
 
 .required {
@@ -54,23 +100,28 @@
 }
 
 .chip {
+  position: relative;
   font-size: 28rpx;
   font-weight: 500;
   color: #4b5563;
   padding: 16rpx 40rpx;
-  background: #f3f4f6;
+  background: linear-gradient(180deg, #f8f9fe 0%, #eef1f9 100%);
+  border: 1rpx solid rgba(99, 102, 241, 0.1);
   border-radius: 100rpx;
   transition: all 0.2s;
 }
 
 .chip:active {
-  opacity: 0.7;
+  opacity: 0.72;
 }
 
 .chip-active {
   color: #ffffff;
-  background: linear-gradient(135deg, #3b82f6, #6366f1);
-  box-shadow: 0 4rpx 12rpx rgba(59, 130, 246, 0.3);
+  border-color: transparent;
+  background: linear-gradient(135deg, #4f7cff 0%, #7c5cff 58%, #22d3ee 150%);
+  box-shadow:
+    0 10rpx 26rpx -10rpx rgba(79, 124, 255, 0.9),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.35);
 }
 
 /* ===============================
@@ -83,14 +134,14 @@
   gap: 8rpx;
   font-size: 28rpx;
   font-weight: 500;
-  color: #3b82f6;
+  color: #4f7cff;
   margin-top: 24rpx;
 }
 
 .expand-icon {
   width: 28rpx;
   height: 28rpx;
-  background-color: #3b82f6;
+  background-color: currentColor;
 }
 
 /* ===============================
@@ -106,7 +157,8 @@
 
 .addTag_2 {
   flex: 1;
-  background: #f3f4f6;
+  background: linear-gradient(180deg, #f8f9fe 0%, #eff2fa 100%);
+  border: 1rpx solid rgba(99, 102, 241, 0.12);
   border-radius: 16rpx;
 }
 
@@ -121,7 +173,8 @@
   height: 72rpx;
   line-height: 72rpx;
   text-align: center;
-  background: #f3f4f6;
+  background: linear-gradient(180deg, #f8f9fe 0%, #eef1f9 100%);
+  border: 1rpx solid rgba(99, 102, 241, 0.1);
   border-radius: 100rpx;
   font-size: 28rpx;
   font-weight: 500;
@@ -130,13 +183,14 @@
 }
 
 .addTag_1:active {
-  opacity: 0.7;
+  opacity: 0.72;
 }
 
 .addTag_confirm {
   color: #ffffff;
-  background: linear-gradient(135deg, #3b82f6, #6366f1);
-  box-shadow: 0 4rpx 12rpx rgba(59, 130, 246, 0.3);
+  border-color: transparent;
+  background: linear-gradient(135deg, #4f7cff 0%, #7c5cff 100%);
+  box-shadow: 0 10rpx 26rpx -10rpx rgba(79, 124, 255, 0.9);
 }
 
 /* ===============================
@@ -146,16 +200,18 @@
   width: 100%;
   box-sizing: border-box;
   height: 200rpx;
-  background: #f9fafb;
-  border-radius: 20rpx;
-  border: 1rpx solid #e5e7eb;
+  background: linear-gradient(180deg, #f8faff 0%, #f3f5fd 100%);
+  border-radius: 24rpx;
+  border: 1rpx solid rgba(99, 102, 241, 0.14);
+  box-shadow: inset 0 2rpx 12rpx rgba(30, 41, 99, 0.04);
   padding: 24rpx;
   font-size: 28rpx;
+  line-height: 1.6;
   color: #1f2937;
 }
 
 .textarea-placeholder {
-  color: #9ca3af;
+  color: #9aa4bf;
 }
 
 /* ===============================
@@ -189,9 +245,11 @@
   width: 20rpx;
   height: 20rpx;
   border-radius: 50%;
-  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  background: linear-gradient(135deg, #4f7cff, #22d3ee);
   flex-shrink: 0;
-  box-shadow: 0 0 0 6rpx rgba(59, 130, 246, 0.12);
+  box-shadow:
+    0 0 0 6rpx rgba(79, 124, 255, 0.12),
+    0 0 18rpx rgba(79, 124, 255, 0.45);
 }
 
 .line {
@@ -199,7 +257,7 @@
   flex: 1;
   min-height: 40rpx;
   margin-top: 8rpx;
-  background: #dbeafe;
+  background: linear-gradient(180deg, rgba(99, 102, 241, 0.35) 0%, rgba(99, 102, 241, 0.06) 100%);
 }
 
 .item_right {
@@ -213,7 +271,7 @@
 .item_title {
   font-size: 26rpx;
   font-weight: 600;
-  color: #1f2937;
+  color: #101a3a;
   margin-bottom: 12rpx;
 }
 
@@ -223,34 +281,39 @@
 
 .cntext {
   font-size: 26rpx;
-  color: #6b7280;
+  color: #55617f;
   line-height: 1.6;
-  background: #f9fafb;
-  border-radius: 16rpx;
+  background: linear-gradient(180deg, #f8f9fe 0%, #f2f5fc 100%);
+  border: 1rpx solid rgba(99, 102, 241, 0.08);
+  border-radius: 18rpx;
   padding: 20rpx 24rpx;
 }
 
-/* 每条记录的 AI 分析入口：小一号的胶囊，弱于顶部「写跟进」主按钮 */
+/* 每条记录的 AI 分析入口：实心渐变胶囊，比正文更抢眼但不压过顶部主按钮 */
 .record-ai {
   display: inline-flex;
   align-items: center;
-  gap: 6rpx;
-  margin-top: 12rpx;
-  padding: 8rpx 20rpx;
+  gap: 8rpx;
+  margin-top: 14rpx;
+  padding: 10rpx 26rpx;
   border-radius: 100rpx;
-  background: #eff6ff;
-  color: #2563eb;
-  font-size: 24rpx;
-  font-weight: 600;
+  background: linear-gradient(135deg, #4f7cff 0%, #7c5cff 60%, #22d3ee 145%);
+  color: #ffffff;
+  font-size: 25rpx;
+  font-weight: 700;
+  letter-spacing: 0.5rpx;
+  box-shadow:
+    0 8rpx 22rpx -8rpx rgba(99, 102, 241, 0.9),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.35);
 }
 
 .record-ai:active {
-  background: #dbeafe;
+  opacity: 0.82;
 }
 
 .record-ai .record-ai-icon {
-  width: 26rpx;
-  height: 26rpx;
+  width: 28rpx;
+  height: 28rpx;
   background-color: currentColor;
 }
 
@@ -263,20 +326,22 @@
   right: 0;
   bottom: 0;
   padding: 20rpx 24rpx calc(20rpx + env(safe-area-inset-bottom));
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.04);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(16px);
+  border-top: 1rpx solid rgba(99, 102, 241, 0.08);
+  box-shadow: 0 -8rpx 30rpx rgba(30, 41, 99, 0.06);
 }
 
 .btn_class {
-  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  background: linear-gradient(135deg, #4f7cff 0%, #7c5cff 55%, #22d3ee 140%);
   border-radius: 100rpx;
   font-size: 30rpx;
   font-weight: 600;
+  letter-spacing: 4rpx;
   color: #ffffff;
   padding: 22rpx 0;
   width: 100% !important;
-  box-shadow: 0 8rpx 24rpx rgba(99, 102, 241, 0.35);
+  animation: btn-glow 3.2s ease-in-out infinite;
 }
 
 .btn_class::after {
@@ -285,6 +350,16 @@
 
 .btn_class:active {
   opacity: 0.9;
+}
+
+@keyframes btn-glow {
+  0%,
+  100% {
+    box-shadow: 0 12rpx 30rpx -10rpx rgba(99, 102, 241, 0.85);
+  }
+  50% {
+    box-shadow: 0 14rpx 38rpx -8rpx rgba(34, 211, 238, 0.7);
+  }
 }
 
 /* ===============================
@@ -307,18 +382,75 @@
 =============================== */
 
 .ai-entry {
+  position: relative;
+  overflow: hidden;
   margin-left: auto;
   display: flex;
   align-items: center;
-  gap: 8rpx;
-  height: 60rpx;
-  padding: 0 28rpx;
+  gap: 10rpx;
+  height: 68rpx;
+  padding: 0 32rpx;
   border-radius: 100rpx;
-  font-size: 26rpx;
-  font-weight: 600;
+  font-size: 28rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
   color: #ffffff;
-  background: linear-gradient(135deg, #3b82f6, #6366f1);
-  box-shadow: 0 4rpx 12rpx rgba(99, 102, 241, 0.3);
+  background: linear-gradient(135deg, #4f7cff 0%, #7c5cff 50%, #22d3ee 140%);
+  /* 基础投影兼作动画不可用时的兜底 */
+  box-shadow:
+    0 10rpx 30rpx -8rpx rgba(99, 102, 241, 0.92),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.35);
+  animation: ai-entry-breathe 2.8s ease-in-out infinite;
+}
+
+/* 一道高光周期性斜扫过按钮，强化「这是 AI」的暗示 */
+.ai-entry::before {
+  content: '';
+  position: absolute;
+  top: -70%;
+  bottom: -70%;
+  left: -50%;
+  width: 42%;
+  background: linear-gradient(
+    100deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-18deg);
+  animation: ai-entry-shine 3.2s ease-in-out infinite;
+}
+
+@keyframes ai-entry-shine {
+  0% {
+    left: -50%;
+    opacity: 0;
+  }
+  16% {
+    opacity: 1;
+  }
+  55% {
+    left: 120%;
+    opacity: 0;
+  }
+  100% {
+    left: 120%;
+    opacity: 0;
+  }
+}
+
+@keyframes ai-entry-breathe {
+  0%,
+  100% {
+    box-shadow:
+      0 10rpx 30rpx -8rpx rgba(99, 102, 241, 0.92),
+      inset 0 1rpx 0 rgba(255, 255, 255, 0.35);
+  }
+  50% {
+    box-shadow:
+      0 12rpx 40rpx -6rpx rgba(34, 211, 238, 0.88),
+      inset 0 1rpx 0 rgba(255, 255, 255, 0.5);
+  }
 }
 
 .ai-entry:active {
@@ -326,26 +458,66 @@
 }
 
 .ai-entry-disabled {
-  background: #e5e7eb;
+  background: #e8ebf5;
   color: #9ca3af;
   box-shadow: none;
+  animation: none;
+}
+
+.ai-entry-disabled::before {
+  display: none;
 }
 
 .ai-entry-icon {
+  width: 30rpx;
+  height: 30rpx;
   color: currentColor;
+  animation: ai-entry-icon-pop 2.8s ease-in-out infinite;
 }
 
+@keyframes ai-entry-icon-pop {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.14);
+    opacity: 1;
+  }
+}
 
-/* 全屏窗口：铺满导航栏以下的整屏，滑入滑出。
-   页面用的是原生导航栏，所以 top:0 已经是标题栏下方，不用再避让胶囊 */
+/* ===============================
+   跟进 AI 分析（浅色调全屏窗口）
+=============================== */
+
+/* 全屏窗口：本页已改为自定义导航栏，inset:0 覆盖整个屏幕（含状态栏区域），滑入滑出。
+   浅色调：与页面（#f4f6ff 系）同一色系，不再用深色底 */
 .ai-panel {
   position: fixed;
   inset: 0;
-  z-index: 900;
+  z-index: 1100;
   box-sizing: border-box;
-  background: #ffffff;
   display: flex;
   flex-direction: column;
+  /* 浅底 + 极淡网格；缓慢游动的色团由 ::before 叠加 */
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(59, 130, 246, 0.045) 0,
+      rgba(59, 130, 246, 0.045) 1rpx,
+      rgba(59, 130, 246, 0) 1rpx,
+      rgba(59, 130, 246, 0) 64rpx
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(59, 130, 246, 0.045) 0,
+      rgba(59, 130, 246, 0.045) 1rpx,
+      rgba(59, 130, 246, 0) 1rpx,
+      rgba(59, 130, 246, 0) 64rpx
+    ),
+    linear-gradient(170deg, #f8faff 0%, #eef3ff 45%, #e8f1ff 100%);
+  color: #24314a;
   transform: translateY(100%);
   transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
 }
@@ -354,14 +526,93 @@
   transform: translateY(0);
 }
 
-/* 头部：浅色标题栏 + 右侧退出，与「小叮当」AI 助手面板同一套视觉 */
+/* 极光：三团大范围径向光斑缓慢漂移（浅色调，透明度压到 0.1 上下）。
+   z-index:-1 让它在面板底色之上、所有内容之下（panel 自身是层叠上下文） */
+.ai-panel::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -18%;
+  left: -30%;
+  width: 160%;
+  height: 136%;
+  background:
+    radial-gradient(36% 30% at 28% 30%, rgba(99, 102, 241, 0.16) 0%, rgba(99, 102, 241, 0) 70%),
+    radial-gradient(32% 26% at 74% 20%, rgba(34, 211, 238, 0.14) 0%, rgba(34, 211, 238, 0) 70%),
+    radial-gradient(40% 32% at 54% 84%, rgba(139, 92, 246, 0.12) 0%, rgba(139, 92, 246, 0) 72%);
+  animation: ai-aurora 18s ease-in-out infinite alternate;
+}
+
+@keyframes ai-aurora {
+  0% {
+    transform: translate3d(-3%, -2%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(5%, 4%, 0) scale(1.14);
+  }
+}
+
+/* 生成中顶部流光进度条 */
+.ai-panel-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  height: 4rpx;
+  background: linear-gradient(90deg, rgba(59, 130, 246, 0) 0%, #3b82f6 25%, #22d3ee 50%, #6366f1 75%, rgba(99, 102, 241, 0) 100%);
+  background-size: 220% 100%;
+  animation: ai-progress-flow 1.4s linear infinite;
+}
+
+@keyframes ai-progress-flow {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+/* 自上而下的扫描光，只在生成过程中出现 */
+.ai-scan {
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  height: 220rpx;
+  background: linear-gradient(
+    180deg,
+    rgba(59, 130, 246, 0) 0%,
+    rgba(59, 130, 246, 0.04) 45%,
+    rgba(99, 102, 241, 0.09) 50%,
+    rgba(59, 130, 246, 0.04) 55%,
+    rgba(59, 130, 246, 0) 100%
+  );
+  animation: ai-scan-move 3.6s linear infinite;
+}
+
+@keyframes ai-scan-move {
+  0% {
+    top: -220rpx;
+  }
+  100% {
+    top: 100%;
+  }
+}
+
+/* 头部：白色玻璃条 + 状态 + 退出。padding-top / right 由 JS 按胶囊位置下发 */
 .ai-panel-header {
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16rpx;
   padding: 24rpx 32rpx;
-  background: rgba(255, 255, 255, 0.86);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
   border-bottom: 1rpx solid rgba(15, 37, 87, 0.06);
   flex-shrink: 0;
 }
@@ -371,12 +622,13 @@
   align-items: center;
   gap: 12rpx;
   min-width: 0;
+  overflow: hidden;
 }
 
 .ai-panel-title-icon {
   width: 36rpx;
   height: 36rpx;
-  background-color: #7c3aed;
+  background-color: #6366f1;
   flex-shrink: 0;
 }
 
@@ -384,7 +636,47 @@
   font-size: 32rpx;
   font-weight: 700;
   color: #0f2557;
+  letter-spacing: 1rpx;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 头部状态胶囊：分析中 / 已中断 / 已完成 */
+.ai-panel-status {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  flex-shrink: 0;
+  height: 44rpx;
+  padding: 0 18rpx;
+  border-radius: 100rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  color: #7080a0;
+  background: rgba(15, 37, 87, 0.04);
+  border: 1rpx solid rgba(15, 37, 87, 0.08);
+}
+
+.ai-status-dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: #94a3b8;
+  flex-shrink: 0;
+}
+
+.ai-panel-status.is-live {
+  color: #0e7490;
+  background: rgba(34, 211, 238, 0.1);
+  border-color: rgba(34, 211, 238, 0.32);
+}
+
+.ai-panel-status.is-live .ai-status-dot {
+  background: #0891b2;
+  box-shadow: 0 0 10rpx rgba(8, 145, 178, 0.7);
+  animation: ai-advice-pulse 1.2s ease-in-out infinite;
 }
 
 /* 副标题：标明当前分析的是哪一条历史记录 */
@@ -394,9 +686,9 @@
   gap: 10rpx;
   padding: 16rpx 32rpx;
   font-size: 24rpx;
-  color: #6b7280;
-  background: #f8fafc;
-  border-bottom: 1rpx solid rgba(15, 37, 87, 0.06);
+  color: #64748b;
+  background: rgba(255, 255, 255, 0.55);
+  border-bottom: 1rpx solid rgba(15, 37, 87, 0.05);
   flex-shrink: 0;
 }
 
@@ -404,7 +696,8 @@
   width: 10rpx;
   height: 10rpx;
   border-radius: 50%;
-  background: #6366f1;
+  background: #3b82f6;
+  box-shadow: 0 0 10rpx rgba(59, 130, 246, 0.6);
   flex-shrink: 0;
 }
 
@@ -414,7 +707,7 @@
   height: 68rpx;
   padding: 0 32rpx;
   border-radius: 100rpx;
-  background: rgba(15, 37, 87, 0.06);
+  background: rgba(15, 37, 87, 0.05);
   border: 1rpx solid rgba(15, 37, 87, 0.08);
   color: #0f2557;
   font-size: 27rpx;
@@ -422,10 +715,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  box-sizing: border-box;
 }
 
 .ai-exit:active {
-  opacity: 0.7;
+  background: rgba(15, 37, 87, 0.12);
 }
 
 /* 结果主体：固定占满剩余高度，内容再长也只在这里滚 */
@@ -451,18 +745,18 @@
 .ai-state-title {
   font-size: 30rpx;
   font-weight: 600;
-  color: #1f2937;
+  color: #0f2557;
 }
 
 .ai-state-sub {
   font-size: 24rpx;
-  color: #9ca3af;
+  color: #94a3b8;
 }
 
 .ai-state-msg {
   font-size: 26rpx;
   line-height: 1.6;
-  color: #6b7280;
+  color: #64748b;
   text-align: center;
 }
 
@@ -474,6 +768,7 @@
   background: linear-gradient(135deg, #3b82f6, #6366f1);
   border-radius: 100rpx;
   padding: 16rpx 48rpx;
+  box-shadow: 0 8rpx 22rpx -10rpx rgba(59, 130, 246, 0.75);
 }
 
 .ai-state-btn:active {
@@ -481,10 +776,11 @@
 }
 
 .ai-spinner {
-  width: 56rpx;
-  height: 56rpx;
-  border: 6rpx solid #dbeafe;
-  border-top-color: #7c3aed;
+  width: 52rpx;
+  height: 52rpx;
+  border: 5rpx solid #dbeafe;
+  border-top-color: #3b82f6;
+  border-right-color: #6366f1;
   border-radius: 50%;
   animation: ai-advice-spin 0.8s linear infinite;
 }
@@ -501,7 +797,8 @@
   flex-shrink: 0;
   margin: 24rpx 32rpx 0;
   padding: 20rpx 24rpx;
-  background: #f5f3ff;
+  background: linear-gradient(135deg, rgba(124, 92, 255, 0.08) 0%, rgba(34, 211, 238, 0.06) 100%);
+  border: 1rpx solid rgba(124, 92, 255, 0.16);
   border-radius: 20rpx;
 }
 
@@ -512,6 +809,7 @@
   font-size: 24rpx;
   font-weight: 600;
   color: #6d28d9;
+  letter-spacing: 1rpx;
   margin-bottom: 10rpx;
 }
 
@@ -520,19 +818,25 @@
   height: 12rpx;
   border-radius: 50%;
   background: #8b5cf6;
+  box-shadow: 0 0 10rpx rgba(139, 92, 246, 0.6);
   animation: ai-advice-pulse 1.2s ease-in-out infinite;
 }
 
 @keyframes ai-advice-pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.3; }
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
 }
 
 .ai-thinking-text {
   display: block;
   font-size: 24rpx;
   line-height: 1.6;
-  color: #7c3aed;
+  color: #7c6ba8;
   white-space: pre-wrap;
   word-break: break-all;
 }
@@ -542,6 +846,7 @@
   align-items: center;
   gap: 20rpx;
   background: #fef2f2;
+  border: 1rpx solid #fecaca;
   border-radius: 20rpx;
   padding: 20rpx 24rpx;
   margin-bottom: 20rpx;
@@ -568,121 +873,212 @@
   opacity: 0.85;
 }
 
-.ai-advice-summary {
-  background: #eff6ff;
-  border-radius: 20rpx;
-  padding: 24rpx;
+/* 结语卡：左侧旋转的评级轨道环 + 右侧点评正文 */
+.ai-verdict {
+  display: flex;
+  align-items: flex-start;
+  gap: 24rpx;
+  padding: 26rpx 24rpx;
   margin-bottom: 24rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(135deg, rgba(79, 124, 255, 0.1) 0%, rgba(34, 211, 238, 0.06) 100%);
+  border: 1rpx solid rgba(99, 102, 241, 0.16);
+  box-shadow: 0 8rpx 24rpx rgba(30, 58, 138, 0.06);
 }
 
-.ai-advice-summary-head {
+/* 轨道环：conic 渐变绕圈，中心挖空后放评级文字。
+   只旋转 ::before 的圆环，环心的评级文字保持静止 */
+.ai-verdict-orbit {
+  position: relative;
+  flex-shrink: 0;
+  width: 116rpx;
+  height: 116rpx;
+  border-radius: 50%;
+  box-shadow: 0 0 20rpx rgba(79, 124, 255, 0.3);
+}
+
+.ai-verdict-orbit::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #4f7cff, #22d3ee, #7c5cff, #4f7cff);
+  animation: ai-orbit-spin 7s linear infinite;
+}
+
+.ai-verdict-orbit::after {
+  content: '';
+  position: absolute;
+  top: 4rpx;
+  right: 4rpx;
+  bottom: 4rpx;
+  left: 4rpx;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+/* 评级配色：覆盖轨道环的渐变（双类选择器优先级更高） */
+.ai-verdict-orbit.ai-quality-good {
+  box-shadow: 0 0 20rpx rgba(16, 185, 129, 0.35);
+}
+
+.ai-verdict-orbit.ai-quality-good::before {
+  background: conic-gradient(from 0deg, #10b981, #22d3ee, #4f7cff, #10b981);
+}
+
+.ai-verdict-orbit.ai-quality-ok::before {
+  background: conic-gradient(from 0deg, #3b82f6, #7c5cff, #22d3ee, #3b82f6);
+}
+
+.ai-verdict-orbit.ai-quality-warn {
+  box-shadow: 0 0 20rpx rgba(245, 158, 11, 0.35);
+}
+
+.ai-verdict-orbit.ai-quality-warn::before {
+  background: conic-gradient(from 0deg, #f59e0b, #f97316, #facc15, #f59e0b);
+}
+
+@keyframes ai-orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ai-verdict-core {
+  position: absolute;
+  z-index: 1;
+  top: 14rpx;
+  right: 14rpx;
+  bottom: 14rpx;
+  left: 14rpx;
+  border-radius: 50%;
   display: flex;
   align-items: center;
-  gap: 16rpx;
-  margin-bottom: 12rpx;
+  justify-content: center;
+  background: radial-gradient(circle at 32% 26%, rgba(99, 102, 241, 0.14) 0%, #ffffff 72%);
 }
 
-.ai-advice-summary-label {
-  font-size: 26rpx;
-  font-weight: 600;
+.ai-verdict-grade {
+  font-size: 22rpx;
+  font-weight: 700;
   color: #1e3a8a;
+  letter-spacing: 0.5rpx;
 }
 
-.ai-quality {
+.ai-verdict-body {
+  flex: 1;
+  min-width: 0;
+  padding-top: 6rpx;
+}
+
+.ai-verdict-label {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
   font-size: 24rpx;
   font-weight: 600;
-  color: #ffffff;
-  border-radius: 100rpx;
-  padding: 6rpx 22rpx;
+  color: #4f46e5;
+  letter-spacing: 1rpx;
+  margin-bottom: 10rpx;
 }
 
-.ai-quality-good {
-  background: #10b981;
-}
-
-.ai-quality-ok {
+.ai-verdict-label-dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
   background: #3b82f6;
+  box-shadow: 0 0 10rpx rgba(59, 130, 246, 0.55);
 }
 
-.ai-quality-warn {
-  background: #f59e0b;
-}
-
-.ai-advice-summary-text {
+.ai-verdict-text {
   font-size: 28rpx;
-  line-height: 1.6;
-  color: #1f2937;
+  line-height: 1.65;
+  color: #24314a;
 }
 
 .ai-advice-section {
   margin-bottom: 24rpx;
 }
 
+/* 标题：渐变竖条 + 渐变文字 + 右侧渐隐横线，像一块功能区块的分区标题 */
 .ai-advice-section-title {
-  font-size: 28rpx;
-  font-weight: 600;
-  color: #1f2937;
-  margin-bottom: 16rpx;
-  padding-left: 18rpx;
-  border-left: 6rpx solid #6366f1;
-  line-height: 1.2;
-}
-
-.ai-advice-line {
   display: flex;
-  align-items: flex-start;
-  gap: 12rpx;
-  margin-bottom: 12rpx;
-}
-
-.ai-advice-bullet {
-  width: 14rpx;
-  height: 14rpx;
-  border-radius: 50%;
-  margin-top: 14rpx;
-  flex-shrink: 0;
-  background: #6366f1;
-}
-
-.ai-advice-bullet-good {
-  background: #10b981;
-}
-
-.ai-advice-line-text {
-  flex: 1;
-  font-size: 26rpx;
-  line-height: 1.6;
-  color: #374151;
-}
-
-.ai-gap-item {
-  background: #f9fafb;
-  border-radius: 16rpx;
-  padding: 20rpx 24rpx;
-  margin-bottom: 14rpx;
-}
-
-.ai-gap-point {
-  display: block;
+  align-items: center;
+  gap: 14rpx;
   font-size: 26rpx;
   font-weight: 600;
-  color: #374151;
-  line-height: 1.5;
+  letter-spacing: 1rpx;
+  margin-bottom: 16rpx;
 }
 
-.ai-gap-suggestion {
-  display: block;
-  font-size: 24rpx;
-  color: #6b7280;
-  line-height: 1.6;
-  margin-top: 8rpx;
+.ai-advice-section-name {
+  flex-shrink: 0;
+  color: #1e3a8a;
+  background: linear-gradient(90deg, #1e3a8a 0%, #4f46e5 45%, #0891b2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
+/* 区块挂载时轻微上浮淡入，让流式结果一块块「浮现」而不是直接出现 */
+.ai-advice-section,
+.ai-verdict,
+.ai-stream-cursor {
+  animation: ai-rise 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ai-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18rpx, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.ai-advice-section-title::before {
+  content: '';
+  width: 6rpx;
+  height: 24rpx;
+  border-radius: 6rpx;
+  background: linear-gradient(180deg, #4f7cff, #22d3ee);
+  flex-shrink: 0;
+}
+
+.ai-advice-section-title::after {
+  content: '';
+  flex: 1;
+  height: 1rpx;
+  background: linear-gradient(90deg, rgba(99, 102, 241, 0.25), rgba(99, 102, 241, 0));
+}
+
+/* 下一步动作：白卡 + 左侧渐变光条 */
 .ai-suggest-item {
-  background: #f9fafb;
-  border-radius: 16rpx;
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1rpx solid #e5edfb;
+  border-radius: 20rpx;
   padding: 20rpx 24rpx;
   margin-bottom: 14rpx;
+  box-shadow: 0 6rpx 20rpx rgba(30, 58, 138, 0.05);
+}
+
+/* 步骤卡左侧一道渐变光条，标出这是「一条动作」 */
+.ai-suggest-item::before {
+  content: '';
+  position: absolute;
+  top: 20rpx;
+  bottom: 20rpx;
+  left: 0;
+  width: 4rpx;
+  border-radius: 0 4rpx 4rpx 0;
+  background: linear-gradient(180deg, #22d3ee 0%, #4f7cff 100%);
 }
 
 .ai-suggest-head {
@@ -692,14 +1088,17 @@
   margin-bottom: 8rpx;
 }
 
+/* 序号做成 HUD 标签：等宽数字 */
 .ai-suggest-index {
-  width: 36rpx;
+  min-width: 38rpx;
   height: 36rpx;
-  border-radius: 50%;
+  padding: 0 8rpx;
+  border-radius: 10rpx;
   background: linear-gradient(135deg, #3b82f6, #6366f1);
   color: #ffffff;
+  font-family: 'SF Mono', Menlo, Consolas, monospace;
   font-size: 22rpx;
-  font-weight: 600;
+  font-weight: 700;
   text-align: center;
   line-height: 36rpx;
   flex-shrink: 0;
@@ -708,21 +1107,30 @@
 .ai-suggest-title {
   font-size: 26rpx;
   font-weight: 600;
-  color: #1f2937;
+  color: #0f2557;
 }
 
 .ai-suggest-action {
   display: block;
   font-size: 26rpx;
   line-height: 1.6;
-  color: #4b5563;
+  color: #5b6880;
 }
 
 .ai-talk-item {
-  background: #f9fafb;
-  border-radius: 16rpx;
-  padding: 20rpx 24rpx;
-  margin-bottom: 14rpx;
+  position: relative;
+  padding-left: 20rpx;
+  margin-bottom: 22rpx;
+}
+
+.ai-talk-item::before {
+  content: '';
+  position: absolute;
+  top: 8rpx;
+  bottom: 6rpx;
+  left: 0;
+  width: 2rpx;
+  background: linear-gradient(180deg, rgba(59, 130, 246, 0.45) 0%, rgba(59, 130, 246, 0) 100%);
 }
 
 .ai-talk-head {
@@ -734,67 +1142,75 @@
 }
 
 .ai-talk-scenario {
-  font-size: 26rpx;
+  font-size: 22rpx;
   font-weight: 600;
-  color: #1f2937;
+  color: #1e3a8a;
+  letter-spacing: 1rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 100rpx;
+  background: #eff6ff;
+  border: 1rpx solid #dbeafe;
 }
 
 .ai-talk-copy {
   flex-shrink: 0;
   font-size: 24rpx;
   color: #3b82f6;
+  background: #ffffff;
   border: 1rpx solid #bfdbfe;
   border-radius: 100rpx;
   padding: 6rpx 24rpx;
 }
 
 .ai-talk-copy:active {
-  opacity: 0.7;
+  opacity: 0.65;
 }
 
 .ai-talk-objective {
   display: block;
   font-size: 24rpx;
-  color: #6b7280;
+  color: #7b879a;
   margin-bottom: 8rpx;
 }
 
+/* 对话气泡：左上角切直角，其余圆角，像一条刚说完的话 */
 .ai-talk-content {
   display: block;
+  margin-top: 12rpx;
+  padding: 18rpx 22rpx;
+  border-radius: 4rpx 20rpx 20rpx 20rpx;
+  background: #f4f8ff;
+  border: 1rpx solid #e5edfb;
   font-size: 26rpx;
-  line-height: 1.6;
-  color: #374151;
+  line-height: 1.7;
+  color: #24314a;
 }
 
-.ai-polished-text {
-  display: block;
-  font-size: 26rpx;
-  line-height: 1.6;
-  color: #374151;
-  background: #f9fafb;
-  border-radius: 16rpx;
-  padding: 20rpx 24rpx;
-}
-
-.ai-apply-btn {
-  margin-top: 16rpx;
-  text-align: center;
-  font-size: 26rpx;
-  font-weight: 600;
+/* 流式光标：一条呼吸的蓝色竖条 + 文案，结果收完后由 wx:if 移除 */
+.ai-stream-cursor {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  letter-spacing: 1rpx;
   color: #3b82f6;
-  border: 1rpx solid #bfdbfe;
-  border-radius: 100rpx;
-  padding: 16rpx 0;
 }
 
-.ai-apply-btn:active {
-  opacity: 0.7;
+.ai-stream-bar {
+  width: 6rpx;
+  height: 28rpx;
+  border-radius: 4rpx;
+  background: linear-gradient(180deg, #22d3ee, #4f7cff);
+  animation: ai-advice-pulse 1s ease-in-out infinite;
 }
 
 .ai-advice-basis {
   display: block;
   font-size: 22rpx;
-  color: #9ca3af;
+  color: #9aa5b7;
   line-height: 1.6;
   margin-top: 8rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid rgba(15, 37, 87, 0.06);
 }

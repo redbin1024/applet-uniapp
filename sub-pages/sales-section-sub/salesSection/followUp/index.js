@@ -108,6 +108,10 @@ Page({
 
     aiAdviceError: '',        // 非空即错误态
     aiAdvicePartial: false,   // 错误时是否已展示过部分结果（断流未完成）
+
+    // 全屏窗口是自绘的固定层，要盖住状态栏，头部得自己让开状态栏和右上角胶囊
+    aiHeaderTop: 44,          // px，头部内容顶部偏移
+    aiCapsuleReserve: 100,    // px，头部右侧给胶囊让出的宽度
   },
 
   /**
@@ -120,9 +124,25 @@ Page({
     this.draftAdviceCache = null;
     // 从客资卡片「AI 分析」进入时带 scrollToAi=1，首屏渲染后定位到写跟进输入区
     this.scrollToAiEntry = options.scrollToAi === '1';
+
+    // AI 窗口铺满整屏，头部要让开状态栏与右上角胶囊（与首页小叮当同一套算法）
+    let aiHeaderTop = 44;
+    let aiCapsuleReserve = 100;
+    try {
+      const sysInfo = wx.getSystemInfoSync();
+      aiHeaderTop = (sysInfo.statusBarHeight || 24) + 4;
+      const capsule = wx.getMenuButtonBoundingClientRect();
+      if (capsule && capsule.bottom) {
+        aiHeaderTop = capsule.top;
+        aiCapsuleReserve = sysInfo.windowWidth - capsule.left + 16;
+      }
+    } catch (err) {}
+
     this.setData({
       listId: options.customerTagId,
       customerId: options.customerId,
+      aiHeaderTop,
+      aiCapsuleReserve,
     });
     this.data.intentionList.map((item, index) => {
       if (item == options.intentLeve) {
@@ -325,8 +345,8 @@ Page({
         this.setData({ aiAdvicePanelVisible: true });
         return;
       }
-      // 结果必须对应当前文字：applyPolishedContent 直接改 followContent，
-      // 不会走 onFollowInput，所以这里不能只看 status==='done'
+      // 结果必须对应当前文字：改过字就重新分析，
+      // 所以这里不能只看 status==='done'
       if (
         this.data.aiAdviceStatus === 'done'
         && this.data.aiAdvice
@@ -576,16 +596,6 @@ Page({
       // 只收到部分 section 就断流：保留已展示内容并标记为未完成，不自动重试
       aiAdvicePartial: partial,
     });
-  },
-
-  /** 把润色后的内容填回跟进输入框（不新增事实，可直接保存） */
-  applyPolishedContent() {
-    // 历史记录点评的润色稿不属于当前草稿，不允许覆盖正在写的内容
-    if (this.data.aiAdviceSource !== 'draft') return;
-    const polished = this.data.aiAdvice && this.data.aiAdvice.polishedContent;
-    if (!polished) return;
-    this.setData({ followContent: polished });
-    wx.showToast({ title: '已填入跟进内容', icon: 'none', duration: 1600 });
   },
 
   /**

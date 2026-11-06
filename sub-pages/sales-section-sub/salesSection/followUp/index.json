@@ -2,5 +2,6 @@
   "usingComponents": {
     "navigation": "/components/navigation/navigation"
   },
+  "navigationStyle": "custom",
   "navigationBarTitleText": "跟进记录"
 }
