@@ -70,6 +70,13 @@
           </view>
         </view>
 
+        <!-- 「本月」与「历史」同一套日期行，只是不可编辑（本月固定为 1 号到今天） -->
+        <view class="custom-date-row" wx:if="{{ timeTabIndex == 1 }}">
+          <view class="date-picker-box">{{ monthStartDate }}</view>
+          <text class="date-sep">至</text>
+          <view class="date-picker-box">{{ monthEndDate }}</view>
+        </view>
+
         <!-- 自定义起止时间选择器 -->
         <view class="custom-date-row" wx:if="{{ timeTabIndex == 2 }}">
           <picker mode="date" value="{{ startDate }}" bindchange="bindStartDateChange">
@@ -297,7 +304,7 @@
         </view>
 
         <!-- 筛选器 — 按 isSalesRole 区分 -->
-        <!-- 非SALES：姓名搜索 + 导出 + 负责人 + 本月/历史 -->
+        <!-- 非SALES：姓名搜索 + 导出 + 负责人（时间跟随上方线索数据） -->
         <view
           class="list-filters-col"
           wx:if="{{ !isSalesRole }}"
@@ -331,25 +338,10 @@
                 <view class="icon-svg icon-chevron-down"></view>
               </view>
             </picker>
-            <picker
-              bindchange="bindPickerChange5"
-              mode="selector"
-              value="{{ choiceIndex2 }}"
-              range="{{ downList }}"
-              range-key="name"
-            >
-              <view class="filter-picker-btn">
-                <text class="filter-label">筛选:</text>
-                <text class="filter-value">{{
-                  timeCycle == 'month' ? '本月' : '历史'
-                }}</text>
-                <view class="icon-svg icon-chevron-down"></view>
-              </view>
-            </picker>
           </view>
         </view>
 
-        <!-- SALES：姓名搜索 + 提醒状态 + 本月/历史 + 导出 -->
+        <!-- SALES：姓名搜索 + 提醒状态 + 导出（时间跟随上方线索数据） -->
         <view
           class="list-filters-col"
           wx:if="{{ isSalesRole }}"
@@ -381,37 +373,7 @@
                 <view class="icon-svg icon-chevron-down"></view>
               </view>
             </picker>
-            <picker
-              bindchange="bindPickerChange5"
-              mode="selector"
-              value="{{ choiceIndex2 }}"
-              range="{{ downList }}"
-              range-key="name"
-            >
-              <view class="filter-picker-btn">
-                <text class="filter-label">筛选:</text>
-                <text class="filter-value">{{
-                  timeCycle == 'month' ? '本月' : '历史'
-                }}</text>
-                <view class="icon-svg icon-chevron-down"></view>
-              </view>
-            </picker>
           </view>
-        </view>
-
-        <!-- 列表自定义起止时间选择器 -->
-        <view class="custom-date-row" wx:if="{{ timeCycle == 'custom' }}" style="margin: 16rpx 24rpx 24rpx 24rpx;">
-          <picker mode="date" value="{{ listStartDate }}" bindchange="bindListStartDateChange">
-            <view class="date-picker-box">
-              {{ listStartDate || '开始日期' }}
-            </view>
-          </picker>
-          <text class="date-sep">至</text>
-          <picker mode="date" value="{{ listEndDate }}" bindchange="bindListEndDateChange">
-            <view class="date-picker-box">
-              {{ listEndDate || '结束日期' }}
-            </view>
-          </picker>
         </view>
 
         <!-- 客户列表 -->

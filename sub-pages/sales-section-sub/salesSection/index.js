@@ -58,6 +58,29 @@ function getMonthRange() {
 }
 
 /**
+ * 按自然月偏移，日期超出目标月份天数时收敛到月末
+ * （如 5-31 往前 3 个月 = 2-28/29，而不是滚到 3 月）
+ */
+function shiftMonths(date, delta) {
+  const d = new Date(date.getTime());
+  const day = d.getDate();
+  d.setDate(1);
+  d.setMonth(d.getMonth() + delta);
+  const lastDay = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+  d.setDate(Math.min(day, lastDay));
+  return d;
+}
+
+/**
+ * 获取最近三个月范围（今天往前推 3 个月 至 今天）{ start, end }
+ * 「历史」tab 的默认查询区间
+ */
+function getLastThreeMonthsRange() {
+  const now = new Date();
+  return { start: getDateStr(shiftMonths(now, -3)), end: getDateStr(now) };
+}
+
+/**
  * 获取本周范围（周一到今天）{ start, end }
  */
 function getWeekRange() {
@@ -87,20 +110,12 @@ Page({
     keyword: '',
     currentIndex: 0,
     intentLeve: '高意向',
-    downList: [
-      { name: '本月', timeCycle: 'month' },
-      { name: '历史', timeCycle: 'custom' },
-    ],
-    listStartDate: '',
-    listEndDate: '',
-    timeCycle: 'month',
     pageSize: 10,
     pageNum: 1,
     types: '',
     myPageList: [],
     userId: '',
     choiceIndex1: -1,
-    choiceIndex2: -1,
     nickname: '负责人',
     userPage: [],
     tagGroupList: [],   // 原 tagGroup 数据（避免与方法名冲突）
@@ -116,6 +131,8 @@ Page({
       { month: -1, name: '本月' },
       { month: 5, name: '历史' },
     ],
+    monthStartDate: '',   // 「本月」实际覆盖的起止日期，展示用（与「历史」同一套日期行）
+    monthEndDate: '',
     showTag: false,
     startDate: '',
     endDate: '',
@@ -165,6 +182,8 @@ Page({
 
     // 导出面板默认本月时间范围
     const monthRange = getMonthRange();
+    // 「历史」tab 默认最近三个月
+    const historyRange = getLastThreeMonthsRange();
 
     this.setData({
       statusBarHeight: sysInfo.statusBarHeight,
@@ -173,8 +192,10 @@ Page({
       isAdmin,
       'exportForm.createTimeStart': monthRange.start,
       'exportForm.createTimeEnd': monthRange.end,
-      listStartDate: monthRange.start,
-      listEndDate: monthRange.end,
+      monthStartDate: monthRange.start,
+      monthEndDate: monthRange.end,
+      startDate: historyRange.start,
+      endDate: historyRange.end,
     });
 
     // 客资 AI 分析：内存缓存 + 请求代际号（均不进 data）
@@ -236,22 +257,35 @@ Page({
   // ---- UI 交互 ----
   timeTab(e) {
     const { index, month } = e.currentTarget.dataset;
-    this.setData({ timeTabIndex: index, newMonth: month });
-    if (month == 5) {
-      if (!this.data.startDate || !this.data.endDate) {
-        const today = getDateStr(new Date());
-        this.setData({ startDate: today, endDate: today });
-      }
+    // 「本月」的起止日期按当前时间现算，跨天回到页面也不会显示成旧日期
+    const monthRange = getMonthRange();
+    this.setData({
+      timeTabIndex: index,
+      newMonth: month,
+      pageNum: 1,
+      monthStartDate: monthRange.start,
+      monthEndDate: monthRange.end,
+    });
+    if (month == 5 && (!this.data.startDate || !this.data.endDate)) {
+      const historyRange = getLastThreeMonthsRange();
+      this.setData({ startDate: historyRange.start, endDate: historyRange.end });
     }
+    // 顶部时间标签是列表与统计的唯一时间口径，三者一起刷新
     this.getnewLeadStats();
+    this.getmyStats();
+    this.getList();
   },
   bindStartDateChange(e) {
-    this.setData({ startDate: e.detail.value });
+    this.setData({ startDate: e.detail.value, pageNum: 1 });
     this.getnewLeadStats();
+    this.getmyStats();
+    this.getList();
   },
   bindEndDateChange(e) {
-    this.setData({ endDate: e.detail.value });
+    this.setData({ endDate: e.detail.value, pageNum: 1 });
     this.getnewLeadStats();
+    this.getmyStats();
+    this.getList();
   },
 
   unfold() {
@@ -372,20 +406,42 @@ Page({
     });
   },
 
+  /**
+   * 列表 / 统计共用的时间条件，口径来自顶部「线索数据」的时间标签。
+   * 列表不再单独维护时间筛选，避免上下两块对不上。
+   *   本月 → timeCycle=month；历史 → 不传（后端返回全部）；
+   *   今日 / 自定义区间 → createTimeStart、createTimeEnd
+   */
+  buildTimeParams() {
+    const { timeTabIndex, newMonth, startDate, endDate } = this.data;
+
+    // 自定义起止日期（顶部「历史」标签下的日期选择器）
+    if (timeTabIndex == 2) {
+      const params = {};
+      if (startDate) params.createTimeStart = startDate + ' 00:00:00';
+      if (endDate)   params.createTimeEnd   = endDate + ' 23:59:59';
+      return params;
+    }
+
+    if (newMonth == -3) {          // 今日
+      const today = getDateStr(new Date());
+      return {
+        createTimeStart: today + ' 00:00:00',
+        createTimeEnd:   today + ' 23:59:59',
+      };
+    }
+    if (newMonth == -1) {          // 本月
+      return { timeCycle: 'month' };
+    }
+    return {};                     // 历史：不传时间条件
+  },
+
   getList() {
     this.setData({ toLoad: true });
 
-    const { pageSize, pageNum, timeCycle, userId, intentLeve, isSalesRole, keyword, remindIndex } = this.data;
-    const data = { pageSize, pageNum };
+    const { pageSize, pageNum, userId, intentLeve, isSalesRole, keyword, remindIndex } = this.data;
+    const data = { pageSize, pageNum, ...this.buildTimeParams() };
 
-    if (timeCycle) {
-      if (timeCycle === 'custom') {
-        if (this.data.listStartDate) data.createTimeStart = this.data.listStartDate + ' 00:00:00';
-        if (this.data.listEndDate)   data.createTimeEnd   = this.data.listEndDate + ' 23:59:59';
-      } else {
-        data.timeCycle = timeCycle;
-      }
-    }
     if (userId)                    data.followerId = userId;
     if (intentLeve !== '全部')     data.intentLeve = intentLeve;
     if (keyword)                   data.name = keyword;
@@ -418,32 +474,9 @@ Page({
     });
   },
 
-  bindPickerChange5(e) {
-    const value = e.detail.value;
-    const { timeCycle } = this.data.downList[value];
-    this.setData({ timeCycle, choiceIndex2: value, pageNum: 1 });
-    this.getList();
-    this.getmyStats();
-  },
-
-  bindListStartDateChange(e) {
-    this.setData({ listStartDate: e.detail.value, pageNum: 1 });
-    this.getList();
-  },
-
-  bindListEndDateChange(e) {
-    this.setData({ listEndDate: e.detail.value, pageNum: 1 });
-    this.getList();
-  },
-
   /** 我的客户统计 */
   getmyStats() {
-    const data = {};
-    if (this.data.timeCycle && this.data.timeCycle !== 'custom') {
-      data.timeCycle = this.data.timeCycle;
-    }
-
-    axios.get(api.myStats, data).then(res => {
+    axios.get(api.myStats, this.buildTimeParams()).then(res => {
       if (res.data.code == 200) {
         this.setData({ myStats: res.data.data });
       } else {
