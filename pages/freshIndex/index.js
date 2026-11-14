@@ -1,6 +1,7 @@
 // pages/freshIndex/index.js
 const request = require('../../utils/request.js').default;
 const api = require('../../config/api.js');
+const { getShareConfig, getTimelineConfig } = require('../../config/share.js');
 const app = getApp();
 
 /** 有权限访问主页面的角色列表 */
@@ -71,16 +72,10 @@ Page({
     this._fetchNurseData();
     this._fetchWxTemplate();
 
-    // 覆盖全局 overShare 的分享逻辑，确保包含最新的 companyName 状态
-    const shareCallback = () => {
-      const title = this.data.isRoomSystem ? '排房系统' : (this.data.companyName || '宝妈小叮当');
-      return {
-        title: title,
-        path: '/pages/freshIndex/index'
-      };
-    };
-    this.onShareAppMessage = shareCallback;
-    this.onShareTimeline = shareCallback;
+    // 在全局转发配置基础上覆盖标题，确保包含最新的 companyName 状态
+    const shareTitle = this.data.isRoomSystem ? '排房系统' : (this.data.companyName || '宝妈小叮当');
+    this.onShareAppMessage = () => getShareConfig({ title: shareTitle });
+    this.onShareTimeline = () => getTimelineConfig({ title: shareTitle });
   },
 
   // ─────────────────────────────────────────────

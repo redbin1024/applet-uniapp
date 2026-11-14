@@ -3,6 +3,10 @@ const api = require('./config/api.js');
 const axios = require('./utils/request.js').default;
 const config = require('./utils/appConfig');
 const AUTH = require('./utils/auth.js');
+const share = require('./config/share.js');
+
+// 全局转发必须在页面注册之前接管，放在 App() 之前执行
+share.setupGlobalShare();
 
 App({
 	globalData: {
@@ -68,7 +72,6 @@ App({
 				}
 			})
 		})
-		this.overShare()
 		// 获取系统信息
 		wx.getSystemInfo({
 			success: res => {
@@ -100,23 +103,6 @@ App({
 					duration: 2000//持续的时间
 				})
 			}
-		})
-	},
-	overShare: function () {
-		//监听路由切换
-		wx.onAppRoute(function (res) {
-			//get加载的页面
-			let pages = getCurrentPages(),
-				//获取当前页面的对象
-				view = pages[pages.length - 1],
-				data;
-			view.onShareAppMessage = function () {
-				return {
-					title: '宝妈小叮当管理版',
-					path: `pages/freshIndex/index`
-				};
-			}
-			return;
 		})
 	},
 	//小程序码参数解析
