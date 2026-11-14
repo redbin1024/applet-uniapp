@@ -134,30 +134,46 @@
 				跟进记录
 			</view>
 		</view>
-		<view class="followUpLogs">
-			<view wx:for="{{customerDetail.followUpLogs}}" wx:key="index">
-				<view class="list3">
-					<view class="list3_1">
-						{{item.followUpDate}}
+		<!-- 跟进记录：与写跟进页同一套时间线 -->
+		<view class="timeline">
+			<view class="step" wx:for="{{customerDetail.followUpLogs}}" wx:key="index">
+				<view class="item_left">
+					<view class="iconbox">
+						<view class="circle"></view>
 					</view>
-					<view class="list3_2">
-						{{item.customerTagName}}
+					<view
+						class="line"
+						hidden="{{ index == customerDetail.followUpLogs.length - 1 }}"
+					></view>
+				</view>
+				<view class="item_right">
+					<view class="item_title">
+						<text>{{item.followUpDate}}</text>
+						<view class="record-tag" wx:if="{{item.customerTagName}}">
+							{{item.customerTagName}}
+						</view>
+					</view>
+					<view class="item_content">
+						<view class="cntext" wx:if="{{item.notes}}">
+							{{item.notes}}
+						</view>
+						<!-- 每条记录独立 AI 分析：只把这条的 notes 交给模型 -->
+						<view
+							class="record-ai"
+							wx:if="{{item.notes}}"
+							catchtap="runRecordAdvice"
+							data-index="{{index}}"
+						>
+							<view class="icon-svg icon-sparkles record-ai-icon"></view>
+							<text>{{
+								aiAdviceStatus === 'streaming' && aiAdviceRecordIndex === index
+									? '分析中…'
+									: 'AI 分析'
+							}}</text>
+						</view>
 					</view>
 				</view>
-				<view class="list4">
-					{{item.notes}}
-				</view>
 			</view>
-		</view>
-		<view class="unfold" bindtap="onClickEx" wx:if="{{followList.length > 1}}">
-			<view class="unfold1">
-				{{isExpant ? '展开' : '收回'}}
-			</view>
-			<image
-				src="http://cdn.xiaodingdang1.com/2024/09/04/57905075dca143319f6b2e6dbf3f7b70.png"
-				mode=""
-				style="width: 22rpx; height: 14rpx"
-			/>
 		</view>
 	</view>
 
@@ -175,4 +191,27 @@
 			修改
 		</view>
 	</view>
+
+	<!-- ======== 跟进记录 AI 分析：共用全屏面板（components/ai-advice-panel） ======== -->
+	<ai-advice-panel
+		show="{{ aiAdvicePanelVisible }}"
+		status="{{ aiAdviceStatus }}"
+		advice="{{ aiAdvice }}"
+		title="记录 AI 分析"
+		context="{{ aiAdviceContext }}"
+		thinking="{{ aiAdviceThinking }}"
+		thinking-trimmed="{{ aiAdviceThinkingTrimmed }}"
+		error="{{ aiAdviceError }}"
+		partial="{{ aiAdvicePartial }}"
+		bind:close="closeAiPanel"
+		bind:retry="retryAdvice"
+	></ai-advice-panel>
+
+	<page-container
+		show="{{ aiAdvicePanelVisible }}"
+		overlay="{{ false }}"
+		position="bottom"
+		close-on-slide-down="{{ false }}"
+		bind:beforeleave="onAiAdviceBackClose"
+	/>
 </view>

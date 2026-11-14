@@ -170,9 +170,6 @@ Page({
     capsuleTop: "",
     capsuleHeight: "",
     navbarHeight: "",
-    isExpant: true,
-    followList: [],
-    recoverList: [], //截取
 
     // ---- 客资 AI 分析抽屉 ----
     aiPanelVisible: false,
@@ -209,20 +206,6 @@ Page({
       customerId: options.id,
     });
 
-  },
-  onClickEx() {
-    this.setData({
-      isExpant: !this.data.isExpant,
-    });
-    if (this.data.isExpant) {
-      this.setData({
-        "deatil.followUpLogs": this.data.recoverList,
-      });
-    } else {
-      this.setData({
-        "deatil.followUpLogs": this.data.followList,
-      });
-    }
   },
   /**
    * 生命周期函数--监听页面初次渲染完成
@@ -289,11 +272,9 @@ Page({
   getDetail(data) {
     axios.get(api.customerDetail, data).then((res) => {
       if (res.data.code == 200) {
+        // 跟进记录不做折叠，直接展示全部
         this.setData({
           deatil: res.data.data,
-          followList: res.data.data.followUpLogs,
-          "deatil.followUpLogs": res.data.data.followUpLogs.slice(0, 1),
-          recoverList: res.data.data.followUpLogs.slice(0, 1),
         });
       }
     });
@@ -535,6 +516,17 @@ Page({
   closeRecordAdvice() {
     // 不中止在途生成：关掉再点开还能接着看
     this.setData({ raPanelVisible: false });
+  },
+
+  /**
+   * 原生 page-container 拦到返回（右滑 / 安卓物理键 / 左上角返回）时触发。
+   * 此时容器 show 已被置为 false，这里同步收起窗口状态，
+   * 否则数据仍是 true，下次点「AI 分析」值没变、窗口就弹不出来。
+   */
+  onRecordAdviceBackClose() {
+    if (this.data.raPanelVisible) {
+      this.setData({ raPanelVisible: false });
+    }
   },
 
   /** 按当前记录重新分析，丢弃旧结果 */

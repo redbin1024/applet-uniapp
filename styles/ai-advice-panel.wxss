@@ -1,0 +1,735 @@
+/* ===============================
+   跟进 AI 分析（浅色调全屏窗口）
+=============================== */
+
+/* 全屏窗口：四边归零铺满页面，滑入滑出。
+   不用 inset 简写：部分安卓 WebView 不支持，面板会退回文档流并盖住页面底部。
+   自定义导航栏的页面（如写跟进页）能盖到状态栏区域，原生导航栏的页面则从导航栏下方开始。
+   浅色调：与页面（#f4f6ff 系）同一色系，不再用深色底 */
+.aa-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1100;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  /* 收起时完全不吃手指事件：安卓上 transform 下的固定层仍可能拦截点击 */
+  pointer-events: none;
+  /* 浅底 + 极淡网格；缓慢游动的色团由 ::before 叠加 */
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(59, 130, 246, 0.045) 0,
+      rgba(59, 130, 246, 0.045) 1rpx,
+      rgba(59, 130, 246, 0) 1rpx,
+      rgba(59, 130, 246, 0) 64rpx
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(59, 130, 246, 0.045) 0,
+      rgba(59, 130, 246, 0.045) 1rpx,
+      rgba(59, 130, 246, 0) 1rpx,
+      rgba(59, 130, 246, 0) 64rpx
+    ),
+    linear-gradient(170deg, #f8faff 0%, #eef3ff 45%, #e8f1ff 100%);
+  color: #24314a;
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.aa-panel.slide-up {
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* 极光：三团大范围径向光斑缓慢漂移（浅色调，透明度压到 0.1 上下）。
+   z-index:-1 让它在面板底色之上、所有内容之下（panel 自身是层叠上下文） */
+.aa-panel::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -18%;
+  left: -30%;
+  width: 160%;
+  height: 136%;
+  background:
+    radial-gradient(36% 30% at 28% 30%, rgba(99, 102, 241, 0.16) 0%, rgba(99, 102, 241, 0) 70%),
+    radial-gradient(32% 26% at 74% 20%, rgba(34, 211, 238, 0.14) 0%, rgba(34, 211, 238, 0) 70%),
+    radial-gradient(40% 32% at 54% 84%, rgba(139, 92, 246, 0.12) 0%, rgba(139, 92, 246, 0) 72%);
+  animation: ai-aurora 18s ease-in-out infinite alternate;
+}
+
+@keyframes ai-aurora {
+  0% {
+    transform: translate3d(-3%, -2%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(5%, 4%, 0) scale(1.14);
+  }
+}
+
+/* 生成中顶部流光进度条 */
+.aa-panel-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  height: 4rpx;
+  background: linear-gradient(90deg, rgba(59, 130, 246, 0) 0%, #3b82f6 25%, #22d3ee 50%, #6366f1 75%, rgba(99, 102, 241, 0) 100%);
+  background-size: 220% 100%;
+  animation: ai-progress-flow 1.4s linear infinite;
+}
+
+@keyframes ai-progress-flow {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+/* 自上而下的扫描光，只在生成过程中出现 */
+.aa-scan {
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  height: 220rpx;
+  background: linear-gradient(
+    180deg,
+    rgba(59, 130, 246, 0) 0%,
+    rgba(59, 130, 246, 0.04) 45%,
+    rgba(99, 102, 241, 0.09) 50%,
+    rgba(59, 130, 246, 0.04) 55%,
+    rgba(59, 130, 246, 0) 100%
+  );
+  animation: ai-scan-move 3.6s linear infinite;
+}
+
+@keyframes ai-scan-move {
+  0% {
+    top: -220rpx;
+  }
+  100% {
+    top: 100%;
+  }
+}
+
+/* 头部：白色玻璃条 + 状态 + 退出。padding-top / right 由 JS 按胶囊位置下发 */
+.aa-panel-header {
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  padding: 24rpx 32rpx;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1rpx solid rgba(15, 37, 87, 0.06);
+  flex-shrink: 0;
+}
+
+.aa-panel-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.aa-panel-title-icon {
+  width: 36rpx;
+  height: 36rpx;
+  background-color: #6366f1;
+  flex-shrink: 0;
+}
+
+.aa-panel-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #0f2557;
+  letter-spacing: 1rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 头部状态胶囊：分析中 / 已中断 / 已完成 */
+.aa-panel-status {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  flex-shrink: 0;
+  height: 44rpx;
+  padding: 0 18rpx;
+  border-radius: 100rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  color: #7080a0;
+  background: rgba(15, 37, 87, 0.04);
+  border: 1rpx solid rgba(15, 37, 87, 0.08);
+}
+
+.aa-status-dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: #94a3b8;
+  flex-shrink: 0;
+}
+
+.aa-panel-status.is-live {
+  color: #0e7490;
+  background: rgba(34, 211, 238, 0.1);
+  border-color: rgba(34, 211, 238, 0.32);
+}
+
+.aa-panel-status.is-live .aa-status-dot {
+  background: #0891b2;
+  box-shadow: 0 0 10rpx rgba(8, 145, 178, 0.7);
+  animation: ai-advice-pulse 1.2s ease-in-out infinite;
+}
+
+/* 副标题：标明当前分析的是哪一条历史记录 */
+.aa-panel-context {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  padding: 16rpx 32rpx;
+  font-size: 24rpx;
+  color: #64748b;
+  background: rgba(255, 255, 255, 0.55);
+  border-bottom: 1rpx solid rgba(15, 37, 87, 0.05);
+  flex-shrink: 0;
+}
+
+.aa-panel-context-dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: #3b82f6;
+  box-shadow: 0 0 10rpx rgba(59, 130, 246, 0.6);
+  flex-shrink: 0;
+}
+
+.aa-exit {
+  flex-shrink: 0;
+  min-width: 128rpx;
+  height: 68rpx;
+  padding: 0 32rpx;
+  border-radius: 100rpx;
+  background: rgba(15, 37, 87, 0.05);
+  border: 1rpx solid rgba(15, 37, 87, 0.08);
+  color: #0f2557;
+  font-size: 27rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.aa-exit:active {
+  background: rgba(15, 37, 87, 0.12);
+}
+
+/* 结果主体：固定占满剩余高度，内容再长也只在这里滚 */
+.aa-panel-body {
+  flex: 1;
+  min-height: 0;
+  padding: 24rpx 32rpx calc(40rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+
+/* 还没有任何结果内容时：加载 / 失败 / 生成为空都占满主体居中 */
+.aa-panel-state {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20rpx;
+  padding: 60rpx 60rpx 160rpx;
+}
+
+.aa-state-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #0f2557;
+}
+
+.aa-state-sub {
+  font-size: 24rpx;
+  color: #94a3b8;
+}
+
+.aa-state-msg {
+  font-size: 26rpx;
+  line-height: 1.6;
+  color: #64748b;
+  text-align: center;
+}
+
+.aa-state-btn {
+  margin-top: 8rpx;
+  font-size: 27rpx;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  border-radius: 100rpx;
+  padding: 16rpx 48rpx;
+  box-shadow: 0 8rpx 22rpx -10rpx rgba(59, 130, 246, 0.75);
+}
+
+.aa-state-btn:active {
+  opacity: 0.85;
+}
+
+.aa-spinner {
+  width: 52rpx;
+  height: 52rpx;
+  border: 5rpx solid #dbeafe;
+  border-top-color: #3b82f6;
+  border-right-color: #6366f1;
+  border-radius: 50%;
+  animation: ai-advice-spin 0.8s linear infinite;
+}
+
+@keyframes ai-advice-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 钉在头部下方，不随结果滚动。高度由 JS 的尾部截断（200 字）兜住，这里不再限高，
+   否则会把最新的思考内容裁掉 */
+.aa-thinking {
+  flex-shrink: 0;
+  margin: 24rpx 32rpx 0;
+  padding: 20rpx 24rpx;
+  background: linear-gradient(135deg, rgba(124, 92, 255, 0.08) 0%, rgba(34, 211, 238, 0.06) 100%);
+  border: 1rpx solid rgba(124, 92, 255, 0.16);
+  border-radius: 20rpx;
+}
+
+.aa-thinking-head {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #6d28d9;
+  letter-spacing: 1rpx;
+  margin-bottom: 10rpx;
+}
+
+.aa-thinking-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #8b5cf6;
+  box-shadow: 0 0 10rpx rgba(139, 92, 246, 0.6);
+  animation: ai-advice-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes ai-advice-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.aa-thinking-text {
+  display: block;
+  font-size: 24rpx;
+  line-height: 1.6;
+  color: #7c6ba8;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.aa-advice-error {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  background: #fef2f2;
+  border: 1rpx solid #fecaca;
+  border-radius: 20rpx;
+  padding: 20rpx 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.aa-advice-error-text {
+  flex: 1;
+  font-size: 26rpx;
+  color: #b91c1c;
+  line-height: 1.5;
+}
+
+.aa-advice-retry {
+  flex-shrink: 0;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  border-radius: 100rpx;
+  padding: 12rpx 32rpx;
+}
+
+.aa-advice-retry:active {
+  opacity: 0.85;
+}
+
+/* 结语卡：左侧旋转的评级轨道环 + 右侧点评正文 */
+.aa-verdict {
+  display: flex;
+  align-items: flex-start;
+  gap: 24rpx;
+  padding: 26rpx 24rpx;
+  margin-bottom: 24rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(135deg, rgba(79, 124, 255, 0.1) 0%, rgba(34, 211, 238, 0.06) 100%);
+  border: 1rpx solid rgba(99, 102, 241, 0.16);
+  box-shadow: 0 8rpx 24rpx rgba(30, 58, 138, 0.06);
+}
+
+/* 轨道环：conic 渐变绕圈，中心挖空后放评级文字。
+   只旋转 ::before 的圆环，环心的评级文字保持静止 */
+.aa-verdict-orbit {
+  position: relative;
+  flex-shrink: 0;
+  width: 116rpx;
+  height: 116rpx;
+  border-radius: 50%;
+  box-shadow: 0 0 20rpx rgba(79, 124, 255, 0.3);
+}
+
+.aa-verdict-orbit::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #4f7cff, #22d3ee, #7c5cff, #4f7cff);
+  animation: ai-orbit-spin 7s linear infinite;
+}
+
+.aa-verdict-orbit::after {
+  content: '';
+  position: absolute;
+  top: 4rpx;
+  right: 4rpx;
+  bottom: 4rpx;
+  left: 4rpx;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+/* 评级配色：覆盖轨道环的渐变（双类选择器优先级更高） */
+.aa-verdict-orbit.ai-quality-good {
+  box-shadow: 0 0 20rpx rgba(16, 185, 129, 0.35);
+}
+
+.aa-verdict-orbit.ai-quality-good::before {
+  background: conic-gradient(from 0deg, #10b981, #22d3ee, #4f7cff, #10b981);
+}
+
+.aa-verdict-orbit.ai-quality-ok::before {
+  background: conic-gradient(from 0deg, #3b82f6, #7c5cff, #22d3ee, #3b82f6);
+}
+
+.aa-verdict-orbit.ai-quality-warn {
+  box-shadow: 0 0 20rpx rgba(245, 158, 11, 0.35);
+}
+
+.aa-verdict-orbit.ai-quality-warn::before {
+  background: conic-gradient(from 0deg, #f59e0b, #f97316, #facc15, #f59e0b);
+}
+
+@keyframes ai-orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.aa-verdict-core {
+  position: absolute;
+  z-index: 1;
+  top: 14rpx;
+  right: 14rpx;
+  bottom: 14rpx;
+  left: 14rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 32% 26%, rgba(99, 102, 241, 0.14) 0%, #ffffff 72%);
+}
+
+.aa-verdict-grade {
+  font-size: 22rpx;
+  font-weight: 700;
+  color: #1e3a8a;
+  letter-spacing: 0.5rpx;
+}
+
+.aa-verdict-body {
+  flex: 1;
+  min-width: 0;
+  padding-top: 6rpx;
+}
+
+.aa-verdict-label {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #4f46e5;
+  letter-spacing: 1rpx;
+  margin-bottom: 10rpx;
+}
+
+.aa-verdict-label-dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: #3b82f6;
+  box-shadow: 0 0 10rpx rgba(59, 130, 246, 0.55);
+}
+
+.aa-verdict-text {
+  font-size: 28rpx;
+  line-height: 1.65;
+  color: #24314a;
+}
+
+.aa-advice-section {
+  margin-bottom: 24rpx;
+}
+
+/* 标题：渐变竖条 + 渐变文字 + 右侧渐隐横线，像一块功能区块的分区标题 */
+.aa-advice-section-title {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  margin-bottom: 16rpx;
+}
+
+.aa-advice-section-name {
+  flex-shrink: 0;
+  color: #1e3a8a;
+  background: linear-gradient(90deg, #1e3a8a 0%, #4f46e5 45%, #0891b2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* 区块挂载时轻微上浮淡入，让流式结果一块块「浮现」而不是直接出现 */
+.aa-advice-section,
+.aa-verdict,
+.aa-stream-cursor {
+  animation: ai-rise 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ai-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18rpx, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.aa-advice-section-title::before {
+  content: '';
+  width: 6rpx;
+  height: 24rpx;
+  border-radius: 6rpx;
+  background: linear-gradient(180deg, #4f7cff, #22d3ee);
+  flex-shrink: 0;
+}
+
+.aa-advice-section-title::after {
+  content: '';
+  flex: 1;
+  height: 1rpx;
+  background: linear-gradient(90deg, rgba(99, 102, 241, 0.25), rgba(99, 102, 241, 0));
+}
+
+/* 下一步动作：白卡 + 左侧渐变光条 */
+.aa-suggest-item {
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1rpx solid #e5edfb;
+  border-radius: 20rpx;
+  padding: 20rpx 24rpx;
+  margin-bottom: 14rpx;
+  box-shadow: 0 6rpx 20rpx rgba(30, 58, 138, 0.05);
+}
+
+/* 步骤卡左侧一道渐变光条，标出这是「一条动作」 */
+.aa-suggest-item::before {
+  content: '';
+  position: absolute;
+  top: 20rpx;
+  bottom: 20rpx;
+  left: 0;
+  width: 4rpx;
+  border-radius: 0 4rpx 4rpx 0;
+  background: linear-gradient(180deg, #22d3ee 0%, #4f7cff 100%);
+}
+
+.aa-suggest-head {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 8rpx;
+}
+
+/* 序号做成 HUD 标签：等宽数字 */
+.aa-suggest-index {
+  min-width: 38rpx;
+  height: 36rpx;
+  padding: 0 8rpx;
+  border-radius: 10rpx;
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  color: #ffffff;
+  font-family: 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 22rpx;
+  font-weight: 700;
+  text-align: center;
+  line-height: 36rpx;
+  flex-shrink: 0;
+}
+
+.aa-suggest-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #0f2557;
+}
+
+.aa-suggest-action {
+  display: block;
+  font-size: 26rpx;
+  line-height: 1.6;
+  color: #5b6880;
+}
+
+.aa-talk-item {
+  position: relative;
+  padding-left: 20rpx;
+  margin-bottom: 22rpx;
+}
+
+.aa-talk-item::before {
+  content: '';
+  position: absolute;
+  top: 8rpx;
+  bottom: 6rpx;
+  left: 0;
+  width: 2rpx;
+  background: linear-gradient(180deg, rgba(59, 130, 246, 0.45) 0%, rgba(59, 130, 246, 0) 100%);
+}
+
+.aa-talk-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  margin-bottom: 8rpx;
+}
+
+.aa-talk-scenario {
+  font-size: 22rpx;
+  font-weight: 600;
+  color: #1e3a8a;
+  letter-spacing: 1rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 100rpx;
+  background: #eff6ff;
+  border: 1rpx solid #dbeafe;
+}
+
+.aa-talk-copy {
+  flex-shrink: 0;
+  font-size: 24rpx;
+  color: #3b82f6;
+  background: #ffffff;
+  border: 1rpx solid #bfdbfe;
+  border-radius: 100rpx;
+  padding: 6rpx 24rpx;
+}
+
+.aa-talk-copy:active {
+  opacity: 0.65;
+}
+
+.aa-talk-objective {
+  display: block;
+  font-size: 24rpx;
+  color: #7b879a;
+  margin-bottom: 8rpx;
+}
+
+/* 对话气泡：左上角切直角，其余圆角，像一条刚说完的话 */
+.aa-talk-content {
+  display: block;
+  margin-top: 12rpx;
+  padding: 18rpx 22rpx;
+  border-radius: 4rpx 20rpx 20rpx 20rpx;
+  background: #f4f8ff;
+  border: 1rpx solid #e5edfb;
+  font-size: 26rpx;
+  line-height: 1.7;
+  color: #24314a;
+}
+
+/* 流式光标：一条呼吸的蓝色竖条 + 文案，结果收完后由 wx:if 移除 */
+.aa-stream-cursor {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  letter-spacing: 1rpx;
+  color: #3b82f6;
+}
+
+.aa-stream-bar {
+  width: 6rpx;
+  height: 28rpx;
+  border-radius: 4rpx;
+  background: linear-gradient(180deg, #22d3ee, #4f7cff);
+  animation: ai-advice-pulse 1s ease-in-out infinite;
+}
+
+.aa-advice-basis {
+  display: block;
+  font-size: 22rpx;
+  color: #9aa5b7;
+  line-height: 1.6;
+  margin-top: 8rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid rgba(15, 37, 87, 0.06);
+}

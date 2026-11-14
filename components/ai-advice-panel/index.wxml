@@ -1,0 +1,137 @@
+<!-- 跟进 AI 分析：全屏浅色窗口，滑入滑出 -->
+<!-- 刻意不用 wx:if：靠 class 切换才有滑入过渡 -->
+<view class="aa-panel {{ show ? 'slide-up' : '' }}" catchtouchmove="noop">
+  <!-- 生成中顶部的流光进度条 -->
+  <view class="aa-panel-progress" wx:if="{{ status === 'streaming' }}"></view>
+  <!-- 生成中自上而下扫过的一道扫描光 -->
+  <view class="aa-scan" wx:if="{{ status === 'streaming' }}"></view>
+
+  <!-- 头部：标题 + 状态 + 退出；沉浸模式下让开状态栏与右上角胶囊 -->
+  <view
+    class="aa-panel-header"
+    style="{{ immersive ? 'padding-top:' + headerTop + 'px; padding-right:' + capsuleReserve + 'px;' : '' }}"
+  >
+    <view class="aa-panel-title-wrap">
+      <view class="icon-svg icon-sparkles aa-panel-title-icon"></view>
+      <text class="aa-panel-title">{{ title }}</text>
+    </view>
+    <view
+      class="aa-panel-status {{ status === 'streaming' ? 'is-live' : '' }}"
+      wx:if="{{ status !== 'idle' }}"
+    >
+      <view class="aa-status-dot"></view>
+      <text>{{
+        status === 'streaming'
+          ? '分析中'
+          : status === 'error'
+            ? '已中断'
+            : '已完成'
+      }}</text>
+    </view>
+    <view class="aa-exit" bindtap="onClose">退出</view>
+  </view>
+
+  <!-- 副标题：标明分析的是哪一条记录 -->
+  <view class="aa-panel-context" wx:if="{{ context }}">
+    <view class="aa-panel-context-dot"></view>
+    <text>{{ context }}</text>
+  </view>
+
+  <!-- 思考过程：钉在头部下方，不随结果滚动；结果开始返回后由页面清空 -->
+  <view class="aa-thinking" wx:if="{{ thinking }}">
+    <view class="aa-thinking-head">
+      <view class="aa-thinking-dot"></view>
+      <text>AI 思考过程</text>
+    </view>
+    <text class="aa-thinking-text">{{ thinkingTrimmed ? '…' : '' }}{{ thinking }}</text>
+  </view>
+
+  <!-- 还没有任何结果内容：加载中 / 失败 / 生成为空 -->
+  <!-- 只统计当前会展示的几块，避免模型只返回未展示字段时出现空白结果页 -->
+  <view
+    class="aa-panel-state"
+    wx:if="{{ status !== 'idle' && !(advice && (advice.talkTracks.length || advice.suggestions.length || advice.summary || advice.qualityLevel || advice.basisStatement)) }}"
+  >
+    <block wx:if="{{ status === 'error' }}">
+      <view class="aa-state-title">{{ errorTitle }}</view>
+      <text class="aa-state-msg">{{ error }}</text>
+      <view class="aa-state-btn" bindtap="onRetry">{{ retryText }}</view>
+    </block>
+    <block wx:elif="{{ status === 'done' }}">
+      <view class="aa-state-title">{{ emptyTitle }}</view>
+      <text class="aa-state-msg">{{ emptyText }}</text>
+      <view class="aa-state-btn" bindtap="onRetry">重新分析</view>
+    </block>
+    <block wx:else>
+      <view class="aa-spinner"></view>
+      <text class="aa-state-title">{{ loadingTitle }}</text>
+      <text class="aa-state-sub">{{ loadingSub }}</text>
+    </block>
+  </view>
+
+  <!-- 分析结果（section 增量渲染） -->
+  <scroll-view class="aa-panel-body" scroll-y wx:elif="{{ status !== 'idle' }}">
+    <!-- 断流 / 失败但已有部分结果：横幅提示，不遮挡已生成内容 -->
+    <view class="aa-advice-error" wx:if="{{ status === 'error' }}">
+      <view class="aa-advice-error-text">
+        {{ partial ? '结果未生成完整：' : '' }}{{ error }}
+      </view>
+      <view class="aa-advice-retry" bindtap="onRetry">{{ retryText }}</view>
+    </view>
+
+    <!-- 排序：话术 → 下一步动作 → 点评结语 -->
+    <view class="aa-advice-section" wx:if="{{ advice.talkTracks.length }}">
+      <view class="aa-advice-section-title">
+        <text class="aa-advice-section-name">可直接使用的话术</text>
+      </view>
+      <view class="aa-talk-item" wx:for="{{ advice.talkTracks }}" wx:key="index">
+        <view class="aa-talk-head">
+          <text class="aa-talk-scenario">{{ item.scenario }}</text>
+          <view class="aa-talk-copy" data-text="{{ item.content }}" bindtap="onCopy">复制</view>
+        </view>
+        <text class="aa-talk-objective" wx:if="{{ item.objective }}">目标：{{ item.objective }}</text>
+        <text class="aa-talk-content">{{ item.content }}</text>
+      </view>
+    </view>
+
+    <view class="aa-advice-section" wx:if="{{ advice.suggestions.length }}">
+      <view class="aa-advice-section-title">
+        <text class="aa-advice-section-name">下一步跟进动作</text>
+      </view>
+      <view class="aa-suggest-item" wx:for="{{ advice.suggestions }}" wx:key="index">
+        <view class="aa-suggest-head">
+          <view class="aa-suggest-index">{{ index + 1 }}</view>
+          <text class="aa-suggest-title">{{ item.title }}</text>
+        </view>
+        <text class="aa-suggest-action" wx:if="{{ item.action }}">{{ item.action }}</text>
+      </view>
+    </view>
+
+    <!-- 结语：评级放在旋转的轨道环里，正文跟在右侧 -->
+    <view class="aa-verdict" wx:if="{{ advice.summary || advice.qualityLevel }}">
+      <view
+        class="aa-verdict-orbit {{ advice.qualityClass }}"
+        wx:if="{{ advice.qualityLevel }}"
+      >
+        <view class="aa-verdict-core">
+          <text class="aa-verdict-grade">{{ advice.qualityLevel }}</text>
+        </view>
+      </view>
+      <view class="aa-verdict-body">
+        <view class="aa-verdict-label">
+          <view class="aa-verdict-label-dot"></view>
+          <text>记录点评</text>
+        </view>
+        <text class="aa-verdict-text" wx:if="{{ advice.summary }}">{{ advice.summary }}</text>
+      </view>
+    </view>
+
+    <!-- 流式生成中的光标提示，结果收完后消失 -->
+    <view class="aa-stream-cursor" wx:if="{{ status === 'streaming' }}">
+      <view class="aa-stream-bar"></view>
+      <text>正在生成…</text>
+    </view>
+
+    <text class="aa-advice-basis" wx:if="{{ advice.basisStatement }}">{{ advice.basisStatement }}</text>
+  </scroll-view>
+</view>

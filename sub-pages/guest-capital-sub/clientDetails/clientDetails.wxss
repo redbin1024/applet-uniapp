@@ -1,3 +1,6 @@
+@import "../../../styles/follow-timeline.wxss";
+@import "../../../styles/record-ai.wxss";
+
 page {
   background: #f6faff;
 }
@@ -61,52 +64,7 @@ page {
   opacity: 0.4;
 }
 
-/* 跟进记录 */
-.followUpLogs {
-  background: #f6faff;
-  padding: 20rpx 24rpx;
-  border-radius: 16rpx;
-  margin: 12rpx 0 20rpx;
-  min-height: 120rpx;
-}
-.list3 {
-  display: flex;
-  align-items: center;
-  margin-bottom: 8rpx;
-}
-.list3_1 {
-  color: #151c22;
-  font-size: 28rpx;
-  font-weight: 600;
-}
-.list3_2 {
-  padding: 4rpx 16rpx;
-  color: #0058bc;
-  font-size: 22rpx;
-  background: #d8e2ff;
-  border-radius: 20rpx;
-  margin-left: 16rpx;
-}
-.list4 {
-  font-size: 26rpx;
-  color: #414755;
-  margin-top: 8rpx;
-  margin-bottom: 20rpx;
-  line-height: 1.6;
-}
-
-/* 展开/收起 */
-.unfold {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16rpx 0 20rpx;
-}
-.unfold1 {
-  font-size: 26rpx;
-  color: #0058bc;
-  margin-right: 8rpx;
-}
+/* 跟进记录时间线样式见 styles/follow-timeline.wxss */
 
 /* 底部留白 */
 .black {

@@ -1,3 +1,6 @@
+@import "../../../../styles/follow-timeline.wxss";
+@import "../../../../styles/record-ai.wxss";
+
 page {
   background: #eff6ff;
 }
@@ -60,106 +63,6 @@ page {
   font-size: 32rpx;
   font-weight: 600;
   color: #1f2937;
-}
-
-/* 跟进记录：时间线（与写跟进页同一套结构） */
-.timeline {
-  padding: 8rpx 0 4rpx;
-}
-
-.step {
-  display: flex;
-  flex-direction: row;
-}
-
-.item_left {
-  width: 48rpx;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  position: relative;
-}
-
-.iconbox {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  padding-top: 6rpx;
-}
-
-.circle {
-  width: 20rpx;
-  height: 20rpx;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #3b82f6, #6366f1);
-  flex-shrink: 0;
-  box-shadow: 0 0 0 6rpx rgba(59, 130, 246, 0.12);
-}
-
-.line {
-  width: 2rpx;
-  flex: 1;
-  min-height: 40rpx;
-  margin-top: 8rpx;
-  background: #dbeafe;
-}
-
-.item_right {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  margin-left: 16rpx;
-  padding-bottom: 32rpx;
-}
-
-.item_title {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12rpx;
-  font-size: 26rpx;
-  font-weight: 600;
-  color: #1f2937;
-  margin-bottom: 12rpx;
-}
-
-.record-tag {
-  padding: 4rpx 16rpx;
-  border-radius: 100rpx;
-  background: #dbeafe;
-  color: #2563eb;
-  font-size: 22rpx;
-  font-weight: 500;
-}
-
-.item_content {
-  width: 100%;
-  min-width: 0;
-}
-
-.cntext {
-  font-size: 26rpx;
-  color: #4b5563;
-  line-height: 1.6;
-  background: #f9fafb;
-  border-radius: 16rpx;
-  padding: 20rpx 24rpx;
-  word-break: break-all;
-}
-
-/* 展开/收起 */
-.unfold {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16rpx 0 20rpx;
-}
-.unfold1 {
-  font-size: 28rpx;
-  font-weight: 500;
-  color: #3b82f6;
-  margin-right: 8rpx;
 }
 
 /* 底部留白 */
@@ -232,7 +135,10 @@ page {
 /* 遮罩：高于导出面板的 900/901，避免两个抽屉层级打架 */
 .ai-mask {
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   background: rgba(0, 0, 0, 0);
   z-index: 902;
   pointer-events: none;
@@ -260,9 +166,12 @@ page {
   flex-direction: column;
   transform: translateY(100%);
   transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+  /* 收起时不拦截手指事件：部分安卓机型上移出屏幕的固定层仍会吃掉点击 */
+  pointer-events: none;
 }
 .ai-panel.slide-up {
   transform: translateY(0);
+  pointer-events: auto;
 }
 
 /* 头部 */
@@ -857,85 +766,3 @@ page {
   background-color: currentColor;
 }
 
-/* 记录质量配色：与写跟进页同一套语义 */
-.ai-quality-good {
-  color: #047857;
-  background: #ecfdf5;
-}
-.ai-quality-warn {
-  color: #b45309;
-  background: #fffbeb;
-}
-.ai-quality-ok {
-  color: #1d4ed8;
-  background: #eff6ff;
-}
-
-/* 写得好的地方 */
-.ra-line {
-  display: flex;
-  align-items: flex-start;
-  gap: 14rpx;
-  margin-bottom: 14rpx;
-}
-.ra-line:last-child {
-  margin-bottom: 0;
-}
-.ra-dot {
-  width: 12rpx;
-  height: 12rpx;
-  border-radius: 50%;
-  background: #34d399;
-  flex-shrink: 0;
-  margin-top: 14rpx;
-}
-.ra-line-text {
-  flex: 1;
-  font-size: 26rpx;
-  color: #374151;
-  line-height: 1.7;
-}
-
-/* 缺失或含糊的信息 */
-.ra-gap {
-  padding: 20rpx 22rpx;
-  margin-bottom: 12rpx;
-  border-radius: 16rpx;
-  background: #fffbeb;
-  border-left: 6rpx solid #f59e0b;
-}
-.ra-gap:last-child {
-  margin-bottom: 0;
-}
-.ra-gap-point {
-  display: block;
-  font-size: 26rpx;
-  color: #b45309;
-  line-height: 1.6;
-}
-.ra-gap-suggestion {
-  display: block;
-  margin-top: 8rpx;
-  font-size: 24rpx;
-  color: #92400e;
-  line-height: 1.6;
-}
-
-/* 润色后的跟进内容 */
-.ra-polished {
-  display: block;
-  padding: 22rpx;
-  border-radius: 16rpx;
-  background: #f9fafb;
-  font-size: 26rpx;
-  color: #374151;
-  line-height: 1.8;
-  white-space: pre-wrap;
-}
-
-/* 点评摘要在滚动区内：左右内边距交给 .ai-body，避免双层缩进 */
-.ra-summary {
-  padding: 20rpx 24rpx;
-  margin-bottom: 8rpx;
-  border-radius: 0 16rpx 16rpx 0;
-}

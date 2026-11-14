@@ -324,9 +324,6 @@ Page({
     }
   },
 
-  /** 全屏窗口内的 catchtouchmove 占位，挡住穿透到页面滚动的触摸 */
-  noop() {},
-
   /** 作废在途请求：切换内容、重新分析、离开页面时调用 */
   abortAdvice() {
     this.aiAdviceSeq = (this.aiAdviceSeq || 0) + 1;
@@ -624,17 +621,6 @@ Page({
       patch.followContent = '';
     }
     this.setData(patch);
-  },
-
-  copyAdviceText(e) {
-    const text = e.currentTarget.dataset.text;
-    if (!text) return;
-    wx.setClipboardData({
-      data: text,
-      success() {
-        wx.showToast({ title: '话术已复制', icon: 'none', duration: 1600 });
-      },
-    });
   },
 
   formSubmit(e) {

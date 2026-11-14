@@ -197,153 +197,25 @@
     </view>
   </form>
 
-  <!-- ======== 跟进 AI 分析：点「AI 点评」展开的全屏窗口 ======== -->
-  <!-- 刻意不用 wx:if：靠 class 切换才能有滑入过渡 -->
-  <view
-    class="ai-panel {{ aiAdvicePanelVisible ? 'slide-up' : '' }}"
-    catchtouchmove="noop"
-  >
-    <!-- 生成中顶部的流光进度条 -->
-    <view class="ai-panel-progress" wx:if="{{ aiAdviceStatus === 'streaming' }}"></view>
-    <!-- 生成中自上而下扫过的一道扫描光 -->
-    <view class="ai-scan" wx:if="{{ aiAdviceStatus === 'streaming' }}"></view>
-
-    <!-- 头部：深色标题栏 + 状态 + 退出；padding 避开状态栏与右上角胶囊 -->
-    <view
-      class="ai-panel-header"
-      style="padding-top: {{ aiHeaderTop }}px; padding-right: {{ aiCapsuleReserve }}px;"
-    >
-      <view class="ai-panel-title-wrap">
-        <view class="icon-svg icon-sparkles ai-panel-title-icon"></view>
-        <text class="ai-panel-title">{{
-          aiAdviceSource === 'record' ? '记录 AI 分析' : '跟进 AI 点评'
-        }}</text>
-      </view>
-      <view
-        class="ai-panel-status {{ aiAdviceStatus === 'streaming' ? 'is-live' : '' }}"
-        wx:if="{{ aiAdviceStatus !== 'idle' }}"
-      >
-        <view class="ai-status-dot"></view>
-        <text>{{
-          aiAdviceStatus === 'streaming'
-            ? '分析中'
-            : aiAdviceStatus === 'error'
-              ? '已中断'
-              : '已完成'
-        }}</text>
-      </view>
-      <view class="ai-exit" bindtap="closeAiPanel">退出</view>
-    </view>
-
-    <!-- 记录点评时标注分析的是哪一条，避免和草稿点评混淆 -->
-    <view class="ai-panel-context" wx:if="{{ aiAdviceContext }}">
-      <view class="ai-panel-context-dot"></view>
-      <text>{{ aiAdviceContext }}</text>
-    </view>
-
-    <!-- 思考过程：钉在头部下方，不随结果滚动；结果开始返回后由 JS 清空 -->
-    <view class="ai-thinking" wx:if="{{ aiAdviceThinking }}">
-      <view class="ai-thinking-head">
-        <view class="ai-thinking-dot"></view>
-        <text>AI 思考过程</text>
-      </view>
-      <text class="ai-thinking-text">{{ aiAdviceThinkingTrimmed ? '…' : '' }}{{ aiAdviceThinking }}</text>
-    </view>
-
-    <!-- 还没有任何结果内容：加载中 / 失败 / 生成为空，三种情况都占满主体居中 -->
-    <!-- 只统计当前会展示的几块：写得好 / 缺失信息 / 润色稿已不展示，
-         若模型只返回了那几块，这里仍按「没有内容」处理，避免出现空白结果页 -->
-    <view
-      class="ai-panel-state"
-      wx:if="{{ aiAdviceStatus !== 'idle' && !(aiAdvice && (aiAdvice.talkTracks.length || aiAdvice.suggestions.length || aiAdvice.summary || aiAdvice.qualityLevel || aiAdvice.basisStatement)) }}"
-    >
-      <block wx:if="{{ aiAdviceStatus === 'error' }}">
-        <view class="ai-state-title">暂时无法生成点评</view>
-        <text class="ai-state-msg">{{ aiAdviceError }}</text>
-        <view class="ai-state-btn" bindtap="retryAdvice">重试</view>
-      </block>
-      <block wx:elif="{{ aiAdviceStatus === 'done' }}">
-        <view class="ai-state-title">本次没有生成有效点评</view>
-        <text class="ai-state-msg">{{
-          aiAdviceSource === 'record'
-            ? '可以重新分析这条记录'
-            : '可以补充跟进内容后重新分析'
-        }}</text>
-        <view class="ai-state-btn" bindtap="retryAdvice">重新分析</view>
-      </block>
-      <block wx:else>
-        <view class="ai-spinner"></view>
-        <text class="ai-state-title">正在分析这段跟进</text>
-        <text class="ai-state-sub">结果会实时出现，请勿退出</text>
-      </block>
-    </view>
-
-    <!-- 点评结果（section 增量渲染） -->
-    <scroll-view class="ai-panel-body" scroll-y wx:elif="{{ aiAdviceStatus !== 'idle' }}">
-      <!-- 断流 / 失败但已有部分结果：横幅提示，不遮挡已生成内容 -->
-      <view class="ai-advice-error" wx:if="{{ aiAdviceStatus === 'error' }}">
-        <view class="ai-advice-error-text">
-          {{ aiAdvicePartial ? '结果未生成完整：' : '' }}{{ aiAdviceError }}
-        </view>
-        <view class="ai-advice-retry" bindtap="retryAdvice">重试</view>
-      </view>
-
-      <!-- 排序：话术 → 下一步动作 → 点评结语 -->
-      <view class="ai-advice-section" wx:if="{{ aiAdvice.talkTracks.length }}">
-        <view class="ai-advice-section-title">
-          <text class="ai-advice-section-name">可直接使用的话术</text>
-        </view>
-        <view class="ai-talk-item" wx:for="{{ aiAdvice.talkTracks }}" wx:key="index">
-          <view class="ai-talk-head">
-            <text class="ai-talk-scenario">{{ item.scenario }}</text>
-            <view class="ai-talk-copy" data-text="{{ item.content }}" bindtap="copyAdviceText">复制</view>
-          </view>
-          <text class="ai-talk-objective" wx:if="{{ item.objective }}">目标：{{ item.objective }}</text>
-          <text class="ai-talk-content">{{ item.content }}</text>
-        </view>
-      </view>
-
-      <view class="ai-advice-section" wx:if="{{ aiAdvice.suggestions.length }}">
-        <view class="ai-advice-section-title">
-          <text class="ai-advice-section-name">下一步跟进动作</text>
-        </view>
-        <view class="ai-suggest-item" wx:for="{{ aiAdvice.suggestions }}" wx:key="index">
-          <view class="ai-suggest-head">
-            <view class="ai-suggest-index">{{ index + 1 }}</view>
-            <text class="ai-suggest-title">{{ item.title }}</text>
-          </view>
-          <text class="ai-suggest-action" wx:if="{{ item.action }}">{{ item.action }}</text>
-        </view>
-      </view>
-
-      <!-- 结语：评级放在旋转的轨道环里，正文跟在右侧 -->
-      <view class="ai-verdict" wx:if="{{ aiAdvice.summary || aiAdvice.qualityLevel }}">
-        <view
-          class="ai-verdict-orbit {{ aiAdvice.qualityClass }}"
-          wx:if="{{ aiAdvice.qualityLevel }}"
-        >
-          <view class="ai-verdict-core">
-            <text class="ai-verdict-grade">{{ aiAdvice.qualityLevel }}</text>
-          </view>
-        </view>
-        <view class="ai-verdict-body">
-          <view class="ai-verdict-label">
-            <view class="ai-verdict-label-dot"></view>
-            <text>记录点评</text>
-          </view>
-          <text class="ai-verdict-text" wx:if="{{ aiAdvice.summary }}">{{ aiAdvice.summary }}</text>
-        </view>
-      </view>
-
-      <!-- 流式生成中的光标提示，结果收完后消失 -->
-      <view class="ai-stream-cursor" wx:if="{{ aiAdviceStatus === 'streaming' }}">
-        <view class="ai-stream-bar"></view>
-        <text>正在生成…</text>
-      </view>
-
-      <text class="ai-advice-basis" wx:if="{{ aiAdvice.basisStatement }}">{{ aiAdvice.basisStatement }}</text>
-    </scroll-view>
-  </view>
+  <!-- ======== 跟进 AI 分析：共用全屏面板（components/ai-advice-panel） ======== -->
+  <ai-advice-panel
+    show="{{ aiAdvicePanelVisible }}"
+    immersive="{{ true }}"
+    status="{{ aiAdviceStatus }}"
+    advice="{{ aiAdvice }}"
+    title="{{ aiAdviceSource === 'record' ? '记录 AI 分析' : '跟进 AI 点评' }}"
+    context="{{ aiAdviceContext }}"
+    thinking="{{ aiAdviceThinking }}"
+    thinking-trimmed="{{ aiAdviceThinkingTrimmed }}"
+    error="{{ aiAdviceError }}"
+    partial="{{ aiAdvicePartial }}"
+    error-title="暂时无法生成点评"
+    empty-title="本次没有生成有效点评"
+    empty-text="{{ aiAdviceSource === 'record' ? '可以重新分析这条记录' : '可以补充跟进内容后重新分析' }}"
+    retry-text="重试"
+    bind:close="closeAiPanel"
+    bind:retry="retryAdvice"
+  ></ai-advice-panel>
 
   <!-- 原生 page-container：只用它的「返回先关窗」能力。
        窗口展开时 show 为 true，用户右滑 / 安卓物理返回 / 点左上角返回，

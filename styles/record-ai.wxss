@@ -1,0 +1,28 @@
+/* 跟进记录「AI 分析」入口按钮，跟进记录时间线内共用 */
+/* 每条记录的 AI 分析入口：实心渐变胶囊，比正文更抢眼但不压过顶部主按钮 */
+.record-ai {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  margin-top: 14rpx;
+  padding: 10rpx 26rpx;
+  border-radius: 100rpx;
+  background: linear-gradient(135deg, #4f7cff 0%, #7c5cff 60%, #22d3ee 145%);
+  color: #ffffff;
+  font-size: 25rpx;
+  font-weight: 700;
+  letter-spacing: 0.5rpx;
+  box-shadow:
+    0 8rpx 22rpx -8rpx rgba(99, 102, 241, 0.9),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.35);
+}
+
+.record-ai:active {
+  opacity: 0.82;
+}
+
+.record-ai .record-ai-icon {
+  width: 28rpx;
+  height: 28rpx;
+  background-color: currentColor;
+}

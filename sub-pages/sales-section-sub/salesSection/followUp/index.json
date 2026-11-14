@@ -1,5 +1,6 @@
 {
   "usingComponents": {
+    "ai-advice-panel": "/components/ai-advice-panel/index",
     "navigation": "/components/navigation/navigation"
   },
   "navigationStyle": "custom",
