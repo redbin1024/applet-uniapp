@@ -109,6 +109,9 @@ function normalizeAiResult(raw, options) {
   const riskAlerts = toStrArray(data.riskAlerts);
   const nextFollowUpTiming = String(data.nextFollowUpTiming || '').trim();
   const basisStatement = String(data.basisStatement || '').trim();
+  // 两段叙述型结论：客资分析在前，专家建议为空时不展示
+  const customerAnalysis = String(data.customerAnalysis || '').trim();
+  const expertAdvice = String(data.expertAdvice || '').trim();
 
   const normalizedRecommendations = recommendations.map((it, index) => {
     const meta = priorityMetaOf(it && it.priority);
@@ -131,6 +134,8 @@ function normalizeAiResult(raw, options) {
     customerName: String(data.customerName || '').trim(),
     followUpCount: Number(data.followUpCount) || 0,
     analyzedAtShort: formatAnalyzedAt(data.analyzedAt),
+    customerAnalysis,
+    expertAdvice,
     summary: summary || (partial ? '' : '现有信息不足，建议先补充客户需求。'),
     intentLevel,
     intentClass: intentLevel ? intentClassOf(intentLevel) : '',
@@ -144,7 +149,9 @@ function normalizeAiResult(raw, options) {
     nextFollowUpTiming,
     basisStatement,
     hasContent: !!(
-      summary
+      customerAnalysis
+      || expertAdvice
+      || summary
       || intentLevel
       || salesStage
       || tags.length

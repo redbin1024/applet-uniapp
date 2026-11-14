@@ -17,8 +17,13 @@ const {
   openSseStream,
 } = require('../utils/sseStream.js');
 
-// 与管理端保持一致，不放大：超时只代表客户端不再等待，后端多半仍在生成
+// 同步接口与管理端保持一致，不放大：超时只代表客户端不再等待，后端多半仍在生成
 const TIMEOUT = 60000;
+
+// 流式总等待上限：服务端生成上限 240s、MVC 异步响应上限 250s，客户端至少 260s。
+// 心跳只重置 30s 空闲计时，不会把这个总上限无限延长
+const STREAM_TOTAL_TIMEOUT = 260000;
+const STREAM_REQUEST_TIMEOUT = 270000;
 
 const ERROR_KIND = {
   BUSINESS: 'business',   // HTTP 200，业务码非 0/200（含「该客资正在分析中」）
@@ -201,6 +206,8 @@ function streamAnalyzeCustomer(customerId, handlers) {
     state.task = openSseStream({
       url,
       header: streamHeaders(),
+      totalTimeout: STREAM_TOTAL_TIMEOUT,
+      requestTimeout: STREAM_REQUEST_TIMEOUT,
       onEvent(evt) {
         if (state.aborted) return true;
         if (evt.event === 'start') {

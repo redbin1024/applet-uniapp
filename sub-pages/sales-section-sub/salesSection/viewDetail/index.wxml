@@ -305,6 +305,17 @@
       <scroll-view class="ai-body" scroll-y>
         <!-- Tab 1 销售建议 -->
         <block wx:if="{{ aiTab === 'advice' }}">
+          <!-- 客资分析：基于沟通证据的判断；专家建议为空时不显示第二段 -->
+          <view class="ai-section" wx:if="{{ aiResult.customerAnalysis }}">
+            <view class="ai-section-title">客资分析</view>
+            <text class="ai-text">{{ aiResult.customerAnalysis }}</text>
+          </view>
+
+          <view class="ai-section" wx:if="{{ aiResult.expertAdvice }}">
+            <view class="ai-section-title">小叮当专家建议</view>
+            <text class="ai-text">{{ aiResult.expertAdvice }}</text>
+          </view>
+
           <view class="ai-section">
             <view class="ai-section-title">下一步行动</view>
             <block wx:if="{{ aiResult.recommendations.length }}">
