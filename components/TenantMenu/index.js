@@ -1,9 +1,26 @@
 Component({
-	properties: {},
+	properties: {
+		// 组件模式：'others' = 其他功能页（仅列出已收起的菜单，全部禁用）
+		mode: {
+			type: String,
+			value: ''
+		}
+	},
 	data: {
 		roleCode: '',
 		isRoomSystem: false,
-		isAdmin: false
+		isAdmin: false,
+		// 排房系统下收归到「其他功能」页的菜单（全部为禁用状态）
+		othersMenus: [
+			{ title: '产康管理', desc: '暂未开放', icon: 'icon-heart' },
+			{ title: '护理管理', desc: '暂未开放', icon: 'icon-stethoscope' },
+			{ title: '客户轨迹', desc: '暂未开放', icon: 'icon-mappin' },
+			{ title: '餐单管理', desc: '暂未开放', icon: 'icon-clipboard' },
+			{ title: '数据分析', desc: '暂未开放', icon: 'icon-barchart' },
+			{ title: '上门月嫂', desc: '暂未开放', icon: 'icon-usercheck' },
+			{ title: '物料库存', desc: '暂未开放', icon: 'icon-archive' },
+			{ title: '后台配置', desc: '暂未开放', icon: 'icon-settings' }
+		]
 	},
 	lifetimes: {
 		attached: function () {
@@ -24,6 +41,14 @@ Component({
 			});
 		},
 
+		/** 「其他功能」页内的菜单全部为禁用状态，点击仅提示 */
+		onOthersTap() {
+			wx.showToast({
+				title: '该功能暂未开放',
+				icon: 'none'
+			});
+		},
+
 		onMenuClick(e) {
 			const id = e.currentTarget.dataset.id;
 			const roleCode = this.data.roleCode || wx.getStorageSync('roleCode');
@@ -31,7 +56,7 @@ Component({
 
 			const adminOnlyIds = ['room_manage', 'employee'];
 			const isAdmin = ['ADMIN', 'APP_SUPER_ADMIN', 'BOSS'].includes(roleCode);
-			const roomSystemAllowed = ['customer', 'order', 'room', 'room_manage', 'employee', 'material', 'analytics', 'menu_manage'];
+			const roomSystemAllowed = ['customer', 'order', 'room', 'room_manage', 'employee', 'other', 'material', 'analytics', 'menu_manage'];
 			const postpartumAllowed = ['partum', 'postpartum_leave', 'customer', 'service_record', 'postpartum_order', 'material'];
 			const salesManagerAllowed = ['customer', 'order', 'room', 'analytics'];
 
@@ -116,7 +141,8 @@ Component({
 					'default': "/pages/dataAnalysis/index"
 				},
 				material: "/sub-pages/material-sub/material/index/index",
-				menu_manage: "/pages/customerMenu/add/index"
+				menu_manage: "/pages/customerMenu/add/index",
+				other: "/sub-pages/guest-capital-sub/otherFunctions/index"
 			};
 
 			const route = routeMap[id];

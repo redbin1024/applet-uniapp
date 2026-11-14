@@ -1,5 +1,22 @@
+<!-- ======= 「其他功能」页：排房系统中收起的菜单，全部禁用 ======= -->
+<view wx:if="{{mode === 'others'}}" class="tenant-grid">
+  <view
+    class="tenant-card is-disabled"
+    wx:for="{{othersMenus}}"
+    wx:key="title"
+    bindtap="onOthersTap"
+  >
+    <view class="lock-badge"><view class="icon-lock"></view></view>
+    <view class="icon-wrapper disabled-bg">
+      <view class="icon-svg disabled-icon {{item.icon}}"></view>
+    </view>
+    <view class="card-title">{{item.title}}</view>
+    <view class="card-desc">{{item.desc}}</view>
+  </view>
+</view>
+
 <!-- ======= POSTPARTUM 产康专属菜单 ======= -->
-<view wx:if="{{roleCode === 'POSTPARTUM'}}" class="tenant-grid">
+<view wx:elif="{{roleCode === 'POSTPARTUM'}}" class="tenant-grid">
   <!-- 1. 产康项目 -->
   <view class="tenant-card" bindtap="onMenuClick" data-id="partum">
     <view class="icon-wrapper grad-pink">
@@ -107,6 +124,77 @@
   </view>
 </view>
 
+<!-- ======= 排房系统菜单（仅保留六个入口） ======= -->
+<view wx:elif="{{isRoomSystem}}" class="tenant-grid">
+  <!-- 1. 客资管理 -->
+  <view class="tenant-card" bindtap="onMenuClick" data-id="customer">
+    <view class="icon-wrapper grad-blue">
+      <view class="icon-svg icon-users"></view>
+    </view>
+    <view class="card-title">客资管理</view>
+    <view class="card-desc">智能化帮您更快成交</view>
+  </view>
+
+  <!-- 2. 订单管理 -->
+  <view class="tenant-card" bindtap="onMenuClick" data-id="order">
+    <view class="icon-wrapper grad-emerald">
+      <view class="icon-svg icon-clipboard"></view>
+    </view>
+    <view class="card-title">订单管理</view>
+    <view class="card-desc">高效订单处理流程</view>
+  </view>
+
+  <!-- 3. 房态管理 -->
+  <view class="tenant-card" bindtap="onMenuClick" data-id="room">
+    <view class="icon-wrapper grad-amber">
+      <view class="icon-svg icon-home"></view>
+    </view>
+    <view class="card-title">房态管理</view>
+    <view class="card-desc">智能化排房系统</view>
+  </view>
+
+  <!-- 4. 房间管理（仅管理员） -->
+  <view
+    class="tenant-card {{ !isAdmin ? 'is-disabled' : '' }}"
+    bindtap="onMenuClick"
+    data-id="room_manage"
+  >
+    <view class="lock-badge" wx:if="{{ !isAdmin }}"
+      ><view class="icon-lock"></view
+    ></view>
+    <view class="icon-wrapper {{ !isAdmin ? 'disabled-bg' : 'grad-indigo' }}">
+      <view class="icon-svg {{ !isAdmin ? 'disabled-icon' : '' }} icon-home"></view>
+    </view>
+    <view class="card-title">房间管理</view>
+    <view class="card-desc">{{ isAdmin ? '排房系统房间配置' : '需要管理员权限' }}</view>
+  </view>
+
+  <!-- 5. 员工管理（仅管理员） -->
+  <view
+    class="tenant-card {{ !isAdmin ? 'is-disabled' : '' }}"
+    bindtap="onMenuClick"
+    data-id="employee"
+  >
+    <view class="lock-badge" wx:if="{{ !isAdmin }}"
+      ><view class="icon-lock"></view
+    ></view>
+    <view class="icon-wrapper {{ !isAdmin ? 'disabled-bg' : 'grad-indigo' }}">
+      <view class="icon-svg {{ !isAdmin ? 'disabled-icon' : '' }} icon-usercheck"></view>
+    </view>
+    <view class="card-title">员工管理</view>
+    <view class="card-desc">{{ isAdmin ? '管理员工账号权限' : '需要管理员权限' }}</view>
+  </view>
+
+  <!-- 6. 其他功能 -->
+  <view class="tenant-card" bindtap="onMenuClick" data-id="other">
+    <view class="icon-wrapper grad-violet">
+      <view class="icon-svg icon-settings"></view>
+    </view>
+    <view class="card-title">其他功能</view>
+    <view class="card-desc">更多功能入口</view>
+  </view>
+</view>
+
 <!-- ======= 其他角色通用菜单网格 ======= -->
 <view wx:else class="tenant-grid">
   <!-- 1. 客资管理 -->
@@ -137,67 +225,30 @@
   </view>
 
   <!-- 4. 产康管理 -->
-  <view
-    class="tenant-card {{ isRoomSystem ? 'is-disabled' : '' }}"
-    bindtap="onMenuClick"
-    data-id="partum"
-  >
-    <view class="lock-badge" wx:if="{{ isRoomSystem }}"
-      ><view class="icon-lock"></view
-    ></view>
-    <view class="icon-wrapper {{ isRoomSystem ? 'disabled-bg' : 'grad-pink' }}">
-      <view
-        class="icon-svg {{ isRoomSystem ? 'disabled-icon' : '' }} icon-heart"
-      ></view>
+  <view class="tenant-card" bindtap="onMenuClick" data-id="partum">
+    <view class="icon-wrapper grad-pink">
+      <view class="icon-svg icon-heart"></view>
     </view>
     <view class="card-title">产康管理</view>
-    <view class="card-desc">{{
-      isRoomSystem ? '暂未开放' : '专业产后恢复服务'
-    }}</view>
+    <view class="card-desc">专业产后恢复服务</view>
   </view>
 
   <!-- 5. 护理管理 -->
-  <view
-    class="tenant-card {{ isRoomSystem ? 'is-disabled' : '' }}"
-    bindtap="onMenuClick"
-    data-id="nursing"
-  >
-    <view class="lock-badge" wx:if="{{ isRoomSystem }}"
-      ><view class="icon-lock"></view
-    ></view>
-    <view class="icon-wrapper {{ isRoomSystem ? 'disabled-bg' : 'grad-cyan' }}">
-      <view
-        class="icon-svg {{
-          isRoomSystem ? 'disabled-icon' : ''
-        }} icon-stethoscope"
-      ></view>
+  <view class="tenant-card" bindtap="onMenuClick" data-id="nursing">
+    <view class="icon-wrapper grad-cyan">
+      <view class="icon-svg icon-stethoscope"></view>
     </view>
     <view class="card-title">护理管理</view>
-    <view class="card-desc">{{
-      isRoomSystem ? '暂未开放' : '宝宝宝妈护理服务'
-    }}</view>
+    <view class="card-desc">宝宝宝妈护理服务</view>
   </view>
 
   <!-- 6. 客户轨迹 -->
-  <view
-    class="tenant-card {{ isRoomSystem ? 'is-disabled' : '' }}"
-    bindtap="onMenuClick"
-    data-id="track"
-  >
-    <view class="lock-badge" wx:if="{{ isRoomSystem }}"
-      ><view class="icon-lock"></view
-    ></view>
-    <view
-      class="icon-wrapper {{ isRoomSystem ? 'disabled-bg' : 'grad-orange' }}"
-    >
-      <view
-        class="icon-svg {{ isRoomSystem ? 'disabled-icon' : '' }} icon-mappin"
-      ></view>
+  <view class="tenant-card" bindtap="onMenuClick" data-id="track">
+    <view class="icon-wrapper grad-orange">
+      <view class="icon-svg icon-mappin"></view>
     </view>
     <view class="card-title">客户轨迹</view>
-    <view class="card-desc">{{
-      isRoomSystem ? '暂未开放' : '客户跟进记录分析'
-    }}</view>
+    <view class="card-desc">客户跟进记录分析</view>
   </view>
 
   <!-- 7. 餐单管理（管理员专属） -->
@@ -214,25 +265,8 @@
     <view class="card-desc">配置标准餐单与客户餐单</view>
   </view>
 
-  <!-- 8. 房间管理（排房系统管理员专属） / 后台配置（非排房系统或非管理员） -->
-  <view
-    class="tenant-card {{ isRoomSystem && !isAdmin ? 'is-disabled' : '' }}"
-    bindtap="onMenuClick"
-    data-id="room_manage"
-    wx:if="{{ isRoomSystem && isAdmin }}"
-  >
-    <view class="lock-badge" wx:if="{{ !isAdmin }}"
-      ><view class="icon-lock"></view
-    ></view>
-    <view class="icon-wrapper {{ !isAdmin ? 'disabled-bg' : 'grad-indigo' }}">
-      <view class="icon-svg {{ !isAdmin ? 'disabled-icon' : '' }} icon-home"></view>
-    </view>
-    <view class="card-title">房间管理</view>
-    <view class="card-desc">{{ isAdmin ? '排房系统房间配置' : '需要管理员权限' }}</view>
-  </view>
-
-  <!-- 8b. 后台配置（非排房系统，或排房系统非管理员） -->
-  <view class="tenant-card" bindtap="onMenuClick" data-id="settings" wx:else>
+  <!-- 8. 后台配置 -->
+  <view class="tenant-card" bindtap="onMenuClick" data-id="settings">
     <view class="icon-wrapper grad-indigo">
       <view class="icon-svg icon-settings"></view>
     </view>
@@ -240,25 +274,8 @@
     <view class="card-desc">系统参数基础设置</view>
   </view>
 
-  <!-- 9. 员工管理（排房系统管理员专属） / 数据分析（非排房系统或非管理员） -->
-  <view
-    class="tenant-card {{ isRoomSystem && !isAdmin ? 'is-disabled' : '' }}"
-    bindtap="onMenuClick"
-    data-id="employee"
-    wx:if="{{ isRoomSystem && isAdmin }}"
-  >
-    <view class="lock-badge" wx:if="{{ !isAdmin }}"
-      ><view class="icon-lock"></view
-    ></view>
-    <view class="icon-wrapper {{ !isAdmin ? 'disabled-bg' : 'grad-indigo' }}">
-      <view class="icon-svg {{ !isAdmin ? 'disabled-icon' : '' }} icon-usercheck"></view>
-    </view>
-    <view class="card-title">员工管理</view>
-    <view class="card-desc">{{ isAdmin ? '管理员工账号权限' : '需要管理员权限' }}</view>
-  </view>
-
-  <!-- 9b. 数据分析（非排房系统，或排房系统非管理员） -->
-  <view class="tenant-card" bindtap="onMenuClick" data-id="analytics" wx:else>
+  <!-- 9. 数据分析 -->
+  <view class="tenant-card" bindtap="onMenuClick" data-id="analytics">
     <view class="icon-wrapper grad-rose">
       <view class="icon-svg icon-barchart"></view>
     </view>
@@ -267,27 +284,12 @@
   </view>
 
   <!-- 10. 上门月嫂 -->
-  <view
-    class="tenant-card {{ isRoomSystem ? 'is-disabled' : '' }}"
-    bindtap="onMenuClick"
-    data-id="nanny"
-  >
-    <view class="lock-badge" wx:if="{{ isRoomSystem }}"
-      ><view class="icon-lock"></view
-    ></view>
-    <view
-      class="icon-wrapper {{ isRoomSystem ? 'disabled-bg' : 'grad-violet' }}"
-    >
-      <view
-        class="icon-svg {{
-          isRoomSystem ? 'disabled-icon' : ''
-        }} icon-usercheck"
-      ></view>
+  <view class="tenant-card" bindtap="onMenuClick" data-id="nanny">
+    <view class="icon-wrapper grad-violet">
+      <view class="icon-svg icon-usercheck"></view>
     </view>
     <view class="card-title">上门月嫂</view>
-    <view class="card-desc">{{
-      isRoomSystem ? '暂未开放' : '专业月嫂外派服务'
-    }}</view>
+    <view class="card-desc">专业月嫂外派服务</view>
   </view>
 
   <!-- 11. 物料库存 -->

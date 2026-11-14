@@ -190,7 +190,8 @@
         "newRoom/fullScreen/index",
         "customerArchive/index",
         "customerArchiveDetails/index",
-        "birthdayReminder/index"
+        "birthdayReminder/index",
+        "otherFunctions/index"
       ]
     },
     {
