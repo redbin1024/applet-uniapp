@@ -19,7 +19,7 @@ Page({
     code: '',
     checkedShow: false,
     rememberPass: false,
-    
+    showAgreementConfirm: false,//协议同意确认弹窗
   },
 
   /**
@@ -128,11 +128,6 @@ Page({
     })
   },
   log() {
-    if (!this.data.checkedShow) {
-      this.setData({
-        checkedShow: true
-      })
-    }
     if (this.data.userName == '') {
       wx.showToast({
         title: '请填写账号',
@@ -149,6 +144,25 @@ Page({
       })
       return
     }
+    // 未勾选协议时，弹窗询问是否同意，不自动勾选
+    if (!this.data.checkedShow) {
+      this.setData({
+        showAgreementConfirm: true
+      })
+      return
+    }
+    this.apply()
+  },
+  cancelAgreement() {//弹窗取消：不勾选、不登录
+    this.setData({
+      showAgreementConfirm: false
+    })
+  },
+  confirmAgreement() {//弹窗同意：勾选协议并登录
+    this.setData({
+      showAgreementConfirm: false,
+      checkedShow: true
+    })
     this.apply()
   },
   apply() {//登录

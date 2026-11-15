@@ -139,3 +139,26 @@
     <view class="right-confirm-btn" bindtap="closePopup">确认</view>
   </view>
 </view>
+
+<!-- 未勾选协议时的登录确认弹窗 -->
+<view
+  class="popup-box"
+  wx:if="{{ showAgreementConfirm }}"
+  bindtap="cancelAgreement"
+></view>
+<view class="agreement-dialog" wx:if="{{ showAgreementConfirm }}">
+  <view class="dialog-title">温馨提示</view>
+  <view class="dialog-content">
+    为了更好地保障您的权益，请阅读并同意
+    <text class="dialog-link">《用户服务协议》</text>
+    及
+    <text class="dialog-link">《隐私条款》</text>
+    后再进行登录。
+  </view>
+  <view class="dialog-btns">
+    <view class="dialog-btn dialog-cancel" catchtap="cancelAgreement">取消</view>
+    <view class="dialog-btn dialog-confirm" catchtap="confirmAgreement">
+      同意并登录
+    </view>
+  </view>
+</view>
