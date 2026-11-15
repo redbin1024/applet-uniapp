@@ -12,10 +12,13 @@ const HOME_PATH = '/pages/freshIndex/index';
 const DEFAULT_TITLE = '宝妈小叮当管理版';
 
 /**
- * 转发封面（5:4，位于 assets/share/not-login-cover.jpg）
+ * 默认转发封面（5:4，位于 assets/share/not-login-cover.jpg）
  * 未登录时会被重定向到登录页，使用固定封面避免分享卡片截图为登录页
  */
 const SHARE_COVER = '/assets/share/not-login-cover.jpg';
+
+/** 排房系统模式转发封面（5:4，位于 assets/share/room-system-cover.jpg） */
+const ROOM_SYSTEM_SHARE_COVER = '/assets/share/room-system-cover.jpg';
 
 /** 默认转发配置 */
 const DEFAULT_SHARE_CONFIG = {
@@ -25,12 +28,34 @@ const DEFAULT_SHARE_CONFIG = {
 };
 
 /**
+ * 当前是否为排房系统模式（登录后写入缓存，兼容布尔值与字符串）
+ * @returns {Boolean}
+ */
+function isRoomSystemMode() {
+  try {
+    const raw = wx.getStorageSync('isRoomSystem');
+    return raw === true || raw === 'true';
+  } catch (err) {
+    return false;
+  }
+}
+
+/**
+ * 当前场景应使用的转发封面
+ * @returns {String}
+ */
+function getShareCover() {
+  return isRoomSystemMode() ? ROOM_SYSTEM_SHARE_COVER : SHARE_COVER;
+}
+
+/**
  * 获取转发配置
  * @param {Object} overrides 需要覆盖的字段，如 { title: '排房系统' }
  * @returns {Object} 可直接作为 onShareAppMessage 的返回值
  */
 function getShareConfig(overrides = {}) {
-  return Object.assign({}, DEFAULT_SHARE_CONFIG, overrides);
+  // 封面按当前登录模式动态选择，调用方仍可通过 overrides.imageUrl 覆盖
+  return Object.assign({}, DEFAULT_SHARE_CONFIG, { imageUrl: getShareCover() }, overrides);
 }
 
 /**
@@ -92,7 +117,10 @@ module.exports = {
   HOME_PATH,
   DEFAULT_TITLE,
   SHARE_COVER,
+  ROOM_SYSTEM_SHARE_COVER,
   DEFAULT_SHARE_CONFIG,
+  isRoomSystemMode,
+  getShareCover,
   getShareConfig,
   getTimelineConfig,
   setupGlobalShare
