@@ -125,7 +125,7 @@
 			{{deatil.notes}}
 		</view>
 	</view>
-	<!-- AI 销售建议：接在备注后面，点开底部抽屉。
+	<!-- AI 销售建议：接在备注后面，点开全屏分析窗口。
 	     不走 .list 那套「灰标签 + 黑值」—— 那样和上面的姓名/电话排在一起永远显不出来。
 	     已成交的客户不再需要跟进建议，整块隐藏 -->
 	<block wx:if="{{!deatil.isContract}}">
@@ -205,218 +205,30 @@
 			修改
 		</view>
 	</view>
-  <!-- ======== 客资 AI 分析抽屉 ======== -->
-  <!-- 遮罩 -->
-  <view
-    class="ai-mask {{ aiPanelVisible ? 'visible' : '' }}"
-    bindtap="closeAiPanel"
-    catchtouchmove="noop"
-  ></view>
+  <!-- ======== 客资 AI 分析：共用全屏面板（components/ai-advice-panel） ======== -->
+  <ai-advice-panel
+    show="{{ aiPanelVisible }}"
+    mode="analysis"
+    status="{{ aiPanelStatus }}"
+    analysis="{{ aiResult }}"
+    title="AI 销售分析"
+    name="{{ aiCustomerName }}"
+    meta="{{ aiMeta }}"
+    refreshable="{{ true }}"
+    thinking="{{ aiThinking }}"
+    error="{{ aiError }}"
+    partial="{{ true }}"
+    error-title="暂时无法生成分析"
+    empty-title="本次没有生成有效分析"
+    empty-text="可以重新分析该客资"
+    loading-title="正在梳理客户需求与跟进脉络"
+    loading-sub="结果会实时出现，请勿关闭"
+    retry-text="重试"
+    bind:close="closeAiPanel"
+    bind:retry="refreshAiAnalysis"
+    bind:refresh="refreshAiAnalysis"
+  ></ai-advice-panel>
 
-  <view
-    class="ai-panel {{ aiPanelVisible ? 'slide-up' : '' }}"
-    catchtouchmove="noop"
-  >
-    <!-- 头部 -->
-    <view class="ai-header">
-      <view class="ai-title-wrap">
-        <view class="icon-svg icon-robot ai-title-icon"></view>
-        <text class="ai-title">AI 销售分析</text>
-        <text class="ai-customer-name" wx:if="{{ aiCustomerName }}">{{ aiCustomerName }}</text>
-      </view>
-      <view class="icon-svg icon-x ai-close" bindtap="closeAiPanel"></view>
-    </view>
-
-    <!-- 工具栏 -->
-    <view class="ai-toolbar">
-      <text class="ai-meta" wx:if="{{ aiStreaming }}">AI 正在生成，内容实时更新</text>
-      <text class="ai-meta" wx:elif="{{ aiResultVisible }}">
-        基于 {{ aiResult.followUpCount }} 条跟进记录<text wx:if="{{ aiResult.analyzedAtShort }}"> · {{ aiResult.analyzedAtShort }}</text>
-      </text>
-      <text class="ai-meta" wx:else>读取最近跟进记录生成分析</text>
-      <view
-        class="ai-refresh {{ aiLoading ? 'btn-disabled' : '' }}"
-        bindtap="refreshAiAnalysis"
-      >
-        <view class="icon-svg icon-refresh"></view>
-        <text>{{ aiLoading ? '分析中...' : '刷新分析' }}</text>
-      </view>
-    </view>
-
-    <!-- 流式思考过程：不属于结果，只做过程反馈 -->
-    <view class="ai-thinking" wx:if="{{ aiThinking }}">
-      <view class="ai-thinking-head">
-        <view class="ai-thinking-dot"></view>
-        <text>AI 思考过程</text>
-      </view>
-      <text class="ai-thinking-text">{{ aiThinking }}</text>
-    </view>
-
-    <!-- 断流/失败但已有部分内容：横幅提示，不遮挡已生成的结果 -->
-    <view class="ai-error-banner" wx:if="{{ aiError && aiResultVisible }}">
-      <text class="ai-error-banner-text">结果未生成完整：{{ aiError }}</text>
-      <view class="ai-error-banner-btn" bindtap="refreshAiAnalysis">重试</view>
-    </view>
-
-    <!-- 加载态（仅首次，还没有任何可见内容时占满主体） -->
-    <view class="ai-state" wx:if="{{ aiLoading && !aiResultVisible }}">
-      <view class="ai-spinner"></view>
-      <text class="ai-state-title">正在梳理客户需求与跟进脉络</text>
-      <text class="ai-state-sub">结果会实时出现，请勿关闭</text>
-    </view>
-
-    <!-- 错误态：没有可展示的内容 -->
-    <view class="ai-state" wx:elif="{{ aiError && !aiResultVisible }}">
-      <view class="ai-error-title">暂时无法生成分析</view>
-      <text class="ai-error-msg">{{ aiError }}</text>
-      <view class="ai-retry-btn" bindtap="refreshAiAnalysis">重试</view>
-    </view>
-
-    <block wx:elif="{{ aiResultVisible }}">
-      <!-- 当前判断 -->
-      <view class="ai-summary" wx:if="{{ aiResult.summary || aiResult.intentLevel || aiResult.salesStage }}">
-        <view class="ai-summary-head">
-          <text class="ai-summary-label">当前判断</text>
-          <view class="ai-tag {{ aiResult.intentClass }}" wx:if="{{ aiResult.intentLevel }}">{{ aiResult.intentLevel }}</view>
-          <view class="ai-tag ai-stage-tag" wx:if="{{ aiResult.salesStage }}">{{ aiResult.salesStage }}</view>
-        </view>
-        <text class="ai-summary-text" wx:if="{{ aiResult.summary }}">{{ aiResult.summary }}</text>
-      </view>
-
-      <!-- 三个 Tab -->
-      <view class="ai-tabs">
-        <view
-          class="ai-tab {{ aiTab === 'advice' ? 'active' : '' }}"
-          data-tab="advice"
-          bindtap="switchAiTab"
-        >销售建议</view>
-        <view
-          class="ai-tab {{ aiTab === 'profile' ? 'active' : '' }}"
-          data-tab="profile"
-          bindtap="switchAiTab"
-        >客户画像</view>
-        <view
-          class="ai-tab {{ aiTab === 'talk' ? 'active' : '' }}"
-          data-tab="talk"
-          bindtap="switchAiTab"
-        >推荐话术</view>
-      </view>
-
-      <scroll-view class="ai-body" scroll-y>
-        <!-- Tab 1 销售建议 -->
-        <block wx:if="{{ aiTab === 'advice' }}">
-          <!-- 客资分析：基于沟通证据的判断；专家建议为空时不显示第二段 -->
-          <view class="ai-section" wx:if="{{ aiResult.customerAnalysis }}">
-            <view class="ai-section-title">客资分析</view>
-            <text class="ai-text">{{ aiResult.customerAnalysis }}</text>
-          </view>
-
-          <view class="ai-section" wx:if="{{ aiResult.expertAdvice }}">
-            <view class="ai-section-title">小叮当专家建议</view>
-            <text class="ai-text">{{ aiResult.expertAdvice }}</text>
-          </view>
-
-          <view class="ai-section">
-            <view class="ai-section-title">下一步行动</view>
-            <block wx:if="{{ aiResult.recommendations.length }}">
-              <view
-                class="ai-rec-item"
-                wx:for="{{ aiResult.recommendations }}"
-                wx:key="index"
-              >
-                <view class="ai-rec-head">
-                  <view class="ai-rec-index">{{ item.index }}</view>
-                  <text class="ai-rec-title">{{ item.title }}</text>
-                  <view class="ai-tag {{ item.priorityClass }}">{{ item.priorityLabel }}</view>
-                </view>
-                <text class="ai-rec-reason" wx:if="{{ item.reason }}">判断依据：{{ item.reason }}</text>
-                <text class="ai-rec-action" wx:if="{{ item.action }}">{{ item.action }}</text>
-              </view>
-            </block>
-            <text class="ai-empty" wx:elif="{{ !aiStreaming }}">暂无明确行动建议</text>
-          </view>
-
-          <view class="ai-section" wx:if="{{ aiResult.nextFollowUpTiming }}">
-            <view class="ai-section-title">建议联系时机</view>
-            <text class="ai-text">{{ aiResult.nextFollowUpTiming }}</text>
-          </view>
-
-          <view class="ai-section" wx:if="{{ aiResult.riskAlerts.length }}">
-            <view class="ai-section-title">需要留意</view>
-            <view
-              class="ai-risk-item"
-              wx:for="{{ aiResult.riskAlerts }}"
-              wx:key="index"
-            >{{ item }}</view>
-          </view>
-        </block>
-
-        <!-- Tab 2 客户画像 -->
-        <block wx:elif="{{ aiTab === 'profile' }}">
-          <view class="ai-section">
-            <view class="ai-section-title">画像标签</view>
-            <view class="ai-tag-wrap" wx:if="{{ aiResult.tags.length }}">
-              <view
-                class="ai-profile-tag"
-                wx:for="{{ aiResult.tags }}"
-                wx:key="index"
-              >{{ item }}</view>
-            </view>
-            <text class="ai-empty" wx:elif="{{ !aiStreaming }}">暂无足够信息形成标签</text>
-          </view>
-
-          <view class="ai-section">
-            <view class="ai-section-title">核心需求</view>
-            <view
-              class="ai-bullet-item"
-              wx:for="{{ aiResult.keyNeeds }}"
-              wx:key="index"
-            >{{ item }}</view>
-            <text class="ai-empty" wx:if="{{ !aiStreaming && !aiResult.keyNeeds.length }}">尚未识别</text>
-          </view>
-
-          <view class="ai-section">
-            <view class="ai-section-title">顾虑与异议</view>
-            <view
-              class="ai-bullet-item"
-              wx:for="{{ aiResult.objections }}"
-              wx:key="index"
-            >{{ item }}</view>
-            <text class="ai-empty" wx:if="{{ !aiStreaming && !aiResult.objections.length }}">暂无明确记录</text>
-          </view>
-        </block>
-
-        <!-- Tab 3 推荐话术 -->
-        <block wx:else>
-          <view class="ai-section">
-            <block wx:if="{{ aiResult.talkTracks.length }}">
-              <view
-                class="ai-talk-item"
-                wx:for="{{ aiResult.talkTracks }}"
-                wx:key="index"
-              >
-                <view class="ai-talk-head">
-                  <view class="ai-talk-head-left">
-                    <text class="ai-talk-scenario">{{ item.scenario }}</text>
-                    <text class="ai-talk-objective" wx:if="{{ item.objective }}">目的：{{ item.objective }}</text>
-                  </view>
-                  <view
-                    class="ai-talk-copy"
-                    catchtap="copyTalkTrack"
-                    data-content="{{ item.content }}"
-                  >复制</view>
-                </view>
-                <text class="ai-talk-content" wx:if="{{ item.content }}">{{ item.content }}</text>
-              </view>
-            </block>
-            <text class="ai-empty" wx:elif="{{ !aiStreaming }}">暂无推荐话术</text>
-          </view>
-        </block>
-
-        <view class="ai-basis" wx:if="{{ aiResult.basisStatement }}">AI 分析依据：{{ aiResult.basisStatement }}</view>
-      </scroll-view>
-    </block>
-  </view>
 
   <!-- ======== 单条跟进记录 AI 分析：共用全屏面板（components/ai-advice-panel） ======== -->
   <ai-advice-panel

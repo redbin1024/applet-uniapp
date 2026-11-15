@@ -10,6 +10,10 @@ const {
   MAX_CONTENT_CHARS,
   ERROR_KIND,
 } = require('../../../../services/customerFollowUpAdvice.js');
+const {
+  streamAnalyzeCustomer,
+  analyzeCustomer,
+} = require('../../../../services/customerAiAnalysis.js');
 const App = getApp();
 
 /** 思考过程只作过程提示，模型可能连续输出数千字：只保留尾部，避免撑破固定高度的卡片 */
@@ -109,6 +113,12 @@ Page({
     aiAdviceError: '',        // 非空即错误态
     aiAdvicePartial: false,   // 错误时是否已展示过部分结果（断流未完成）
 
+    // ---- 客资分析 + 小叮当专家建议：与上面的点评同时展示，走客资分析接口 ----
+    aiCustomerAnalysis: '',   // 客资分析正文
+    aiExpertAdvice: '',       // 小叮当专家建议正文
+    aiCustomerStatus: 'idle', // 'idle' | 'streaming' | 'done' | 'error'
+    aiCustomerError: '',      // 客资分析失败原因（按后端 msg 展示）
+
     // 全屏窗口是自绘的固定层，要盖住状态栏，头部得自己让开状态栏和右上角胶囊
     aiHeaderTop: 44,          // px，头部内容顶部偏移
     aiCapsuleReserve: 100,    // px，头部右侧给胶囊让出的宽度
@@ -122,6 +132,9 @@ Page({
     // 历史记录按 stepList 下标存，草稿按当前文字校验（改字即失效）
     this.recordAdviceCache = {};
     this.draftAdviceCache = null;
+    // 客资分析 / 专家建议按客资缓存，同一页面内不重复请求
+    this.aiCustomerCache = null;
+    this.aiCustomerSeq = 0;
     // 从客资卡片「AI 分析」进入时带 scrollToAi=1，首屏渲染后定位到写跟进输入区
     this.scrollToAiEntry = options.scrollToAi === '1';
 
@@ -224,6 +237,7 @@ Page({
   onUnload() {
     // 关闭页面即中止在途生成，服务端检测到断线后会取消上游
     this.abortAdvice();
+    this.abortCustomerAnalysis();
     if (this.aiScrollTimer) clearTimeout(this.aiScrollTimer);
   },
 
@@ -333,6 +347,105 @@ Page({
     this.adviceTask = null;
   },
 
+  /** 作废在途的客资分析请求 */
+  abortCustomerAnalysis() {
+    this.aiCustomerSeq = (this.aiCustomerSeq || 0) + 1;
+    if (this.customerTask && this.customerTask.abort) this.customerTask.abort();
+    this.customerTask = null;
+  },
+
+  /**
+   * 加载客资分析 + 小叮当专家建议（客资级接口）。
+   * 与跟进点评同时展示；失败时只隐藏这两段，不影响点评窗口。
+   */
+  loadCustomerAnalysis() {
+    const customerId = String(this.data.customerId || '');
+    if (!customerId) return;
+
+    // 同一客资已拿到结果：直接复用
+    const cache = this.aiCustomerCache;
+    if (cache && cache.customerId === customerId) {
+      this.setData({
+        aiCustomerAnalysis: cache.customerAnalysis || '',
+        aiExpertAdvice: cache.expertAdvice || '',
+        aiCustomerStatus: 'done',
+      });
+      return;
+    }
+    // 同一客资正在生成：不重复发请求
+    if (this.data.aiCustomerStatus === 'streaming') return;
+
+    this.abortCustomerAnalysis();
+    const seq = this.aiCustomerSeq;
+    const isCurrent = () => seq === this.aiCustomerSeq;
+    console.log('[客资分析] 发起请求', customerId);
+    this.setData({ aiCustomerAnalysis: '', aiExpertAdvice: '', aiCustomerError: '', aiCustomerStatus: 'streaming' });
+
+    const applyField = (field, value) => {
+      if (field === 'customerAnalysis') {
+        this.setData({ aiCustomerAnalysis: String(value || '').trim() });
+      } else if (field === 'expertAdvice') {
+        this.setData({ aiExpertAdvice: String(value || '').trim() });
+      }
+    };
+    const finish = data => {
+      const customerAnalysis = String((data && data.customerAnalysis) || '').trim();
+      const expertAdvice = String((data && data.expertAdvice) || '').trim();
+      this.aiCustomerCache = { customerId, customerAnalysis, expertAdvice };
+      this.setData({
+        aiCustomerAnalysis: customerAnalysis,
+        aiExpertAdvice: expertAdvice,
+        aiCustomerStatus: 'done',
+      });
+    };
+
+    if (!supportsChunkedRequest()) {
+      analyzeCustomer(customerId)
+        .then(data => {
+          if (!isCurrent()) return;
+          console.log('[客资分析] 同步结果', data);
+          finish(data);
+        })
+        .catch(error => {
+          if (!isCurrent()) return;
+          console.warn('[客资分析] 生成失败', error && error.kind, error && error.message, error);
+          this.setData({
+            aiCustomerStatus: 'error',
+            aiCustomerError: (error && error.message) || '客资分析暂时不可用',
+          });
+        });
+      return;
+    }
+
+    this.customerTask = streamAnalyzeCustomer(customerId, {
+      onSection: (field, value) => {
+        if (!isCurrent()) return;
+        console.log('[客资分析] 增量字段', field, value);
+        applyField(field, value);
+      },
+      onResult: data => {
+        if (!isCurrent()) return;
+        console.log('[客资分析] 完整结果', data);
+        this.customerTask = null;
+        finish(data);
+      },
+      onError: error => {
+        if (!isCurrent()) return;
+        console.warn('[客资分析] 生成失败', error && error.kind, error && error.message, error);
+        this.customerTask = null;
+        this.setData({
+          aiCustomerStatus: 'error',
+          aiCustomerError: (error && error.message) || '客资分析暂时不可用',
+        });
+      },
+    });
+  },
+
+  /** 客资分析失败后手动重试 */
+  retryCustomerAnalysis() {
+    this.loadCustomerAnalysis();
+  },
+
   /** 草稿「AI 点评」入口 */
   runAiAdvice() {
     const content = (this.data.followContent || '').trim();
@@ -358,6 +471,8 @@ Page({
       wx.showToast({ title: '请先填写跟进内容', icon: 'none', duration: 1600 });
       return;
     }
+    // 客资分析与专家建议同屏展示：打开面板时并行加载
+    this.loadCustomerAnalysis();
     // 当前展示的是某条记录的点评，但这段草稿之前分析过：直接展示草稿的旧结果
     const draftCache = this.draftAdviceCache;
     if (draftCache && draftCache.content === content && draftCache.advice && draftCache.advice.hasContent) {
@@ -403,6 +518,8 @@ Page({
       return;
     }
     const context = this.recordAdviceContext(record);
+    // 客资分析与专家建议同屏展示：打开面板时并行加载
+    this.loadCustomerAnalysis();
 
     // 同一条记录正在生成：只把窗口重新展开
     if (
@@ -482,6 +599,7 @@ Page({
   /** 统一提交流程：草稿点评和历史记录点评共用，meta 记录来源用于缓存与窗口标题 */
   submitAdvice(content, meta) {
     this.abortAdvice();          // 重新分析先中止上一条
+    this.loadCustomerAnalysis();     // 客资分析与点评并行展示
     this.aiAdviceContent = content;
     if (!supportsChunkedRequest()) {
       this.runAdviceSync(content, meta);
@@ -503,8 +621,17 @@ Page({
       aiAdvicePartial: false,
     });
 
+    console.log('[跟进AI点评] 发起请求', {
+      source: meta.source,
+      recordIndex: meta.recordIndex,
+      content,
+    });
     this.adviceTask = streamFollowUpAdvice({
       content,
+      onStart: data => {
+        if (!isCurrent()) return;
+        console.log('[跟进AI点评] 开始', data);
+      },
       onThinking: text => {
         if (!isCurrent()) return;
         const merged = this.data.aiAdviceThinking + text;
@@ -514,6 +641,7 @@ Page({
       },
       onSection: (field, value) => {
         if (!isCurrent()) return;
+        console.log('[跟进AI点评] 增量字段', field, value);
         const next = mergeAdviceSection(this.data.aiAdvice || createAdvice(), field, value);
         const patch = { aiAdvice: next };
         // 结果已经开始返回，思考过程让位给结果
@@ -525,6 +653,7 @@ Page({
       },
       onResult: data => {
         if (!isCurrent()) return;
+        console.log('[跟进AI点评] 完整结果', data);
         this.adviceTask = null;
         const advice = adviceFromResult(data);
         this.cacheAdviceResult(meta, content, advice);
@@ -538,6 +667,7 @@ Page({
       },
       onError: error => {
         if (!isCurrent()) return;
+        console.warn('[跟进AI点评] 生成失败', error && error.kind, error && error.message, error);
         this.handleAdviceError(error);
       },
     });
@@ -571,15 +701,22 @@ Page({
       aiAdviceError: '',
       aiAdvicePartial: false,
     });
+    console.log('[跟进AI点评] 发起同步请求', {
+      source: meta.source,
+      recordIndex: meta.recordIndex,
+      content,
+    });
     adviseFollowUp(content)
       .then(data => {
         if (!isCurrent()) return;
+        console.log('[跟进AI点评] 同步结果', data);
         const advice = adviceFromResult(data);
         this.cacheAdviceResult(meta, content, advice);
         this.setData({ aiAdvice: advice, aiAdviceStatus: 'done', aiAdviceError: '' });
       })
       .catch(error => {
         if (!isCurrent()) return;
+        console.warn('[跟进AI点评] 生成失败', error && error.kind, error && error.message, error);
         this.handleAdviceError(error);
       });
   },

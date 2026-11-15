@@ -209,12 +209,18 @@
     thinking-trimmed="{{ aiAdviceThinkingTrimmed }}"
     error="{{ aiAdviceError }}"
     partial="{{ aiAdvicePartial }}"
+    customer-analysis="{{ aiCustomerAnalysis }}"
+    expert-advice="{{ aiExpertAdvice }}"
+    customer-loading="{{ aiCustomerStatus === 'streaming' }}"
+    customer-status="{{ aiCustomerStatus }}"
+    customer-error="{{ aiCustomerError }}"
     error-title="暂时无法生成点评"
     empty-title="本次没有生成有效点评"
     empty-text="{{ aiAdviceSource === 'record' ? '可以重新分析这条记录' : '可以补充跟进内容后重新分析' }}"
     retry-text="重试"
     bind:close="closeAiPanel"
     bind:retry="retryAdvice"
+    bind:customerretry="retryCustomerAnalysis"
   ></ai-advice-panel>
 
   <!-- 原生 page-container：只用它的「返回先关窗」能力。

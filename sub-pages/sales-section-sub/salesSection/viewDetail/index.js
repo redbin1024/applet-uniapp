@@ -55,6 +55,14 @@ function formatAnalyzedAt(value) {
   return /^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}/.test(s) ? s.slice(5, 16) : '';
 }
 
+/** 面板工具栏说明：基于多少条记录、生成时间 */
+function aiMetaOf(result) {
+  if (!result) return '读取最近跟进记录生成分析';
+  const count = Number(result.followUpCount) || 0;
+  const at = result.analyzedAtShort ? ` · ${result.analyzedAtShort}` : '';
+  return `基于 ${count} 条跟进记录${at}`;
+}
+
 /** 意向度配色：含「高」绿、含「中」橙，其余灰。注意别复用列表徽章的 .intent-* */
 function intentClassOf(level) {
   const s = level ? String(level) : '';
@@ -178,15 +186,16 @@ Page({
     capsuleHeight: "",
     navbarHeight: "",
 
-    // ---- 客资 AI 分析抽屉 ----
+    // ---- 客资 AI 分析（共用全屏面板 components/ai-advice-panel） ----
     aiPanelVisible: false,
+    aiPanelStatus: 'idle',  // 'idle' | 'streaming' | 'done' | 'error'
+    aiMeta: '读取最近跟进记录生成分析',
     aiLoading: false,
     aiError: '',          // 非空即错误态
     aiResult: null,       // 归一化后的报告，null 表示尚未拿到结果
     aiResultVisible: false, // 是否渲染结果主体（流式期间先到字段才置 true）
     aiThinking: '',       // 流式思考片段，按到达顺序拼接（不进结果）
     aiStreaming: false,   // 是否正在流式生成
-    aiTab: 'advice',      // 'advice' | 'profile' | 'talk'
     aiCustomerId: '',     // 字符串！绝不被后端返回值覆盖
     aiCustomerName: '',
 
@@ -288,7 +297,7 @@ Page({
   },
 
   // ========== 客资 AI 分析 ==========
-  /** 详情页入口：客资 ID 和姓名都已在页面 data 里，不需要从 dataset 取 */
+  /** 详情页入口：客资分析与小叮当专家建议在同一面板内同时展示 */
   openAiAnalysis() {
     const customerId = toIdString(this.data.customerId);
     if (!customerId) return;
@@ -301,7 +310,8 @@ Page({
     this.aiThinkingFull = '';
     this.setData({
       aiPanelVisible: true,
-      aiTab: 'advice',
+      aiPanelStatus: 'idle',
+      aiMeta: '读取最近跟进记录生成分析',
       aiCustomerId: customerId,
       aiCustomerName: customerName,
       aiError: '',
@@ -319,13 +329,6 @@ Page({
     this.setData({ aiPanelVisible: false });
   },
 
-  switchAiTab(e) {
-    const tab = e.currentTarget.dataset.tab;
-    if (tab && tab !== this.data.aiTab) {
-      this.setData({ aiTab: tab });
-    }
-  },
-
   /**
    * @param {string} customerId 字符串 ID
    * @param {boolean} force 为 true 时绕过前端内存复用，重新拉取（后端会重读资料）
@@ -335,10 +338,14 @@ Page({
     if (!key) return;
     if (this.data.aiLoading) return;   // 防重复点击
 
+    this.aiCache = this.aiCache || {};
+
     if (!force) {
-      const cached = this.aiCache && this.aiCache[key];
+      const cached = this.aiCache[key];
       if (cached && Date.now() - cached.fetchedAt < AI_REUSE_MS) {
         this.setData({
+          aiPanelStatus: 'done',
+          aiMeta: aiMetaOf(cached.result),
           aiResult: cached.result,
           aiResultVisible: true,
           aiError: '',
@@ -356,7 +363,14 @@ Page({
     // 流式时思考过程与 section 会持续到来，界面始终有反馈，不再干等 30-60 秒
     this.aiRawResult = {};
     this.aiThinkingFull = '';
-    this.setData({ aiLoading: true, aiError: '', aiThinking: '', aiStreaming: false });
+    this.setData({
+      aiPanelStatus: 'streaming',
+      aiMeta: 'AI 正在生成，内容实时更新',
+      aiLoading: true,
+      aiError: '',
+      aiThinking: '',
+      aiStreaming: false,
+    });
 
     if (!supportsChunkedRequest()) {
       this.loadAiAnalysisSync(key, seq);
@@ -366,6 +380,10 @@ Page({
     const isCurrent = () => seq === this.aiSeq;
     this.setData({ aiStreaming: true });
     this.aiTask = streamAnalyzeCustomer(key, {
+      onStart: data => {
+        if (!isCurrent()) return;
+        console.log('[客资AI分析] 开始', data);
+      },
       onThinking: text => {
         if (!isCurrent()) return;
         // 面板高度有限，只把尾部片段放进 data 展示；完整思考不进入结果
@@ -374,18 +392,26 @@ Page({
       },
       onSection: (field, value) => {
         if (!isCurrent()) return;
+        console.log('[客资AI分析] 增量字段', field, value);
         // section 只带一个顶层字段，合并进原始结果后按同一套规则归一化
         this.aiRawResult = Object.assign({}, this.aiRawResult, { [field]: value });
         this.applyAiResult(this.aiRawResult, true);
       },
       onResult: data => {
         if (!isCurrent()) return;
+        console.log('[客资AI分析] 完整结果', data);
         this.aiTask = null;
         this.aiRawResult = data || {};
         const result = this.applyAiResult(data, false);
-        this.aiCache = this.aiCache || {};
         this.aiCache[key] = { result, fetchedAt: Date.now() };
-        this.setData({ aiLoading: false, aiStreaming: false, aiError: '', aiThinking: '' });
+        this.setData({
+          aiPanelStatus: 'done',
+          aiMeta: aiMetaOf(result),
+          aiLoading: false,
+          aiStreaming: false,
+          aiError: '',
+          aiThinking: '',
+        });
       },
       onError: error => {
         if (!isCurrent()) return;
@@ -400,10 +426,17 @@ Page({
     analyzeCustomer(key)
       .then(data => {
         if (seq !== this.aiSeq) return;   // 已切客资，丢弃
+        console.log('[客资AI分析] 同步结果', data);
         const result = this.applyAiResult(data, false);
         this.aiCache = this.aiCache || {};
         this.aiCache[key] = { result, fetchedAt: Date.now() };
-        this.setData({ aiLoading: false, aiStreaming: false, aiError: '' });
+        this.setData({
+          aiPanelStatus: 'done',
+          aiMeta: aiMetaOf(result),
+          aiLoading: false,
+          aiStreaming: false,
+          aiError: '',
+        });
       })
       .catch(error => {
         if (seq !== this.aiSeq) return;
@@ -425,13 +458,16 @@ Page({
   },
 
   handleAiError(key, error) {
+    console.warn('[客资AI分析] 生成失败', error && error.kind, error && error.message, error);
     // 只收到部分 section 后断流：保留已展示内容，标记未完成，不自动重试
     const incomplete = !!(error && error.kind === ERROR_KIND.INCOMPLETE);
+    const errorMessage = resolveAiErrorMessage(error);
     if (incomplete && this.data.aiResultVisible) {
       this.setData({
+        aiPanelStatus: 'error',
         aiLoading: false,
         aiStreaming: false,
-        aiError: resolveAiErrorMessage(error),
+        aiError: errorMessage,
       });
       return;
     }
@@ -439,12 +475,13 @@ Page({
     // 同时丢弃该客资的缓存，否则关掉重开会"复活"上一次的旧报告
     if (this.aiCache) delete this.aiCache[key];
     this.setData({
+      aiPanelStatus: 'error',
       aiLoading: false,
       aiStreaming: false,
       aiThinking: '',
       aiResult: null,
       aiResultVisible: false,
-      aiError: resolveAiErrorMessage(error),
+      aiError: errorMessage,
     });
   },
 

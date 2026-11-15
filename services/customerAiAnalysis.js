@@ -1,7 +1,12 @@
 /**
  * 客资 AI 分析（移动端）
  *
- * POST /mp/ai/customer-analysis/{customerId}
+ * 综合分析：
+ *   POST /mp/ai/customer-analysis/{customerId}
+ *   POST /mp/ai/customer-analysis/{customerId}/stream
+ * 小叮当专家建议（独立分析，缓存与综合分析隔离）：
+ *   POST /mp/ai/customer-analysis/{customerId}/expert-advice
+ *   POST /mp/ai/customer-analysis/{customerId}/expert-advice/stream
  *
  * 为什么不用 utils/request.js：
  * 该文件在 statusCode=200 且 body.code===401 时既不 resolve 也不 reject，
@@ -77,11 +82,13 @@ function toIdString(value) {
 }
 
 /**
+ * 同步分析的公共实现。
  * @param {string|number} customerId 客资 ID（按字符串使用）
+ * @param {string} pathSuffix '' | '/expert-advice'
  * @returns {Promise<Object>} 成功 resolve 后端 data 原样返回；
  *                            失败必定 reject(Error)，错误对象带 kind 字段
  */
-function analyzeCustomer(customerId) {
+function requestAnalysis(customerId, pathSuffix) {
   const id = toIdString(customerId);
   if (!id) {
     return Promise.reject(makeError(ERROR_KIND.BUSINESS, '缺少客资标识'));
@@ -90,7 +97,7 @@ function analyzeCustomer(customerId) {
   return new Promise((resolve, reject) => {
     try {
       wx.request({
-        url: `${api.customerAiAnalysis}/${id}`,
+        url: `${api.customerAiAnalysis}/${id}${pathSuffix || ''}`,
         method: 'POST',
         header: getHeaders(),
         timeout: TIMEOUT,
@@ -171,10 +178,20 @@ function analyzeCustomer(customerId) {
   });
 }
 
+/** 客资综合分析（同步） */
+function analyzeCustomer(customerId) {
+  return requestAnalysis(customerId, '');
+}
+
+/** 小叮当专家建议（同步，独立分析，缓存与综合分析隔离） */
+function analyzeCustomerExpertAdvice(customerId) {
+  return requestAnalysis(customerId, '/expert-advice');
+}
+
 /**
- * 客资分析流式版（推荐）。
+ * 流式分析的公共实现（综合分析 / 专家建议共用）。
  *
- * 优先 POST /{customerId}/stream；若该路径在网关或服务端还不存在
+ * 优先 POST /{customerId}{suffix}/stream；若该路径在网关或服务端还不存在
  * （404 / 405 / 501），退回同一个同步路径并带 Accept 头。服务端若忽略
  * Accept 继续返回普通 JSON，utils/sseStream.js 会把该 JSON 当成一次完整
  * 的 result，行为等价于旧的同步接口 —— 不会产生第二次模型调用。
@@ -187,9 +204,11 @@ function analyzeCustomer(customerId) {
  * @param {Function} [handlers.onResult]   (data) 完整结果，字段与同步接口 data 一致
  * @param {Function} [handlers.onError]    (Error) 带 kind
  * @param {Function} [handlers.onComplete] () 仅在收到 result 后回调
+ * @param {string} [pathSuffix] '' | '/expert-advice'
  * @returns {{ abort: Function }}
  */
-function streamAnalyzeCustomer(customerId, handlers) {
+function streamAnalysis(customerId, handlers, pathSuffix) {
+  const suffix = pathSuffix || '';
   const opts = handlers || {};
   const id = toIdString(customerId);
   if (!id) {
@@ -240,7 +259,7 @@ function streamAnalyzeCustomer(customerId, handlers) {
       onError(error) {
         if (state.aborted) return;
         if (allowFallback && isEndpointMissing(error && error.status)) {
-          open(`${api.customerAiAnalysis}/${id}`, false);
+          open(`${api.customerAiAnalysis}/${id}${suffix}`, false);
           return;
         }
         if (opts.onError) opts.onError(error);
@@ -249,7 +268,7 @@ function streamAnalyzeCustomer(customerId, handlers) {
     });
   }
 
-  open(`${api.customerAiAnalysisStream}/${id}/stream`, true);
+  open(`${api.customerAiAnalysisStream}/${id}${suffix}/stream`, true);
 
   return {
     abort() {
@@ -259,9 +278,21 @@ function streamAnalyzeCustomer(customerId, handlers) {
   };
 }
 
+/** 客资综合分析（流式，推荐） */
+function streamAnalyzeCustomer(customerId, handlers) {
+  return streamAnalysis(customerId, handlers, '');
+}
+
+/** 小叮当专家建议（流式，独立分析，缓存与综合分析隔离） */
+function streamAnalyzeCustomerExpertAdvice(customerId, handlers) {
+  return streamAnalysis(customerId, handlers, '/expert-advice');
+}
+
 module.exports = {
   analyzeCustomer,
+  analyzeCustomerExpertAdvice,
   streamAnalyzeCustomer,
+  streamAnalyzeCustomerExpertAdvice,
   ERROR_KIND,
   toIdString,
   supportsChunkedRequest,

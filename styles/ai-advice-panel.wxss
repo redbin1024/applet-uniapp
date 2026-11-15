@@ -161,6 +161,17 @@
   text-overflow: ellipsis;
 }
 
+/* 标题旁的对象名称（客资姓名） */
+.aa-panel-name {
+  font-size: 24rpx;
+  color: #94a3b8;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex-shrink: 0;
+  max-width: 240rpx;
+}
+
 /* 头部状态胶囊：分析中 / 已中断 / 已完成 */
 .aa-panel-status {
   display: flex;
@@ -520,6 +531,28 @@
 
 .aa-advice-section {
   margin-bottom: 24rpx;
+}
+
+/* 小叮当专家建议正文 / 生成中占位 */
+.aa-expert-text {
+  display: block;
+  font-size: 26rpx;
+  color: #334155;
+  line-height: 1.78;
+  white-space: pre-wrap;
+}
+.aa-expert-loading {
+  display: block;
+  padding: 8rpx 0;
+  font-size: 24rpx;
+  color: #94a3b8;
+}
+.aa-expert-error {
+  display: block;
+  padding: 8rpx 0;
+  font-size: 24rpx;
+  color: #dc2626;
+  line-height: 1.6;
 }
 
 /* 标题：渐变竖条 + 渐变文字 + 右侧渐隐横线，像一块功能区块的分区标题 */
