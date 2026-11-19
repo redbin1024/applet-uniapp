@@ -213,6 +213,7 @@
         "salesSection/mySigning/index",
         "salesSection/guestCapital/index",
         "salesSection/index",
+        "salesSection/aiAnalysis/index",
         "salesSection/sign/index",
         "salesSection/signDetails/index",
         "salesSection/signatureDetails/index",

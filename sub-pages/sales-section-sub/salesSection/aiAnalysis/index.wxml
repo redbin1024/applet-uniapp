@@ -1,0 +1,365 @@
+<wxs src="../../../../wxs/filter.wxs" module="filter"></wxs>
+
+<view class="page-container">
+  <navigation
+    background="{{ bgColor }}"
+    color="{{ wzColor }}"
+    title="AI 客资分析"
+    isSowArrow="{{ true }}"
+  ></navigation>
+
+  <!-- 固定头部：意向 Tab + 搜索筛选 -->
+  <view class="ai-header" style="top: {{ navTotalHeight }}px;">
+    <!-- Tab 栏 -->
+    <view class="intent-tabs">
+      <view
+        wx:for="{{ tabList }}"
+        wx:key="index"
+        bindtap="titleClick"
+        data-index="{{ index }}"
+        data-intentleve="{{ item.name }}"
+        class="intent-tab {{ currentIndex == index ? 'active' : '' }}"
+        style="color: {{
+          currentIndex == index ? item.activeColor : '#9ca3af'
+        }}"
+      >
+        <text class="intent-name">{{ item.name }}</text>
+        <text
+          class="intent-count"
+          style="opacity: {{ currentIndex == index ? 1 : 0.6 }}"
+          >({{
+            index == 0
+              ? myStats.highIntent
+              : index == 1
+                ? myStats.mediumIntent
+                : index == 2
+                  ? myStats.lowIntent
+                  : myStats.highIntent +
+                    myStats.mediumIntent +
+                    myStats.lowIntent
+          }})</text
+        >
+        <view
+          class="active-line"
+          wx:if="{{ currentIndex == index }}"
+          style="background-color: {{ item.activeColor }}"
+        ></view>
+      </view>
+    </view>
+
+    <!-- 筛选器：非SALES 姓名搜索 + 负责人（同一行） -->
+    <view class="list-filters-col" wx:if="{{ !isSalesRole }}">
+      <view class="search-export-row">
+        <view class="search-wrap">
+          <view class="icon-svg icon-search search-icon"></view>
+          <input
+            type="text"
+            placeholder="请输入客户姓名"
+            bindinput="bindInput"
+            class="search-input"
+          />
+        </view>
+        <picker
+          bindchange="bindPickerChange4"
+          mode="selector"
+          value="{{ choiceIndex1 }}"
+          range="{{ userPage }}"
+          range-key="name"
+        >
+          <view class="filter-picker-btn">
+            <text class="filter-label">负责人:</text>
+            <text class="filter-value">{{ nickname }}</text>
+            <view class="icon-svg icon-chevron-down"></view>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 筛选器：SALES 姓名搜索 + 提醒状态（同一行） -->
+    <view class="list-filters-col" wx:if="{{ isSalesRole }}">
+      <view class="search-export-row">
+        <view class="search-wrap">
+          <view class="icon-svg icon-search search-icon"></view>
+          <input
+            type="text"
+            placeholder="请输入客户姓名"
+            bindinput="bindInput"
+            class="search-input"
+          />
+        </view>
+        <picker
+          bindchange="bindPickerChange"
+          value="{{ remindIndex }}"
+          range="{{ remindList }}"
+        >
+          <view class="filter-picker-btn">
+            <text class="filter-label">提醒:</text>
+            <text class="filter-value">{{ remindList[remindIndex] }}</text>
+            <view class="icon-svg icon-chevron-down"></view>
+          </view>
+        </picker>
+      </view>
+    </view>
+  </view>
+
+  <!-- 客户列表（样式与客资管理页一致） -->
+  <view class="list-section ai-list-section">
+    <view class="list-card">
+      <view class="customer-list">
+        <view
+          class="customer-item"
+          wx:for="{{ myPageList }}"
+          wx:key="index"
+          bindtap="onItemTap"
+          data-customerid="{{ item.customerId }}"
+          data-id="{{ item.customerId }}"
+        >
+          <!-- 顶部：头像 + 姓名电话 + 意向徽章 -->
+          <view class="item-header">
+            <view class="item-user-info">
+              <view class="avatar-bg">
+                <view class="icon-svg icon-user text-blue-600"></view>
+              </view>
+              <view class="user-details">
+                <view class="user-name-phone">
+                  <text class="user-name">{{ item.name }}</text>
+                  <view
+                    class="phone-wrap"
+                    wx:if="{{ item.tel }}"
+                    catchtap="phoneCall"
+                    data-tel="{{ item.tel }}"
+                  >
+                    <view class="icon-svg icon-phone"></view>
+                    <text class="user-phone">{{
+                      isSalesRole ? filter.toHide(item.tel) : item.tel
+                    }}</text>
+                  </view>
+                </view>
+                <view class="user-sales" wx:if="{{ !isSalesRole }}">
+                  <view class="icon-svg icon-user-small"></view>
+                  <text>业务负责人：</text>
+                  <text class="sales-name">{{ item.followerName || '未分配' }}</text>
+                </view>
+                <view class="user-sales" wx:if="{{ isSalesRole }}">
+                  <view
+                    class="follow-status-tag {{
+                      item.leadStatus == 'FOLLOWED_UP'
+                        ? 'tag-followed'
+                        : 'tag-not-followed'
+                    }}"
+                    >{{
+                      item.leadStatus == 'FOLLOWED_UP' ? '已跟进' : '未跟进'
+                    }}</view
+                  >
+                </view>
+              </view>
+            </view>
+            <view class="intent-badge-group">
+              <view
+                wx:if="{{ item.intentLeve }}"
+                class="intent-badge {{
+                  item.intentLeve == '高意向'
+                    ? 'intent-high'
+                    : item.intentLeve == '中意向'
+                      ? 'intent-medium'
+                      : 'intent-low'
+                }}"
+                >{{ item.intentLeve }}</view
+              >
+              <view wx:if="{{ item.isContract }}" class="contract-badge"
+                >已成交</view
+              >
+            </view>
+          </view>
+
+          <!-- 跟进日志 -->
+          <view
+            class="item-tracking"
+            wx:if="{{
+              item.intentLeveRecords && item.intentLeveRecords.length > 0
+            }}"
+          >
+            <view class="tracking-log">
+              <text class="log-note"
+                >最新日志：{{
+                  item.intentLeveRecords[item.intentLeveRecords.length - 1]
+                    .note
+                }}</text
+              >
+            </view>
+            <view
+              class="tracking-flow"
+              wx:if="{{ item.intentLeveRecords.length > 1 }}"
+            >
+              <view
+                class="flow-tag {{
+                  item.intentLeveRecords[0].intentLeve == '高意向'
+                    ? 'bg-red'
+                    : 'bg-blue'
+                }}"
+                >{{
+                  item.intentLeveRecords[0].intentLeve == '高意向'
+                    ? '高'
+                    : item.intentLeveRecords[0].intentLeve == '低意向'
+                      ? '低'
+                      : '中'
+                }}</view
+              >
+              <text class="flow-arrow">→</text>
+              <view
+                class="flow-tag {{
+                  item.intentLeveRecords[1].intentLeve == '高意向'
+                    ? 'bg-red'
+                    : 'bg-blue'
+                }}"
+                >{{
+                  item.intentLeveRecords[1].intentLeve == '高意向'
+                    ? '高'
+                    : item.intentLeveRecords[1].intentLeve == '低意向'
+                      ? '低'
+                      : '中'
+                }}</view
+              >
+            </view>
+          </view>
+
+          <!-- SALES额外信息行（意向/有效/到店） -->
+          <view class="item-meta-row" wx:if="{{ isSalesRole }}">
+            <view class="meta-tag">
+              <text class="meta-label">意向：</text>
+              <text
+                class="meta-val {{
+                  item.intentLeve == '中意向'
+                    ? 'meta-medium'
+                    : item.intentLeve == '低意向'
+                      ? 'meta-low'
+                      : 'meta-high'
+                }}"
+                >{{ item.intentLeve }}</text
+              >
+            </view>
+            <view class="meta-tag">
+              <text class="meta-label">有效：</text>
+              <text class="meta-val {{ item.isValid ? 'meta-yes' : 'meta-muted' }}">{{
+                item.isValid ? '是' : '否'
+              }}</text>
+            </view>
+            <view class="meta-tag">
+              <text class="meta-label">到店：</text>
+              <text class="meta-val {{ item.isToStore ? 'meta-yes' : 'meta-muted' }}">{{
+                item.isToStore ? '是' : '否'
+              }}</text>
+            </view>
+          </view>
+
+          <!-- 底部 footer — 非SALES -->
+          <view class="item-footer" wx:if="{{ !isSalesRole }}">
+            <view class="created-time">
+              <view class="icon-svg icon-clock"></view>
+              <text>创建时间：{{ item.createTime || '-' }}</text>
+            </view>
+            <view class="footer-btns footer-btns-right">
+              <view
+                class="ai-analysis-btn"
+                catchtap="onAiAnalysis"
+                data-customer-id="{{ item.customerId }}"
+                data-intent-leve="{{ item.intentLeve }}"
+                data-tag-id="{{ item.customerTagId }}"
+              >
+                <view class="icon-svg icon-sparkles ai-analysis-icon"></view>
+                <text>AI 分析</text>
+              </view>
+              <button
+                class="view-remark-btn view-trajectory-btn"
+                catchtap="onJumpTrajectory"
+                data-id="{{ item.customerId }}"
+                wx:if="{{ item.hasTrack }}"
+                >轨迹</button
+              >
+              <button class="view-remark-btn">备注</button>
+            </view>
+          </view>
+
+          <!-- 底部 footer — SALES -->
+          <view class="item-footer" wx:if="{{ isSalesRole }}">
+            <view class="created-time">
+              <view class="icon-svg icon-clock"></view>
+              <text>预产：{{ item.dueDate ? item.dueDate : '-' }}</text>
+            </view>
+            <view class="footer-btns">
+              <view
+                class="footer-tag-btn btn-sendback"
+                catchtap="sendBack"
+                data-id="{{ item.customerId }}"
+                wx:if="{{ item.followerId }}"
+                >退回公海</view
+              >
+              <view
+                class="ai-analysis-btn"
+                catchtap="onAiAnalysis"
+                data-customer-id="{{ item.customerId }}"
+                data-intent-leve="{{ item.intentLeve }}"
+                data-tag-id="{{ item.customerTagId }}"
+              >
+                <view class="icon-svg icon-sparkles ai-analysis-icon"></view>
+                <text>AI 分析</text>
+              </view>
+              <view
+                class="footer-tag-btn btn-follow"
+                catchtap="onClick"
+                data-item="{{ item }}"
+                >写跟进</view
+              >
+            </view>
+          </view>
+
+          <!-- SALES底部操作按钮（电话/提醒/查看） -->
+          <view class="item-actions" wx:if="{{ isSalesRole }}">
+            <view
+              class="action-item"
+              catchtap="phoneCall"
+              data-tel="{{ item.tel }}"
+            >
+              <view class="icon-svg action-icon icon-phone text-blue-600"></view>
+              <text class="action-text">打电话</text>
+            </view>
+            <view
+              class="action-item"
+              catchtap="onJumpChexk"
+              data-index="1"
+              data-id="{{ item.reminderId }}"
+              data-customerId="{{ item.customerId }}"
+            >
+              <view class="icon-svg action-icon icon-bell text-amber-600"></view>
+              <text class="action-text">{{
+                item.reminderId ? '修改提醒' : '创建提醒'
+              }}</text>
+            </view>
+            <view
+              class="action-item"
+              catchtap="onJumpChexk"
+              data-index="2"
+              data-id="{{ item.customerId }}"
+            >
+              <view class="icon-svg action-icon icon-eye text-gray-500"></view>
+              <text class="action-text">查看</text>
+            </view>
+            <view
+              class="action-item"
+              catchtap="onJumpTrajectory"
+              data-id="{{ item.customerId }}"
+              wx:if="{{ item.hasTrack }}"
+            >
+              <view class="icon-svg action-icon icon-activity text-cyan-600"></view>
+              <text class="action-text">轨迹</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="ai-empty" wx:if="{{ !toLoad && myPageList.length === 0 }}">
+          暂无客资
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

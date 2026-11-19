@@ -1,6 +1,6 @@
-/** 官网小程序 */
-const OFFICIAL_SITE_APPID = 'wx573564cfaa3b019d';
-const OFFICIAL_SITE_PATH = 'pages/index/index';
+/** 门店系统小程序（租户 309485） */
+const STORE_SYSTEM_APPID = 'wx1df89e340decbc7a';
+const STORE_SYSTEM_PATH = 'pages/home/index?tenantId=309485';
 
 Component({
 	properties: {
@@ -60,7 +60,7 @@ Component({
 
 			const adminOnlyIds = ['setup_config'];
 			const isAdmin = ['ADMIN', 'APP_SUPER_ADMIN', 'BOSS'].includes(roleCode);
-			const roomSystemAllowed = ['customer', 'order', 'room', 'setup_config', 'official_site', 'other', 'material', 'analytics', 'menu_manage'];
+			const roomSystemAllowed = ['customer', 'order', 'room', 'analytics', 'ai_customer_analysis', 'setup_config', 'store_system', 'other', 'material', 'menu_manage'];
 			const postpartumAllowed = ['partum', 'postpartum_leave', 'customer', 'service_record', 'postpartum_order', 'material'];
 			const salesManagerAllowed = ['customer', 'order', 'room', 'analytics'];
 
@@ -138,6 +138,7 @@ Component({
 					'default': "/pages/HTconfiguration/index"
 				},
 				setup_config: "/sub-pages/boss-terminal-sub/setupConfig/setupConfig",
+				ai_customer_analysis: "/sub-pages/sales-section-sub/salesSection/aiAnalysis/index",
 				analytics: {
 					'SALES': "/sub-pages/analysis-sub/dataAnalysis/index",
 					'SALES_MANAGER': "/sub-pages/analysis-sub/dataAnalysis/index",
@@ -148,14 +149,14 @@ Component({
 				other: "/sub-pages/guest-capital-sub/otherFunctions/index"
 			};
 
-			// 官网：直接打开官网小程序
-			if (id === 'official_site') {
+			// 门店系统：打开门店小程序并携带租户 309485
+			if (id === 'store_system') {
 				wx.navigateToMiniProgram({
-					appId: OFFICIAL_SITE_APPID,
-					path: OFFICIAL_SITE_PATH,
+					appId: STORE_SYSTEM_APPID,
+					path: STORE_SYSTEM_PATH,
 					fail() {
 						wx.showToast({
-							title: '打开官网失败，请稍后重试',
+							title: '打开门店系统失败，请稍后重试',
 							icon: 'none'
 						});
 					}

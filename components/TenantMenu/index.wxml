@@ -124,7 +124,7 @@
   </view>
 </view>
 
-<!-- ======= 业务管理系统菜单（仅保留五个入口） ======= -->
+<!-- ======= 业务管理系统菜单 ======= -->
 <view wx:elif="{{isRoomSystem}}" class="tenant-grid">
   <!-- 1. 客资管理 -->
   <view class="tenant-card" bindtap="onMenuClick" data-id="customer">
@@ -153,7 +153,25 @@
     <view class="card-desc">智能化业务管理系统</view>
   </view>
 
-  <!-- 4. 搭建配置（仅管理员：房间配置 + 员工配置） -->
+  <!-- 4. 数据分析 -->
+  <view class="tenant-card" bindtap="onMenuClick" data-id="analytics">
+    <view class="icon-wrapper grad-rose">
+      <view class="icon-svg icon-barchart"></view>
+    </view>
+    <view class="card-title">数据分析</view>
+    <view class="card-desc">多维度数据驾驶舱</view>
+  </view>
+
+  <!-- 5. AI 客资分析（客资列表） -->
+  <view class="tenant-card" bindtap="onMenuClick" data-id="ai_customer_analysis">
+    <view class="icon-wrapper grad-violet">
+      <view class="icon-svg icon-sparkles"></view>
+    </view>
+    <view class="card-title">AI 客资分析</view>
+    <view class="card-desc">智能分析客资与跟进建议</view>
+  </view>
+
+  <!-- 6. 搭建配置（仅管理员：房间配置 + 员工配置） -->
   <view
     class="tenant-card {{ !isAdmin ? 'is-disabled' : '' }}"
     bindtap="onMenuClick"
@@ -169,16 +187,16 @@
     <view class="card-desc">{{ isAdmin ? '房间配置与员工配置' : '需要管理员权限' }}</view>
   </view>
 
-  <!-- 5. 官网 -->
-  <view class="tenant-card" bindtap="onMenuClick" data-id="official_site">
+  <!-- 7. 门店系统 -->
+  <view class="tenant-card" bindtap="onMenuClick" data-id="store_system">
     <view class="icon-wrapper grad-cyan">
       <view class="icon-svg icon-globe"></view>
     </view>
-    <view class="card-title">官网</view>
-    <view class="card-desc">打开官网小程序</view>
+    <view class="card-title">门店系统</view>
+    <view class="card-desc">打开门店小程序</view>
   </view>
 
-  <!-- 6. 其他功能 -->
+  <!-- 8. 其他功能 -->
   <view class="tenant-card" bindtap="onMenuClick" data-id="other">
     <view class="icon-wrapper grad-violet">
       <view class="icon-svg icon-settings"></view>
