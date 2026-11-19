@@ -12,7 +12,7 @@
         <view class="logo-dot"></view>
       </view>
       <view class="header-title-box">
-        <text class="header-title">{{ isRoomSystem ? '排房系统' : companyName || '宝妈小叮当' }}</text>
+        <text class="header-title">{{ isRoomSystem ? '业务管理系统' : companyName || '宝妈小叮当' }}</text>
         <text class="header-version">v2.0</text>
       </view>
     </view>
@@ -37,7 +37,7 @@
   <view class="hero-section">
     <view class="hero-card">
       <view class="hero-content">
-        <view class="hero-title">{{ isRoomSystem ? '排房系统' : '宝妈小叮当' }}</view>
+        <view class="hero-title">{{ isRoomSystem ? '业务管理系统' : '宝妈小叮当' }}</view>
         <view class="hero-subtitle" wx:if="{{ !isRoomSystem }}">
           <text class="text-highlight">助力宝妈</text>轻松安居，<text class="text-highlight">打造贴心</text>服务
         </view>
@@ -65,7 +65,7 @@
     <button show-message-card="true" open-type="contact" class="contact-btn">
       <text>联系我们</text>
     </button>
-    <view class="footer-copyright">Copyright 2026 宝妈排房系统</view>
+    <view class="footer-copyright">Copyright 2026 宝妈业务管理系统</view>
   </view>
 
 </view>

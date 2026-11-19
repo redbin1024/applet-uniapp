@@ -1,4 +1,4 @@
-<!-- ======= 「其他功能」页：排房系统中收起的菜单，全部禁用 ======= -->
+<!-- ======= 「其他功能」页：业务管理系统中收起的菜单，全部禁用 ======= -->
 <view wx:if="{{mode === 'others'}}" class="tenant-grid">
   <view
     class="tenant-card is-disabled"
@@ -99,7 +99,7 @@
       <view class="icon-svg icon-home"></view>
     </view>
     <view class="card-title">房态管理</view>
-    <view class="card-desc">智能化排房系统</view>
+    <view class="card-desc">智能化业务管理系统</view>
   </view>
 
   <!-- 4. 数据分析 -->
@@ -124,7 +124,7 @@
   </view>
 </view>
 
-<!-- ======= 排房系统菜单（仅保留六个入口） ======= -->
+<!-- ======= 业务管理系统菜单（仅保留五个入口） ======= -->
 <view wx:elif="{{isRoomSystem}}" class="tenant-grid">
   <!-- 1. 客资管理 -->
   <view class="tenant-card" bindtap="onMenuClick" data-id="customer">
@@ -150,39 +150,32 @@
       <view class="icon-svg icon-home"></view>
     </view>
     <view class="card-title">房态管理</view>
-    <view class="card-desc">智能化排房系统</view>
+    <view class="card-desc">智能化业务管理系统</view>
   </view>
 
-  <!-- 4. 房间管理（仅管理员） -->
+  <!-- 4. 搭建配置（仅管理员：房间配置 + 员工配置） -->
   <view
     class="tenant-card {{ !isAdmin ? 'is-disabled' : '' }}"
     bindtap="onMenuClick"
-    data-id="room_manage"
+    data-id="setup_config"
   >
     <view class="lock-badge" wx:if="{{ !isAdmin }}"
       ><view class="icon-lock"></view
     ></view>
     <view class="icon-wrapper {{ !isAdmin ? 'disabled-bg' : 'grad-indigo' }}">
-      <view class="icon-svg {{ !isAdmin ? 'disabled-icon' : '' }} icon-home"></view>
+      <view class="icon-svg {{ !isAdmin ? 'disabled-icon' : '' }} icon-settings"></view>
     </view>
-    <view class="card-title">房间管理</view>
-    <view class="card-desc">{{ isAdmin ? '排房系统房间配置' : '需要管理员权限' }}</view>
+    <view class="card-title">搭建配置</view>
+    <view class="card-desc">{{ isAdmin ? '房间配置与员工配置' : '需要管理员权限' }}</view>
   </view>
 
-  <!-- 5. 员工管理（仅管理员） -->
-  <view
-    class="tenant-card {{ !isAdmin ? 'is-disabled' : '' }}"
-    bindtap="onMenuClick"
-    data-id="employee"
-  >
-    <view class="lock-badge" wx:if="{{ !isAdmin }}"
-      ><view class="icon-lock"></view
-    ></view>
-    <view class="icon-wrapper {{ !isAdmin ? 'disabled-bg' : 'grad-indigo' }}">
-      <view class="icon-svg {{ !isAdmin ? 'disabled-icon' : '' }} icon-usercheck"></view>
+  <!-- 5. 官网 -->
+  <view class="tenant-card" bindtap="onMenuClick" data-id="official_site">
+    <view class="icon-wrapper grad-cyan">
+      <view class="icon-svg icon-globe"></view>
     </view>
-    <view class="card-title">员工管理</view>
-    <view class="card-desc">{{ isAdmin ? '管理员工账号权限' : '需要管理员权限' }}</view>
+    <view class="card-title">官网</view>
+    <view class="card-desc">打开官网小程序</view>
   </view>
 
   <!-- 6. 其他功能 -->
@@ -221,7 +214,7 @@
       <view class="icon-svg icon-home"></view>
     </view>
     <view class="card-title">房态管理</view>
-    <view class="card-desc">智能化排房系统</view>
+    <view class="card-desc">智能化业务管理系统</view>
   </view>
 
   <!-- 4. 产康管理 -->

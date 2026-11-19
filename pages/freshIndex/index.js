@@ -30,7 +30,7 @@ Page({
 
     // 企业信息
     companyName: '',     // 公司名称
-    isRoomSystem: false, // 是否排房系统模式
+    isRoomSystem: false, // 是否业务管理系统模式
 
     // 导航栏尺寸（自定义导航栏适配）
     statusBarHeight: 0,
@@ -73,7 +73,7 @@ Page({
     this._fetchWxTemplate();
 
     // 在全局转发配置基础上覆盖标题，确保包含最新的 companyName 状态
-    const shareTitle = this.data.isRoomSystem ? '排房系统' : (this.data.companyName || '宝妈小叮当');
+    const shareTitle = this.data.isRoomSystem ? '业务管理系统' : (this.data.companyName || '宝妈小叮当');
     this.onShareAppMessage = () => getShareConfig({ title: shareTitle });
     this.onShareTimeline = () => getTimelineConfig({ title: shareTitle });
   },
@@ -231,7 +231,7 @@ Page({
    * 用户点击右上角分享
    */
   onShareAppMessage(options) {
-    const title = this.data.isRoomSystem ? '排房系统' : (this.data.companyName || '宝妈小叮当');
+    const title = this.data.isRoomSystem ? '业务管理系统' : (this.data.companyName || '宝妈小叮当');
     return {
       title: title,
       path: '/pages/freshIndex/index'
@@ -242,7 +242,7 @@ Page({
    * 分享到朋友圈
    */
   onShareTimeline() {
-    const title = this.data.isRoomSystem ? '排房系统' : (this.data.companyName || '宝妈小叮当');
+    const title = this.data.isRoomSystem ? '业务管理系统' : (this.data.companyName || '宝妈小叮当');
     return {
       title: title,
       path: '/pages/freshIndex/index'

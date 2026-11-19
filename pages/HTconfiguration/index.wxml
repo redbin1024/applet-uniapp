@@ -57,7 +57,7 @@
           mode="aspectFit"
         ></image>
         <view class="card-secondary-title">房间管理</view>
-        <view class="card-secondary-desc">智能化排房</view>
+        <view class="card-secondary-desc">智能化业务管理</view>
       </view>
       <view class="card-secondary card-secondary-purple" bindtap="nurse">
         <image
@@ -170,6 +170,6 @@
 
   <!-- Footer -->
   <view class="footer">
-    <view class="footer-copyright">Copyright 2026 宝妈排房系统</view>
+    <view class="footer-copyright">Copyright 2026 宝妈业务管理系统</view>
   </view>
 </view>

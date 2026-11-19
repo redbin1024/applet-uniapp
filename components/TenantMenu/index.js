@@ -1,3 +1,7 @@
+/** 官网小程序 */
+const OFFICIAL_SITE_APPID = 'wx573564cfaa3b019d';
+const OFFICIAL_SITE_PATH = 'pages/index/index';
+
 Component({
 	properties: {
 		// 组件模式：'others' = 其他功能页（仅列出已收起的菜单，全部禁用）
@@ -10,7 +14,7 @@ Component({
 		roleCode: '',
 		isRoomSystem: false,
 		isAdmin: false,
-		// 排房系统下收归到「其他功能」页的菜单（全部为禁用状态）
+		// 业务管理系统下收归到「其他功能」页的菜单（全部为禁用状态）
 		othersMenus: [
 			{ title: '产康管理', desc: '暂未开放', icon: 'icon-heart' },
 			{ title: '护理管理', desc: '暂未开放', icon: 'icon-stethoscope' },
@@ -54,9 +58,9 @@ Component({
 			const roleCode = this.data.roleCode || wx.getStorageSync('roleCode');
 			const isRoomSystem = this.data.isRoomSystem;
 
-			const adminOnlyIds = ['room_manage', 'employee'];
+			const adminOnlyIds = ['setup_config'];
 			const isAdmin = ['ADMIN', 'APP_SUPER_ADMIN', 'BOSS'].includes(roleCode);
-			const roomSystemAllowed = ['customer', 'order', 'room', 'room_manage', 'employee', 'other', 'material', 'analytics', 'menu_manage'];
+			const roomSystemAllowed = ['customer', 'order', 'room', 'setup_config', 'official_site', 'other', 'material', 'analytics', 'menu_manage'];
 			const postpartumAllowed = ['partum', 'postpartum_leave', 'customer', 'service_record', 'postpartum_order', 'material'];
 			const salesManagerAllowed = ['customer', 'order', 'room', 'analytics'];
 
@@ -69,7 +73,7 @@ Component({
 				return;
 			}
 
-			// 房间管理、员工管理仅排房系统管理员可用
+			// 搭建配置（房间配置、员工配置）仅业务管理系统管理员可用
 			if (adminOnlyIds.includes(id)) {
 				if (!isRoomSystem || !isAdmin) {
 					wx.showToast({
@@ -133,8 +137,7 @@ Component({
 					'SALES_MANAGER': "/pages/backstage/index",
 					'default': "/pages/HTconfiguration/index"
 				},
-				room_manage: "/pages/newsRoom/index/index",
-				employee: "/pages/newLogin/employeeManagement/employeeManagement",
+				setup_config: "/sub-pages/boss-terminal-sub/setupConfig/setupConfig",
 				analytics: {
 					'SALES': "/sub-pages/analysis-sub/dataAnalysis/index",
 					'SALES_MANAGER': "/sub-pages/analysis-sub/dataAnalysis/index",
@@ -144,6 +147,21 @@ Component({
 				menu_manage: "/pages/customerMenu/add/index",
 				other: "/sub-pages/guest-capital-sub/otherFunctions/index"
 			};
+
+			// 官网：直接打开官网小程序
+			if (id === 'official_site') {
+				wx.navigateToMiniProgram({
+					appId: OFFICIAL_SITE_APPID,
+					path: OFFICIAL_SITE_PATH,
+					fail() {
+						wx.showToast({
+							title: '打开官网失败，请稍后重试',
+							icon: 'none'
+						});
+					}
+				});
+				return;
+			}
 
 			const route = routeMap[id];
 			const url = typeof route === 'string' ? route : (route ? (route[roleCode] || route['default']) : "");

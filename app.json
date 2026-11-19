@@ -226,6 +226,7 @@
         "index/index",
         "list/list",
         "roomManagement/roomManagement",
+        "setupConfig/setupConfig",
         "my/my",
         "listDetails/listDetails"
       ]

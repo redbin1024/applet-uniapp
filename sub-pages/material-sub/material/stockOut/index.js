@@ -37,7 +37,7 @@ Page({
 
   /** 拉取全量房间列表供Picker使用 */
   fetchRoomList() {
-    // 微信小程序使用 /mp/room/list 作为选择源，如果是排房系统也可以尝试拉取 roomMplist
+    // 微信小程序使用 /mp/room/list 作为选择源，如果是业务管理系统也可以尝试拉取 roomMplist
     axios.get(api.roomList).then(res => {
       if (res.data.code === 200) {
         this.setData({ roomList: res.data.data || [] });

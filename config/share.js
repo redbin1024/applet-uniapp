@@ -17,7 +17,7 @@ const DEFAULT_TITLE = '宝妈小叮当管理版';
  */
 const SHARE_COVER = '/assets/share/not-login-cover.jpg';
 
-/** 排房系统模式转发封面（5:4，位于 assets/share/room-system-cover.jpg） */
+/** 业务管理系统模式转发封面（5:4，位于 assets/share/room-system-cover.jpg） */
 const ROOM_SYSTEM_SHARE_COVER = '/assets/share/room-system-cover.jpg';
 
 /** 默认转发配置 */
@@ -28,7 +28,7 @@ const DEFAULT_SHARE_CONFIG = {
 };
 
 /**
- * 当前是否为排房系统模式（登录后写入缓存，兼容布尔值与字符串）
+ * 当前是否为业务管理系统模式（登录后写入缓存，兼容布尔值与字符串）
  * @returns {Boolean}
  */
 function isRoomSystemMode() {
@@ -50,7 +50,7 @@ function getShareCover() {
 
 /**
  * 获取转发配置
- * @param {Object} overrides 需要覆盖的字段，如 { title: '排房系统' }
+ * @param {Object} overrides 需要覆盖的字段，如 { title: '业务管理系统' }
  * @returns {Object} 可直接作为 onShareAppMessage 的返回值
  */
 function getShareConfig(overrides = {}) {
@@ -60,7 +60,7 @@ function getShareConfig(overrides = {}) {
 
 /**
  * 获取朋友圈分享配置
- * @param {Object} overrides 需要覆盖的字段，如 { title: '排房系统' }
+ * @param {Object} overrides 需要覆盖的字段，如 { title: '业务管理系统' }
  * @returns {Object} 可直接作为 onShareTimeline 的返回值
  */
 function getTimelineConfig(overrides = {}) {
