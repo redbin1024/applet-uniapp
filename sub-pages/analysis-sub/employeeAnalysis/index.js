@@ -23,7 +23,7 @@ Page({
     tableList:[],
     date1:'',
     date2:'',
-    bgColor:'',
+    bgColor:'#ffffff',
     customerList:[],
     followerId:'',
     sourceList:[],
@@ -168,7 +168,7 @@ Page({
       })
     }else if(e.scrollTop<2){
       this.setData({
-        bgColor:'',
+        bgColor:'#ffffff',
       })
     }
   },
@@ -293,19 +293,34 @@ initCharts1(retryCount = 0) {
           },
           getOptions2(){
             var option = {
+              textStyle: { color: '#64748b' },
               xAxis: {
                 type: 'category',
                 boundaryGap: false,
-                data:this.data.sourceList
+                data:this.data.sourceList,
+                axisLabel: {
+                  color: '#64748b'
+                },
+                axisLine: {
+                  lineStyle: { color: '#cbd5e1' }
+                }
               },
               yAxis: [
                 {
                   type: 'value',
                   name: '单位:万/元',
+                  nameTextStyle: { color: '#64748b' },
                   axisLabel: {
                     formatter: '{value}',
+                    color: '#64748b',
                     interval:0,//这个参数：0代表下面的所有文本都显示，1就是隔一个显示。。。
                     rotate:-30//数字可以根据自己需要的来写，负数是指往右倾斜，正数就是往左倾斜
+                  },
+                  axisLine: {
+                    lineStyle: { color: '#cbd5e1' }
+                  },
+                  splitLine: {
+                    lineStyle: { color: 'rgba(37,99,235,0.10)' }
                   }
                 }
               ],
@@ -313,9 +328,11 @@ initCharts1(retryCount = 0) {
                 {
                   data: this.data.amountLists,
                   type: 'line',
-                  areaStyle: {},
+                  areaStyle: {
+                    color: 'rgba(6,182,212,0.14)'
+                  },
                   itemStyle: {
-                    color: '#b1c0ec'  // 设置面积图颜色为红色
+                    color: '#06b6d4'
                 }
                 }
               ]
@@ -354,17 +371,17 @@ getcustomerStatsIncome(){//客户收入统计
           {
             value:res.data.data.depositAmount,
             name:'定金收入',
-            itemStyle: {color: '#6610F2'}
+            itemStyle: {color: '#06b6d4'}
           },
           {
             value:res.data.data.contractAmount,
             name:'合同金收入',
-            itemStyle: {color: '#FF715B'}
+            itemStyle: {color: '#3b82f6'}
           },
           {
             value:res.data.data.otherAmount,
             name:'其他',
-            itemStyle: {color: '#34D1BF'}
+            itemStyle: {color: '#8b5cf6'}
           },
         ]
           left.setData({
@@ -402,7 +419,8 @@ getOptions3(){
           label: {
             show: true,
             fontSize: 20,
-            fontWeight: 'bold'
+            fontWeight: 'bold',
+            color: '#1e293b'
           }
         },
         labelLine: {
@@ -436,7 +454,8 @@ getOptions1(){
           label: {
             show: true,
             fontSize: 20,
-            fontWeight: 'bold'
+            fontWeight: 'bold',
+            color: '#1e293b'
           }
         },
         labelLine: {
@@ -461,12 +480,13 @@ getOptions1(){
 },
 getOptions() {
   let option = {
+    textStyle: { color: '#64748b' },
     tooltip: {
       trigger: 'none',
       axisPointer: {
         type: 'cross',
         crossStyle: {
-          color: '#999'
+          color: '#94a3b8'
         }
       }
     },
@@ -484,7 +504,8 @@ getOptions() {
       x: 'right', // 水平安放位置，默认左对齐
       y: 'top', // 垂直安放位置，默认顶部
       // 可以通过 top 改为 bottom 使图例在统计图下方
-      left: 60 // 调整图例距离统计图的距离
+      left: 60, // 调整图例距离统计图的距离
+      textStyle: { color: '#64748b' }
     },
     xAxis: [
       {
@@ -494,19 +515,31 @@ getOptions() {
           type: 'shadow'
         },
         axisLabel: {
+          color: '#64748b',
           interval:0,//这个参数：0代表下面的所有文本都显示，1就是隔一个显示。。。
           rotate:-15//数字可以根据自己需要的来写，负数是指往右倾斜，正数就是往左倾斜
       },
+        axisLine: {
+          lineStyle: { color: '#cbd5e1' }
+        }
       }
     ],
     yAxis: [
       {
         type: 'value',
         name: '单位:人',
+        nameTextStyle: { color: '#64748b' },
         axisLabel: {
           formatter: '{value}',
+          color: '#64748b',
           interval:0,//这个参数：0代表下面的所有文本都显示，1就是隔一个显示。。。
           rotate:-30//数字可以根据自己需要的来写，负数是指往右倾斜，正数就是往左倾斜
+        },
+        axisLine: {
+          lineStyle: { color: '#cbd5e1' }
+        },
+        splitLine: {
+          lineStyle: { color: 'rgba(37,99,235,0.10)' }
         }
       }
     ],
@@ -521,7 +554,7 @@ getOptions() {
         },
         data:this.data.dispatched,
         itemStyle:{
-          color:'#3F6FFF',
+          color:'#3b82f6',
           barBorderRadius:[2,2,2,2] ,
         }
       },
@@ -535,7 +568,7 @@ getOptions() {
         },
         data:this.data.arrived,
         itemStyle:{
-          color:'#F76A75',
+          color:'#06b6d4',
           barBorderRadius:[2,2,2,2] ,
         }
       },
@@ -549,7 +582,7 @@ getOptions() {
         },
         data: this.data.completed,
         itemStyle:{
-          color:'#1CBF87',
+          color:'#8b5cf6',
           barBorderRadius:[2,2,2,2] ,
         }
       },
@@ -874,17 +907,17 @@ getCustomerStatsInterest(){//意向度统计
           {
            value:res.data.data.highIntent,
            name:'高意向',
-           itemStyle: {color: '#FF715B'}
+           itemStyle: {color: '#3b82f6'}
           },
           {
             value:res.data.data.mediumIntent,
             name:'中意向',
-            itemStyle: {color: '#6665DD'}
+            itemStyle: {color: '#8b5cf6'}
            },
            {
             value:res.data.data.lowIntent,
             name:'低意向',
-            itemStyle: {color: '#34D1BF'}
+            itemStyle: {color: '#06b6d4'}
            },
         ]
           left.setData({

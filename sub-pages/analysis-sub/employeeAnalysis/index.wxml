@@ -1,5 +1,5 @@
 <wxs src="../../../wxs/filter.wxs" module="filter"></wxs>
-<navigation background="rgba(255,255,255,0.92)" color="#1e293b" title="员工分析" isSowArrow="{{true}}"></navigation>
+<navigation background="{{bgColor}}" color="#1e293b" title="员工分析" isSowArrow="{{true}}"></navigation>
 <view class="main"> 
 	<view class="mains">
 		<scroll-view class="tab-bar-container" scroll-x="true" style="width: 100%;height: 100rpx;">
@@ -237,7 +237,7 @@
 						{{item.num}}
 					</view>
 				</view>
-				<progress percent="{{item.num}}" color="{{index==0?'#FF715B':index==1?'#34D1BF':index==2?'#3F6FFF':index==3?'#6665DD':index==4?'#F96A75':''}}" stroke-width="10" active/>
+				<progress percent="{{item.num}}" background-color="rgba(37,99,235,0.10)" color="{{index==0?'#06b6d4':index==1?'#3b82f6':index==2?'#6366f1':index==3?'#8b5cf6':index==4?'#ec4899':''}}" stroke-width="10" active/>
 			</view>
 		</view>
 				<!--渠道对比-->

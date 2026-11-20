@@ -46,7 +46,8 @@ Component({
   },
 
   data: {
-    isUseNewCanvas: false
+    // 默认直接渲染 <canvas type="2d">，避免首帧先渲染旧 canvas 造成的层级/滚动问题
+    isUseNewCanvas: true
   },
 
   ready: function () {
