@@ -31,8 +31,9 @@ Component({
     thinkingTrimmed: { type: Boolean, value: false },
     error: { type: String, value: '' },
     partial: { type: Boolean, value: false },
-    // followup 模式：与点评同时展示的客资分析 / 小叮当专家建议（客资级接口）
+    // followup 模式：与点评同时展示的客资分析及专家建议
     customerAnalysis: { type: String, value: '' },
+    customerBasis: { type: String, value: '' },
     expertAdvice: { type: String, value: '' },
     customerLoading: { type: Boolean, value: false },
     customerStatus: { type: String, value: 'idle' },

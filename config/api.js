@@ -495,4 +495,6 @@ module.exports = {
   // 同步接口兼容旧客户端；流式接口为推荐方式（Accept: text/event-stream）
   customerFollowUpAdvice: baseUrl + "mp/ai/customer-follow-up/advice",
   customerFollowUpAdviceStream: baseUrl + "mp/ai/customer-follow-up/advice/stream",
+  customerFollowUpExpertAdvice: baseUrl + "mp/ai/customer-follow-up/expert-advice",
+  customerFollowUpExpertAdviceStream: baseUrl + "mp/ai/customer-follow-up/expert-advice/stream",
 };

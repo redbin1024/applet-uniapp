@@ -191,6 +191,7 @@ function adviceFromResult(raw) {
 /**
  * 流式点评。返回 { abort }，页面卸载 / 切换内容 / 重新分析时调用 abort。
  *
+ * @param {string} url 单条跟进点评或专家建议的流式接口
  * @param {Object} options
  * @param {string} options.content 跟进原文
  * @param {Function} [options.onStart]      ({ contentChars })
@@ -200,7 +201,7 @@ function adviceFromResult(raw) {
  * @param {Function} [options.onError]      (Error) 带 kind
  * @param {Function} [options.onComplete]   () 仅在收到 result 后回调
  */
-function streamFollowUpAdvice(options) {
+function streamAdvice(url, options) {
   const opts = options || {};
   const checked = validateContent(opts.content);
 
@@ -211,7 +212,7 @@ function streamFollowUpAdvice(options) {
   }
 
   return openSseStream({
-    url: api.customerFollowUpAdviceStream,
+    url,
     data: { content: checked.text },
     header: streamHeaders(),
     requestTimeout: REQUEST_TIMEOUT,
@@ -250,10 +251,11 @@ function streamFollowUpAdvice(options) {
 
 /**
  * 同步接口（旧客户端兼容 / 基础库不支持分块接收时的兜底）。
+ * @param {string} url 单条跟进点评或专家建议的同步接口
  * @param {string} content
  * @returns {Promise<Object>} 成功 resolve 后端 data；失败必定 reject(Error)
  */
-function adviseFollowUp(content) {
+function requestAdvice(url, content) {
   const checked = validateContent(content);
   if (!checked.ok) {
     return Promise.reject(makeError(ERROR_KIND.BUSINESS, checked.message));
@@ -262,7 +264,7 @@ function adviseFollowUp(content) {
   return new Promise((resolve, reject) => {
     try {
       wx.request({
-        url: api.customerFollowUpAdvice,
+        url,
         method: 'POST',
         header: getHeaders(),
         data: { content: checked.text },
@@ -321,9 +323,27 @@ function adviseFollowUp(content) {
   });
 }
 
+function streamFollowUpAdvice(options) {
+  return streamAdvice(api.customerFollowUpAdviceStream, options);
+}
+
+function adviseFollowUp(content) {
+  return requestAdvice(api.customerFollowUpAdvice, content);
+}
+
+function streamFollowUpExpertAdvice(options) {
+  return streamAdvice(api.customerFollowUpExpertAdviceStream, options);
+}
+
+function adviseFollowUpExpert(content) {
+  return requestAdvice(api.customerFollowUpExpertAdvice, content);
+}
+
 module.exports = {
   streamFollowUpAdvice,
   adviseFollowUp,
+  streamFollowUpExpertAdvice,
+  adviseFollowUpExpert,
   supportsChunkedRequest,
   normalizeSection,
   createAdvice,

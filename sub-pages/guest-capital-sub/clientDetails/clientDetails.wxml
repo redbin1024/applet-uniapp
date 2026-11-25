@@ -208,7 +208,9 @@
 	></ai-advice-panel>
 
 	<page-container
-		show="{{ aiAdvicePanelVisible }}"
+		wx:if="{{ aiAdvicePanelVisible }}"
+		show="{{ true }}"
+		duration="{{ 0 }}"
 		overlay="{{ false }}"
 		position="bottom"
 		close-on-slide-down="{{ false }}"

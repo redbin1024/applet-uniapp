@@ -232,7 +232,9 @@
 
   <!-- ======== 单条跟进记录 AI 分析：共用全屏面板（components/ai-advice-panel） ======== -->
   <ai-advice-panel
-    show="{{ raPanelVisible }}"
+    wx:if="{{ raPanelVisible }}"
+    show="{{ true }}"
+    duration="{{ 0 }}"
     status="{{ raStatus }}"
     advice="{{ raAdvice }}"
     title="记录 AI 分析"

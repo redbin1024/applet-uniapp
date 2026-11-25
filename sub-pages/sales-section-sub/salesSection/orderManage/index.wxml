@@ -32,17 +32,20 @@
           class="search-input"
         />
       </view>
-      <!-- Month Filter Picker -->
-      <picker
-        bindchange="bindPickerChange"
-        mode="date"
-        fields="month"
-        value="{{ date }}"
-      >
-        <view class="filter-btn">
-          <view class="icon-svg icon-calendar filter-icon"></view>
-        </view>
-      </picker>
+      <view class="month-filter {{ date ? 'month-filter-selected' : '' }}">
+        <picker
+          class="month-filter-picker"
+          bindchange="bindPickerChange"
+          mode="date"
+          fields="month"
+          value="{{ date }}"
+        >
+          <view class="filter-btn">
+            <text>{{ monthLabel || '时间筛选' }}</text>
+          </view>
+        </picker>
+        <button wx:if="{{ date }}" class="month-filter-clear" catchtap="clearDateFilter">清除</button>
+      </view>
     </view>
   </view>
 

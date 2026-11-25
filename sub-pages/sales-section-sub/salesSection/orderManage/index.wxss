@@ -134,6 +134,7 @@ page {
 }
 .search-input-wrapper {
   flex: 1;
+  min-width: 0;
   position: relative;
   background: rgba(255, 255, 255, 0.8);
   backdrop-filter: blur(4px);
@@ -154,29 +155,62 @@ page {
 }
 .search-input {
   flex: 1;
+  min-width: 0;
   height: 100%;
   font-size: 26rpx;
   color: #374151;
 }
-.filter-btn {
-  width: 80rpx;
-  height: 80rpx;
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(4px);
-  border-radius: 24rpx;
-  border: 2rpx solid rgba(229, 231, 235, 0.8);
+.month-filter {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
-  justify-content: center;
-  transition: background 0.2s;
+  background: #eff6ff;
+  border: 2rpx solid #bfdbfe;
+  border-radius: 24rpx;
+  color: #1d4ed8;
+  overflow: hidden;
 }
-.filter-btn:active {
-  background: #f9fafb;
+.month-filter-selected {
+  background: #dbeafe;
+  border-color: #93c5fd;
 }
-.filter-icon {
-  width: 28rpx;
-  height: 28rpx;
-  color: #6b7280;
+.filter-btn {
+  height: 80rpx;
+  padding: 0 22rpx;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.filter-btn::after {
+  content: '';
+  width: 10rpx;
+  height: 10rpx;
+  border-right: 2rpx solid currentColor;
+  border-bottom: 2rpx solid currentColor;
+  transform: translateY(-3rpx) rotate(45deg);
+}
+.month-filter-clear {
+  margin: 0;
+  padding: 0 14rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  border: 0;
+  border-left: 2rpx solid #bfdbfe;
+  border-radius: 0;
+  background: transparent;
+  color: #1d4ed8;
+  font-size: 22rpx;
+  white-space: nowrap;
+}
+.month-filter-clear::after {
+  border: 0;
+}
+.filter-btn:active,
+.month-filter-clear:active {
+  background: #bfdbfe;
 }
 
 /* ===============================

@@ -18,6 +18,7 @@
   flex-direction: column;
   /* 收起时完全不吃手指事件：安卓上 transform 下的固定层仍可能拦截点击 */
   pointer-events: none;
+  visibility: hidden;
   /* 浅底 + 极淡网格；缓慢游动的色团由 ::before 叠加 */
   background:
     repeating-linear-gradient(
@@ -37,18 +38,21 @@
     linear-gradient(170deg, #f8faff 0%, #eef3ff 45%, #e8f1ff 100%);
   color: #24314a;
   transform: translateY(100%);
-  transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+  transition: transform 160ms ease-in, visibility 0s linear 160ms;
 }
 
 .aa-panel.slide-up {
   transform: translateY(0);
   pointer-events: auto;
+  visibility: visible;
+  transition: transform 300ms cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 /* 极光：三团大范围径向光斑缓慢漂移（浅色调，透明度压到 0.1 上下）。
    z-index:-1 让它在面板底色之上、所有内容之下（panel 自身是层叠上下文） */
 .aa-panel::before {
   content: '';
+  pointer-events: none;
   position: absolute;
   z-index: -1;
   top: -18%;
@@ -74,6 +78,7 @@
 /* 生成中顶部流光进度条 */
 .aa-panel-progress {
   position: absolute;
+  pointer-events: none;
   top: 0;
   left: 0;
   right: 0;
@@ -96,6 +101,7 @@
 /* 自上而下的扫描光，只在生成过程中出现 */
 .aa-scan {
   position: absolute;
+  pointer-events: none;
   z-index: -1;
   left: 0;
   right: 0;
@@ -233,9 +239,11 @@
 
 .aa-exit {
   flex-shrink: 0;
-  min-width: 128rpx;
-  height: 68rpx;
-  padding: 0 32rpx;
+  min-width: 112rpx;
+  height: 88rpx;
+  margin: 0;
+  padding: 0 22rpx;
+  line-height: 1;
   border-radius: 100rpx;
   background: rgba(15, 37, 87, 0.05);
   border: 1rpx solid rgba(15, 37, 87, 0.08);
@@ -248,7 +256,11 @@
   box-sizing: border-box;
 }
 
-.aa-exit:active {
+.aa-exit::after {
+  border: 0;
+}
+
+.aa-exit-pressed {
   background: rgba(15, 37, 87, 0.12);
 }
 
@@ -607,6 +619,13 @@
   flex: 1;
   height: 1rpx;
   background: linear-gradient(90deg, rgba(99, 102, 241, 0.25), rgba(99, 102, 241, 0));
+}
+
+.aa-advice-section-basis {
+  color: #64748b;
+  font-size: 22rpx;
+  font-weight: 400;
+  letter-spacing: 0;
 }
 
 /* 下一步动作：白卡 + 左侧渐变光条 */

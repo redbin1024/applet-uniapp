@@ -210,6 +210,7 @@
     error="{{ aiAdviceError }}"
     partial="{{ aiAdvicePartial }}"
     customer-analysis="{{ aiCustomerAnalysis }}"
+    customer-basis="依据本次跟进"
     expert-advice="{{ aiExpertAdvice }}"
     customer-loading="{{ aiCustomerStatus === 'streaming' }}"
     customer-status="{{ aiCustomerStatus }}"
@@ -224,12 +225,13 @@
   ></ai-advice-panel>
 
   <!-- 原生 page-container：只用它的「返回先关窗」能力。
-       窗口展开时 show 为 true，用户右滑 / 安卓物理返回 / 点左上角返回，
-       小程序会把它自动置为 false 并触发 beforeleave —— 借这个事件关上点评窗口，
-       而不是退出写跟进页。窗口本体仍是自绘的固定定位层，视觉与动画不受影响。
+       面板关闭时直接卸载容器，避免程序主动关闭也触发 beforeleave，误关随后打开的窗口。
+       原生返回仍由 beforeleave 关窗。窗口本体保持自绘的固定定位层。
        注意：每页最多 1 个 page-container；基础库 < 2.16.0 上它不生效（降级为无拦截，窗口照常可用） -->
   <page-container
-    show="{{ aiAdvicePanelVisible }}"
+    wx:if="{{ aiAdvicePanelVisible }}"
+    show="{{ true }}"
+    duration="{{ 0 }}"
     overlay="{{ false }}"
     position="bottom"
     close-on-slide-down="{{ false }}"

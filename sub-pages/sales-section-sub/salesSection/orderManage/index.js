@@ -10,6 +10,7 @@ Page({
     keyword:'',
     toLoad:false, 
     date:'',
+    monthLabel: '',
     pageSize: 10,
     pageNum: 1,
     types:'',
@@ -105,53 +106,35 @@ Page({
     });
   },
   getList() {
-    // wx.showLoading({
-    //   title: "加载中",
-    // });
-    let left=this
-    left.setData({
-      toLoad:true
-    })
+    const requestId = (this.listRequestId || 0) + 1;
+    this.listRequestId = requestId;
+    const { activeTab, pageSize, pageNum, keyword, date } = this.data;
+    this.setData({ toLoad: true });
     const param = {
-      actualPaymentType:
-        this.data.activeTab == 0 ? "" : this.data.activeTab == 1 ? 0 : 1,
-        pageSize:left.data.pageSize,
-        pageNum:left.data.pageNum,
+      actualPaymentType: activeTab == 0 ? "" : activeTab == 1 ? 0 : 1,
+      pageSize,
+      pageNum,
     };
-    if(left.data.keyword){
-      param.keyword=left.data.keyword
-    }
-    if(left.data.date){
-    let time=left.data.date.split('-')
-    // if(time[1]==1){
-    //   console.log(time[0]);
-    //   param.monthDate=time[0]-1+'-'+12
-    // }else{
-    //   let year=time[0]
-    //   let month=time[1]-1
-    //   param.monthDate=year+'-'+month
-    // }
-    param.monthDate=left.data.date
-    }
+    if (keyword) param.keyword = keyword;
+    if (date) param.monthDate = date;
     axios
       .get(api.contractPage, param)
       .then((res) => {
-        if (res.data.code == 200) {
-          // wx.hideLoading();
-          let data=res.data.rows
-          let types =data.length == 10 ? 1 : 2;
-          let dtnow;
-          if (left.data.pageNum == 1) {
-          dtnow = []
-          } else {
-          dtnow = left.data.list
-          }
-              left.setData({
-                list:dtnow.concat(data),
-                 types:types,
-                 toLoad:false
-              })
+        // 快速换月或清除筛选时，只接收最后一次查询的结果。
+        if (requestId !== this.listRequestId) return;
+        if (res.data.code != 200) {
+          this.setData({ toLoad: false });
+          return;
         }
+        const rows = res.data.rows;
+        this.setData({
+          list: pageNum === 1 ? rows : this.data.list.concat(rows),
+          types: rows.length === pageSize ? 1 : 2,
+          toLoad: false,
+        });
+      })
+      .catch(() => {
+        if (requestId === this.listRequestId) this.setData({ toLoad: false });
       });
   },
   onPopSubmit() {
@@ -247,20 +230,24 @@ Page({
       url: '/sub-pages/sales-section-sub/salesSection/orderAdd/index?item='+JSON.stringify(item)+'&typeIf=1',
     })
   },
-  bindPickerChange(e){
-    //时间查询
-    let date=e.detail.value
+  bindPickerChange(e) {
+    const date = e.detail.value;
+    if (!date || date === this.data.date) return;
+    const [year, month] = date.split('-');
     this.setData({
-      date:date,
-      pageNum:1
-    })
-    this.getList()
+      date,
+      monthLabel: `${year}年${Number(month)}月`,
+      pageNum: 1,
+    });
+    this.getList();
   },
-  onClick(){
+  clearDateFilter() {
     this.setData({
-      date:''
-    })
-    this.getList()
+      date: '',
+      monthLabel: '',
+      pageNum: 1,
+    });
+    this.getList();
   },
   onInput(e){
     let value=e.detail.value
