@@ -6,7 +6,9 @@ const app = getApp();
 
 /** 有权限访问主页面的角色列表 */
 const MAIN_PAGE_ROLES = ['SALES', 'BOSS', 'SALES_MANAGER', 'ADMIN', 'POSTPARTUM'];
-const AI_ASSISTANT_ROLES = ['SALES', 'BOSS', 'SALES_MANAGER', 'ADMIN', 'APP_SUPER_ADMIN', 'SUPERADMIN'];
+
+/** 首页是否展示 AI「叮当猫」助手入口。置为 true 即可恢复显示 */
+const AI_ASSISTANT_ENABLED = false;
 
 /**
  * 根据角色代码计算权限类型
@@ -26,7 +28,7 @@ Page({
     roleCode: '',        // 当前用户角色代码
     codeType: 3,         // 权限类型：1管理员 2销售 3其他
     showMainPage: false, // 是否显示主功能页（非护士/厨师角色）
-    aiAssistantEnabled: false, // 是否显示 AI 经营助手
+    aiAssistantEnabled: AI_ASSISTANT_ENABLED, // 是否显示 AI 经营助手
 
     // 企业信息
     companyName: '',     // 公司名称
@@ -95,7 +97,6 @@ Page({
       companyName,
       isRoomSystem,
       showMainPage: MAIN_PAGE_ROLES.includes(roleCode),
-      aiAssistantEnabled: AI_ASSISTANT_ROLES.includes(roleCode),
     });
   },
 
