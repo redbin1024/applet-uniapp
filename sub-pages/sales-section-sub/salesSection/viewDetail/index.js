@@ -18,8 +18,6 @@ const {
 
 // ---- 客资 AI 分析：常量与纯函数（自 salesSection 迁移） ----
 
-const AI_REUSE_MS = 10 * 60 * 1000;
-
 /** 单条记录点评的思考过程只留尾部，面板高度有限 */
 const ADVICE_THINKING_TAIL_LIMIT = 200;
 
@@ -216,8 +214,6 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    // 单条记录点评缓存：key 为「日期 + 内容」，记录对象不原地修改
-    this.raCache = {};
     this.setData({
       customerId: options.id,
     });
@@ -305,6 +301,11 @@ Page({
 
     // 同一客资且面板已开：只保证可见，不重复发请求
     if (this.data.aiPanelVisible && this.data.aiCustomerId === customerId) return;
+    // 同一客资仍在生成：只把面板重新展开，不打断在途流
+    if (this.data.aiCustomerId === customerId && this.data.aiPanelStatus === 'streaming') {
+      this.setData({ aiPanelVisible: true });
+      return;
+    }
 
     this.beginAiRequest();   // 切客资，中止并作废在途响应
     this.aiThinkingFull = '';
@@ -321,46 +322,27 @@ Page({
       aiStreaming: false,
       aiLoading: false,
     });
-    this.loadAiAnalysis(customerId, false);
+    // 每次点击都重新分析：不复用上一次的结果
+    this.loadAiAnalysis(customerId);
   },
 
   closeAiPanel() {
-    // 不清结果、不清缓存：重开同一客资可瞬时复原
+    // 只收起窗口，不中止在途生成；再次点击入口会重新发起一次分析
     this.setData({ aiPanelVisible: false });
   },
 
   /**
+   * 每次进入都向后端要一份新的分析结果，不做前端复用。
    * @param {string} customerId 字符串 ID
-   * @param {boolean} force 为 true 时绕过前端内存复用，重新拉取（后端会重读资料）
    */
-  loadAiAnalysis(customerId, force) {
+  loadAiAnalysis(customerId) {
     const key = toIdString(customerId);
     if (!key) return;
     if (this.data.aiLoading) return;   // 防重复点击
 
-    this.aiCache = this.aiCache || {};
-
-    if (!force) {
-      const cached = this.aiCache[key];
-      if (cached && Date.now() - cached.fetchedAt < AI_REUSE_MS) {
-        this.setData({
-          aiPanelStatus: 'done',
-          aiMeta: aiMetaOf(cached.result),
-          aiResult: cached.result,
-          aiResultVisible: true,
-          aiError: '',
-          aiLoading: false,
-          aiStreaming: false,
-          aiThinking: '',
-        });
-        return;
-      }
-    }
-
     const seq = this.beginAiRequest();
-    // 刷新时保留旧报告继续可读，只在按钮上体现「分析中…」；
-    // 首次请求无旧报告，走全屏加载态。
-    // 流式时思考过程与 section 会持续到来，界面始终有反馈，不再干等 30-60 秒
+    // 每次重新分析都先清空上一次的客资分析 / 专家建议，
+    // 再按 section 增量填充，避免旧结论和新请求混在一起
     this.aiRawResult = {};
     this.aiThinkingFull = '';
     this.setData({
@@ -370,6 +352,8 @@ Page({
       aiError: '',
       aiThinking: '',
       aiStreaming: false,
+      aiResult: null,
+      aiResultVisible: false,
     });
 
     if (!supportsChunkedRequest()) {
@@ -403,7 +387,6 @@ Page({
         this.aiTask = null;
         this.aiRawResult = data || {};
         const result = this.applyAiResult(data, false);
-        this.aiCache[key] = { result, fetchedAt: Date.now() };
         this.setData({
           aiPanelStatus: 'done',
           aiMeta: aiMetaOf(result),
@@ -428,8 +411,6 @@ Page({
         if (seq !== this.aiSeq) return;   // 已切客资，丢弃
         console.log('[客资AI分析] 同步结果', data);
         const result = this.applyAiResult(data, false);
-        this.aiCache = this.aiCache || {};
-        this.aiCache[key] = { result, fetchedAt: Date.now() };
         this.setData({
           aiPanelStatus: 'done',
           aiMeta: aiMetaOf(result),
@@ -471,9 +452,7 @@ Page({
       });
       return;
     }
-    // 其余失败不展示成功报告（含客资不存在、无权访问、重复提交、模型不可用）。
-    // 同时丢弃该客资的缓存，否则关掉重开会"复活"上一次的旧报告
-    if (this.aiCache) delete this.aiCache[key];
+    // 其余失败不展示成功报告（含客资不存在、无权访问、重复提交、模型不可用）
     this.setData({
       aiPanelStatus: 'error',
       aiLoading: false,
@@ -499,7 +478,7 @@ Page({
   refreshAiAnalysis() {
     const customerId = this.data.aiCustomerId;
     if (!customerId || this.data.aiLoading) return;
-    this.loadAiAnalysis(customerId, true);
+    this.loadAiAnalysis(customerId);
   },
 
   // ========== 单条跟进记录 AI 分析 ==========
@@ -537,23 +516,7 @@ Page({
       return;
     }
 
-    const cached = this.raCache && this.raCache[key];
-    if (cached && cached.advice && cached.advice.hasContent) {
-      this.abortRecordAdvice();   // 收起别的在途请求
-      this.setData({
-        raPanelVisible: true,
-        raStatus: 'done',
-        raAdvice: cached.advice,
-        raThinking: '',
-        raThinkingTrimmed: false,
-        raError: '',
-        raPartial: false,
-        raRecordDate: date,
-        raRecordIndex: index,
-        raRecordKey: key,
-      });
-      return;
-    }
+    // 每次点击都重新分析：不复用上一次的记录点评
     this.submitRecordAdvice(content, key, date, index);
   },
 
@@ -580,7 +543,6 @@ Page({
       wx.showToast({ title: '这条记录没有跟进内容', icon: 'none', duration: 1600 });
       return;
     }
-    if (this.raCache && this.data.raRecordKey) delete this.raCache[this.data.raRecordKey];
     this.submitRecordAdvice(
       content,
       this.data.raRecordKey,
@@ -635,7 +597,6 @@ Page({
         if (!isCurrent()) return;
         this.raTask = null;
         const advice = adviceFromResult(data);
-        this.cacheRecordAdvice(key, advice);
         this.setData({
           raAdvice: advice,
           raStatus: 'done',
@@ -671,19 +632,12 @@ Page({
       .then(data => {
         if (!isCurrent()) return;
         const advice = adviceFromResult(data);
-        this.cacheRecordAdvice(key, advice);
         this.setData({ raAdvice: advice, raStatus: 'done', raError: '' });
       })
       .catch(error => {
         if (!isCurrent()) return;
         this.handleRecordAdviceError(error);
       });
-  },
-
-  cacheRecordAdvice(key, advice) {
-    if (!key || !advice || !advice.hasContent) return;  // 空结果不缓存，允许重试
-    if (!this.raCache) this.raCache = {};
-    this.raCache[key] = { advice };
   },
 
   handleRecordAdviceError(error) {

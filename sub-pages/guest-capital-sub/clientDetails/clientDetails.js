@@ -49,9 +49,6 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    // 分析结果缓存：同一条记录再次点击直接展示，不重复调模型
-    this.recordAdviceCache = {};
-
     const roleCode = wx.getStorageSync('roleCode');
     const isSalesRole = roleCode === 'SALES' || roleCode === 'SALES_MANAGER';
 
@@ -115,7 +112,7 @@ Page({
   /**
    * 历史跟进记录「AI 分析」入口。
    * 每条记录各自独立：同一时间只保留一份在途请求，切换记录会中止上一条；
-   * 已出结果的记录会缓存，再次点击直接展示，不重复调模型。
+   * 每次点击都重新分析，不复用上一次的结果。
    * 下标以 followList 为准（记录全部展示，不做折叠）。
    */
   runRecordAdvice(e) {
@@ -143,22 +140,6 @@ Page({
     if (this.shouldThrottleAdviceTap(index)) return;
 
     const context = this.recordAdviceContext(record);
-    const cached = this.recordAdviceCache && this.recordAdviceCache[index];
-    if (cached && cached.content === content && cached.advice && cached.advice.hasContent) {
-      this.abortAdvice();   // 收起别的在途请求，直接展示缓存结果
-      this.setData({
-        aiAdvicePanelVisible: true,
-        aiAdviceRecordIndex: index,
-        aiAdviceContext: context,
-        aiAdviceStatus: 'done',
-        aiAdvice: cached.advice,
-        aiAdviceThinking: '',
-        aiAdviceThinkingTrimmed: false,
-        aiAdviceError: '',
-        aiAdvicePartial: false,
-      });
-      return;
-    }
     this.submitAdvice(content, index, context);
   },
 
@@ -171,7 +152,6 @@ Page({
       wx.showToast({ title: '这条记录没有跟进内容', icon: 'none', duration: 1600 });
       return;
     }
-    if (this.recordAdviceCache) delete this.recordAdviceCache[index];  // 丢弃上次结果
     this.submitAdvice(content, index, this.recordAdviceContext(record));
   },
 
@@ -264,7 +244,6 @@ Page({
         if (!isCurrent()) return;
         this.adviceTask = null;
         const advice = adviceFromResult(data);
-        this.cacheAdviceResult(recordIndex, content, advice);
         this.setData({
           aiAdvice: advice,
           aiAdviceStatus: 'done',
@@ -278,14 +257,6 @@ Page({
         this.handleAdviceError(error);
       },
     });
-  },
-
-  /** 缓存分析结果：按记录按下标存，正文变了自然失效 */
-  cacheAdviceResult(recordIndex, content, advice) {
-    if (!advice || !advice.hasContent) return;   // 空结果不缓存，允许下次重试
-    if (recordIndex < 0) return;
-    if (!this.recordAdviceCache) this.recordAdviceCache = {};
-    this.recordAdviceCache[recordIndex] = { content, advice };
   },
 
   /** 基础库不支持分块接收时退回同步接口，保证功能可用 */
@@ -307,7 +278,6 @@ Page({
       .then(data => {
         if (!isCurrent()) return;
         const advice = adviceFromResult(data);
-        this.cacheAdviceResult(recordIndex, content, advice);
         this.setData({ aiAdvice: advice, aiAdviceStatus: 'done', aiAdviceError: '' });
       })
       .catch(error => {
@@ -335,8 +305,6 @@ Page({
     axios.get(api.customerDetail, data).then(res => {
       if (res.data.code == 200) {
         const detail = res.data.data;
-        // 跟进记录已重建，按下标缓存的分析结果全部失效
-        left.recordAdviceCache = {};
         // 跟进记录不做折叠，直接展示全部
         left.setData({
           customerDetail: detail,
