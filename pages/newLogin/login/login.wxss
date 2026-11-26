@@ -241,43 +241,70 @@ page {
   width: 100%;
 }
 
-.pop-title {
-  font-size: 36rpx;
-  font-weight: bold;
+.agreement-document-mask {
+  z-index: 1000;
+}
+
+.agreement-document {
+  position: fixed;
+  z-index: 1001;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #fff;
+  border-radius: 36rpx 36rpx 0 0;
+  box-shadow: 0 -10rpx 40rpx rgba(15, 23, 42, 0.08);
+}
+
+.agreement-document-title {
+  padding: 32rpx 40rpx 24rpx;
+  border-bottom: 1rpx solid #e2e8f0;
   color: #1e293b;
-  margin-bottom: 30rpx;
+  font-size: 34rpx;
+  font-weight: 700;
   text-align: center;
 }
 
-.pop-content {
-  font-size: 28rpx;
-  color: #475569;
-  line-height: 1.8;
-  text-align: justify;
-  margin-bottom: 20rpx;
-}
-
-.info-bottom {
-  position: fixed;
-  z-index: 999;
-  width: 100%;
-  bottom: 0;
-  left: 0;
-  background-color: #ffffff;
-  border-top-left-radius: 40rpx;
-  border-top-right-radius: 40rpx;
-  padding: 50rpx 40rpx 60rpx;
+.agreement-document-scroll {
+  height: 56vh;
   box-sizing: border-box;
-  box-shadow: 0 -10rpx 40rpx rgba(0, 0, 0, 0.08);
-  max-height: 80vh;
-  display: flex;
-  flex-direction: column;
+  padding: 28rpx 40rpx;
+  color: #475569;
+  font-size: 28rpx;
+  line-height: 1.75;
+  overflow-wrap: break-word;
 }
 
-.info-bottom .row-info {
-  flex: 1;
-  overflow-y: auto;
-  margin-bottom: 40rpx;
+.agreement-intro {
+  padding: 20rpx 24rpx;
+  border-radius: 16rpx;
+  background: #eff6ff;
+  color: #1e3a8a;
+}
+
+.agreement-section {
+  margin-top: 28rpx;
+}
+
+.agreement-section-title {
+  color: #1e293b;
+  font-weight: 700;
+}
+
+.agreement-paragraph {
+  margin-top: 12rpx;
+}
+
+.agreement-guide-link {
+  padding: 20rpx 0 0;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.agreement-document-footer {
+  padding: 20rpx 40rpx 24rpx;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+  border-top: 1rpx solid #e2e8f0;
 }
 
 .right-confirm-btn {
@@ -285,8 +312,8 @@ page {
   color: #ffffff;
   font-size: 32rpx;
   font-weight: bold;
-  height: 100rpx;
-  line-height: 100rpx;
+  height: 88rpx;
+  line-height: 88rpx;
   border-radius: 24rpx;
   width: 100%;
   text-align: center;

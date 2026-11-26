@@ -2,6 +2,7 @@
 const axios = require('../../../utils/request.js').default;
 const api = require('../../../config/api.js');
 const AUTH = require('../../../utils/auth.js');
+const agreements = require('./agreements.js');
 Page({
 
   /**
@@ -20,6 +21,8 @@ Page({
     checkedShow: false,
     rememberPass: false,
     showAgreementConfirm: false,//协议同意确认弹窗
+    agreementDocument: null,
+    canOpenPrivacyContract: typeof wx.openPrivacyContract === 'function',
   },
 
   /**
@@ -85,24 +88,20 @@ Page({
 
   },
   viewTerms() {
-    this.setData({
-      showIndex: 2
-    })
-    wx.setPageStyle({
-      style: {
-        overflow: 'hidden'
-      }
-    })
+    this.setData({ agreementDocument: agreements.terms });
   },
   viewPrivacy() {
-    this.setData({
-      showIndex: 3
-    })
-    wx.setPageStyle({
-      style: {
-        overflow: 'hidden'
-      }
-    })
+    this.setData({ agreementDocument: agreements.privacy });
+  },
+  closeAgreementDocument() {
+    this.setData({ agreementDocument: null });
+  },
+  openPrivacyGuide() {
+    wx.openPrivacyContract({
+      fail() {
+        wx.showToast({ title: '暂时无法打开隐私保护指引', icon: 'none' });
+      },
+    });
   },
   bindInput(e) {//输入框
     let name = e.currentTarget.dataset.name
@@ -253,11 +252,6 @@ Page({
   closePopup() {
     this.setData({
       showIndex: null
-    })
-    wx.setPageStyle({
-      style: {
-        overflow: 'auto'
-      }
     })
   },
   loginDetail() {//登录
