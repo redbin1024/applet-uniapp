@@ -479,6 +479,7 @@ module.exports = {
   trajectoryDetail: baseUrl + "mp/customer_track/trajectory_detail", // 查询客户轨迹详情
 
   // 管理端 AI 助手
+  orderReport: baseUrl + "ai/assistant/order-report",
   assistantConversations: baseUrl + "mp/ai/assistant/conversations",
   assistantChat: baseUrl + "mp/ai/assistant/chat",
   assistantActions: baseUrl + "mp/ai/assistant/actions",

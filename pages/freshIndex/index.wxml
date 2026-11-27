@@ -56,7 +56,7 @@
     <view class="menu-header">
       <text class="menu-title">功能模块</text>
     </view>
-    <TenantMenu></TenantMenu>
+    <TenantMenu id="staff-tenant-menu"></TenantMenu>
   </view>
 
   <!-- ===== 页脚 ===== -->

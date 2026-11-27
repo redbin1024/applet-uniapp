@@ -23,7 +23,7 @@ function getHeader(head) {
   return data
 }
 
-function request(url, data = {}, head, method = "GET") {
+function request(url, data = {}, head, method = "GET", headers = {}) {
   return new Promise(function (resolve, reject) {
     if (!url || url == undefined) {
       console.error("请求地址异常：", url);
@@ -33,7 +33,7 @@ function request(url, data = {}, head, method = "GET") {
       url: url,
       data: data,
       method: method,
-      header: getHeader(head),
+      header: { ...getHeader(head), ...headers },
       success: function (res) {
         // wx.hideLoading()
         if (res.statusCode == 200) {

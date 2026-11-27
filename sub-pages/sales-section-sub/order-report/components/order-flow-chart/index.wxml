@@ -1,0 +1,16 @@
+<view class="flow-visual">
+  <view class="flow-columns">
+    <text>签约来源</text>
+    <text>签约销售</text>
+  </view>
+  <view wx:if="{{ !unavailable }}" class="flow-surface" id="flow-plot"
+    aria-label="渠道到销售的签约流向" bindtouchstart="onTouchStart" bindtouchend="onTouchEnd">
+    <canvas id="flow-surface" class="flow-drawing-buffer" type="2d" />
+    <image wx:if="{{ chartImage }}" src="{{ chartImage }}" mode="scaleToFill" class="flow-image" />
+  </view>
+  <view wx:else class="flow-fallback">
+    <view wx:for="{{ flow.links }}" wx:key="id" class="flow-fallback-link" data-id="{{ item.id }}" bindtap="onFallbackTap">
+      <text>{{ item.label }}</text><text>{{ item.orders }} 单</text>
+    </view>
+  </view>
+</view>

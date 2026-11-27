@@ -1,3 +1,13 @@
+<template name="orderReportMenu">
+  <view class="tenant-card" bindtap="onOrderReportTap">
+    <view class="icon-wrapper grad-report">
+      <view class="icon-svg icon-barchart"></view>
+    </view>
+    <view class="card-title">AI 数据看板</view>
+    <view class="card-desc">客资与签约分析</view>
+  </view>
+</template>
+
 <!-- ======= 「其他功能」页：业务管理系统中收起的菜单，全部禁用 ======= -->
 <view wx:if="{{mode === 'others'}}" class="tenant-grid">
   <view
@@ -110,6 +120,7 @@
     <view class="card-title">数据分析</view>
     <view class="card-desc">多维度数据驾驶舱</view>
   </view>
+  <template wx:if="{{ showOrderReport }}" is="orderReportMenu" />
 </view>
 
 <!-- ======= CHEF 厨师专属菜单 ======= -->
@@ -161,6 +172,7 @@
     <view class="card-title">数据分析</view>
     <view class="card-desc">多维度数据驾驶舱</view>
   </view>
+  <template wx:if="{{ showOrderReport }}" is="orderReportMenu" />
 
   <!-- 5. AI 客资分析（客资列表） -->
   <view class="tenant-card" bindtap="onMenuClick" data-id="ai_customer_analysis">
@@ -293,6 +305,7 @@
     <view class="card-title">数据分析</view>
     <view class="card-desc">多维度数据驾驶舱</view>
   </view>
+  <template wx:if="{{ showOrderReport }}" is="orderReportMenu" />
 
   <!-- 10. 上门月嫂 -->
   <view class="tenant-card" bindtap="onMenuClick" data-id="nanny">

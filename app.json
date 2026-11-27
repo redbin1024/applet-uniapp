@@ -197,6 +197,7 @@
     {
       "root": "sub-pages/sales-section-sub",
       "pages": [
+        "order-report/index",
         "salesSection/message/index",
         "salesSection/addCustom/index",
         "salesSection/followUp/index",

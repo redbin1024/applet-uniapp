@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "AI 数据看板",
+  "navigationBarTextStyle": "black",
+  "navigationBarBackgroundColor": "#ffffff",
+  "backgroundColor": "#f8fafc",
+  "backgroundTextStyle": "dark",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "order-flow-chart": "./components/order-flow-chart/index"
+  }
+}

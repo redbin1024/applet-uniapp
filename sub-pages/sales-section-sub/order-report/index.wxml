@@ -1,0 +1,169 @@
+  <view class="report-page">
+    <view wx:if="{{ !allowed }}" class="panel state">
+      <view class="state-symbol state-lock" aria-hidden="true"></view>
+      <view class="state-title">暂无法查看报表</view>
+      <view class="muted">请使用有报表权限的商家员工账号登录</view>
+    </view>
+
+    <block wx:else>
+      <view class="report-header">
+        <view class="hero-top">
+          <view class="title">AI 数据看板</view>
+          <picker mode="date" fields="month" value="{{ selectedMonth }}" end="{{ currentMonth }}"
+            disabled="{{ !!action }}" bindchange="changeMonth">
+            <view class="month-button"><view class="calendar-icon"></view>{{ selectedMonth }}<view class="chevron"></view></view>
+          </picker>
+        </view>
+        <view wx:if="{{ hasSnapshot }}" class="hero-through">数据截至 {{ through }}（含当日）</view>
+        <view wx:if="{{ hasReportData }}" class="hero-kpis">
+          <view class="hero-kpi">
+            <view class="hero-kpi-label"><view class="metric-dot"></view>{{ heroOrderLabel }}</view>
+            <view class="hero-kpi-value">{{ summary.orders }}<text class="hero-kpi-unit">单</text></view>
+          </view>
+          <view wx:if="{{ !periodEnd }}" class="hero-kpi hero-kpi-leads">
+            <view class="hero-kpi-label"><view class="metric-dot"></view>新增客资</view>
+            <view class="hero-kpi-value">{{ summary.leads }}<text class="hero-kpi-unit">人</text></view>
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{ errorMessage }}" class="panel error-state">
+        <view class="error-indicator">!</view>
+        <text class="error-message">{{ errorMessage }}</text>
+        <button wx:if="{{ retryMonth }}" class="link-button {{ action ? 'control-muted' : '' }}" disabled="{{ !!action }}" hover-class="none" bindtap="retryLoad">重试</button>
+      </view>
+      <view wx:if="{{ action === 'loading' }}" class="panel state">
+        <view class="state-symbol state-loading" aria-hidden="true"></view>
+        <view class="state-title">正在读取月报</view>
+      </view>
+
+      <block wx:if="{{ hasSnapshot && action !== 'loading' }}">
+        <view class="panel boss-questions">
+          <view class="section-title boss-title">老板常问</view>
+          <view class="category-tabs">
+            <button wx:for="{{ categories }}" wx:for-item="tab" wx:key="key"
+              class="category-tab {{ category === tab.key ? 'active' : '' }} {{ action ? 'control-muted' : '' }}"
+              disabled="{{ !!action }}" hover-class="none" data-category="{{ tab.key }}" bindtap="chooseCategory">{{ tab.label }}</button>
+          </view>
+          <view class="boss-question-list">
+            <button wx:for="{{ quickQuestions }}" wx:for-item="preset" wx:key="key"
+              class="boss-question-button {{ metric === preset.key ? 'active' : '' }} {{ action ? 'control-muted' : '' }}" disabled="{{ !!action }}" hover-class="boss-question-pressed" hover-stay-time="110" data-metric="{{ preset.key }}"
+              bindtap="onQuickQuestionTap">
+              <text class="boss-question-text">{{ preset.question }}</text>
+              <view class="boss-question-arrow" aria-hidden="true">›</view>
+            </button>
+          </view>
+        </view>
+
+        <view class="filter-panel">
+          <view wx:for="{{ filters }}" wx:for-item="filter" wx:key="key" class="filter-item">
+            <picker range="{{ filter.options }}" value="{{ filter.index }}"
+              disabled="{{ !!action }}" data-key="{{ filter.key }}" bindchange="changeScope">
+              <view class="filter-button">
+                <text class="filter-label">{{ filter.label }}</text>
+                <text class="filter-value">{{ filter.current }}</text>
+                <view class="chevron"></view>
+              </view>
+            </picker>
+          </view>
+        </view>
+
+        <view id="dashboard-charts" class="panel chart-panel">
+          <view wx:if="{{ scopeWarning }}" class="chart-empty scope-warning">{{ scopeWarning }}</view>
+          <view wx:elif="{{ !hasReportData }}" class="chart-empty">
+            <view>{{ snapshotEmpty ? '当前月份暂无数据' : '当前范围暂无报表数据' }}</view>
+            <button wx:if="{{ !snapshotEmpty }}" class="link-button reset-scope" hover-class="none" bindtap="resetScope">重置范围</button>
+          </view>
+          <block wx:else>
+            <view class="section-header chart-header">
+              <view>
+                <view class="section-title">{{ activeView.question }}</view>
+                <view wx:if="{{ activeView.group === 'flow' && flow.headline }}" class="muted flow-headline">{{ flow.headline }}</view>
+              </view>
+              <button wx:if="{{ periodEnd }}" class="link-button {{ action ? 'control-muted' : '' }}" disabled="{{ !!action }}" hover-class="none"
+                bindtap="clearPeriod">查看整月</button>
+            </view>
+
+            <view wx:if="{{ activeView.group === 'flow' }}" class="flow-chart-section">
+              <block wx:if="{{ flow.links.length }}">
+                <order-flow-chart id="signing-flow-chart" flow="{{ flow }}" focus-id="{{ flowFocusId }}" bindpick="onFlowPick" />
+                <view wx:if="{{ flowFocus }}" class="flow-selection">
+                  <view class="flow-selection-copy">
+                    <text class="flow-selection-label">{{ flowFocus.label }}</text><text class="flow-selection-count">{{ flowFocus.orders }} 单</text>
+                  </view>
+                  <button class="link-button {{ action ? 'control-muted' : '' }}" bindtap="clearFlowFocus" disabled="{{ !!action }}" hover-class="none">清除高亮</button>
+                </view>
+                <view class="muted flow-caption">线宽表示签约单数，点选查看明细{{ flow.truncated ? ' · 图中显示前 8 条流向' : '' }}</view>
+              </block>
+              <view wx:else class="chart-empty">当前范围暂无签约订单</view>
+            </view>
+            <view wx:elif="{{ activeView.group === 'period' }}" class="period-chart-section">
+              <view class="daily-meta">
+                <view class="chart-legend"><view class="metric-dot"></view>{{ chartUnit }}</view>
+                <view wx:if="{{ activePoint }}" class="point-readout">{{ activePoint.label }}<text>{{ activePoint.display }}</text></view>
+              </view>
+              <view class="daily-chart period-chart">
+                <view class="chart-grid" aria-hidden="true">
+                  <view class="chart-baseline" style="top: {{ chartBaseline }};"></view>
+                </view>
+                <view wx:for="{{ chartRows }}" wx:for-item="item" wx:key="key"
+                  class="day-column period-column {{ periodEnd === item.end ? 'day-active' : '' }}"
+                  data-end="{{ item.end }}" bindtap="selectPeriod">
+                  <view class="day-track">
+                    <text wx:if="{{ item.value === null }}" class="no-amount" style="top: {{ chartBaseline }};">—</text>
+                    <block wx:elif="{{ activeView.cumulative }}">
+                      <view wx:if="{{ item.segment }}" class="period-line" style="clip-path: {{ item.segment }};"></view>
+                      <view class="period-dot" style="top: {{ item.point }};"></view>
+                    </block>
+                    <view wx:elif="{{ item.value !== 0 }}" class="day-bar {{ item.value < 0 ? 'day-bar-negative' : '' }}"
+                      style="top: {{ item.top }}; height: {{ item.percent }};"></view>
+                    <view wx:else class="day-zero" style="top: {{ chartBaseline }};"></view>
+                  </view>
+                  <text class="day-label">{{ item.label }}</text>
+                </view>
+              </view>
+            </view>
+
+            <view wx:else class="rank-list">
+              <view wx:for="{{ chartRows }}" wx:for-item="item" wx:key="key" class="rank-row" data-index="{{ index }}" bindtap="drillGroup">
+                <text class="rank-number {{ item.first ? 'rank-first' : '' }}">{{ item.rankLabel }}</text>
+                <view class="rank-body">
+                  <view class="rank-label"><text>{{ item.label }}</text><text class="rank-value">{{ item.display }}</text></view>
+                  <view wx:if="{{ item.value !== null }}" class="rank-track"><view class="rank-bar" style="width: {{ item.percent }};"></view></view>
+                </view>
+              </view>
+            </view>
+          </block>
+        </view>
+
+        <view wx:if="{{ details.length }}" class="panel details-panel">
+          <button class="details-toggle" hover-class="none" bindtap="toggleDetails"><text>数据明细与口径</text><text>{{ detailsOpen ? '收起' : '展开' }}</text></button>
+          <view wx:if="{{ detailsOpen }}" class="details-body">
+            <view wx:for="{{ details }}" class="details-row" wx:key="key"><text>{{ item.label }}</text><text>{{ item.display }}</text></view>
+            <view class="muted">订单按签约日期统计。金额为优惠后合同金额。新增客资签约率为当月新增客资中已签约人数占比。</view>
+          </view>
+        </view>
+
+        <view wx:if="{{ hasReportData }}" class="panel summary-panel">
+          <view class="section-title">{{ summaryTitle }}</view>
+          <view class="kpi-grid">
+            <view wx:for="{{ kpis }}" wx:for-item="item" wx:key="label" class="kpi {{ item.highlight ? 'kpi-highlight' : '' }}">
+              <view class="kpi-label">{{ item.label }}</view>
+              <view class="kpi-value">{{ item.value }}</view>
+            </view>
+          </view>
+          <view class="insight-panel">
+            <view class="insight-mark" aria-hidden="true">✦</view>
+            <view>
+              <view class="insight-label">数据摘要</view>
+              <view class="conclusion">{{ conclusion }}</view>
+            </view>
+          </view>
+          <view wx:if="{{ summary.missingAmounts }}" class="amount-warning">
+            {{ summary.missingAmounts }} 笔订单缺少优惠后金额，合同额、客单价和最大单笔暂不展示。
+          </view>
+          <view wx:if="{{ periodEnd }}" class="muted summary-note">新增客资与转化按月统计，可返回整月查看。</view>
+        </view>
+      </block>
+    </block>
+  </view>

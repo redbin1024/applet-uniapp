@@ -1,3 +1,5 @@
+const { ORDER_REPORT_PATH, getOrderReportSession } = require('../../utils/orderReportAccess.js');
+
 /** 门店系统小程序（租户 309485） */
 const STORE_SYSTEM_APPID = 'wx1df89e340decbc7a';
 const STORE_SYSTEM_PATH = 'pages/home/index?tenantId=309485';
@@ -12,6 +14,7 @@ Component({
 	},
 	data: {
 		roleCode: '',
+		showOrderReport: false,
 		isRoomSystem: false,
 		isAdmin: false,
 		// 业务管理系统下收归到「其他功能」页的菜单（全部为禁用状态）
@@ -25,6 +28,9 @@ Component({
 			{ title: '物料库存', desc: '暂未开放', icon: 'icon-archive' },
 			{ title: '后台配置', desc: '暂未开放', icon: 'icon-settings' }
 		]
+	},
+	pageLifetimes: {
+		show() { this.getjurisdiction(); }
 	},
 	lifetimes: {
 		attached: function () {
@@ -41,7 +47,8 @@ Component({
 			this.setData({
 				roleCode: roleCode,
 				isRoomSystem: isRoomSystem,
-				isAdmin: isAdmin
+				isAdmin: isAdmin,
+				showOrderReport: Boolean(getOrderReportSession())
 			});
 		},
 
@@ -50,6 +57,17 @@ Component({
 			wx.showToast({
 				title: '该功能暂未开放',
 				icon: 'none'
+			});
+		},
+
+		onOrderReportTap() {
+			if (!getOrderReportSession()) {
+				wx.showToast({ title: '暂无报表权限', icon: 'none' });
+				return;
+			}
+			wx.navigateTo({
+				url: ORDER_REPORT_PATH,
+				fail: () => wx.showToast({ title: '无法打开数据看板，请重试', icon: 'none' })
 			});
 		},
 
