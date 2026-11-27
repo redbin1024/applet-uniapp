@@ -68,7 +68,6 @@ module.exports = {
   recordsInfo: baseUrl + "mp/check_in/records_info", //获取当前登录用户签到信息
   checkinSignIn: baseUrl + "mp/check_in/signIn", //签到
   pregnancyTracker: baseUrl + "mp/pregnancy_tracker", //获取孕期助手周数据
-  gestationWeeks: baseUrl + "mp/pregnancy_tracker/gestation_weeks", //获取当前用户预产期信息
   userPhone: baseUrl + "mp/user/phone", //获取用户绑定手机号信息
   userUpdateInfo: baseUrl + "mp/user/update_info", //更新微信用户信息
   saveLike: baseUrl + "mp/community/save_like", //宝妈社区动态点赞
