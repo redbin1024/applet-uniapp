@@ -1,0 +1,91 @@
+<template name="bulletList">
+  <view wx:for="{{points}}" wx:key="*this" class="detail-point">
+    <text class="point-dot">•</text>
+    <text class="point-text" selectable>{{item}}</text>
+  </view>
+</template>
+
+<template name="cardDetail">
+  <view class="card-detail">
+    <view class="detail-section">
+      <view class="detail-heading">一句话应对</view>
+      <view class="detail-box core-box"><text selectable>{{card.core}}</text></view>
+    </view>
+    <view class="detail-section" wx:if="{{card.psych}}">
+      <view class="detail-heading">客户心理</view>
+      <text selectable>{{card.psych}}</text>
+    </view>
+    <view class="detail-section" wx:if="{{card.logic && card.logic.length}}">
+      <view class="detail-heading">应对逻辑</view>
+      <template is="bulletList" data="{{points: card.logic}}" />
+    </view>
+    <view class="detail-section" wx:if="{{card.script}}">
+      <view class="detail-heading">可直接照读的话术</view>
+      <view class="detail-box script-box"><text selectable>{{card.script}}</text></view>
+    </view>
+    <view class="detail-section" wx:if="{{card.plays && card.plays.length}}">
+      <view class="detail-heading">打法 / 门店动作</view>
+      <template is="bulletList" data="{{points: card.plays}}" />
+    </view>
+    <view class="detail-section" wx:if="{{card.taboo}}">
+      <view class="detail-heading warn-heading">禁忌</view>
+      <view class="detail-box warn-box"><text selectable>{{card.taboo}}</text></view>
+    </view>
+    <view class="detail-section" wx:if="{{card.solution}}">
+      <view class="detail-heading system-heading">小叮当 · 系统方案</view>
+      <view class="detail-box system-box"><text selectable>{{card.solution}}</text></view>
+    </view>
+    <view class="detail-section" wx:if="{{card.manual}}">
+      <view class="detail-heading">人工替代做法</view>
+      <text selectable>{{card.manual}}</text>
+    </view>
+    <view class="detail-section" wx:if="{{card.ref && card.ref.length}}">
+      <view class="detail-heading">相关卡片</view>
+      <view class="related-list">
+        <button wx:for="{{card.ref}}" wx:key="*this" class="related-button" data-id="{{item}}" bindtap="onOpenRelated">{{item}} ›</button>
+      </view>
+    </view>
+    <view class="card-meta">
+      <view>{{card.id}}<text wx:if="{{card.newAt}}"> · {{card.newAt}} 上新</text></view>
+      <view wx:if="{{card.source}}">出处：{{card.source}}</view>
+    </view>
+  </view>
+</template>
+
+<view class="training-page">
+  <view class="training-hero">
+    <view class="hero-title">月子中心销售实战知识库</view>
+    <view class="hero-stats">{{total}} 张实战卡 · {{scenes.length}} 个销售场景 · {{systemTotal}} 张系统能力卡</view>
+  </view>
+
+  <view class="training-toolbar">
+    <view class="search-field">
+      <view class="search-icon"></view>
+      <input class="search-input" value="{{keyword}}" placeholder="搜索客户原话、场景或话术" placeholder-class="search-placeholder" bindinput="onSearchInput" confirm-type="search" />
+      <button wx:if="{{keyword}}" class="clear-search" aria-label="清空搜索" bindtap="onClearSearch">×</button>
+    </view>
+    <view class="scene-filters">
+      <button class="filter-button {{!scene && !systemOnly ? 'is-selected' : ''}}" data-scene="{{''}}" bindtap="onSelectScene">全部场景</button>
+      <button wx:for="{{scenes}}" wx:key="*this" class="filter-button {{scene === item ? 'is-selected' : ''}}" data-scene="{{item}}" bindtap="onSelectScene">{{item}}</button>
+      <button class="filter-button system-filter {{systemOnly ? 'is-selected' : ''}}" bindtap="onToggleSystem">仅系统能力</button>
+    </view>
+  </view>
+
+  <view class="result-count">{{visibleCards.length}} 张卡片</view>
+  <view wx:if="{{!visibleCards.length}}" class="empty-result">没有匹配的卡片</view>
+  <view wx:for="{{visibleCards}}" wx:key="id" id="card-{{item.id}}" class="training-card">
+    <view class="card-header" data-id="{{item.id}}" bindtap="onToggleCard" aria-role="button" aria-expanded="{{!!item.detail}}">
+      <view class="card-summary">
+        <view class="card-badges">
+          <text class="scene-badge">{{item.scene}}</text>
+          <text wx:if="{{item.isSystem}}" class="system-badge">系统能力</text>
+          <text wx:if="{{item.isNew}}" class="new-badge">上新</text>
+        </view>
+        <view class="card-title">{{item.title}}</view>
+        <view wx:if="{{item.quote}}" class="card-quote">「{{item.quote}}」</view>
+      </view>
+      <view class="card-chevron {{item.detail ? 'is-expanded' : ''}}"></view>
+    </view>
+    <template wx:if="{{item.detail}}" is="cardDetail" data="{{card: item.detail}}" />
+  </view>
+</view>

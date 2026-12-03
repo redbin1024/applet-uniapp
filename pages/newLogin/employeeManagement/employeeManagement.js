@@ -1,6 +1,8 @@
 // pages/newLogin/employeeManagement/employeeManagement.js
 const axios = require('../../../utils/request.js').default;
 const api = require('../../../config/api.js');
+const ROOM_SYSTEM_EMPLOYEE_ROLES = ['ADMIN', 'SALES_MANAGER', 'SALES'];
+
 Page({
 
   /**
@@ -90,14 +92,15 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    // 从缓存读取 isRoomSystem
-    let isRoomSystem = wx.getStorageSync('isRoomSystem');
-    if (typeof isRoomSystem !== 'boolean') {
-      isRoomSystem = false;
-    }
+    const storedRoomSystem = wx.getStorageSync('isRoomSystem');
+    const isRoomSystem = storedRoomSystem === true || storedRoomSystem === 'true';
     this.setData({
       roleCode: 'ADMIN',
-      isRoomSystem: isRoomSystem
+      isRoomSystem,
+      tabList: this.data.tabList.map(tab => ({
+        ...tab,
+        disabled: isRoomSystem && !ROOM_SYSTEM_EMPLOYEE_ROLES.includes(tab.type)
+      }))
     });
     this.getRecord();
   },
@@ -164,12 +167,12 @@ Page({
   },
        //用户点击tab时调用
        titleClick: function (e) {
-        let index = e.currentTarget.dataset.index;
-        let type = e.currentTarget.dataset.type;
-        // isRoomSystem 为 true 时，只允许点击管理员(0)和销售(1) tab
-        if (this.data.isRoomSystem && index != 0 && index != 1) {
+        const index = Number(e.currentTarget.dataset.index);
+        const tab = this.data.tabList[index];
+        if (!tab) return;
+        if (tab.disabled) {
           wx.showToast({
-            title: '当前系统仅开放管理员和销售录入',
+            title: '当前系统仅开放管理员、销售主管和销售录入',
             icon: 'none',
             duration: 2000
           });
@@ -180,7 +183,7 @@ Page({
           currentIndex: index,
           pageNum: 1,
           myPageList: [],
-          roleCode: type
+          roleCode: tab.type
         });
         this.getList();
       },

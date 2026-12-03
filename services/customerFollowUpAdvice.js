@@ -32,6 +32,8 @@ const {
 // 流式接口另设 110s 绝对上限，会先于该超时触发并主动 abort
 const REQUEST_TIMEOUT = 120000;
 const MAX_CONTENT_CHARS = 2000;
+const MAX_FOLLOW_UP_LOG = 1000;
+const MAX_ISSUE_SUMMARY = 500;
 
 function getHeaders() {
   const headers = {
@@ -66,6 +68,28 @@ function validateContent(content) {
   return { ok: true, text };
 }
 
+function validateFollowUp(content, issueSummary, { max = MAX_CONTENT_CHARS, optional = false, allowOmittedSummary = false } = {}) {
+  const text = normalizeContent(content);
+  const summary = normalizeContent(issueSummary);
+  if (optional && !text && !summary) return { ok: true, body: {} };
+  if (!text) return { ok: false, message: '请填写跟进原文' };
+  if (text.length > max) return { ok: false, message: `跟进原文最多 ${max} 字` };
+  if (allowOmittedSummary && issueSummary === undefined) return { ok: true, body: { content: text } };
+  if (!summary) return { ok: false, message: '请填写核心问题总结' };
+  if (summary.length > MAX_ISSUE_SUMMARY) return { ok: false, message: `核心问题总结最多 ${MAX_ISSUE_SUMMARY} 字` };
+  return { ok: true, body: { content: text, issueSummary: summary } };
+}
+
+function canUseFollowUpAi() {
+  return Boolean(wx.getStorageSync('token')) && ['BOSS', 'ADMIN', 'SALES_MANAGER', 'APP_SUPER_ADMIN', 'SUPERADMIN', 'SALES'].includes(wx.getStorageSync('roleCode'));
+}
+
+function followUpSaveFields(content, issueSummary, optional = false) {
+  const checked = validateFollowUp(content, issueSummary, { max: MAX_FOLLOW_UP_LOG, optional });
+  if (!checked.ok) return checked;
+  return { ok: true, body: checked.body.content ? { followUpLog: checked.body.content, issueSummary: checked.body.issueSummary } : {} };
+}
+
 function toStrArray(list) {
   if (!Array.isArray(list)) return [];
   return list
@@ -78,6 +102,8 @@ function toStrArray(list) {
  * @returns {Object} 可直接合并进展示对象的增量字段
  */
 function normalizeSection(field, value) {
+  if (field === 'issuePlans') return { issuePlans: Array.isArray(value) ? value : [] };
+  if (field === 'issueSummary') return { issueSummary: normalizeContent(value) };
   if (field === 'qualityLevel') {
     return { qualityLevel: String(value || '').trim() };
   }
@@ -124,6 +150,8 @@ function normalizeSection(field, value) {
 // ---- 展示态归一化（8 个顶层字段拼装成一个可直接渲染的对象） ----
 
 const ADVICE_FIELDS = [
+  'issuePlans',
+  'issueSummary',
   'qualityLevel',
   'summary',
   'strengths',
@@ -144,6 +172,8 @@ function qualityClassOf(level) {
 
 function createAdvice() {
   return {
+    issuePlans: [],
+    issueSummary: '',
     qualityLevel: '',
     qualityClass: '',
     summary: '',
@@ -161,7 +191,8 @@ function withDerived(advice) {
   const next = advice;
   next.qualityClass = next.qualityLevel ? qualityClassOf(next.qualityLevel) : '';
   next.hasContent = !!(
-    next.qualityLevel
+    next.issuePlans.length
+    || next.qualityLevel
     || next.summary
     || next.strengths.length
     || next.gaps.length
@@ -201,9 +232,9 @@ function adviceFromResult(raw) {
  * @param {Function} [options.onError]      (Error) 带 kind
  * @param {Function} [options.onComplete]   () 仅在收到 result 后回调
  */
-function streamAdvice(url, options) {
+function streamAdvice(url, options, debugLabel) {
   const opts = options || {};
-  const checked = validateContent(opts.content);
+  const checked = validateFollowUp(opts.content, opts.issueSummary, { allowOmittedSummary: true });
 
   if (!checked.ok) {
     const message = checked.message;
@@ -213,8 +244,9 @@ function streamAdvice(url, options) {
 
   return openSseStream({
     url,
-    data: { content: checked.text },
+    data: checked.body,
     header: streamHeaders(),
+    debugLabel,
     requestTimeout: REQUEST_TIMEOUT,
     onEvent(evt) {
       if (evt.event === 'start') {
@@ -226,6 +258,10 @@ function streamAdvice(url, options) {
       if (evt.event === 'thinking') {
         const text = evt.data && evt.data.text;
         if (text && opts.onThinking) opts.onThinking(String(text));
+        return;
+      }
+      if (evt.event === 'issuePlans') {
+        if (Array.isArray(evt.data) && opts.onSection) opts.onSection('issuePlans', evt.data);
         return;
       }
       if (evt.event === 'section') {
@@ -255,19 +291,24 @@ function streamAdvice(url, options) {
  * @param {string} content
  * @returns {Promise<Object>} 成功 resolve 后端 data；失败必定 reject(Error)
  */
-function requestAdvice(url, content) {
-  const checked = validateContent(content);
+function requestAdvice(url, content, issueSummary) {
+  const checked = validateFollowUp(content, issueSummary, { allowOmittedSummary: true });
   if (!checked.ok) {
     return Promise.reject(makeError(ERROR_KIND.BUSINESS, checked.message));
   }
 
-  return new Promise((resolve, reject) => {
+  return requestJson(url, 'POST', checked.body);
+}
+
+function requestJson(url, method, data) {
+  let task;
+  const promise = new Promise((resolve, reject) => {
     try {
-      wx.request({
+      task = wx.request({
         url,
-        method: 'POST',
+        method,
         header: getHeaders(),
-        data: { content: checked.text },
+        ...(data !== undefined ? { data } : {}),
         timeout: REQUEST_TIMEOUT,
         success(res) {
           const body = res.data;
@@ -321,25 +362,43 @@ function requestAdvice(url, content) {
       reject(makeError(ERROR_KIND.NETWORK, '请求发起失败，请稍后重试'));
     }
   });
+  promise.abort = () => { if (task && task.abort) task.abort(); };
+  return promise;
 }
+
+function draftIssueSummary(content) {
+  const checked = validateContent(content);
+  if (!checked.ok) return Promise.reject(makeError(ERROR_KIND.BUSINESS, checked.message));
+  const request = requestJson(api.customerFollowUpIssueSummary, 'POST', { content: checked.text });
+  const draft = request.then(data => {
+    const text = normalizeContent(data);
+    if (!text || text.length > MAX_ISSUE_SUMMARY) throw new Error('AI 返回的总结无效，请手动填写或重试');
+    return text;
+  });
+  draft.abort = request.abort;
+  return draft;
+}
+function submitSupplement(body) { return requestJson(api.salesKnowledgeSupplements, 'POST', body); }
+function getSupplement(taskId) { return requestJson(api.salesKnowledgeSupplements + '/' + encodeURIComponent(taskId), 'GET'); }
 
 function streamFollowUpAdvice(options) {
-  return streamAdvice(api.customerFollowUpAdviceStream, options);
+  return streamAdvice(api.customerFollowUpAdviceStream, options, '单条跟进·普通');
 }
 
-function adviseFollowUp(content) {
-  return requestAdvice(api.customerFollowUpAdvice, content);
+function adviseFollowUp(content, issueSummary) {
+  return requestAdvice(api.customerFollowUpAdvice, content, issueSummary);
 }
 
 function streamFollowUpExpertAdvice(options) {
-  return streamAdvice(api.customerFollowUpExpertAdviceStream, options);
+  return streamAdvice(api.customerFollowUpExpertAdviceStream, options, '单条跟进·专家');
 }
 
-function adviseFollowUpExpert(content) {
-  return requestAdvice(api.customerFollowUpExpertAdvice, content);
+function adviseFollowUpExpert(content, issueSummary) {
+  return requestAdvice(api.customerFollowUpExpertAdvice, content, issueSummary);
 }
 
 module.exports = {
+  draftIssueSummary, validateFollowUp, followUpSaveFields, canUseFollowUpAi, submitSupplement, getSupplement,
   streamFollowUpAdvice,
   adviseFollowUp,
   streamFollowUpExpertAdvice,

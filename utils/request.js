@@ -23,7 +23,7 @@ function getHeader(head) {
   return data
 }
 
-function request(url, data = {}, head, method = "GET", headers = {}) {
+function request(url, data = {}, head, method = "GET", headers = {}, options = {}) {
   return new Promise(function (resolve, reject) {
     if (!url || url == undefined) {
       console.error("请求地址异常：", url);
@@ -39,6 +39,7 @@ function request(url, data = {}, head, method = "GET", headers = {}) {
         if (res.statusCode == 200) {
 
           if (res.data.code === 401) {
+            if (options.rejectAuthFailure) reject(res);
             // 登录校验失败
             wx.removeStorageSync('token')
             wx.redirectTo({
@@ -51,7 +52,7 @@ function request(url, data = {}, head, method = "GET", headers = {}) {
           }
         } else if (res.statusCode == 401) {
           //未登录，跳转登录界面
-          reject("登录已过期", res)
+          reject(options.rejectAuthFailure ? res : "登录已过期")
           wx.showModal({
             title: '提示',
             content: '登录已过期，请立即登录，否则无法正常使用',

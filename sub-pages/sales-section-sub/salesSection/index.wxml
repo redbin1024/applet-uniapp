@@ -70,7 +70,7 @@
           </view>
         </view>
 
-        <!-- 「本月」与「历史」同一套日期行，只是不可编辑（本月固定为 1 号到今天） -->
+        <!-- 「本月」与「历史」同一套日期行，只是不可编辑（本月固定为月初到月末） -->
         <view class="custom-date-row" wx:if="{{ timeTabIndex == 1 }}">
           <view class="date-picker-box">{{ monthStartDate }}</view>
           <text class="date-sep">至</text>
@@ -274,10 +274,9 @@
             bindtap="titleClick"
             data-index="{{ index }}"
             data-intentleve="{{ item.name }}"
-            class="intent-tab {{ currentIndex == index ? 'active' : '' }}"
-            style="color: {{
-              currentIndex == index ? item.activeColor : '#9ca3af'
-            }}"
+            class="intent-tab {{
+              index == 0 ? 'intent-high' : index == 1 ? 'intent-medium' : index == 2 ? 'intent-low' : 'intent-all'
+            }} {{ currentIndex == index ? 'active' : '' }}"
           >
             <text class="intent-name">{{ item.name }}</text>
             <text
@@ -295,11 +294,7 @@
                         myStats.lowIntent
               }})</text
             >
-            <view
-              class="active-line"
-              wx:if="{{ currentIndex == index }}"
-              style="background-color: {{ item.activeColor }}"
-            ></view>
+            <view class="active-line" wx:if="{{ currentIndex == index }}"></view>
           </view>
         </view>
 

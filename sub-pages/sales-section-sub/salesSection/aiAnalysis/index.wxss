@@ -13,6 +13,20 @@
   box-shadow: 0 6rpx 16rpx rgba(15, 23, 42, 0.04);
 }
 
+.ai-month-row {
+  display: flex;
+  justify-content: flex-end;
+  padding: 12rpx 24rpx;
+}
+
+.ai-month-button {
+  gap: 12rpx;
+}
+
+.ai-month-button .filter-value {
+  font-size: 26rpx;
+}
+
 /* 列表区底部留白 */
 .ai-list-section {
   padding-bottom: 40rpx;

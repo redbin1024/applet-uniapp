@@ -10,6 +10,16 @@
 
   <!-- 固定头部：意向 Tab + 搜索筛选 -->
   <view class="ai-header" style="top: {{ navTotalHeight }}px;">
+    <view class="ai-month-row">
+      <picker mode="date" fields="month" value="{{ selectedMonth }}" end="{{ currentMonth }}" bindchange="changeMonth">
+        <view class="filter-picker-btn ai-month-button">
+          <text class="filter-label">月份</text>
+          <text class="filter-value">{{ selectedMonth }}</text>
+          <view class="icon-svg icon-chevron-down"></view>
+        </view>
+      </picker>
+    </view>
+
     <!-- Tab 栏 -->
     <view class="intent-tabs">
       <view
@@ -18,14 +28,14 @@
         bindtap="titleClick"
         data-index="{{ index }}"
         data-intentleve="{{ item.name }}"
-        class="intent-tab {{ currentIndex == index ? 'active' : '' }}"
-        style="color: {{
-          currentIndex == index ? item.activeColor : '#9ca3af'
-        }}"
+        class="intent-tab {{
+          index == 0 ? 'intent-high' : index == 1 ? 'intent-medium' : index == 2 ? 'intent-low' : 'intent-all'
+        }} {{ currentIndex == index ? 'active' : '' }}"
       >
         <text class="intent-name">{{ item.name }}</text>
         <text
           class="intent-count"
+          wx:if="{{ myStats.highIntent != null }}"
           style="opacity: {{ currentIndex == index ? 1 : 0.6 }}"
           >({{
             index == 0
@@ -39,11 +49,7 @@
                     myStats.lowIntent
           }})</text
         >
-        <view
-          class="active-line"
-          wx:if="{{ currentIndex == index }}"
-          style="background-color: {{ item.activeColor }}"
-        ></view>
+        <view class="active-line" wx:if="{{ currentIndex == index }}"></view>
       </view>
     </view>
 

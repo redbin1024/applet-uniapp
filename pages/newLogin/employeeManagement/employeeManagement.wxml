@@ -7,17 +7,16 @@
       <view class="tabs-inner">
         <view
           wx:for="{{ tabList }}"
-          wx:key="index"
+          wx:key="name"
           class="tab-item {{
             currentIndex == index ? 'tab-item-active' : ''
           }} {{
-            isRoomSystem && index != 0 && index != 1 ? 'tab-item-disabled' : ''
+            item.disabled ? 'tab-item-disabled' : ''
           }}"
           bindtap="{{
-            isRoomSystem && index != 0 && index != 1 ? '' : 'titleClick'
+            item.disabled ? '' : 'titleClick'
           }}"
           data-index="{{ index }}"
-          data-type="{{ item.type }}"
         >
           <text class="tab-label">{{ item.name }}</text>
           <view
@@ -27,7 +26,7 @@
           <!-- 禁用锁图标 -->
           <view
             class="tab-lock-icon icon-svg icon-lock"
-            wx:if="{{ isRoomSystem && index != 0 && index != 1 }}"
+            wx:if="{{ item.disabled }}"
           ></view>
         </view>
       </view>
@@ -38,7 +37,7 @@
       <view class="icon-svg icon-info hint-icon"></view>
       <text class="hint-text">管理员创建完成后都可以进行创建角色与房间</text>
     </view>
-    <view class="hint-bar" wx:if="{{ currentIndex == 1 }}">
+    <view class="hint-bar" wx:if="{{ roleCode === 'SALES_MANAGER' || roleCode === 'SALES' }}">
       <view class="icon-svg icon-info hint-icon"></view>
       <text class="hint-text">销售录入完成后可以登录系统录入订单</text>
     </view>

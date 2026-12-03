@@ -61,6 +61,7 @@
             <image class="msg-cat" src="/components/ai-assistant/images/dingdang-avatar.png" mode="aspectFit" />
           </view>
           <view class="message-bubble assistant-bubble">
+            <view class="generated-message-label" wx:if="{{item.content}}"><ai-generated-label /></view>
             <text class="message-text">{{ item.content }}</text>
             <view class="thinking-hint" wx:if="{{ item.streaming && !item.content }}">
               <text class="thinking-label">正在思考中</text>
@@ -79,6 +80,7 @@
 
         <block wx:else>
           <view class="action-card">
+            <view class="generated-message-label"><ai-generated-label /></view>
             <view class="action-card-head">
               <view class="action-icon">
                 <view class="icon-asset icon-useradd"></view>

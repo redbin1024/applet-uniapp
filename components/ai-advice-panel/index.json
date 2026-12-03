@@ -1,4 +1,7 @@
 {
   "component": true,
-  "usingComponents": {}
+  "usingComponents": {
+    "issue-plans": "/components/issue-plans/index",
+    "ai-generated-label": "/components/ai-generated-label/index"
+  }
 }

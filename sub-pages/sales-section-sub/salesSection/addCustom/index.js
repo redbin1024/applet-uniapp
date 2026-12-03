@@ -1,9 +1,12 @@
+const { followUpSaveFields, canUseFollowUpAi } = require('../../../../services/customerFollowUpAdvice');
 // sub-pages/sales-section-sub/salesSection/addCustom/index.js
 const axios = require('../../../../utils/request.js').default;
 const { debounce } = require('../../../../utils/request.js').default;
 const api = require('../../../../config/api.js');
 const App = getApp();
 Page({
+  onFollowSummaryInput(event) { this.setData({ 'followIssueSummary': event.detail.value }); },
+  onFirstFollowInput(event) { this.setData({ followUpLog: event.detail.value }); },
   /**
    * 页面的初始数据
    */
@@ -69,6 +72,7 @@ Page({
     tel: "",
     source: "",
     followUpLog: "",
+    followIssueSummary: "",
     address: "",
     name: "",
     age: "",
@@ -90,6 +94,7 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    this.setData({ followUpAiEnabled: canUseFollowUpAi() });
     this.getTags();
     this.getList();
     this.getSalesList();
@@ -249,6 +254,8 @@ Page({
     const selectedSale = this.data.salesList[this.data.salesIndex];
     const followerId = (selectedSale && selectedSale.userId) ? selectedSale.userId : undefined;
 
+    const checked = followUpSaveFields(dataForm.followUpLog, this.data.followIssueSummary, true);
+    if (!checked.ok) { wx.showToast({ title: checked.message, icon: 'none' }); return; }
     let param = {
       name: dataForm.name,
       birthday: dataForm.birthday,
@@ -263,7 +270,7 @@ Page({
       isPaidLead: this.data.isPaidIndex == 0 ? true : false,
       followerId: followerId,
       customerOperateBO: {
-        followUpLog: dataForm.followUpLog,
+        ...checked.body,
         customerTagId: this.data.activeLabel,
         intentLeve: this.data.intentionList[this.data.intentionIndex],
       },
@@ -332,6 +339,7 @@ Page({
       tel: "",
       source: "",
       followUpLog: "",
+      followIssueSummary: "",
       address: "",
       name: "",
       age: "",

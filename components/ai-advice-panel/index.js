@@ -3,12 +3,21 @@
  *
  * 支持两种内容：
  *   mode = 'followup'  跟进点评（写跟进页草稿 / 单条历史记录）
- *   mode = 'analysis'  客资 AI 分析（客资分析与小叮当专家建议同屏展示）
+ *   mode = 'analysis'  整体客资 AI 分析
  *
  * 写跟进页、客户详情、客资详情都通过这个组件渲染，保证窗口结构、
  * 状态流转与视觉完全一致。数据与请求仍由页面持有，组件只负责展示，
  * 把「退出 / 重试 / 刷新」抛回页面。
  */
+const issueDetailFields = ['customerPsychology', 'responseLogic', 'taboos', 'solution'];
+
+function hasIssueDetail(field, value) {
+  if (field === 'responseLogic') {
+    return Array.isArray(value) && value.some(step => typeof step === 'string' && step.trim());
+  }
+  return typeof value === 'string' && Boolean(value.trim());
+}
+
 Component({
   options: {
     // 面板内用到 app.wxss 里的 icon-svg / icon-sparkles
@@ -20,7 +29,7 @@ Component({
     // 'followup' 跟进点评 / 'analysis' 客资 AI 分析（含专家建议两段）
     mode: { type: String, value: 'followup' },
     status: { type: String, value: 'idle' }, // 'idle' | 'streaming' | 'done' | 'error'
-    advice: { type: Object, value: null },   // followup 模式：归一化后的点评
+    followUpReport: { type: Object, value: null }, // followup 模式：专家建议
     analysis: { type: Object, value: null }, // analysis 模式：归一化后的客资报告
     title: { type: String, value: '记录 AI 分析' },
     name: { type: String, value: '' },           // 标题旁的对象名称（客资姓名）
@@ -31,17 +40,19 @@ Component({
     thinkingTrimmed: { type: Boolean, value: false },
     error: { type: String, value: '' },
     partial: { type: Boolean, value: false },
-    // followup 模式：与点评同时展示的客资分析及专家建议
+    // analysis 模式：客资整体分析中的专家建议
     customerAnalysis: { type: String, value: '' },
-    customerBasis: { type: String, value: '' },
     expertAdvice: { type: String, value: '' },
-    customerLoading: { type: Boolean, value: false },
     customerStatus: { type: String, value: 'idle' },
     customerError: { type: String, value: '' },
+
+    expertPlans: { type: Array, value: [] },
+    expertTalkTracks: { type: Array, value: [] },
 
     // 自定义导航栏的页面（如写跟进页）才需要：面板铺到状态栏下方，
     // 头部要自己让开状态栏和右上角胶囊；原生导航栏页面传 false 即可
     immersive: { type: Boolean, value: false },
+    floatingExit: { type: Boolean, value: false },
 
     // 文案按页面/场景覆盖，默认值即客户详情页的说法
     errorTitle: { type: String, value: '暂时无法生成分析' },
@@ -53,14 +64,81 @@ Component({
   },
 
   data: {
+    issueEntries: [],
+    reportTalkTracks: [],
+    customerFeedbackPlan: null,
+    feedbackVisible: false, feedbackTitle: '', feedbackText: '', feedbackReady: false, feedbackError: '',
     headerTop: 0,        // px，沉浸模式下头部内容顶部偏移
     capsuleReserve: 32,  // px，沉浸模式下头部右侧给胶囊让出的宽度
-    activeTab: 'advice'  // 分析模式：'advice' | 'profile' | 'talk'
+    activeTab: 'advice'  // 分析模式：'advice' | 'profile'
   },
 
   observers: {
+    'mode, followUpReport.data.issuePlans, expertPlans, analysis.issuePlans'(mode, followUpPlans, expertPlans, analysisPlans) {
+      const issues = new Map();
+      const append = (plans, expert) => {
+        for (const plan of plans || []) {
+          const title = typeof plan?.title === 'string' ? plan.title.trim() : '';
+          if (!title) continue;
+          const existing = issues.get(title);
+          if (!existing) {
+            issues.set(title, { title, plan, expert });
+          } else if (existing.expert && !expert) {
+            // 专家版和普通版可能分批升级。专家版缺失的段落使用同一问题的普通版内容。
+            const merged = { ...existing.plan };
+            for (const field of issueDetailFields) {
+              if (!hasIssueDetail(field, merged[field]) && hasIssueDetail(field, plan[field])) merged[field] = plan[field];
+            }
+            if (!hasIssueDetail('talkTrack', merged.talkTrack) && hasIssueDetail('talkTrack', plan.talkTrack)) {
+              merged.talkTrack = plan.talkTrack;
+            }
+            issues.set(title, { ...existing, plan: merged });
+          }
+        }
+      };
+      if (mode === 'followup') {
+        append(followUpPlans, true);
+      } else {
+        append(expertPlans, true);
+        append(analysisPlans, false);
+      }
+      const issueEntries = [...issues.values()].map(entry => ({
+        ...entry, hasDetails: issueDetailFields.some(field => hasIssueDetail(field, entry.plan[field])),
+      }));
+      this.setData({ issueEntries });
+    },
+    'mode, followUpReport.data.talkTracks, expertTalkTracks, analysis.talkTracks, issueEntries'(mode, followUpTracks, expertTracks, analysisTracks, issueEntries) {
+      const tracks = mode === 'followup' ? (followUpTracks || []) : [...(expertTracks || []), ...(analysisTracks || [])];
+      const seen = new Set();
+      const uniqueTracks = items => items.filter(track => {
+        const text = typeof track?.content === 'string' ? track.content.trim() : '';
+        if (!text || seen.has(text)) return false;
+        seen.add(text);
+        return true;
+      });
+      const reportTalkTracks = uniqueTracks(tracks);
+      this.setData({
+        reportTalkTracks: reportTalkTracks.length ? reportTalkTracks : uniqueTracks((issueEntries || []).map(({ title, plan }) => ({
+          scenario: title, content: plan.talkTrack,
+        }))),
+      });
+    },
+    'customerStatus, expertPlans, expertAdvice, customerAnalysis, expertTalkTracks'(status, expertPlans, recommendation, rationale, talkTracks) {
+      let customerFeedbackPlan = null;
+      if (status === 'done') {
+        customerFeedbackPlan = (expertPlans || []).find(plan => typeof plan?.title === 'string' && plan.title.trim()) || null;
+        const advice = recommendation || rationale || (talkTracks || []).find(track => track?.content)?.content;
+        if (!customerFeedbackPlan && typeof advice === 'string' && advice.trim()) {
+          customerFeedbackPlan = { title: '客资专家建议', solution: advice.trim().slice(0, 2000) };
+        }
+      }
+      this.setData({ customerFeedbackPlan });
+    },
     // 每次重新打开面板回到默认页签
     show(val) {
+      this.dismissFeedback();
+      this.resetSwipe();
+      this.closing = false;
       if (val) this.setData({ activeTab: 'advice' });
     }
   },
@@ -85,20 +163,92 @@ Component({
   },
 
   methods: {
+    openFeedback(event) {
+      const { key, title } = event.detail;
+      const status = this.data.mode === 'analysis' ? this.data.customerStatus : this.data.followUpReport?.status;
+      if (!this.data.show || status !== 'done') return;
+      this.feedbackKey = key;
+      this.feedbackPlanId = event.currentTarget.id;
+      this.setData({
+        feedbackVisible: true,
+        feedbackTitle: title,
+        feedbackText: '',
+        feedbackReady: false,
+        feedbackError: '',
+      });
+    },
+
+    editFeedback(event) {
+      const text = event.detail.value;
+      this.setData({ feedbackText: text, feedbackReady: !!text.trim() && text.length <= 2000, feedbackError: '' });
+    },
+
+    dismissPlanFeedback(event) {
+      if (event.currentTarget.id === this.feedbackPlanId) this.dismissFeedback();
+    },
+
+    dismissFeedback() {
+      this.feedbackKey = null;
+      this.feedbackPlanId = null;
+      if (this.data.feedbackVisible) this.setData({ feedbackVisible: false, feedbackTitle: '', feedbackText: '', feedbackError: '', feedbackReady: false });
+    },
+
+    submitFeedback() {
+      if (!this.data.feedbackVisible || !this.data.feedbackReady || !this.feedbackKey) return;
+      const plans = this.selectComponent(`#${this.feedbackPlanId}`);
+      const error = plans ? plans.confirmFeedback(this.feedbackKey, this.data.feedbackText) : '报告已更新，请重新打开反馈';
+      if (error) this.setData({ feedbackError: error });
+      else this.dismissFeedback();
+    },
+
+    resetSwipe() {
+      this.swipeStart = null;
+    },
+
+    onSwipeStart(event) {
+      this.resetSwipe();
+      if (!this.data.show || event.touches.length !== 1) return;
+      const { clientX, clientY, identifier } = event.touches[0];
+      this.swipeStart = { x: clientX, y: clientY, identifier };
+    },
+
+    onSwipeMove(event) {
+      if (!this.swipeStart) return;
+      const touch = event.touches[0];
+      if (event.touches.length !== 1 || touch.identifier !== this.swipeStart.identifier) {
+        this.resetSwipe();
+        return;
+      }
+      // 一旦开始纵向阅读，这一次触摸不会触发退出。
+      const dx = Math.abs(touch.clientX - this.swipeStart.x);
+      const dy = Math.abs(touch.clientY - this.swipeStart.y);
+      if (dy >= 12 && dy >= dx) this.resetSwipe();
+    },
+
+    onSwipeEnd(event) {
+      const start = this.swipeStart;
+      this.resetSwipe();
+      const touch = event.changedTouches[0];
+      if (!start || !touch || event.touches.length || touch.identifier !== start.identifier) return;
+      const dx = Math.abs(touch.clientX - start.x);
+      const dy = Math.abs(touch.clientY - start.y);
+      if (dx >= 72 && dx >= dy * 1.8) this.onClose();
+    },
+
     onClose() {
+      if (!this.data.show || this.closing) return;
+      this.closing = true;
       this.triggerEvent('close');
     },
 
-    onRetry() {
-      this.triggerEvent('retry');
-    },
+    onRetry() { this.triggerEvent('retry'); },
 
     /** 分析模式：刷新报告（force 重读，由页面决定） */
     onRefresh() {
       this.triggerEvent('refresh');
     },
 
-    /** 点评模式：客资分析失败后手动重试 */
+
     onCustomerRetry() {
       this.triggerEvent('customerretry');
     },

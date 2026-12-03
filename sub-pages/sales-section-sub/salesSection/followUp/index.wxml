@@ -125,27 +125,26 @@
       <view class="card" id="follow-input-card">
         <view class="card-header">
           <view class="card-title">写跟进</view>
-          <view
-            class="ai-entry {{ !followContent ? 'ai-entry-disabled' : '' }}"
-            bindtap="runAiAdvice"
-          >
-            <view class="icon-svg icon-sparkles ai-entry-icon"></view>
-            <text>{{
-              aiAdviceSource === 'draft' && aiAdviceStatus === 'streaming'
-                ? '点评中…'
-                : 'AI 点评'
-            }}</text>
-          </view>
+
         </view>
         <textarea
           class="follow-textarea"
-          maxlength="150"
+          maxlength="1000"
           name="follow"
           value="{{ followContent }}"
+          disabled="{{savingFollowUp}}"
           bindinput="onFollowInput"
-          placeholder="请填写本次跟进内容..."
+          bindfocus="cancelQueuedFollowUpAnalysis"
+          bindblur="analyzeCompletedDraft"
+          placeholder="请填写本次跟进原文（必填）"
           placeholder-class="textarea-placeholder"
         />
+        <follow-up-summary id="follow-up-summary-editor" content="{{followContent}}" value="{{issueSummary}}" context-key="{{customerId}}"
+          ai-enabled="{{followUpAiEnabled}}" disabled="{{savingFollowUp}}" required="{{true}}"
+          bind:change="onFollowSummaryInput" bind:complete="analyzeCompletedDraft" bind:editing="cancelQueuedFollowUpAnalysis" />
+        <view wx:if="{{followUpAiEnabled}}" class="record-ai-actions">
+          <button class="record-ai" disabled="{{savingFollowUp}}" bindtap="onAnalyzeDraft">AI 分析本次跟进</button>
+        </view>
       </view>
 
       <!-- 跟进历史 -->
@@ -169,21 +168,10 @@
                 <view class="cntext" hidden="{{ item.notes == '' }}">
                   {{ item.notes }}
                 </view>
-                <!-- 每条记录独立分析：只把这条的 notes 交给模型，结果复用全屏点评窗口 -->
-                <view
-                  class="record-ai"
-                  wx:if="{{ item.notes }}"
-                  catchtap="runRecordAdvice"
-                  data-index="{{ index }}"
-                >
-                  <view class="icon-svg icon-sparkles record-ai-icon"></view>
-                  <text>{{
-                    aiAdviceSource === 'record' &&
-                    aiAdviceRecordIndex === index &&
-                    aiAdviceStatus === 'streaming'
-                      ? '分析中…'
-                      : 'AI 分析'
-                  }}</text>
+                <!-- 跟进总结取自服务端的当前记录 -->
+                <view class="record-issue-summary">核心问题总结：{{item.issueSummary || '未填写'}}</view>
+                <view class="record-ai-actions" wx:if="{{followUpAiEnabled && item.notes}}">
+                  <button class="record-ai" catchtap="runRecordAdvice" data-index="{{index}}">AI 分析</button>
                 </view>
               </view>
             </view>
@@ -193,48 +181,16 @@
     </view>
 
     <view class="submit-bar">
-      <button class="btn_class" formType="submit">确定</button>
+      <button class="btn_class" formType="submit" disabled="{{savingFollowUp}}">{{savingFollowUp ? '保存中…' : '保存'}}</button>
     </view>
   </form>
 
-  <!-- ======== 跟进 AI 分析：共用全屏面板（components/ai-advice-panel） ======== -->
-  <ai-advice-panel
-    show="{{ aiAdvicePanelVisible }}"
-    immersive="{{ true }}"
-    status="{{ aiAdviceStatus }}"
-    advice="{{ aiAdvice }}"
-    title="{{ aiAdviceSource === 'record' ? '记录 AI 分析' : '跟进 AI 点评' }}"
-    context="{{ aiAdviceContext }}"
-    thinking="{{ aiAdviceThinking }}"
-    thinking-trimmed="{{ aiAdviceThinkingTrimmed }}"
-    error="{{ aiAdviceError }}"
-    partial="{{ aiAdvicePartial }}"
-    customer-analysis="{{ aiCustomerAnalysis }}"
-    customer-basis="依据本次跟进"
-    expert-advice="{{ aiExpertAdvice }}"
-    customer-loading="{{ aiCustomerStatus === 'streaming' }}"
-    customer-status="{{ aiCustomerStatus }}"
-    customer-error="{{ aiCustomerError }}"
-    error-title="暂时无法生成点评"
-    empty-title="本次没有生成有效点评"
-    empty-text="{{ aiAdviceSource === 'record' ? '可以重新分析这条记录' : '可以补充跟进内容后重新分析' }}"
-    retry-text="重试"
-    bind:close="closeAiPanel"
-    bind:retry="retryAdvice"
-    bind:customerretry="retryCustomerAnalysis"
-  ></ai-advice-panel>
-
-  <!-- 原生 page-container：只用它的「返回先关窗」能力。
-       面板关闭时直接卸载容器，避免程序主动关闭也触发 beforeleave，误关随后打开的窗口。
-       原生返回仍由 beforeleave 关窗。窗口本体保持自绘的固定定位层。
-       注意：每页最多 1 个 page-container；基础库 < 2.16.0 上它不生效（降级为无拦截，窗口照常可用） -->
-  <page-container
-    wx:if="{{ aiAdvicePanelVisible }}"
-    show="{{ true }}"
-    duration="{{ 0 }}"
-    overlay="{{ false }}"
-    position="bottom"
-    close-on-slide-down="{{ false }}"
-    bind:beforeleave="onAiAdviceBackClose"
+  <ai-advice-panel id="record-analysis"
+    show="{{followUpPanelVisible}}" status="{{followUpReport.status}}" follow-up-report="{{followUpReport}}"
+    title="跟进 AI 分析"
+    immersive="{{true}}" floating-exit="{{true}}" context="{{analysisContext}}"
+    bind:retry="generateFollowUpAnalysis" bind:close="closeFollowUpPanel"
   />
+  <page-container wx:if="{{followUpPanelVisible}}" show="{{true}}" duration="{{0}}"
+    overlay="{{false}}" position="bottom" close-on-slide-down="{{false}}" bind:beforeleave="onFollowUpBackClose" />
 </view>

@@ -1,4 +1,4 @@
-const { ORDER_REPORT_PATH, getOrderReportSession } = require('../../utils/orderReportAccess.js');
+const { DATA_ANALYSIS_PATH, REPORT_ROLES } = require('../../utils/orderReportAccess.js');
 
 /** 门店系统小程序（租户 309485） */
 const STORE_SYSTEM_APPID = 'wx1df89e340decbc7a';
@@ -14,9 +14,9 @@ Component({
 	},
 	data: {
 		roleCode: '',
-		showOrderReport: false,
 		isRoomSystem: false,
 		isAdmin: false,
+		canViewBusinessDashboard: false,
 		// 业务管理系统下收归到「其他功能」页的菜单（全部为禁用状态）
 		othersMenus: [
 			{ title: '产康管理', desc: '暂未开放', icon: 'icon-heart' },
@@ -48,7 +48,7 @@ Component({
 				roleCode: roleCode,
 				isRoomSystem: isRoomSystem,
 				isAdmin: isAdmin,
-				showOrderReport: Boolean(getOrderReportSession())
+				canViewBusinessDashboard: REPORT_ROLES.includes(roleCode)
 			});
 		},
 
@@ -60,27 +60,21 @@ Component({
 			});
 		},
 
-		onOrderReportTap() {
-			if (!getOrderReportSession()) {
-				wx.showToast({ title: '暂无报表权限', icon: 'none' });
-				return;
-			}
-			wx.navigateTo({
-				url: ORDER_REPORT_PATH,
-				fail: () => wx.showToast({ title: '无法打开数据看板，请重试', icon: 'none' })
-			});
-		},
-
 		onMenuClick(e) {
 			const id = e.currentTarget.dataset.id;
 			const roleCode = this.data.roleCode || wx.getStorageSync('roleCode');
 			const isRoomSystem = this.data.isRoomSystem;
 
+			if (id === 'analytics' && !REPORT_ROLES.includes(wx.getStorageSync('roleCode'))) {
+				wx.showToast({ title: '暂无权限', icon: 'none' });
+				return;
+			}
+
 			const adminOnlyIds = ['setup_config'];
 			const isAdmin = ['ADMIN', 'APP_SUPER_ADMIN', 'BOSS'].includes(roleCode);
-			const roomSystemAllowed = ['customer', 'order', 'room', 'analytics', 'ai_customer_analysis', 'setup_config', 'store_system', 'other', 'material', 'menu_manage'];
+			const roomSystemAllowed = ['customer', 'order', 'room', 'analytics', 'ai_customer_analysis', 'setup_config', 'store_system', 'other', 'material', 'menu_manage', 'sales_training'];
 			const postpartumAllowed = ['partum', 'postpartum_leave', 'customer', 'service_record', 'postpartum_order', 'material'];
-			const salesManagerAllowed = ['customer', 'order', 'room', 'analytics'];
+			const salesManagerAllowed = ['customer', 'order', 'room', 'analytics', 'sales_training'];
 
 			// 销售主管仅允许访问指定菜单
 			if (roleCode === 'SALES_MANAGER' && !salesManagerAllowed.includes(id)) {
@@ -157,11 +151,8 @@ Component({
 				},
 				setup_config: "/sub-pages/boss-terminal-sub/setupConfig/setupConfig",
 				ai_customer_analysis: "/sub-pages/sales-section-sub/salesSection/aiAnalysis/index",
-				analytics: {
-					'SALES': "/sub-pages/analysis-sub/dataAnalysis/index",
-					'SALES_MANAGER': "/sub-pages/analysis-sub/dataAnalysis/index",
-					'default': "/pages/dataAnalysis/index"
-				},
+				analytics: DATA_ANALYSIS_PATH,
+				sales_training: "/sub-pages/sales-training-sub/index/index",
 				material: "/sub-pages/material-sub/material/index/index",
 				menu_manage: "/pages/customerMenu/add/index",
 				other: "/sub-pages/guest-capital-sub/otherFunctions/index"

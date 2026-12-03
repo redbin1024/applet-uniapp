@@ -1,4 +1,6 @@
 {
-  "usingComponents": {},
+  "usingComponents": {
+    "follow-up-summary": "/components/follow-up-summary/index"
+  },
   "navigationBarTitleText": "新增客户"
 }

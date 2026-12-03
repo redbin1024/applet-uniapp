@@ -92,8 +92,9 @@
 	写更进
 	</view>
 	<view class="inp">
-		<textarea value="{{from.customerOperateBO.followUpLog}}" placeholder="请填写跟进..." bindinput='bindInput' data-name="from.customerOperateBO.followUpLog"/>
-	</view>
+		<textarea maxlength="1000" value="{{from.customerOperateBO.followUpLog}}" placeholder="请填写跟进..." bindinput='bindInput' data-name="from.customerOperateBO.followUpLog"/>
+		<follow-up-summary content="{{from.customerOperateBO.followUpLog}}" value="{{from.customerOperateBO.issueSummary}}" ai-enabled="{{followUpAiEnabled}}" bind:change="onFollowSummaryInput" />
+</view>
 	<view class="title">
 		客户标签
 		</view>

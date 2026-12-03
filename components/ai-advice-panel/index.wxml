@@ -1,12 +1,57 @@
-<!-- AI 分析全屏浅色窗口，滑入滑出 -->
-<!-- 刻意不用 wx:if：靠 class 切换才有滑入过渡 -->
-<view class="aa-panel {{ show ? 'slide-up' : '' }}" catchtouchmove="noop">
+<template name="issue-list">
+  <view wx:if="{{issueEntries.length}}" class="aa-issue-list">
+    <issue-plans wx:for="{{issueEntries}}" wx:key="title"
+      plan="{{item.plan}}" missing-details="{{settled && !item.hasDetails}}" />
+  </view>
+  <view wx:elif="{{settled}}" class="aa-no-issues">本次分析未返回问题方案</view>
+</template>
+
+<template name="report-talk-tracks">
+  <view class="ai-talk-item" wx:for="{{tracks}}" wx:key="index">
+    <view class="ai-talk-head">
+      <view class="ai-talk-head-left">
+        <text class="ai-talk-scenario">{{item.scenario}}</text>
+        <text class="ai-talk-objective" wx:if="{{item.objective}}">目的：{{item.objective}}</text>
+      </view>
+      <view wx:if="{{item.content}}" class="ai-talk-copy" catchtap="onCopy" data-text="{{item.content}}">复制</view>
+    </view>
+    <text class="ai-talk-content" selectable wx:if="{{item.content}}">{{item.content}}</text>
+  </view>
+</template>
+
+<template name="followup-report">
+  <view wx:if="{{report.status !== 'idle'}}" class="aa-record-report">
+    <view class="aa-incomplete aa-record-incomplete" wx:if="{{report.status === 'error'}}">
+      <text>{{report.error || '分析未完成'}}</text>
+      <button class="aa-retry-btn" bindtap="onRetry">重试</button>
+    </view>
+    <template is="issue-list" data="{{issueEntries, settled: report.status === 'done'}}" />
+    <issue-plans wx:if="{{report.status === 'done' && (report.feedbackPlan || issueEntries.length)}}" id="followup-knowledge-feedback"
+      plan="{{report.feedbackPlan || issueEntries[0].plan}}" expert="{{true}}" feedback-only="{{true}}" complete="{{true}}"
+      visible="{{show}}" bind:openfeedback="openFeedback" bind:dismissfeedback="dismissPlanFeedback" />
+    <view class="aa-stream-cursor" wx:if="{{ report.status === 'streaming' }}">
+      <view class="aa-stream-bar"></view>
+      <text>{{ report.thinking || '正在生成…' }}</text>
+    </view>
+
+    <text class="aa-advice-basis" wx:if="{{ report.data.basisStatement }}">{{ report.data.basisStatement }}</text>
+    <view class="aa-advice-section aa-bottom-talk" wx:if="{{reportTalkTracks.length}}">
+      <view class="aa-advice-section-title">推荐话术</view>
+      <template is="report-talk-tracks" data="{{tracks: reportTalkTracks}}" />
+    </view>
+  </view>
+</template>
+
+<!-- 关闭时卸载全屏触摸层及内部原生输入控件，避免继续拦截页面操作。 -->
+<view wx:if="{{ show }}" class="aa-panel" catchtouchmove="noop"
+  capture-bind:touchstart="onSwipeStart" capture-bind:touchmove="onSwipeMove"
+  capture-bind:touchend="onSwipeEnd" capture-bind:touchcancel="resetSwipe">
   <!-- 生成中顶部的流光进度条 -->
   <view class="aa-panel-progress" wx:if="{{ status === 'streaming' }}"></view>
   <!-- 生成中自上而下扫过的一道扫描光 -->
   <view class="aa-scan" wx:if="{{ status === 'streaming' }}"></view>
 
-  <!-- 头部：标题 + 状态 + 退出；沉浸模式下让开状态栏与右上角胶囊 -->
+  <!-- 沉浸模式下让开状态栏与右上角胶囊 -->
   <view
     class="aa-panel-header"
     style="{{ immersive ? 'padding-top:' + headerTop + 'px; padding-right:' + capsuleReserve + 'px;' : '' }}"
@@ -25,17 +70,17 @@
         status === 'streaming'
           ? '分析中'
           : status === 'error'
-            ? '已中断'
+            ? '分析未完成'
             : '已完成'
       }}</text>
     </view>
-    <button
-      class="aa-exit"
-      hover-class="aa-exit-pressed"
-      hover-start-time="{{ 0 }}"
-      hover-stay-time="{{ 80 }}"
-      catchtap="onClose"
-    >退出</button>
+    <button wx:if="{{ !floatingExit }}" class="aa-exit" hover-class="aa-exit-pressed" aria-label="退出分析" catchtap="onClose">退出</button>
+  </view>
+
+  <view class="aa-generated-notice" wx:if="{{thinking || issueEntries.length || reportTalkTracks.length ||
+    (mode === 'followup' ? (followUpReport.data.basisStatement || followUpReport.thinking)
+      : analysis.hasContent)}}">
+    <ai-generated-label />
   </view>
 
   <!-- 副标题：标明分析的是哪一条记录（跟进点评模式） -->
@@ -66,123 +111,24 @@
     <text class="aa-thinking-text">{{ thinkingTrimmed ? '…' : '' }}{{ thinking }}</text>
   </view>
 
-  <!-- ==================== 跟进点评模式 ==================== -->
-  <block wx:if="{{ mode === 'followup' }}">
-    <!-- 还没有任何结果内容：加载中 / 失败 / 生成为空 -->
-    <!-- 只统计当前会展示的几块，避免模型只返回未展示字段时出现空白结果页 -->
-    <view
-      class="aa-panel-state"
-      wx:if="{{ status !== 'idle' && !customerAnalysis && !expertAdvice && !customerLoading && customerStatus !== 'error' && !(advice && (advice.talkTracks.length || advice.suggestions.length || advice.summary || advice.qualityLevel || advice.basisStatement)) }}"
-    >
-      <block wx:if="{{ status === 'error' }}">
-        <view class="aa-state-title">{{ errorTitle }}</view>
-        <text class="aa-state-msg">{{ error }}</text>
-        <view class="aa-state-btn" bindtap="onRetry">{{ retryText }}</view>
-      </block>
-      <block wx:elif="{{ status === 'done' }}">
-        <view class="aa-state-title">{{ emptyTitle }}</view>
-        <text class="aa-state-msg">{{ emptyText }}</text>
-        <view class="aa-state-btn" bindtap="onRetry">重新分析</view>
-      </block>
-      <block wx:else>
-        <view class="aa-spinner"></view>
-        <text class="aa-state-title">{{ loadingTitle }}</text>
-        <text class="aa-state-sub">{{ loadingSub }}</text>
-      </block>
+  <scroll-view wx:if="{{ mode === 'followup' }}" class="aa-followup-scroll" scroll-y>
+    <view class="aa-panel-body" wx:if="{{status !== 'idle'}}">
+      <template is="followup-report" data="{{
+        report: followUpReport,
+        show, issueEntries, reportTalkTracks
+      }}" />
     </view>
-
-    <!-- 分析结果（section 增量渲染） -->
-    <scroll-view class="aa-panel-body" scroll-y wx:elif="{{ status !== 'idle' }}">
-      <!-- 断流 / 失败但已有部分结果：横幅提示，不遮挡已生成内容 -->
-      <view class="aa-advice-error" wx:if="{{ status === 'error' }}">
-        <view class="aa-advice-error-text">
-          {{ partial ? '结果未生成完整：' : '' }}{{ error }}
-        </view>
-        <view class="aa-advice-retry" bindtap="onRetry">{{ retryText }}</view>
-      </view>
-
-      <!-- 客资分析与小叮当专家建议，与本次点评同时展示 -->
-      <view class="aa-advice-section" wx:if="{{ customerAnalysis || customerLoading || customerStatus !== 'idle' }}">
-        <view class="aa-advice-section-title">
-          <text class="aa-advice-section-name">客资分析</text>
-          <text class="aa-advice-section-basis" wx:if="{{ customerBasis }}">{{ customerBasis }}</text>
-        </view>
-        <text class="aa-expert-text" wx:if="{{ customerAnalysis }}">{{ customerAnalysis }}</text>
-        <text class="aa-expert-loading" wx:elif="{{ customerLoading }}">正在生成客资分析…</text>
-        <text class="aa-expert-error" wx:elif="{{ customerStatus === 'error' }}" bindtap="onCustomerRetry">{{ customerError || '客资分析暂时不可用' }}（点击重试）</text>
-        <text class="aa-expert-loading" wx:else>本次未生成客资分析</text>
-      </view>
-
-      <view class="aa-advice-section" wx:if="{{ expertAdvice || customerLoading || customerStatus !== 'idle' }}">
-        <view class="aa-advice-section-title">
-          <text class="aa-advice-section-name">小叮当专家建议</text>
-        </view>
-        <text class="aa-expert-text" wx:if="{{ expertAdvice }}">{{ expertAdvice }}</text>
-        <text class="aa-expert-loading" wx:elif="{{ customerLoading }}">正在生成专家建议…</text>
-        <text class="aa-expert-loading" wx:else>本次未生成专家建议</text>
-      </view>
-
-      <!-- 排序：话术 → 下一步动作 → 点评结语 -->
-      <view class="aa-advice-section" wx:if="{{ advice.talkTracks.length }}">
-        <view class="aa-advice-section-title">
-          <text class="aa-advice-section-name">可直接使用的话术</text>
-        </view>
-        <view class="aa-talk-item" wx:for="{{ advice.talkTracks }}" wx:key="index">
-          <view class="aa-talk-head">
-            <text class="aa-talk-scenario">{{ item.scenario }}</text>
-            <view class="aa-talk-copy" data-text="{{ item.content }}" bindtap="onCopy">复制</view>
-          </view>
-          <text class="aa-talk-objective" wx:if="{{ item.objective }}">目标：{{ item.objective }}</text>
-          <text class="aa-talk-content">{{ item.content }}</text>
-        </view>
-      </view>
-
-      <view class="aa-advice-section" wx:if="{{ advice.suggestions.length }}">
-        <view class="aa-advice-section-title">
-          <text class="aa-advice-section-name">下一步跟进动作</text>
-        </view>
-        <view class="aa-suggest-item" wx:for="{{ advice.suggestions }}" wx:key="index">
-          <view class="aa-suggest-head">
-            <view class="aa-suggest-index">{{ index + 1 }}</view>
-            <text class="aa-suggest-title">{{ item.title }}</text>
-          </view>
-          <text class="aa-suggest-action" wx:if="{{ item.action }}">{{ item.action }}</text>
-        </view>
-      </view>
-
-      <!-- 结语：评级放在旋转的轨道环里，正文跟在右侧 -->
-      <view class="aa-verdict" wx:if="{{ advice.summary || advice.qualityLevel }}">
-        <view
-          class="aa-verdict-orbit {{ advice.qualityClass }}"
-          wx:if="{{ advice.qualityLevel }}"
-        >
-          <view class="aa-verdict-core">
-            <text class="aa-verdict-grade">{{ advice.qualityLevel }}</text>
-          </view>
-        </view>
-        <view class="aa-verdict-body">
-          <view class="aa-verdict-label">
-            <view class="aa-verdict-label-dot"></view>
-            <text>记录点评</text>
-          </view>
-          <text class="aa-verdict-text" wx:if="{{ advice.summary }}">{{ advice.summary }}</text>
-        </view>
-      </view>
-
-      <!-- 流式生成中的光标提示，结果收完后消失 -->
-      <view class="aa-stream-cursor" wx:if="{{ status === 'streaming' }}">
-        <view class="aa-stream-bar"></view>
-        <text>正在生成…</text>
-      </view>
-
-      <text class="aa-advice-basis" wx:if="{{ advice.basisStatement }}">{{ advice.basisStatement }}</text>
-    </scroll-view>
-  </block>
+    <view wx:if="{{ floatingExit }}" class="aa-floating-exit-space"></view>
+  </scroll-view>
 
   <!-- ==================== 客资 AI 分析模式 ==================== -->
   <block wx:else>
     <!-- 已拿到结果：摘要 + 页签 + 报告主体 -->
-    <block wx:if="{{ analysis && analysis.hasContent }}">
+    <block wx:if="{{ analysis.hasContent || issueEntries.length || reportTalkTracks.length || expertAdvice || customerAnalysis || customerStatus === 'done' || customerStatus === 'error' }}">
+      <view class="aa-incomplete" wx:if="{{status === 'error'}}">
+        <text>{{error || '分析中断，以下内容未完成'}}</text>
+        <button class="aa-retry-btn" bindtap="onRetry">重试</button>
+      </view>
       <!-- 当前判断 -->
       <view class="ai-summary" wx:if="{{ analysis.summary || analysis.intentLevel || analysis.salesStage }}">
         <view class="ai-summary-head">
@@ -193,7 +139,7 @@
         <text class="ai-summary-text" wx:if="{{ analysis.summary }}">{{ analysis.summary }}</text>
       </view>
 
-      <!-- 三个页签 -->
+      <!-- 销售建议与客户画像 -->
       <view class="ai-tabs">
         <view
           class="ai-tab {{ activeTab === 'advice' ? 'active' : '' }}"
@@ -205,59 +151,19 @@
           data-tab="profile"
           bindtap="switchTab"
         >客户画像</view>
-        <view
-          class="ai-tab {{ activeTab === 'talk' ? 'active' : '' }}"
-          data-tab="talk"
-          bindtap="switchTab"
-        >推荐话术</view>
       </view>
 
       <scroll-view class="ai-body" scroll-y>
-        <!-- 断流 / 失败但已有部分结果：横幅提示，不遮挡已生成内容 -->
-        <view class="aa-advice-error" wx:if="{{ status === 'error' }}">
-          <view class="aa-advice-error-text">
-            {{ partial ? '结果未生成完整：' : '' }}{{ error }}
-          </view>
-          <view class="aa-advice-retry" bindtap="onRetry">{{ retryText }}</view>
-        </view>
-
-        <!-- 页签 1：销售建议（客资分析与专家建议同时展示） -->
+        <!-- 页签 1：销售建议 -->
         <block wx:if="{{ activeTab === 'advice' }}">
-          <view class="ai-section" wx:if="{{ analysis.customerAnalysis }}">
-            <view class="ai-section-title">客资分析</view>
-            <text class="ai-text">{{ analysis.customerAnalysis }}</text>
+          <view class="aa-incomplete aa-record-incomplete" wx:if="{{customerStatus === 'error'}}">
+            <text>{{customerError || '部分分析未完成'}}</text>
+            <button class="aa-retry-btn" bindtap="onCustomerRetry">重试</button>
           </view>
-
-          <view class="ai-section" wx:if="{{ analysis.expertAdvice }}">
-            <view class="ai-section-title">小叮当专家建议</view>
-            <text class="ai-text">{{ analysis.expertAdvice }}</text>
-          </view>
-
-          <view class="ai-section">
-            <view class="ai-section-title">下一步行动</view>
-            <block wx:if="{{ analysis.recommendations.length }}">
-              <view
-                class="ai-rec-item"
-                wx:for="{{ analysis.recommendations }}"
-                wx:key="index"
-              >
-                <view class="ai-rec-head">
-                  <view class="ai-rec-index">{{ item.index }}</view>
-                  <text class="ai-rec-title">{{ item.title }}</text>
-                  <view class="ai-tag {{ item.priorityClass }}">{{ item.priorityLabel }}</view>
-                </view>
-                <text class="ai-rec-reason" wx:if="{{ item.reason }}">判断依据：{{ item.reason }}</text>
-                <text class="ai-rec-action" wx:if="{{ item.action }}">{{ item.action }}</text>
-              </view>
-            </block>
-            <text class="ai-empty" wx:elif="{{ status !== 'streaming' }}">暂无明确行动建议</text>
-          </view>
-
-          <view class="ai-section" wx:if="{{ analysis.nextFollowUpTiming }}">
-            <view class="ai-section-title">建议联系时机</view>
-            <text class="ai-text">{{ analysis.nextFollowUpTiming }}</text>
-          </view>
-
+          <template is="issue-list" data="{{issueEntries, settled: status !== 'streaming' && customerStatus !== 'streaming' && (status === 'done' || customerStatus === 'done')}}" />
+          <issue-plans wx:if="{{customerFeedbackPlan}}" id="customer-knowledge-feedback"
+            plan="{{customerFeedbackPlan}}" expert="{{true}}" feedback-only="{{true}}" complete="{{true}}"
+            visible="{{show}}" bind:openfeedback="openFeedback" bind:dismissfeedback="dismissPlanFeedback" />
           <view class="ai-section" wx:if="{{ analysis.riskAlerts.length }}">
             <view class="ai-section-title">需要留意</view>
             <view
@@ -303,40 +209,17 @@
           </view>
         </block>
 
-        <!-- 页签 3：推荐话术 -->
-        <block wx:else>
-          <view class="ai-section">
-            <block wx:if="{{ analysis.talkTracks.length }}">
-              <view
-                class="ai-talk-item"
-                wx:for="{{ analysis.talkTracks }}"
-                wx:key="index"
-              >
-                <view class="ai-talk-head">
-                  <view class="ai-talk-head-left">
-                    <text class="ai-talk-scenario">{{ item.scenario }}</text>
-                    <text class="ai-talk-objective" wx:if="{{ item.objective }}">目的：{{ item.objective }}</text>
-                  </view>
-                  <view
-                    class="ai-talk-copy"
-                    catchtap="onCopy"
-                    data-text="{{ item.content }}"
-                  >复制</view>
-                </view>
-                <text class="ai-talk-content" wx:if="{{ item.content }}">{{ item.content }}</text>
-              </view>
-            </block>
-            <text class="ai-empty" wx:elif="{{ status !== 'streaming' }}">暂无推荐话术</text>
-          </view>
-        </block>
-
         <!-- 流式生成中的光标提示 -->
-        <view class="aa-stream-cursor" wx:if="{{ status === 'streaming' }}">
+        <view class="aa-stream-cursor" wx:if="{{ status === 'streaming' || customerStatus === 'streaming' }}">
           <view class="aa-stream-bar"></view>
           <text>正在生成…</text>
         </view>
 
         <view class="ai-basis" wx:if="{{ analysis.basisStatement }}">AI 分析依据：{{ analysis.basisStatement }}</view>
+        <view class="ai-section aa-bottom-talk" wx:if="{{activeTab === 'advice' && reportTalkTracks.length}}">
+          <view class="ai-section-title">推荐话术</view>
+          <template is="report-talk-tracks" data="{{tracks: reportTalkTracks}}" />
+        </view>
       </scroll-view>
     </block>
 
@@ -359,4 +242,21 @@
       </block>
     </view>
   </block>
+  <button wx:if="{{ floatingExit }}" class="aa-exit aa-floating-exit" hover-class="aa-floating-exit-pressed"
+    aria-label="退出分析" catchtap="onClose">退出</button>
+</view>
+
+<view wx:if="{{show && feedbackVisible}}" class="aa-feedback-backdrop" catchtouchmove="noop">
+  <view class="aa-feedback-sheet" role="dialog" aria-label="专家知识库补充建议">
+    <view class="aa-feedback-heading">专家知识库补充建议</view>
+    <view class="aa-feedback-topic">{{feedbackTitle}}</view>
+    <view class="aa-feedback-label">处理办法</view>
+    <textarea class="aa-feedback-input" value="{{feedbackText}}" maxlength="2000" bindinput="editFeedback" placeholder="请填写你建议采用的具体做法" adjust-position="{{true}}" cursor-spacing="24" />
+    <view class="aa-feedback-meta"><text>提交后由知识库后台整理</text><text>{{feedbackText.length}} / 2000</text></view>
+    <view wx:if="{{feedbackError}}" class="aa-feedback-error">{{feedbackError}}</view>
+    <view class="aa-feedback-actions">
+      <button class="aa-feedback-cancel" bindtap="dismissFeedback">取消</button>
+      <button class="aa-feedback-submit" bindtap="submitFeedback" disabled="{{!feedbackReady}}">提交到知识库</button>
+    </view>
+  </view>
 </view>

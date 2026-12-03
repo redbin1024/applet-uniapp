@@ -1,7 +1,8 @@
 {
   "usingComponents": {
     "ai-advice-panel": "/components/ai-advice-panel/index",
-    "navigation": "/components/navigation/navigation"
+    "navigation": "/components/navigation/navigation",
+    "follow-up-summary": "/components/follow-up-summary/index"
   },
   "navigationStyle": "custom",
   "navigationBarTitleText": "跟进记录"

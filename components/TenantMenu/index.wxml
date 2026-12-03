@@ -1,10 +1,21 @@
-<template name="orderReportMenu">
-  <view class="tenant-card" bindtap="onOrderReportTap">
-    <view class="icon-wrapper grad-report">
-      <view class="icon-svg icon-barchart"></view>
+<template name="businessDashboardMenu">
+  <view class="tenant-card" bindtap="onMenuClick" data-id="analytics">
+    <view class="icon-wrapper grad-rose">
+      <view class="icon-svg icon-business-dashboard"></view>
+      <text class="ai-badge">AI</text>
     </view>
-    <view class="card-title">AI 数据看板</view>
-    <view class="card-desc">客资与签约分析</view>
+    <view class="card-title">经营数据看板</view>
+    <view class="card-desc">多维度数据驾驶舱</view>
+  </view>
+</template>
+
+<template name="salesTrainingMenu">
+  <view class="tenant-card" bindtap="onMenuClick" data-id="sales_training">
+    <view class="icon-wrapper grad-teal">
+      <view class="icon-svg icon-clipboard"></view>
+    </view>
+    <view class="card-title">销售实战训练</view>
+    <view class="card-desc">场景话术与应对技巧</view>
   </view>
 </template>
 
@@ -85,7 +96,10 @@
 
 <!-- ======= SALES_MANAGER 销售主管专属菜单 ======= -->
 <view wx:elif="{{roleCode === 'SALES_MANAGER'}}" class="tenant-grid">
-  <!-- 1. 客资管理 -->
+  <!-- 1. 经营数据看板 -->
+  <template wx:if="{{canViewBusinessDashboard}}" is="businessDashboardMenu" />
+
+  <!-- 2. 客资管理 -->
   <view class="tenant-card" bindtap="onMenuClick" data-id="customer">
     <view class="icon-wrapper grad-blue">
       <view class="icon-svg icon-users"></view>
@@ -94,7 +108,7 @@
     <view class="card-desc">智能化帮您更快成交</view>
   </view>
 
-  <!-- 2. 订单管理 -->
+  <!-- 3. 订单管理 -->
   <view class="tenant-card" bindtap="onMenuClick" data-id="order">
     <view class="icon-wrapper grad-emerald">
       <view class="icon-svg icon-clipboard"></view>
@@ -103,7 +117,7 @@
     <view class="card-desc">高效订单处理流程</view>
   </view>
 
-  <!-- 3. 房态管理 -->
+  <!-- 4. 房态管理 -->
   <view class="tenant-card" bindtap="onMenuClick" data-id="room">
     <view class="icon-wrapper grad-amber">
       <view class="icon-svg icon-home"></view>
@@ -111,16 +125,7 @@
     <view class="card-title">房态管理</view>
     <view class="card-desc">智能化业务管理系统</view>
   </view>
-
-  <!-- 4. 数据分析 -->
-  <view class="tenant-card" bindtap="onMenuClick" data-id="analytics">
-    <view class="icon-wrapper grad-rose">
-      <view class="icon-svg icon-barchart"></view>
-    </view>
-    <view class="card-title">数据分析</view>
-    <view class="card-desc">多维度数据驾驶舱</view>
-  </view>
-  <template wx:if="{{ showOrderReport }}" is="orderReportMenu" />
+  <template is="salesTrainingMenu" />
 </view>
 
 <!-- ======= CHEF 厨师专属菜单 ======= -->
@@ -137,7 +142,10 @@
 
 <!-- ======= 业务管理系统菜单 ======= -->
 <view wx:elif="{{isRoomSystem}}" class="tenant-grid">
-  <!-- 1. 客资管理 -->
+  <!-- 1. 经营数据看板 -->
+  <template wx:if="{{canViewBusinessDashboard}}" is="businessDashboardMenu" />
+
+  <!-- 2. 客资管理 -->
   <view class="tenant-card" bindtap="onMenuClick" data-id="customer">
     <view class="icon-wrapper grad-blue">
       <view class="icon-svg icon-users"></view>
@@ -146,7 +154,7 @@
     <view class="card-desc">智能化帮您更快成交</view>
   </view>
 
-  <!-- 2. 订单管理 -->
+  <!-- 3. 订单管理 -->
   <view class="tenant-card" bindtap="onMenuClick" data-id="order">
     <view class="icon-wrapper grad-emerald">
       <view class="icon-svg icon-clipboard"></view>
@@ -155,7 +163,7 @@
     <view class="card-desc">高效订单处理流程</view>
   </view>
 
-  <!-- 3. 房态管理 -->
+  <!-- 4. 房态管理 -->
   <view class="tenant-card" bindtap="onMenuClick" data-id="room">
     <view class="icon-wrapper grad-amber">
       <view class="icon-svg icon-home"></view>
@@ -164,20 +172,11 @@
     <view class="card-desc">智能化业务管理系统</view>
   </view>
 
-  <!-- 4. 数据分析 -->
-  <view class="tenant-card" bindtap="onMenuClick" data-id="analytics">
-    <view class="icon-wrapper grad-rose">
-      <view class="icon-svg icon-barchart"></view>
-    </view>
-    <view class="card-title">数据分析</view>
-    <view class="card-desc">多维度数据驾驶舱</view>
-  </view>
-  <template wx:if="{{ showOrderReport }}" is="orderReportMenu" />
-
   <!-- 5. AI 客资分析（客资列表） -->
   <view class="tenant-card" bindtap="onMenuClick" data-id="ai_customer_analysis">
     <view class="icon-wrapper grad-violet">
       <view class="icon-svg icon-sparkles"></view>
+      <text class="ai-badge">AI</text>
     </view>
     <view class="card-title">AI 客资分析</view>
     <view class="card-desc">智能分析客资与跟进建议</view>
@@ -208,6 +207,8 @@
     <view class="card-desc">打开门店小程序</view>
   </view>
 
+  <template is="salesTrainingMenu" />
+
   <!-- 8. 其他功能 -->
   <view class="tenant-card" bindtap="onMenuClick" data-id="other">
     <view class="icon-wrapper grad-violet">
@@ -220,7 +221,10 @@
 
 <!-- ======= 其他角色通用菜单网格 ======= -->
 <view wx:else class="tenant-grid">
-  <!-- 1. 客资管理 -->
+  <!-- 1. 经营数据看板 -->
+  <template wx:if="{{canViewBusinessDashboard}}" is="businessDashboardMenu" />
+
+  <!-- 2. 客资管理 -->
   <view class="tenant-card" bindtap="onMenuClick" data-id="customer">
     <view class="icon-wrapper grad-blue">
       <view class="icon-svg icon-users"></view>
@@ -229,7 +233,7 @@
     <view class="card-desc">智能化帮您更快成交</view>
   </view>
 
-  <!-- 2. 订单管理 -->
+  <!-- 3. 订单管理 -->
   <view class="tenant-card" bindtap="onMenuClick" data-id="order">
     <view class="icon-wrapper grad-emerald">
       <view class="icon-svg icon-clipboard"></view>
@@ -238,7 +242,7 @@
     <view class="card-desc">高效订单处理流程</view>
   </view>
 
-  <!-- 3. 房态管理 -->
+  <!-- 4. 房态管理 -->
   <view class="tenant-card" bindtap="onMenuClick" data-id="room">
     <view class="icon-wrapper grad-amber">
       <view class="icon-svg icon-home"></view>
@@ -247,7 +251,7 @@
     <view class="card-desc">智能化业务管理系统</view>
   </view>
 
-  <!-- 4. 产康管理 -->
+  <!-- 5. 产康管理 -->
   <view class="tenant-card" bindtap="onMenuClick" data-id="partum">
     <view class="icon-wrapper grad-pink">
       <view class="icon-svg icon-heart"></view>
@@ -256,7 +260,7 @@
     <view class="card-desc">专业产后恢复服务</view>
   </view>
 
-  <!-- 5. 护理管理 -->
+  <!-- 6. 护理管理 -->
   <view class="tenant-card" bindtap="onMenuClick" data-id="nursing">
     <view class="icon-wrapper grad-cyan">
       <view class="icon-svg icon-stethoscope"></view>
@@ -265,7 +269,7 @@
     <view class="card-desc">宝宝宝妈护理服务</view>
   </view>
 
-  <!-- 6. 客户轨迹 -->
+  <!-- 7. 客户轨迹 -->
   <view class="tenant-card" bindtap="onMenuClick" data-id="track">
     <view class="icon-wrapper grad-orange">
       <view class="icon-svg icon-mappin"></view>
@@ -274,7 +278,7 @@
     <view class="card-desc">客户跟进记录分析</view>
   </view>
 
-  <!-- 7. 餐单管理（管理员专属） -->
+  <!-- 8. 餐单管理（管理员专属） -->
   <view
     class="tenant-card"
     bindtap="onMenuClick"
@@ -288,7 +292,7 @@
     <view class="card-desc">配置标准餐单与客户餐单</view>
   </view>
 
-  <!-- 8. 后台配置 -->
+  <!-- 9. 后台配置 -->
   <view class="tenant-card" bindtap="onMenuClick" data-id="settings">
     <view class="icon-wrapper grad-indigo">
       <view class="icon-svg icon-settings"></view>
@@ -296,16 +300,6 @@
     <view class="card-title">后台配置</view>
     <view class="card-desc">系统参数基础设置</view>
   </view>
-
-  <!-- 9. 数据分析 -->
-  <view class="tenant-card" bindtap="onMenuClick" data-id="analytics">
-    <view class="icon-wrapper grad-rose">
-      <view class="icon-svg icon-barchart"></view>
-    </view>
-    <view class="card-title">数据分析</view>
-    <view class="card-desc">多维度数据驾驶舱</view>
-  </view>
-  <template wx:if="{{ showOrderReport }}" is="orderReportMenu" />
 
   <!-- 10. 上门月嫂 -->
   <view class="tenant-card" bindtap="onMenuClick" data-id="nanny">
@@ -325,4 +319,5 @@
     <view class="card-title">物料库存</view>
     <view class="card-desc">库存出库与预警查询</view>
   </view>
+  <template is="salesTrainingMenu" />
 </view>

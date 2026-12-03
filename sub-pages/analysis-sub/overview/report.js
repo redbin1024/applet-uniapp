@@ -1,6 +1,3 @@
-// 全部用 undefined 表示。null 是实际存在的“未分配”销售。
-const ALL_SCOPE = Object.freeze({ source: undefined, advisorId: undefined });
-
 function getScopeOptions(buckets) {
   const sources = new Set();
   const advisors = new Map();
@@ -21,10 +18,16 @@ function getScopeOptions(buckets) {
   };
 }
 
-function filterBuckets(buckets, { source, advisorId }) {
-  return buckets.filter((row) =>
-    (source === undefined || row.source === source) &&
-    (advisorId === undefined || row.advisorId === advisorId));
+function filterBuckets(buckets, { source, advisor }) {
+  const sourceRows = source === null ? buckets : buckets.filter(row => row.source === source);
+  if (advisor === null) return { buckets: sourceRows };
+  const matchedId = sourceRows.find(row => row.advisorId === advisor);
+  if (matchedId) return { buckets: sourceRows.filter(row => row.advisorId === matchedId.advisorId) };
+  const byName = sourceRows.filter(row => row.advisor === advisor);
+  if (new Set(byName.map(row => row.advisorId)).size > 1) {
+    return { buckets: [], warning: `找到多位名为「${advisor}」的销售，请在问题里注明员工编号或渠道。` };
+  }
+  return { buckets: byName };
 }
 
 function toCents(amount) {
@@ -106,6 +109,6 @@ function getRankings(buckets, key, options, metric) {
 }
 
 module.exports = {
-  ALL_SCOPE, filterBuckets, formatMoney, formatRate, getRankings,
+  filterBuckets, formatMoney, formatRate, getRankings,
   getScopeOptions, summarizeBuckets,
 };

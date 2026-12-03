@@ -158,18 +158,9 @@
 							{{item.notes}}
 						</view>
 						<!-- 每条记录独立 AI 分析：只把这条的 notes 交给模型 -->
-						<view
-							class="record-ai"
-							wx:if="{{item.notes}}"
-							catchtap="runRecordAdvice"
-							data-index="{{index}}"
-						>
-							<view class="icon-svg icon-sparkles record-ai-icon"></view>
-							<text>{{
-								aiAdviceStatus === 'streaming' && aiAdviceRecordIndex === index
-									? '分析中…'
-									: 'AI 分析'
-							}}</text>
+						<view class="record-issue-summary">核心问题总结：{{item.issueSummary || '未填写'}}</view>
+						<view class="record-ai-actions" wx:if="{{followUpAiEnabled && item.notes}}">
+						  <button class="record-ai" catchtap="runRecordAdvice" data-index="{{index}}">AI 分析</button>
 						</view>
 					</view>
 				</view>
@@ -192,28 +183,12 @@
 		</view>
 	</view>
 
-	<!-- ======== 跟进记录 AI 分析：共用全屏面板（components/ai-advice-panel） ======== -->
-	<ai-advice-panel
-		show="{{ aiAdvicePanelVisible }}"
-		status="{{ aiAdviceStatus }}"
-		advice="{{ aiAdvice }}"
-		title="记录 AI 分析"
-		context="{{ aiAdviceContext }}"
-		thinking="{{ aiAdviceThinking }}"
-		thinking-trimmed="{{ aiAdviceThinkingTrimmed }}"
-		error="{{ aiAdviceError }}"
-		partial="{{ aiAdvicePartial }}"
-		bind:close="closeAiPanel"
-		bind:retry="retryAdvice"
-	></ai-advice-panel>
-
-	<page-container
-		wx:if="{{ aiAdvicePanelVisible }}"
-		show="{{ true }}"
-		duration="{{ 0 }}"
-		overlay="{{ false }}"
-		position="bottom"
-		close-on-slide-down="{{ false }}"
-		bind:beforeleave="onAiAdviceBackClose"
-	/>
+  <ai-advice-panel id="record-analysis"
+    show="{{followUpPanelVisible}}" status="{{followUpReport.status}}" follow-up-report="{{followUpReport}}"
+    title="跟进 AI 分析"
+    immersive="{{false}}" context="{{analysisContext}}"
+    bind:retry="generateFollowUpAnalysis" bind:close="closeFollowUpPanel"
+  />
+  <page-container wx:if="{{followUpPanelVisible}}" show="{{true}}" duration="{{0}}"
+    overlay="{{false}}" position="bottom" close-on-slide-down="{{false}}" bind:beforeleave="onFollowUpBackClose" />
 </view>

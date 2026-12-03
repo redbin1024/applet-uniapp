@@ -236,6 +236,7 @@
     {
       "root": "sub-pages/analysis-sub",
       "pages": [
+        "overview/index",
         "newDataAnalysis/newDataAnalysis",
         "analysis/index",
         "dataAnalysis/index",
@@ -250,6 +251,12 @@
         "material/stockOut/index",
         "material/record/index",
         "material/lowStock/index"
+      ]
+    },
+    {
+      "root": "sub-pages/sales-training-sub",
+      "pages": [
+        "index/index"
       ]
     },
     {

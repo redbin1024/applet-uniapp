@@ -479,7 +479,7 @@ module.exports = {
   trajectoryDetail: baseUrl + "mp/customer_track/trajectory_detail", // 查询客户轨迹详情
 
   // 管理端 AI 助手
-  orderReport: baseUrl + "ai/assistant/order-report",
+  orderReport: baseUrl + "mp/ai/assistant/order-report",
   assistantConversations: baseUrl + "mp/ai/assistant/conversations",
   assistantChat: baseUrl + "mp/ai/assistant/chat",
   assistantActions: baseUrl + "mp/ai/assistant/actions",
@@ -493,6 +493,8 @@ module.exports = {
   // 移动端客资跟进 AI 点评
   // 只分析传入的一段跟进文字，不需要客资 ID，也不占用客资分析缓存。
   // 同步接口兼容旧客户端；流式接口为推荐方式（Accept: text/event-stream）
+  customerFollowUpIssueSummary: baseUrl + "mp/ai/customer-follow-up/issue-summary",
+  salesKnowledgeSupplements: baseUrl + "mp/ai/customer-sales-knowledge/supplements",
   customerFollowUpAdvice: baseUrl + "mp/ai/customer-follow-up/advice",
   customerFollowUpAdviceStream: baseUrl + "mp/ai/customer-follow-up/advice/stream",
   customerFollowUpExpertAdvice: baseUrl + "mp/ai/customer-follow-up/expert-advice",

@@ -1,0 +1,124 @@
+<template name="report-result">
+  <view class="panel chart-panel">
+    <view class="chart-generated-label" wx:if="{{ interpreted }}"><ai-generated-label /></view>
+    <view class="chart-question">{{ activeView.question }}</view>
+    <view class="chart-heading"><text wx:if="{{ chartLabel }}">{{ chartLabel }}</text><text class="muted">{{ dateRange }}</text></view>
+    <view wx:if="{{ interpreted }}" class="muted">统计范围：{{ scopeLabel || '当前账号全部授权数据' }}</view>
+    <view wx:if="{{ chartNote }}" class="chart-answer">{{ chartNote }}</view>
+    <report-chart wx:if="{{ chartOption }}" option="{{ chartOption }}" />
+    <view wx:elif="{{ chartEmpty }}" class="chart-empty">{{ chartEmpty }}</view>
+  </view>
+
+  <view wx:if="{{ details.length }}" class="panel details-panel">
+    <button class="details-toggle" hover-class="none" bindtap="toggleDetails"><text>数据明细与口径</text><text>{{ detailsOpen ? '收起' : '展开' }}</text></button>
+    <view wx:if="{{ detailsOpen }}" class="details-body">
+      <view wx:for="{{ details }}" class="details-row" wx:key="key"><text>{{ item.label }}</text><text>{{ item.display }}</text></view>
+      <view wx:if="{{ !interpreted }}" class="muted">订单按签约日期统计。金额为优惠后合同金额。新增客资签约率为当月新增客资中已签约人数占比。</view>
+    </view>
+  </view>
+</template>
+
+<view class="report-page">
+  <view wx:if="{{ !allowed }}" class="panel state">请使用有报表权限的员工账号查看经营数据</view>
+  <block wx:else>
+    <view wx:if="{{ salesOverview }}" class="analysis-menu">
+      <navigator url="../dataAnalysis/index" class="menu-tile menu-tile-employee" hover-class="menu-tile-pressed">
+        <view class="menu-icon sales-icon"></view>
+        <text class="menu-title">销售数据分析</text>
+      </navigator>
+    </view>
+    <view wx:else class="analysis-menu analysis-menu-pair">
+      <navigator url="../employeeAnalysis/index" class="menu-tile menu-tile-employee" hover-class="menu-tile-pressed">
+        <view class="menu-icon employee-icon"></view>
+        <text class="menu-title">员工分析</text>
+      </navigator>
+      <navigator url="../channelAnalys/index" class="menu-tile menu-tile-channel" hover-class="menu-tile-pressed">
+        <view class="menu-icon channel-icon"></view>
+        <text class="menu-title">渠道分析</text>
+      </navigator>
+    </view>
+    <view class="report-toolbar"><text class="section-title">经营分析</text>
+      <picker mode="date" fields="month" value="{{ selectedMonth }}" end="{{ currentMonth }}" disabled="{{ !!action }}" bindchange="changeMonth"><view class="month-button">{{ selectedMonth }} <view class="chevron"></view></view></picker>
+    </view>
+      <view wx:if="{{ errorMessage }}" class="panel error-state">
+        <view class="error-indicator">!</view>
+        <text class="error-message">{{ errorMessage }}</text>
+        <button wx:if="{{ retryMonth }}" class="link-button {{ action ? 'control-muted' : '' }}" disabled="{{ !!action }}" hover-class="none" bindtap="retryLoad">重试</button>
+      </view>
+      <view wx:if="{{ action === 'loading' }}" class="panel state">
+        <view class="state-symbol state-loading" aria-hidden="true"></view>
+        <view class="state-title">正在读取月报</view>
+      </view>
+
+      <view class="panel ask-panel">
+        <form class="ask-form" bindsubmit="submitQuestion">
+          <view class="ask-row">
+            <input class="ask-input" name="question" value="{{ questionInput }}" maxlength="500" confirm-type="search"
+              placeholder="例如：转介绍渠道哪个销售签单最多？" disabled="{{ !!action }}" bindinput="editQuestion" bindconfirm="submitQuestion" />
+            <button class="ask-button" form-type="submit" loading="{{ action === 'interpreting' }}"
+              disabled="{{ !!action }}">{{ action === 'interpreting' ? '查询中' : '查询' }}</button>
+          </view>
+          <view wx:if="{{ questionError }}" class="ask-error">{{ questionError }}</view>
+        </form>
+      </view>
+
+      <template wx:if="{{ showChart && interpreted }}" is="report-result" data="{{ activeView, chartLabel, dateRange, interpreted, scopeLabel, chartNote, chartOption, chartEmpty, details, detailsOpen }}" />
+
+      <view wx:if="{{ questionsError }}" class="panel error-state">
+        <text class="error-message">{{ questionsError }}</text>
+        <button class="link-button" bindtap="loadQuestions">重试</button>
+      </view>
+      <view wx:elif="{{ questionsLoading }}" class="panel state">正在读取预设问题…</view>
+      <view wx:elif="{{ !questionPages.length }}" class="panel state">暂无可展示的预设问题</view>
+      <view class="question-strip" wx:if="{{ questionPages.length }}">
+        <view class="question-tools">
+          <text class="question-topic">老板常问</text>
+          <view wx:if="{{ questionPages.length > 1 }}" class="question-swipe-hint">
+            <text aria-hidden="true">↔</text><text>左右滑动</text>
+          </view>
+        </view>
+        <swiper class="question-swiper" current="{{ questionPage }}" circular="{{ questionPages.length > 1 }}"
+          autoplay="{{ false }}" duration="300" bindchange="changeQuestionPage"
+          style="height: {{ questionPages[questionPage].questions.length * 92 + 6 }}rpx;">
+          <swiper-item wx:for="{{ questionPages }}" wx:for-item="group" wx:key="key">
+            <view class="question-row">
+              <button wx:for="{{ group.questions }}" wx:for-item="preset" wx:key="key"
+                class="question-option {{ !interpreted && preset.key === metric ? 'is-selected' : '' }}" hover-class="question-pressed"
+                disabled="{{ !!action || !canSelectPreset }}"
+                data-metric="{{ preset.key }}" bindtap="selectQuestion">{{ preset.question }}</button>
+            </view>
+          </swiper-item>
+        </swiper>
+        <view wx:if="{{ questionPages.length > 1 }}" class="question-pagination">
+          <view class="question-dots" aria-hidden="true">
+            <view wx:for="{{ questionPages }}" wx:key="key" class="question-dot {{ index === questionPage ? 'question-dot-active' : '' }}"></view>
+          </view>
+          <text class="question-counter">{{ questionPage + 1 }} / {{ questionPages.length }}</text>
+        </view>
+      </view>
+
+      <block wx:if="{{ showChart }}">
+        <template wx:if="{{ !interpreted }}" is="report-result" data="{{ activeView, chartLabel, dateRange, interpreted, scopeLabel, chartNote, chartOption, chartEmpty, details, detailsOpen }}" />
+
+        <view wx:if="{{ hasReportData }}" class="panel summary-panel">
+          <view class="section-title">经营指标</view>
+          <view class="kpi-grid">
+            <view wx:for="{{ kpis }}" wx:for-item="item" wx:key="label" class="kpi {{ item.highlight ? 'kpi-highlight' : '' }}">
+              <view class="kpi-label">{{ item.label }}</view>
+              <view class="kpi-value">{{ item.value }}</view>
+            </view>
+          </view>
+          <view class="insight-panel">
+            <view class="insight-mark" aria-hidden="true">✦</view>
+            <view>
+              <view class="insight-label">数据摘要</view>
+              <view class="conclusion">{{ conclusion }}</view>
+            </view>
+          </view>
+          <view wx:if="{{ summary.missingAmounts }}" class="amount-warning">
+            {{ summary.missingAmounts }} 笔订单缺少优惠后金额，合同额、客单价和最大单笔暂不展示。
+          </view>
+        </view>
+      </block>
+    </block>
+  </view>

@@ -1,0 +1,2 @@
+.report-plot { position: relative; overflow: hidden; width: 100%; height: 390rpx; }
+ec-canvas { display: block; width: 100%; height: 100%; }

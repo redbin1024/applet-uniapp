@@ -183,8 +183,9 @@
             <view class="section-title">跟进与备注</view>
             <view class="textarea-wrap">
                 <view class="form-label" style="margin-bottom: 16rpx;">写跟进</view>
-                <textarea class="form-textarea" maxlength="150" value="{{followUpLog}}" name="followUpLog" placeholder="请填写跟进..." placeholder-class="picker-placeholder" />
-            </view>
+                <textarea maxlength="1000" class="form-textarea" value="{{followUpLog}}" name="followUpLog" bindinput="onFirstFollowInput" placeholder="请填写跟进..." placeholder-class="picker-placeholder" />
+                <follow-up-summary id="follow-up-summary-editor" content="{{followUpLog}}" value="{{followIssueSummary}}" ai-enabled="{{followUpAiEnabled}}" bind:change="onFollowSummaryInput" />
+              </view>
 
             <!-- 客户标签 -->
             <view class="tag-row" style="background: transparent;">

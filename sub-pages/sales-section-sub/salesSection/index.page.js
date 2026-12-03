@@ -48,12 +48,12 @@ function getDateStr(date) {
 }
 
 /**
- * 获取本月范围 { start, end }
+ * 获取本月范围（月初至月末）{ start, end }
  */
 function getMonthRange() {
   const now = new Date();
   const start = new Date(now.getFullYear(), now.getMonth(), 1);
-  const end = now;
+  const end = new Date(now.getFullYear(), now.getMonth() + 1, 0);
   return { start: getDateStr(start), end: getDateStr(end) };
 }
 
@@ -213,9 +213,11 @@ module.exports = {
 
   /**
    * 生命周期函数--监听页面显示
-   * 仅刷新统计数据；列表刷新通过 EventChannel 精准触发
+   * 刷新日期和统计数据；列表刷新通过 EventChannel 精准触发
    */
   onShow() {
+    const monthRange = getMonthRange();
+    this.setData({ monthStartDate: monthRange.start, monthEndDate: monthRange.end });
     this.getmyStats();
     this.getnewLeadStats();
   },
@@ -226,6 +228,8 @@ module.exports = {
     // 作废在途请求，避免页面销毁后回调仍触发 setData；内存缓存随页面释放
     this.aiSeq = (this.aiSeq || 0) + 1;
     this.aiCache = {};
+    this.listRequest = null;
+    this.statsRequest = null;
   },
   onPullDownRefresh() {},
 
@@ -246,7 +250,7 @@ module.exports = {
    */
   onReachBottom() {
     // types == 1 表示上次返回了满页数据，可继续加载
-    if (this.data.types === 1) {
+    if (!this.data.toLoad && this.data.types === 1) {
       this.setData({ pageNum: this.data.pageNum + 1 });
       this.getList();
     }
@@ -257,7 +261,6 @@ module.exports = {
   // ---- UI 交互 ----
   timeTab(e) {
     const { index, month } = e.currentTarget.dataset;
-    // 「本月」的起止日期按当前时间现算，跨天回到页面也不会显示成旧日期
     const monthRange = getMonthRange();
     this.setData({
       timeTabIndex: index,
@@ -385,6 +388,7 @@ module.exports = {
       userId: user.userId,
       choiceIndex1: value,
       nickname: user.name,
+      pageNum: 1,
     });
     this.getList();
   },
@@ -437,6 +441,7 @@ module.exports = {
   },
 
   getList() {
+    const request = this.listRequest = {};
     this.setData({ toLoad: true });
 
     const { pageSize, pageNum, userId, intentLeve, isSalesRole, keyword, remindIndex } = this.data;
@@ -454,7 +459,8 @@ module.exports = {
     }
 
     const apiUrl = isSalesRole ? api.myPage : api.allPage;
-    axios.get(apiUrl, data).then(res => {
+    return axios.get(apiUrl, data).then(res => {
+      if (this.listRequest !== request) return;
       if (res.data.code == 200) {
         const rows = res.data.rows;
         rows.forEach(item => {
@@ -466,22 +472,29 @@ module.exports = {
         this.setData({
           myPageList: base.concat(rows),
           types: rows.length === pageSize ? 1 : 2,
-          toLoad: false,
         });
       } else {
         showError(res.data.msg);
       }
+    }).catch(() => {
+      // 请求层负责提示网络错误。
+    }).finally(() => {
+      if (this.listRequest === request) this.setData({ toLoad: false });
     });
   },
 
   /** 我的客户统计 */
   getmyStats() {
-    axios.get(api.myStats, this.buildTimeParams()).then(res => {
+    const request = this.statsRequest = {};
+    return axios.get(api.myStats, this.buildTimeParams()).then(res => {
+      if (this.statsRequest !== request) return;
       if (res.data.code == 200) {
         this.setData({ myStats: res.data.data });
       } else {
         showError(res.data.msg);
       }
+    }).catch(() => {
+      // 请求层负责提示网络错误。
     });
   },
 
@@ -631,6 +644,7 @@ module.exports = {
     const item = e.currentTarget.dataset.item;
     wx.navigateTo({
       url: `/sub-pages/sales-section-sub/salesSection/followUp/index?customerId=${item.customerId}&intentLeve=${item.intentLeve}&customerTagId=${item.customerTagId}`,
+      events: { refresh: () => { this.setData({ pageNum: 1 }); this.getList(); } },
     });
   },
 
@@ -639,6 +653,7 @@ module.exports = {
     const { customerId, intentLeve, tagId } = e.currentTarget.dataset;
     wx.navigateTo({
       url: `/sub-pages/sales-section-sub/salesSection/followUp/index?customerId=${customerId}&intentLeve=${intentLeve}&customerTagId=${tagId}&scrollToAi=1`,
+      events: { refresh: () => { this.setData({ pageNum: 1 }); this.getList(); } },
     });
   },
 

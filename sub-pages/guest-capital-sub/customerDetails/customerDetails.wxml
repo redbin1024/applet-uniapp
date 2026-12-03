@@ -64,7 +64,8 @@
 		</view>
 	</view>
 	<view class="list_7" >
-		{{item.followUpLogs[0].notes}}
+		{{customerDetail.followUpLogs[0].notes}}
+    <view>核心问题总结：{{customerDetail.followUpLogs[0].issueSummary || '未填写'}}</view>
 	</view>
 </view>
 <view wx:for="{{customerDetail.followUpLogs}}" wx:key="index" wx:if="{{!unfoldShow}}">
@@ -78,6 +79,7 @@
 	</view>
 	<view class="list_7" >
 		{{item.notes}}
+    <view>核心问题总结：{{item.issueSummary || '未填写'}}</view>
 	</view>
 </view>
 	<view class="unfold" wx:if="{{item.followUpLogs.length>0&&unfoldShow}}" bindtap="unfold">

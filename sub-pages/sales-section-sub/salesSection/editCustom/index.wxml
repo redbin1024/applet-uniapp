@@ -176,6 +176,7 @@
               <text class="tips">{{item.customerTagName}}</text>
             </view>
             <view class="text">{{item.notes}}</view>
+            <view>核心问题总结：{{item.issueSummary || '未填写'}}</view>
           </view>
         </view>
         <view class="unfold" bindtap="onClickEx" wx:if="{{followList.length > 1}}">

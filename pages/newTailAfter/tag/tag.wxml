@@ -29,8 +29,9 @@
    写跟进
 	</view>
 	<view class="follow">
-	<textarea value="{{customerOperateBO.followUpLog}}" bindinput="bindInput" placeholder="请填写跟进..."/>
-	</view>
+	<textarea maxlength="1000" value="{{customerOperateBO.followUpLog}}" bindinput="bindInput" placeholder="请填写跟进..."/>
+	<follow-up-summary content="{{customerOperateBO.followUpLog}}" value="{{customerOperateBO.issueSummary}}" ai-enabled="{{followUpAiEnabled}}" bind:change="onFollowSummaryInput" />
+</view>
 </view>
 <view class="btn">
 	<view class="btnCofig" bindtap="cofig" wx:if="{{addShow}}">

@@ -175,18 +175,9 @@
 							{{item.notes}}
 						</view>
 						<!-- 每条记录独立分析：只把这条的 notes 交给模型 -->
-						<view
-							class="record-ai"
-							wx:if="{{item.notes}}"
-							catchtap="openRecordAdvice"
-							data-index="{{index}}"
-						>
-							<view class="icon-svg icon-sparkles record-ai-icon"></view>
-							<text>{{
-								raStatus === 'streaming' && raRecordIndex === index
-									? '分析中…'
-									: 'AI 分析'
-							}}</text>
+						<view class="record-issue-summary">核心问题总结：{{item.issueSummary || '未填写'}}</view>
+						<view class="record-ai-actions" wx:if="{{followUpAiEnabled && item.notes}}">
+						  <button class="record-ai" catchtap="openRecordAdvice" data-index="{{index}}">AI 分析</button>
 						</view>
 					</view>
 				</view>
@@ -206,9 +197,12 @@
 		</view>
 	</view>
   <!-- ======== 客资 AI 分析：共用全屏面板（components/ai-advice-panel） ======== -->
-  <ai-advice-panel
+  <ai-advice-panel id="customer-analysis"
     show="{{ aiPanelVisible }}"
     mode="analysis"
+    customer-status="{{ wholeExpertStatus }}" customer-error="{{ wholeExpertError }}"
+    customer-analysis="{{ wholeRationale }}" expert-advice="{{ wholeRecommendation }}"
+    expert-plans="{{ wholeExpertPlans }}" expert-talk-tracks="{{ wholeExpertTalkTracks }}" bind:customerretry="retryWholeExpert"
     status="{{ aiPanelStatus }}"
     analysis="{{ aiResult }}"
     title="AI 销售分析"
@@ -230,28 +224,12 @@
   ></ai-advice-panel>
 
 
-  <!-- ======== 单条跟进记录 AI 分析：共用全屏面板（components/ai-advice-panel） ======== -->
-  <ai-advice-panel
-    wx:if="{{ raPanelVisible }}"
-    show="{{ true }}"
-    duration="{{ 0 }}"
-    status="{{ raStatus }}"
-    advice="{{ raAdvice }}"
-    title="记录 AI 分析"
-    context="{{ raRecordDate ? raRecordDate + ' 的跟进记录' : '' }}"
-    thinking="{{ raThinking }}"
-    thinking-trimmed="{{ raThinkingTrimmed }}"
-    error="{{ raError }}"
-    partial="{{ raPartial }}"
-    bind:close="closeRecordAdvice"
-    bind:retry="retryRecordAdvice"
-  ></ai-advice-panel>
-
-  <page-container
-    show="{{ raPanelVisible }}"
-    overlay="{{ false }}"
-    position="bottom"
-    close-on-slide-down="{{ false }}"
-    bind:beforeleave="onRecordAdviceBackClose"
+  <ai-advice-panel id="record-analysis"
+    show="{{followUpPanelVisible}}" status="{{followUpReport.status}}" follow-up-report="{{followUpReport}}"
+    title="跟进 AI 分析"
+    immersive="{{false}}" context="{{analysisContext}}"
+    bind:retry="generateFollowUpAnalysis" bind:close="closeFollowUpPanel"
   />
+  <page-container wx:if="{{followUpPanelVisible}}" show="{{true}}" duration="{{0}}"
+    overlay="{{false}}" position="bottom" close-on-slide-down="{{false}}" bind:beforeleave="onFollowUpBackClose" />
 </view>

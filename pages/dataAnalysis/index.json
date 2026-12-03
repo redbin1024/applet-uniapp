@@ -1,6 +1,1 @@
-{
-  "usingComponents": {
-    "navigation": "/components/navigation/navigation"
-  },
-  "navigationStyle": "custom"
-}
+{ "navigationBarTitleText": "数据分析" }

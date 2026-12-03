@@ -54,7 +54,8 @@
 	写跟进
 	</view>
 	<view class="import">
-	  <textarea value="{{from.customerOperateBO.followUpLog}}" placeholder="请填写跟进..." style="height:180rpx ;" bindinput="bindInputs" data-name="from.customerOperateBO.followUpLog"/>
+	  <textarea maxlength="1000" value="{{from.customerOperateBO.followUpLog}}" placeholder="请填写跟进..." style="height:180rpx ;" bindinput="bindInputs" data-name="from.customerOperateBO.followUpLog"/>
+	  <follow-up-summary content="{{from.customerOperateBO.followUpLog}}" value="{{from.customerOperateBO.issueSummary}}" ai-enabled="{{followUpAiEnabled}}" bind:change="onFollowSummaryInput" />
 	</view>
 	<view class="more" bindtap="more" wx:if="{{!moreShow}}">
 		<view>

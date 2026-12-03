@@ -1,7 +1,9 @@
+const { followUpSaveFields, canUseFollowUpAi } = require('../../../services/customerFollowUpAdvice');
 // pages/newTailAfter/addClient/addClient.js
 const axios = require('../../../utils/request.js').default;
 const api = require('../../../config/api.js');
 Page({
+  onFollowSummaryInput(event) { this.setData({ 'from.customerOperateBO.issueSummary': event.detail.value }); },
 
   /**
    * 页面的初始数据
@@ -23,6 +25,7 @@ Page({
       customerOperateBO:{
         customerId:'',
         followUpLog:'',
+        issueSummary:'',
         customerTagId:'',
         intentLeve:''
       }
@@ -33,6 +36,7 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    this.setData({ followUpAiEnabled: canUseFollowUpAi() });
 
   },
 
@@ -48,7 +52,7 @@ Page({
    */
   onShow() {
     this.setData({
-      'from.customerOperateBO':wx.getStorageSync('customerOperateBO')
+      'from.customerOperateBO':wx.getStorageSync('customerOperateBO') || this.data.from.customerOperateBO
     })
   },
 
@@ -111,6 +115,7 @@ Page({
     })
   },
   tag(){//客户标签
+    wx.setStorageSync('customerOperateBO', this.data.from.customerOperateBO);
     wx.navigateTo({
       url: '/pages/newTailAfter/tag/tag',
     })
@@ -156,6 +161,10 @@ Page({
       })
       return
     }
+    const { followUpLog, issueSummary, ...attributes } = data.customerOperateBO || {};
+    const checked = followUpSaveFields(followUpLog, issueSummary, true);
+    if (!checked.ok) { wx.showToast({ title: checked.message, icon: 'none' }); return; }
+    data = { ...data, customerOperateBO: { ...attributes, ...checked.body } };
     left.setData({
       addShow:false
     })
@@ -182,7 +191,7 @@ Page({
 						duration: 2000//持续的时间
 					})
 				}
-		})
+		}).catch(() => { left.setData({ addShow: true }); });
   },
   bindPickerChange: function(e) {//性别
     this.setData({

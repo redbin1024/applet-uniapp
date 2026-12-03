@@ -467,3 +467,4 @@ button::after {
   0%, 100% { opacity: 0.5; }
   50% { opacity: 1; }
 }
+.generated-message-label { margin-bottom: 12rpx; }

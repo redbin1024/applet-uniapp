@@ -1,6 +1,8 @@
+const { followUpSaveFields, canUseFollowUpAi } = require('../../../services/customerFollowUpAdvice');
 const axios = require('../../../utils/request.js').default;
 const api = require('../../../config/api.js');
 Page({
+  onFollowSummaryInput(event) { this.setData({ 'from.customerOperateBO.issueSummary': event.detail.value }); },
 
   /**
    * 页面的初始数据
@@ -26,6 +28,7 @@ Page({
       followerId: '',
       customerOperateBO:{
         followUpLog:'',
+        issueSummary:'',
         customerTagId:'',
         intentLeve:'低意向'
       }
@@ -93,6 +96,7 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    this.setData({ followUpAiEnabled: canUseFollowUpAi() });
    this.getSourceList()
    this.getTagsList()
    this.getSalesList()
@@ -251,8 +255,12 @@ getadd(){//新增
   const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
   const entryTimeFull = left.data.from.entryTime ? `${left.data.from.entryTime} ${timeStr}` : undefined;
 
+  const { followUpLog, issueSummary, ...attributes } = left.data.from.customerOperateBO || {};
+  const checked = followUpSaveFields(followUpLog, issueSummary, true);
+  if (!checked.ok) { wx.showToast({ title: checked.message, icon: 'none' }); return; }
   const submitData = {
     ...left.data.from,
+    customerOperateBO: { ...attributes, ...checked.body },
     entryTime: entryTimeFull
   };
 

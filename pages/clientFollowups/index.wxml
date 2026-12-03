@@ -70,7 +70,11 @@
 							 <text class="title2_2">创建时间：</text><text class="title2_3">{{item.createTime}}</text>
 							</view>
 						</view>
-						<view class="remarks">
+						<view class="title2_1">
+              <text>跟进原文：{{item.notes || '—'}}</text>
+              <text>核心问题总结：{{item.issueSummary || '未填写'}}</text>
+            </view>
+            <view class="remarks">
 							<view class="remark" bindtap="remark" data-id="{{item.customerId}}">
 								查看客户备注
 							</view>

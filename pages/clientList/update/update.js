@@ -1,6 +1,8 @@
+const { followUpSaveFields, canUseFollowUpAi } = require('../../../services/customerFollowUpAdvice');
 const axios = require('../../../utils/request.js').default;
 const api = require('../../../config/api.js');
 Page({
+  onFollowSummaryInput(event) { this.setData({ 'from.customerOperateBO.issueSummary': event.detail.value }); },
 
   /**
    * 页面的初始数据
@@ -20,6 +22,7 @@ Page({
      dueDate:'',
      customerOperateBO:{
       followUpLog:'',
+        issueSummary:'',
       customerTagId:'',
       intentLeve:''
      }
@@ -83,6 +86,7 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    this.setData({ followUpAiEnabled: canUseFollowUpAi() });
    this.getSourceList()
    this.getTagsList()
    if(options.customerId){
@@ -216,7 +220,10 @@ unfold(){
 },
 getadd(){//新增
   let left=this
-  axios.post(api.createCustomer,this.data.from).then(res => {
+  const { followUpLog, issueSummary, ...attributes } = this.data.from.customerOperateBO || {};
+  const checked = followUpSaveFields(followUpLog, issueSummary, true);
+  if (!checked.ok) { wx.showToast({ title: checked.message, icon: 'none' }); return; }
+  axios.post(api.createCustomer, { ...this.data.from, customerOperateBO: { ...attributes, ...checked.body } }).then(res => {
     if(res.data.code==200){
       wx.showToast({
         title:  '新增成功',
@@ -329,8 +336,7 @@ getCustomerDetail(customerId){//查询客户详情
           isToStore:data.isToStore?'是':'否',
           'from.isToStore':data.isToStore,
           ifisArrivedAtStore:data.isToStore,
-          'from.customerOperateBO.followUpLog':data.followUpLogs[0].notes,
-          'from.customerOperateBO.customerTagId':data.followUpLogs[0].customerTagId
+          'from.customerOperateBO.customerTagId':data.followUpLogs?.[0]?.customerTagId || data.customerTagId
          })
         }else{
           wx.showToast({

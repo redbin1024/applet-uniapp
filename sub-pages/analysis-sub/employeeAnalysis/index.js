@@ -32,20 +32,19 @@ Page({
     arrived:[],
     completed:[],
     customerStatsInterest:[],
-    choicename:'本月',
-    choicename2:'本月',
-    choicename3:'本月',
+    choicename:'',
+    choicename2:'',
+    choicename3:'',
     month:'-1',
     year:'',
     tagGroup:[],
     customerStats:[],
     month1:'-1',
     year1:'',
-    indexSel:0,
-    queryPeriod:0,
-    choicename1:'本月',
+    leadPeriodIndex:0,
+    comparisonPeriodIndex:0,
+    choicename1:'',
     cloeList:[],
-    cloeList1:[],
     tabList: [],
     dateList:[],
     amountList:[],
@@ -110,6 +109,7 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    this.getDateSixMonthsBefore();
     this.getCustomerSourceList()//线索来源tab
   },
 
@@ -594,14 +594,16 @@ getOptions() {
   tab(e){
     let index=e.currentTarget.dataset.index
     let followerId=e.currentTarget.dataset.item
+    const period = this.data.cloeList[0];
     this.setData({
       tabIndex:index,
       followerId:followerId,
-      indexSel:0,
-      queryPeriod:0,
-      choicename:'本月',
-      month:'-1',
-      year:'',
+      comparisonPeriodIndex: 0,
+      choicename: period.name,
+      choicename2: period.name,
+      choicename3: period.name,
+      month: period.month,
+      year: period.year,
     })
       this.getcustomerStatsLead()
       this.getCustomerStatsInterest()
@@ -690,7 +692,6 @@ getOptions() {
               tabList:data,
               followerId:data[0].userId
             })
-            left.getDateSixMonthsBefore()
             left.getcustomerStatsIncome()
             left.getcustomerStatsLead()//线索数据
             left.getTagGroup()//标签分类
@@ -749,77 +750,38 @@ getOptions() {
     })
   },
   getDateSixMonthsBefore() {
-    // 初始化日期选项，推移六个月的日期
-    const dateOptions1 = [
-      {
-        month:-1,
-        name:'本月',
-      },
-      {
-        month:-3,
-        name:'当天',
-      },
-    ];
-    const dateOptions = [
-      {
-        month:-1,
-        name:'本月',
-      },
-    ];
-       //创建现在的时间
-     var data = new Date();
-     //获取年
-     var year = data.getFullYear();
-     //获取月
-     var mon = data.getMonth() + 1;
-     for (var i = 0; i < 6; i++) {
-       if (mon <= 0) {
-         year = year - 1;
-         mon = mon + 12;
-       }
-       if (mon < 10) {
-         mon = "0" + mon;
-       }
-       let time= year + "-" + mon;
-       let times={
-         name:time,
-         year:year,
-         month:mon
-       }
-       dateOptions.push(times);
-       dateOptions1.push(times)
-       mon = mon - 1;
-   }
-   dateOptions.push( {
-     month:-2,
-     name:'历史',
-   },);
-   dateOptions1.push( {
-     month:-2,
-     name:'历史',
-   },);
-   this.setData({ cloeList:dateOptions ,
-     cloeList1:dateOptions1 });
- },
- bindPickerChange1: function(e) {//下拉框
-  let type=e.currentTarget.dataset.type//1线索搜索 2意向占比 3渠道分析 4渠道对比
-  let value=e.detail.value
-  let cloeList=this.data.cloeList1
-  let queryPeriod=value
-  const choicename =cloeList[value].name
-const month = cloeList[value].month
-const year = cloeList[value].year
-this.setData({
-  indexSel: e.detail.value,
-  queryPeriod:queryPeriod,
-  choicename1:choicename,
-  month1:month,
-  year1:year
-})
-//线索数据下拉查询
-  this.getcustomerStatsLead()
-  this.getcustomerStatsIncome()
-},
+    const now = new Date();
+    const dateOptions = [];
+    for (let offset = 0; offset < 6; offset++) {
+      const date = new Date(now.getFullYear(), now.getMonth() - offset, 1);
+      const year = date.getFullYear();
+      const month = date.getMonth() + 1;
+      const name = `${year}-${String(month).padStart(2, '0')}`;
+      // 当前月份用具体年月显示，查询时沿用后端的当月统计口径。
+      dateOptions.push({ name, year, month: offset === 0 ? -1 : month });
+    }
+    dateOptions.push({ name: '历史', month: -2, year: '' });
+    const first = dateOptions[0];
+    this.setData({
+      cloeList: dateOptions,
+      choicename: first.name,
+      choicename1: first.name,
+      choicename2: first.name,
+      choicename3: first.name,
+      month: first.month,
+      year: first.year,
+      month1: first.month,
+      year1: first.year,
+    });
+  },
+  bindPickerChange1(e) {
+    const index = Number(e.detail.value);
+    const period = this.data.cloeList[index];
+    if (!period) return;
+    this.setData({ leadPeriodIndex: index, choicename1: period.name, month1: period.month, year1: period.year });
+    this.getcustomerStatsLead();
+    this.getcustomerStatsIncome();
+  },
 getTagGroup(){//标签分类统计
   let left=this
   let data={
@@ -839,25 +801,13 @@ getTagGroup(){//标签分类统计
         }
   })
 },
-bindPickerChange: function(e) {//下拉框
-  this.setData({
-    date1:'',
-    date2:'',
-  })
-  let type=e.currentTarget.dataset.type//1线索搜索 2意向占比 3渠道分析 4渠道对比
-  let value=e.detail.value
-  let cloeList=this.data.cloeList
-  let queryPeriod=value
-  const choicename =cloeList[value].name
-const month = cloeList[value].month
-const year = cloeList[value].year
-this.setData({
-  indexSel: e.detail.value,
-  queryPeriod:queryPeriod,
-  // choicename:choicename,
-  month:month,
-  year:year
-})
+bindPickerChange(e) {
+  const type = e.currentTarget.dataset.type;
+  const index = Number(e.detail.value);
+  const period = this.data.cloeList[index];
+  if (!period) return;
+  const { name: choicename, month, year } = period;
+  this.setData({ comparisonPeriodIndex: index, month, year, date1: '', date2: '' });
 if(type==2){//2意向占比下拉查询
 this.setData({
   choicename:choicename,

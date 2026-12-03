@@ -1,7 +1,9 @@
+const { followUpSaveFields, canUseFollowUpAi } = require('../../../services/customerFollowUpAdvice');
 // pages/tailAfter/tag/tag.js
 const axios = require('../../../utils/request.js').default;
 const api = require('../../../config/api.js');
 Page({
+  onFollowSummaryInput(event) { this.setData({ 'customerOperateBO.issueSummary': event.detail.value }); },
 
   /**
    * 页面的初始数据
@@ -11,6 +13,7 @@ Page({
     customerOperateBO:{
       customerId:'',
       followUpLog:'',
+      issueSummary:'',
       customerTagId:'',
       intentLeve:'',
       customerTag:''
@@ -39,7 +42,13 @@ Page({
   /**
    * 生命周期函数--监听页面加载
    */
-  onLoad(options) {
+  onLoad(options = {}) {
+    this.setData({ followUpAiEnabled: canUseFollowUpAi() });
+    if (!options.tagBatch) {
+      const cached = wx.getStorageSync('customerOperateBO');
+      if (cached) this.setData({ customerOperateBO: { ...this.data.customerOperateBO, ...cached } });
+      return;
+    }
     if(options.tagBatch==1){
       this.setData({
         customerId:options.customerId,
@@ -47,7 +56,7 @@ Page({
        })
     }else{
       this.setData({
-        customerIds:JSON.parse(options.customerIds),
+        customerIds:JSON.parse(options.customerIds || '[]'),
         tagBatch:options.tagBatch
        })
     }
@@ -152,7 +161,10 @@ Page({
       })
       return
     }
-    wx.setStorageSync('customerOperateBO',customerOperateBO)
+    const { followUpLog, issueSummary, ...attributes } = customerOperateBO;
+    const checked = followUpSaveFields(followUpLog, issueSummary, true);
+    if (!checked.ok) { wx.showToast({ title: checked.message, icon: 'none' }); return; }
+    wx.setStorageSync('customerOperateBO', { ...attributes, ...checked.body });
     wx.navigateBack({
       delta:1
     })

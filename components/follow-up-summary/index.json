@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "ai-generated-label": "/components/ai-generated-label/index"
+  }
+}

@@ -609,6 +609,7 @@ Page({
     let item = e.currentTarget.dataset.item;
     wx.navigateTo({
       url: `/sub-pages/sales-section-sub/salesSection/followUp/index?customerId=${item.customerId}&intentLeve=${item.intentLeve}&customerTagId=${item.customerTagId}`,
+      events: { refresh: () => { this.setData({ pageNum: 1 }); this.getList(); } },
     });
   },
   onJumpClue(e) {

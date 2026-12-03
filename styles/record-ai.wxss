@@ -26,3 +26,10 @@
   height: 28rpx;
   background-color: currentColor;
 }
+
+.record-ai-actions { display: flex; flex-wrap: wrap; gap: 12rpx; margin-top: 12rpx; }
+.record-ai-actions .record-ai { margin: 0; line-height: 1.5; }
+.record-ai-actions .record-ai::after { border: 0; }
+.record-issue-summary { margin-top: 10rpx; padding: 12rpx 16rpx; border: 1rpx solid #d5dfef; border-radius: 12rpx; background: #f5f8ff; color: #52617b; font-size: 24rpx; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.record-ai-hint { display: block; margin-top: 12rpx; color: #52617b; font-size: 23rpx; line-height: 1.5; }

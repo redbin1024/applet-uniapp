@@ -136,6 +136,16 @@ function createSseParser(onEvent) {
   };
 }
 
+function canLogStreamResult(label) {
+  if (!label) return false;
+  try {
+    const platform = wx.getDeviceInfo?.().platform || wx.getSystemInfoSync().platform;
+    return platform === 'devtools' && wx.getAccountInfoSync().miniProgram.envVersion === 'develop';
+  } catch (error) {
+    return false;
+  }
+}
+
 /**
  * 打开一个 SSE 流。返回 { abort }，页面卸载 / 切换对象 / 重新请求时调用
  * abort，服务端检测到断线后会取消上游生成。
@@ -150,18 +160,21 @@ function createSseParser(onEvent) {
  * @param {Function} [options.onComplete] 仅在收到 result 后回调
  * @param {number} [options.idleTimeout]
  * @param {number} [options.totalTimeout]
+ * @param {string} [options.debugLabel]  开发者工具内的调试日志标签
  * @returns {{ abort: Function }}
  */
 function openSseStream(options) {
   const opts = options || {};
   const onEvent = opts.onEvent;
   const onError = opts.onError;
+  const logResult = canLogStreamResult(opts.debugLabel);
   const idleTimeout = opts.idleTimeout || IDLE_TIMEOUT;
   const totalTimeout = opts.totalTimeout || TOTAL_TIMEOUT;
 
   const decoder = createUtf8StreamDecoder();
   const parser = createSseParser(handleEvent);
   let rawText = '';
+  let receivedChunk = false;
   let receivedAnyEvent = false;
   let receivedResult = false;
   let finished = false;
@@ -193,9 +206,24 @@ function openSseStream(options) {
     }, idleTimeout);
   }
 
+  function logEvent(evt, eventName = evt.event) {
+    if (!logResult || !['issuePlans', 'section', 'result', 'error'].includes(evt.event)) return;
+    const label = `[AI SSE][${opts.debugLabel}] ${eventName}`;
+    if (evt.event === 'result') {
+      const plans = evt.data?.issuePlans;
+      console.log(`${label} 字段摘要`, JSON.stringify({
+        fields: Object.keys(evt.data || {}),
+        issuePlans: Array.isArray(plans) ? plans.length : plans === undefined ? '未返回' : '格式异常',
+        talkTracks: Array.isArray(evt.data?.talkTracks) ? evt.data.talkTracks.length : '未返回数组',
+      }));
+    }
+    console.log(label, evt.data);
+  }
+
   function handleEvent(evt) {
     if (finished || !evt) return;
     receivedAnyEvent = true;
+    logEvent(evt);
     if (evt.event === 'result') receivedResult = true;
     resetIdleTimer();
     const keepAlive = onEvent ? onEvent(evt) : true;
@@ -217,12 +245,22 @@ function openSseStream(options) {
       timeout: opts.requestTimeout || 120000,
       success(res) {
         if (finished) return;
-        // 冲刷解码器与解析器残留，兼容最后一个事件没有空行结尾
+        // 建流前的 JSON 错误有时只会出现在 success 的响应体中。
+        let responseJson = null;
+        if (!receivedChunk) {
+          const body = res && res.data;
+          if (typeof body === 'string') rawText = body;
+          else if (body instanceof ArrayBuffer) rawText = decoder.decode(body);
+          else if (body && typeof body === 'object') responseJson = body;
+          if (rawText) parser.push(rawText);
+        }
+        // 冲刷解码器与解析器残留，兼容最后一个事件没有空行结尾。
         parser.push(decoder.decode());
         parser.flush();
+        if (finished) return;
 
         const status = res && res.statusCode;
-        const parsed = receivedAnyEvent ? null : tryParseJson(rawText);
+        const parsed = receivedAnyEvent ? null : responseJson || tryParseJson(rawText);
         const code = parsed ? parsed.code : undefined;
         finish();
 
@@ -250,7 +288,7 @@ function openSseStream(options) {
           return;
         }
         if (status !== 200) {
-          if (onError) onError(makeError(ERROR_KIND.HTTP, `服务请求失败（${status}）`, status, status));
+          if (onError) onError(makeError(ERROR_KIND.HTTP, (parsed && parsed.msg) || `服务请求失败（${status}）`, status, status));
           return;
         }
         if (receivedResult) {
@@ -259,7 +297,9 @@ function openSseStream(options) {
         }
         // 服务端忽略了 Accept、直接按同步 JSON 返回：当成一次完整的 result
         if (parsed && parsed.data) {
-          if (onEvent) onEvent({ event: 'result', data: parsed.data });
+          const evt = { event: 'result', data: parsed.data };
+          logEvent(evt, 'result（JSON 响应）');
+          if (onEvent) onEvent(evt);
           if (opts.onComplete) opts.onComplete();
           return;
         }
@@ -286,6 +326,7 @@ function openSseStream(options) {
   // 分块回调不是事件：一个中文或一个事件可能跨多个分块
   if (task && typeof task.onChunkReceived === 'function') {
     task.onChunkReceived(res => {
+      receivedChunk = true;
       const text = decoder.decode(new Uint8Array(res.data), { stream: true });
       rawText += text;
       parser.push(text);

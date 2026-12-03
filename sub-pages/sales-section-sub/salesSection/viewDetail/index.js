@@ -1,32 +1,16 @@
+const recordExpertBehavior = require('../../../../services/recordExpertBehavior');
 const axios = require('../../../../utils/request.js').default;
 const api = require('../../../../config/api.js');
 const App = getApp();
 const {
   analyzeCustomer,
   streamAnalyzeCustomer,
+  streamAnalyzeCustomerExpertAdvice, analyzeCustomerExpertAdvice,
   supportsChunkedRequest,
   ERROR_KIND,
 } = require('../../../../services/customerAiAnalysis.js');
-const {
-  streamFollowUpAdvice,
-  adviseFollowUp,
-  createAdvice,
-  mergeAdviceSection,
-  adviceFromResult,
-  MAX_CONTENT_CHARS,
-} = require('../../../../services/customerFollowUpAdvice.js');
 
 // ---- 客资 AI 分析：常量与纯函数（自 salesSection 迁移） ----
-
-/** 单条记录点评的思考过程只留尾部，面板高度有限 */
-const ADVICE_THINKING_TAIL_LIMIT = 200;
-
-/** 记录点评错误文案：业务失败原样展示后端 msg */
-function resolveAdviceErrorMessage(error) {
-  if (!error) return '请稍后重试';
-  if (error.kind === ERROR_KIND.AUTH) return '登录已过期，请重新登录';
-  return error.message || '请稍后重试';
-}
 
 /**
  * 长整型 ID 按字符串传递，禁止 Number()/parseInt()/算术运算，否则会丢精度
@@ -69,16 +53,6 @@ function intentClassOf(level) {
   return 'ai-intent-unknown';
 }
 
-/** 建议优先级，未知一律按 MEDIUM 处理 */
-function priorityMetaOf(priority) {
-  const map = {
-    HIGH: { label: '优先', cls: 'ai-priority-high' },
-    MEDIUM: { label: '建议', cls: 'ai-priority-medium' },
-    LOW: { label: '可选', cls: 'ai-priority-low' },
-  };
-  return map[String(priority || '').toUpperCase()] || map.MEDIUM;
-}
-
 /**
  * 错误文案：业务失败原样展示后端 msg（含「该客资正在分析中…」），
  * 其余按错误类型给可操作的提示
@@ -104,7 +78,6 @@ function normalizeAiResult(raw, options) {
   const partial = !!(options && options.partial);
   const data = raw || {};
   const profile = data.profile || {};
-  const recommendations = Array.isArray(data.recommendations) ? data.recommendations : [];
   const talkTracks = Array.isArray(data.talkTracks) ? data.talkTracks : [];
   const summary = String(profile.summary || '').trim();
   const intentLevel = String(profile.intentLevel || '').trim();
@@ -113,23 +86,11 @@ function normalizeAiResult(raw, options) {
   const keyNeeds = toStrArray(profile.keyNeeds);
   const objections = toStrArray(profile.objections);
   const riskAlerts = toStrArray(data.riskAlerts);
-  const nextFollowUpTiming = String(data.nextFollowUpTiming || '').trim();
   const basisStatement = String(data.basisStatement || '').trim();
   // 两段叙述型结论：客资分析在前，专家建议为空时不展示
   const customerAnalysis = String(data.customerAnalysis || '').trim();
   const expertAdvice = String(data.expertAdvice || '').trim();
 
-  const normalizedRecommendations = recommendations.map((it, index) => {
-    const meta = priorityMetaOf(it && it.priority);
-    return {
-      index: index + 1,
-      title: String((it && it.title) || '').trim() || '跟进建议',
-      reason: String((it && it.reason) || '').trim(),
-      action: String((it && it.action) || '').trim() || (partial ? '' : '建议结合实际情况确认下一步。'),
-      priorityLabel: meta.label,
-      priorityClass: meta.cls,
-    };
-  });
   const normalizedTalkTracks = talkTracks.map(it => ({
     scenario: String((it && it.scenario) || '').trim() || '沟通话术',
     objective: String((it && it.objective) || '').trim(),
@@ -138,6 +99,7 @@ function normalizeAiResult(raw, options) {
 
   return {
     customerName: String(data.customerName || '').trim(),
+    issuePlans: Array.isArray(data.issuePlans) ? data.issuePlans : [],
     followUpCount: Number(data.followUpCount) || 0,
     analyzedAtShort: formatAnalyzedAt(data.analyzedAt),
     customerAnalysis,
@@ -149,13 +111,11 @@ function normalizeAiResult(raw, options) {
     tags,
     keyNeeds,
     objections,
-    recommendations: normalizedRecommendations,
     talkTracks: normalizedTalkTracks,
     riskAlerts,
-    nextFollowUpTiming,
     basisStatement,
     hasContent: !!(
-      customerAnalysis
+      data.issuePlans?.length || customerAnalysis
       || expertAdvice
       || summary
       || intentLevel
@@ -163,16 +123,15 @@ function normalizeAiResult(raw, options) {
       || tags.length
       || keyNeeds.length
       || objections.length
-      || normalizedRecommendations.length
       || normalizedTalkTracks.length
       || riskAlerts.length
-      || nextFollowUpTiming
       || basisStatement
     ),
   };
 }
 
 Page({
+  behaviors: [recordExpertBehavior],
   /**
    * 页面的初始数据
    */
@@ -197,23 +156,14 @@ Page({
     aiCustomerId: '',     // 字符串！绝不被后端返回值覆盖
     aiCustomerName: '',
 
-    // ---- 单条跟进记录 AI 分析（与写跟进页同一套流式点评） ----
-    raPanelVisible: false,
-    raStatus: 'idle',     // 'idle' | 'streaming' | 'done' | 'error'
-    raAdvice: null,       // 归一化后的点评结果
-    raThinking: '',
-    raThinkingTrimmed: false,
-    raError: '',
-    raPartial: false,     // 错误时是否已展示部分结果
-    raRecordDate: '',     // 面板副标题：这条记录的日期
-    raRecordIndex: -1,    // 当前点评的记录下标，用于按钮「分析中…」
-    raRecordKey: '',      // 记录身份（日期 + 内容），用于缓存与复用
+
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    this.updateFollowUpAiPermission();
     this.setData({
       customerId: options.id,
     });
@@ -249,9 +199,9 @@ Page({
    * 生命周期函数--监听页面卸载
    */
   onUnload() {
+    this.abortFollowUpAnalysis();
     // 关闭页面即中止在途生成，服务端检测到断线后会取消上游
     this.beginAiRequest();
-    this.abortRecordAdvice();
   },
 
   /**
@@ -299,16 +249,10 @@ Page({
     if (!customerId) return;
     const customerName = this.data.deatil.name || '';
 
-    // 同一客资且面板已开：只保证可见，不重复发请求
+    if (this.data.followUpPanelVisible) this.closeFollowUpPanel();
+    // 面板已经打开时防止重复点击；退出后再打开会重新发起请求。
     if (this.data.aiPanelVisible && this.data.aiCustomerId === customerId) return;
-    // 同一客资仍在生成：只把面板重新展开，不打断在途流
-    if (this.data.aiCustomerId === customerId && this.data.aiPanelStatus === 'streaming') {
-      this.setData({ aiPanelVisible: true });
-      return;
-    }
 
-    this.beginAiRequest();   // 切客资，中止并作废在途响应
-    this.aiThinkingFull = '';
     this.setData({
       aiPanelVisible: true,
       aiPanelStatus: 'idle',
@@ -327,8 +271,11 @@ Page({
   },
 
   closeAiPanel() {
-    // 只收起窗口，不中止在途生成；再次点击入口会重新发起一次分析
-    this.setData({ aiPanelVisible: false });
+    this.beginAiRequest();
+    this.setData({
+      aiPanelVisible: false, aiPanelStatus: 'idle', aiLoading: false, aiStreaming: false,
+      wholeExpertStatus: 'idle',
+    });
   },
 
   /**
@@ -341,6 +288,7 @@ Page({
     if (this.data.aiLoading) return;   // 防重复点击
 
     const seq = this.beginAiRequest();
+    this.loadWholeExpert(key);
     // 每次重新分析都先清空上一次的客资分析 / 专家建议，
     // 再按 section 增量填充，避免旧结论和新请求混在一起
     this.aiRawResult = {};
@@ -364,10 +312,6 @@ Page({
     const isCurrent = () => seq === this.aiSeq;
     this.setData({ aiStreaming: true });
     this.aiTask = streamAnalyzeCustomer(key, {
-      onStart: data => {
-        if (!isCurrent()) return;
-        console.log('[客资AI分析] 开始', data);
-      },
       onThinking: text => {
         if (!isCurrent()) return;
         // 面板高度有限，只把尾部片段放进 data 展示；完整思考不进入结果
@@ -376,14 +320,12 @@ Page({
       },
       onSection: (field, value) => {
         if (!isCurrent()) return;
-        console.log('[客资AI分析] 增量字段', field, value);
         // section 只带一个顶层字段，合并进原始结果后按同一套规则归一化
         this.aiRawResult = Object.assign({}, this.aiRawResult, { [field]: value });
         this.applyAiResult(this.aiRawResult, true);
       },
       onResult: data => {
         if (!isCurrent()) return;
-        console.log('[客资AI分析] 完整结果', data);
         this.aiTask = null;
         this.aiRawResult = data || {};
         const result = this.applyAiResult(data, false);
@@ -406,10 +348,10 @@ Page({
 
   /** 基础库不支持分块接收时退回同步接口 */
   loadAiAnalysisSync(key, seq) {
-    analyzeCustomer(key)
+    this.aiTask = analyzeCustomer(key);
+    this.aiTask
       .then(data => {
         if (seq !== this.aiSeq) return;   // 已切客资，丢弃
-        console.log('[客资AI分析] 同步结果', data);
         const result = this.applyAiResult(data, false);
         this.setData({
           aiPanelStatus: 'done',
@@ -441,13 +383,13 @@ Page({
   handleAiError(key, error) {
     console.warn('[客资AI分析] 生成失败', error && error.kind, error && error.message, error);
     // 只收到部分 section 后断流：保留已展示内容，标记未完成，不自动重试
-    const incomplete = !!(error && error.kind === ERROR_KIND.INCOMPLETE);
     const errorMessage = resolveAiErrorMessage(error);
-    if (incomplete && this.data.aiResultVisible) {
+    if (this.data.aiResultVisible && ![ERROR_KIND.AUTH, ERROR_KIND.FORBIDDEN].includes(error?.kind)) {
       this.setData({
         aiPanelStatus: 'error',
         aiLoading: false,
         aiStreaming: false,
+        aiThinking: '',
         aiError: errorMessage,
       });
       return;
@@ -465,7 +407,47 @@ Page({
   },
 
   /** 作废在途请求：切换客资 / 重新分析 / 离开页面时调用 */
+  retryWholeExpert() {
+    if (this.data.aiCustomerId && this.data.wholeExpertStatus === 'error') this.loadWholeExpert(this.data.aiCustomerId);
+  },
+
+  loadWholeExpert(customerId) {
+    const generation = this.wholeGeneration = (this.wholeGeneration || 0) + 1;
+    this.wholeTask?.abort?.();
+    this.setData({ wholeExpertStatus: 'streaming', wholeExpertError: '', wholeExpertPlans: [], wholeExpertTalkTracks: [], wholeRationale: '', wholeRecommendation: '' });
+    const finish = report => {
+      if (generation !== this.wholeGeneration) return;
+      this.setData({
+        wholeExpertStatus: 'done',
+        wholeExpertPlans: Array.isArray(report?.issuePlans) ? report.issuePlans : [],
+        wholeExpertTalkTracks: Array.isArray(report?.talkTracks) ? report.talkTracks : [],
+        wholeRationale: report?.customerAnalysis || '', wholeRecommendation: report?.expertAdvice || '',
+      });
+    };
+    const fail = error => {
+      if (generation === this.wholeGeneration) this.setData({ wholeExpertStatus: 'error', wholeExpertError: resolveAiErrorMessage(error) });
+    };
+    if (!supportsChunkedRequest()) {
+      this.wholeTask = analyzeCustomerExpertAdvice(customerId);
+      this.wholeTask.then(finish, fail);
+      return;
+    }
+    this.wholeTask = streamAnalyzeCustomerExpertAdvice(customerId, {
+      onSection: (field, value) => {
+        if (generation !== this.wholeGeneration) return;
+        if (field === 'issuePlans' && Array.isArray(value)) this.setData({ wholeExpertPlans: value });
+        if (field === 'talkTracks' && Array.isArray(value)) this.setData({ wholeExpertTalkTracks: value });
+        if (field === 'customerAnalysis' && typeof value === 'string') this.setData({ wholeRationale: value });
+        if (field === 'expertAdvice' && typeof value === 'string') this.setData({ wholeRecommendation: value });
+      },
+      onResult: finish, onError: fail,
+    });
+  },
+
   beginAiRequest() {
+    this.wholeGeneration = (this.wholeGeneration || 0) + 1;
+    this.wholeTask?.abort?.();
+    this.wholeTask = null;
     this.aiSeq = (this.aiSeq || 0) + 1;
     if (this.aiTask && this.aiTask.abort) this.aiTask.abort();
     this.aiTask = null;
@@ -481,179 +463,12 @@ Page({
     this.loadAiAnalysis(customerId);
   },
 
-  // ========== 单条跟进记录 AI 分析 ==========
-  /** 记录身份：日期 + 内容。列表展开/收起会改变下标，不能用下标做缓存键 */
-  recordAdviceKey(record) {
-    const date = record && record.followUpDate ? String(record.followUpDate) : '';
-    const notes = record && record.notes ? String(record.notes) : '';
-    return date + '\u0001' + notes;
-  },
-
-  openRecordAdvice(e) {
-    const index = Number(e.currentTarget.dataset.index);
-    const list = this.data.deatil.followUpLogs || [];
-    const record = list[index];
-    const content = ((record && record.notes) || '').trim();
-    if (!content) {
-      wx.showToast({ title: '这条记录没有跟进内容', icon: 'none', duration: 1600 });
-      return;
-    }
-    if (content.length > MAX_CONTENT_CHARS) {
-      wx.showToast({
-        title: `记录超过 ${MAX_CONTENT_CHARS} 字，无法分析`,
-        icon: 'none',
-        duration: 2000,
-      });
-      return;
-    }
-    const key = this.recordAdviceKey(record);
-    const date = record.followUpDate || '';
-    this.raContent = content;
-
-    // 同一条记录正在生成：只把面板重新展开
-    if (this.data.raStatus === 'streaming' && this.data.raRecordKey === key) {
-      this.setData({ raPanelVisible: true });
-      return;
-    }
-
-    // 每次点击都重新分析：不复用上一次的记录点评
-    this.submitRecordAdvice(content, key, date, index);
-  },
-
-  closeRecordAdvice() {
-    // 不中止在途生成：关掉再点开还能接着看
-    this.setData({ raPanelVisible: false });
-  },
-
-  /**
-   * 原生 page-container 拦到返回（右滑 / 安卓物理键 / 左上角返回）时触发。
-   * 此时容器 show 已被置为 false，这里同步收起窗口状态，
-   * 否则数据仍是 true，下次点「AI 分析」值没变、窗口就弹不出来。
-   */
-  onRecordAdviceBackClose() {
-    if (this.data.raPanelVisible) {
-      this.setData({ raPanelVisible: false });
-    }
-  },
-
-  /** 按当前记录重新分析，丢弃旧结果 */
-  retryRecordAdvice() {
-    const content = (this.raContent || '').trim();
-    if (!content) {
-      wx.showToast({ title: '这条记录没有跟进内容', icon: 'none', duration: 1600 });
-      return;
-    }
-    this.submitRecordAdvice(
-      content,
-      this.data.raRecordKey,
-      this.data.raRecordDate,
-      this.data.raRecordIndex
-    );
-  },
-
-  submitRecordAdvice(content, key, date, index) {
-    this.abortRecordAdvice();
-    if (!supportsChunkedRequest()) {
-      this.submitRecordAdviceSync(content, key, date, index);
-      return;
-    }
-
-    const seq = this.raSeq;
-    const isCurrent = () => seq === this.raSeq;
-    this.setData({
-      raPanelVisible: true,
-      raStatus: 'streaming',
-      raAdvice: createAdvice(),
-      raThinking: '',
-      raThinkingTrimmed: false,
-      raError: '',
-      raPartial: false,
-      raRecordDate: date,
-      raRecordIndex: index,
-      raRecordKey: key,
-    });
-
-    this.raTask = streamFollowUpAdvice({
-      content,
-      onThinking: text => {
-        if (!isCurrent()) return;
-        const merged = this.data.raThinking + text;
-        const patch = { raThinking: merged.slice(-ADVICE_THINKING_TAIL_LIMIT) };
-        if (merged.length > ADVICE_THINKING_TAIL_LIMIT) patch.raThinkingTrimmed = true;
-        this.setData(patch);
-      },
-      onSection: (field, value) => {
-        if (!isCurrent()) return;
-        const next = mergeAdviceSection(this.data.raAdvice || createAdvice(), field, value);
-        const patch = { raAdvice: next };
-        // 结果开始返回，思考过程让位
-        if (next.hasContent) {
-          patch.raThinking = '';
-          patch.raThinkingTrimmed = false;
-        }
-        this.setData(patch);
-      },
-      onResult: data => {
-        if (!isCurrent()) return;
-        this.raTask = null;
-        const advice = adviceFromResult(data);
-        this.setData({
-          raAdvice: advice,
-          raStatus: 'done',
-          raError: '',
-          raThinking: '',
-          raThinkingTrimmed: false,
-        });
-      },
-      onError: error => {
-        if (!isCurrent()) return;
-        this.handleRecordAdviceError(error);
-      },
-    });
-  },
-
-  /** 基础库不支持分块接收时退回同步接口 */
-  submitRecordAdviceSync(content, key, date, index) {
-    const seq = this.raSeq;
-    const isCurrent = () => seq === this.raSeq;
-    this.setData({
-      raPanelVisible: true,
-      raStatus: 'streaming',
-      raAdvice: createAdvice(),
-      raThinking: '',
-      raThinkingTrimmed: false,
-      raError: '',
-      raPartial: false,
-      raRecordDate: date,
-      raRecordIndex: index,
-      raRecordKey: key,
-    });
-    adviseFollowUp(content)
-      .then(data => {
-        if (!isCurrent()) return;
-        const advice = adviceFromResult(data);
-        this.setData({ raAdvice: advice, raStatus: 'done', raError: '' });
-      })
-      .catch(error => {
-        if (!isCurrent()) return;
-        this.handleRecordAdviceError(error);
-      });
-  },
-
-  handleRecordAdviceError(error) {
-    this.raTask = null;
-    const partial = !!(this.data.raAdvice && this.data.raAdvice.hasContent);
-    this.setData({
-      raStatus: 'error',
-      raError: resolveAdviceErrorMessage(error),
-      raPartial: partial,
-    });
-  },
-
-  abortRecordAdvice() {
-    this.raSeq = (this.raSeq || 0) + 1;
-    if (this.raTask && this.raTask.abort) this.raTask.abort();
-    this.raTask = null;
+  openRecordAdvice(event) {
+    const record = (this.data.deatil.followUpLogs || [])[Number(event.currentTarget.dataset.index)];
+    if (!record) return;
+    this.closeAiPanel();
+    this.openFollowUpAnalysis({ content: record.notes, issueSummary: record.issueSummary,
+      context: record.followUpDate || '历史跟进记录' });
   },
 
   copyTalkTrack(e) {

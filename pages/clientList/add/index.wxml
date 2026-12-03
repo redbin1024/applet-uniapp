@@ -191,7 +191,8 @@
 
     <view class="textarea-wrap">
       <view class="form-label" style="margin-bottom: 16rpx;">写跟进</view>
-      <textarea class="form-textarea" value="{{from.customerOperateBO.followUpLog}}" placeholder="请填写跟进内容..." bindinput="bindInput" data-name="from.customerOperateBO.followUpLog" />
+      <textarea maxlength="1000" class="form-textarea" value="{{from.customerOperateBO.followUpLog}}" placeholder="请填写跟进内容..." bindinput="bindInput" data-name="from.customerOperateBO.followUpLog" />
+      <follow-up-summary content="{{from.customerOperateBO.followUpLog}}" value="{{from.customerOperateBO.issueSummary}}" ai-enabled="{{followUpAiEnabled}}" bind:change="onFollowSummaryInput" />
     </view>
 
     <!-- 客户标签 -->

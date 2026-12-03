@@ -94,9 +94,10 @@ function requestAnalysis(customerId, pathSuffix) {
     return Promise.reject(makeError(ERROR_KIND.BUSINESS, '缺少客资标识'));
   }
 
-  return new Promise((resolve, reject) => {
+  let task;
+  const promise = new Promise((resolve, reject) => {
     try {
-      wx.request({
+      task = wx.request({
         url: `${api.customerAiAnalysis}/${id}${pathSuffix || ''}`,
         method: 'POST',
         header: getHeaders(),
@@ -176,6 +177,8 @@ function requestAnalysis(customerId, pathSuffix) {
       reject(makeError(ERROR_KIND.NETWORK, '请求发起失败，请稍后重试'));
     }
   });
+  promise.abort = () => { if (task && task.abort) task.abort(); };
+  return promise;
 }
 
 /** 客资综合分析（同步） */
@@ -225,6 +228,7 @@ function streamAnalysis(customerId, handlers, pathSuffix) {
     state.task = openSseStream({
       url,
       header: streamHeaders(),
+      debugLabel: suffix ? '整体客资·专家' : '整体客资·普通',
       totalTimeout: STREAM_TOTAL_TIMEOUT,
       requestTimeout: STREAM_REQUEST_TIMEOUT,
       onEvent(evt) {
@@ -238,6 +242,10 @@ function streamAnalysis(customerId, handlers, pathSuffix) {
         if (evt.event === 'thinking') {
           const text = evt.data && evt.data.text;
           if (text && opts.onThinking) opts.onThinking(String(text));
+          return true;
+        }
+        if (evt.event === 'issuePlans') {
+          if (Array.isArray(evt.data) && opts.onSection) opts.onSection('issuePlans', evt.data);
           return true;
         }
         if (evt.event === 'section') {

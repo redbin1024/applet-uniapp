@@ -5,8 +5,7 @@ const { getShareConfig, getTimelineConfig } = require('../../config/share.js');
 const app = getApp();
 
 /** 有权限访问主页面的角色列表 */
-const { REPORT_ROLES } = require('../../utils/orderReportAccess.js');
-const MAIN_PAGE_ROLES = [...REPORT_ROLES, 'POSTPARTUM'];
+const MAIN_PAGE_ROLES = ['BOSS', 'ADMIN', 'SALES_MANAGER', 'APP_SUPER_ADMIN', 'SUPERADMIN', 'SALES', 'POSTPARTUM'];
 
 /** 首页是否展示 AI「叮当猫」助手入口。置为 true 即可恢复显示 */
 const AI_ASSISTANT_ENABLED = false;

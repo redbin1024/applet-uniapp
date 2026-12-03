@@ -554,17 +554,52 @@
 
 .intent-tabs {
   display: flex;
+  gap: 12rpx;
+  padding: 12rpx 24rpx;
   border-bottom: 1rpx solid #f3f4f6;
 }
 
 .intent-tab {
   flex: 1;
+  min-width: 0;
   text-align: center;
-  padding: 24rpx 0;
+  padding: 16rpx 0 20rpx;
+  border: 2rpx solid transparent;
+  border-radius: 16rpx;
   position: relative;
   display: flex;
   flex-direction: column;
   transition: color 0.3s;
+}
+
+.intent-tab.intent-medium {
+  color: #a84608;
+}
+
+.intent-tab.intent-low {
+  color: #08734c;
+}
+
+.intent-tab.intent-all {
+  color: #475569;
+  background: #f1f5f9;
+}
+
+.intent-tab.active {
+  border-color: currentColor;
+}
+
+/* 选中时加深对应底色，未选中也能通过浅底色区分意向。 */
+.intent-tab.intent-high.active {
+  background-color: #d6e2ff;
+}
+
+.intent-tab.intent-medium.active {
+  background-color: #ffdfca;
+}
+
+.intent-tab.intent-low.active {
+  background-color: #cef0e1;
 }
 
 .intent-name {
@@ -577,14 +612,15 @@
   margin-top: 4rpx;
 }
 
-.active-line {
+.intent-tab .active-line {
   position: absolute;
-  bottom: 0;
+  bottom: 4rpx;
   left: 50%;
   transform: translateX(-50%);
-  width: 96rpx;
+  width: 40rpx;
   height: 4rpx;
   border-radius: 100rpx;
+  background-color: currentColor;
 }
 
 .list-filters {

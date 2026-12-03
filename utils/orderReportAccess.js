@@ -1,5 +1,5 @@
-const ORDER_REPORT_PATH = '/sub-pages/sales-section-sub/order-report/index';
-const REPORT_ROLES = ['BOSS', 'ADMIN', 'SALES_MANAGER', 'APP_SUPER_ADMIN', 'SUPERADMIN', 'SALES'];
+const DATA_ANALYSIS_PATH = '/sub-pages/analysis-sub/overview/index';
+const REPORT_ROLES = ['BOSS', 'ADMIN', 'SALES_MANAGER', 'APP_SUPER_ADMIN', 'SUPERADMIN'];
 
 function getOrderReportSession() {
   const role = wx.getStorageSync('roleCode');
@@ -9,4 +9,4 @@ function getOrderReportSession() {
   return { token, tenantId: String(tenantId), role };
 }
 
-module.exports = { ORDER_REPORT_PATH, REPORT_ROLES, getOrderReportSession };
+module.exports = { DATA_ANALYSIS_PATH, REPORT_ROLES, getOrderReportSession };
