@@ -5,7 +5,7 @@
       <text wx:if="{{plan.evidence}}" class="quote" selectable>{{plan.evidence}}</text>
     </view>
     <text wx:if="{{missingDetails}}" class="plan-missing">本次分析未返回四段详细方案</text>
-    <view class="plan-detail" wx:if="{{plan.customerPsychology || plan.responseLogic.length || plan.taboos || plan.solution || plan.impact || plan.successSignal || plan.knowledgeId}}">
+    <view class="plan-detail" wx:if="{{plan.customerPsychology || plan.responseLogic.length || plan.taboos || plan.solution || plan.impact || plan.knowledgeId}}">
       <view class="plan-section" wx:if="{{plan.customerPsychology}}">
         <text class="label">客户心理</text>
         <text class="value core-box" selectable>{{plan.customerPsychology}}</text>
@@ -27,10 +27,6 @@
       <view class="plan-section" wx:if="{{plan.impact && !plan.customerPsychology && !plan.responseLogic.length && !plan.taboos && !plan.solution}}">
         <text class="label">判断与影响</text>
         <text class="value core-box" selectable>{{plan.impact}}</text>
-      </view>
-      <view class="plan-section" wx:if="{{plan.successSignal}}">
-        <text class="label">进展信号</text>
-        <text class="value" selectable>{{plan.successSignal}}</text>
       </view>
       <text wx:if="{{plan.knowledgeId}}" class="knowledge-id">知识编号 {{plan.knowledgeId}}</text>
     </view>

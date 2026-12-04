@@ -26,6 +26,13 @@ function ensureSnapshot(report, requestedMonth) {
   return report;
 }
 
+function getReportThrough(view, snapshot) {
+  if (view?.usesAnalysisThrough && isDateInMonth(snapshot?.analysisThrough, snapshot?.month)) {
+    return snapshot.analysisThrough;
+  }
+  return snapshot?.through || '';
+}
+
 function parseInterpretation(result, question, currentMonth) {
   if (typeof result?.metric !== 'string' || !result.metric.trim()) throw new Error('解析出的指标无效。');
   const { month, from, through, source, advisor } = result;
@@ -53,7 +60,7 @@ function completeLegacyInterpretation(interpretation, snapshot) {
     chart = buildMetric(metricView, buckets, getScopeOptions(buckets), snapshot, legacyScope);
   }
   return {
-    ...interpretation, chart, from: `${snapshot.month}-01`, through: snapshot.through,
+    ...interpretation, chart, from: `${snapshot.month}-01`, through: getReportThrough(metricView, snapshot),
     summary: buckets.length ? summarizeBuckets(buckets) : null,
   };
 }
@@ -86,15 +93,17 @@ Page({
     this._snapshot = null;
     this._views = [];
     this._interpretation = null;
+    const currentMonth = beijingMonth();
+    const defaultMonth = session?.tenantId === '484683' && currentMonth >= '2026-11' ? '2026-11' : undefined;
     this.updateReport({
       allowed: Boolean(session), salesOverview: session?.role === 'SALES_MANAGER',
-      currentMonth: beijingMonth(), metric: '', questionPages: [], questionPage: 0,
+      currentMonth, defaultMonth: defaultMonth || currentMonth, metric: '', questionPages: [], questionPage: 0,
       questionsLoading: false, questionsError: '', questionInput: '', questionError: '', detailsOpen: true,
       action: '', errorMessage: '', retryMonth: null,
     });
     if (session) {
       this.loadQuestions();
-      this.loadMonth();
+      this.loadMonth(defaultMonth);
     }
   },
 
@@ -117,12 +126,12 @@ Page({
   },
 
   updateReport(patch = {}) {
-    const { metric, currentMonth, action } = { ...this.data, ...patch };
+    const { metric, defaultMonth, action } = { ...this.data, ...patch };
     const snapshot = this._snapshot;
     const interpretation = this._interpretation;
     const activeView = interpretation?.view || this._views.find(view => view.key === metric) || null;
-    const selectedMonth = interpretation?.month || snapshot?.month || currentMonth;
-    const through = interpretation?.through || snapshot?.through || '';
+    const selectedMonth = interpretation?.month || snapshot?.month || defaultMonth;
+    const through = interpretation?.through || getReportThrough(activeView, snapshot);
     const from = interpretation?.from || (snapshot ? `${snapshot.month}-01` : '');
     const buckets = snapshot?.buckets || [];
     const hasPresetData = !interpretation && Boolean(activeView) && action !== 'loading' && buckets.length > 0;

@@ -1,4 +1,4 @@
-const { formatMoney, formatRate, getRankings, summarizeBuckets } = require('./report');
+const { formatMoney, formatRate, getRankings, getScopeOptions, summarizeBuckets } = require('./report');
 const { buildOrderFlow } = require('./orderFlow');
 
 // 仅注册客户端支持的计算方式。分类、题目和展示顺序来自服务端。
@@ -19,6 +19,9 @@ const metricTypes = new Map([
   ['flow', { group: 'flow' }],
   ['channelFunnel', { group: 'funnel' }],
   ['channelLeadTrend', { group: 'global' }],
+  ['signFollowUpLag', { group: 'global', usesAnalysisThrough: true }],
+  ['advisorBacklogAge', { group: 'global', usesAnalysisThrough: true }],
+  ['unsignedIssueRank', { group: 'global', usesAnalysisThrough: true }],
 ]);
 
 function getMetricView(metric, question) {
@@ -103,8 +106,71 @@ function amountChart(rows, snapshot) {
 function ring(rows, total, label, note) {
   return graph({ title: { text: `${total} 人`, left: 'center', top: '35%', textStyle: { fontSize: 17 } }, legend: { bottom: 0, textStyle:{fontSize:10} }, series: [{ type:'pie', center:['50%','41%'], radius:['42%','67%'], label:{show:false}, stillShowZeroSum:false, data:rows.map(r=>({name:r.label,value:r.count})) }] }, label, rows.map((r,i)=>detail(r.label,`${r.count} 人`,i)), note);
 }
+function countBars(rows, label, note, empty) {
+  const details = rows.map((row, index) => detail(row.label, `${row.count} 人`, index));
+  if (!rows.some(row => row.count > 0)) return { label, note, empty };
+  const visible = rows.slice(0, 8);
+  return graph({
+    grid: { ...grid, top: 12, right: 30 },
+    xAxis: { type: 'value', minInterval: 1, ...axis },
+    yAxis: {
+      type: 'category', inverse: true, data: visible.map(row => row.label),
+      axisLabel: { ...axis.axisLabel, width: 110, overflow: 'truncate', interval: 0 },
+    },
+    series: [{ type: 'bar', barMaxWidth: 16, data: visible.map(row => row.count), label: { show: true, position: 'right' } }],
+  }, label, details, note);
+}
+
+function backlogChart({ advisors, asOf }) {
+  const label = '销售未签客资积压时长';
+  const rows = advisors.filter(advisor => advisor.total > 0)
+    .sort((a, b) => b.over30Days - a.over30Days || b.total - a.total);
+  if (!rows.length) return { label, empty: '当前统计范围暂无未签客资' };
+  const visible = rows.slice(0, 8);
+  const ageLabels = [...new Set(visible.flatMap(row => row.buckets.map(bucket => bucket.label)))];
+  const names = getScopeOptions(rows).advisorId;
+  const nameById = new Map(names.map(({ value, label: name }) => [value, name]));
+  const details = rows.map((row, index) => {
+    const age = Number.isFinite(row.oldestDays) ? `${row.oldestDays} 天` : '—';
+    return detail(nameById.get(row.advisorId), `未签 ${row.total} 人 · 超 30 天 ${row.over30Days} 人 · 最久 ${age}`, index);
+  });
+  const note = asOf ? `截至 ${asOf}，按积压超过 30 天的人数排序。` : '按积压超过 30 天的人数排序。';
+  return graph({
+    grid: { ...grid, top: 44, right: 20 },
+    legend: { type: 'scroll' },
+    tooltip: { trigger: 'axis', confine: true },
+    xAxis: { type: 'value', name: '人', minInterval: 1, ...axis },
+    yAxis: {
+      type: 'category', inverse: true, data: visible.map(row => nameById.get(row.advisorId)),
+      axisLabel: { ...axis.axisLabel, width: 90, overflow: 'truncate', interval: 0 },
+    },
+    series: ageLabels.map(name => ({
+      name, type: 'bar', stack: 'backlog', barMaxWidth: 18,
+      data: visible.map(row => row.buckets.find(bucket => bucket.label === name)?.count ?? 0),
+    })),
+  }, label, details, note);
+}
+
 function aggregateChart(key, snapshot, source) {
   const unavailable = { label:'全部授权范围', empty:'当前月份未提供这项统计', details:[] };
+  if (key === 'signFollowUpLag') {
+    const report = snapshot.signFollowUpLag;
+    if (!Array.isArray(report?.buckets)) return unavailable;
+    const note = `已签约 ${report.signed} 人，其中 ${report.missingFollowUp} 人缺少跟进记录，未计入时滞分布。`;
+    return countBars(report.buckets, '跟进至签约的时长分布', note, '当前月份暂无可统计的签约跟进时长');
+  }
+  if (key === 'advisorBacklogAge') {
+    const report = snapshot.advisorBacklogAge;
+    if (!Array.isArray(report?.advisors) || report.advisors.some(row => !Array.isArray(row?.buckets))) return unavailable;
+    return backlogChart(report);
+  }
+  if (key === 'unsignedIssueRank') {
+    const report = snapshot.unsignedIssueRank;
+    if (!Array.isArray(report?.issues)) return unavailable;
+    const rows = [...report.issues].sort((a, b) => b.count - a.count);
+    const note = `未签约 ${report.pending} 人，其中 ${report.missingIssue} 人未记录问题。`;
+    return countBars(rows, '未签单问题排行', note, '当前月份暂无未签单问题记录');
+  }
   if (key === 'unsignedReason') {
     if (!Array.isArray(snapshot.unsignedReasons)) return unavailable;
     const rows = [...snapshot.unsignedReasons].sort((a,b)=>b.count-a.count).slice(0,3);

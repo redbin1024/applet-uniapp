@@ -11,6 +11,10 @@
       {
         "value": "components/ai-assistant/images/dingdang-ai.png",
         "type": "file"
+      },
+      {
+        "value": "uniapp-vue3",
+        "type": "folder"
       }
     ],
     "include": []
