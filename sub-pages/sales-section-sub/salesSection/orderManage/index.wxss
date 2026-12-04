@@ -88,38 +88,44 @@ page {
   padding: 24rpx 32rpx 0;
 }
 .tabs-inner {
-  background: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(4px);
-  border-radius: 32rpx;
-  padding: 8rpx;
-  box-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.05);
-  border: 2rpx solid rgba(255, 255, 255, 0.8);
+  background: #eaf2ff;
+  border: 2rpx solid #cbdfff;
+  border-radius: 28rpx;
+  padding: 10rpx;
 }
 .tab-list {
   display: flex;
-  gap: 8rpx;
+  gap: 10rpx;
 }
 .tab-item {
-  flex: 1;
-  padding: 16rpx 20rpx;
-  border-radius: 24rpx;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 88rpx;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8rpx;
+  border: 2rpx solid transparent;
+  border-radius: 18rpx;
   text-align: center;
-  font-size: 26rpx;
-  font-weight: 500;
-  transition: all 0.3s;
+  white-space: nowrap;
+  font-size: 28rpx;
+  font-weight: 600;
 }
 .tab-active {
-  background: linear-gradient(to right, #3b82f6, #2563eb);
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
   color: #fff;
-  box-shadow: 0 8rpx 16rpx rgba(59, 130, 246, 0.25);
+  font-weight: 700;
+  box-shadow: 0 4rpx 12rpx rgba(37, 99, 235, 0.28);
 }
 .tab-inactive {
-  color: #6b7280;
-  background: transparent;
+  color: #334155;
+  background: #fff;
+  border-color: #dbe7f7;
 }
-.tab-inactive:active {
-  background: #f9fafb;
-  color: #374151;
+.tab-item:active {
+  opacity: 0.82;
 }
 
 /* ===============================

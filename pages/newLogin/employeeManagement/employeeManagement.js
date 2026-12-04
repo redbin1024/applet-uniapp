@@ -20,6 +20,9 @@ Page({
     employeeId:'',
     oldPassword:'',
     newPassword:'',
+    passwordFocus: '',
+    showNewPassword: false,
+    showConfirmPassword: false,
     showIndexs:null,
     name:'',
     typeName:'',
@@ -53,6 +56,7 @@ Page({
     myPageList:[],
     employeePostPageList:[],
     currentIndex:0,
+    isAuditTab: false,
     tabList:[
       {
         name:'管理员录入',
@@ -76,6 +80,7 @@ Page({
       },
       {
         name:'员工审核',
+        isAudit: true,
       },
       {
         name:'厨师录入',
@@ -183,7 +188,8 @@ Page({
           currentIndex: index,
           pageNum: 1,
           myPageList: [],
-          roleCode: tab.type
+          isAuditTab: tab.isAudit === true,
+          roleCode: tab.type || ''
         });
         this.getList();
       },
@@ -196,11 +202,10 @@ Page({
         if(left.data.name){
           data.keyword = left.data.name
         }
-        if(left.data.currentIndex==4){
-          data.auditStatus = 0
-        }
-        if(left.data.roleCode&&left.data.currentIndex!=4){
-          data.roleCode=left.data.roleCode
+        if (left.data.isAuditTab) {
+          data.auditStatus = 0;
+        } else if (left.data.roleCode) {
+          data.roleCode = left.data.roleCode;
         }
         axios.get(api.employeePage,data).then(res => {
           if(res.data.code==200){
@@ -511,9 +516,7 @@ wx.navigateTo({
           icon: 'none',
           duration: 2000//持续的时间
         })
-        left.setData({
-          showIndexs:null
-        })
+        left.closePopup1();
           }else{
             wx.showToast({
               title:  res.data.msg,
@@ -530,9 +533,28 @@ wx.navigateTo({
       [`${name}`]:value
     })
   },
+  focusPasswordField(e) {
+    this.setData({ passwordFocus: e.currentTarget.dataset.name });
+  },
+  blurPasswordField(e) {
+    if (this.data.passwordFocus === e.currentTarget.dataset.name) {
+      this.setData({ passwordFocus: '' });
+    }
+  },
+  togglePasswordVisibility(e) {
+    const field = e.currentTarget.dataset.name;
+    if (field === 'showNewPassword' || field === 'showConfirmPassword') {
+      this.setData({ [field]: !this.data[field] });
+    }
+  },
   closePopup1(){
     this.setData({
-      showIndexs:null
+      showIndexs: null,
+      oldPassword: '',
+      newPassword: '',
+      passwordFocus: '',
+      showNewPassword: false,
+      showConfirmPassword: false
     })
     wx.setPageStyle({
       style: {

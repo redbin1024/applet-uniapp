@@ -1,7 +1,7 @@
 <wxs src="../../../wxs/filter.wxs" module="filter"></wxs>
 
 <view class="page-container">
-  <!-- 顶部 Tab 栏 (fixed) -->
+  <!-- 顶部吸附式角色导航 -->
   <view class="top-bar">
     <scroll-view scroll-x class="tabs-scroll">
       <view class="tabs-inner">
@@ -19,10 +19,6 @@
           data-index="{{ index }}"
         >
           <text class="tab-label">{{ item.name }}</text>
-          <view
-            class="tab-active-line"
-            wx:if="{{ currentIndex == index }}"
-          ></view>
           <!-- 禁用锁图标 -->
           <view
             class="tab-lock-icon icon-svg icon-lock"
@@ -46,7 +42,7 @@
   <!-- 主内容区 -->
   <view class="main-content">
     <!-- 搜索框 (非审核tab) -->
-    <view class="search-bar" wx:if="{{ currentIndex != 4 }}">
+    <view class="search-bar" wx:if="{{ !isAuditTab }}">
       <view class="icon-svg icon-search search-icon"></view>
       <input
         class="search-input"
@@ -59,7 +55,13 @@
     </view>
 
     <!-- 空数据提示 -->
-    <include src="../../../utils/no-data.wxml" wx:if="{{ hasData }}" />
+    <view class="empty-state" wx:if="{{ hasData }}">
+      <view class="empty-icon-wrap">
+        <view class="icon-svg icon-user empty-icon"></view>
+      </view>
+      <text class="empty-title">{{ isAuditTab ? '暂无待审核员工' : '暂无员工记录' }}</text>
+      <text class="empty-description" wx:if="{{ !isAuditTab }}">可调整搜索条件，或点击底部按钮新增员工</text>
+    </view>
 
     <!-- 员工列表 -->
     <view class="emp-list" wx:else>
@@ -67,8 +69,8 @@
       <view
         class="emp-card"
         wx:for="{{ myPageList }}"
-        wx:key="index"
-        wx:if="{{ currentIndex !== 4 }}"
+        wx:key="employeeId"
+        wx:if="{{ !isAuditTab }}"
       >
         <!-- 头部：头像 + 姓名信息 -->
         <view class="emp-header">
@@ -76,7 +78,10 @@
             <view class="icon-svg icon-user emp-avatar-icon"></view>
           </view>
           <view class="emp-info">
-            <text class="emp-name">{{ item.name }}</text>
+            <view class="emp-name-row">
+              <text class="emp-name">{{ item.name }}</text>
+              <text class="status-badge" wx:if="{{ item.disable }}">已禁用</text>
+            </view>
             <view class="emp-meta">
               <view class="meta-item">
                 <view class="icon-svg icon-badge meta-icon"></view>
@@ -92,8 +97,6 @@
               </view>
             </view>
           </view>
-          <!-- 禁用状态角标 -->
-          <view class="disable-badge" wx:if="{{ item.disable }}">已禁用</view>
         </view>
 
         <!-- 分隔线 -->
@@ -161,8 +164,8 @@
       <view
         class="emp-card"
         wx:for="{{ myPageList }}"
-        wx:key="index"
-        wx:if="{{ currentIndex == 4 }}"
+        wx:key="employeeId"
+        wx:if="{{ isAuditTab }}"
       >
         <view class="emp-header">
           <view class="emp-avatar emp-avatar-pending">
@@ -171,7 +174,7 @@
           <view class="emp-info">
             <view class="emp-name-row">
               <text class="emp-name">{{ item.name }}</text>
-              <text class="emp-phone">{{ item.phone }}</text>
+              <text class="status-badge status-badge-pending">待审核</text>
             </view>
             <view class="emp-meta">
               <view class="meta-item">
@@ -206,11 +209,11 @@
     </view>
 
     <!-- 底部占位 -->
-    <view class="bottom-placeholder" wx:if="{{ currentIndex != 4 }}"></view>
+    <view class="bottom-placeholder" wx:if="{{ !isAuditTab }}"></view>
   </view>
 
   <!-- 底部新增按钮 -->
-  <view class="bottom-bar" wx:if="{{ currentIndex != 4 }}">
+  <view class="bottom-bar" wx:if="{{ !isAuditTab }}">
     <view class="add-btn" bindtap="addEmployee" data-type="2">
       <view class="icon-svg icon-plus add-btn-icon"></view>
       <text>新增员工</text>
@@ -280,48 +283,63 @@
   bindtap="closePopup1"
 ></view>
 <view
-  class="popup-card"
-  style="top:{{ height * 0.3 }}px;"
+  class="popup-card password-dialog"
   wx:if="{{ showIndexs == '2' }}"
 >
-  <view class="popup-header">
-    <view class="popup-title-decor left-decor"></view>
-    <text class="popup-title">修改密码</text>
-    <view class="popup-title-decor right-decor"></view>
+  <view class="popup-header password-header">
+    <view class="password-icon-wrap">
+      <view class="icon-svg icon-key password-icon"></view>
+    </view>
+    <view class="password-heading">
+      <text class="popup-title">修改密码</text>
+      <text class="password-description">为该员工设置新密码</text>
+    </view>
   </view>
-  <view class="popup-body">
-    <view class="field-row">
-      <text class="field-label"><text class="required">*</text>新密码</text>
-      <view class="field-input-wrap">
+  <view class="popup-body password-body">
+    <view class="password-field">
+      <label class="password-label" for="employee-password">新密码</label>
+      <view class="password-input-wrap {{ passwordFocus === 'oldPassword' ? 'password-input-focused' : '' }}">
         <input
-          class="field-input"
+          id="employee-password"
+          class="password-input"
           type="text"
+          password="{{ !showNewPassword }}"
           value="{{ oldPassword }}"
           placeholder="请输入新密码"
+          placeholder-class="password-placeholder"
+          cursor-spacing="20"
+          bindfocus="focusPasswordField"
+          bindblur="blurPasswordField"
           bindinput="bindInput2"
           data-name="oldPassword"
         />
+        <view class="password-visibility" bindtap="togglePasswordVisibility" data-name="showNewPassword" hover-class="password-visibility-pressed">{{ showNewPassword ? '隐藏' : '显示' }}</view>
       </view>
     </view>
-    <view class="field-row">
-      <text class="field-label"><text class="required">*</text>确认密码</text>
-      <view class="field-input-wrap">
+    <view class="password-field">
+      <label class="password-label" for="employee-password-confirm">确认密码</label>
+      <view class="password-input-wrap {{ passwordFocus === 'newPassword' ? 'password-input-focused' : '' }}">
         <input
-          class="field-input"
+          id="employee-password-confirm"
+          class="password-input"
           type="text"
+          password="{{ !showConfirmPassword }}"
           value="{{ newPassword }}"
-          placeholder="请输入确认密码"
+          placeholder="请再次输入新密码"
+          placeholder-class="password-placeholder"
+          cursor-spacing="20"
+          bindfocus="focusPasswordField"
+          bindblur="blurPasswordField"
           bindinput="bindInput2"
           data-name="newPassword"
         />
+        <view class="password-visibility" bindtap="togglePasswordVisibility" data-name="showConfirmPassword" hover-class="password-visibility-pressed">{{ showConfirmPassword ? '隐藏' : '显示' }}</view>
       </view>
     </view>
   </view>
-  <view class="popup-footer">
+  <view class="popup-footer password-footer">
     <view class="popup-btn popup-btn-cancel" bindtap="closePopup1">取消</view>
-    <view class="popup-btn popup-btn-confirm" bindtap="resetPassword"
-      >确认</view
-    >
+    <view class="popup-btn popup-btn-confirm" bindtap="resetPassword">保存密码</view>
   </view>
 </view>
 
