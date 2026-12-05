@@ -1,4 +1,4 @@
-# 槿墨母婴 UniApp
+# applet-uniapp（槿墨母婴 UniApp 2.0）
 
 独立的纯 Vue 3 微信小程序工程，使用 uni-app、Vite、Vue 3、Pinia 和 SCSS。全部 212 个业务页面（主包 37 页 + 17 个业务分包共 175 页）与全部业务公共组件已 100% 迁入 Vue 3；原 `native/` 目录已彻底清除，仅通过 `vendor-subpackages/ec-canvas-sub` 保留独立的 ECharts 图表分包（`sub-pages/ec-canvas-sub`），确保主包源文件体积控制在 2 MiB 以内。
 

@@ -1,8 +1,8 @@
 {
-  "name": "槿墨母婴 UniApp",
+  "name": "applet-uniapp",
   "appid": "",
-  "versionName": "1.0.0",
-  "versionCode": "100",
+  "versionName": "2.0.0",
+  "versionCode": "200",
   "vueVersion": "3",
   "mp-weixin": {
     "appid": "wx69ea94f1b7b242c8",
