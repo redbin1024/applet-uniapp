@@ -1,9 +1,0 @@
-<view class="summary-editor">
-  <view class="summary-editor-head">
-    <text class="summary-label">核心问题总结<text wx:if="{{required || content}}" class="summary-required"> *</text></text>
-    <button wx:if="{{aiEnabled}}" class="summary-draft" disabled="{{disabled || drafting || !content}}" bindtap="onDraft">{{drafting ? '起草中…' : 'AI 起草总结'}}</button>
-  </view>
-  <view class="summary-generated-label" wx:if="{{ generatedDraft && value === generatedDraft }}"><ai-generated-label /></view>
-  <textarea class="summary-input" value="{{value}}" disabled="{{disabled}}" maxlength="500" bindinput="onSummaryInput" bindfocus="onSummaryFocus" bindblur="onSummaryBlur" placeholder="填写本次跟进需要解决的问题" />
-  <text wx:if="{{draftError}}" class="summary-error">{{draftError}}</text>
-</view>

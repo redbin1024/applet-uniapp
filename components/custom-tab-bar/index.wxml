@@ -1,8 +1,0 @@
-<view class="cu-bar tabbar bg-white">
-  <block wx:for="{{list}}" wx:key="{{item.pagePath}}">
-    <view class="action text-active {{item.isSpecial?'adAction':''}}" bindtap="nav" data-path="{{item.pagePath}}" data-index="{{index}}" style="color:{{selected === index ? selectedColor : color}}">
-      <image src="{{selected === index ? item.selectedIconPath : item.iconPath}}" mode="aspectFit"></image>
-      <text class="title">{{item.text}}{{phone}}</text>
-    </view>
-  </block>
-</view>

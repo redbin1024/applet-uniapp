@@ -1,77 +1,12 @@
 {
+  "projectname": "槿墨母婴 UniApp",
   "appid": "wx69ea94f1b7b242c8",
   "compileType": "miniprogram",
   "libVersion": "3.6.6",
-  "packOptions": {
-    "ignore": [
-      {
-        "value": ".eslintrc.js",
-        "type": "file"
-      },
-      {
-        "value": "components/ai-assistant/images/dingdang-ai.png",
-        "type": "file"
-      },
-      {
-        "value": "uniapp-vue3",
-        "type": "folder"
-      }
-    ],
-    "include": []
-  },
+  "miniprogramRoot": "dist/dev/mp-weixin/",
   "setting": {
     "urlCheck": true,
     "es6": true,
-    "enhance": true,
-    "postcss": true,
-    "preloadBackgroundData": false,
-    "minified": true,
-    "newFeature": false,
-    "coverView": true,
-    "nodeModules": false,
-    "autoAudits": false,
-    "showShadowRootInWxmlPanel": true,
-    "scopeDataCheck": false,
-    "uglifyFileName": false,
-    "checkInvalidKey": true,
-    "checkSiteMap": true,
-    "uploadWithSourceMap": true,
-    "compileHotReLoad": false,
-    "lazyloadPlaceholderEnable": false,
-    "useMultiFrameRuntime": true,
-    "useApiHook": true,
-    "useApiHostProcess": true,
-    "babelSetting": {
-      "ignore": [],
-      "disablePlugins": [],
-      "outputPath": ""
-    },
-    "enableEngineNative": false,
-    "useIsolateContext": true,
-    "userConfirmedBundleSwitch": false,
-    "packNpmManually": true,
-    "packNpmRelationList": [
-      {
-        "packageJsonPath": "./package.json",
-        "miniprogramNpmDistDir": "./"
-      }
-    ],
-    "minifyWXSS": true,
-    "disableUseStrict": false,
-    "minifyWXML": true,
-    "showES6CompileOption": false,
-    "useCompilerPlugins": false,
-    "condition": false,
-    "swc": false,
-    "compileWorklet": false,
-    "localPlugins": false,
-    "disableSWC": true
-  },
-  "editorSetting": {
-    "tabIndent": "auto",
-    "tabSize": 2
-  },
-  "projectname": "applet",
-  "condition": {},
-  "simulatorPluginLibVersion": {}
+    "enhance": true
+  }
 }

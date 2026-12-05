@@ -1,11 +1,7 @@
-node_modules
+dist/
+.env.local
+.env.*.local
+project.private.config.json
+node_modules/
+
 .DS_Store
-new_project*/
-.agent
-.trae/
-tests/
-design*/
-uploads/*
-docs/
-uniapp/
-uniapp-vue3/

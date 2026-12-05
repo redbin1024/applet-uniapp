@@ -1,7 +1,0 @@
-{
-  "usingComponents": {
-    "swiper-limited-load": "/components/swiper-limited-load/index",
-    "item-view": "./item/item"
-  },
-  "navigationBarTitleText": "房态管理"
-}

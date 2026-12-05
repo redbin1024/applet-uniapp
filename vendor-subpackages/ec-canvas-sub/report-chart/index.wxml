@@ -1,0 +1,1 @@
+<view class="report-plot" style="height: {{ height }};"><ec-canvas id="plot" canvas-id="{{ canvasId }}" ec="{{ ec }}" /></view>

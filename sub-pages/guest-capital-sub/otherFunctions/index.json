@@ -1,8 +1,0 @@
-{
-  "usingComponents": {
-    "TenantMenu": "/components/TenantMenu/index"
-  },
-  "navigationBarTitleText": "其他功能",
-  "navigationBarBackgroundColor": "#f8fafc",
-  "navigationBarTextStyle": "black"
-}

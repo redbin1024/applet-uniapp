@@ -1,9 +1,0 @@
-<movable-area>
-    <movable-view bind:touchend="onTouchend" bind:touchmove="onTouchMove" bind:touchstart="addAnimation"
-        animation="{{animation}}" style="width:{{elementWidth}}px;height:{{elementHeight}}px" x="{{x}}" y="{{y}}"
-        direction="all">
-        <view class="float-box">
-            <slot></slot>
-        </view>
-    </movable-view>
-</movable-area>

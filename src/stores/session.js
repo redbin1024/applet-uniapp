@@ -1,0 +1,180 @@
+import { defineStore } from 'pinia'
+import { getEmployee, signIn } from '../api/employee.js'
+import { pinia } from './index.js'
+import { getAppFlowStore } from './app-flow.js'
+import {
+  bindSessionBridge,
+  clearSession,
+  readBirthdayTemplateId,
+  readProfile,
+  readToken,
+  readUserInfo,
+  writeBirthdayTemplateId,
+  writeProfile,
+  writeToken,
+  writeUserInfo,
+} from './session-storage.js'
+
+const businessRoles = new Set([
+  'BOSS',
+  'ADMIN',
+  'SALES_MANAGER',
+  'APP_SUPER_ADMIN',
+  'SUPERADMIN',
+  'SALES',
+  'POSTPARTUM',
+])
+
+const aiFollowUpRoles = new Set([
+  'BOSS',
+  'ADMIN',
+  'SALES_MANAGER',
+  'APP_SUPER_ADMIN',
+  'SUPERADMIN',
+  'SALES',
+])
+
+/**
+ * 会话与用户身份 Pinia Store（全工程唯一身份数据源，内部自动同步持久化层）。
+ */
+export const useSessionStore = defineStore('session', {
+  state: () => ({
+    token: readToken(),
+    profile: readProfile(),
+    birthdayTemplateId: readBirthdayTemplateId(),
+    userInfo: readUserInfo(),
+  }),
+  getters: {
+    role: state => state.profile.roleCode || '',
+    tenantId: state => state.profile.tenantId || '',
+    userId: state => state.profile.userId || '',
+    companyName: state => state.profile.companyName || '',
+    phone: state => state.profile.phone || '',
+    isRoomSystem: state => [true, 'true'].includes(state.profile.isRoomSystem),
+    isLoggedIn: state => Boolean(state.token),
+    isBusinessRole() {
+      return businessRoles.has(this.role)
+    },
+    canUseFollowUpAi() {
+      return Boolean(this.token) && aiFollowUpRoles.has(this.role)
+    },
+  },
+  actions: {
+    /**
+     * 从持久化层恢复会话状态，并确保与底层请求桥接保持绑定。
+     *
+     * @returns {void}
+     */
+    restore() {
+      this.token = readToken()
+      this.profile = readProfile()
+      this.birthdayTemplateId = readBirthdayTemplateId()
+      this.userInfo = readUserInfo()
+    },
+
+    /**
+     * 直接更新登录令牌并同步持久化（用于客户侧静默登录等场景）。
+     *
+     * @param {string} token 登录令牌
+     * @returns {void}
+     */
+    setToken(token) {
+      this.token = token || ''
+      writeToken(this.token)
+    },
+
+    /**
+     * 更新员工基础资料并同步持久化。
+     *
+     * @param {Record<string, any>} profile 员工资料对象
+     * @returns {void}
+     */
+    setProfile(profile) {
+      const next = profile && typeof profile === 'object' ? { ...profile } : {}
+      writeProfile(next)
+      this.profile = next
+    },
+
+    /**
+     * 更新订阅消息模板 ID 并同步持久化。
+     *
+     * @param {string} templateId 微信订阅消息模板 ID
+     * @returns {void}
+     */
+    setBirthdayTemplateId(templateId) {
+      this.birthdayTemplateId = templateId || ''
+      writeBirthdayTemplateId(this.birthdayTemplateId)
+    },
+
+    /**
+     * 更新微信用户扩展资料并同步持久化。
+     *
+     * @param {Record<string, any>} info 用户信息对象
+     * @returns {void}
+     */
+    setUserInfo(info) {
+      const next = info && typeof info === 'object' ? { ...info } : {}
+      this.userInfo = next
+      writeUserInfo(next)
+    },
+
+    /**
+     * 使用手机号与密码完成员工端登录并拉取员工资料。
+     *
+     * @param {Record<string, any>} credentials 登录凭据
+     * @returns {Promise<void>}
+     */
+    async login(credentials) {
+      const { code } = await uni.login()
+      if (!code) throw new Error('获取微信登录凭证失败')
+      const { appId } = uni.getAccountInfoSync().miniProgram
+      const token = await signIn({ ...credentials, code, appid: appId })
+      const profile = await getEmployee(token)
+      try {
+        writeProfile(profile)
+        writeToken(token)
+      } catch (error) {
+        this.logout()
+        throw error
+      }
+      this.token = token
+      this.profile = profile
+    },
+
+    /**
+     * 仅重置 Pinia 内存会话及临时流转态（供 401 过期回调调用）。
+     *
+     * @returns {void}
+     */
+    clearInMemory() {
+      this.token = ''
+      this.profile = {}
+      this.birthdayTemplateId = ''
+      getAppFlowStore().reset()
+    },
+
+    /**
+     * 主动退出登录，清理持久化会话与 Pinia 内存态。
+     *
+     * @returns {void}
+     */
+    logout() {
+      clearSession()
+      this.clearInMemory()
+    },
+  },
+})
+
+/**
+ * 在非组件模块中获取全局唯一的 session Store 实例，并自动完成与请求层的桥接绑定。
+ *
+ * @returns {ReturnType<typeof useSessionStore>} session Store 实例
+ */
+export function getSessionStore() {
+  const store = useSessionStore(pinia)
+  bindSessionBridge({
+    readToken: () => store.token,
+    onReset: () => store.clearInMemory(),
+  })
+  return store
+}

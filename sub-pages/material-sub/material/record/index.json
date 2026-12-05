@@ -1,7 +1,0 @@
-{
-  "navigationBarTitleText": "出入库流水",
-  "usingComponents": {
-    "navigation": "/components/navigation/navigation"
-  },
-  "navigationStyle": "custom"
-}

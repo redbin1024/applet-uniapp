@@ -1,7 +1,0 @@
-{
-  "navigationBarTitleText": "选择预约时间",
-  "usingComponents": {
-    "van-icon": "@vant/weapp/icon/index",
-    "van-button": "@vant/weapp/button/index"
-  }
-}

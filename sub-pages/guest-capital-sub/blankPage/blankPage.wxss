@@ -1,9 +1,0 @@
-.main{
-	margin-top: 210rpx;
-	text-align: center;
-}
-.title{
-	color: #333333;
-	font-size: 36rpx;
-	font-weight: bold;
-}

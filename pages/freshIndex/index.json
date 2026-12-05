@@ -1,9 +1,0 @@
-{
-  "usingComponents": {
-	"customerMenu": "/components/customerMenu/index",
-	"TenantMenu": "/components/TenantMenu/index",
-	"custom-menu": "/components/customMenu/customMenu",
-	"ai-assistant": "/components/ai-assistant/index"
-  },
-  "navigationStyle": "custom"
-}

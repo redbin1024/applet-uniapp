@@ -1,7 +1,0 @@
-{
-  "navigationBarTitleText": "物料出库登记",
-  "usingComponents": {
-    "navigation": "/components/navigation/navigation"
-  },
-  "navigationStyle": "custom"
-}

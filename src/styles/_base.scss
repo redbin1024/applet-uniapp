@@ -1,0 +1,29 @@
+page {
+  --jm-text: #1e293b;
+  --jm-muted: #64748b;
+  --jm-primary: #2563eb;
+  --jm-surface: #fff;
+  --jm-border: #e2e8f0;
+  --jm-radius: 24rpx;
+}
+
+.jm-input {
+  min-height: 72rpx;
+  border-radius: 16rpx;
+  padding: 0 24rpx;
+  background: #f1f5f9;
+  color: var(--jm-text);
+}
+
+.jm-button {
+  border-radius: 20rpx;
+  background: var(--jm-primary);
+  color: var(--jm-surface);
+  font-size: 30rpx;
+}
+
+.jm-empty {
+  padding: 56rpx 24rpx;
+  text-align: center;
+  color: var(--jm-muted);
+}

@@ -1,7 +1,0 @@
-{
-  "navigationBarTitleText": "物料库存管理",
-  "usingComponents": {
-    "navigation": "/components/navigation/navigation"
-  },
-  "navigationStyle": "custom"
-}

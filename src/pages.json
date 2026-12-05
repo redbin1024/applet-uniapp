@@ -1,0 +1,1886 @@
+{
+  "pages": [
+    {
+      "path": "pages/freshIndex/index",
+      "style": {
+        "navigationStyle": "custom",
+        "enableShareAppMessage": true,
+        "enableShareTimeline": true
+      }
+    },
+    {
+      "path": "pages/newLogin/login/login",
+      "style": {
+        "navigationStyle": "custom",
+        "enableShareAppMessage": true,
+        "enableShareTimeline": true
+      }
+    },
+    {
+      "path": "pages/newLogin/register/register",
+      "style": {
+        "navigationStyle": "custom",
+        "enableShareAppMessage": true,
+        "enableShareTimeline": true
+      }
+    },
+    {
+      "path": "pages/newLogin/employeeRegister/employeeRegister",
+      "style": {
+        "navigationStyle": "custom",
+        "enableShareAppMessage": true,
+        "enableShareTimeline": true
+      }
+    },
+    {
+      "path": "pages/newLogin/employeeRegisters/employeeRegisters",
+      "style": {
+        "navigationStyle": "custom",
+        "enableShareAppMessage": true,
+        "enableShareTimeline": true
+      }
+    },
+    {
+      "path": "pages/newLogin/employeeManagement/employeeManagement",
+      "style": {
+        "navigationBarTitleText": "员工管理",
+        "enableShareAppMessage": true,
+        "enableShareTimeline": true
+      }
+    },
+    {
+      "path": "pages/newLogin/addEmployee/addEmployee",
+      "style": {
+        "navigationStyle": "custom",
+        "enableShareAppMessage": true,
+        "enableShareTimeline": true
+      }
+    },
+    {
+      "path": "pages/newLogin/employeDetails/employeDetails",
+      "style": {
+        "navigationStyle": "custom",
+        "enableShareAppMessage": true,
+        "enableShareTimeline": true
+      }
+    },
+    {
+      "path": "pages/newLogin/employeExamine/employeExamine",
+      "style": {
+        "navigationStyle": "custom",
+        "enableShareAppMessage": true,
+        "enableShareTimeline": true
+      }
+    },
+    {
+      "path": "pages/install/index",
+      "style": {
+        "navigationBarTitleText": "个人主页",
+        "enableShareAppMessage": true,
+        "enableShareTimeline": true
+      }
+    },
+    {
+      "path": "pages/classifyTag/index",
+      "style": {
+        "navigationStyle": "custom",
+        "enableShareAppMessage": true,
+        "enableShareTimeline": true,
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/complaint/complaintList/complaint",
+      "style": {
+        "navigationBarTitleText": "客户投诉",
+        "enableShareAppMessage": true,
+        "enableShareTimeline": true
+      }
+    },
+    {
+      "path": "pages/complaint/feedback/feedback",
+      "style": {
+        "navigationBarTitleText": "意见反馈",
+        "enableShareAppMessage": true,
+        "enableShareTimeline": true
+      }
+    },
+    {
+      "path": "pages/tagConfiguration/tagList/tagList",
+      "style": {
+        "navigationBarTitleText": "标签配置",
+        "enableShareAppMessage": true,
+        "enableShareTimeline": true
+      }
+    },
+    {
+      "path": "pages/clientTab/tagList/tagList",
+      "style": {
+        "navigationBarTitleText": "客户标签",
+        "enableShareAppMessage": true,
+        "enableShareTimeline": true
+      }
+    },
+    {
+      "path": "pages/clientele/list/list",
+      "style": {
+        "navigationBarTitleText": "客户列表",
+        "enableShareAppMessage": true,
+        "enableShareTimeline": true
+      }
+    },
+    {
+      "path": "pages/HTconfiguration/index",
+      "style": {
+        "navigationStyle": "custom",
+        "enableShareAppMessage": true,
+        "enableShareTimeline": true
+      }
+    },
+    {
+      "path": "pages/believeconfiguration/index",
+      "style": {
+        "navigationBarTitleText": "表单配置",
+        "enableShareAppMessage": true,
+        "enableShareTimeline": true
+      }
+    },
+    {
+      "path": "pages/backstage/index",
+      "style": {
+        "navigationStyle": "custom",
+        "enableShareAppMessage": true,
+        "enableShareTimeline": true
+      }
+    },
+    {
+      "path": "pages/guestCapital/index",
+      "style": {
+        "navigationStyle": "custom",
+        "enableShareAppMessage": true,
+        "enableShareTimeline": true
+      }
+    },
+    {
+      "path": "pages/visitDetails/index",
+      "style": {
+        "navigationStyle": "custom",
+        "enableShareAppMessage": true,
+        "enableShareTimeline": true
+      }
+    },
+    {
+      "path": "pages/ground/ground",
+      "style": {
+        "enableShareAppMessage": true,
+        "enableShareTimeline": true
+      }
+    },
+    {
+      "path": "pages/clientFollowup/index",
+      "style": {
+        "navigationBarTitleText": "客户跟进",
+        "enableShareAppMessage": true,
+        "enableShareTimeline": true
+      }
+    },
+    {
+      "path": "pages/clientFollowups/index",
+      "style": {
+        "navigationBarTitleText": "客户跟进",
+        "enableShareAppMessage": true,
+        "enableShareTimeline": true
+      }
+    },
+    {
+      "path": "pages/newSalesSection/index",
+      "style": {
+        "navigationStyle": "custom",
+        "enableShareAppMessage": true,
+        "enableShareTimeline": true
+      }
+    },
+    {
+      "path": "pages/dataAnalysis/index",
+      "style": {
+        "navigationBarTitleText": "数据分析",
+        "enableShareAppMessage": true,
+        "enableShareTimeline": true
+      }
+    },
+    {
+      "path": "pages/logs/logs",
+      "style": {
+        "navigationStyle": "custom",
+        "enableShareAppMessage": true,
+        "enableShareTimeline": true
+      }
+    },
+    {
+      "path": "pages/internalRhyme/internalRhyme",
+      "style": {
+        "navigationStyle": "custom",
+        "enableShareAppMessage": true,
+        "enableShareTimeline": true
+      }
+    },
+    {
+      "path": "pages/register/register",
+      "style": {
+        "navigationStyle": "custom",
+        "enableShareAppMessage": true,
+        "enableShareTimeline": true
+      }
+    },
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationStyle": "custom",
+        "enableShareAppMessage": true,
+        "enableShareTimeline": true
+      }
+    },
+    {
+      "path": "pages/evaluate/evaluate",
+      "style": {
+        "navigationBarTitleText": "评价",
+        "enableShareAppMessage": true,
+        "enableShareTimeline": true
+      }
+    },
+    {
+      "path": "pages/coupon/coupon",
+      "style": {
+        "navigationBarTitleText": "优惠劵",
+        "enableShareAppMessage": true,
+        "enableShareTimeline": true
+      }
+    },
+    {
+      "path": "pages/newMomDetails/newMomDetails",
+      "style": {
+        "navigationBarTitleText": "详情",
+        "enableShareAppMessage": true,
+        "enableShareTimeline": true
+      }
+    },
+    {
+      "path": "pages/newPostpartum/newPostpartum",
+      "style": {
+        "navigationBarTitleText": "产后康复",
+        "enableShareAppMessage": true,
+        "enableShareTimeline": true
+      }
+    },
+    {
+      "path": "pages/seeding/seeding",
+      "style": {
+        "navigationStyle": "custom",
+        "enableShareAppMessage": true,
+        "enableShareTimeline": true
+      }
+    },
+    {
+      "path": "pages/seedingDetails/seedingDetails",
+      "style": {
+        "navigationStyle": "custom",
+        "enableShareAppMessage": true,
+        "enableShareTimeline": true
+      }
+    },
+    {
+      "path": "pages/seedingList/seedingList",
+      "style": {
+        "navigationStyle": "custom",
+        "enableShareAppMessage": true,
+        "enableShareTimeline": true
+      }
+    }
+  ],
+  "subPackages": [
+    {
+      "root": "sub-pages/sales-training-sub",
+      "pages": [
+        {
+          "path": "index/index",
+          "style": {
+            "navigationBarTitleText": "销售实战训练",
+            "navigationBarBackgroundColor": "#ffffff",
+            "backgroundColor": "#f8fafc",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        }
+      ]
+    },
+    {
+      "root": "sub-pages/material-sub",
+      "pages": [
+        {
+          "path": "material/index/index",
+          "style": {
+            "navigationStyle": "custom",
+            "navigationBarTitleText": "物料库存管理",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "material/stockOut/index",
+          "style": {
+            "navigationStyle": "custom",
+            "navigationBarTitleText": "物料出库登记",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "material/record/index",
+          "style": {
+            "navigationStyle": "custom",
+            "navigationBarTitleText": "出入库流水",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "material/lowStock/index",
+          "style": {
+            "navigationStyle": "custom",
+            "navigationBarTitleText": "低库存预警列表",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        }
+      ]
+    },
+    {
+      "root": "sub-pages/boss-terminal-sub",
+      "pages": [
+        {
+          "path": "index/index",
+          "style": {
+            "navigationStyle": "custom",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "list/list",
+          "style": {
+            "navigationStyle": "custom",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "roomManagement/roomManagement",
+          "style": {
+            "navigationBarTitleText": "房间管理",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "setupConfig/setupConfig",
+          "style": {
+            "navigationBarTitleText": "搭建配置",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "my/my",
+          "style": {
+            "navigationStyle": "custom",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "listDetails/listDetails",
+          "style": {
+            "navigationStyle": "custom",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        }
+      ]
+    },
+    {
+      "root": "pages/serviceStaff",
+      "pages": [
+        {
+          "path": "serviceList/index",
+          "style": {
+            "navigationBarTitleText": "服务人员列表",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "serviceAdd/index",
+          "style": {
+            "navigationStyle": "custom",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        }
+      ]
+    },
+    {
+      "root": "pages/excellentMom",
+      "pages": [
+        {
+          "path": "list/index",
+          "style": {
+            "navigationBarTitleText": "优质宝妈",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "add/index",
+          "style": {
+            "navigationBarTitleText": "优质宝妈",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "details/index",
+          "style": {
+            "navigationBarTitleText": "宝妈详情",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "update/index",
+          "style": {
+            "navigationBarTitleText": "优质宝妈",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        }
+      ]
+    },
+    {
+      "root": "pages/newsRoom",
+      "pages": [
+        {
+          "path": "index/index",
+          "style": {
+            "navigationBarTitleText": "房间管理",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "entrance/entrance",
+          "style": {
+            "navigationStyle": "custom",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "channel/channel",
+          "style": {
+            "navigationBarTitleText": "渠道录入",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "newEntrance/newEntrance",
+          "style": {
+            "navigationStyle": "custom",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        }
+      ]
+    },
+    {
+      "root": "pages/clientList",
+      "pages": [
+        {
+          "path": "list/list",
+          "style": {
+            "navigationBarTitleText": "客户列表",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "add/index",
+          "style": {
+            "navigationBarTitleText": "新增客户",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "details/details",
+          "style": {
+            "navigationBarTitleText": "客户详情",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "update/update",
+          "style": {
+            "navigationBarTitleText": "修改客户",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        }
+      ]
+    },
+    {
+      "root": "pages/newRoom",
+      "pages": [
+        {
+          "path": "roomList/roomList",
+          "style": {
+            "navigationBarTitleText": "房间管理",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "addRoom/addRoom",
+          "style": {
+            "navigationBarTitleText": "新增房间",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "updateRoom/updateRoom",
+          "style": {
+            "navigationBarTitleText": "修改房间",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "addHouseType/addHouseType",
+          "style": {
+            "navigationBarTitleText": "新增房型",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "updateHouseType/updateHouseType",
+          "style": {
+            "navigationBarTitleText": "修改房型",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "addsetMeal/addsetMeal",
+          "style": {
+            "navigationBarTitleText": "新增套餐",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "updatesetMeal/updatesetMeal",
+          "style": {
+            "navigationBarTitleText": "修改套餐",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        }
+      ]
+    },
+    {
+      "root": "pages/customerMenu",
+      "pages": [
+        {
+          "path": "add/index",
+          "style": {
+            "navigationBarTitleText": "客户餐单",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "save/index",
+          "style": {
+            "navigationBarTitleText": "客户餐单",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        }
+      ]
+    },
+    {
+      "root": "pages/management",
+      "pages": [
+        {
+          "path": "complaint/complaint",
+          "style": {
+            "navigationBarTitleText": "投诉详情",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "dataAnalysisDetails/dataAnalysisDetails",
+          "style": {
+            "navigationStyle": "custom",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "autoFitMore/autoFitMore",
+          "style": {
+            "navigationBarTitleText": "数据分析",
+            "navigationStyle": "custom",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "analysisDetails/analysisDetails",
+          "style": {
+            "navigationStyle": "custom",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "customer/customer",
+          "style": {
+            "navigationStyle": "custom",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "babyInvitation/index",
+          "style": {
+            "navigationBarTitleText": "数据分析",
+            "navigationStyle": "custom",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "newDataAnalysis/newDataAnalysis",
+          "style": {
+            "navigationBarTitleText": "数据分析",
+            "navigationStyle": "custom",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        }
+      ]
+    },
+    {
+      "root": "pages/tailAfter",
+      "pages": [
+        {
+          "path": "dataAnalysis/dataAnalysis",
+          "style": {
+            "navigationStyle": "custom",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "leadClient/leadClient",
+          "style": {
+            "navigationBarTitleText": "线索客户",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "addThread/addThread",
+          "style": {
+            "navigationBarTitleText": "新增线索",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "tag/tag",
+          "style": {
+            "navigationBarTitleText": "选择标签",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "remind/remind",
+          "style": {
+            "navigationBarTitleText": "事项提醒",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "remindList/remindList",
+          "style": {
+            "navigationBarTitleText": "事项提醒",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "allocation/allocation",
+          "style": {
+            "navigationBarTitleText": "分配线索",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "followUp/followUp",
+          "style": {
+            "navigationBarTitleText": "写跟进",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "operationLog/operationLog",
+          "style": {
+            "navigationBarTitleText": "操作日志",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        }
+      ]
+    },
+    {
+      "root": "pages/newTailAfter",
+      "pages": [
+        {
+          "path": "myClient/myClient",
+          "style": {
+            "navigationBarTitleText": "我的客户",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "addClient/addClient",
+          "style": {
+            "navigationBarTitleText": "新增客户",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "tag/tag",
+          "style": {
+            "navigationBarTitleText": "客户标签",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "systemScheme/systemScheme",
+          "style": {
+            "navigationStyle": "custom",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "expertConsultation/expertConsultation",
+          "style": {
+            "navigationStyle": "custom",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "professionalSpeech/professionalSpeech",
+          "style": {
+            "navigationStyle": "custom",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "eventReminder/eventReminder",
+          "style": {
+            "navigationBarTitleText": "事项提醒",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "roomManagement/roomManagement",
+          "style": {
+            "navigationBarTitleText": "房间管理",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "followUp/followUp",
+          "style": {
+            "navigationBarTitleText": "写跟进",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        }
+      ]
+    },
+    {
+      "root": "sub-pages/analysis-sub",
+      "pages": [
+        {
+          "path": "overview/index",
+          "style": {
+            "navigationBarTitleText": "经营数据看板",
+            "navigationBarBackgroundColor": "#ffffff",
+            "navigationBarTextStyle": "black",
+            "backgroundColor": "#f8fafc",
+            "enablePullDownRefresh": true,
+            "usingComponents": {
+              "report-chart": "/sub-pages/ec-canvas-sub/report-chart/index"
+            },
+            "componentPlaceholder": {
+              "report-chart": "view"
+            },
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "newDataAnalysis/newDataAnalysis",
+          "style": {
+            "navigationStyle": "custom",
+            "usingComponents": {
+              "report-chart": "/sub-pages/ec-canvas-sub/report-chart/index"
+            },
+            "componentPlaceholder": {
+              "report-chart": "view"
+            },
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "analysis/index",
+          "style": {
+            "navigationStyle": "custom",
+            "usingComponents": {
+              "report-chart": "/sub-pages/ec-canvas-sub/report-chart/index"
+            },
+            "componentPlaceholder": {
+              "report-chart": "view"
+            },
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "dataAnalysis/index",
+          "style": {
+            "navigationStyle": "custom",
+            "usingComponents": {
+              "report-chart": "/sub-pages/ec-canvas-sub/report-chart/index"
+            },
+            "componentPlaceholder": {
+              "report-chart": "view"
+            },
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "employeeAnalysis/index",
+          "style": {
+            "navigationStyle": "custom",
+            "usingComponents": {
+              "report-chart": "/sub-pages/ec-canvas-sub/report-chart/index"
+            },
+            "componentPlaceholder": {
+              "report-chart": "view"
+            },
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "channelAnalys/index",
+          "style": {
+            "navigationStyle": "custom",
+            "usingComponents": {
+              "report-chart": "/sub-pages/ec-canvas-sub/report-chart/index"
+            },
+            "componentPlaceholder": {
+              "report-chart": "view"
+            },
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        }
+      ]
+    },
+    {
+      "root": "sub-pages/guest-capital-sub",
+      "pages": [
+        {
+          "path": "guestCapital/guestCapital",
+          "style": {
+            "navigationStyle": "custom",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "room/room",
+          "style": {
+            "navigationBarTitleText": "房态管理",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "newRoom/room",
+          "style": {
+            "navigationBarTitleText": "房态管理",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "newRoom/fullScreen/index",
+          "style": {
+            "navigationStyle": "custom",
+            "pageOrientation": "landscape",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "my/my",
+          "style": {
+            "navigationStyle": "custom",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "inform/inform",
+          "style": {
+            "navigationBarTitleText": "消息通知",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "dataMessage/dataMessage",
+          "style": {
+            "navigationStyle": "custom",
+            "usingComponents": {
+              "report-chart": "/sub-pages/ec-canvas-sub/report-chart/index"
+            },
+            "componentPlaceholder": {
+              "report-chart": "view"
+            },
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "mkList/mkList",
+          "style": {
+            "navigationBarTitleText": "毛客",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "ddList/ddList",
+          "style": {
+            "navigationBarTitleText": "到店",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "effective/effective",
+          "style": {
+            "navigationBarTitleText": "有效",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "transaction/transaction",
+          "style": {
+            "navigationBarTitleText": "成交",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "customerDetails/customerDetails",
+          "style": {
+            "navigationBarTitleText": "客户详情",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "employee/employee",
+          "style": {
+            "navigationStyle": "custom",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "channel/channel",
+          "style": {
+            "navigationStyle": "custom",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "messageNotification/messageNotification",
+          "style": {
+            "navigationBarTitleText": "签约详情",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "signContract/signContract",
+          "style": {
+            "navigationBarTitleText": "订单查看",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "orderDetil/orderDetil",
+          "style": {
+            "navigationBarTitleText": "订单详情",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "newOrderDetil/orderDetil",
+          "style": {
+            "navigationBarTitleText": "订单详情",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "clientDetails/clientDetails",
+          "style": {
+            "navigationBarTitleText": "客户详情",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "blankPage/blankPage",
+          "style": {
+            "navigationBarTitleText": "数据概况",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "customerArchive/index",
+          "style": {
+            "navigationBarTitleText": "客户存档",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "customerArchiveDetails/index",
+          "style": {
+            "navigationBarTitleText": "客户详情",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "otherFunctions/index",
+          "style": {
+            "navigationBarTitleText": "其他功能",
+            "navigationBarBackgroundColor": "#f8fafc",
+            "navigationBarTextStyle": "black",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "birthdayReminder/index",
+          "style": {
+            "navigationBarTitleText": "提醒记录",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        }
+      ]
+    },
+    {
+      "root": "sub-pages/sales-section-sub",
+      "pages": [
+        {
+          "path": "order-report/index",
+          "style": {
+            "navigationBarTitleText": "数据分析",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "salesSection/message/index",
+          "style": {
+            "navigationStyle": "custom",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "salesSection/addCustom/index",
+          "style": {
+            "navigationBarTitleText": "新增客户",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "salesSection/followUp/index",
+          "style": {
+            "navigationStyle": "custom",
+            "navigationBarTitleText": "跟进记录",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "salesSection/viewDetail/index",
+          "style": {
+            "navigationBarTitleText": "客户详情",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "salesSection/enter/index",
+          "style": {
+            "navigationStyle": "custom",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "salesSection/orderManage/index",
+          "style": {
+            "navigationBarTitleText": "订单管理",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "salesSection/orderAdd/index",
+          "style": {
+            "navigationBarTitleText": "录入订单",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "salesSection/editCustom/index",
+          "style": {
+            "navigationBarTitleText": "签约详情",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "salesSection/singingInput/index",
+          "style": {
+            "navigationBarTitleText": "签约管理",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "salesSection/signing/index",
+          "style": {
+            "navigationBarTitleText": "签约详情",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "salesSection/inlet/index",
+          "style": {
+            "navigationStyle": "custom",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "salesSection/remind/index",
+          "style": {
+            "navigationBarTitleText": "事项提醒",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "salesSection/person/index",
+          "style": {
+            "navigationStyle": "custom",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "salesSection/mySigning/index",
+          "style": {
+            "navigationStyle": "custom",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "salesSection/guestCapital/index",
+          "style": {
+            "navigationStyle": "custom",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "salesSection/index",
+          "style": {
+            "navigationStyle": "custom",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "salesSection/aiAnalysis/index",
+          "style": {
+            "navigationStyle": "custom",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "salesSection/sign/index",
+          "style": {
+            "navigationBarTitleText": "电子签名",
+            "disableScrollByUser": true,
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "salesSection/signDetails/index",
+          "style": {
+            "navigationStyle": "custom",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "salesSection/signatureDetails/index",
+          "style": {
+            "navigationBarTitleText": "电子签名",
+            "disableScrollByUser": true,
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "salesSection/trajectoryList/index",
+          "style": {
+            "navigationStyle": "custom",
+            "navigationBarTitleText": "客户轨迹列表",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "salesSection/trajectoryDetail/index",
+          "style": {
+            "navigationStyle": "custom",
+            "navigationBarTitleText": "客户轨迹分析",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        }
+      ]
+    },
+    {
+      "root": "sub-pages/partumcare-sub",
+      "pages": [
+        {
+          "path": "partumcare/index/index",
+          "style": {
+            "navigationBarTitleText": "",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "partumcare/projectAdd/index",
+          "style": {
+            "navigationBarTitleText": "新增服务",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "partumcare/comboAdd/index",
+          "style": {
+            "navigationBarTitleText": "产康配置",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "partumcare/mealAdd/index",
+          "style": {
+            "navigationBarTitleText": "新增套餐",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "partumcare/confinementCombo/index",
+          "style": {
+            "navigationBarTitleText": "月子套餐",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "partumcare/careprogram/index",
+          "style": {
+            "navigationBarTitleText": "产康项目",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "partumcare/careprogramPresenter/index",
+          "style": {
+            "navigationBarTitleText": "产康赠送",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "partumcare/ckend/ckproject/index",
+          "style": {
+            "navigationBarTitleText": "产康项目",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "partumcare/ckend/serveaccomplish/index",
+          "style": {
+            "navigationBarTitleText": "服务完成",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "partumcare/ckend/servicelog/index",
+          "style": {
+            "navigationBarTitleText": "服务记录",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "partumcare/ckend/servicereservation/index",
+          "style": {
+            "navigationBarTitleText": "服务预约",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "partumcare/ckend/servicereDetails/index",
+          "style": {
+            "navigationBarTitleText": "服务预约",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "partumcare/salesSection/index/index",
+          "style": {
+            "navigationBarTitleText": "客资管理",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "partumcare/salesSection/add/index",
+          "style": {
+            "navigationBarTitleText": "新增客户",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "partumcare/salesSection/orderEntry/index",
+          "style": {
+            "navigationBarTitleText": "录入订单",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "partumcare/salesSection/order/index",
+          "style": {
+            "navigationBarTitleText": "产康订单",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "partumcare/salesSection/details/index",
+          "style": {
+            "navigationBarTitleText": "客户详情",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "partumcare/salesSection/contractDetail/index",
+          "style": {
+            "navigationBarTitleText": "签约详情",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "partumcare/salesSection/followUp/index",
+          "style": {
+            "navigationBarTitleText": "跟进记录",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "partumcare/salesSection/remind/index",
+          "style": {
+            "navigationBarTitleText": "事项提醒",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "partumcare/service/index",
+          "style": {
+            "navigationBarTitleText": "产康服务",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "partumcare/service/serviceReservation/index",
+          "style": {
+            "navigationBarTitleText": "服务预约",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "partumcare/service/serviceReservationAdd/index",
+          "style": {
+            "navigationBarTitleText": "选择预约时间",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "partumcare/serviceRecord/index",
+          "style": {
+            "navigationBarTitleText": "服务记录",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "partumcare/leaveAsk/index",
+          "style": {
+            "navigationBarTitleText": "产康师请假",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "partumcare/leaveList/index",
+          "style": {
+            "navigationBarTitleText": "请假记录",
+            "enablePullDownRefresh": false,
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "partumcare/therapistLeave/index",
+          "style": {
+            "navigationBarTitleText": "产康师请假",
+            "enablePullDownRefresh": true,
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "partumcare/adminServiceList/index",
+          "style": {
+            "navigationBarTitleText": "服务记录",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "partumcare/adminPanel/index",
+          "style": {
+            "navigationBarTitleText": "产康管理",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        }
+      ]
+    },
+    {
+      "root": "sub-pages/nurse-sub",
+      "pages": [
+        {
+          "path": "nurse/index/index",
+          "style": {
+            "navigationStyle": "custom",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "nurse/baby/babyList/index",
+          "style": {
+            "navigationBarTitleText": "宝宝护理",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "nurse/baby/babyAdd/index",
+          "style": {
+            "navigationBarTitleText": "宝宝护理",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "nurse/baby/babyMessage/index",
+          "style": {
+            "navigationBarTitleText": "宝宝信息",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "nurse/bama/bamaList/index",
+          "style": {
+            "navigationBarTitleText": "宝妈护理",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "nurse/bama/bamaAdd/index",
+          "style": {
+            "navigationBarTitleText": "宝妈护理",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "nurse/bama/bamaRecord/index",
+          "style": {
+            "navigationBarTitleText": "宝妈记录",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "nurse/bama/bamaAddCF/index",
+          "style": {
+            "navigationBarTitleText": "宝妈记录",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "nurse/formConfiguration/index",
+          "style": {
+            "navigationBarTitleText": "表单配置",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "nurse/baby/babyRecordAdd/index",
+          "style": {
+            "navigationBarTitleText": "新增记录",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "nurse/baby/babyBabhAdd/index",
+          "style": {
+            "navigationBarTitleText": "新增洗澡",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "nurse/baby/babyRecord/index",
+          "style": {
+            "navigationBarTitleText": "宝宝记录",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "nurse/baby/babyPharmacyAdd/index",
+          "style": {
+            "navigationBarTitleText": "新增用药",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "nurse/baby/babyChangeDiapers/index",
+          "style": {
+            "navigationBarTitleText": "更换尿布",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "nurse/baby/babyNurseDetails/index",
+          "style": {
+            "navigationBarTitleText": "宝宝护理",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "nurse/baby/nurseDetails/index",
+          "style": {
+            "navigationBarTitleText": "喂奶详情",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "nurse/baby/pharmacyDetails/index",
+          "style": {
+            "navigationBarTitleText": "用药详情",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "nurse/baby/diaperDetails/index",
+          "style": {
+            "navigationBarTitleText": "尿布详情",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "nurse/baby/logDetails/index",
+          "style": {
+            "navigationBarTitleText": "宝宝记录",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "nurse/baby/bathtubDetails/index",
+          "style": {
+            "navigationBarTitleText": "洗澡详情",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "nurse/bama/roundsDetails/index",
+          "style": {
+            "navigationBarTitleText": "宝妈记录详情",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "nurse/bama/careDetails/index",
+          "style": {
+            "navigationBarTitleText": "宝妈护理详情",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "nurse/dataLogging/index",
+          "style": {
+            "navigationBarTitleText": "数据记录",
+            "usingComponents": {
+              "report-chart": "/sub-pages/ec-canvas-sub/report-chart/index"
+            },
+            "componentPlaceholder": {
+              "report-chart": "view"
+            },
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "nurse/baby/babyDetails/index",
+          "style": {
+            "navigationBarTitleText": "宝宝详情",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "nurse/menuDetails/index",
+          "style": {
+            "navigationBarTitleText": "客户餐单",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "nurse/maternity/admin/index",
+          "style": {
+            "navigationBarTitleText": "上门月嫂管理",
+            "navigationBarBackgroundColor": "#3B82F6",
+            "navigationBarTextStyle": "white",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "nurse/maternity/nurses/list/index",
+          "style": {
+            "navigationBarTitleText": "月嫂管理",
+            "navigationBarBackgroundColor": "#3B82F6",
+            "navigationBarTextStyle": "white",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "nurse/maternity/nurses/edit/index",
+          "style": {
+            "navigationBarTitleText": "编辑月嫂",
+            "navigationBarBackgroundColor": "#3B82F6",
+            "navigationBarTextStyle": "white",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "nurse/maternity/packages/list/index",
+          "style": {
+            "navigationBarTitleText": "套餐管理",
+            "navigationBarBackgroundColor": "#3B82F6",
+            "navigationBarTextStyle": "white",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "nurse/maternity/packages/edit/index",
+          "style": {
+            "navigationBarTitleText": "编辑套餐",
+            "navigationBarBackgroundColor": "#3B82F6",
+            "navigationBarTextStyle": "white",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "nurse/maternity/orders/list/index",
+          "style": {
+            "navigationBarTitleText": "订单管理",
+            "navigationBarBackgroundColor": "#3B82F6",
+            "navigationBarTextStyle": "white",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "nurse/maternity/orders/new/index",
+          "style": {
+            "navigationBarTitleText": "创建订单",
+            "navigationBarBackgroundColor": "#3B82F6",
+            "navigationBarTextStyle": "white",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "nurse/maternity/orders/detail/index",
+          "style": {
+            "navigationBarTitleText": "订单详情",
+            "navigationBarBackgroundColor": "#3B82F6",
+            "navigationBarTextStyle": "white",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "nurse/maternity/orders/log/index",
+          "style": {
+            "navigationBarTitleText": "录入服务日志",
+            "navigationBarBackgroundColor": "#3B82F6",
+            "navigationBarTextStyle": "white",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        }
+      ]
+    }
+  ],
+  "globalStyle": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "",
+    "navigationBarTextStyle": "black",
+    "onReachBottomDistance": 50
+  },
+  "easycom": {
+    "autoscan": false
+  }
+}

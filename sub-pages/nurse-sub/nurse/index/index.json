@@ -1,6 +1,0 @@
-{
-  "usingComponents": {
-    "custom-menu": "/components/customMenu/customMenu"
-  },
-  "navigationStyle": "custom"
-}

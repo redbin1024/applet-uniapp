@@ -1,6 +1,0 @@
-{
-  "usingComponents": {
-    "ai-advice-panel": "/components/ai-advice-panel/index"
-  },
-  "navigationBarTitleText": "客户详情"
-}

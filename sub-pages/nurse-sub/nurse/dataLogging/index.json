@@ -1,9 +1,0 @@
-{
-  "usingComponents": {
-    "ec-canvas": "/sub-pages/ec-canvas-sub/ec-canvas/ec-canvas"
-  },
-  "navigationBarTitleText": "数据记录",
-  "componentPlaceholder": {
-    "ec-canvas": "view"
-  }
-}

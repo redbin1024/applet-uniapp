@@ -1,18 +1,27 @@
 {
-  "name": "applet",
+  "name": "jinmo-maternity-uniapp",
   "version": "1.0.0",
-  "main": ".eslintrc.js",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev:mp-weixin": "uni -p mp-weixin",
+    "build:mp-weixin": "uni build -p mp-weixin",
+    "test": "node --test",
+    "check:mp-weixin": "node build/check-output.mjs"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "",
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "dependencies": {
-    "@vant/weapp": "^1.11.7",
-    "dayjs": "^1.11.20",
-    "miniprogram-sm-crypto": "^0.3.13",
-    "wux-weapp": "^3.11.3"
+    "@dcloudio/uni-app": "3.0.0-alpha-5030820261124002",
+    "@dcloudio/uni-mp-weixin": "3.0.0-alpha-5030820261124002",
+    "pinia": "2.1.7",
+    "vue": "3.4.21"
+  },
+  "devDependencies": {
+    "@dcloudio/types": "3.4.31",
+    "@dcloudio/vite-plugin-uni": "3.0.0-alpha-5030820261124002",
+    "sass": "1.80.7",
+    "vite": "5.2.8"
   }
 }
