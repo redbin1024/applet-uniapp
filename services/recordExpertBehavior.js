@@ -46,21 +46,49 @@ module.exports = Behavior({
       this.followUpRun = null;
       run?.request?.abort?.();
     },
-    closeFollowUpPanel() {
+    /** 关闭跟进 AI 分析面板；主动关闭时标记离场态，防止迟到的 beforeleave 误关新面板 */
+    closeFollowUpPanel(options = {}) {
+      const fromBack = options && options.fromBack === true;
+      const wasVisible = !!this.data.followUpPanelVisible;
       this.abortFollowUpAnalysis();
+      if (wasVisible && !fromBack) {
+        this.followUpProgrammaticClosing = true;
+      } else if (fromBack) {
+        this.followUpProgrammaticClosing = false;
+        this.ignoreFollowUpBackUntil = 0;
+      }
       this.setData({
         followUpReport: emptyReport(), followUpPanelVisible: false,
         analysisContent: '', analysisSummary: '', analysisContext: '',
       });
     },
+    /** 响应 page-container 的返回拦截事件，过滤主动关闭产生的迟到回调 */
     onFollowUpBackClose() {
-      if (this.data.followUpPanelVisible) this.closeFollowUpPanel();
+      if (this.followUpProgrammaticClosing) {
+        this.followUpProgrammaticClosing = false;
+        this.ignoreFollowUpBackUntil = 0;
+        return;
+      }
+      if (this.ignoreFollowUpBackUntil && Date.now() < this.ignoreFollowUpBackUntil) {
+        this.ignoreFollowUpBackUntil = 0;
+        return;
+      }
+      if (this.data.followUpPanelVisible) this.closeFollowUpPanel({ fromBack: true });
     },
+    /** page-container 离场完成后重置关闭保护标记 */
+    onFollowUpAfterLeave() {
+      this.followUpProgrammaticClosing = false;
+      this.ignoreFollowUpBackUntil = 0;
+    },
+    /** 校验权限与跟进内容后打开分析面板并触发生成 */
     openFollowUpAnalysis({ content, issueSummary, context = '' }) {
       if (!canUseFollowUpAi()) { notify('当前账号无 AI 分析权限'); return false; }
       const summary = typeof issueSummary === 'string' ? issueSummary.trim() : '';
       const checked = validateFollowUp(content, summary || undefined, { allowOmittedSummary: true });
       if (!checked.ok) { notify(checked.message); return false; }
+      const reopeningDuringLeave = !!this.followUpProgrammaticClosing;
+      this.followUpProgrammaticClosing = false;
+      this.ignoreFollowUpBackUntil = reopeningDuringLeave ? Date.now() + 250 : 0;
       this.abortFollowUpAnalysis();
       this.setData({
         followUpReport: emptyReport(), followUpPanelVisible: true,

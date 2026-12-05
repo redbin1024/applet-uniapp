@@ -189,6 +189,9 @@
     immersive="{{false}}" context="{{analysisContext}}"
     bind:retry="generateFollowUpAnalysis" bind:close="closeFollowUpPanel"
   />
-  <page-container wx:if="{{followUpPanelVisible}}" show="{{true}}" duration="{{0}}"
-    overlay="{{false}}" position="bottom" close-on-slide-down="{{false}}" bind:beforeleave="onFollowUpBackClose" />
+  <!-- 常驻 page-container，仅通过 show 切换显隐；避免 wx:if 直接销毁导致页面滚动锁定残留 -->
+  <page-container show="{{followUpPanelVisible}}" duration="{{100}}"
+    overlay="{{false}}" position="bottom" close-on-slide-down="{{false}}"
+    custom-style="height: 0; min-height: 0; overflow: hidden; background: transparent; pointer-events: none;"
+    bind:beforeleave="onFollowUpBackClose" bind:afterleave="onFollowUpAfterLeave" />
 </view>
