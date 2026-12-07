@@ -3,7 +3,7 @@
 
   <view class="container">
     <!-- Tab 导航栏 -->
-    <view class="tab-header">
+    <view class="tab-header" :style="{ top: navTotalHeight + 'px' }">
       <view
         v-for="tab in tabs"
         :key="tab.key"
@@ -242,7 +242,10 @@
 import { ref } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import PageNavigation from '../../../../ui/PageNavigation.vue'
+import { useNavigationMetrics } from '../../../../composables/useNavigationMetrics.js'
 import { fetchTrajectoryDetail } from '../../api.js'
+
+const { totalHeight: navTotalHeight } = useNavigationMetrics()
 
 const tabs = [
   { key: 'overview', label: '行为总览' },

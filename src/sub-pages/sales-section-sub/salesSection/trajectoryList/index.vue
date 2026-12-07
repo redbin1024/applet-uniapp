@@ -3,7 +3,7 @@
 
   <view class="container">
     <!-- 搜索与筛选区 -->
-    <view class="search-filter-section">
+    <view class="search-filter-section" :style="{ top: navTotalHeight + 'px' }">
       <view class="search-bar">
         <view class="search-input-wrap">
           <view class="icon-svg icon-search"></view>
@@ -126,8 +126,11 @@
 import { ref } from 'vue'
 import { onLoad, onPullDownRefresh, onReachBottom } from '@dcloudio/uni-app'
 import PageNavigation from '../../../../ui/PageNavigation.vue'
+import { useNavigationMetrics } from '../../../../composables/useNavigationMetrics.js'
 import { fetchSalesOptions, fetchTrajectoryPage } from '../../api.js'
 import { useSessionStore } from '../../../../stores/session.js'
+
+const { totalHeight: navTotalHeight } = useNavigationMetrics()
 
 const MODULE_LABELS = {
   room: '月子套房',

@@ -121,12 +121,13 @@
 import { ref } from 'vue'
 import { onLoad, onShow, onUnload, onPageScroll, onReachBottom } from '@dcloudio/uni-app'
 import PageNavigation from '../../../../ui/PageNavigation.vue'
+import { useNavigationMetrics } from '../../../../composables/useNavigationMetrics.js'
 import SalesCustomerCardList from '../components/SalesCustomerCardList.vue'
 import { useSalesCustomerList } from '../useSalesCustomerList.js'
 
 const selectedMonth = ref('')
 const currentMonth = ref('')
-const navTotalHeight = ref(64)
+const { totalHeight: navTotalHeight } = useNavigationMetrics()
 
 const {
   isSalesRole,
@@ -218,12 +219,6 @@ function handleMonthChange(e) {
 }
 
 onLoad(() => {
-  try {
-    const info = uni.getWindowInfo ? uni.getWindowInfo() : uni.getSystemInfoSync()
-    navTotalHeight.value = (info.statusBarHeight || 0) + 44
-  } catch (e) {
-    navTotalHeight.value = 64
-  }
   const now = new Date()
   const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
   currentMonth.value = ym

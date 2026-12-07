@@ -69,7 +69,8 @@ const { run: onQuitTap } = useTask(async () => {
 </script>
 
 <template>
-  <view v-if="ready" class="header" :style="{ paddingTop: (statusBarHeight + 40) + 'px' }">
+  <view v-if="ready" class="fresh-root">
+  <view class="header" :style="{ paddingTop: (statusBarHeight + 40) + 'px' }">
     <view class="header-left">
       <view class="logo-wrapper">
         <image src="https://cdn.xiaodingdang1.com/2024/09/23/e1ad5bb682cd4b2bbfc9c9a6ddb6af3c.png" mode="aspectFill" class="logo-img" />
@@ -228,7 +229,7 @@ const { run: onQuitTap } = useTask(async () => {
 
   </view>
 
-  <view v-if="ready && session.role === 'CHEF'" class="chef-page">
+  <view v-if="session.role === 'CHEF'" class="chef-page">
 
     <view class="menu-section" style="margin-top: 20rpx;">
       <view class="menu-header">
@@ -237,6 +238,7 @@ const { run: onQuitTap } = useTask(async () => {
       <TenantMenu />
     </view>
 
+  </view>
   </view>
   <AiAssistant v-if="ready && aiAssistantEnabled" />
 </template>
