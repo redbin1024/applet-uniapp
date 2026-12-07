@@ -397,6 +397,8 @@ function handleItemClick(id) {
 
 .menu-item {
   position: absolute;
+  top: 0;
+  bottom: auto;
   left: 0;
   transform-origin: 50vw 176rpx;
   width: 120rpx;
