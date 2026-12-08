@@ -1,9 +1,21 @@
-import { nextTick, ref, shallowRef } from 'vue'
+import { ref, shallowRef } from 'vue'
 import { fetchCheckinStatus, fetchSuiteStatus } from '../../api.js'
-import { formatYearMonth, normalizeRoomCards, pad2, shiftMonth } from '../room-utils.js'
+import {
+  formatYearMonth,
+  getCircularDelta,
+  getCircularMonthSlots,
+  normalizeRoomCards,
+  pad2,
+  shiftMonth,
+  SWIPER_SLOT_COUNT,
+} from '../room-utils.js'
 
 /**
- * 管理“入住查询”Tab 的三屏月份滑块、房态卡片缓存与底部房型统计。
+ * 管理“入住查询”Tab 的循环三屏月份滑块、房态卡片缓存与底部房型统计。
+ *
+ * 采用 circular 三槽位循环映射（activeSlot=当月，+1=下月，+2=上月）：
+ * 滑动时由原生 swiper 自主维护 current，JS 仅更新单个离屏槽位，
+ * 彻底避免非循环复位造成的闪屏、边界卡死与快速连滑回弹。
  *
  * @param {import('vue').Ref<string>} suiteId 当前筛选房型 ID
  * @returns {Record<string, any>} 入住查询状态与交互方法
@@ -17,18 +29,14 @@ export function useCheckinQuery(suiteId) {
 
   const suiteStatusList = shallowRef([])
   const monthPanes = shallowRef([
-    { key: '', rooms: [], loading: true },
-    { key: '', rooms: [], loading: true },
-    { key: '', rooms: [], loading: true },
+    { key: '', rooms: [], loading: true, gen: 0 },
+    { key: '', rooms: [], loading: true, gen: 0 },
+    { key: '', rooms: [], loading: true, gen: 0 },
   ])
 
-  const swiperCurrent = ref(1)
-  const swiperDuration = ref(250)
-
-  let pendingSwipeDelta = 0
-  let isResettingSwiper = false
-  let resetTimer = null
-  let paneRequestSeq = 0
+  /** 与原生 circular swiper 当前停留的槽位保持一致（新挂载默认 0） */
+  let activeSlot = 0
+  let cacheGen = 0
   let suiteStatusSeq = 0
 
   /** 已规范化的单月房间卡片数据缓存，key 为 `${suiteId}|${year}|${month0}` */
@@ -59,13 +67,16 @@ export function useCheckinQuery(suiteId) {
       return monthPromiseCache.get(cacheKey)
     }
 
+    const requestGen = cacheGen
     const query = { year, month: pad2(month0) }
     if (sid) query.suitesId = sid
 
     const promise = fetchCheckinStatus(query)
       .then((data) => {
         const normalized = normalizeRoomCards(data)
-        monthDataCache.set(cacheKey, normalized)
+        if (requestGen === cacheGen) {
+          monthDataCache.set(cacheKey, normalized)
+        }
         return normalized
       })
       .catch((err) => {
@@ -81,60 +92,85 @@ export function useCheckinQuery(suiteId) {
   }
 
   /**
-   * 同步三屏月份数据：已缓存月份零延迟复用，仅拉取缺失月份并避免快速滑动竞态。
+   * 同步循环三屏月份数据：保持未变更槽位对象引用不变，仅更新变化的槽位，
+   * 并按单槽位独立回填异步结果，避免整屏闪烁与连滑丢数据。
    *
    * @param {boolean} [showLoading=false] 仅在当月未命中缓存时是否显示全局 loading
    * @returns {Promise<void>}
    */
   async function syncThreeMonthPanes(showLoading = false) {
-    const seq = ++paneRequestSeq
+    const gen = cacheGen
+    const slotSnapshot = activeSlot
     const sid = suiteId.value || ''
-    const targets = [
-      shiftMonth(currentYear.value, currentMonth.value, -1),
-      shiftMonth(currentYear.value, currentMonth.value, 0),
-      shiftMonth(currentYear.value, currentMonth.value, 1),
-    ]
-    const keys = targets.map((t) => buildCacheKey(sid, t.year, t.month0))
-    selectedYearMonth.value = targets[1].ym
+    const slotTargets = getCircularMonthSlots(slotSnapshot, currentYear.value, currentMonth.value)
+    const slotKeys = slotTargets.map((t) => buildCacheKey(sid, t.year, t.month0))
+    selectedYearMonth.value = slotTargets[slotSnapshot].ym
 
-    // 同步复用已缓存数据，避免滑屏切月时整屏闪烁为 loading
-    const initialPanes = targets.map((t, idx) => {
-      const k = keys[idx]
+    const prevPanes = monthPanes.value
+    let changed = false
+    const nextPanes = slotTargets.map((t, slotIdx) => {
+      const k = slotKeys[slotIdx]
+      const existing = prevPanes[slotIdx]
       if (monthDataCache.has(k)) {
-        return { key: k, rooms: monthDataCache.get(k), loading: false }
+        const cachedRooms = monthDataCache.get(k)
+        if (
+          existing &&
+          existing.key === k &&
+          existing.gen === gen &&
+          !existing.loading &&
+          existing.rooms === cachedRooms
+        ) {
+          return existing
+        }
+        changed = true
+        return { key: k, rooms: cachedRooms, loading: false, gen }
       }
-      return { key: k, rooms: [], loading: true }
+      if (existing && existing.key === k && existing.gen === gen && existing.loading) {
+        return existing
+      }
+      changed = true
+      return { key: k, rooms: [], loading: true, gen }
     })
-    monthPanes.value = initialPanes
 
-    const missingIndices = []
-    for (let i = 0; i < initialPanes.length; i += 1) {
-      if (initialPanes[i].loading) missingIndices.push(i)
+    if (changed) {
+      monthPanes.value = nextPanes
     }
-    if (!missingIndices.length) return
 
-    const needGlobalLoading = showLoading && initialPanes[1].loading
-    if (needGlobalLoading) {
+    const missingSlots = []
+    for (let slotIdx = 0; slotIdx < nextPanes.length; slotIdx += 1) {
+      if (nextPanes[slotIdx].loading) missingSlots.push(slotIdx)
+    }
+    if (!missingSlots.length) return
+
+    let loadingShown = Boolean(showLoading && nextPanes[slotSnapshot].loading)
+    if (loadingShown) {
       uni.showLoading({ title: '加载中' })
     }
 
     try {
-      const results = await Promise.all(
-        targets.map((t, idx) =>
-          initialPanes[idx].loading
-            ? fetchMonthRooms(sid, t.year, t.month0)
-            : Promise.resolve(initialPanes[idx].rooms),
-        ),
+      await Promise.all(
+        missingSlots.map(async (slotIdx) => {
+          const t = slotTargets[slotIdx]
+          const k = slotKeys[slotIdx]
+          const rooms = await fetchMonthRooms(sid, t.year, t.month0)
+          const currentPanes = monthPanes.value
+          if (
+            currentPanes[slotIdx]?.key === k &&
+            currentPanes[slotIdx]?.gen === gen &&
+            currentPanes[slotIdx]?.loading
+          ) {
+            const updated = currentPanes.slice()
+            updated[slotIdx] = { key: k, rooms, loading: false, gen }
+            monthPanes.value = updated
+          }
+          if (loadingShown && slotIdx === slotSnapshot) {
+            loadingShown = false
+            uni.hideLoading()
+          }
+        }),
       )
-      if (seq !== paneRequestSeq) return
-
-      monthPanes.value = targets.map((t, idx) => ({
-        key: keys[idx],
-        rooms: results[idx],
-        loading: false,
-      }))
     } finally {
-      if (needGlobalLoading) {
+      if (loadingShown) {
         uni.hideLoading()
       }
     }
@@ -181,9 +217,19 @@ export function useCheckinQuery(suiteId) {
    * @returns {void}
    */
   function invalidateCache() {
+    cacheGen += 1
     monthDataCache.clear()
     monthPromiseCache.clear()
     suiteStatusCache.clear()
+  }
+
+  /**
+   * 将槽位指针重置为 0（用于入住查询面板重新挂载、原生 swiper 回到初始槽位时）。
+   *
+   * @returns {void}
+   */
+  function resetSwiperSlot() {
+    activeSlot = 0
   }
 
   /**
@@ -221,70 +267,49 @@ export function useCheckinQuery(suiteId) {
   }
 
   /**
-   * 记录 swiper 滑动方向。
+   * 处理循环三屏 swiper 手势切换事件：按环形槽位差计算月份偏移，
+   * 仅更新新进入离屏位置的那个槽位，不回写 swiper current。
    *
-   * @param {number} target 目标索引
+   * @param {number | { current: number, source?: string }} payload 变更负载
    * @returns {void}
    */
-  function onSwiperChange(target) {
-    if (isResettingSwiper) return
-    pendingSwipeDelta = target === 0 ? -1 : target === 2 ? 1 : 0
-    swiperCurrent.value = target
-  }
+  function onSwiperChange(payload) {
+    const nextSlot = typeof payload === 'number' ? payload : payload?.current
+    const source = typeof payload === 'object' && payload !== null ? payload.source : 'touch'
+    if (source && source !== 'touch') return
+    if (!Number.isInteger(nextSlot) || nextSlot < 0 || nextSlot >= SWIPER_SLOT_COUNT) return
 
-  /**
-   * 滑屏动画结束后更新当前月份并无动画归位至中间屏。
-   *
-   * @returns {void}
-   */
-  function onSwiperFinish() {
-    if (isResettingSwiper || pendingSwipeDelta === 0) return
-    const delta = pendingSwipeDelta
-    pendingSwipeDelta = 0
-    isResettingSwiper = true
-    swiperDuration.value = 0
+    const delta = getCircularDelta(activeSlot, nextSlot)
+    if (delta === 0) return
 
+    activeSlot = nextSlot
     const target = shiftMonth(currentYear.value, currentMonth.value, delta)
     currentYear.value = target.year
     currentMonth.value = target.month0
     selectedYearMonth.value = target.ym
-
-    nextTick(() => {
-      swiperCurrent.value = 1
-      clearTimeout(resetTimer)
-      resetTimer = setTimeout(() => {
-        swiperDuration.value = 250
-        isResettingSwiper = false
-      }, 30)
-    })
 
     loadSuiteStatus()
     syncThreeMonthPanes(false)
   }
 
   /**
-   * 清理内部定时器。
+   * 清理内部状态（保留生命周期钩子接口）。
    *
    * @returns {void}
    */
-  function cleanup() {
-    clearTimeout(resetTimer)
-    resetTimer = null
-  }
+  function cleanup() {}
 
   return {
     selectedYearMonth,
     suiteStatusList,
     monthPanes,
-    swiperCurrent,
-    swiperDuration,
     syncThreeMonthPanes,
     loadSuiteStatus,
     invalidateCache,
+    resetSwiperSlot,
     stepMonth,
     selectYearMonth,
     onSwiperChange,
-    onSwiperFinish,
     cleanup,
   }
 }

@@ -1,4 +1,5 @@
 export const DAY_WIDTH = 13
+export const SWIPER_SLOT_COUNT = 3
 
 const MS_PER_DAY = 1000 * 60 * 60 * 24
 
@@ -47,6 +48,39 @@ export function shiftMonth(year, month0, delta) {
     month0: nm0,
     ym: `${ny}-${pad2(nm0 + 1)}`,
   }
+}
+
+/**
+ * 计算循环三屏 swiper 从 prevSlot 切到 nextSlot 对应的月份偏移（+1 下月、-1 上月、0 未变）。
+ *
+ * @param {number} prevSlot 切换前的槽位索引（0..2）
+ * @param {number} nextSlot 切换后的槽位索引（0..2）
+ * @returns {-1 | 0 | 1} 月份偏移量
+ */
+export function getCircularDelta(prevSlot, nextSlot) {
+  const diff = (((nextSlot - prevSlot) % SWIPER_SLOT_COUNT) + SWIPER_SLOT_COUNT) % SWIPER_SLOT_COUNT
+  if (diff === 1) return 1
+  if (diff === 2) return -1
+  return 0
+}
+
+/**
+ * 按当前激活槽位生成循环三屏对应的月份配置：
+ * activeSlot 为当月，(activeSlot + 1) % 3 为下月，(activeSlot + 2) % 3 为上月。
+ *
+ * @param {number} activeSlot 当前激活槽位（0..2）
+ * @param {number} year 当前年份
+ * @param {number} month0 当前月份（0-11）
+ * @returns {Array<{ year: number, month0: number, ym: string }>} 按槽位索引排列的三月信息
+ */
+export function getCircularMonthSlots(activeSlot, year, month0) {
+  const normalizedSlot =
+    ((activeSlot % SWIPER_SLOT_COUNT) + SWIPER_SLOT_COUNT) % SWIPER_SLOT_COUNT
+  const slots = new Array(SWIPER_SLOT_COUNT)
+  slots[normalizedSlot] = shiftMonth(year, month0, 0)
+  slots[(normalizedSlot + 1) % SWIPER_SLOT_COUNT] = shiftMonth(year, month0, 1)
+  slots[(normalizedSlot + 2) % SWIPER_SLOT_COUNT] = shiftMonth(year, month0, -1)
+  return slots
 }
 
 /**

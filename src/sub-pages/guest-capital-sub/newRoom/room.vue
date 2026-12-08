@@ -22,14 +22,11 @@
       :type-name="typeName"
       :month-panes="checkin.monthPanes.value"
       :suite-status-list="checkin.suiteStatusList.value"
-      :swiper-current="checkin.swiperCurrent.value"
-      :swiper-duration="checkin.swiperDuration.value"
       @date-change="checkin.selectYearMonth"
       @open-room-type="openRoomTypePopup('1')"
       @prev-month="checkin.stepMonth(-1)"
       @next-month="checkin.stepMonth(1)"
       @swiper-change="checkin.onSwiperChange"
-      @swiper-finish="checkin.onSwiperFinish"
       @select-room="openOrderDetail"
     />
 
@@ -115,6 +112,7 @@ function handleSwitchTab(index) {
   choiceIndex.value = -1
   typeName.value = '选择房型'
   if (index === 0) {
+    checkin.resetSwiperSlot()
     checkin.loadSuiteStatus()
     checkin.syncThreeMonthPanes(false)
   } else {

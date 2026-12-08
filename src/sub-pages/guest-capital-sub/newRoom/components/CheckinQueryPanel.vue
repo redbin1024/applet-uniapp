@@ -73,14 +73,13 @@
       </view>
     </view>
 
-    <!-- 三屏滑动房间列表 -->
+    <!-- 循环三屏滑动房间列表 -->
     <view class="room-list-scroll">
       <swiper
         class="month-swiper"
-        :current="swiperCurrent"
-        :duration="swiperDuration"
+        circular
+        :duration="250"
         @change="onSwiperChange"
-        @animationfinish="$emit('swiper-finish')"
       >
         <swiper-item v-for="(pane, paneIdx) in monthPanes" :key="paneIdx">
           <scroll-view class="day-box" scroll-y>
@@ -143,8 +142,6 @@ const props = defineProps({
   typeName: { type: String, default: '选择房型' },
   monthPanes: { type: Array, default: () => [] },
   suiteStatusList: { type: Array, default: () => [] },
-  swiperCurrent: { type: Number, default: 1 },
-  swiperDuration: { type: Number, default: 250 },
 })
 
 const emit = defineEmits([
@@ -153,7 +150,6 @@ const emit = defineEmits([
   'prev-month',
   'next-month',
   'swiper-change',
-  'swiper-finish',
   'select-room',
 ])
 
@@ -166,7 +162,12 @@ function onDateChange(e) {
 }
 
 function onSwiperChange(e) {
-  emit('swiper-change', e?.detail?.current ?? 1)
+  const current = e?.detail?.current
+  if (typeof current !== 'number') return
+  emit('swiper-change', {
+    current,
+    source: e?.detail?.source || '',
+  })
 }
 
 function onRoomTap(room) {

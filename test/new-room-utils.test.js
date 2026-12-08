@@ -4,6 +4,8 @@ import {
   buildTimelineHeaders,
   buildTimelineRows,
   DAY_WIDTH,
+  getCircularDelta,
+  getCircularMonthSlots,
   normalizeRoomCards,
   shiftMonth,
 } from '../src/sub-pages/guest-capital-sub/newRoom/room-utils.js'
@@ -12,6 +14,40 @@ test('shiftMonth 正确处理跨年增减月份与补零格式', () => {
   assert.deepEqual(shiftMonth(2026, 0, -1), { year: 2025, month0: 11, ym: '2025-12' })
   assert.deepEqual(shiftMonth(2026, 11, 1), { year: 2027, month0: 0, ym: '2027-01' })
   assert.deepEqual(shiftMonth(2026, 5, 0), { year: 2026, month0: 5, ym: '2026-06' })
+})
+
+test('getCircularDelta 正确计算三槽位循环滑块方向与跨边界偏移', () => {
+  assert.equal(getCircularDelta(0, 1), 1)
+  assert.equal(getCircularDelta(1, 2), 1)
+  assert.equal(getCircularDelta(2, 0), 1)
+
+  assert.equal(getCircularDelta(0, 2), -1)
+  assert.equal(getCircularDelta(2, 1), -1)
+  assert.equal(getCircularDelta(1, 0), -1)
+
+  assert.equal(getCircularDelta(0, 0), 0)
+  assert.equal(getCircularDelta(1, 1), 0)
+  assert.equal(getCircularDelta(2, 2), 0)
+})
+
+test('getCircularMonthSlots 按当前激活槽位正确排布上月/当月/下月', () => {
+  const fromSlot0 = getCircularMonthSlots(0, 2026, 11)
+  assert.deepEqual(
+    fromSlot0.map((item) => item.ym),
+    ['2026-12', '2027-01', '2026-11'],
+  )
+
+  const fromSlot1 = getCircularMonthSlots(1, 2027, 0)
+  assert.deepEqual(
+    fromSlot1.map((item) => item.ym),
+    ['2026-12', '2027-01', '2027-02'],
+  )
+
+  const fromSlot2 = getCircularMonthSlots(2, 2027, 1)
+  assert.deepEqual(
+    fromSlot2.map((item) => item.ym),
+    ['2027-03', '2027-01', '2027-02'],
+  )
 })
 
 test('normalizeRoomCards 统一预处理各房态主题、文本与点击能力', () => {
