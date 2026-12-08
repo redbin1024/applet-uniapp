@@ -1,18 +1,19 @@
 <template>
   <page-meta :page-style="visibility ? 'overflow: hidden;' : 'overflow: auto;'" />
   <view class="min-h-screen bg-gradient-wrapper">
-    <!-- Tabs -->
+    <!-- 顶部吸顶状态 Tab -->
     <view class="tabs-container">
       <view class="tabs-inner">
         <view class="tab-list">
           <view
-            v-for="(label, index) in ['全部', '已交定金', '已交合同金']"
-            :key="index"
+            v-for="(tab, index) in TAB_OPTIONS"
+            :key="tab.key"
             class="tab-item"
-            :class="activeTab === index ? 'tab-active' : 'tab-inactive'"
+            :class="activeTab === index ? ['tab-active', tab.activeClass] : 'tab-inactive'"
             @tap="handleTabChange(index)"
           >
-            <text>{{ label }}</text>
+            <view class="tab-dot" :class="activeTab === index ? 'tab-dot-active' : tab.dotClass"></view>
+            <text class="tab-label">{{ tab.label }}</text>
           </view>
         </view>
       </view>
@@ -254,6 +255,12 @@ import {
   confirmArrivedAtStore,
   collectContractPayment,
 } from '../../api.js'
+
+const TAB_OPTIONS = [
+  { key: 'all', label: '全部', activeClass: 'tab-active-all', dotClass: 'tab-dot-all' },
+  { key: 'deposit', label: '已交定金', activeClass: 'tab-active-deposit', dotClass: 'tab-dot-deposit' },
+  { key: 'contract', label: '已交合同金', activeClass: 'tab-active-contract', dotClass: 'tab-dot-contract' },
+]
 
 const activeTab = ref(0)
 const keyword = ref('')
@@ -558,47 +565,116 @@ onReachBottom(() => {
 }
 
 .tabs-container {
-  padding: 24rpx 32rpx 0;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding: 16rpx 28rpx 20rpx;
+  background: #ffffff;
+  border-bottom: 2rpx solid #e2e8f0;
+  box-shadow: 0 8rpx 24rpx rgba(15, 23, 42, 0.07);
 }
 
 .tabs-inner {
-  background: #eaf2ff;
-  border: 2rpx solid #cbdfff;
-  border-radius: 28rpx;
-  padding: 10rpx;
+  background: #e8f0fe;
+  border: 2rpx solid #bfd8ff;
+  border-radius: 26rpx;
+  padding: 8rpx;
 }
 
 .tab-list {
   display: flex;
-  gap: 10rpx;
+  gap: 8rpx;
 }
 
 .tab-item {
+  position: relative;
   flex: 1 1 0;
   min-width: 0;
-  min-height: 88rpx;
+  height: 92rpx;
   box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 8rpx;
-  border: 2rpx solid transparent;
-  border-radius: 18rpx;
-  font-size: 28rpx;
+  gap: 10rpx;
+  padding: 0 10rpx;
+  border-radius: 20rpx;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.tab-item:active {
+  opacity: 0.85;
+}
+
+.tab-label {
+  font-size: 30rpx;
   font-weight: 600;
+  line-height: 1;
+}
+
+.tab-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.tab-dot-all {
+  background: #2563eb;
+}
+
+.tab-dot-deposit {
+  background: #10b981;
+}
+
+.tab-dot-contract {
+  background: #4f46e5;
+}
+
+.tab-dot-active {
+  background: #ffffff;
+  box-shadow: 0 0 0 4rpx rgba(255, 255, 255, 0.28);
 }
 
 .tab-active {
-  background: linear-gradient(135deg, #2563eb, #1d4ed8);
   color: #ffffff;
+}
+
+.tab-active .tab-label {
+  font-size: 31rpx;
   font-weight: 700;
-  box-shadow: 0 4rpx 12rpx rgba(37, 99, 235, 0.28);
+}
+
+.tab-active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 8rpx;
+  transform: translateX(-50%);
+  width: 44rpx;
+  height: 6rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.tab-active-all {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  box-shadow: 0 8rpx 20rpx rgba(37, 99, 235, 0.36);
+}
+
+.tab-active-deposit {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  box-shadow: 0 8rpx 20rpx rgba(5, 150, 105, 0.34);
+}
+
+.tab-active-contract {
+  background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
+  box-shadow: 0 8rpx 20rpx rgba(79, 70, 229, 0.34);
 }
 
 .tab-inactive {
-  color: #334155;
-  background: #ffffff;
-  border-color: #dbe7f7;
+  color: #1e293b;
+  background: transparent;
 }
 
 .search-bar-container {
