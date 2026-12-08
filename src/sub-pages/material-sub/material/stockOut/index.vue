@@ -1,7 +1,12 @@
 <script setup>
 import { computed, ref, shallowRef } from 'vue'
-import { onLoad } from '@dcloudio/uni-app'
+import { onShow } from '@dcloudio/uni-app'
 import { getMaterialPage, getMaterialRooms, submitMaterialStockOut } from '../../../../api/material.js'
+import {
+  DEFAULT_MATERIAL_FORBIDDEN_MSG,
+  resolveMaterialPermissionError,
+  useMaterialPermission,
+} from '../../../../composables/useMaterialPermission.js'
 import { useShare } from '../../../../composables/useShare.js'
 import { showFeedback, useTask } from '../../../../composables/useTask.js'
 import { useSessionStore } from '../../../../stores/session.js'
@@ -21,6 +26,16 @@ const globalRemark = ref('')
 const showMaterialPicker = ref(false)
 const pickerSearchKeyword = ref('')
 const allMaterials = ref([])
+const dataLoaded = ref(false)
+
+const {
+  canOperateMaterial,
+  permissionChecked,
+  permissionLoading,
+  permissionError,
+  checkPermission,
+  markForbidden,
+} = useMaterialPermission()
 
 const pickerMaterials = computed(() => {
   const keyword = pickerSearchKeyword.value.trim()
@@ -54,12 +69,31 @@ async function loadInitialData() {
       quantity: item.quantity || 0,
       checked: false,
     }))
+    dataLoaded.value = true
   } catch (err) {
     console.error('[MaterialStockOut] 初始化数据失败:', err)
   }
 }
 
-onLoad(loadInitialData)
+/** 进入页面先预检物料操作权限，通过后再初始化可选数据 */
+async function verifyPermissionAndInit() {
+  const res = await checkPermission()
+  if (res.allowed && !dataLoaded.value) {
+    await loadInitialData()
+  }
+}
+
+/** 返回上一页（无上一页时兜底回退到物料首页） */
+function goBack() {
+  uni.navigateBack({
+    delta: 1,
+    fail() {
+      uni.redirectTo({ url: '../index/index' })
+    },
+  })
+}
+
+onShow(verifyPermissionAndInit)
 
 /** 打开目标房间选择抽屉并同步当前选中项 */
 function openRoomPicker() {
@@ -147,21 +181,33 @@ function onQtyBlur(index, event) {
 
 /** 校验表单并提交本次物料出库登记 */
 const { pending: submitLoading, run: onSubmit } = useTask(async () => {
+  if (!canOperateMaterial.value) {
+    showFeedback(null, permissionError.value || DEFAULT_MATERIAL_FORBIDDEN_MSG)
+    return
+  }
   if (!canSubmit.value) return
   if (consumeType.value === 1 && !selectedRoom.value) {
     showFeedback(null, '房间消耗必须指定目标房间')
     return
   }
-  await submitMaterialStockOut({
-    consumeType: consumeType.value,
-    roomId: consumeType.value === 1 ? selectedRoom.value.roomId : null,
-    remark: globalRemark.value,
-    items: selectedItems.value.map(item => ({
-      materialId: item.materialId,
-      quantity: item.outQty,
-      remark: item.remark || '',
-    })),
-  })
+  try {
+    await submitMaterialStockOut({
+      consumeType: consumeType.value,
+      roomId: consumeType.value === 1 ? selectedRoom.value.roomId : null,
+      remark: globalRemark.value,
+      items: selectedItems.value.map(item => ({
+        materialId: item.materialId,
+        quantity: item.outQty,
+        remark: item.remark || '',
+      })),
+    })
+  } catch (err) {
+    const parsed = resolveMaterialPermissionError(err)
+    if (parsed.isForbidden) {
+      markForbidden(parsed.message)
+    }
+    throw err
+  }
   uni.showToast({ title: '物料出库提交成功', icon: 'success', duration: 1500 })
   setTimeout(() => uni.navigateBack({ delta: 1 }), 1500)
 })
@@ -171,7 +217,20 @@ const { pending: submitLoading, run: onSubmit } = useTask(async () => {
   <view class="stock-out-page">
     <PageNavigation title="物料出库" back />
 
-    <view class="container">
+    <view v-if="!permissionChecked" class="permission-state">
+      <text class="permission-loading-text">正在校验物料操作权限...</text>
+    </view>
+
+    <view v-else-if="!canOperateMaterial" class="permission-state">
+      <view class="permission-card">
+        <view class="permission-icon">🔒</view>
+        <view class="permission-title">暂无物料操作权限</view>
+        <view class="permission-desc">{{ permissionError || DEFAULT_MATERIAL_FORBIDDEN_MSG }}</view>
+        <button class="permission-back-btn" @tap="goBack">返回上一页</button>
+      </view>
+    </view>
+
+    <view v-else class="container">
       <!-- 消耗类型切换 -->
       <view class="type-segment-wrapper">
         <view class="type-segment">
@@ -923,5 +982,66 @@ const { pending: submitLoading, run: onSubmit } = useTask(async () => {
   align-items: center;
   justify-content: center;
   box-shadow: 0 8rpx 20rpx rgba(16, 185, 129, 0.3);
+}
+
+.permission-state {
+  padding: 120rpx 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.permission-loading-text {
+  font-size: 28rpx;
+  color: #64748b;
+}
+
+.permission-card {
+  width: 100%;
+  background-color: #ffffff;
+  border-radius: 28rpx;
+  padding: 64rpx 40rpx;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 8rpx 24rpx rgba(15, 23, 42, 0.05);
+}
+
+.permission-icon {
+  font-size: 72rpx;
+  margin-bottom: 24rpx;
+}
+
+.permission-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 16rpx;
+}
+
+.permission-desc {
+  font-size: 26rpx;
+  color: #64748b;
+  line-height: 1.6;
+  margin-bottom: 40rpx;
+}
+
+.permission-back-btn {
+  width: 320rpx;
+  height: 84rpx;
+  line-height: 84rpx;
+  border-radius: 42rpx;
+  background-color: #f1f5f9;
+  color: #334155;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.permission-back-btn::after {
+  border: none;
 }
 </style>

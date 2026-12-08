@@ -2,6 +2,7 @@
 import { shallowRef } from 'vue'
 import { onShow } from '@dcloudio/uni-app'
 import { getLowStockMaterials } from '../../../../api/material.js'
+import { DEFAULT_MATERIAL_FORBIDDEN_MSG, useMaterialPermission } from '../../../../composables/useMaterialPermission.js'
 import { useShare } from '../../../../composables/useShare.js'
 import { useTask } from '../../../../composables/useTask.js'
 import { useSessionStore } from '../../../../stores/session.js'
@@ -10,13 +11,17 @@ import PageNavigation from '../../../../ui/PageNavigation.vue'
 useShare(useSessionStore())
 
 const warnList = shallowRef([])
+const { canOperateMaterial, permissionError, checkPermission } = useMaterialPermission()
 
 /** 拉取低库存预警物料列表 */
 const { pending: loading, run: fetchLowStockList } = useTask(async () => {
   warnList.value = await getLowStockMaterials()
 })
 
-onShow(fetchLowStockList)
+onShow(() => {
+  checkPermission({ notifyOnConfigError: true })
+  fetchLowStockList()
+})
 
 /** 弹窗展示指定低库存物料的缺料备货建议 */
 function showSuggest(item) {
@@ -31,6 +36,10 @@ function showSuggest(item) {
 
 /** 跳转到出库登记页面 */
 function goStockOut() {
+  if (!canOperateMaterial.value) {
+    uni.showToast({ title: permissionError.value || DEFAULT_MATERIAL_FORBIDDEN_MSG, icon: 'none' })
+    return
+  }
   uni.navigateTo({ url: '../stockOut/index' })
 }
 </script>
@@ -100,8 +109,8 @@ function goStockOut() {
       </view>
     </scroll-view>
 
-    <view class="footer-btn-holder" />
-    <view class="footer-action-wrapper">
+    <view v-if="canOperateMaterial" class="footer-btn-holder" />
+    <view v-if="canOperateMaterial" class="footer-action-wrapper">
       <button class="action-btn" @tap="goStockOut">前往出库登记页</button>
     </view>
   </view>

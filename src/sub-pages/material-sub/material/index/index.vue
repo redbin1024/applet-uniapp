@@ -2,6 +2,7 @@
 import { computed, reactive, ref } from 'vue'
 import { onShow } from '@dcloudio/uni-app'
 import { getMaterialOverview, getMaterialPage } from '../../../../api/material.js'
+import { DEFAULT_MATERIAL_FORBIDDEN_MSG, useMaterialPermission } from '../../../../composables/useMaterialPermission.js'
 import { usePagination } from '../../../../composables/usePagination.js'
 import { useShare } from '../../../../composables/useShare.js'
 import { useSessionStore } from '../../../../stores/session.js'
@@ -20,6 +21,7 @@ const categories = ref([])
 const selectedCategory = ref('')
 const searchKeyword = ref('')
 const refreshing = ref(false)
+const { canOperateMaterial, permissionError, checkPermission } = useMaterialPermission()
 
 /** 将金额统一格式化为两位小数 */
 function formatMoney(value) {
@@ -77,6 +79,7 @@ async function loadCategoriesOnce() {
 }
 
 onShow(() => {
+  checkPermission({ notifyOnConfigError: true })
   fetchOverview()
   refresh().then(loadCategoriesOnce)
 })
@@ -103,7 +106,7 @@ function onTabChange(category) {
 async function onPullRefresh() {
   refreshing.value = true
   try {
-    await Promise.all([fetchOverview(), refresh()])
+    await Promise.all([checkPermission({ notifyOnConfigError: true }), fetchOverview(), refresh()])
   } finally {
     refreshing.value = false
   }
@@ -121,6 +124,10 @@ function goRecordList() {
 
 /** 跳转到现场出库登记页面 */
 function goStockOut() {
+  if (!canOperateMaterial.value) {
+    uni.showToast({ title: permissionError.value || DEFAULT_MATERIAL_FORBIDDEN_MSG, icon: 'none' })
+    return
+  }
   uni.navigateTo({ url: '../stockOut/index' })
 }
 
@@ -281,7 +288,11 @@ function showMaterialDetail(material) {
     <!-- 底部浮动操作按钮 -->
     <view class="action-bar-holder" />
     <view class="action-bar-wrapper">
-      <view class="action-btn secondary-btn" @tap="goRecordList">
+      <view
+        class="action-btn secondary-btn"
+        :class="{ 'full-width-btn': !canOperateMaterial }"
+        @tap="goRecordList"
+      >
         <image
           class="btn-icon"
           src="http://cdn.xiaodingdang1.com/2025/06/23/ceaa09c459884bc6871319d99e21cafd.png"
@@ -289,7 +300,7 @@ function showMaterialDetail(material) {
         />
         <text>出入库流水</text>
       </view>
-      <view class="action-btn primary-btn" @tap="goStockOut">
+      <view v-if="canOperateMaterial" class="action-btn primary-btn" @tap="goStockOut">
         <text class="plus-symbol">＋</text>
         <text>现场出库登记</text>
       </view>
@@ -700,6 +711,10 @@ function showMaterialDetail(material) {
   background-color: #f1f5f9;
   color: #475569;
   gap: 10rpx;
+}
+
+.secondary-btn.full-width-btn {
+  flex: 1;
 }
 
 .btn-icon {

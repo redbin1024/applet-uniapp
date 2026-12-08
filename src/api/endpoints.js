@@ -444,6 +444,7 @@ export function createEndpoints(baseUrl) {
     CKsignpackageProjects: baseUrl + "mp/postpartum-appointment/sign_package_projects", //套餐内可预约项目列表
 
     // 物料库存
+    materialPermission: baseUrl + "mp/material/permission", // 物料操作权限预检
     materialList: baseUrl + "mp/material/list", // 物料分页（带库存）
     materialDetail: baseUrl + "mp/material/detail", // 物料详情, 拼接 /{id}
     materialLowStock: baseUrl + "mp/material/lowStock", // 低库存列表

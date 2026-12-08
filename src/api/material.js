@@ -1,5 +1,10 @@
 import { apiRequest, endpoints } from './client.js'
 
+/** 预检当前登录用户是否具备物料操作权限（如出库登记） */
+export function getMaterialOperationPermission() {
+  return apiRequest(endpoints.materialPermission)
+}
+
 /** 获取物料库存总览看板统计数据 */
 export async function getMaterialOverview() {
   return (await apiRequest(endpoints.materialStatsOverview)).data || {}
