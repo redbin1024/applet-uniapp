@@ -2,7 +2,7 @@
   <view class="knowledge-page">
     <view class="knowledge-hero">
       <view class="hero-top">
-        <view class="hero-title">专家知识库</view>
+        <view class="hero-title">专属私有模型训练</view>
         <view class="hero-role-badge" :class="{ 'is-manage': canManage }">
           {{ canManage ? '可编辑管理' : '只读查看' }}
         </view>
@@ -53,6 +53,7 @@
         }}
       </text>
       <button v-if="activeKeyword" class="state-btn" @tap="onClearSearch">查看全部知识</button>
+      <button v-else class="state-btn" @tap="openAdd">+ 新增专属知识训练</button>
     </view>
 
     <!-- 列表 -->
@@ -85,6 +86,17 @@
         <text v-else>已展示全部 {{ total }} 条知识</text>
       </view>
     </view>
+
+    <!-- 悬浮新增按钮（立体球体） -->
+    <view
+      v-if="errorKind !== 'forbidden'"
+      class="fab-add-orb"
+      hover-class="fab-add-orb-pressed"
+      @tap="openAdd"
+    >
+      <text class="fab-add-plus">+</text>
+      <text class="fab-add-label">新增</text>
+    </view>
   </view>
 </template>
 
@@ -100,6 +112,7 @@ import {
 import { useSessionStore } from '../../../../stores/session.js'
 
 const DETAIL_PATH = '/sub-pages/sales-section-sub/salesKnowledge/detail/index'
+const ADD_PATH = '/sub-pages/sales-section-sub/salesKnowledge/add/index'
 const PAGE_SIZE = KNOWLEDGE_LIMITS.pageSizeDefault
 
 const session = useSessionStore()
@@ -190,7 +203,7 @@ async function loadList(reset = true) {
   } catch (err) {
     if (seq !== requestSeq) return
     if (err?.kind === KNOWLEDGE_ERROR_KIND.AUTH) return
-    const msg = err?.message || '加载专家知识库失败，请稍后重试'
+    const msg = err?.message || '加载专属私有模型训练失败，请稍后重试'
     errorKind.value = err?.kind || ''
     if (reset) {
       rows.value = []
@@ -258,6 +271,22 @@ function loadMore() {
 }
 
 /**
+ * 跳转到专属模型补充训练新增页，新增收录成功后自动刷新列表。
+ *
+ * @returns {void}
+ */
+function openAdd() {
+  uni.navigateTo({
+    url: ADD_PATH,
+    events: {
+      refresh: () => {
+        loadList(true)
+      },
+    },
+  })
+}
+
+/**
  * 跳转到知识条目详情页，并监听编辑或删除事件以刷新列表。
  *
  * @param {string} knowledgeId 知识条目 ID
@@ -316,7 +345,7 @@ onUnload(() => {
 .knowledge-page {
   min-height: 100vh;
   box-sizing: border-box;
-  padding: 24rpx 28rpx calc(48rpx + env(safe-area-inset-bottom));
+  padding: 24rpx 28rpx calc(170rpx + env(safe-area-inset-bottom));
   background: linear-gradient(180deg, #f0f6ff 0%, #f8fafc 45%, #f1f5f9 100%);
   color: #1e293b;
 }
@@ -574,5 +603,46 @@ onUnload(() => {
 
 .load-more-link {
   color: #2563eb;
+}
+
+.fab-add-orb {
+  position: fixed;
+  right: 34rpx;
+  bottom: calc(48rpx + env(safe-area-inset-bottom));
+  z-index: 60;
+  width: 118rpx;
+  height: 118rpx;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rpx;
+  background: radial-gradient(circle at 32% 28%, #60a5fa 0%, #2563eb 56%, #1d4ed8 100%);
+  border: 2rpx solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 16rpx 32rpx rgba(37, 99, 235, 0.36),
+    inset 0 4rpx 8rpx rgba(255, 255, 255, 0.38);
+  color: #ffffff;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.fab-add-orb-pressed {
+  transform: scale(0.93);
+  box-shadow:
+    0 8rpx 18rpx rgba(37, 99, 235, 0.28),
+    inset 0 2rpx 6rpx rgba(255, 255, 255, 0.3);
+}
+
+.fab-add-plus {
+  font-size: 40rpx;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.fab-add-label {
+  font-size: 21rpx;
+  font-weight: 600;
+  line-height: 1.2;
 }
 </style>

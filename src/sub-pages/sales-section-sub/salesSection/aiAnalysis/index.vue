@@ -3,11 +3,15 @@
   <view class="page-container">
     <PageNavigation :background="bgColor" :color="wzColor" title="AI 客资分析" :back="true" />
 
-    <!-- 吸顶头部：专家知识库 + 月份 + 意向 Tab + 搜索筛选 -->
+    <!-- 吸顶头部：专属私有模型训练 + 月份 + 意向 Tab + 搜索筛选 -->
     <view class="ai-header" :style="{ top: navTotalHeight + 'px' }">
-      <view class="ai-month-row">
-        <view class="ai-knowledge-entry" @tap="handleOpenKnowledgeBase">
-          <text>专家知识库</text>
+      <view class="ai-month-row" :class="{ 'is-month-only': !canAccessSalesKnowledge }">
+        <view
+          v-if="canAccessSalesKnowledge"
+          class="ai-knowledge-entry"
+          @tap="handleOpenKnowledgeBase"
+        >
+          <text>专属私有模型训练</text>
           <text class="ai-knowledge-arrow">›</text>
         </view>
         <picker
@@ -158,17 +162,21 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { onLoad, onShow, onUnload, onPageScroll, onReachBottom } from '@dcloudio/uni-app'
 import PageNavigation from '../../../../ui/PageNavigation.vue'
 import AiAdvicePanel from '../../../../ui/AiAdvicePanel.vue'
 import { useNavigationMetrics } from '../../../../composables/useNavigationMetrics.js'
 import { useFollowUpAiAdvice } from '../../../../composables/useFollowUpAiAdvice.js'
+import { useSessionStore } from '../../../../stores/session.js'
 import AiCustomerCardList from './components/AiCustomerCardList.vue'
 import { useSalesCustomerList } from '../useSalesCustomerList.js'
 import { fetchFollowedLogs } from '../../api.js'
 
 const LOG_PAGE_SIZE = 10
+
+const session = useSessionStore()
+const canAccessSalesKnowledge = computed(() => session.canAccessSalesKnowledge)
 
 const selectedMonth = ref('')
 const currentMonth = ref('')
@@ -504,11 +512,15 @@ function getIntentCount(index) {
 }
 
 /**
- * 跳转租户专家知识库列表页。
+ * 跳转租户专属私有模型训练列表页。
  *
  * @returns {void}
  */
 function handleOpenKnowledgeBase() {
+  if (!canAccessSalesKnowledge.value) {
+    uni.showToast({ title: '暂无权限', icon: 'none' })
+    return
+  }
   uni.navigateTo({ url: '/sub-pages/sales-section-sub/salesKnowledge/list/index' })
 }
 
@@ -559,6 +571,7 @@ onLoad(() => {
 })
 
 onShow(() => {
+  session.restore()
   updateFollowUpAiPermission()
   loadMyStats()
   if (needRefreshOnShow) {
@@ -608,6 +621,10 @@ onReachBottom(() => {
   align-items: center;
   justify-content: space-between;
   padding: 14rpx 24rpx 10rpx;
+}
+
+.ai-month-row.is-month-only {
+  justify-content: flex-end;
 }
 
 .ai-knowledge-entry {

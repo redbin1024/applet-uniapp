@@ -10,6 +10,7 @@ export const useAppFlowStore = defineStore('appFlow', {
     customerOperateDraft: null,
     activeEventId: '',
     signatureImage: '',
+    knowledgeTrainDraft: null,
   }),
   actions: {
     /**
@@ -92,6 +93,27 @@ export const useAppFlowStore = defineStore('appFlow', {
     },
 
     /**
+     * 暂存跳转到专属模型补充训练页时的初始草稿与 AI 分析素材。
+     *
+     * @param {Record<string, any> | null} draft 训练页初始化草稿
+     * @returns {void}
+     */
+    setKnowledgeTrainDraft(draft) {
+      this.knowledgeTrainDraft = draft && typeof draft === 'object' ? { ...draft } : null
+    },
+
+    /**
+     * 读取并消费专属模型补充训练页初始化草稿。
+     *
+     * @returns {Record<string, any> | null} 初始化草稿
+     */
+    consumeKnowledgeTrainDraft() {
+      const draft = this.knowledgeTrainDraft
+      this.knowledgeTrainDraft = null
+      return draft
+    },
+
+    /**
      * 重置全部跨页面临时流转状态（用于切换账号或登出）。
      *
      * @returns {void}
@@ -101,6 +123,7 @@ export const useAppFlowStore = defineStore('appFlow', {
       this.customerOperateDraft = null
       this.activeEventId = ''
       this.signatureImage = ''
+      this.knowledgeTrainDraft = null
     },
   },
 })

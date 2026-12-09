@@ -104,7 +104,7 @@ export const useSessionStore = defineStore('session', {
       return Boolean(this.token) && aiFollowUpRoles.has(this.role)
     },
     canAccessSalesKnowledge() {
-      return Boolean(this.token) && aiFollowUpRoles.has(this.role)
+      return Boolean(this.token) && salesKnowledgeManageRoles.has(this.role)
     },
     canManageSalesKnowledge() {
       if (!this.token) return false

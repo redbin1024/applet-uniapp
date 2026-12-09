@@ -85,7 +85,7 @@
         <view class="icon-svg icon-sparkles"></view>
         <text class="ai-badge">AI</text>
       </view>
-      <view class="card-title">专家知识库</view>
+      <view class="card-title card-title-compact">专属私有模型训练</view>
       <view class="card-desc">本门店经验与话术沉淀</view>
     </view>
   </view>
@@ -159,7 +159,7 @@
         <view class="icon-svg icon-sparkles"></view>
         <text class="ai-badge">AI</text>
       </view>
-      <view class="card-title">专家知识库</view>
+      <view class="card-title card-title-compact">专属私有模型训练</view>
       <view class="card-desc">本门店经验与话术沉淀</view>
     </view>
     <view class="tenant-card" @tap="onMenuClick('other')">
@@ -239,7 +239,7 @@
         <view class="icon-svg icon-sparkles"></view>
         <text class="ai-badge">AI</text>
       </view>
-      <view class="card-title">专家知识库</view>
+      <view class="card-title card-title-compact">专属私有模型训练</view>
       <view class="card-desc">本门店经验与话术沉淀</view>
     </view>
   </view>
@@ -310,6 +310,11 @@ function onMenuClick(id) {
   const currentIsRoom = isRoomSystem.value
 
   if (id === 'analytics' && !REPORT_ROLES.includes(currentRole)) {
+    uni.showToast({ title: '暂无权限', icon: 'none' })
+    return
+  }
+
+  if (id === 'sales_knowledge' && !canAccessSalesKnowledge.value) {
     uni.showToast({ title: '暂无权限', icon: 'none' })
     return
   }
@@ -603,6 +608,11 @@ onShow(() => {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.card-title-compact {
+  font-size: 22rpx;
+  line-height: 40rpx;
 }
 
 .tenant-card.is-disabled .card-title {

@@ -20,7 +20,7 @@ import {
 import { getSessionStore, SALES_KNOWLEDGE_MANAGE_PERMISSION } from '../src/stores/session.js'
 import { clearMemoryStorageFallback } from '../src/stores/storage.js'
 
-test('专家知识库端点路径严格拼接 /mp/ai/customer-sales-knowledge 前缀', () => {
+test('专属私有模型训练端点路径严格拼接 /mp/ai/customer-sales-knowledge 前缀', () => {
   const eps = createEndpoints('https://api.example.com/')
   assert.equal(
     eps.salesKnowledgeSupplements,
@@ -32,13 +32,13 @@ test('专家知识库端点路径严格拼接 /mp/ai/customer-sales-knowledge �
   )
 })
 
-test('session Store 按角色及 ai:customer-sales-knowledge:manage 权限区分只读与管理能力', () => {
+test('session Store 仅对管理员与销售主管开放专属私有模型训练菜单权限，并按权限区分管理能力', () => {
   clearMemoryStorageFallback()
   const session = getSessionStore()
   session.setToken('tok-1')
 
   session.setProfile({ roleCode: 'SALES', tenantId: '1001', userId: 'u1' })
-  assert.equal(session.canAccessSalesKnowledge, true)
+  assert.equal(session.canAccessSalesKnowledge, false)
   assert.equal(session.canManageSalesKnowledge, false)
 
   session.setProfile({
@@ -47,18 +47,27 @@ test('session Store 按角色及 ai:customer-sales-knowledge:manage 权限区分
     userId: 'u1',
     perms: [SALES_KNOWLEDGE_MANAGE_PERMISSION],
   })
-  assert.equal(session.canAccessSalesKnowledge, true)
+  assert.equal(session.canAccessSalesKnowledge, false)
   assert.equal(session.canManageSalesKnowledge, true)
 
-  for (const roleCode of ['SALES_MANAGER', 'BOSS', 'ADMIN', 'APP_SUPER_ADMIN', 'SUPERADMIN']) {
+  for (const roleCode of [
+    'SALES_MANAGER',
+    'BOSS',
+    'ADMIN',
+    'APP_SUPER_ADMIN',
+    'SUPERADMIN',
+    'TENANT_ADMIN',
+  ]) {
     session.setProfile({ roleCode, tenantId: '1001', userId: 'u2' })
     assert.equal(session.canAccessSalesKnowledge, true)
     assert.equal(session.canManageSalesKnowledge, true)
   }
 
-  session.setProfile({ roleCode: 'NURSE', tenantId: '1001', userId: 'u3' })
-  assert.equal(session.canAccessSalesKnowledge, false)
-  assert.equal(session.canManageSalesKnowledge, false)
+  for (const roleCode of ['NURSE', 'POSTPARTUM', 'CHEF']) {
+    session.setProfile({ roleCode, tenantId: '1001', userId: 'u3' })
+    assert.equal(session.canAccessSalesKnowledge, false)
+    assert.equal(session.canManageSalesKnowledge, false)
+  }
 })
 
 test('validateKnowledgeEntryForm 去首尾空白后校验全部七字段和版本号', () => {

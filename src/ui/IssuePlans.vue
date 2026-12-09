@@ -182,6 +182,7 @@ const hasSavedSubmit = ref(false)
 
 let pageHidden = false
 let editingKey = null
+let queuedSubmission = null
 let activeTask = null
 let activeBody = null
 let pollCount = 0
@@ -211,14 +212,18 @@ const canRetryOriginal = computed(
 )
 
 /**
- * 停止轮询、中止在途请求并清理当前任务编辑态。
+ * 停止轮询、中止在途请求并按需清理当前任务编辑态。
  *
+ * @param {boolean} [preserveEditing=false] 跳转外部补充页面导致 onHide 时保留编辑上下文
  * @returns {void}
  */
-function stop() {
-  if (editingKey) {
-    editingKey = null
-    emit('dismissfeedback')
+function stop(preserveEditing = false) {
+  if (!preserveEditing) {
+    queuedSubmission = null
+    if (editingKey) {
+      editingKey = null
+      emit('dismissfeedback')
+    }
   }
   if (timer) {
     clearTimeout(timer)
@@ -289,8 +294,8 @@ async function runTask(submit, submitBody) {
  *
  * @returns {void}
  */
-function syncPlan() {
-  stop()
+function syncPlan(preserveEditing = false) {
+  stop(preserveEditing)
   let body = null
   let errMsg = ''
   if (props.visible && props.expert && props.complete && !pageHidden) {
@@ -334,22 +339,14 @@ function emitOpenFeedback(task, previousSubmitted = null) {
   editingKey = task.key
   const submitted = previousSubmitted || task.submittedBody || null
   const planSource = activeBody || {}
-  const importedFields = []
-  if (submitted) {
-    if (submitted.customerPsychology) importedFields.push('customerPsychology')
-    if (Array.isArray(submitted.responseLogic) && submitted.responseLogic.length) {
-      importedFields.push('responseLogic')
-    }
-    if (submitted.taboos) importedFields.push('taboos')
-    if (submitted.solution) importedFields.push('solution')
-  }
+  const sourceProblem = String(planSource.problem || '').trim()
+  const sourceSummary = String(planSource.summary || props.issueSummary || '').trim()
   emit('openfeedback', {
     detail: {
       key: task.key,
-      title: submitted?.problem || planSource.problem || '',
-      problem: submitted?.problem || planSource.problem || '',
-      summary: submitted?.summary || planSource.summary || '',
-      importedFields,
+      title: submitted?.problem || sourceProblem,
+      problem: submitted?.problem || sourceProblem,
+      summary: submitted?.summary || sourceSummary,
       initialValues: {
         customerPsychology: submitted?.customerPsychology || '',
         responseLogic: Array.isArray(submitted?.responseLogic) ? submitted.responseLogic.slice() : [],
@@ -357,6 +354,8 @@ function emitOpenFeedback(task, previousSubmitted = null) {
         solution: submitted?.solution || '',
       },
       sourceMaterials: {
+        problem: sourceProblem,
+        summary: sourceSummary,
         customerPsychology: planSource.customerPsychology || '',
         responseLogic: Array.isArray(planSource.responseLogic) ? planSource.responseLogic.slice() : [],
         taboos: planSource.taboos || '',
@@ -456,6 +455,10 @@ function openKnowledgeSearch() {
  * @returns {string} 校验错误信息（空字符串表示校验通过并已发起提交）
  */
 function confirmFeedback(key, input) {
+  if (pageHidden && editingKey === key) {
+    queuedSubmission = { key, input }
+    return ''
+  }
   const task = activeTask
   if (
     !props.visible ||
@@ -468,7 +471,7 @@ function confirmFeedback(key, input) {
     task.request ||
     (task.taskId && task.status !== 'FAILED')
   ) {
-    return '报告状态已更新，请重新打开补充窗口'
+    return '报告状态已更新，请重新打开补充页面'
   }
   const edits =
     typeof input === 'string'
@@ -485,6 +488,7 @@ function confirmFeedback(key, input) {
   const checked = buildSupplementSubmitPayload(activeBody, edits, '')
   if (!checked.ok) return checked.message
   editingKey = null
+  queuedSubmission = null
   runTask(true, checked.body)
   return ''
 }
@@ -508,13 +512,21 @@ watch(
 
 onHide(() => {
   pageHidden = true
-  stop()
+  stop(true)
 })
 
 onShow(() => {
   pageHidden = false
   session.restore()
-  syncPlan()
+  syncPlan(true)
+  if (queuedSubmission) {
+    const pending = queuedSubmission
+    queuedSubmission = null
+    const err = confirmFeedback(pending.key, pending.input)
+    if (err) {
+      uni.showToast({ title: err, icon: 'none' })
+    }
+  }
 })
 
 onBeforeUnmount(() => {

@@ -1289,10 +1289,20 @@
         {
           "path": "salesKnowledge/list/index",
           "style": {
-            "navigationBarTitleText": "专家知识库",
+            "navigationBarTitleText": "专属私有模型训练",
             "navigationBarBackgroundColor": "#ffffff",
             "navigationBarTextStyle": "black",
             "enablePullDownRefresh": true,
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "salesKnowledge/add/index",
+          "style": {
+            "navigationBarTitleText": "专属模型补充训练",
+            "navigationBarBackgroundColor": "#ffffff",
+            "navigationBarTextStyle": "black",
             "enableShareAppMessage": true,
             "enableShareTimeline": true
           }

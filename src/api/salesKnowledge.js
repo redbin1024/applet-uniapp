@@ -39,7 +39,7 @@ export const KNOWLEDGE_ERROR_KIND = {
 }
 
 /**
- * 构造标准化的租户专家知识库异常对象。
+ * 构造标准化的租户专属私有模型训练异常对象。
  *
  * @param {string} kind 错误分类
  * @param {string} message 用户可读提示文案
@@ -217,7 +217,7 @@ export function classifyKnowledgeResponse(statusCode, body, { onUnauthorized } =
 }
 
 /**
- * 组装专家知识库接口请求头，沿用商家端 Authorization 与 Clientid。
+ * 组装专属私有模型训练接口请求头，沿用商家端 Authorization 与 Clientid。
  *
  * @param {() => string} [readToken] 读取登录令牌回调
  * @returns {Record<string, string>} 请求头对象
@@ -378,7 +378,7 @@ function appendQuery(baseUrl, query) {
 }
 
 /**
- * 创建支持依赖注入的租户专家知识库 API 客户端（便于单元测试与运行时复用）。
+ * 创建支持依赖注入的租户专属私有模型训练 API 客户端（便于单元测试与运行时复用）。
  *
  * @param {{
  *   entriesUrl?: string,
@@ -465,7 +465,7 @@ export function createSalesKnowledgeApi(deps = {}) {
   }
 
   /**
-   * 分页搜索本租户专家知识库条目列表。
+   * 分页搜索本租户专属私有模型训练条目列表。
    *
    * @param {{ keyword?: string, pageNum?: number, pageSize?: number }} [params={}] 查询参数
    * @returns {Promise<{ rows: any[], total: number }> & { abort: () => void }}
