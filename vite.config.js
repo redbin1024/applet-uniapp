@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 import uniPlugin from '@dcloudio/vite-plugin-uni'
+import { shareRuntimeHooks } from './build/share-runtime-hooks.mjs'
 import { wxChartSubpackage } from './build/wx-chart-subpackage.mjs'
 
 const NATIVE_WX_COMPONENTS = new Set(['report-chart', 'ec-canvas'])
@@ -25,6 +26,7 @@ export default defineConfig({
         },
       },
     }),
+    shareRuntimeHooks(),
     wxChartSubpackage(),
   ],
 })

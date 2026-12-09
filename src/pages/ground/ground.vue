@@ -1,5 +1,5 @@
 <script setup>
-import { onShareAppMessage, onShareTimeline } from '@dcloudio/uni-app'
+import { useShare } from '../../composables/useShare.js'
 
 /** 产品手册展示素材列表 */
 const mediaList = [
@@ -17,16 +17,11 @@ const mediaList = [
   { type: 'img', src: 'http://cdn.xiaodingdang1.com/2024/07/31/d21b6bbac40048399e6a6c93a30629d0.png' },
 ]
 
-/** 配置转发给好友的分享内容 */
-onShareAppMessage(() => ({
+/** 配置转发给好友与朋友圈分享内容（自动合并全局封面图） */
+useShare({
   title: '产品手册',
   path: '/pages/ground/ground',
-}))
-
-/** 配置分享到朋友圈的标题 */
-onShareTimeline(() => ({
-  title: '产品手册',
-}))
+})
 </script>
 
 <template>

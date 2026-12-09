@@ -1,12 +1,13 @@
 <script setup>
 import { ref } from 'vue'
-import { onLoad, onShareAppMessage, onShow, onUnload } from '@dcloudio/uni-app'
+import { onLoad, onShow, onUnload } from '@dcloudio/uni-app'
 import {
   fetchPostpartumRecoveryPage,
   fetchRecoveryRecommendation,
   reportEventEnd,
   reportEventStart,
 } from '../../api/clientSide.js'
+import { useShare } from '../../composables/useShare.js'
 import { showFeedback } from '../../composables/useTask.js'
 import { useSessionStore } from '../../stores/session.js'
 import { useAppFlowStore } from '../../stores/app-flow.js'
@@ -78,11 +79,11 @@ onUnload(() => {
   }
 })
 
-/** 配置产后康复页面分享参数 */
-onShareAppMessage(() => ({
+/** 配置产后康复页面分享参数（自动合并全局封面图） */
+useShare({
   title: '产后康复',
   path: '/pages/newPostpartum/newPostpartum',
-}))
+})
 </script>
 
 <template>

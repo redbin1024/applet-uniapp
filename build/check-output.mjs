@@ -111,6 +111,18 @@ for (const route of routes) {
   for (const extension of ['.js', '.json', '.wxml', '.wxss']) {
     assert(existsSync(join(root, route + extension)), `路由缺少文件 ${route}${extension}`)
   }
+  const pageJsPath = join(root, route + '.js')
+  if (existsSync(pageJsPath)) {
+    const pageJs = readFileSync(pageJsPath, 'utf8')
+    assert(pageJs.includes('__runtimeHooks'), `页面缺少分享运行时钩子标记 ${route}.js`)
+  }
+}
+
+for (const cover of [
+  'static/assets/share/not-login-cover.jpg',
+  'static/assets/share/room-system-cover.jpg',
+]) {
+  assert(existsSync(join(root, cover)), `构建产物缺少转发封面图片 ${cover}`)
 }
 
 for (const { path } of vue.pages || []) {
