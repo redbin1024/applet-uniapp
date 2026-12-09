@@ -8,6 +8,12 @@ import {
   redirectToLogin,
   supportsChunkedRequest,
 } from '../utils/sseStream.js'
+import {
+  buildFollowUpCacheKey,
+  getCachedAiResult,
+  replayFollowUpAdvice,
+  setCachedAiResult,
+} from '../utils/aiAdviceCache.js'
 import { getSessionStore } from '../stores/session.js'
 
 const REQUEST_TIMEOUT = 120000
@@ -365,9 +371,14 @@ export function useFollowUpAiAdvice(getCustomerId = () => '') {
   }
 
   /**
-   * 发起单条跟进记录的 AI 专家分析请求（优先 SSE 流式，不支持时自动回退同步接口）。
+   * 发起单条跟进记录的 AI 专家分析请求：
+   * - 未强制刷新且命中本地缓存时，以流式回放快速展示；
+   * - 未命中缓存或用户主动刷新时，走真实流式 SSE（低版本回退同步）并写入缓存。
+   *
+   * @param {{ forceRefresh?: boolean }} [options={}] 请求选项
    */
-  function generateFollowUpAnalysis() {
+  function generateFollowUpAnalysis(options = {}) {
+    const forceRefresh = options?.forceRefresh === true
     if (!followUpPanelVisible.value || followUpReport.value.status === 'streaming') return
     if (!canUseFollowUpAi()) {
       uni.showToast({ title: '当前账号无 AI 分析权限', icon: 'none' })
@@ -383,8 +394,10 @@ export function useFollowUpAiAdvice(getCustomerId = () => '') {
     abortFollowUpAnalysis()
     const run = {}
     currentRun = run
+    const session = getSessionStore()
     const snapshotCustomerId = getCustomerId()
-    const snapshotToken = getSessionStore().token
+    const snapshotToken = session.token
+    const cacheScope = { tenantId: session.tenantId, userId: session.userId }
     const isCurrent = () =>
       currentRun === run &&
       followUpPanelVisible.value &&
@@ -393,24 +406,51 @@ export function useFollowUpAiAdvice(getCustomerId = () => '') {
 
     followUpReport.value = { ...createEmptyReport(), status: 'streaming', data: createEmptyAdvice() }
     const { body } = checked
+    const cacheKey = buildFollowUpCacheKey(body)
 
-    const finish = result => {
+    const applySection = (field, value) => {
+      if (!isCurrent()) return
+      const merged = withDerived({
+        ...(followUpReport.value.data || createEmptyAdvice()),
+        ...normalizeSection(field, value),
+      })
+      followUpReport.value = {
+        ...followUpReport.value,
+        data: merged,
+        ...(merged.hasContent ? { thinking: '' } : {}),
+      }
+    }
+
+    const finish = (result, { fromCache = false } = {}) => {
       if (!isCurrent()) return
       currentRun = null
       const data = adviceFromResult(result)
+      const resolvedSummary = (data.issueSummary || body.issueSummary || '').trim()
+      if (resolvedSummary && !data.issueSummary) {
+        data.issueSummary = resolvedSummary
+      }
+      if (!fromCache && data.hasContent) {
+        setCachedAiResult(cacheScope, cacheKey, {
+          ...(result && typeof result === 'object' ? result : {}),
+          ...(resolvedSummary ? { issueSummary: resolvedSummary } : {}),
+        })
+      }
       let feedbackPlan = null
       if (data.hasContent && !data.issuePlans.length) {
         const suggestion = data.suggestions.find(item => item.action && item.action.length <= 2000)
         feedbackPlan = {
-          title: (data.issueSummary || body.issueSummary || data.summary || '跟进分析反馈')
-            .slice(0, 240)
+          title: (resolvedSummary || data.summary || '跟进分析反馈')
+            .slice(0, 120)
             .replace(/[\uD800-\uDBFF]$/, '')
             .trim(),
-          evidence: body.content,
-          action: suggestion?.action || '',
+          summary: (resolvedSummary || data.summary || '')
+            .slice(0, 500)
+            .replace(/[\uD800-\uDBFF]$/, '')
+            .trim(),
+          solution: suggestion?.action || '',
         }
       }
-      analysisSummary.value = data.issueSummary || body.issueSummary || ''
+      analysisSummary.value = resolvedSummary
       followUpReport.value = { ...followUpReport.value, status: 'done', data, feedbackPlan, thinking: '' }
     }
 
@@ -422,6 +462,17 @@ export function useFollowUpAiAdvice(getCustomerId = () => '') {
         status: 'error',
         error: error?.message || '分析中断，请重试',
         thinking: '',
+      }
+    }
+
+    if (!forceRefresh) {
+      const cached = getCachedAiResult(cacheScope, cacheKey)
+      if (cached) {
+        run.request = replayFollowUpAdvice(cached, {
+          onSection: applySection,
+          onResult: res => finish(res, { fromCache: true }),
+        })
+        return
       }
     }
 
@@ -439,14 +490,9 @@ export function useFollowUpAiAdvice(getCustomerId = () => '') {
               thinking: `${followUpReport.value.thinking}${evt.data.text}`.slice(-200),
             }
           } else if (evt.event === 'issuePlans' && Array.isArray(evt.data)) {
-            const merged = withDerived({ ...(followUpReport.value.data || createEmptyAdvice()), ...normalizeSection('issuePlans', evt.data) })
-            followUpReport.value = { ...followUpReport.value, data: merged, ...(merged.hasContent ? { thinking: '' } : {}) }
+            applySection('issuePlans', evt.data)
           } else if (evt.event === 'section' && evt.data?.field) {
-            const merged = withDerived({
-              ...(followUpReport.value.data || createEmptyAdvice()),
-              ...normalizeSection(evt.data.field, evt.data.value),
-            })
-            followUpReport.value = { ...followUpReport.value, data: merged, ...(merged.hasContent ? { thinking: '' } : {}) }
+            applySection(evt.data.field, evt.data.value)
           } else if (evt.event === 'result') {
             finish(evt.data || {})
           } else if (evt.event === 'error') {
@@ -460,8 +506,17 @@ export function useFollowUpAiAdvice(getCustomerId = () => '') {
     } else {
       const req = requestExpertAdviceSync(body)
       run.request = req
-      req.then(finish, fail)
+      req.then(res => finish(res), fail)
     }
+  }
+
+  /**
+   * 忽略缓存强制向服务端重新发起流式 AI 分析。
+   *
+   * @returns {void}
+   */
+  function refreshFollowUpAnalysis() {
+    generateFollowUpAnalysis({ forceRefresh: true })
   }
 
   /**
@@ -503,6 +558,7 @@ export function useFollowUpAiAdvice(getCustomerId = () => '') {
     abortFollowUpAnalysis,
     openFollowUpAnalysis,
     generateFollowUpAnalysis,
+    refreshFollowUpAnalysis,
     closeFollowUpPanel,
     onFollowUpBackClose,
     onFollowUpAfterLeave,

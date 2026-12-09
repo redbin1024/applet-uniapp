@@ -486,6 +486,7 @@ export function createEndpoints(baseUrl) {
     // 同步接口兼容旧客户端；流式接口为推荐方式（Accept: text/event-stream）
     customerFollowUpIssueSummary: baseUrl + "mp/ai/customer-follow-up/issue-summary",
     salesKnowledgeSupplements: baseUrl + "mp/ai/customer-sales-knowledge/supplements",
+    salesKnowledgeEntries: baseUrl + "mp/ai/customer-sales-knowledge/entries",
     customerFollowUpAdvice: baseUrl + "mp/ai/customer-follow-up/advice",
     customerFollowUpAdviceStream: baseUrl + "mp/ai/customer-follow-up/advice/stream",
     customerFollowUpExpertAdvice: baseUrl + "mp/ai/customer-follow-up/expert-advice",

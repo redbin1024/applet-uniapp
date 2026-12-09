@@ -3,7 +3,7 @@ import { getStorageItem, removeStorageItem, setStorageItem } from './storage.js'
 export const LOGIN_PATH = '/pages/newLogin/login/login'
 export const HOME_PATH = '/pages/freshIndex/index'
 
-const profileKeys = ['phone', 'tenantId', 'userId', 'companyName', 'roleCode', 'isRoomSystem']
+const profileKeys = ['phone', 'tenantId', 'userId', 'companyName', 'roleCode', 'isRoomSystem', 'permissions']
 let navigatingToLogin = false
 let tokenReader = null
 let sessionResetHandler = null

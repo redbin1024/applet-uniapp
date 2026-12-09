@@ -180,10 +180,12 @@
       :status="followUpReport.status"
       :follow-up-report="followUpReport"
       title="跟进 AI 分析"
+      :refreshable="true"
       :immersive="true"
       :floating-exit="true"
       :context="analysisContext"
-      @retry="generateFollowUpAnalysis"
+      @retry="refreshFollowUpAnalysis"
+      @refresh="refreshFollowUpAnalysis"
       @close="closeFollowUpPanel"
     />
 
@@ -274,6 +276,7 @@ const {
   abortFollowUpAnalysis,
   openFollowUpAnalysis,
   generateFollowUpAnalysis,
+  refreshFollowUpAnalysis,
   closeFollowUpPanel,
   onFollowUpBackClose,
   onFollowUpAfterLeave,

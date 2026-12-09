@@ -48,9 +48,20 @@
         <AiGeneratedLabel />
       </view>
 
-      <view v-if="mode === 'followup' && context" class="aa-panel-context">
-        <view class="aa-panel-context-dot"></view>
-        <text>{{ context }}</text>
+      <view v-if="mode === 'followup' && (context || refreshable)" class="aa-panel-context">
+        <view class="aa-panel-context-main">
+          <view v-if="context" class="aa-panel-context-dot"></view>
+          <text v-if="context">{{ context }}</text>
+        </view>
+        <view
+          v-if="refreshable"
+          class="ai-refresh"
+          :class="{ 'btn-disabled': status === 'streaming' }"
+          @tap="onRefresh"
+        >
+          <view class="icon-svg icon-refresh"></view>
+          <text>{{ status === 'streaming' ? '分析中...' : '重新分析' }}</text>
+        </view>
       </view>
 
       <view v-if="mode !== 'followup'" class="ai-toolbar">
@@ -94,10 +105,29 @@
             本次分析未返回问题方案
           </view>
 
+          <view
+            v-if="followUpReport.status === 'done' && issueEntries.length > 1"
+            class="aa-issue-selector"
+          >
+            <text class="aa-issue-selector-label">选择要补充训练的问题</text>
+            <view class="aa-issue-selector-list">
+              <view
+                v-for="(entry, idx) in issueEntries"
+                :key="entry.title"
+                class="aa-issue-chip"
+                :class="{ 'is-active': selectedIssueIndex === idx }"
+                @tap="selectIssueIndex(idx)"
+              >
+                {{ entry.title }}
+              </view>
+            </view>
+          </view>
+
           <IssuePlans
-            v-if="followUpReport.status === 'done' && (followUpReport.feedbackPlan || issueEntries.length)"
+            v-if="followUpReport.status === 'done' && selectedFollowUpFeedbackPlan"
             ref="followupFeedbackRef"
-            :plan="followUpReport.feedbackPlan || issueEntries[0].plan"
+            :plan="selectedFollowUpFeedbackPlan"
+            :issue-summary="effectiveIssueSummary"
             :expert="true"
             :feedback-only="true"
             :complete="true"
@@ -196,10 +226,29 @@
                 本次分析未返回问题方案
               </view>
 
+              <view
+                v-if="customerStatus === 'done' && customerSelectablePlans.length > 1"
+                class="aa-issue-selector"
+              >
+                <text class="aa-issue-selector-label">选择要补充训练的问题</text>
+                <view class="aa-issue-selector-list">
+                  <view
+                    v-for="(item, idx) in customerSelectablePlans"
+                    :key="item.title || idx"
+                    class="aa-issue-chip"
+                    :class="{ 'is-active': selectedIssueIndex === idx }"
+                    @tap="selectIssueIndex(idx)"
+                  >
+                    {{ item.title }}
+                  </view>
+                </view>
+              </view>
+
               <IssuePlans
                 v-if="customerFeedbackPlan"
                 ref="customerFeedbackRef"
                 :plan="customerFeedbackPlan"
+                :issue-summary="effectiveIssueSummary"
                 :expert="true"
                 :feedback-only="true"
                 :complete="true"
@@ -307,31 +356,253 @@
       </button>
     </view>
 
-    <!-- 知识库补充建议弹窗 -->
-    <view v-if="feedbackVisible" class="aa-feedback-backdrop" @touchmove.stop.prevent>
-      <view class="aa-feedback-sheet" role="dialog" aria-label="专家知识库补充建议">
-        <view class="aa-feedback-heading">专家知识库补充建议</view>
-        <view class="aa-feedback-topic">{{ feedbackTitle }}</view>
-        <view class="aa-feedback-label">处理办法</view>
-        <textarea
-          :value="feedbackText"
-          class="aa-feedback-input"
-          maxlength="2000"
-          placeholder="请填写你建议采用的具体做法"
-          :adjust-position="true"
-          cursor-spacing="24"
-          @input="editFeedback"
-        />
-        <view class="aa-feedback-meta">
-          <text>提交后由知识库后台整理</text>
-          <text>{{ feedbackText.length }} / 2000</text>
+    <!-- 专属模型补充训练：全屏弹窗 -->
+    <view
+      v-if="feedbackVisible"
+      class="aa-feedback-fullscreen"
+      @touchmove.stop.prevent
+      @touchstart.capture="onFeedbackSwipeStart"
+      @touchmove.capture="onFeedbackSwipeMove"
+      @touchend.capture="onFeedbackSwipeEnd"
+      @touchcancel.capture="resetFeedbackSwipe"
+    >
+      <view
+        class="aa-feedback-header"
+        :style="
+          immersive
+            ? { paddingTop: headerTop + 'px', paddingRight: capsuleReserve + 'px' }
+            : {}
+        "
+      >
+        <view class="aa-feedback-header-left">
+          <view class="icon-svg icon-sparkles aa-panel-title-icon"></view>
+          <text class="aa-feedback-heading">专属模型补充训练</text>
         </view>
+        <button class="aa-feedback-close" @tap="dismissFeedback">返回</button>
+      </view>
+
+      <scroll-view class="aa-feedback-scroll" scroll-y>
+        <view class="aa-feedback-body">
+          <!-- 默认必填项 1：跟进记录 -->
+          <view class="aa-fb-card">
+            <view class="aa-fb-card-head">
+              <text class="aa-fb-label">
+                跟进记录<text class="aa-feedback-required"> *</text>
+              </text>
+              <view class="aa-fb-head-actions">
+                <text
+                  v-if="feedbackProblem"
+                  class="aa-fb-action-clear"
+                  @tap="clearFeedbackField('problem')"
+                >
+                  清空
+                </text>
+                <text class="aa-fb-count">{{ feedbackProblem.length }} / 120</text>
+              </view>
+            </view>
+            <textarea
+              :value="feedbackProblem"
+              class="aa-feedback-input aa-feedback-problem"
+              :auto-height="true"
+              maxlength="120"
+              placeholder="请填写跟进记录核心问题（必填，最多 120 字）"
+              :adjust-position="true"
+              cursor-spacing="24"
+              @input="editFeedbackProblem"
+            />
+          </view>
+
+          <!-- 默认必填项 2：问题总结 -->
+          <view class="aa-fb-card">
+            <view class="aa-fb-card-head">
+              <text class="aa-fb-label">
+                问题总结<text class="aa-feedback-required"> *</text>
+              </text>
+              <view class="aa-fb-head-actions">
+                <text
+                  v-if="feedbackSummary"
+                  class="aa-fb-action-clear"
+                  @tap="clearFeedbackField('summary')"
+                >
+                  清空
+                </text>
+                <text class="aa-fb-count">{{ feedbackSummary.length }} / 500</text>
+              </view>
+            </view>
+            <textarea
+              :value="feedbackSummary"
+              class="aa-feedback-input aa-feedback-summary"
+              :auto-height="true"
+              maxlength="500"
+              placeholder="概括客户背景与核心诉求（必填，最多 500 字）"
+              :adjust-position="true"
+              cursor-spacing="24"
+              @input="editFeedbackSummary"
+            />
+          </view>
+
+          <!-- 引入内容按钮：一键逐项将 AI 分析结果填入下方 4 个输入框 -->
+          <button
+            class="aa-fb-import-trigger"
+            @tap="openImportPicker"
+          >
+            <text class="aa-fb-import-plus">+</text>
+            <text>
+              {{
+                importedCount > 0
+                  ? `引入内容（已引入 ${importedCount} / 4 项）`
+                  : '引入内容（从 AI 分析逐项填入下方输入框）'
+              }}
+            </text>
+          </button>
+
+          <!-- 4 个选填输入框默认展示（默认空白，支持手动输入、引入内容、清空与修改） -->
+          <view
+            v-for="opt in IMPORT_FIELD_LIST"
+            :key="opt.key"
+            class="aa-fb-card"
+            :class="`aa-fb-card-${opt.key}`"
+          >
+            <view class="aa-fb-card-head">
+              <view class="aa-fb-label-wrap">
+                <text class="aa-fb-label">{{ opt.label }}</text>
+                <text v-if="isFieldImported(opt.key)" class="aa-fb-imported-tag">已引入</text>
+              </view>
+              <view class="aa-fb-head-actions">
+                <text
+                  v-if="hasFieldValue(opt.key)"
+                  class="aa-fb-action-clear"
+                  @tap="clearImportedField(opt.key)"
+                >
+                  清空
+                </text>
+              </view>
+            </view>
+
+            <!-- 应对逻辑：1-6 条步骤 -->
+            <template v-if="opt.key === 'responseLogic'">
+              <view
+                v-for="(step, sIdx) in feedbackExtras.responseLogic"
+                :key="sIdx"
+                class="aa-fb-logic-item"
+              >
+                <view class="aa-fb-logic-head">
+                  <text class="aa-fb-logic-title">步骤 {{ sIdx + 1 }}</text>
+                  <view class="aa-fb-head-actions">
+                    <text class="aa-fb-count">{{ step.length }} / 250</text>
+                    <text
+                      v-if="feedbackExtras.responseLogic.length > 1"
+                      class="aa-fb-action-remove"
+                      @tap="removeFeedbackLogicStep(sIdx)"
+                    >
+                      删除
+                    </text>
+                  </view>
+                </view>
+                <textarea
+                  :value="step"
+                  class="aa-feedback-input aa-feedback-logic-input"
+                  :auto-height="true"
+                  maxlength="250"
+                  placeholder="可手动填写或点击「引入内容」带入应对步骤（最多 250 字）"
+                  :adjust-position="true"
+                  cursor-spacing="24"
+                  @input="e => editFeedbackLogicStep(sIdx, e)"
+                />
+              </view>
+              <button
+                v-if="feedbackExtras.responseLogic.length < 6"
+                class="aa-fb-add-step"
+                @tap="addFeedbackLogicStep"
+              >
+                + 添加应对步骤（{{ feedbackExtras.responseLogic.length }} / 6）
+              </button>
+            </template>
+
+            <!-- 客户心理 / 禁忌 / 对应解决方案 -->
+            <template v-else>
+              <textarea
+                :value="feedbackExtras[opt.key]"
+                class="aa-feedback-input"
+                :class="opt.key === 'solution' ? 'aa-feedback-solution' : 'aa-feedback-summary'"
+                :auto-height="true"
+                :maxlength="opt.max"
+                :placeholder="opt.placeholder"
+                :adjust-position="true"
+                cursor-spacing="24"
+                @input="e => editImportedTextField(opt.key, e)"
+              />
+              <view class="aa-feedback-meta">
+                <text>选填，可修改或清空，最多 {{ opt.max }} 字</text>
+                <text>{{ (feedbackExtras[opt.key] || '').length }} / {{ opt.max }}</text>
+              </view>
+            </template>
+          </view>
+
+          <view class="aa-fb-privacy-tip">
+            提交后由专属模型后台整理训练；不会上传客户姓名、电话、房号及完整跟进原文。
+          </view>
+        </view>
+      </scroll-view>
+
+      <view class="aa-feedback-footer">
         <view v-if="feedbackError" class="aa-feedback-error">{{ feedbackError }}</view>
         <view class="aa-feedback-actions">
           <button class="aa-feedback-cancel" @tap="dismissFeedback">取消</button>
           <button class="aa-feedback-submit" :disabled="!feedbackReady" @tap="submitFeedback">
-            提交到知识库
+            提交训练
           </button>
+        </view>
+      </view>
+
+      <!-- 引入内容逐项选择弹层 -->
+      <view
+        v-if="importPickerVisible"
+        class="aa-import-backdrop"
+        @tap="closeImportPicker"
+        @touchmove.stop.prevent
+      >
+        <view class="aa-import-sheet" @tap.stop>
+          <view class="aa-import-head">
+            <view>
+              <text class="aa-import-title">选择要引入的内容</text>
+              <text class="aa-import-sub">点击逐项将 AI 分析内容填入对应输入框，再次点击可清除</text>
+            </view>
+            <button class="aa-import-done" @tap="closeImportPicker">完成</button>
+          </view>
+
+          <view class="aa-import-list">
+            <view
+              v-for="opt in IMPORT_FIELD_LIST"
+              :key="opt.key"
+              class="aa-import-item"
+              :class="{
+                'is-selected': isFieldImported(opt.key),
+                'is-empty': !hasSourceMaterial(opt.key),
+              }"
+              @tap="toggleImportField(opt.key)"
+            >
+              <view class="aa-import-item-top">
+                <text class="aa-import-item-title">{{ opt.label }}</text>
+                <text
+                  class="aa-import-badge"
+                  :class="{
+                    'is-selected': isFieldImported(opt.key),
+                    'is-empty': !hasSourceMaterial(opt.key),
+                  }"
+                >
+                  {{
+                    !hasSourceMaterial(opt.key)
+                      ? '暂无内容'
+                      : isFieldImported(opt.key)
+                        ? '✓ 已引入'
+                        : '+ 引入'
+                  }}
+                </text>
+              </view>
+              <text class="aa-import-preview">{{ importFieldPreview(opt.key) }}</text>
+            </view>
+          </view>
         </view>
       </view>
     </view>
@@ -339,11 +610,40 @@
 </template>
 
 <script setup>
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onMounted, reactive, ref, watch } from 'vue'
 import AiGeneratedLabel from './AiGeneratedLabel.vue'
 import IssuePlans from './IssuePlans.vue'
 
 const ISSUE_DETAIL_FIELDS = ['customerPsychology', 'responseLogic', 'taboos', 'solution']
+
+const IMPORT_FIELD_LIST = [
+  {
+    key: 'customerPsychology',
+    label: '客户心理',
+    max: 500,
+    placeholder: '可手动填写或点击「引入内容」带入客户心理（最多 500 字）',
+  },
+  {
+    key: 'responseLogic',
+    label: '应对逻辑',
+    max: 250,
+    placeholder: '可手动填写或点击「引入内容」带入应对步骤（1-6 项，每项最多 250 字）',
+  },
+  {
+    key: 'taboos',
+    label: '禁忌',
+    max: 500,
+    placeholder: '可手动填写或点击「引入内容」带入禁忌事项（最多 500 字）',
+  },
+  {
+    key: 'solution',
+    label: '对应解决方案',
+    max: 2000,
+    placeholder: '可手动填写或点击「引入内容」带入对应解决方案（最多 2,000 字）',
+  },
+]
+
+const IMPORT_FIELD_META = Object.fromEntries(IMPORT_FIELD_LIST.map((item) => [item.key, item]))
 
 const props = defineProps({
   show: { type: Boolean, default: false },
@@ -366,6 +666,7 @@ const props = defineProps({
   customerError: { type: String, default: '' },
   expertPlans: { type: Array, default: () => [] },
   expertTalkTracks: { type: Array, default: () => [] },
+  expertIssueSummary: { type: String, default: '' },
   immersive: { type: Boolean, default: false },
   floatingExit: { type: Boolean, default: false },
   errorTitle: { type: String, default: '暂时无法生成分析' },
@@ -384,15 +685,33 @@ const customerFeedbackRef = ref(null)
 const headerTop = ref(44)
 const capsuleReserve = ref(32)
 const activeTab = ref('advice')
+const selectedIssueIndex = ref(0)
 const feedbackVisible = ref(false)
-const feedbackTitle = ref('')
-const feedbackText = ref('')
+const feedbackProblem = ref('')
+const feedbackSummary = ref('')
 const feedbackReady = ref(false)
 const feedbackError = ref('')
+const importPickerVisible = ref(false)
+const importedFields = ref([])
+const feedbackExtras = reactive({
+  customerPsychology: '',
+  responseLogic: [''],
+  taboos: '',
+  solution: '',
+})
+const feedbackSources = reactive({
+  customerPsychology: '',
+  responseLogic: [],
+  taboos: '',
+  solution: '',
+})
+
+const importedCount = computed(() => importedFields.value.length)
 
 let feedbackKey = null
 let feedbackTarget = null
 let swipeStart = null
+let feedbackSwipeStart = null
 let closing = false
 
 /**
@@ -467,18 +786,55 @@ const reportTalkTracks = computed(() => {
   )
 })
 
-const customerFeedbackPlan = computed(() => {
-  if (props.customerStatus !== 'done') return null
-  const found = (props.expertPlans || []).find(
+const effectiveIssueSummary = computed(() => {
+  if (props.mode === 'followup') {
+    return String(props.followUpReport?.data?.issueSummary || '').trim()
+  }
+  return String(
+    props.expertIssueSummary || props.analysis?.issueSummary || props.analysis?.summary || '',
+  ).trim()
+})
+
+const selectedFollowUpFeedbackPlan = computed(() => {
+  if (props.followUpReport?.status !== 'done') return null
+  if (issueEntries.value.length) {
+    const idx =
+      selectedIssueIndex.value >= 0 && selectedIssueIndex.value < issueEntries.value.length
+        ? selectedIssueIndex.value
+        : 0
+    return issueEntries.value[idx]?.plan || issueEntries.value[0]?.plan || null
+  }
+  return props.followUpReport?.feedbackPlan || null
+})
+
+const customerSelectablePlans = computed(() => {
+  const expertList = (props.expertPlans || []).filter(
     (plan) => typeof plan?.title === 'string' && plan.title.trim(),
   )
-  if (found) return found
+  if (expertList.length) return expertList
+  return issueEntries.value.map((entry) => entry.plan)
+})
+
+const customerFeedbackPlan = computed(() => {
+  if (props.customerStatus !== 'done') return null
+  if (customerSelectablePlans.value.length) {
+    const idx =
+      selectedIssueIndex.value >= 0 &&
+      selectedIssueIndex.value < customerSelectablePlans.value.length
+        ? selectedIssueIndex.value
+        : 0
+    return customerSelectablePlans.value[idx] || customerSelectablePlans.value[0]
+  }
   const advice =
     props.expertAdvice ||
     props.customerAnalysis ||
     (props.expertTalkTracks || []).find((track) => track?.content)?.content
   if (typeof advice === 'string' && advice.trim()) {
-    return { title: '客资专家建议', solution: advice.trim().slice(0, 2000) }
+    return {
+      title: '客资专家建议',
+      summary: effectiveIssueSummary.value,
+      solution: advice.trim().slice(0, 2000),
+    }
   }
   return null
 })
@@ -525,41 +881,288 @@ watch(
     dismissFeedback()
     resetSwipe()
     closing = false
+    selectedIssueIndex.value = 0
     if (val) activeTab.value = 'advice'
   },
 )
 
+watch(
+  () => [props.followUpReport?.data, props.expertPlans, props.analysis],
+  () => {
+    selectedIssueIndex.value = 0
+  },
+)
+
 /**
- * 打开知识库补充建议输入弹窗。
+ * 切换当前选中的待补充问题（默认选择 issuePlans[0]）。
+ *
+ * @param {number} idx 问题索引
+ * @returns {void}
+ */
+function selectIssueIndex(idx) {
+  if (idx !== selectedIssueIndex.value) {
+    selectedIssueIndex.value = idx
+  }
+}
+
+/**
+ * 刷新专属模型补充训练弹窗的提交按钮可用态。
+ *
+ * @returns {void}
+ */
+function refreshFeedbackReady() {
+  const p = feedbackProblem.value.trim()
+  const s = feedbackSummary.value.trim()
+  const steps = Array.isArray(feedbackExtras.responseLogic) ? feedbackExtras.responseLogic : []
+  const extrasValid =
+    String(feedbackExtras.customerPsychology || '').trim().length <= 500 &&
+    String(feedbackExtras.taboos || '').trim().length <= 500 &&
+    String(feedbackExtras.solution || '').trim().length <= 2000 &&
+    steps.length <= 6 &&
+    steps.every((step) => String(step || '').trim().length <= 250)
+  feedbackReady.value = Boolean(p) && p.length <= 120 && Boolean(s) && s.length <= 500 && extrasValid
+}
+
+/**
+ * 判断 AI 分析结果中是否存在指定项的可引入内容。
+ *
+ * @param {string} key 字段键名
+ * @returns {boolean} 是否有可引入内容
+ */
+function hasSourceMaterial(key) {
+  if (key === 'responseLogic') return feedbackSources.responseLogic.length > 0
+  return Boolean(feedbackSources[key])
+}
+
+/**
+ * 判断指定输入框当前是否已有非空内容（用于控制「清空」按钮显隐）。
+ *
+ * @param {string} key 字段键名
+ * @returns {boolean} 是否有内容
+ */
+function hasFieldValue(key) {
+  if (key === 'responseLogic') {
+    return feedbackExtras.responseLogic.some((step) => Boolean(String(step || '')))
+  }
+  return Boolean(feedbackExtras[key])
+}
+
+/**
+ * 打开专属模型补充训练全屏弹窗（默认仅显示跟进记录和问题总结）。
  *
  * @param {'followup' | 'customer'} target 来源子组件标识
  * @param {any} event 子组件派发事件
  * @returns {void}
  */
 function openFeedback(target, event) {
-  const { key, title } = event?.detail || {}
+  const detail = event?.detail || {}
   const st = props.mode === 'analysis' ? props.customerStatus : props.followUpReport?.status
   if (!props.show || st !== 'done') return
-  feedbackKey = key
+  feedbackKey = detail.key
   feedbackTarget = target
   feedbackVisible.value = true
-  feedbackTitle.value = title || ''
-  feedbackText.value = ''
-  feedbackReady.value = false
+  importPickerVisible.value = false
+  feedbackProblem.value = String(detail.problem || detail.title || '').slice(0, 120)
+  feedbackSummary.value = String(detail.summary || effectiveIssueSummary.value || '').slice(0, 500)
+
+  const src = detail.sourceMaterials || {}
+  feedbackSources.customerPsychology = String(src.customerPsychology || '').slice(0, 500)
+  feedbackSources.responseLogic = Array.isArray(src.responseLogic)
+    ? src.responseLogic.map((step) => String(step || '').trim()).filter(Boolean).slice(0, 6)
+    : []
+  feedbackSources.taboos = String(src.taboos || '').slice(0, 500)
+  feedbackSources.solution = String(src.solution || '').slice(0, 2000)
+
+  const init = detail.initialValues || {}
+  feedbackExtras.customerPsychology = String(init.customerPsychology || '').slice(0, 500)
+  feedbackExtras.responseLogic =
+    Array.isArray(init.responseLogic) && init.responseLogic.length
+      ? init.responseLogic.map((step) => String(step || '').slice(0, 250)).slice(0, 6)
+      : ['']
+  feedbackExtras.taboos = String(init.taboos || '').slice(0, 500)
+  feedbackExtras.solution = String(init.solution || '').slice(0, 2000)
+
+  importedFields.value = Array.isArray(detail.importedFields)
+    ? detail.importedFields.filter((key) => Boolean(IMPORT_FIELD_META[key]))
+    : []
   feedbackError.value = ''
+  refreshFeedbackReady()
 }
 
 /**
- * 更新知识库补充建议输入内容。
+ * 判断指定分析项是否已引入到训练表单中。
+ *
+ * @param {string} key 字段键名
+ * @returns {boolean} 是否已引入
+ */
+function isFieldImported(key) {
+  return importedFields.value.includes(key)
+}
+
+/**
+ * 打开「引入内容」逐项选择器。
+ *
+ * @returns {void}
+ */
+function openImportPicker() {
+  importPickerVisible.value = true
+}
+
+/**
+ * 关闭「引入内容」选择器。
+ *
+ * @returns {void}
+ */
+function closeImportPicker() {
+  importPickerVisible.value = false
+}
+
+/**
+ * 逐项选择引入或取消某项 AI 分析内容：
+ * - 引入时将 AI 分析内容一键填入对应的输入框；
+ * - 再次点击取消引入时清空对应输入框。
+ *
+ * @param {string} key 字段键名
+ * @returns {void}
+ */
+function toggleImportField(key) {
+  if (!IMPORT_FIELD_META[key]) return
+  if (!hasSourceMaterial(key)) {
+    uni.showToast({ title: `本次分析暂无${IMPORT_FIELD_META[key].label}可引入`, icon: 'none' })
+    return
+  }
+  if (isFieldImported(key)) {
+    clearImportedField(key)
+    return
+  }
+  if (key === 'responseLogic') {
+    feedbackExtras.responseLogic = feedbackSources.responseLogic.slice()
+  } else {
+    feedbackExtras[key] = feedbackSources[key]
+  }
+  importedFields.value = importedFields.value.concat([key])
+  feedbackError.value = ''
+  refreshFeedbackReady()
+}
+
+/**
+ * 获取某项可选引入内容在选择器中的预览文案。
+ *
+ * @param {string} key 字段键名
+ * @returns {string} 预览文本
+ */
+function importFieldPreview(key) {
+  if (key === 'responseLogic') {
+    const steps = feedbackSources.responseLogic
+    if (!steps.length) return '当前分析暂无应对逻辑，可直接在表单中手动填写'
+    return `共 ${steps.length} 条步骤：${steps.join('；')}`
+  }
+  const text = feedbackSources[key]
+  if (!text) return `当前分析暂无${IMPORT_FIELD_META[key]?.label || '内容'}，可直接在表单中手动填写`
+  return text
+}
+
+/**
+ * 清空跟进记录或问题总结输入框。
+ *
+ * @param {'problem' | 'summary'} field 字段标识
+ * @returns {void}
+ */
+function clearFeedbackField(field) {
+  if (field === 'problem') feedbackProblem.value = ''
+  if (field === 'summary') feedbackSummary.value = ''
+  feedbackError.value = ''
+  refreshFeedbackReady()
+}
+
+/**
+ * 清空指定输入框的内容并取消其已引入标记（输入框保持展示方便继续修改）。
+ *
+ * @param {string} key 字段键名
+ * @returns {void}
+ */
+function clearImportedField(key) {
+  importedFields.value = importedFields.value.filter((item) => item !== key)
+  if (key === 'responseLogic') {
+    feedbackExtras.responseLogic = ['']
+  } else if (IMPORT_FIELD_META[key]) {
+    feedbackExtras[key] = ''
+  }
+  feedbackError.value = ''
+  refreshFeedbackReady()
+}
+
+/**
+ * 更新跟进记录输入内容。
  *
  * @param {any} event 输入事件
  * @returns {void}
  */
-function editFeedback(event) {
-  const text = event?.detail?.value ?? ''
-  feedbackText.value = text
-  feedbackReady.value = Boolean(text.trim()) && text.length <= 2000
+function editFeedbackProblem(event) {
+  feedbackProblem.value = event?.detail?.value ?? ''
   feedbackError.value = ''
+  refreshFeedbackReady()
+}
+
+/**
+ * 更新问题总结输入内容。
+ *
+ * @param {any} event 输入事件
+ * @returns {void}
+ */
+function editFeedbackSummary(event) {
+  feedbackSummary.value = event?.detail?.value ?? ''
+  feedbackError.value = ''
+  refreshFeedbackReady()
+}
+
+/**
+ * 更新已引入的文本项（客户心理/禁忌/对应解决方案）内容。
+ *
+ * @param {string} key 字段键名
+ * @param {any} event 输入事件
+ * @returns {void}
+ */
+function editImportedTextField(key, event) {
+  feedbackExtras[key] = event?.detail?.value ?? ''
+  feedbackError.value = ''
+  refreshFeedbackReady()
+}
+
+/**
+ * 更新应对逻辑某一步骤内容。
+ *
+ * @param {number} idx 步骤下标
+ * @param {any} event 输入事件
+ * @returns {void}
+ */
+function editFeedbackLogicStep(idx, event) {
+  feedbackExtras.responseLogic[idx] = event?.detail?.value ?? ''
+  feedbackError.value = ''
+  refreshFeedbackReady()
+}
+
+/**
+ * 新增一条应对逻辑步骤（最多 6 条）。
+ *
+ * @returns {void}
+ */
+function addFeedbackLogicStep() {
+  if (feedbackExtras.responseLogic.length >= 6) return
+  feedbackExtras.responseLogic.push('')
+  refreshFeedbackReady()
+}
+
+/**
+ * 删除指定应对逻辑步骤（至少保留 1 条）。
+ *
+ * @param {number} idx 步骤下标
+ * @returns {void}
+ */
+function removeFeedbackLogicStep(idx) {
+  if (feedbackExtras.responseLogic.length <= 1) return
+  feedbackExtras.responseLogic.splice(idx, 1)
+  refreshFeedbackReady()
 }
 
 /**
@@ -573,35 +1176,117 @@ function dismissPlanFeedback(target) {
 }
 
 /**
- * 关闭并重置知识库补充建议弹窗。
+ * 关闭并重置专属模型补充训练全屏弹窗。
  *
  * @returns {void}
  */
 function dismissFeedback() {
   feedbackKey = null
   feedbackTarget = null
+  resetFeedbackSwipe()
+  importPickerVisible.value = false
   if (feedbackVisible.value) {
     feedbackVisible.value = false
-    feedbackTitle.value = ''
-    feedbackText.value = ''
+    feedbackProblem.value = ''
+    feedbackSummary.value = ''
+    importedFields.value = []
+    feedbackExtras.customerPsychology = ''
+    feedbackExtras.responseLogic = ['']
+    feedbackExtras.taboos = ''
+    feedbackExtras.solution = ''
     feedbackError.value = ''
     feedbackReady.value = false
   }
 }
 
 /**
- * 提交知识库补充建议到对应 IssuePlans 实例。
+ * 提交专属模型补充训练表单到对应 IssuePlans 实例（携带必填项及表单中非空的选填项）。
  *
  * @returns {void}
  */
 function submitFeedback() {
   if (!feedbackVisible.value || !feedbackReady.value || !feedbackKey) return
+  const payload = {
+    problem: feedbackProblem.value,
+    summary: feedbackSummary.value,
+    customerPsychology: feedbackExtras.customerPsychology,
+    responseLogic: feedbackExtras.responseLogic.slice(),
+    taboos: feedbackExtras.taboos,
+    solution: feedbackExtras.solution,
+    explicitFields: true,
+  }
   const targetRef = feedbackTarget === 'customer' ? customerFeedbackRef.value : followupFeedbackRef.value
   const err = targetRef
-    ? targetRef.confirmFeedback(feedbackKey, feedbackText.value)
-    : '报告已更新，请重新打开反馈'
+    ? targetRef.confirmFeedback(feedbackKey, payload)
+    : '报告已更新，请重新打开补充窗口'
   if (err) feedbackError.value = err
   else dismissFeedback()
+}
+
+/**
+ * 重置模型训练弹窗横滑退出手势起点状态。
+ *
+ * @returns {void}
+ */
+function resetFeedbackSwipe() {
+  feedbackSwipeStart = null
+}
+
+/**
+ * 记录模型训练弹窗触摸起点，用于检测左右滑动退出。
+ *
+ * @param {any} event 触摸开始事件
+ * @returns {void}
+ */
+function onFeedbackSwipeStart(event) {
+  resetFeedbackSwipe()
+  if (!feedbackVisible.value || !event.touches || event.touches.length !== 1) return
+  const { clientX, clientY, identifier } = event.touches[0]
+  feedbackSwipeStart = { x: clientX, y: clientY, identifier }
+}
+
+/**
+ * 模型训练弹窗纵向滚动时取消横滑退出手势检测。
+ *
+ * @param {any} event 触摸移动事件
+ * @returns {void}
+ */
+function onFeedbackSwipeMove(event) {
+  if (!feedbackSwipeStart || !event.touches) return
+  const touch = event.touches[0]
+  if (event.touches.length !== 1 || touch.identifier !== feedbackSwipeStart.identifier) {
+    resetFeedbackSwipe()
+    return
+  }
+  const dx = Math.abs(touch.clientX - feedbackSwipeStart.x)
+  const dy = Math.abs(touch.clientY - feedbackSwipeStart.y)
+  if (dy >= 12 && dy >= dx) resetFeedbackSwipe()
+}
+
+/**
+ * 模型训练弹窗左右滑动超过阈值时退出（优先关闭引入内容抽屉，否则关闭训练弹窗）。
+ *
+ * @param {any} event 触摸结束事件
+ * @returns {void}
+ */
+function onFeedbackSwipeEnd(event) {
+  const start = feedbackSwipeStart
+  resetFeedbackSwipe()
+  const touch = event?.changedTouches?.[0]
+  if (
+    !start ||
+    !touch ||
+    (event.touches && event.touches.length) ||
+    touch.identifier !== start.identifier
+  ) {
+    return
+  }
+  const dx = Math.abs(touch.clientX - start.x)
+  const dy = Math.abs(touch.clientY - start.y)
+  if (dx >= 72 && dx >= dy * 1.8) {
+    if (importPickerVisible.value) closeImportPicker()
+    else dismissFeedback()
+  }
 }
 
 /**
@@ -621,7 +1306,7 @@ function resetSwipe() {
  */
 function onSwipeStart(event) {
   resetSwipe()
-  if (!props.show || !event.touches || event.touches.length !== 1) return
+  if (!props.show || feedbackVisible.value || !event.touches || event.touches.length !== 1) return
   const { clientX, clientY, identifier } = event.touches[0]
   swipeStart = { x: clientX, y: clientY, identifier }
 }
@@ -902,13 +1587,22 @@ onMounted(() => {
 .aa-panel-context {
   display: flex;
   align-items: center;
-  gap: 10rpx;
+  justify-content: space-between;
+  gap: 16rpx;
   padding: 16rpx 32rpx;
   font-size: 24rpx;
   color: #64748b;
   background: rgba(255, 255, 255, 0.55);
   border-bottom: 1rpx solid rgba(15, 37, 87, 0.05);
   flex-shrink: 0;
+}
+
+.aa-panel-context-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
 }
 
 .aa-panel-context-dot {
@@ -1337,7 +2031,7 @@ onMounted(() => {
   line-height: 1.6;
 }
 
-.aa-feedback-backdrop {
+.aa-feedback-fullscreen {
   position: fixed;
   top: 0;
   left: 0;
@@ -1345,50 +2039,414 @@ onMounted(() => {
   bottom: 0;
   z-index: 1200;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 32rpx;
-  background: rgba(18, 30, 54, 0.4);
+  flex-direction: column;
+  background: linear-gradient(180deg, #f3f7ff 0%, #f8fafc 45%, #f1f5f9 100%);
+  color: #1e293b;
+  animation: aa-panel-enter 260ms cubic-bezier(0.32, 0.72, 0, 1);
 }
 
-.aa-feedback-sheet {
-  width: 100%;
-  box-sizing: border-box;
+.aa-feedback-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  padding: 24rpx 28rpx 20rpx;
   background: #ffffff;
-  padding: 32rpx;
-  border-radius: 24rpx;
-  color: #253452;
-  box-shadow: 0 20rpx 60rpx rgba(18, 30, 54, 0.16);
+  border-bottom: 1rpx solid #e2e8f0;
+  box-shadow: 0 4rpx 14rpx rgba(15, 23, 42, 0.03);
+}
+
+.aa-feedback-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  min-width: 0;
 }
 
 .aa-feedback-heading {
   font-size: 32rpx;
   font-weight: 700;
+  color: #0f172a;
 }
 
-.aa-feedback-topic {
-  margin-top: 12rpx;
-  color: #546483;
-  font-size: 25rpx;
-  line-height: 1.5;
-}
-
-.aa-feedback-label {
-  margin: 24rpx 0 10rpx;
-  font-size: 25rpx;
+.aa-feedback-close {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 10rpx 22rpx;
+  border-radius: 999rpx;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 24rpx;
   font-weight: 600;
+  line-height: 1.4;
+}
+
+.aa-feedback-close::after,
+.aa-fb-add-step::after,
+.aa-fb-import-trigger::after,
+.aa-import-done::after,
+.aa-feedback-actions button::after {
+  border: none;
+}
+
+.aa-feedback-scroll {
+  flex: 1;
+  min-height: 0;
+}
+
+.aa-feedback-body {
+  padding: 24rpx 28rpx 40rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.aa-fb-card {
+  padding: 24rpx;
+  border-radius: 24rpx;
+  background: #ffffff;
+  border: 1rpx solid #e2e8f0;
+  box-shadow: 0 4rpx 14rpx rgba(15, 23, 42, 0.03);
+}
+
+.aa-fb-card-customerPsychology {
+  border-left: 6rpx solid #3b82f6;
+}
+
+.aa-fb-card-responseLogic {
+  border-left: 6rpx solid #6366f1;
+}
+
+.aa-fb-card-taboos {
+  border-left: 6rpx solid #ef4444;
+}
+
+.aa-fb-card-solution {
+  border-left: 6rpx solid #10b981;
+}
+
+.aa-fb-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+  margin-bottom: 14rpx;
+}
+
+.aa-fb-label-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.aa-fb-label {
+  font-size: 27rpx;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.aa-fb-imported-tag {
+  padding: 2rpx 12rpx;
+  border-radius: 999rpx;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 20rpx;
+  font-weight: 600;
+}
+
+.aa-feedback-required {
+  color: #dc2626;
+}
+
+.aa-fb-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  flex-shrink: 0;
+}
+
+.aa-fb-count {
+  font-size: 22rpx;
+  color: #94a3b8;
+}
+
+.aa-fb-action-clear {
+  font-size: 23rpx;
+  font-weight: 600;
+  color: #2563eb;
+}
+
+.aa-fb-action-remove {
+  font-size: 23rpx;
+  font-weight: 600;
+  color: #dc2626;
 }
 
 .aa-feedback-input {
   width: 100%;
-  height: 200rpx;
   box-sizing: border-box;
-  padding: 16rpx;
-  border: 1rpx solid #cbd6ec;
-  border-radius: 12rpx;
-  background: #f8faff;
-  font-size: 27rpx;
-  line-height: 1.55;
+  padding: 18rpx;
+  border: 1rpx solid #cbd5e1;
+  border-radius: 16rpx;
+  background: #f8fafc;
+  font-size: 26rpx;
+  color: #0f172a;
+  line-height: 1.6;
+}
+
+.aa-feedback-problem {
+  min-height: 96rpx;
+}
+
+.aa-feedback-summary {
+  min-height: 140rpx;
+}
+
+.aa-feedback-solution {
+  min-height: 168rpx;
+}
+
+.aa-feedback-logic-input {
+  min-height: 96rpx;
+}
+
+.aa-fb-logic-item + .aa-fb-logic-item {
+  margin-top: 16rpx;
+}
+
+.aa-fb-logic-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8rpx;
+}
+
+.aa-fb-logic-title {
+  font-size: 23rpx;
+  font-weight: 600;
+  color: #475569;
+}
+
+.aa-fb-add-step {
+  width: 100%;
+  margin: 16rpx 0 0;
+  height: 70rpx;
+  line-height: 70rpx;
+  border-radius: 14rpx;
+  background: #eef2ff;
+  border: 1rpx dashed #a5b4fc;
+  color: #4338ca;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.aa-fb-import-trigger {
+  width: 100%;
+  margin: 4rpx 0 0;
+  height: 86rpx;
+  border-radius: 22rpx;
+  background: #eff6ff;
+  border: 2rpx dashed #93c5fd;
+  color: #1d4ed8;
+  font-size: 26rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+}
+
+.aa-fb-import-trigger.is-all-added {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #475569;
+}
+
+.aa-fb-import-plus {
+  font-size: 32rpx;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.aa-fb-privacy-tip {
+  padding: 0 8rpx;
+  font-size: 22rpx;
+  color: #94a3b8;
+  line-height: 1.5;
+}
+
+.aa-feedback-footer {
+  flex-shrink: 0;
+  padding: 18rpx 28rpx calc(20rpx + env(safe-area-inset-bottom));
+  background: #ffffff;
+  border-top: 1rpx solid #e2e8f0;
+  box-shadow: 0 -6rpx 20rpx rgba(15, 23, 42, 0.04);
+}
+
+/* 引入内容底部选择抽屉 */
+.aa-import-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1300;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.aa-import-sheet {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 28rpx 28rpx calc(32rpx + env(safe-area-inset-bottom));
+  border-radius: 32rpx 32rpx 0 0;
+  background: #ffffff;
+  box-shadow: 0 -12rpx 40rpx rgba(15, 23, 42, 0.16);
+}
+
+.aa-import-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16rpx;
+  margin-bottom: 22rpx;
+}
+
+.aa-import-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.aa-import-sub {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #64748b;
+}
+
+.aa-import-done {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 10rpx 26rpx;
+  border-radius: 999rpx;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 24rpx;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.aa-import-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.aa-import-item {
+  padding: 20rpx 22rpx;
+  border-radius: 20rpx;
+  background: #f8fafc;
+  border: 2rpx solid #e2e8f0;
+  transition: all 0.16s ease;
+}
+
+.aa-import-item.is-selected {
+  background: #eff6ff;
+  border-color: #3b82f6;
+}
+
+.aa-import-item.is-empty {
+  opacity: 0.65;
+}
+
+.aa-import-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
+.aa-import-item-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.aa-import-badge {
+  padding: 4rpx 16rpx;
+  border-radius: 999rpx;
+  background: #ffffff;
+  border: 1rpx solid #cbd5e1;
+  color: #2563eb;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.aa-import-badge.is-selected {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.aa-import-badge.is-empty {
+  background: #f1f5f9;
+  border-color: #e2e8f0;
+  color: #94a3b8;
+}
+
+.aa-import-preview {
+  display: -webkit-box;
+  margin-top: 10rpx;
+  font-size: 23rpx;
+  color: #64748b;
+  line-height: 1.5;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.aa-issue-selector {
+  margin-top: 16rpx;
+  padding: 16rpx 20rpx;
+  border-radius: 18rpx;
+  background: #ffffff;
+  border: 1rpx solid #e2e8f0;
+}
+
+.aa-issue-selector-label {
+  display: block;
+  margin-bottom: 12rpx;
+  color: #475569;
+  font-size: 23rpx;
+  font-weight: 600;
+}
+
+.aa-issue-selector-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+}
+
+.aa-issue-chip {
+  padding: 8rpx 18rpx;
+  border-radius: 999rpx;
+  border: 1rpx solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 23rpx;
+  line-height: 1.4;
+}
+
+.aa-issue-chip.is-active {
+  border-color: #2563eb;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-weight: 600;
 }
 
 .aa-feedback-meta,
@@ -1406,32 +2464,39 @@ onMounted(() => {
 }
 
 .aa-feedback-error {
-  margin-top: 8rpx;
+  margin-bottom: 12rpx;
   font-size: 23rpx;
   color: #ad3e36;
 }
 
 .aa-feedback-actions {
-  justify-content: flex-end;
-  margin-top: 26rpx;
+  display: flex;
+  gap: 16rpx;
 }
 
 .aa-feedback-actions button {
+  flex: 1;
   margin: 0;
-  padding: 14rpx 24rpx;
-  font-size: 26rpx;
-  line-height: 1.4;
-  border-radius: 12rpx;
+  height: 82rpx;
+  line-height: 82rpx;
+  padding: 0 24rpx;
+  font-size: 27rpx;
+  font-weight: 600;
+  border-radius: 999rpx;
 }
 
 .aa-feedback-cancel {
-  background: #eef2f8;
-  color: #435674;
+  background: #f1f5f9;
+  color: #475569;
 }
 
 .aa-feedback-submit {
-  background: #445ec5;
+  background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
   color: #ffffff;
+}
+
+.aa-feedback-submit[disabled] {
+  opacity: 0.45;
 }
 
 .aa-issue-list {

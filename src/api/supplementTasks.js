@@ -1,19 +1,21 @@
 import { endpoints } from './client.js'
-import { clientConfig } from './environment.js'
-import { makeSseError, redirectToLogin, SSE_ERROR_KIND } from '../utils/sseStream.js'
+import {
+  buildKnowledgeHeaders,
+  classifyKnowledgeResponse,
+  createKnowledgeError,
+  KNOWLEDGE_CONFLICT,
+  KNOWLEDGE_ERROR_KIND,
+  KNOWLEDGE_LIMITS,
+  toKnowledgeIdString,
+} from './salesKnowledge.js'
+import { expireSession } from '../stores/session-storage.js'
 import { getSessionStore } from '../stores/session.js'
 import { getPreferenceStore } from '../stores/preference.js'
 
 const REQUEST_TIMEOUT = 120000
 const MAX_CONTENT_CHARS = 2000
 const MAX_ISSUE_SUMMARY = 500
-const LIMITS = {
-  title: 240,
-  impact: 1000,
-  action: 2000,
-  talkTrack: 1000,
-  successSignal: 1000,
-}
+const VALID_STATUSES = ['PENDING', 'PROCESSING', 'SUCCEEDED', 'FAILED']
 
 const tasks = new Map()
 let sessionIdentity = ''
@@ -21,108 +23,106 @@ let storageKey = ''
 let savedRefs = []
 
 /**
- * 组装 AI 建议/知识库补充接口请求头。
+ * 安全裁剪字符串至指定长度（避免截断 UTF-16 代理对）。
  *
- * @returns {Record<string, string>} 请求头对象
+ * @param {string} value 原始字符串
+ * @param {number} max 最大长度
+ * @returns {string} 裁剪后的字符串
  */
-function buildHeaders() {
-  const headers = {
-    'content-type': 'application/json',
-    Clientid: clientConfig.clientId,
-    'content-language': 'zh_CN',
-  }
-  const token = getSessionStore().token
-  if (token) {
-    headers.Authorization = `Bearer ${token}`
-  }
-  return headers
+function safeSlice(value, max) {
+  const text = typeof value === 'string' ? value.trim() : ''
+  if (text.length <= max) return text
+  return text.slice(0, max).replace(/[\uD800-\uDBFF]$/, '').trim()
 }
 
 /**
- * 发送支持主动取消的 JSON 请求，并保证 401/403/超时/网络异常均明确 settle。
+ * 生成长度不超过 64 字符的幂等请求编号（UUID v4 格式，36 字符）。
+ *
+ * @returns {string} requestId
+ */
+export function generateSupplementRequestId() {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID().slice(0, KNOWLEDGE_LIMITS.requestId)
+  }
+  const template = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'
+  return template.replace(/[xy]/g, ch => {
+    const rand = Math.floor(Math.random() * 16)
+    const val = ch === 'x' ? rand : (rand & 0x3) | 0x8
+    return val.toString(16)
+  })
+}
+
+/**
+ * 发送支持主动取消的 JSON 请求，统一按知识库规范处理 400/401/403/404/409。
  *
  * @param {string} url 接口地址
  * @param {'GET' | 'POST'} method HTTP 方法
  * @param {Record<string, any>} [data] 请求体
+ * @param {{ request?: (opts: any) => any, readToken?: () => string, onUnauthorized?: () => void }} [deps={}] 可注入依赖
  * @returns {Promise<any> & { abort: () => void }} 可取消的 Promise
  */
-function requestCancelableJson(url, method, data) {
-  let task = null
+function requestCancelableJson(url, method, data, deps = {}) {
+  const invokeRequest =
+    deps.request ||
+    (options => {
+      if (typeof uni !== 'undefined' && typeof uni.request === 'function') {
+        return uni.request(options)
+      }
+      if (typeof wx !== 'undefined' && typeof wx.request === 'function') {
+        return wx.request(options)
+      }
+      throw new Error('当前环境不支持网络请求')
+    })
+  const readToken = deps.readToken || (() => getSessionStore().token)
+  const onUnauthorized = deps.onUnauthorized || expireSession
+
+  let reqTask = null
   const promise = new Promise((resolve, reject) => {
     try {
-      task = wx.request({
+      reqTask = invokeRequest({
         url,
         method,
-        header: buildHeaders(),
+        header: buildKnowledgeHeaders(readToken),
         ...(data !== undefined ? { data } : {}),
         timeout: REQUEST_TIMEOUT,
         success(res) {
-          const body = res.data
-          const code = body && body.code
-          if (res.statusCode === 401 || code === 401) {
-            redirectToLogin()
-            reject(makeSseError(SSE_ERROR_KIND.AUTH, '登录已过期，请重新登录', code))
+          const parsed = classifyKnowledgeResponse(res?.statusCode, res?.data, { onUnauthorized })
+          if (!parsed.ok) {
+            reject(parsed.error)
             return
           }
-          if (res.statusCode === 403 || code === 403) {
+          if (parsed.data === undefined || parsed.data === null) {
             reject(
-              makeSseError(
-                SSE_ERROR_KIND.FORBIDDEN,
-                (body && body.msg) || '当前角色无权使用该功能',
-                code,
-              ),
+              createKnowledgeError(KNOWLEDGE_ERROR_KIND.BUSINESS, res?.data?.msg || '暂无返回结果', {
+                code: res?.data?.code,
+                status: res?.statusCode,
+              }),
             )
             return
           }
-          if (res.statusCode !== 200) {
-            reject(
-              makeSseError(
-                SSE_ERROR_KIND.HTTP,
-                `服务请求失败（${res.statusCode}）`,
-                res.statusCode,
-              ),
-            )
-            return
-          }
-          if (!body || typeof body !== 'object') {
-            reject(makeSseError(SSE_ERROR_KIND.HTTP, '响应数据异常，请稍后重试'))
-            return
-          }
-          if (body.code !== 0 && body.code !== 200) {
-            reject(
-              makeSseError(
-                SSE_ERROR_KIND.BUSINESS,
-                body.msg || 'AI建议暂时不可用，请稍后重试',
-                body.code,
-              ),
-            )
-            return
-          }
-          if (!body.data) {
-            reject(makeSseError(SSE_ERROR_KIND.BUSINESS, body.msg || '暂无返回结果', body.code))
-            return
-          }
-          resolve(body.data)
+          resolve(parsed.data)
         },
         fail(err) {
-          const msg = (err && err.errMsg) || ''
+          const msg = String(err?.errMsg || '')
           if (msg.includes('timeout')) {
-            reject(makeSseError(SSE_ERROR_KIND.TIMEOUT, '生成超时，请稍后重试'))
+            reject(createKnowledgeError(KNOWLEDGE_ERROR_KIND.TIMEOUT, '生成超时，请稍后重试'))
             return
           }
           if (msg.includes('abort')) {
-            reject(makeSseError(SSE_ERROR_KIND.NETWORK, '请求已取消'))
+            reject(createKnowledgeError(KNOWLEDGE_ERROR_KIND.NETWORK, '请求已取消'))
             return
           }
-          reject(makeSseError(SSE_ERROR_KIND.NETWORK, '网络异常，请检查网络后重试'))
+          reject(createKnowledgeError(KNOWLEDGE_ERROR_KIND.NETWORK, '网络异常，请检查网络后重试'))
         },
       })
     } catch (err) {
-      reject(makeSseError(SSE_ERROR_KIND.NETWORK, '请求发起失败，请稍后重试'))
+      reject(
+        createKnowledgeError(KNOWLEDGE_ERROR_KIND.NETWORK, err?.message || '请求发起失败，请稍后重试'),
+      )
     }
   })
   promise.abort = () => {
-    if (task && typeof task.abort === 'function') task.abort()
+    if (reqTask && typeof reqTask.abort === 'function') reqTask.abort()
   }
   return promise
 }
@@ -136,13 +136,16 @@ function requestCancelableJson(url, method, data) {
 export function draftIssueSummary(content) {
   const text = typeof content === 'string' ? content.trim() : ''
   if (!text) {
-    const p = Promise.reject(makeSseError(SSE_ERROR_KIND.BUSINESS, '请先填写跟进内容'))
+    const p = Promise.reject(createKnowledgeError(KNOWLEDGE_ERROR_KIND.VALIDATION, '请先填写跟进内容'))
     p.abort = () => {}
     return p
   }
   if (text.length > MAX_CONTENT_CHARS) {
     const p = Promise.reject(
-      makeSseError(SSE_ERROR_KIND.BUSINESS, `跟进内容最多 ${MAX_CONTENT_CHARS} 个字符`),
+      createKnowledgeError(
+        KNOWLEDGE_ERROR_KIND.VALIDATION,
+        `跟进内容最多 ${MAX_CONTENT_CHARS} 个字符`,
+      ),
     )
     p.abort = () => {}
     return p
@@ -150,7 +153,7 @@ export function draftIssueSummary(content) {
   const req = requestCancelableJson(endpoints.customerFollowUpIssueSummary, 'POST', {
     content: text,
   })
-  const draft = req.then((data) => {
+  const draft = req.then(data => {
     const result = typeof data === 'string' ? data.trim() : ''
     if (!result || result.length > MAX_ISSUE_SUMMARY) {
       throw new Error('AI 返回的总结无效，请手动填写或重试')
@@ -162,59 +165,228 @@ export function draftIssueSummary(content) {
 }
 
 /**
- * 校验并提取问题方案中的知识库补充提交载荷。
+ * 清洗应对逻辑步骤数组（去首尾空白、过滤空项、裁剪超长与最多 6 项）。
  *
- * @param {Record<string, any> | null} plan 问题方案对象
- * @param {{ allowMissingAction?: boolean, allowMissingEvidence?: boolean }} [options={}] 校验选项
- * @returns {Record<string, string> | null} 规范化载荷
+ * @param {any} raw 原始应对逻辑
+ * @returns {string[]} 清洗后的应对逻辑数组
  */
-export function payloadOf(
-  plan,
-  { allowMissingAction = false, allowMissingEvidence = false } = {},
-) {
-  if (!plan || (!allowMissingEvidence && !plan.evidence?.trim())) return null
-  const body = {}
-  for (const [field, max] of Object.entries(LIMITS)) {
-    const text = typeof plan[field] === 'string' ? plan[field].trim() : ''
-    if (text.length > max) {
-      throw new Error(`方案字段超过 ${max} 字，请重新生成后提交`)
-    }
-    if (text) body[field] = text
-  }
-  if (!body.title || (!body.action && !allowMissingAction)) return null
-  if (!body.action) {
-    const solution = typeof plan.solution === 'string' ? plan.solution.trim() : ''
-    body.action = solution.length <= LIMITS.action ? solution : ''
-  }
-  return body
+function sanitizeResponseLogic(raw) {
+  if (!Array.isArray(raw)) return []
+  return raw
+    .filter(item => item !== undefined && item !== null)
+    .map(item => safeSlice(String(item), KNOWLEDGE_LIMITS.responseLogicItem))
+    .filter(Boolean)
+    .slice(0, KNOWLEDGE_LIMITS.responseLogicMax)
 }
 
 /**
- * 获取或创建当前会话下的知识库补充任务状态对象。
+ * 从分析结果问题方案提取知识库补充草稿载荷（不上传客户姓名、电话、房号与完整跟进原文）。
+ * 对有原文依据的条目默认用 title 作 problem、issueSummary 作 summary，同时携带可选五字段作整理素材。
  *
- * @param {Record<string, string>} body 补充任务载荷
- * @returns {Record<string, any>} 任务状态对象
+ * @param {Record<string, any> | null} plan 问题方案对象
+ * @param {{ issueSummary?: string, allowMissingEvidence?: boolean, allowMissingSummary?: boolean }} [options={}] 提取选项
+ * @returns {Record<string, any> | null} 规范化补充草稿
  */
-export function taskFor(body) {
+export function payloadOf(
+  plan,
+  { issueSummary = '', allowMissingEvidence = false, allowMissingSummary = true } = {},
+) {
+  if (!plan || typeof plan !== 'object') return null
+  const hasEvidence = typeof plan.evidence === 'string' && Boolean(plan.evidence.trim())
+  if (!allowMissingEvidence && !hasEvidence) return null
+
+  const rawProblem =
+    typeof plan.problem === 'string' && plan.problem.trim()
+      ? plan.problem
+      : typeof plan.title === 'string'
+        ? plan.title
+        : ''
+  const problem = safeSlice(rawProblem, KNOWLEDGE_LIMITS.problem)
+  if (!problem) return null
+
+  const rawSummary =
+    typeof plan.summary === 'string' && plan.summary.trim()
+      ? plan.summary
+      : typeof plan.issueSummary === 'string' && plan.issueSummary.trim()
+        ? plan.issueSummary
+        : typeof issueSummary === 'string'
+          ? issueSummary
+          : ''
+  const summary = safeSlice(rawSummary, KNOWLEDGE_LIMITS.summary)
+  if (!summary && !allowMissingSummary) return null
+
+  const draft = { problem }
+  if (summary) draft.summary = summary
+
+  const customerPsychology = safeSlice(plan.customerPsychology, KNOWLEDGE_LIMITS.customerPsychology)
+  if (customerPsychology) draft.customerPsychology = customerPsychology
+
+  const responseLogic = sanitizeResponseLogic(plan.responseLogic)
+  if (responseLogic.length) draft.responseLogic = responseLogic
+
+  const taboos = safeSlice(plan.taboos, KNOWLEDGE_LIMITS.taboos)
+  if (taboos) draft.taboos = taboos
+
+  const rawSolution =
+    typeof plan.solution === 'string' && plan.solution.trim()
+      ? plan.solution
+      : typeof plan.action === 'string'
+        ? plan.action
+        : ''
+  const solution = safeSlice(rawSolution, KNOWLEDGE_LIMITS.solution)
+  if (solution) draft.solution = solution
+
+  const talkTrack = safeSlice(plan.talkTrack, KNOWLEDGE_LIMITS.talkTrack)
+  if (talkTrack) draft.talkTrack = talkTrack
+
+  return draft
+}
+
+/**
+ * 校验并组装 POST /supplements 的最终请求体（含幂等 requestId、必填 problem/summary 及可选整理素材）。
+ *
+ * @param {Record<string, any>} baseDraft 基础草稿
+ * @param {{
+ *   problem?: string,
+ *   summary?: string,
+ *   customerPsychology?: string,
+ *   responseLogic?: string[],
+ *   taboos?: string,
+ *   solution?: string,
+ *   talkTrack?: string,
+ *   explicitFields?: boolean,
+ * }} [edits={}] 用户编辑字段
+ * @param {string} [requestId] 幂等请求编号（省略时自动生成）
+ * @returns {{ ok: true, body: Record<string, any> } | { ok: false, message: string }}
+ */
+export function buildSupplementSubmitPayload(baseDraft, edits = {}, requestId = '') {
+  const source = baseDraft && typeof baseDraft === 'object' ? baseDraft : {}
+  const explicit = Boolean(edits && edits.explicitFields)
+  const problem = String(edits.problem !== undefined ? edits.problem : source.problem || '').trim()
+  const summary = String(edits.summary !== undefined ? edits.summary : source.summary || '').trim()
+
+  if (!problem) return { ok: false, message: '请填写跟进记录' }
+  if (problem.length > KNOWLEDGE_LIMITS.problem) {
+    return { ok: false, message: `跟进记录最多 ${KNOWLEDGE_LIMITS.problem} 字` }
+  }
+  if (!summary) return { ok: false, message: '请填写问题总结' }
+  if (summary.length > KNOWLEDGE_LIMITS.summary) {
+    return { ok: false, message: `问题总结最多 ${KNOWLEDGE_LIMITS.summary} 字` }
+  }
+
+  const pickOptionalText = (field, label, max) => {
+    const raw =
+      edits[field] !== undefined
+        ? edits[field]
+        : explicit
+          ? ''
+          : source[field] || ''
+    const text = typeof raw === 'string' ? raw.trim() : ''
+    if (text.length > max) {
+      return { ok: false, message: `${label}最多 ${max} 字` }
+    }
+    return { ok: true, value: text }
+  }
+
+  const psychRes = pickOptionalText('customerPsychology', '客户心理', KNOWLEDGE_LIMITS.customerPsychology)
+  if (!psychRes.ok) return psychRes
+  const taboosRes = pickOptionalText('taboos', '禁忌', KNOWLEDGE_LIMITS.taboos)
+  if (!taboosRes.ok) return taboosRes
+  const solutionRes = pickOptionalText('solution', '对应解决方案', KNOWLEDGE_LIMITS.solution)
+  if (!solutionRes.ok) return solutionRes
+  const talkTrackRes = pickOptionalText('talkTrack', '推荐话术', KNOWLEDGE_LIMITS.talkTrack)
+  if (!talkTrackRes.ok) return talkTrackRes
+
+  let logic = []
+  const rawLogic =
+    edits.responseLogic !== undefined
+      ? edits.responseLogic
+      : explicit
+        ? []
+        : source.responseLogic
+  if (Array.isArray(rawLogic)) {
+    const cleaned = rawLogic
+      .filter(item => item !== undefined && item !== null)
+      .map(item => String(item).trim())
+      .filter(Boolean)
+    if (cleaned.length > KNOWLEDGE_LIMITS.responseLogicMax) {
+      return { ok: false, message: `应对逻辑最多 ${KNOWLEDGE_LIMITS.responseLogicMax} 项` }
+    }
+    for (let i = 0; i < cleaned.length; i += 1) {
+      if (cleaned[i].length > KNOWLEDGE_LIMITS.responseLogicItem) {
+        return {
+          ok: false,
+          message: `第 ${i + 1} 条应对逻辑最多 ${KNOWLEDGE_LIMITS.responseLogicItem} 字`,
+        }
+      }
+    }
+    logic = cleaned
+  }
+
+  const finalRequestId = String(requestId || '').trim() || generateSupplementRequestId()
+  if (finalRequestId.length > KNOWLEDGE_LIMITS.requestId) {
+    return { ok: false, message: '请求编号长度异常，请重新提交' }
+  }
+
+  const body = {
+    requestId: finalRequestId,
+    problem,
+    summary,
+  }
+  if (psychRes.value) body.customerPsychology = psychRes.value
+  if (logic.length) body.responseLogic = logic
+  if (taboosRes.value) body.taboos = taboosRes.value
+  if (solutionRes.value) body.solution = solutionRes.value
+  if (talkTrackRes.value) body.talkTrack = talkTrackRes.value
+
+  return { ok: true, body }
+}
+
+/**
+ * 同步当前会话上下文（按租户、用户、令牌隔离；切换商户或重登时自动清空内存任务表）。
+ *
+ * @returns {void}
+ */
+function ensureSessionScope() {
   const session = getSessionStore()
   const preference = getPreferenceStore()
   const tenant = session.tenantId
   const user = session.userId
   const identity = JSON.stringify([tenant, user, session.token])
   if (sessionIdentity !== identity) {
+    for (const existing of tasks.values()) {
+      existing.request?.abort?.()
+      existing.request = null
+    }
     tasks.clear()
     sessionIdentity = identity
     storageKey = tenant && user ? `aiSupplementRefs:${tenant}:${user}` : ''
     savedRefs = storageKey ? preference.getSupplementRefs(storageKey).slice() : []
   }
-  const key = JSON.stringify([body.title, body.action])
+}
+
+/**
+ * 获取或创建当前会话下的知识库补充任务状态对象。
+ *
+ * @param {Record<string, any>} draft 补充草稿载荷
+ * @returns {Record<string, any>} 任务状态对象
+ */
+export function taskFor(draft) {
+  ensureSessionScope()
+  const problemKey = String(draft?.problem || draft?.title || '').trim()
+  const summaryKey = String(draft?.summary || draft?.action || '').trim()
+  const key = JSON.stringify([problemKey, summaryKey])
   if (!tasks.has(key)) {
-    const ref = savedRefs.find((item) => item.key === key)
+    const ref = savedRefs.find(item => item.key === key)
+    const savedTaskId = toKnowledgeIdString(ref?.taskId)
     tasks.set(key, {
       key,
-      status: ref ? 'PENDING' : '',
-      taskId: ref?.taskId || '',
+      status: savedTaskId ? 'PENDING' : '',
+      taskId: savedTaskId,
+      requestId: typeof ref?.requestId === 'string' ? ref.requestId : '',
+      submittedBody: ref?.submittedBody && typeof ref.submittedBody === 'object' ? ref.submittedBody : null,
       message: '',
+      conflict: '',
       result: null,
       request: null,
     })
@@ -223,63 +395,188 @@ export function taskFor(body) {
 }
 
 /**
- * 将补充任务编号索引持久化到本地缓存，便于跨页面继续查询进度。
+ * 将补充任务编号及幂等请求上下文持久化到本地缓存。
  *
  * @param {Record<string, any>} task 任务对象
  * @returns {void}
  */
 function rememberTask(task) {
   if (!storageKey || tasks.get(task.key) !== task) return
-  if (savedRefs.find((item) => item.key === task.key)?.taskId === task.taskId) return
-  savedRefs = [
-    { key: task.key, taskId: task.taskId },
-    ...savedRefs.filter((item) => item.key !== task.key),
-  ].slice(0, 100)
+  const record = {
+    key: task.key,
+    taskId: toKnowledgeIdString(task.taskId),
+    requestId: task.requestId || '',
+    ...(task.submittedBody ? { submittedBody: task.submittedBody } : {}),
+  }
+  savedRefs = [record, ...savedRefs.filter(item => item.key !== task.key)].slice(0, 100)
   try {
     getPreferenceStore().setSupplementRefs(storageKey, savedRefs)
-  } catch (err) {
+  } catch {
     // 存储不可用时仅在内存保持
   }
 }
 
 /**
+ * 从本地缓存移除过期或已重置的任务索引。
+ *
+ * @param {Record<string, any>} task 任务对象
+ * @returns {void}
+ */
+function forgetTask(task) {
+  if (!storageKey) return
+  savedRefs = savedRefs.filter(item => item.key !== task.key)
+  try {
+    getPreferenceStore().setSupplementRefs(storageKey, savedRefs)
+  } catch {
+    // 忽略存储写入异常
+  }
+}
+
+/**
+ * 主动中止正在进行中的补充提交或轮询请求。
+ *
+ * @param {Record<string, any> | null} task 任务对象
+ * @returns {void}
+ */
+export function abortSupplementTask(task) {
+  if (!task) return
+  const req = task.request
+  task.request = null
+  req?.abort?.()
+}
+
+/**
+ * 在条目已删除或需独立重新收录时重置任务状态，强制下次提交使用新的 requestId。
+ *
+ * @param {Record<string, any>} task 任务对象
+ * @returns {void}
+ */
+export function resetTaskForResubmit(task) {
+  if (!task) return
+  abortSupplementTask(task)
+  task.status = ''
+  task.taskId = ''
+  task.requestId = ''
+  task.submittedBody = null
+  task.message = ''
+  task.conflict = ''
+  task.result = null
+  forgetTask(task)
+}
+
+/**
+ * 归一化 SUCCEEDED 响应中的 data.result（确保 knowledgeId 为字符串、entryStatus 明确为 ACTIVE/DELETED）。
+ *
+ * @param {Record<string, any> | null | undefined} raw 原始 result
+ * @returns {Record<string, any> | null} 归一化后的 result
+ */
+export function normalizeSupplementResult(raw) {
+  if (!raw || typeof raw !== 'object') return null
+  const problem = typeof raw.problem === 'string' ? raw.problem : String(raw.title || '')
+  const title = typeof raw.title === 'string' && raw.title ? raw.title : problem
+  const entryStatus = raw.entryStatus === 'DELETED' ? 'DELETED' : 'ACTIVE'
+  return {
+    knowledgeId: toKnowledgeIdString(raw.knowledgeId),
+    problem,
+    summary: typeof raw.summary === 'string' ? raw.summary : '',
+    alreadyExists: Boolean(raw.alreadyExists),
+    entryStatus,
+    title,
+  }
+}
+
+/**
  * 提交新的知识库补充任务或轮询查询已有任务状态。
+ * - 网络重试或 FAILED 重试时自动沿用同一 requestId 和请求体；
+ * - 响应中的 taskId 和 knowledgeId 均严格保存为字符串；
+ * - 遇到 409 REQUEST_ID_CONFLICT 自动清空旧 requestId 以便下次独立提交；
+ * - 遇到 404 查询不到任务时清理本地陈旧任务编号。
  *
  * @param {Record<string, any>} task 任务状态对象
- * @param {Record<string, any>} body 请求体
- * @param {boolean} submit true 为提交新任务，false 为查询已有任务进度
+ * @param {Record<string, any>} body 请求体（查询时可省略）
+ * @param {boolean} submit true 为 POST 提交，false 为 GET 查询进度
+ * @param {{ supplementsUrl?: string, request?: (opts: any) => any, readToken?: () => string, onUnauthorized?: () => void }} [deps={}] 注入依赖
  * @returns {Promise<void>}
  */
-export async function advanceSupplementTask(task, body, submit) {
+export async function advanceSupplementTask(task, body, submit, deps = {}) {
   if (task.request) return task.request
   task.message = ''
-  const req = submit
-    ? requestCancelableJson(endpoints.salesKnowledgeSupplements, 'POST', body)
-    : requestCancelableJson(
-        `${endpoints.salesKnowledgeSupplements}/${encodeURIComponent(task.taskId)}`,
-        'GET',
-      )
-  task.request = req
-    .then((data) => {
-      if (
-        !data?.taskId ||
-        !['PENDING', 'PROCESSING', 'SUCCEEDED', 'FAILED'].includes(data.status)
-      ) {
+  task.conflict = ''
+
+  const supplementsBase = deps.supplementsUrl || endpoints.salesKnowledgeSupplements
+  let req
+  if (submit) {
+    const requestId =
+      String(body?.requestId || '').trim() ||
+      task.requestId ||
+      generateSupplementRequestId()
+    const payload = { ...body, requestId }
+    task.requestId = requestId
+    task.submittedBody = payload
+    rememberTask(task)
+    req = requestCancelableJson(supplementsBase, 'POST', payload, deps)
+  } else {
+    const taskId = toKnowledgeIdString(task.taskId)
+    req = requestCancelableJson(
+      `${supplementsBase}/${encodeURIComponent(taskId)}`,
+      'GET',
+      undefined,
+      deps,
+    )
+  }
+
+  const run = req
+    .then(data => {
+      const nextTaskId = toKnowledgeIdString(data?.taskId)
+      if (!nextTaskId || !VALID_STATUSES.includes(data?.status)) {
         throw new Error('知识库任务响应异常')
       }
+      const nextStatus = data.status
       Object.assign(task, {
-        status: data.status,
-        taskId: data.taskId,
-        message: data.status === 'FAILED' ? data.message || '整理失败' : '',
-        result: data.result || null,
+        status: nextStatus,
+        taskId: nextTaskId,
+        message: nextStatus === 'FAILED' ? data.message || '整理失败，请重试' : '',
+        conflict: '',
+        result: normalizeSupplementResult(data.result),
       })
       rememberTask(task)
     })
-    .catch((err) => {
+    .catch(err => {
+      if (task.request !== run) return
       task.message = err?.message || '网络异常，请重试'
+      task.conflict = err?.conflict || ''
+      if (err?.conflict === KNOWLEDGE_CONFLICT.REQUEST_ID_CONFLICT) {
+        task.requestId = ''
+        task.submittedBody = null
+        forgetTask(task)
+      } else if (!submit && err?.kind === KNOWLEDGE_ERROR_KIND.NOT_FOUND) {
+        task.taskId = ''
+        task.status = ''
+        forgetTask(task)
+      }
     })
     .finally(() => {
-      task.request = null
+      if (task.request === run) {
+        task.request = null
+      }
     })
-  return task.request
+
+  run.abort = req.abort
+  task.request = run
+  return run
+}
+
+/**
+ * 测试辅助：清空模块内内存任务缓存与会话标识。
+ *
+ * @returns {void}
+ */
+export function clearSupplementTaskCache() {
+  for (const existing of tasks.values()) {
+    existing.request?.abort?.()
+  }
+  tasks.clear()
+  sessionIdentity = ''
+  storageKey = ''
+  savedRefs = []
 }

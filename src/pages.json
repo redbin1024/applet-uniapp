@@ -1287,6 +1287,27 @@
           }
         },
         {
+          "path": "salesKnowledge/list/index",
+          "style": {
+            "navigationBarTitleText": "专家知识库",
+            "navigationBarBackgroundColor": "#ffffff",
+            "navigationBarTextStyle": "black",
+            "enablePullDownRefresh": true,
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
+          "path": "salesKnowledge/detail/index",
+          "style": {
+            "navigationBarTitleText": "知识条目详情",
+            "navigationBarBackgroundColor": "#ffffff",
+            "navigationBarTextStyle": "black",
+            "enableShareAppMessage": true,
+            "enableShareTimeline": true
+          }
+        },
+        {
           "path": "salesSection/sign/index",
           "style": {
             "navigationBarTitleText": "电子签名",

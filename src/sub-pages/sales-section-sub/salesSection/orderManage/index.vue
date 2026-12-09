@@ -1,20 +1,23 @@
 <template>
   <page-meta :page-style="visibility ? 'overflow: hidden;' : 'overflow: auto;'" />
   <view class="min-h-screen bg-gradient-wrapper">
-    <!-- 顶部吸顶状态 Tab -->
+    <!-- 顶部吸顶状态豆腐块 Tab -->
     <view class="tabs-container">
-      <view class="tabs-inner">
-        <view class="tab-list">
+      <view class="tab-grid">
+        <view
+          v-for="(tab, index) in TAB_OPTIONS"
+          :key="tab.key"
+          class="tab-tile"
+          :class="activeTab === index ? ['tab-active', tab.activeClass] : 'tab-inactive'"
+          @tap="handleTabChange(index)"
+        >
           <view
-            v-for="(tab, index) in TAB_OPTIONS"
-            :key="tab.key"
-            class="tab-item"
-            :class="activeTab === index ? ['tab-active', tab.activeClass] : 'tab-inactive'"
-            @tap="handleTabChange(index)"
+            class="tab-icon-box"
+            :class="activeTab === index ? 'tab-icon-box-active' : tab.iconBgClass"
           >
-            <view class="tab-dot" :class="activeTab === index ? 'tab-dot-active' : tab.dotClass"></view>
-            <text class="tab-label">{{ tab.label }}</text>
+            <view class="icon-svg tab-icon" :class="tab.iconClass"></view>
           </view>
+          <text class="tab-label">{{ tab.label }}</text>
         </view>
       </view>
     </view>
@@ -46,14 +49,6 @@
           </picker>
           <button v-if="date" class="month-filter-clear" @tap.stop="clearDateFilter">清除</button>
         </view>
-      </view>
-    </view>
-
-    <!-- 新增订单入口 -->
-    <view class="px-4 pb-4">
-      <view class="add-order-btn" @tap="openOrderAdd">
-        <view class="icon-svg icon-plus-circle add-icon"></view>
-        <text class="add-text">新增订单录入</text>
       </view>
     </view>
 
@@ -216,6 +211,18 @@
     <view v-if="types === 2" class="more-data-hint"><text>没有更多数据了</text></view>
     <view v-if="types === 1 && toLoad" class="more-data-hint"><text>努力加载中....</text></view>
 
+    <!-- 悬浮球体：新增订单录入 -->
+    <view
+      class="add-order-fab"
+      hover-class="add-order-fab-pressed"
+      aria-label="新增订单录入"
+      @tap="openOrderAdd"
+    >
+      <view class="fab-shine"></view>
+      <view class="icon-svg icon-plus fab-plus-icon"></view>
+      <text class="fab-label">新增</text>
+    </view>
+
     <!-- 交合同金 / 确认到店弹窗 -->
     <view v-if="visibility" class="pop_model" @tap="visibility = false">
       <view class="pop_main" @tap.stop>
@@ -257,9 +264,27 @@ import {
 } from '../../api.js'
 
 const TAB_OPTIONS = [
-  { key: 'all', label: '全部', activeClass: 'tab-active-all', dotClass: 'tab-dot-all' },
-  { key: 'deposit', label: '已交定金', activeClass: 'tab-active-deposit', dotClass: 'tab-dot-deposit' },
-  { key: 'contract', label: '已交合同金', activeClass: 'tab-active-contract', dotClass: 'tab-dot-contract' },
+  {
+    key: 'all',
+    label: '全部',
+    activeClass: 'tab-active-all',
+    iconClass: 'icon-receipt',
+    iconBgClass: 'tab-icon-all',
+  },
+  {
+    key: 'deposit',
+    label: '已交定金',
+    activeClass: 'tab-active-deposit',
+    iconClass: 'icon-coins',
+    iconBgClass: 'tab-icon-deposit',
+  },
+  {
+    key: 'contract',
+    label: '已交合同金',
+    activeClass: 'tab-active-contract',
+    iconClass: 'icon-file-signature',
+    iconBgClass: 'tab-icon-contract',
+  },
 ]
 
 const activeTab = ref(0)
@@ -518,8 +543,8 @@ onReachBottom(() => {
 .icon-calendar {
   -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='4' rx='2' ry='2'/%3E%3Cline x1='16' x2='16' y1='2' y2='6'/%3E%3Cline x1='8' x2='8' y1='2' y2='6'/%3E%3Cline x1='3' x2='21' y1='10' y2='10'/%3E%3C/svg%3E");
 }
-.icon-plus-circle {
-  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='12' x2='12' y1='8' y2='16'/%3E%3Cline x1='8' x2='16' y1='12' y2='12'/%3E%3C/svg%3E");
+.icon-plus {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='12' x2='12' y1='5' y2='19'/%3E%3Cline x1='5' x2='19' y1='12' y2='12'/%3E%3C/svg%3E");
 }
 .icon-wallet {
   -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4'/%3E%3Crect width='16' height='14' x='4' y='6' rx='2'/%3E%3Cpath d='M16 13h.01'/%3E%3C/svg%3E");
@@ -560,121 +585,115 @@ onReachBottom(() => {
 }
 
 .bg-gradient-wrapper {
-  background: linear-gradient(to bottom right, #f8fafc, rgba(239, 246, 255, 0.3), rgba(238, 242, 255, 0.4));
-  padding-bottom: 60rpx;
+  background: linear-gradient(to bottom right, #f8fafc, rgba(239, 246, 255, 0.35), rgba(238, 242, 255, 0.45));
+  padding-bottom: calc(160rpx + env(safe-area-inset-bottom));
 }
 
 .tabs-container {
   position: sticky;
   top: 0;
   z-index: 30;
-  padding: 16rpx 28rpx 20rpx;
-  background: #ffffff;
-  border-bottom: 2rpx solid #e2e8f0;
-  box-shadow: 0 8rpx 24rpx rgba(15, 23, 42, 0.07);
+  padding: 18rpx 24rpx 20rpx;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1rpx solid #e2e8f0;
+  box-shadow: 0 8rpx 24rpx rgba(15, 23, 42, 0.05);
 }
 
-.tabs-inner {
-  background: #e8f0fe;
-  border: 2rpx solid #bfd8ff;
-  border-radius: 26rpx;
-  padding: 8rpx;
+.tab-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16rpx;
 }
 
-.tab-list {
-  display: flex;
-  gap: 8rpx;
-}
-
-.tab-item {
+.tab-tile {
   position: relative;
-  flex: 1 1 0;
   min-width: 0;
-  height: 92rpx;
+  padding: 20rpx 12rpx 18rpx;
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  border-radius: 22rpx;
+  border: 2rpx solid transparent;
+  transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.tab-tile:active {
+  transform: scale(0.96);
+}
+
+.tab-icon-box {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 16rpx;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10rpx;
-  padding: 0 10rpx;
-  border-radius: 20rpx;
-  white-space: nowrap;
-  transition: all 0.2s ease;
 }
 
-.tab-item:active {
-  opacity: 0.85;
+.tab-icon {
+  width: 30rpx;
+  height: 30rpx;
+}
+
+.tab-icon-all {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.tab-icon-deposit {
+  background: #d1fae5;
+  color: #059669;
+}
+
+.tab-icon-contract {
+  background: #e0e7ff;
+  color: #4f46e5;
+}
+
+.tab-icon-box-active {
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
 }
 
 .tab-label {
-  font-size: 30rpx;
+  font-size: 26rpx;
   font-weight: 600;
-  line-height: 1;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
-.tab-dot {
-  width: 14rpx;
-  height: 14rpx;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.tab-dot-all {
-  background: #2563eb;
-}
-
-.tab-dot-deposit {
-  background: #10b981;
-}
-
-.tab-dot-contract {
-  background: #4f46e5;
-}
-
-.tab-dot-active {
-  background: #ffffff;
-  box-shadow: 0 0 0 4rpx rgba(255, 255, 255, 0.28);
+.tab-inactive {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  color: #334155;
+  box-shadow: 0 4rpx 12rpx rgba(15, 23, 42, 0.03);
 }
 
 .tab-active {
   color: #ffffff;
+  border-color: transparent;
 }
 
 .tab-active .tab-label {
-  font-size: 31rpx;
   font-weight: 700;
 }
 
-.tab-active::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  bottom: 8rpx;
-  transform: translateX(-50%);
-  width: 44rpx;
-  height: 6rpx;
-  border-radius: 999rpx;
-  background: rgba(255, 255, 255, 0.92);
-}
-
 .tab-active-all {
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-  box-shadow: 0 8rpx 20rpx rgba(37, 99, 235, 0.36);
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  box-shadow: 0 10rpx 22rpx rgba(37, 99, 235, 0.32);
 }
 
 .tab-active-deposit {
   background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-  box-shadow: 0 8rpx 20rpx rgba(5, 150, 105, 0.34);
+  box-shadow: 0 10rpx 22rpx rgba(5, 150, 105, 0.3);
 }
 
 .tab-active-contract {
-  background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
-  box-shadow: 0 8rpx 20rpx rgba(79, 70, 229, 0.34);
-}
-
-.tab-inactive {
-  color: #1e293b;
-  background: transparent;
+  background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%);
+  box-shadow: 0 10rpx 22rpx rgba(79, 70, 229, 0.3);
 }
 
 .search-bar-container {
@@ -768,36 +787,57 @@ onReachBottom(() => {
   border: 0;
 }
 
-.px-4 {
-  padding-left: 32rpx;
-  padding-right: 32rpx;
-}
-
-.pb-4 {
-  padding-bottom: 24rpx;
-}
-
-.add-order-btn {
-  background: #eff7ff;
-  border: 2rpx dashed #93c5fd;
-  border-radius: 32rpx;
-  height: 100rpx;
+.add-order-fab {
+  position: fixed;
+  right: 32rpx;
+  bottom: calc(52rpx + env(safe-area-inset-bottom));
+  z-index: 40;
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 26%, #60a5fa 0%, #2563eb 54%, #1e40af 100%);
+  box-shadow:
+    0 16rpx 30rpx rgba(37, 99, 235, 0.42),
+    0 6rpx 14rpx rgba(30, 64, 175, 0.25),
+    inset 0 3rpx 6rpx rgba(255, 255, 255, 0.42);
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12rpx;
+  gap: 2rpx;
+  overflow: hidden;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
 
-.add-icon {
-  width: 32rpx;
-  height: 32rpx;
-  color: #3b82f6;
+.add-order-fab-pressed {
+  transform: scale(0.92);
+  box-shadow: 0 8rpx 18rpx rgba(37, 99, 235, 0.35);
 }
 
-.add-text {
-  font-size: 28rpx;
-  font-weight: 600;
-  color: #3b82f6;
+.fab-shine {
+  position: absolute;
+  top: 10rpx;
+  left: 18rpx;
+  width: 44rpx;
+  height: 22rpx;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 100%);
+  transform: rotate(-22deg);
+  pointer-events: none;
+}
+
+.fab-plus-icon {
+  width: 38rpx;
+  height: 38rpx;
+  color: #ffffff;
+}
+
+.fab-label {
+  font-size: 20rpx;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.1;
+  letter-spacing: 1rpx;
 }
 
 .order-list {

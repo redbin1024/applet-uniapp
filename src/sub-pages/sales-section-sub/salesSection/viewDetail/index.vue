@@ -145,6 +145,7 @@
       :expert-advice="wholeRecommendation"
       :expert-plans="wholeExpertPlans"
       :expert-talk-tracks="wholeExpertTalkTracks"
+      :expert-issue-summary="wholeIssueSummary"
       :status="aiPanelStatus"
       :analysis="aiResult"
       title="AI 销售分析"
@@ -173,9 +174,11 @@
       :status="followUpReport.status"
       :follow-up-report="followUpReport"
       title="跟进 AI 分析"
+      :refreshable="true"
       :immersive="false"
       :context="analysisContext"
-      @retry="generateFollowUpAnalysis"
+      @retry="refreshFollowUpAnalysis"
+      @refresh="refreshFollowUpAnalysis"
       @close="closeFollowUpPanel"
     />
 
@@ -199,6 +202,15 @@ import { onLoad, onShow, onUnload } from '@dcloudio/uni-app'
 import { fetchCustomerDetail } from '../../api.js'
 import { useFollowUpAiAdvice } from '../../../../composables/useFollowUpAiAdvice.js'
 import AiAdvicePanel from '../../../../ui/AiAdvicePanel.vue'
+import { useSessionStore } from '../../../../stores/session.js'
+import {
+  buildCustomerCacheKey,
+  buildFollowUpLogsFingerprint,
+  getCachedAiResult,
+  replayCustomerAnalysis,
+  replayCustomerExpert,
+  setCachedAiResult,
+} from '../../../../utils/aiAdviceCache.js'
 import {
   analyzeCustomer,
   analyzeCustomerExpertAdvice,
@@ -208,6 +220,8 @@ import {
   ERROR_KIND,
   toIdString,
 } from '../../services/customerAiAnalysis.js'
+
+const session = useSessionStore()
 
 const customerId = ref('')
 const detail = ref({})
@@ -226,6 +240,7 @@ const {
   abortFollowUpAnalysis,
   openFollowUpAnalysis,
   generateFollowUpAnalysis,
+  refreshFollowUpAnalysis,
   closeFollowUpPanel,
   onFollowUpBackClose,
   onFollowUpAfterLeave,
@@ -249,6 +264,7 @@ const wholeExpertStatus = ref('idle')
 const wholeExpertError = ref('')
 const wholeExpertPlans = ref([])
 const wholeExpertTalkTracks = ref([])
+const wholeIssueSummary = ref('')
 const wholeRationale = ref('')
 const wholeRecommendation = ref('')
 
@@ -351,6 +367,7 @@ function normalizeAiResult(raw, options) {
 
   return {
     customerName: String(data.customerName || '').trim(),
+    issueSummary: String(data.issueSummary || '').trim(),
     issuePlans: Array.isArray(data.issuePlans) ? data.issuePlans : [],
     followUpCount: Number(data.followUpCount) || 0,
     analyzedAtShort: formatAnalyzedAt(data.analyzedAt),
@@ -438,12 +455,25 @@ function handleAiError(error) {
 }
 
 /**
- * 发起整体客资小叮当专家建议（优先流式，不支持时回退同步）。
+ * 获取当前会话下的 AI 缓存作用域与客户跟进指纹。
+ *
+ * @returns {{ scope: { tenantId: string, userId: string }, fingerprint: string }}
+ */
+function getCustomerCacheContext() {
+  return {
+    scope: { tenantId: session.tenantId, userId: session.userId },
+    fingerprint: buildFollowUpLogsFingerprint(followUpLogs.value),
+  }
+}
+
+/**
+ * 发起整体客资小叮当专家建议（命中缓存时流式回放，强制刷新或未命中时请求接口并写入缓存）。
  *
  * @param {string} id 客户 ID
+ * @param {{ forceRefresh?: boolean }} [options={}] 请求选项
  * @returns {void}
  */
-function loadWholeExpert(id) {
+function loadWholeExpert(id, { forceRefresh = false } = {}) {
   wholeGeneration += 1
   const gen = wholeGeneration
   wholeTask?.abort?.()
@@ -451,38 +481,68 @@ function loadWholeExpert(id) {
   wholeExpertError.value = ''
   wholeExpertPlans.value = []
   wholeExpertTalkTracks.value = []
+  wholeIssueSummary.value = ''
   wholeRationale.value = ''
   wholeRecommendation.value = ''
 
-  const finish = (report) => {
+  const { scope, fingerprint } = getCustomerCacheContext()
+  const expertCacheKey = buildCustomerCacheKey('expert', id, fingerprint)
+
+  const applySection = (field, value) => {
     if (gen !== wholeGeneration) return
+    if (field === 'issuePlans' && Array.isArray(value)) wholeExpertPlans.value = value
+    if (field === 'talkTracks' && Array.isArray(value)) wholeExpertTalkTracks.value = value
+    if (field === 'issueSummary' && typeof value === 'string') wholeIssueSummary.value = value.trim()
+    if (field === 'customerAnalysis' && typeof value === 'string') wholeRationale.value = value
+    if (field === 'expertAdvice' && typeof value === 'string') wholeRecommendation.value = value
+  }
+
+  const finish = (report, { fromCache = false } = {}) => {
+    if (gen !== wholeGeneration) return
+    wholeTask = null
     wholeExpertStatus.value = 'done'
     wholeExpertPlans.value = Array.isArray(report?.issuePlans) ? report.issuePlans : []
     wholeExpertTalkTracks.value = Array.isArray(report?.talkTracks) ? report.talkTracks : []
+    wholeIssueSummary.value = String(report?.issueSummary || '').trim()
     wholeRationale.value = report?.customerAnalysis || ''
     wholeRecommendation.value = report?.expertAdvice || ''
+    const hasUsefulData = Boolean(
+      wholeExpertPlans.value.length ||
+        wholeExpertTalkTracks.value.length ||
+        wholeRationale.value ||
+        wholeRecommendation.value,
+    )
+    if (!fromCache && hasUsefulData) {
+      setCachedAiResult(scope, expertCacheKey, report)
+    }
   }
   const fail = (error) => {
     if (gen !== wholeGeneration) return
+    wholeTask = null
     wholeExpertStatus.value = 'error'
     wholeExpertError.value = resolveAiErrorMessage(error)
   }
 
+  if (!forceRefresh) {
+    const cached = getCachedAiResult(scope, expertCacheKey)
+    if (cached) {
+      wholeTask = replayCustomerExpert(cached, {
+        onSection: applySection,
+        onResult: report => finish(report, { fromCache: true }),
+      })
+      return
+    }
+  }
+
   if (!supportsChunkedRequest()) {
     wholeTask = analyzeCustomerExpertAdvice(id)
-    wholeTask.then(finish, fail)
+    wholeTask.then(report => finish(report), fail)
     return
   }
 
   wholeTask = streamAnalyzeCustomerExpertAdvice(id, {
-    onSection: (field, value) => {
-      if (gen !== wholeGeneration) return
-      if (field === 'issuePlans' && Array.isArray(value)) wholeExpertPlans.value = value
-      if (field === 'talkTracks' && Array.isArray(value)) wholeExpertTalkTracks.value = value
-      if (field === 'customerAnalysis' && typeof value === 'string') wholeRationale.value = value
-      if (field === 'expertAdvice' && typeof value === 'string') wholeRecommendation.value = value
-    },
-    onResult: finish,
+    onSection: applySection,
+    onResult: report => finish(report),
     onError: fail,
   })
 }
@@ -494,22 +554,23 @@ function loadWholeExpert(id) {
  */
 function retryWholeExpert() {
   if (aiCustomerId.value && wholeExpertStatus.value === 'error') {
-    loadWholeExpert(aiCustomerId.value)
+    loadWholeExpert(aiCustomerId.value, { forceRefresh: true })
   }
 }
 
 /**
- * 发起整体客资 AI 综合分析（流式优先，同步兜底）。
+ * 发起整体客资 AI 综合分析（命中缓存时流式回放，未命中或刷新时实时请求并缓存）。
  *
  * @param {string} id 客户 ID
+ * @param {{ forceRefresh?: boolean }} [options={}] 请求选项
  * @returns {void}
  */
-function loadAiAnalysis(id) {
+function loadAiAnalysis(id, { forceRefresh = false } = {}) {
   const key = toIdString(id)
   if (!key || aiLoading.value) return
 
   const seq = beginAiRequest()
-  loadWholeExpert(key)
+  loadWholeExpert(key, { forceRefresh })
 
   aiRawResult = {}
   aiThinkingFull = ''
@@ -522,18 +583,45 @@ function loadAiAnalysis(id) {
   aiResult.value = null
   aiResultVisible.value = false
 
+  const { scope, fingerprint } = getCustomerCacheContext()
+  const analysisCacheKey = buildCustomerCacheKey('analysis', key, fingerprint)
+
+  const handleDone = (data, { fromCache = false } = {}) => {
+    if (seq !== aiSeq) return
+    aiTask = null
+    aiRawResult = data || {}
+    const result = applyAiResult(data, false)
+    if (!fromCache && result.hasContent) {
+      setCachedAiResult(scope, analysisCacheKey, data)
+    }
+    aiPanelStatus.value = 'done'
+    aiMeta.value = aiMetaOf(result)
+    aiLoading.value = false
+    aiStreaming.value = false
+    aiError.value = ''
+    aiThinking.value = ''
+  }
+
+  if (!forceRefresh) {
+    const cached = getCachedAiResult(scope, analysisCacheKey)
+    if (cached) {
+      aiStreaming.value = true
+      aiTask = replayCustomerAnalysis(cached, {
+        onSection: (field, value) => {
+          if (seq !== aiSeq) return
+          aiRawResult = { ...aiRawResult, [field]: value }
+          applyAiResult(aiRawResult, true)
+        },
+        onResult: data => handleDone(data, { fromCache: true }),
+      })
+      return
+    }
+  }
+
   if (!supportsChunkedRequest()) {
     aiTask = analyzeCustomer(key)
     aiTask
-      .then((data) => {
-        if (seq !== aiSeq) return
-        const result = applyAiResult(data, false)
-        aiPanelStatus.value = 'done'
-        aiMeta.value = aiMetaOf(result)
-        aiLoading.value = false
-        aiStreaming.value = false
-        aiError.value = ''
-      })
+      .then((data) => handleDone(data))
       .catch((err) => {
         if (seq !== aiSeq) return
         handleAiError(err)
@@ -553,18 +641,7 @@ function loadAiAnalysis(id) {
       aiRawResult = { ...aiRawResult, [field]: value }
       applyAiResult(aiRawResult, true)
     },
-    onResult: (data) => {
-      if (seq !== aiSeq) return
-      aiTask = null
-      aiRawResult = data || {}
-      const result = applyAiResult(data, false)
-      aiPanelStatus.value = 'done'
-      aiMeta.value = aiMetaOf(result)
-      aiLoading.value = false
-      aiStreaming.value = false
-      aiError.value = ''
-      aiThinking.value = ''
-    },
+    onResult: (data) => handleDone(data),
     onError: (err) => {
       if (seq !== aiSeq) return
       aiTask = null
@@ -619,7 +696,7 @@ function closeAiPanel() {
  */
 function refreshAiAnalysis() {
   if (!aiCustomerId.value || aiLoading.value) return
-  loadAiAnalysis(aiCustomerId.value)
+  loadAiAnalysis(aiCustomerId.value, { forceRefresh: true })
 }
 
 /**

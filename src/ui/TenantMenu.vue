@@ -80,6 +80,14 @@
       <view class="card-title">销售实战训练</view>
       <view class="card-desc">场景话术与应对技巧</view>
     </view>
+    <view class="tenant-card" @tap="onMenuClick('sales_knowledge')">
+      <view class="icon-wrapper grad-indigo">
+        <view class="icon-svg icon-sparkles"></view>
+        <text class="ai-badge">AI</text>
+      </view>
+      <view class="card-title">专家知识库</view>
+      <view class="card-desc">本门店经验与话术沉淀</view>
+    </view>
   </view>
 
   <!-- CHEF 厨师专属菜单 -->
@@ -145,6 +153,14 @@
       <view class="icon-wrapper grad-teal"><view class="icon-svg icon-clipboard"></view></view>
       <view class="card-title">销售实战训练</view>
       <view class="card-desc">场景话术与应对技巧</view>
+    </view>
+    <view v-if="canAccessSalesKnowledge" class="tenant-card" @tap="onMenuClick('sales_knowledge')">
+      <view class="icon-wrapper grad-indigo">
+        <view class="icon-svg icon-sparkles"></view>
+        <text class="ai-badge">AI</text>
+      </view>
+      <view class="card-title">专家知识库</view>
+      <view class="card-desc">本门店经验与话术沉淀</view>
     </view>
     <view class="tenant-card" @tap="onMenuClick('other')">
       <view class="icon-wrapper grad-violet"><view class="icon-svg icon-settings"></view></view>
@@ -218,6 +234,14 @@
       <view class="card-title">销售实战训练</view>
       <view class="card-desc">场景话术与应对技巧</view>
     </view>
+    <view v-if="canAccessSalesKnowledge" class="tenant-card" @tap="onMenuClick('sales_knowledge')">
+      <view class="icon-wrapper grad-indigo">
+        <view class="icon-svg icon-sparkles"></view>
+        <text class="ai-badge">AI</text>
+      </view>
+      <view class="card-title">专家知识库</view>
+      <view class="card-desc">本门店经验与话术沉淀</view>
+    </view>
   </view>
 </template>
 
@@ -255,6 +279,7 @@ const roleCode = computed(() => session.role || '')
 const isRoomSystem = computed(() => session.isRoomSystem)
 const isAdmin = computed(() => ['ADMIN', 'APP_SUPER_ADMIN', 'BOSS'].includes(roleCode.value))
 const canViewBusinessDashboard = computed(() => REPORT_ROLES.includes(roleCode.value))
+const canAccessSalesKnowledge = computed(() => session.canAccessSalesKnowledge)
 
 /**
  * 同步当前登录会话状态，确保切回页面时菜单权限与 Pinia 保持最新。
@@ -303,6 +328,7 @@ function onMenuClick(id) {
     'material',
     'menu_manage',
     'sales_training',
+    'sales_knowledge',
   ]
   const postpartumAllowed = [
     'partum',
@@ -312,7 +338,7 @@ function onMenuClick(id) {
     'postpartum_order',
     'material',
   ]
-  const salesManagerAllowed = ['customer', 'order', 'room', 'analytics', 'sales_training']
+  const salesManagerAllowed = ['customer', 'order', 'room', 'analytics', 'sales_training', 'sales_knowledge']
 
   if (currentRole === 'SALES_MANAGER' && !salesManagerAllowed.includes(id)) {
     uni.showToast({ title: '暂无权限', icon: 'none' })
@@ -385,6 +411,7 @@ function onMenuClick(id) {
     ai_customer_analysis: '/sub-pages/sales-section-sub/salesSection/aiAnalysis/index',
     analytics: DATA_ANALYSIS_PATH,
     sales_training: '/sub-pages/sales-training-sub/index/index',
+    sales_knowledge: '/sub-pages/sales-section-sub/salesKnowledge/list/index',
     material: '/sub-pages/material-sub/material/index/index',
     menu_manage: '/pages/customerMenu/add/index',
     other: '/sub-pages/guest-capital-sub/otherFunctions/index',
