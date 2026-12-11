@@ -17,6 +17,14 @@
       }
     },
     {
+      "path": "pages/newLogin/aiExperience/index",
+      "style": {
+        "navigationStyle": "custom",
+        "enableShareAppMessage": true,
+        "enableShareTimeline": true
+      }
+    },
+    {
       "path": "pages/newLogin/register/register",
       "style": {
         "navigationStyle": "custom",

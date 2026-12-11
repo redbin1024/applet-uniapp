@@ -1,4 +1,5 @@
 import { ref } from 'vue'
+import { getAiAdviceRequestUrl } from '../utils/aiAdviceRequest.js'
 import { endpoints } from '../api/client.js'
 import { clientConfig } from '../api/environment.js'
 import {
@@ -47,16 +48,20 @@ export function canUseFollowUpAi() {
  * 构造跟进 AI 接口请求头。
  *
  * @param {boolean} [stream=false] 是否为 SSE 流式请求
+ * @param {{ includeAuth?: boolean }} [options={}] 请求头附加选项
  * @returns {Record<string, string>} 请求头对象
  */
-function buildAiHeaders(stream = false) {
+function buildAiHeaders(stream = false, options = {}) {
+  const includeAuth = options.includeAuth !== false
   const headers = {
     'content-type': 'application/json',
     Clientid: clientConfig.clientId,
     'content-language': 'zh_CN',
   }
-  const token = getSessionStore().token
-  if (token) headers.Authorization = `Bearer ${token}`
+  if (includeAuth) {
+    const token = getSessionStore().token
+    if (token) headers.Authorization = `Bearer ${token}`
+  }
   if (stream) headers.Accept = 'text/event-stream, application/json'
   return headers
 }
@@ -223,13 +228,15 @@ function createEmptyReport() {
  * 同步调用单条跟进专家建议接口（用于不支持分块接收的低版本基础库兜底）。
  *
  * @param {Record<string, any>} body 请求体
+ * @param {{ publicMode?: boolean, forceRefresh?: boolean }} [options={}] 调用选项
  * @returns {Promise<Record<string, any>> & { abort?: () => void }} 同步请求 Promise
  */
-function requestExpertAdviceSync(body) {
+function requestExpertAdviceSync(body, options = {}) {
+  const publicMode = options.publicMode === true
   let task = null
   const promise = new Promise((resolve, reject) => {
     task = uni.request({
-      url: endpoints.customerFollowUpExpertAdvice,
+      url: getAiAdviceRequestUrl(endpoints.customerFollowUpExpertAdvice, options.forceRefresh),
       method: 'POST',
       header: buildAiHeaders(false),
       data: body,
@@ -238,8 +245,14 @@ function requestExpertAdviceSync(body) {
         const resp = res.data
         const code = resp?.code
         if (res.statusCode === 401 || code === 401) {
-          redirectToLogin()
-          reject(makeSseError(SSE_ERROR_KIND.AUTH, '登录已过期，请重新登录', code))
+          if (!publicMode) redirectToLogin()
+          reject(
+            makeSseError(
+              SSE_ERROR_KIND.AUTH,
+              publicMode ? resp?.msg || '当前暂未开放免登录访问，请登录后体验' : '登录已过期，请重新登录',
+              code,
+            ),
+          )
           return
         }
         if (res.statusCode === 403 || code === 403) {
@@ -267,10 +280,13 @@ function requestExpertAdviceSync(body) {
  * 单条跟进记录 AI 专家分析组合式函数，封装流式 SSE 接收、同步兜底与 page-container 返回拦截。
  *
  * @param {() => string} [getCustomerId] 获取当前客户 ID 的回调（用于切换客资时隔离异步结果）
+ * @param {{ publicMode?: boolean, requireSummary?: boolean }} [config={}] 可选运行模式配置
  * @returns {Record<string, any>} AI 面板响应式状态与控制方法
  */
-export function useFollowUpAiAdvice(getCustomerId = () => '') {
-  const followUpAiEnabled = ref(canUseFollowUpAi())
+export function useFollowUpAiAdvice(getCustomerId = () => '', config = {}) {
+  const publicMode = config?.publicMode === true
+  const requireSummary = config?.requireSummary === true
+  const followUpAiEnabled = ref(publicMode ? true : canUseFollowUpAi())
   const followUpPanelVisible = ref(false)
   const followUpReport = ref(createEmptyReport())
   const analysisContent = ref('')
@@ -312,7 +328,7 @@ export function useFollowUpAiAdvice(getCustomerId = () => '') {
    * 刷新当前账号的 AI 功能权限标志。
    */
   function updateFollowUpAiPermission() {
-    followUpAiEnabled.value = canUseFollowUpAi()
+    followUpAiEnabled.value = publicMode ? true : canUseFollowUpAi()
   }
 
   /**
@@ -380,13 +396,15 @@ export function useFollowUpAiAdvice(getCustomerId = () => '') {
   function generateFollowUpAnalysis(options = {}) {
     const forceRefresh = options?.forceRefresh === true
     if (!followUpPanelVisible.value || followUpReport.value.status === 'streaming') return
-    if (!canUseFollowUpAi()) {
+    if (!publicMode && !canUseFollowUpAi()) {
       uni.showToast({ title: '当前账号无 AI 分析权限', icon: 'none' })
       return
     }
-    const checked = validateFollowUpText(analysisContent.value, analysisSummary.value || undefined, {
-      allowOmittedSummary: true,
-    })
+    const checked = validateFollowUpText(
+      analysisContent.value,
+      requireSummary ? analysisSummary.value : analysisSummary.value || undefined,
+      { allowOmittedSummary: !requireSummary },
+    )
     if (!checked.ok) {
       uni.showToast({ title: checked.message, icon: 'none' })
       return
@@ -397,12 +415,14 @@ export function useFollowUpAiAdvice(getCustomerId = () => '') {
     const session = getSessionStore()
     const snapshotCustomerId = getCustomerId()
     const snapshotToken = session.token
-    const cacheScope = { tenantId: session.tenantId, userId: session.userId }
+    const cacheScope = publicMode && !session.token
+      ? { tenantId: 'public-trial', userId: 'guest' }
+      : { tenantId: session.tenantId, userId: session.userId }
     const isCurrent = () =>
       currentRun === run &&
       followUpPanelVisible.value &&
       getCustomerId() === snapshotCustomerId &&
-      getSessionStore().token === snapshotToken
+      (publicMode || getSessionStore().token === snapshotToken)
 
     followUpReport.value = { ...createEmptyReport(), status: 'streaming', data: createEmptyAdvice() }
     const { body } = checked
@@ -478,9 +498,10 @@ export function useFollowUpAiAdvice(getCustomerId = () => '') {
 
     if (supportsChunkedRequest()) {
       run.request = openSseStream({
-        url: endpoints.customerFollowUpExpertAdviceStream,
+        url: getAiAdviceRequestUrl(endpoints.customerFollowUpExpertAdviceStream, forceRefresh),
         data: body,
         header: buildAiHeaders(true),
+        redirectOnAuthError: !publicMode,
         requestTimeout: REQUEST_TIMEOUT,
         onEvent(evt) {
           if (!isCurrent()) return false
@@ -504,7 +525,7 @@ export function useFollowUpAiAdvice(getCustomerId = () => '') {
         onError: fail,
       })
     } else {
-      const req = requestExpertAdviceSync(body)
+      const req = requestExpertAdviceSync(body, { publicMode, forceRefresh })
       run.request = req
       req.then(res => finish(res), fail)
     }
@@ -526,12 +547,14 @@ export function useFollowUpAiAdvice(getCustomerId = () => '') {
    * @returns {boolean} 是否成功打开面板
    */
   function openFollowUpAnalysis({ content, issueSummary, context = '' }) {
-    if (!canUseFollowUpAi()) {
+    if (!publicMode && !canUseFollowUpAi()) {
       uni.showToast({ title: '当前账号无 AI 分析权限', icon: 'none' })
       return false
     }
     const summary = typeof issueSummary === 'string' ? issueSummary.trim() : ''
-    const checked = validateFollowUpText(content, summary || undefined, { allowOmittedSummary: true })
+    const checked = validateFollowUpText(content, requireSummary ? summary : summary || undefined, {
+      allowOmittedSummary: !requireSummary,
+    })
     if (!checked.ok) {
       uni.showToast({ title: checked.message, icon: 'none' })
       return false

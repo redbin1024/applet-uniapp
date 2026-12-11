@@ -256,6 +256,7 @@ export function createSseParser(onEvent) {
  */
 export function openSseStream(options = {}) {
   const { onEvent, onError, onComplete } = options
+  const redirectOnAuthError = options.redirectOnAuthError !== false
   const idleTimeout = options.idleTimeout || IDLE_TIMEOUT
   const totalTimeout = options.totalTimeout || TOTAL_TIMEOUT
 
@@ -360,8 +361,17 @@ export function openSseStream(options = {}) {
         finish()
 
         if (status === 401 || code === 401) {
-          redirectToLogin()
-          onError?.(makeSseError(SSE_ERROR_KIND.AUTH, '登录已过期，请重新登录', code, status))
+          if (redirectOnAuthError) redirectToLogin()
+          onError?.(
+            makeSseError(
+              SSE_ERROR_KIND.AUTH,
+              redirectOnAuthError
+                ? '登录已过期，请重新登录'
+                : parsed?.msg || '当前暂未开放免登录访问，请登录后体验',
+              code,
+              status,
+            ),
+          )
           return
         }
         if (status === 403 || code === 403) {

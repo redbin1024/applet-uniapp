@@ -3,17 +3,30 @@
   <view class="page-container">
     <PageNavigation :background="bgColor" :color="wzColor" title="AI 客资分析" :back="true" />
 
-    <!-- 吸顶头部：专属私有模型训练 + 月份 + 意向 Tab + 搜索筛选 -->
-    <view class="ai-header" :style="{ top: navTotalHeight + 'px' }">
-      <view class="ai-month-row" :class="{ 'is-month-only': !canAccessSalesKnowledge }">
-        <view
-          v-if="canAccessSalesKnowledge"
-          class="ai-knowledge-entry"
-          @tap="handleOpenKnowledgeBase"
-        >
-          <text>专属私有模型训练</text>
-          <text class="ai-knowledge-arrow">›</text>
+    <!-- 顶部功能豆腐块：体验 AI 赋能 / 销售实战训练 -->
+    <view class="ai-tile-section">
+      <view class="ai-tile-grid">
+        <view class="ai-tile-card" @tap="handleOpenAiExperience">
+          <view class="ai-tile-icon tile-grad-blue">
+            <view class="tile-svg tile-svg-bolt"></view>
+            <text class="tile-ai-badge">AI</text>
+          </view>
+          <text class="ai-tile-title">体验 AI 赋能</text>
         </view>
+
+        <view class="ai-tile-card" @tap="handleOpenSalesTraining">
+          <view class="ai-tile-icon tile-grad-teal">
+            <view class="tile-svg tile-svg-clipboard"></view>
+          </view>
+          <text class="ai-tile-title">销售实战训练</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 吸顶头部：月份 + 意向 Tab + 搜索筛选 -->
+    <view class="ai-header" :style="{ top: navTotalHeight + 'px' }">
+      <view class="ai-month-row">
+        <text class="ai-section-label">客资跟进分析</text>
         <picker
           mode="date"
           fields="month"
@@ -162,7 +175,7 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
+import { ref } from 'vue'
 import { onLoad, onShow, onUnload, onPageScroll, onReachBottom } from '@dcloudio/uni-app'
 import PageNavigation from '../../../../ui/PageNavigation.vue'
 import AiAdvicePanel from '../../../../ui/AiAdvicePanel.vue'
@@ -176,7 +189,6 @@ import { fetchFollowedLogs } from '../../api.js'
 const LOG_PAGE_SIZE = 10
 
 const session = useSessionStore()
-const canAccessSalesKnowledge = computed(() => session.canAccessSalesKnowledge)
 
 const selectedMonth = ref('')
 const currentMonth = ref('')
@@ -512,16 +524,21 @@ function getIntentCount(index) {
 }
 
 /**
- * 跳转租户专属私有模型训练列表页。
+ * 跳转销售实战训练页。
  *
  * @returns {void}
  */
-function handleOpenKnowledgeBase() {
-  if (!canAccessSalesKnowledge.value) {
-    uni.showToast({ title: '暂无权限', icon: 'none' })
-    return
-  }
-  uni.navigateTo({ url: '/sub-pages/sales-section-sub/salesKnowledge/list/index' })
+function handleOpenSalesTraining() {
+  uni.navigateTo({ url: '/sub-pages/sales-training-sub/index/index' })
+}
+
+/**
+ * 跳转体验 AI 赋能页。
+ *
+ * @returns {void}
+ */
+function handleOpenAiExperience() {
+  uni.navigateTo({ url: '/pages/newLogin/aiExperience/index' })
 }
 
 /**
@@ -616,41 +633,208 @@ onReachBottom(() => {
   box-shadow: 0 8rpx 20rpx rgba(15, 23, 42, 0.04);
 }
 
+.ai-tile-section {
+  padding: 16rpx 24rpx 14rpx;
+}
+
+.ai-tile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16rpx;
+}
+
+.ai-tile-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14rpx;
+  padding: 22rpx 12rpx 20rpx;
+  border-radius: 22rpx;
+  background: #ffffff;
+  border: 1rpx solid #e6edf7;
+  box-shadow: 0 4rpx 14rpx rgba(15, 23, 42, 0.04);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.ai-tile-card:active {
+  transform: scale(0.96);
+  box-shadow: 0 2rpx 8rpx rgba(15, 23, 42, 0.05);
+}
+
+.ai-tile-icon {
+  position: relative;
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tile-grad-teal {
+  background: linear-gradient(135deg, #14b8a6 0%, #0f766e 100%);
+  box-shadow: 0 8rpx 18rpx rgba(20, 184, 166, 0.24);
+}
+
+.tile-grad-blue {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  box-shadow: 0 8rpx 18rpx rgba(37, 99, 235, 0.24);
+}
+
+.tile-svg {
+  width: 40rpx;
+  height: 40rpx;
+  background-color: #ffffff;
+  -webkit-mask-size: cover;
+  mask-size: cover;
+}
+
+.tile-svg-clipboard {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='8' height='4' x='8' y='2' rx='1' ry='1'/%3E%3Cpath d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/%3E%3Cpath d='M12 11h4'/%3E%3Cpath d='M12 16h4'/%3E%3Cpath d='M8 11h.01'/%3E%3Cpath d='M8 16h.01'/%3E%3C/svg%3E");
+}
+
+.tile-svg-bolt {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 2 3 14h9l-1 8 10-12h-9l1-8z'/%3E%3C/svg%3E");
+}
+
+.tile-ai-badge {
+  position: absolute;
+  top: -8rpx;
+  right: -12rpx;
+  padding: 0 8rpx;
+  border: 2rpx solid #ffffff;
+  border-radius: 999rpx;
+  background: #ede9fe;
+  color: #6d28d9;
+  font-size: 18rpx;
+  font-weight: 700;
+  line-height: 24rpx;
+}
+
+.ai-tile-title {
+  font-size: 23rpx;
+  font-weight: 600;
+  color: #1e293b;
+  line-height: 1.3;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
 .ai-month-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14rpx 24rpx 10rpx;
+  gap: 12rpx;
+  padding: 14rpx 24rpx 8rpx;
 }
 
-.ai-month-row.is-month-only {
-  justify-content: flex-end;
-}
-
-.ai-knowledge-entry {
-  display: inline-flex;
-  align-items: center;
-  gap: 6rpx;
-  padding: 10rpx 24rpx;
-  border-radius: 999rpx;
-  background: #eff6ff;
-  border: 1rpx solid #bfdbfe;
-  color: #1d4ed8;
-  font-size: 24rpx;
-  font-weight: 600;
-}
-
-.ai-knowledge-arrow {
-  font-size: 28rpx;
-  line-height: 1;
+.ai-section-label {
+  font-size: 27rpx;
+  font-weight: 700;
+  color: #0f172a;
 }
 
 .ai-month-button {
-  gap: 12rpx;
+  gap: 10rpx;
+  padding: 8rpx 16rpx;
+  flex-shrink: 0;
 }
 
 .ai-month-button .filter-value {
+  font-size: 25rpx;
+}
+
+/* 意向筛选单行胶囊按钮 */
+.ai-header .intent-tabs {
+  gap: 10rpx;
+  padding: 10rpx 24rpx 14rpx;
+  border-bottom: none;
+}
+
+.ai-header .intent-tab {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 2rpx;
+  min-height: 76rpx;
+  padding: 16rpx 4rpx;
+  box-sizing: border-box;
+  border-width: 2rpx;
+  border-color: transparent;
+  border-radius: 999rpx;
+  background-color: #f4f6f9;
+  color: #64748b;
+}
+
+.ai-header .intent-tab.intent-high {
+  background-color: #eef3ff;
+  color: #2563eb;
+}
+
+.ai-header .intent-tab.intent-medium {
+  background-color: #fff4ec;
+  color: #c25712;
+}
+
+.ai-header .intent-tab.intent-low {
+  background-color: #edf9f3;
+  color: #0f8a58;
+}
+
+.ai-header .intent-tab.intent-all {
+  background-color: #f4f6f9;
+  color: #64748b;
+}
+
+.ai-header .intent-tab.intent-high.active {
+  background-color: #dbe6ff;
+  border-color: #93b4ff;
+  color: #1456f0;
+}
+
+.ai-header .intent-tab.intent-medium.active {
+  background-color: #ffe4d1;
+  border-color: #f7b281;
+  color: #a84608;
+}
+
+.ai-header .intent-tab.intent-low.active {
+  background-color: #d4f3e5;
+  border-color: #7dd8b0;
+  color: #08734c;
+}
+
+.ai-header .intent-tab.intent-all.active {
+  background-color: #e8edf5;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+.ai-header .intent-name {
   font-size: 26rpx;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.ai-header .intent-tab.active .intent-name {
+  font-weight: 700;
+}
+
+.ai-header .intent-count {
+  font-size: 23rpx;
+  margin-top: 0;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.ai-header .intent-tab .active-line {
+  display: none;
 }
 
 .ai-list-section {

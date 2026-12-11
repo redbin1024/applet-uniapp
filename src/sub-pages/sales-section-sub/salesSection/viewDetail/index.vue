@@ -535,7 +535,7 @@ function loadWholeExpert(id, { forceRefresh = false } = {}) {
   }
 
   if (!supportsChunkedRequest()) {
-    wholeTask = analyzeCustomerExpertAdvice(id)
+    wholeTask = analyzeCustomerExpertAdvice(id, { forceRefresh })
     wholeTask.then(report => finish(report), fail)
     return
   }
@@ -544,7 +544,7 @@ function loadWholeExpert(id, { forceRefresh = false } = {}) {
     onSection: applySection,
     onResult: report => finish(report),
     onError: fail,
-  })
+  }, { forceRefresh })
 }
 
 /**
@@ -619,7 +619,7 @@ function loadAiAnalysis(id, { forceRefresh = false } = {}) {
   }
 
   if (!supportsChunkedRequest()) {
-    aiTask = analyzeCustomer(key)
+    aiTask = analyzeCustomer(key, { forceRefresh })
     aiTask
       .then((data) => handleDone(data))
       .catch((err) => {
@@ -647,7 +647,7 @@ function loadAiAnalysis(id, { forceRefresh = false } = {}) {
       aiTask = null
       handleAiError(err)
     },
-  })
+  }, { forceRefresh })
 }
 
 /**

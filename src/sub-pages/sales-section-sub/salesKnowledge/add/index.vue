@@ -87,126 +87,105 @@
         </view>
       </view>
 
-      <!-- 必填项 1：跟进记录 -->
-      <view class="fb-card">
-        <view class="fb-card-head">
-          <text class="fb-label">
-            跟进记录<text class="fb-required"> *</text>
-          </text>
-          <view class="fb-head-actions">
-            <view
-              class="fb-tool-btn fb-voice-btn"
-              :class="{
-                'is-selected': isVoiceTarget('problem'),
-                'is-recording': isVoiceRecordingTarget('problem'),
-              }"
-              @tap="openVoiceSheet('problem')"
-            >
-              <view class="fb-mic-icon"></view>
-              <text>{{ isVoiceRecordingTarget('problem') ? '录音中' : '语音' }}</text>
-            </view>
-            <view
-              v-if="isAiMode"
-              class="fb-tool-btn fb-import-btn"
-              :class="{ 'is-empty': !hasSourceMaterial('problem') }"
-              @tap="requestImportField('problem')"
-            >
-              <text>引入内容</text>
-            </view>
-            <view
-              v-if="form.problem"
-              class="fb-tool-btn fb-clear-btn"
-              @tap="clearField('problem')"
-            >
-              <text>清空</text>
-            </view>
-          </view>
+      <!-- AI 补充训练模式：跟进记录与问题总结固定展示，紧凑低占比 -->
+      <view v-if="isAiMode" class="fb-context-card">
+        <view class="fb-context-row">
+          <text class="fb-context-label">跟进记录</text>
+          <text class="fb-context-text">{{ form.problem }}</text>
         </view>
-        <textarea
-          :value="form.problem"
-          class="fb-input fb-input-problem"
-          :class="{ 'is-voice-active': isVoiceTarget('problem') }"
-          :auto-height="true"
-          :disabled="formLocked"
-          maxlength="120"
-          :placeholder="
-            isAiMode
-              ? '请填写、语音输入或点击「引入内容」导入跟进记录核心问题（必填，最多 120 字）'
-              : '请填写或语音输入跟进记录核心问题（必填，最多 120 字）'
-          "
-          :adjust-position="true"
-          cursor-spacing="24"
-          @input="onEditTextField('problem', $event)"
-        />
-        <view class="fb-meta">
-          <text>必填，最多 120 字</text>
-          <text>{{ form.problem.length }} / 120</text>
+        <view class="fb-context-divider"></view>
+        <view class="fb-context-row">
+          <text class="fb-context-label">问题总结</text>
+          <text class="fb-context-text">{{ form.summary }}</text>
         </view>
       </view>
 
-      <!-- 必填项 2：问题总结 -->
-      <view class="fb-card">
-        <view class="fb-card-head">
-          <text class="fb-label">
-            问题总结<text class="fb-required"> *</text>
-          </text>
-          <view class="fb-head-actions">
-            <view
-              class="fb-tool-btn fb-voice-btn"
-              :class="{
-                'is-selected': isVoiceTarget('summary'),
-                'is-recording': isVoiceRecordingTarget('summary'),
-              }"
-              @tap="openVoiceSheet('summary')"
-            >
-              <view class="fb-mic-icon"></view>
-              <text>{{ isVoiceRecordingTarget('summary') ? '录音中' : '语音' }}</text>
-            </view>
-            <view
-              v-if="isAiMode"
-              class="fb-tool-btn fb-import-btn"
-              :class="{ 'is-empty': !hasSourceMaterial('summary') }"
-              @tap="requestImportField('summary')"
-            >
-              <text>引入内容</text>
-            </view>
-            <view
-              v-if="form.summary"
-              class="fb-tool-btn fb-clear-btn"
-              @tap="clearField('summary')"
-            >
-              <text>清空</text>
+      <!-- 独立新增模式：跟进记录与问题总结需手动填写 -->
+      <template v-else>
+        <view class="fb-card">
+          <view class="fb-card-head">
+            <text class="fb-label">
+              跟进记录<text class="fb-required"> *</text>
+            </text>
+            <view class="fb-head-actions">
+              <view
+                class="fb-tool-btn fb-voice-btn"
+                :class="{
+                  'is-selected': isVoiceTarget('problem'),
+                  'is-recording': isVoiceRecordingTarget('problem'),
+                }"
+                @tap="openVoiceSheet('problem')"
+              >
+                <view class="fb-mic-icon"></view>
+                <text>{{ isVoiceRecordingTarget('problem') ? '录音中' : '语音' }}</text>
+              </view>
+              <view
+                v-if="form.problem"
+                class="fb-tool-btn fb-clear-btn"
+                @tap="clearField('problem')"
+              >
+                <text>清空</text>
+              </view>
             </view>
           </view>
+          <textarea
+            :value="form.problem"
+            class="fb-input fb-input-problem"
+            :class="{ 'is-voice-active': isVoiceTarget('problem') }"
+            :auto-height="true"
+            :disabled="formLocked"
+            maxlength="120"
+            :adjust-position="true"
+            cursor-spacing="24"
+            @input="onEditTextField('problem', $event)"
+          />
         </view>
-        <textarea
-          :value="form.summary"
-          class="fb-input fb-input-summary"
-          :class="{ 'is-voice-active': isVoiceTarget('summary') }"
-          :auto-height="true"
-          :disabled="formLocked"
-          maxlength="500"
-          :placeholder="
-            isAiMode
-              ? '概括客户背景与核心诉求，可语音输入或点击「引入内容」（必填，最多 500 字）'
-              : '概括客户背景与核心诉求，可手动填写或语音输入（必填，最多 500 字）'
-          "
-          :adjust-position="true"
-          cursor-spacing="24"
-          @input="onEditTextField('summary', $event)"
-        />
-        <view class="fb-meta">
-          <text>必填，最多 500 字</text>
-          <text>{{ form.summary.length }} / 500</text>
-        </view>
-      </view>
 
-      <!-- 4 个选填输入框 -->
+        <view class="fb-card">
+          <view class="fb-card-head">
+            <text class="fb-label">
+              问题总结<text class="fb-required"> *</text>
+            </text>
+            <view class="fb-head-actions">
+              <view
+                class="fb-tool-btn fb-voice-btn"
+                :class="{
+                  'is-selected': isVoiceTarget('summary'),
+                  'is-recording': isVoiceRecordingTarget('summary'),
+                }"
+                @tap="openVoiceSheet('summary')"
+              >
+                <view class="fb-mic-icon"></view>
+                <text>{{ isVoiceRecordingTarget('summary') ? '录音中' : '语音' }}</text>
+              </view>
+              <view
+                v-if="form.summary"
+                class="fb-tool-btn fb-clear-btn"
+                @tap="clearField('summary')"
+              >
+                <text>清空</text>
+              </view>
+            </view>
+          </view>
+          <textarea
+            :value="form.summary"
+            class="fb-input fb-input-summary"
+            :class="{ 'is-voice-active': isVoiceTarget('summary') }"
+            :auto-height="true"
+            :disabled="formLocked"
+            maxlength="500"
+            :adjust-position="true"
+            cursor-spacing="24"
+            @input="onEditTextField('summary', $event)"
+          />
+        </view>
+      </template>
+
+      <!-- 4 个补充项 -->
       <view
         v-for="opt in OPTIONAL_FIELDS"
         :key="opt.key"
         class="fb-card"
-        :class="`fb-card-${opt.key}`"
       >
         <view class="fb-card-head">
           <view class="fb-label-wrap">
@@ -226,9 +205,8 @@
               <text>{{ isVoiceRecordingTarget(opt.key) ? '录音中' : '语音' }}</text>
             </view>
             <view
-              v-if="isAiMode"
+              v-if="isAiMode && hasSourceMaterial(opt.key)"
               class="fb-tool-btn fb-import-btn"
-              :class="{ 'is-empty': !hasSourceMaterial(opt.key) }"
               @tap="requestImportField(opt.key)"
             >
               <text>引入内容</text>
@@ -266,7 +244,6 @@
                     {{ isVoiceRecordingTarget('responseLogic', sIdx) ? '录音中' : '语音' }}
                   </text>
                 </view>
-                <text class="fb-count">{{ step.length }} / 250</text>
                 <view
                   v-if="form.responseLogic.length > 1 && !formLocked"
                   class="fb-tool-btn fb-clear-btn fb-tool-btn-sm"
@@ -283,11 +260,6 @@
               :auto-height="true"
               :disabled="formLocked"
               maxlength="250"
-              :placeholder="
-                isAiMode
-                  ? '可手动填写、语音输入或点击「引入内容」导入应对步骤（最多 250 字）'
-                  : '可手动填写或语音输入应对步骤（最多 250 字）'
-              "
               :adjust-position="true"
               cursor-spacing="24"
               @input="onEditLogicStep(sIdx, $event)"
@@ -298,7 +270,7 @@
             class="fb-add-step"
             @tap="addLogicStep"
           >
-            + 添加应对步骤（{{ form.responseLogic.length }} / 6）
+            + 添加步骤
           </button>
         </template>
 
@@ -314,20 +286,11 @@
             :auto-height="true"
             :disabled="formLocked"
             :maxlength="opt.max"
-            :placeholder="isAiMode ? opt.aiPlaceholder : opt.standalonePlaceholder"
             :adjust-position="true"
             cursor-spacing="24"
             @input="onEditTextField(opt.key, $event)"
           />
-          <view class="fb-meta">
-            <text>选填，可修改、语音输入或清空，最多 {{ opt.max }} 字</text>
-            <text>{{ (form[opt.key] || '').length }} / {{ opt.max }}</text>
-          </view>
         </template>
-      </view>
-
-      <view class="fb-privacy-tip">
-        提交后由专属模型后台整理训练；请勿填入客户姓名、电话、房号等敏感隐私信息。
       </view>
     </view>
 
@@ -452,34 +415,10 @@ const POLL_INTERVAL_MS = 2000
 const MAX_POLL_COUNT = 30
 
 const OPTIONAL_FIELDS = [
-  {
-    key: 'customerPsychology',
-    label: '客户心理',
-    max: 500,
-    aiPlaceholder: '可手动填写、语音输入或点击「引入内容」导入客户心理（最多 500 字）',
-    standalonePlaceholder: '可手动填写或语音输入客户心理洞察（最多 500 字）',
-  },
-  {
-    key: 'responseLogic',
-    label: '应对逻辑',
-    max: 250,
-    aiPlaceholder: '可手动填写、语音输入或点击「引入内容」导入应对步骤（1-6 项，每项最多 250 字）',
-    standalonePlaceholder: '可手动填写或语音输入应对步骤（1-6 项，每项最多 250 字）',
-  },
-  {
-    key: 'taboos',
-    label: '禁忌',
-    max: 500,
-    aiPlaceholder: '可手动填写、语音输入或点击「引入内容」导入禁忌事项（最多 500 字）',
-    standalonePlaceholder: '可手动填写或语音输入沟通禁忌与注意事项（最多 500 字）',
-  },
-  {
-    key: 'solution',
-    label: '对应解决方案',
-    max: 2000,
-    aiPlaceholder: '可手动填写、语音输入或点击「引入内容」导入对应解决方案（最多 2,000 字）',
-    standalonePlaceholder: '可手动填写或语音输入对应解决方案（最多 2,000 字）',
-  },
+  { key: 'customerPsychology', label: '客户心理', max: 500 },
+  { key: 'responseLogic', label: '应对逻辑', max: 250 },
+  { key: 'taboos', label: '禁忌', max: 500 },
+  { key: 'solution', label: '对应解决方案', max: 2000 },
 ]
 
 const FIELD_META = {
@@ -1394,10 +1333,47 @@ onBeforeUnmount(() => {
 }
 
 .train-body {
-  padding: 24rpx 28rpx 32rpx;
+  padding: 18rpx 24rpx 28rpx;
   display: flex;
   flex-direction: column;
-  gap: 20rpx;
+  gap: 16rpx;
+}
+
+.fb-context-card {
+  padding: 16rpx 20rpx;
+  border-radius: 18rpx;
+  background: #f4f7fc;
+  border: 1rpx solid #dbe6f5;
+}
+
+.fb-context-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14rpx;
+}
+
+.fb-context-label {
+  flex-shrink: 0;
+  width: 100rpx;
+  font-size: 23rpx;
+  font-weight: 700;
+  color: #1d4ed8;
+  line-height: 1.5;
+}
+
+.fb-context-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 24rpx;
+  color: #0f172a;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.fb-context-divider {
+  height: 1rpx;
+  background: #e2e8f0;
+  margin: 12rpx 0;
 }
 
 .task-status-card {
@@ -1538,27 +1514,11 @@ onBeforeUnmount(() => {
 }
 
 .fb-card {
-  padding: 24rpx;
-  border-radius: 24rpx;
+  padding: 20rpx 22rpx;
+  border-radius: 20rpx;
   background: #ffffff;
-  border: 1rpx solid #e2e8f0;
-  box-shadow: 0 4rpx 14rpx rgba(15, 23, 42, 0.03);
-}
-
-.fb-card-customerPsychology {
-  border-left: 6rpx solid #3b82f6;
-}
-
-.fb-card-responseLogic {
-  border-left: 6rpx solid #6366f1;
-}
-
-.fb-card-taboos {
-  border-left: 6rpx solid #ef4444;
-}
-
-.fb-card-solution {
-  border-left: 6rpx solid #10b981;
+  border: 1rpx solid #e5eaf2;
+  box-shadow: 0 2rpx 10rpx rgba(15, 23, 42, 0.03);
 }
 
 .fb-card-head {
@@ -1566,8 +1526,8 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12rpx;
-  margin-bottom: 16rpx;
+  gap: 10rpx;
+  margin-bottom: 12rpx;
 }
 
 .fb-label-wrap {
@@ -1590,7 +1550,7 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12rpx;
+  gap: 10rpx;
   flex-shrink: 0;
 }
 
@@ -1598,48 +1558,45 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8rpx;
-  padding: 8rpx 18rpx;
+  gap: 6rpx;
+  padding: 6rpx 16rpx;
   border-radius: 999rpx;
-  font-size: 23rpx;
+  font-size: 22rpx;
   font-weight: 600;
   line-height: 1.35;
   transition: all 0.16s ease;
 }
 
 .fb-tool-btn-sm {
-  padding: 6rpx 16rpx;
-  font-size: 22rpx;
+  padding: 5rpx 14rpx;
+  font-size: 21rpx;
 }
 
 .fb-voice-btn {
-  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
-  border: 2rpx solid #2563eb;
+  background: #2563eb;
+  border: 1rpx solid #2563eb;
   color: #ffffff;
-  box-shadow: 0 4rpx 12rpx rgba(37, 99, 235, 0.24);
 }
 
 .fb-voice-btn.is-selected {
-  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+  background: #1d4ed8;
   border-color: #1d4ed8;
   color: #ffffff;
-  box-shadow: 0 0 0 4rpx rgba(37, 99, 235, 0.2);
 }
 
 .fb-voice-btn.is-recording {
-  background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+  background: #ef4444;
   border-color: #ef4444;
   color: #ffffff;
-  box-shadow: 0 4rpx 14rpx rgba(239, 68, 68, 0.34);
   animation: voice-pulse 1.2s ease-in-out infinite;
 }
 
 .fb-mic-icon {
   position: relative;
-  width: 14rpx;
-  height: 20rpx;
+  width: 13rpx;
+  height: 18rpx;
   border-radius: 7rpx;
-  border: 2.5rpx solid currentColor;
+  border: 2rpx solid currentColor;
   box-sizing: border-box;
   margin-bottom: 3rpx;
 }
@@ -1648,47 +1605,36 @@ onBeforeUnmount(() => {
   content: '';
   position: absolute;
   left: 50%;
-  bottom: -6rpx;
+  bottom: -5rpx;
   transform: translateX(-50%);
-  width: 12rpx;
-  height: 2.5rpx;
+  width: 10rpx;
+  height: 2rpx;
   background: currentColor;
   border-radius: 2rpx;
 }
 
 .fb-import-btn {
   background: #eff6ff;
-  border: 2rpx solid #60a5fa;
-  color: #1d4ed8;
-}
-
-.fb-import-btn.is-empty {
-  background: #f8fafc;
-  border-color: #cbd5e1;
-  color: #94a3b8;
+  border: 1rpx solid #bfdbfe;
+  color: #2563eb;
 }
 
 .fb-clear-btn {
-  background: #fef2f2;
-  border: 2rpx solid #fca5a5;
-  color: #dc2626;
-}
-
-.fb-count {
-  font-size: 22rpx;
-  color: #94a3b8;
+  background: #fff1f2;
+  border: 1rpx solid #fecdd3;
+  color: #e11d48;
 }
 
 .fb-input {
   width: 100%;
   box-sizing: border-box;
-  padding: 18rpx;
-  border: 1rpx solid #cbd5e1;
-  border-radius: 16rpx;
+  padding: 14rpx 16rpx;
+  border: 1rpx solid #e2e8f0;
+  border-radius: 14rpx;
   background: #f8fafc;
   font-size: 26rpx;
   color: #0f172a;
-  line-height: 1.6;
+  line-height: 1.55;
   transition: border-color 0.16s ease, background-color 0.16s ease;
 }
 
@@ -1698,23 +1644,23 @@ onBeforeUnmount(() => {
 }
 
 .fb-input-problem {
-  min-height: 96rpx;
+  min-height: 76rpx;
 }
 
 .fb-input-summary {
-  min-height: 140rpx;
+  min-height: 84rpx;
 }
 
 .fb-input-solution {
-  min-height: 168rpx;
+  min-height: 108rpx;
 }
 
 .fb-input-logic {
-  min-height: 96rpx;
+  min-height: 72rpx;
 }
 
 .fb-logic-item + .fb-logic-item {
-  margin-top: 16rpx;
+  margin-top: 14rpx;
 }
 
 .fb-logic-head {
@@ -1727,37 +1673,20 @@ onBeforeUnmount(() => {
 .fb-logic-title {
   font-size: 23rpx;
   font-weight: 600;
-  color: #475569;
+  color: #1e293b;
 }
 
 .fb-add-step {
   width: 100%;
-  margin: 16rpx 0 0;
-  height: 70rpx;
-  line-height: 70rpx;
+  margin: 14rpx 0 0;
+  height: 62rpx;
+  line-height: 62rpx;
   border-radius: 14rpx;
-  background: #eef2ff;
-  border: 1rpx dashed #a5b4fc;
-  color: #4338ca;
+  background: #eff6ff;
+  border: 1rpx dashed #93c5fd;
+  color: #2563eb;
   font-size: 24rpx;
   font-weight: 600;
-}
-
-.fb-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12rpx;
-  margin-top: 10rpx;
-  font-size: 21rpx;
-  color: #667591;
-}
-
-.fb-privacy-tip {
-  padding: 0 8rpx;
-  font-size: 22rpx;
-  color: #94a3b8;
-  line-height: 1.5;
 }
 
 .train-footer {

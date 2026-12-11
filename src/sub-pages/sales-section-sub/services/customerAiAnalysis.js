@@ -1,4 +1,5 @@
 import { endpoints } from '../../../api/client.js'
+import { getAiAdviceRequestUrl } from '../../../utils/aiAdviceRequest.js'
 import { clientConfig } from '../../../api/environment.js'
 import {
   SSE_ERROR_KIND,
@@ -57,9 +58,10 @@ function isEndpointMissing(status) {
  *
  * @param {string} customerId 客户 ID
  * @param {string} pathSuffix 接口路径后缀（'' 或 '/expert-advice'）
+ * @param {{ forceRefresh?: boolean }} [options={}] 请求选项
  * @returns {Promise<Record<string, any>> & { abort?: () => void }} 同步请求 Promise
  */
-function requestAnalysis(customerId, pathSuffix) {
+function requestAnalysis(customerId, pathSuffix, { forceRefresh = false } = {}) {
   const id = toIdString(customerId)
   if (!id) {
     return Promise.reject(makeSseError(SSE_ERROR_KIND.BUSINESS, '缺少客资标识'))
@@ -67,7 +69,7 @@ function requestAnalysis(customerId, pathSuffix) {
   let task = null
   const promise = new Promise((resolve, reject) => {
     task = uni.request({
-      url: `${endpoints.customerAiAnalysis}/${id}${pathSuffix || ''}`,
+      url: getAiAdviceRequestUrl(`${endpoints.customerAiAnalysis}/${id}${pathSuffix}`, forceRefresh),
       method: 'POST',
       header: buildHeaders(false),
       timeout: TIMEOUT,
@@ -100,7 +102,7 @@ function requestAnalysis(customerId, pathSuffix) {
       fail(err) {
         const msg = err?.errMsg || ''
         if (msg.includes('timeout')) {
-          reject(makeSseError(SSE_ERROR_KIND.TIMEOUT, '分析超时。模型可能仍在生成，请稍后点击重试，已生成的结果会被复用'))
+          reject(makeSseError(SSE_ERROR_KIND.TIMEOUT, '分析超时。模型可能仍在生成，请稍后重试'))
         } else if (msg.includes('abort')) {
           reject(makeSseError(SSE_ERROR_KIND.NETWORK, '请求已取消'))
         } else {
@@ -119,9 +121,10 @@ function requestAnalysis(customerId, pathSuffix) {
  * @param {string} customerId 客户 ID
  * @param {Record<string, Function>} handlers 事件回调集合
  * @param {string} pathSuffix 路径后缀（'' 或 '/expert-advice'）
+ * @param {{ forceRefresh?: boolean }} [options={}] 请求选项
  * @returns {{ abort: () => void }} 中止控制器
  */
-function streamAnalysis(customerId, handlers = {}, pathSuffix = '') {
+function streamAnalysis(customerId, handlers = {}, pathSuffix = '', { forceRefresh = false } = {}) {
   const id = toIdString(customerId)
   if (!id) {
     setTimeout(() => handlers.onError?.(makeSseError(SSE_ERROR_KIND.BUSINESS, '缺少客资标识')), 0)
@@ -139,7 +142,7 @@ function streamAnalysis(customerId, handlers = {}, pathSuffix = '') {
   function open(url, allowFallback) {
     if (state.aborted) return
     state.task = openSseStream({
-      url,
+      url: getAiAdviceRequestUrl(url, forceRefresh),
       header: buildHeaders(true),
       totalTimeout: STREAM_TOTAL_TIMEOUT,
       requestTimeout: STREAM_REQUEST_TIMEOUT,
@@ -199,8 +202,8 @@ function streamAnalysis(customerId, handlers = {}, pathSuffix = '') {
  * @param {string} customerId 客户 ID
  * @returns {Promise<Record<string, any>>} 分析结果
  */
-export function analyzeCustomer(customerId) {
-  return requestAnalysis(customerId, '')
+export function analyzeCustomer(customerId, options) {
+  return requestAnalysis(customerId, '', options)
 }
 
 /**
@@ -209,8 +212,8 @@ export function analyzeCustomer(customerId) {
  * @param {string} customerId 客户 ID
  * @returns {Promise<Record<string, any>>} 专家建议结果
  */
-export function analyzeCustomerExpertAdvice(customerId) {
-  return requestAnalysis(customerId, '/expert-advice')
+export function analyzeCustomerExpertAdvice(customerId, options) {
+  return requestAnalysis(customerId, '/expert-advice', options)
 }
 
 /**
@@ -220,8 +223,8 @@ export function analyzeCustomerExpertAdvice(customerId) {
  * @param {Record<string, Function>} handlers 事件回调
  * @returns {{ abort: () => void }} 中止控制器
  */
-export function streamAnalyzeCustomer(customerId, handlers) {
-  return streamAnalysis(customerId, handlers, '')
+export function streamAnalyzeCustomer(customerId, handlers, options) {
+  return streamAnalysis(customerId, handlers, '', options)
 }
 
 /**
@@ -231,8 +234,8 @@ export function streamAnalyzeCustomer(customerId, handlers) {
  * @param {Record<string, Function>} handlers 事件回调
  * @returns {{ abort: () => void }} 中止控制器
  */
-export function streamAnalyzeCustomerExpertAdvice(customerId, handlers) {
-  return streamAnalysis(customerId, handlers, '/expert-advice')
+export function streamAnalyzeCustomerExpertAdvice(customerId, handlers, options) {
+  return streamAnalysis(customerId, handlers, '/expert-advice', options)
 }
 
 export { SSE_ERROR_KIND as ERROR_KIND, supportsChunkedRequest }

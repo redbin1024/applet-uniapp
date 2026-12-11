@@ -106,7 +106,7 @@
           </view>
 
           <view
-            v-if="followUpReport.status === 'done' && issueEntries.length > 1"
+            v-if="allowFeedback && followUpReport.status === 'done' && issueEntries.length > 1"
             class="aa-issue-selector"
           >
             <text class="aa-issue-selector-label">选择要补充训练的问题</text>
@@ -124,7 +124,7 @@
           </view>
 
           <IssuePlans
-            v-if="followUpReport.status === 'done' && selectedFollowUpFeedbackPlan"
+            v-if="allowFeedback && followUpReport.status === 'done' && selectedFollowUpFeedbackPlan"
             ref="followupFeedbackRef"
             :plan="selectedFollowUpFeedbackPlan"
             :issue-summary="effectiveIssueSummary"
@@ -389,6 +389,7 @@ const props = defineProps({
   expertIssueSummary: { type: String, default: '' },
   immersive: { type: Boolean, default: false },
   floatingExit: { type: Boolean, default: false },
+  allowFeedback: { type: Boolean, default: true },
   errorTitle: { type: String, default: '暂时无法生成分析' },
   emptyTitle: { type: String, default: '本次没有生成有效分析' },
   emptyText: { type: String, default: '可以重新分析这条记录' },

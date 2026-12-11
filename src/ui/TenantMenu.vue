@@ -1,6 +1,18 @@
 <template>
-  <!-- 「其他功能」页：业务管理系统中收起的菜单，全部禁用 -->
+  <!-- 「其他功能」页：业务管理系统中收起的菜单（搭建配置可用，其余暂未开放） -->
   <view v-if="mode === 'others'" class="tenant-grid">
+    <view
+      class="tenant-card"
+      :class="{ 'is-disabled': !isAdmin }"
+      @tap="onMenuClick('setup_config')"
+    >
+      <view v-if="!isAdmin" class="lock-badge"><view class="icon-lock"></view></view>
+      <view class="icon-wrapper" :class="isAdmin ? 'grad-indigo' : 'disabled-bg'">
+        <view class="icon-svg icon-settings" :class="{ 'disabled-icon': !isAdmin }"></view>
+      </view>
+      <view class="card-title">搭建配置</view>
+      <view class="card-desc">{{ isAdmin ? '房间配置与员工配置' : '需要管理员权限' }}</view>
+    </view>
     <view
       v-for="item in othersMenus"
       :key="item.title"
@@ -75,18 +87,13 @@
       <view class="card-title">房态管理</view>
       <view class="card-desc">智能化业务管理系统</view>
     </view>
-    <view class="tenant-card" @tap="onMenuClick('sales_training')">
-      <view class="icon-wrapper grad-teal"><view class="icon-svg icon-clipboard"></view></view>
-      <view class="card-title">销售实战训练</view>
-      <view class="card-desc">场景话术与应对技巧</view>
-    </view>
-    <view class="tenant-card" @tap="onMenuClick('sales_knowledge')">
+    <view class="tenant-card" @tap="onMenuClick('ai_customer_analysis')">
       <view class="icon-wrapper grad-indigo">
         <view class="icon-svg icon-sparkles"></view>
         <text class="ai-badge">AI</text>
       </view>
-      <view class="card-title card-title-compact">专属私有模型训练</view>
-      <view class="card-desc">本门店经验与话术沉淀</view>
+      <view class="card-title">私有模型训练</view>
+      <view class="card-desc">客资分析与实战训练</view>
     </view>
   </view>
 
@@ -125,42 +132,17 @@
       <view class="card-desc">智能化业务管理系统</view>
     </view>
     <view class="tenant-card" @tap="onMenuClick('ai_customer_analysis')">
-      <view class="icon-wrapper grad-violet">
+      <view class="icon-wrapper grad-indigo">
         <view class="icon-svg icon-sparkles"></view>
         <text class="ai-badge">AI</text>
       </view>
-      <view class="card-title">AI 客资分析</view>
-      <view class="card-desc">智能分析客资与跟进建议</view>
-    </view>
-    <view
-      class="tenant-card"
-      :class="{ 'is-disabled': !isAdmin }"
-      @tap="onMenuClick('setup_config')"
-    >
-      <view v-if="!isAdmin" class="lock-badge"><view class="icon-lock"></view></view>
-      <view class="icon-wrapper" :class="isAdmin ? 'grad-indigo' : 'disabled-bg'">
-        <view class="icon-svg icon-settings" :class="{ 'disabled-icon': !isAdmin }"></view>
-      </view>
-      <view class="card-title">搭建配置</view>
-      <view class="card-desc">{{ isAdmin ? '房间配置与员工配置' : '需要管理员权限' }}</view>
+      <view class="card-title">私有模型训练</view>
+      <view class="card-desc">客资分析与实战训练</view>
     </view>
     <view class="tenant-card" @tap="onMenuClick('store_system')">
       <view class="icon-wrapper grad-cyan"><view class="icon-svg icon-globe"></view></view>
       <view class="card-title">门店系统</view>
       <view class="card-desc">打开门店小程序</view>
-    </view>
-    <view class="tenant-card" @tap="onMenuClick('sales_training')">
-      <view class="icon-wrapper grad-teal"><view class="icon-svg icon-clipboard"></view></view>
-      <view class="card-title">销售实战训练</view>
-      <view class="card-desc">场景话术与应对技巧</view>
-    </view>
-    <view v-if="canAccessSalesKnowledge" class="tenant-card" @tap="onMenuClick('sales_knowledge')">
-      <view class="icon-wrapper grad-indigo">
-        <view class="icon-svg icon-sparkles"></view>
-        <text class="ai-badge">AI</text>
-      </view>
-      <view class="card-title card-title-compact">专属私有模型训练</view>
-      <view class="card-desc">本门店经验与话术沉淀</view>
     </view>
     <view class="tenant-card" @tap="onMenuClick('other')">
       <view class="icon-wrapper grad-violet"><view class="icon-svg icon-settings"></view></view>
@@ -229,18 +211,13 @@
       <view class="card-title">物料库存</view>
       <view class="card-desc">库存出库与预警查询</view>
     </view>
-    <view class="tenant-card" @tap="onMenuClick('sales_training')">
-      <view class="icon-wrapper grad-teal"><view class="icon-svg icon-clipboard"></view></view>
-      <view class="card-title">销售实战训练</view>
-      <view class="card-desc">场景话术与应对技巧</view>
-    </view>
-    <view v-if="canAccessSalesKnowledge" class="tenant-card" @tap="onMenuClick('sales_knowledge')">
+    <view class="tenant-card" @tap="onMenuClick('ai_customer_analysis')">
       <view class="icon-wrapper grad-indigo">
         <view class="icon-svg icon-sparkles"></view>
         <text class="ai-badge">AI</text>
       </view>
-      <view class="card-title card-title-compact">专属私有模型训练</view>
-      <view class="card-desc">本门店经验与话术沉淀</view>
+      <view class="card-title">私有模型训练</view>
+      <view class="card-desc">客资分析与实战训练</view>
     </view>
   </view>
 </template>
@@ -343,7 +320,15 @@ function onMenuClick(id) {
     'postpartum_order',
     'material',
   ]
-  const salesManagerAllowed = ['customer', 'order', 'room', 'analytics', 'sales_training', 'sales_knowledge']
+  const salesManagerAllowed = [
+    'customer',
+    'order',
+    'room',
+    'analytics',
+    'ai_customer_analysis',
+    'sales_training',
+    'sales_knowledge',
+  ]
 
   if (currentRole === 'SALES_MANAGER' && !salesManagerAllowed.includes(id)) {
     uni.showToast({ title: '暂无权限', icon: 'none' })
@@ -608,11 +593,6 @@ onShow(() => {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.card-title-compact {
-  font-size: 22rpx;
-  line-height: 40rpx;
 }
 
 .tenant-card.is-disabled .card-title {

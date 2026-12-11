@@ -3,7 +3,7 @@
     <view class="menu-section">
       <view class="menu-header">
         <text class="menu-title">其他功能</text>
-        <text class="menu-tip">以下功能暂未开放</text>
+        <text class="menu-tip">灰色功能暂未开放</text>
       </view>
       <TenantMenu mode="others" />
     </view>
