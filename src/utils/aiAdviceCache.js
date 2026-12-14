@@ -173,6 +173,23 @@ export function setCachedAiResult(scope, key, data, now = Date.now()) {
 }
 
 /**
+ * 删除指定缓存条目并同步持久化（用于主动重新分析时立即失效旧缓存）。
+ *
+ * @param {{ tenantId?: string, userId?: string }} scope 会话作用域
+ * @param {string} key 缓存键
+ * @param {number} [now=Date.now()] 当前时间戳
+ * @returns {void}
+ */
+export function removeCachedAiResult(scope, key, now = Date.now()) {
+  if (!key) return
+  const bucketKey = bucketKeyOf(scope)
+  const bucket = readBucket(bucketKey, now)
+  if (!(key in bucket)) return
+  delete bucket[key]
+  persistBucket(bucketKey, bucket)
+}
+
+/**
  * 清空内存态缓存桶（用于测试或主动清理）。
  *
  * @returns {void}

@@ -207,6 +207,7 @@ import {
   buildCustomerCacheKey,
   buildFollowUpLogsFingerprint,
   getCachedAiResult,
+  removeCachedAiResult,
   replayCustomerAnalysis,
   replayCustomerExpert,
   setCachedAiResult,
@@ -523,7 +524,9 @@ function loadWholeExpert(id, { forceRefresh = false } = {}) {
     wholeExpertError.value = resolveAiErrorMessage(error)
   }
 
-  if (!forceRefresh) {
+  if (forceRefresh) {
+    removeCachedAiResult(scope, expertCacheKey)
+  } else {
     const cached = getCachedAiResult(scope, expertCacheKey)
     if (cached) {
       wholeTask = replayCustomerExpert(cached, {
@@ -602,7 +605,9 @@ function loadAiAnalysis(id, { forceRefresh = false } = {}) {
     aiThinking.value = ''
   }
 
-  if (!forceRefresh) {
+  if (forceRefresh) {
+    removeCachedAiResult(scope, analysisCacheKey)
+  } else {
     const cached = getCachedAiResult(scope, analysisCacheKey)
     if (cached) {
       aiStreaming.value = true

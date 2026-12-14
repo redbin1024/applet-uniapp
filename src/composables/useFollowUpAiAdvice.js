@@ -12,6 +12,7 @@ import {
 import {
   buildFollowUpCacheKey,
   getCachedAiResult,
+  removeCachedAiResult,
   replayFollowUpAdvice,
   setCachedAiResult,
 } from '../utils/aiAdviceCache.js'
@@ -424,6 +425,7 @@ export function useFollowUpAiAdvice(getCustomerId = () => '', config = {}) {
       getCustomerId() === snapshotCustomerId &&
       (publicMode || getSessionStore().token === snapshotToken)
 
+    const previousResolvedSummary = String(followUpReport.value?.data?.issueSummary || '').trim()
     followUpReport.value = { ...createEmptyReport(), status: 'streaming', data: createEmptyAdvice() }
     const { body } = checked
     const cacheKey = buildFollowUpCacheKey(body)
@@ -470,7 +472,6 @@ export function useFollowUpAiAdvice(getCustomerId = () => '', config = {}) {
           solution: suggestion?.action || '',
         }
       }
-      analysisSummary.value = resolvedSummary
       followUpReport.value = { ...followUpReport.value, status: 'done', data, feedbackPlan, thinking: '' }
     }
 
@@ -485,7 +486,15 @@ export function useFollowUpAiAdvice(getCustomerId = () => '', config = {}) {
       }
     }
 
-    if (!forceRefresh) {
+    if (forceRefresh) {
+      removeCachedAiResult(cacheScope, cacheKey)
+      if (previousResolvedSummary && previousResolvedSummary !== (body.issueSummary || '')) {
+        removeCachedAiResult(
+          cacheScope,
+          buildFollowUpCacheKey({ content: body.content, issueSummary: previousResolvedSummary }),
+        )
+      }
+    } else {
       const cached = getCachedAiResult(cacheScope, cacheKey)
       if (cached) {
         run.request = replayFollowUpAdvice(cached, {

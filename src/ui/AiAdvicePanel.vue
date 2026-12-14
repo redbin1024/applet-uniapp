@@ -57,7 +57,7 @@
           v-if="refreshable"
           class="ai-refresh"
           :class="{ 'btn-disabled': status === 'streaming' }"
-          @tap="onRefresh"
+          @tap.stop="onRefresh"
         >
           <view class="icon-svg icon-refresh"></view>
           <text>{{ status === 'streaming' ? '分析中...' : '重新分析' }}</text>
@@ -70,7 +70,7 @@
           v-if="refreshable"
           class="ai-refresh"
           :class="{ 'btn-disabled': status === 'streaming' }"
-          @tap="onRefresh"
+          @tap.stop="onRefresh"
         >
           <view class="icon-svg icon-refresh"></view>
           <text>{{ status === 'streaming' ? '分析中...' : '刷新分析' }}</text>
@@ -733,6 +733,7 @@ function onRetry() {
  * @returns {void}
  */
 function onRefresh() {
+  if (props.status === 'streaming') return
   emit('refresh')
 }
 

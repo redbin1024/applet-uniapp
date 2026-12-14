@@ -8,6 +8,7 @@ import {
   buildFollowUpLogsFingerprint,
   clearAiCacheMemory,
   getCachedAiResult,
+  removeCachedAiResult,
   replayCustomerAnalysis,
   replayCustomerExpert,
   replayFollowUpAdvice,
@@ -30,6 +31,13 @@ test('AI 分析缓存按租户与用户严格隔离，并支持过期淘汰与 L
 
   // 超过 TTL 后自动失效
   assert.equal(getCachedAiResult(scopeA, key, t0 + AI_CACHE_TTL_MS + 1), null)
+
+  // 主动删除后同步从内存与持久化存储移除
+  setCachedAiResult(scopeA, key, { summary: '待清除结果' }, t0)
+  removeCachedAiResult(scopeA, key, t0 + 100)
+  assert.equal(getCachedAiResult(scopeA, key, t0 + 200), null)
+  clearAiCacheMemory()
+  assert.equal(getCachedAiResult(scopeA, key, t0 + 200), null)
 
   // LRU 淘汰超出上限的最早记录
   clearAiCacheMemory()

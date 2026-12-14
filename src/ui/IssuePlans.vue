@@ -36,14 +36,6 @@
           <text class="label">判断与影响</text>
           <text class="value core-box" selectable>{{ plan.impact }}</text>
         </view>
-        <view
-          v-if="plan.knowledgeId"
-          class="knowledge-id-row"
-          @tap="openKnowledgeDetail(plan.knowledgeId)"
-        >
-          <text class="knowledge-id">知识编号 {{ plan.knowledgeId }}</text>
-          <text class="knowledge-id-link">查看条目 ›</text>
-        </view>
       </view>
     </template>
 
@@ -61,7 +53,6 @@
                 : '已收录（整理完成）'
           }}
           · {{ entry.title || entry.problem }}
-          <text v-if="entry.knowledgeId"> {{ entry.knowledgeId }}</text>
         </view>
         <view class="knowledge-actions">
           <button
@@ -198,8 +189,7 @@ const hasDetailSection = computed(() =>
       logicSteps.value.length ||
       props.plan?.taboos ||
       props.plan?.solution ||
-      props.plan?.impact ||
-      props.plan?.knowledgeId,
+      props.plan?.impact,
   ),
 )
 
@@ -592,30 +582,6 @@ onBeforeUnmount(() => {
   padding: 14rpx 18rpx;
   border-radius: 12rpx;
   background: #eff6ff;
-}
-
-.knowledge-id-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12rpx;
-  margin-top: 16rpx;
-  padding: 10rpx 16rpx;
-  border-radius: 10rpx;
-  background: #f8fafc;
-}
-
-.knowledge-id {
-  color: #64748b;
-  font-size: 22rpx;
-  word-break: break-all;
-}
-
-.knowledge-id-link {
-  flex-shrink: 0;
-  color: #2563eb;
-  font-size: 22rpx;
-  font-weight: 600;
 }
 
 .feedback-inline {

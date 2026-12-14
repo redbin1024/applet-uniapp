@@ -2,14 +2,30 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { useFollowUpAiAdvice } from '../src/composables/useFollowUpAiAdvice.js'
 import {
+  buildFollowUpCacheKey,
+  clearAiCacheMemory,
+  getCachedAiResult,
+} from '../src/utils/aiAdviceCache.js'
+import { clearMemoryStorageFallback } from '../src/stores/storage.js'
+import {
   analyzeCustomer,
   analyzeCustomerExpertAdvice,
   streamAnalyzeCustomer,
   streamAnalyzeCustomerExpertAdvice,
 } from '../src/sub-pages/sales-section-sub/services/customerAiAnalysis.js'
 
-const report = { expertAdvice: '建议先确认客户顾虑' }
+const report = {
+  issueSummary: 'AI 归纳的核心问题总结',
+  issuePlans: [{ title: '首次分析方案', solution: '首次建议' }],
+  expertAdvice: '建议先确认客户顾虑',
+}
+const refreshedReport = {
+  issueSummary: '重新分析后的总结',
+  issuePlans: [{ title: '最新分析方案', solution: '最新建议' }],
+  expertAdvice: '最新建议',
+}
 const success = { statusCode: 200, data: { code: 200, data: report } }
+const refreshedSuccess = { statusCode: 200, data: { code: 200, data: refreshedReport } }
 
 function mockRequest(t, sdkVersion) {
   const originalUni = globalThis.uni
@@ -29,25 +45,50 @@ function mockRequest(t, sdkVersion) {
 }
 
 for (const sdkVersion of ['2.0.0', '3.0.0']) {
-  test(`跟进面板点击重新分析时跳过本地缓存并重新请求（基础库 ${sdkVersion}）`, async t => {
+  test(`跟进面板点击重新分析时清除本地缓存、保持原请求体并重新请求（基础库 ${sdkVersion}）`, async t => {
+    clearMemoryStorageFallback()
+    clearAiCacheMemory()
     const requests = mockRequest(t, sdkVersion)
     const ai = useFollowUpAiAdvice(() => '', { publicMode: true })
     t.after(() => ai.closeFollowUpPanel())
     const input = { content: `客户想先跟家人商量一下（${sdkVersion}）` }
+    const scope = { tenantId: 'public-trial', userId: 'guest' }
+    const originalCacheKey = buildFollowUpCacheKey(input)
+
     assert.equal(ai.openFollowUpAnalysis(input), true)
     assert.equal(new URL(requests[0].url).searchParams.has('forceRefresh'), false)
     requests[0].success(success)
     await Promise.resolve()
     assert.equal(ai.followUpReport.value.status, 'done')
+    assert.ok(getCachedAiResult(scope, originalCacheKey), '首次分析完成后应写入原始输入对应的本地缓存')
 
     ai.refreshFollowUpAnalysis()
+    assert.equal(getCachedAiResult(scope, originalCacheKey), null, '点击重新分析时应立即清除旧缓存')
     ai.refreshFollowUpAnalysis() // 分析中重复点击不能额外发起请求
     assert.equal(requests.length, 2)
     assert.equal(new URL(requests[1].url).searchParams.get('forceRefresh'), 'true')
     assert.deepEqual(requests[1].data, requests[0].data)
-    requests[1].success(success)
+    requests[1].success(refreshedSuccess)
     await Promise.resolve()
     assert.equal(ai.followUpReport.value.status, 'done')
+    assert.equal(ai.followUpReport.value.data.issuePlans[0].title, '最新分析方案')
+    assert.equal(
+      getCachedAiResult(scope, originalCacheKey)?.issuePlans?.[0]?.title,
+      '最新分析方案',
+      '重新分析成功后应覆盖原始输入的缓存条目，防止再次打开回放到旧结果',
+    )
+
+    // 若重新分析失败，旧缓存已被清除，关闭重开时应发起新请求而非回放旧缓存
+    ai.refreshFollowUpAnalysis()
+    assert.equal(requests.length, 3)
+    requests[2].fail({ errMsg: 'request:fail network error' })
+    await Promise.resolve()
+    assert.equal(ai.followUpReport.value.status, 'error')
+    assert.equal(getCachedAiResult(scope, originalCacheKey), null)
+
+    ai.closeFollowUpPanel()
+    assert.equal(ai.openFollowUpAnalysis(input), true)
+    assert.equal(requests.length, 4)
   })
 }
 
