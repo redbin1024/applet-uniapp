@@ -135,9 +135,46 @@
             @openfeedback="(e) => openFeedback('followup', e)"
           />
 
-          <view v-if="followUpReport.status === 'streaming'" class="aa-stream-cursor">
+          <view v-if="isFollowUpInitialLoading" class="aa-loading-stage">
+            <view class="aa-loading-head">
+              <view class="aa-spinner aa-spinner-sm"></view>
+              <view class="aa-loading-head-text">
+                <text class="aa-loading-active">{{ currentLoadingStageText }}…</text>
+                <text class="aa-loading-sub">AI 正在逐项深度拆解，结果将实时呈现</text>
+              </view>
+            </view>
+
+            <view v-if="followUpReport.thinking" class="aa-loading-thinking">
+              {{ followUpReport.thinking }}
+            </view>
+
+            <view class="aa-stage-list">
+              <view
+                v-for="(label, idx) in AI_LOADING_STAGES"
+                :key="label"
+                class="aa-stage-item"
+                :class="{
+                  'is-active': idx === activeLoadingStageIndex,
+                  'is-done': idx < loadingStageStep && idx !== activeLoadingStageIndex,
+                }"
+              >
+                <view class="aa-stage-dot"></view>
+                <text class="aa-stage-label">{{ label }}</text>
+                <text v-if="idx === activeLoadingStageIndex" class="aa-stage-badge">进行中</text>
+                <text v-else-if="idx < loadingStageStep" class="aa-stage-badge is-done">已构思</text>
+              </view>
+            </view>
+
+            <view class="aa-loading-skeleton">
+              <view class="aa-skel-line aa-skel-title"></view>
+              <view class="aa-skel-line aa-skel-full"></view>
+              <view class="aa-skel-line aa-skel-mid"></view>
+            </view>
+          </view>
+
+          <view v-else-if="followUpReport.status === 'streaming'" class="aa-stream-cursor">
             <view class="aa-stream-bar"></view>
-            <text>{{ followUpReport.thinking || '正在生成…' }}</text>
+            <text>{{ followUpReport.thinking || `${currentLoadingStageText}…` }}</text>
           </view>
 
           <text v-if="followUpReport.data?.basisStatement" class="aa-advice-basis">
@@ -297,7 +334,7 @@
 
             <view v-if="status === 'streaming' || customerStatus === 'streaming'" class="aa-stream-cursor">
               <view class="aa-stream-bar"></view>
-              <text>正在生成…</text>
+              <text>{{ currentLoadingStageText }}…</text>
             </view>
 
             <view v-if="analysis?.basisStatement" class="ai-basis">
@@ -324,7 +361,7 @@
           </scroll-view>
         </template>
 
-        <view v-else class="aa-panel-state">
+        <view v-else class="aa-panel-state" :class="{ 'is-loading': status !== 'error' && status !== 'done' }">
           <template v-if="status === 'error'">
             <view class="aa-state-title">{{ errorTitle }}</view>
             <text class="aa-state-msg">{{ error }}</text>
@@ -336,9 +373,36 @@
             <view class="aa-state-btn" @tap="onRetry">重新分析</view>
           </template>
           <template v-else>
-            <view class="aa-spinner"></view>
-            <text class="aa-state-title">{{ loadingTitle }}</text>
-            <text class="aa-state-sub">{{ loadingSub }}</text>
+            <view class="aa-loading-stage aa-loading-stage-fill">
+              <view class="aa-loading-head">
+                <view class="aa-spinner aa-spinner-sm"></view>
+                <view class="aa-loading-head-text">
+                  <text class="aa-loading-active">{{ currentLoadingStageText }}…</text>
+                  <text class="aa-loading-sub">{{ loadingSub }}</text>
+                </view>
+              </view>
+              <view class="aa-stage-list">
+                <view
+                  v-for="(label, idx) in AI_LOADING_STAGES"
+                  :key="label"
+                  class="aa-stage-item"
+                  :class="{
+                    'is-active': idx === activeLoadingStageIndex,
+                    'is-done': idx < loadingStageStep && idx !== activeLoadingStageIndex,
+                  }"
+                >
+                  <view class="aa-stage-dot"></view>
+                  <text class="aa-stage-label">{{ label }}</text>
+                  <text v-if="idx === activeLoadingStageIndex" class="aa-stage-badge">进行中</text>
+                  <text v-else-if="idx < loadingStageStep" class="aa-stage-badge is-done">已构思</text>
+                </view>
+              </view>
+              <view class="aa-loading-skeleton">
+                <view class="aa-skel-line aa-skel-title"></view>
+                <view class="aa-skel-line aa-skel-full"></view>
+                <view class="aa-skel-line aa-skel-mid"></view>
+              </view>
+            </view>
           </template>
         </view>
       </template>
@@ -357,10 +421,15 @@
 </template>
 
 <script setup>
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import AiGeneratedLabel from './AiGeneratedLabel.vue'
 import IssuePlans from './IssuePlans.vue'
 import { useAppFlowStore } from '../stores/app-flow.js'
+import {
+  AI_LOADING_STAGES,
+  AI_LOADING_STAGE_INTERVAL_MS,
+  getAiLoadingStage,
+} from '../utils/aiLoadingStages.js'
 
 const KNOWLEDGE_ADD_PATH = '/sub-pages/sales-section-sub/salesKnowledge/add/index'
 const ISSUE_DETAIL_FIELDS = ['customerPsychology', 'responseLogic', 'taboos', 'solution']
@@ -409,9 +478,11 @@ const headerTop = ref(44)
 const capsuleReserve = ref(32)
 const activeTab = ref('advice')
 const selectedIssueIndex = ref(0)
+const loadingStageStep = ref(0)
 
 let swipeStart = null
 let closing = false
+let loadingStageTimer = null
 
 /**
  * 判断方案详情字段是否包含有效内容。
@@ -573,6 +644,67 @@ const analysisSettled = computed(
     props.customerStatus !== 'streaming' &&
     (props.status === 'done' || props.customerStatus === 'done'),
 )
+
+const isStreaming = computed(() =>
+  Boolean(
+    props.show &&
+      (props.mode === 'followup'
+        ? props.followUpReport?.status === 'streaming' || props.status === 'streaming'
+        : props.status === 'streaming' || props.customerStatus === 'streaming'),
+  ),
+)
+
+const activeLoadingStage = computed(() => getAiLoadingStage(loadingStageStep.value))
+const activeLoadingStageIndex = computed(() => activeLoadingStage.value.index)
+const currentLoadingStageText = computed(() => activeLoadingStage.value.text)
+
+const isFollowUpInitialLoading = computed(() =>
+  Boolean(
+    props.followUpReport?.status === 'streaming' &&
+      !issueEntries.value.length &&
+      !reportTalkTracks.value.length,
+  ),
+)
+
+function stopLoadingStageCycle() {
+  if (loadingStageTimer) {
+    clearInterval(loadingStageTimer)
+    loadingStageTimer = null
+  }
+}
+
+function startLoadingStageCycle() {
+  stopLoadingStageCycle()
+  loadingStageStep.value = 0
+  const lastIndex = AI_LOADING_STAGES.length - 1
+  loadingStageTimer = setInterval(() => {
+    if (loadingStageStep.value >= lastIndex) {
+      stopLoadingStageCycle()
+      return
+    }
+    loadingStageStep.value += 1
+    if (loadingStageStep.value >= lastIndex) {
+      stopLoadingStageCycle()
+    }
+  }, AI_LOADING_STAGE_INTERVAL_MS)
+}
+
+watch(
+  isStreaming,
+  (streaming) => {
+    if (streaming) {
+      startLoadingStageCycle()
+    } else {
+      stopLoadingStageCycle()
+      loadingStageStep.value = 0
+    }
+  },
+  { immediate: true },
+)
+
+onBeforeUnmount(() => {
+  stopLoadingStageCycle()
+})
 
 watch(
   () => props.show,
@@ -1034,6 +1166,165 @@ onMounted(() => {
   padding: 56rpx 48rpx 32rpx;
 }
 
+.aa-panel-state.is-loading {
+  align-items: stretch;
+  justify-content: flex-start;
+  padding: 24rpx 32rpx 32rpx;
+}
+
+.aa-loading-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.aa-loading-stage-fill {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.aa-loading-head {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 28rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(239, 246, 255, 0.92) 100%);
+  border: 1rpx solid rgba(59, 130, 246, 0.14);
+  box-shadow: 0 8rpx 24rpx rgba(15, 37, 87, 0.05);
+}
+
+.aa-loading-head-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.aa-loading-active {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1d4ed8;
+  line-height: 1.4;
+}
+
+.aa-loading-sub {
+  font-size: 23rpx;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.aa-loading-thinking {
+  padding: 16rpx 22rpx;
+  border-radius: 16rpx;
+  background: rgba(124, 92, 255, 0.06);
+  border: 1rpx solid rgba(124, 92, 255, 0.14);
+  color: #6d28d9;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.aa-stage-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  padding: 22rpx 24rpx;
+  border-radius: 24rpx;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1rpx solid rgba(15, 37, 87, 0.06);
+}
+
+.aa-stage-item {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  padding: 16rpx 18rpx;
+  border-radius: 14rpx;
+  color: #94a3b8;
+  font-size: 26rpx;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.aa-stage-item.is-active {
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+.aa-stage-item.is-done {
+  color: #475569;
+}
+
+.aa-stage-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  background: #cbd5e1;
+  flex-shrink: 0;
+}
+
+.aa-stage-item.is-active .aa-stage-dot {
+  background: #2563eb;
+  box-shadow: 0 0 0 6rpx rgba(37, 99, 235, 0.16);
+  animation: ai-advice-pulse 1.2s ease-in-out infinite;
+}
+
+.aa-stage-item.is-done .aa-stage-dot {
+  background: #60a5fa;
+}
+
+.aa-stage-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.aa-stage-badge {
+  flex-shrink: 0;
+  padding: 4rpx 14rpx;
+  border-radius: 100rpx;
+  font-size: 21rpx;
+  font-weight: 500;
+  color: #1d4ed8;
+  background: rgba(59, 130, 246, 0.12);
+}
+
+.aa-stage-badge.is-done {
+  color: #64748b;
+  background: #f1f5f9;
+}
+
+.aa-loading-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  padding: 26rpx 24rpx;
+  border-radius: 24rpx;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1rpx solid rgba(15, 37, 87, 0.05);
+}
+
+.aa-skel-line {
+  height: 22rpx;
+  border-radius: 10rpx;
+  background: linear-gradient(90deg, #e8eef8 25%, #f4f7fc 50%, #e8eef8 75%);
+  background-size: 200% 100%;
+  animation: ai-advice-shimmer 1.5s ease-in-out infinite;
+}
+
+.aa-skel-title {
+  width: 42%;
+  height: 28rpx;
+}
+
+.aa-skel-full {
+  width: 100%;
+}
+
+.aa-skel-mid {
+  width: 72%;
+}
+
 .aa-state-title {
   font-size: 30rpx;
   font-weight: 600;
@@ -1069,12 +1360,40 @@ onMounted(() => {
   border-top-color: #3b82f6;
   border-right-color: #6366f1;
   border-radius: 50%;
+  flex-shrink: 0;
   animation: ai-advice-spin 0.8s linear infinite;
+}
+
+.aa-spinner-sm {
+  width: 44rpx;
+  height: 44rpx;
+  border-width: 4rpx;
 }
 
 @keyframes ai-advice-spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes ai-advice-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.88);
+  }
+}
+
+@keyframes ai-advice-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
   }
 }
 
@@ -1127,6 +1446,7 @@ onMounted(() => {
   height: 28rpx;
   border-radius: 4rpx;
   background: #3b82f6;
+  animation: ai-advice-pulse 1.1s ease-in-out infinite;
 }
 
 .aa-advice-basis {
