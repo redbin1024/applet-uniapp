@@ -45,7 +45,7 @@ function bucketKeyOf(scope = {}) {
  *
  * @param {string} bucketKey 作用域存储键
  * @param {number} now 当前时间戳
- * @returns {Record<string, { savedAt: number, data: any }>} 缓存字典
+ * @returns {Record<string, { savedAt: number, accessedAt?: number, data: any }>} 缓存字典
  */
 function readBucket(bucketKey, now = Date.now()) {
   let bucket = memoryBuckets.get(bucketKey)
@@ -74,11 +74,14 @@ function readBucket(bucketKey, now = Date.now()) {
  * 按 LRU 裁剪并持久化缓存桶（容量异常时优雅降级仅保留内存缓存）。
  *
  * @param {string} bucketKey 作用域存储键
- * @param {Record<string, { savedAt: number, data: any }>} bucket 缓存字典
+ * @param {Record<string, { savedAt: number, accessedAt?: number, data: any }>} bucket 缓存字典
  * @returns {void}
  */
 function persistBucket(bucketKey, bucket) {
-  const entries = Object.entries(bucket).sort((a, b) => (b[1]?.savedAt || 0) - (a[1]?.savedAt || 0))
+  // 兼容旧缓存。最近访问只影响淘汰顺序，有效期始终从写入时间算起。
+  const entries = Object.entries(bucket).sort(
+    ([, a], [, b]) => (b.accessedAt ?? b.savedAt) - (a.accessedAt ?? a.savedAt),
+  )
   const trimmed = Object.fromEntries(entries.slice(0, AI_CACHE_MAX_ENTRIES))
   memoryBuckets.set(bucketKey, trimmed)
   try {
@@ -95,9 +98,13 @@ function persistBucket(bucketKey, bucket) {
  * @returns {string} 缓存键
  */
 export function buildFollowUpCacheKey(body = {}) {
-  const content = String(body?.content || '').trim()
-  const summary = String(body?.issueSummary || '').trim()
+  const content = normalizeCacheText(body?.content)
+  const summary = normalizeCacheText(body?.issueSummary)
   return `followup:${hashText(content)}:${hashText(summary)}:${content.length}`
+}
+
+function normalizeCacheText(value) {
+  return String(value ?? '').trim().replace(/\r\n?/g, '\n')
 }
 
 /**
@@ -120,11 +127,15 @@ export function buildCustomerCacheKey(kind, customerId, fingerprint = '') {
  */
 export function buildFollowUpLogsFingerprint(logs) {
   if (!Array.isArray(logs) || !logs.length) return 'empty'
+  // 排序只作用于指纹，列表展示顺序不变。等长修改也应使旧分析失效。
   return logs
-    .map(
-      item =>
-        `${item?.id || ''}|${item?.followUpDate || ''}|${String(item?.notes || '').length}|${String(item?.issueSummary || '').length}`,
-    )
+    .map(item => hashText(JSON.stringify([
+      String(item?.id ?? ''),
+      item?.followUpDate || '',
+      normalizeCacheText(item?.notes),
+      normalizeCacheText(item?.issueSummary),
+    ])))
+    .sort()
     .join(';')
 }
 
@@ -142,6 +153,10 @@ export function getCachedAiResult(scope, key, now = Date.now()) {
   const bucket = readBucket(bucketKey, now)
   const entry = bucket[key]
   if (!entry || now - entry.savedAt > AI_CACHE_TTL_MS) return null
+  if (Object.keys(bucket)[0] !== key) {
+    entry.accessedAt = now
+    persistBucket(bucketKey, { [key]: entry, ...bucket })
+  }
   try {
     return JSON.parse(JSON.stringify(entry.data))
   } catch {
@@ -169,7 +184,8 @@ export function setCachedAiResult(scope, key, data, now = Date.now()) {
     // 保留原对象引用
   }
   bucket[key] = { savedAt: now, data: snapshot }
-  persistBucket(bucketKey, bucket)
+  // 同一毫秒内写满缓存时，新条目排在相同时间的旧条目前面。
+  persistBucket(bucketKey, { [key]: bucket[key], ...bucket })
 }
 
 /**

@@ -60,7 +60,7 @@
           @tap.stop="onRefresh"
         >
           <view class="icon-svg icon-refresh"></view>
-          <text>{{ status === 'streaming' ? '分析中...' : '重新分析' }}</text>
+          <text>{{ status === 'streaming' ? statusLabel : '重新分析' }}</text>
         </view>
       </view>
 
@@ -73,7 +73,7 @@
           @tap.stop="onRefresh"
         >
           <view class="icon-svg icon-refresh"></view>
-          <text>{{ status === 'streaming' ? '分析中...' : '刷新分析' }}</text>
+          <text>{{ status === 'streaming' ? statusLabel : '刷新分析' }}</text>
         </view>
       </view>
 
@@ -135,7 +135,7 @@
             @openfeedback="(e) => openFeedback('followup', e)"
           />
 
-          <view v-if="isFollowUpInitialLoading" class="aa-loading-stage">
+          <view v-if="isFollowUpInitialLoading && !isCached" class="aa-loading-stage">
             <view class="aa-loading-head">
               <view class="aa-spinner aa-spinner-sm"></view>
               <view class="aa-loading-head-text">
@@ -372,6 +372,7 @@
             <text class="aa-state-msg">{{ emptyText }}</text>
             <view class="aa-state-btn" @tap="onRetry">重新分析</view>
           </template>
+          <text v-else-if="isCached" class="aa-state-title">正在回放缓存…</text>
           <template v-else>
             <view class="aa-loading-stage aa-loading-stage-fill">
               <view class="aa-loading-head">
@@ -438,6 +439,7 @@ const props = defineProps({
   show: { type: Boolean, default: false },
   mode: { type: String, default: 'followup' },
   status: { type: String, default: 'idle' },
+  fromCache: { type: Boolean, default: false },
   followUpReport: { type: Object, default: null },
   analysis: { type: Object, default: null },
   title: { type: String, default: '记录 AI 分析' },
@@ -609,7 +611,12 @@ const customerFeedbackPlan = computed(() => {
   return null
 })
 
+const isCached = computed(() =>
+  props.mode === 'followup' ? Boolean(props.followUpReport?.fromCache) : props.fromCache,
+)
+
 const statusLabel = computed(() => {
+  if (isCached.value) return isStreaming.value ? '缓存回放' : '来自缓存'
   if (props.status === 'streaming') return '分析中'
   if (props.status === 'error') return '分析未完成'
   return '已完成'
@@ -656,7 +663,7 @@ const isStreaming = computed(() =>
 
 const activeLoadingStage = computed(() => getAiLoadingStage(loadingStageStep.value))
 const activeLoadingStageIndex = computed(() => activeLoadingStage.value.index)
-const currentLoadingStageText = computed(() => activeLoadingStage.value.text)
+const currentLoadingStageText = computed(() => isCached.value ? '正在回放缓存' : activeLoadingStage.value.text)
 
 const isFollowUpInitialLoading = computed(() =>
   Boolean(

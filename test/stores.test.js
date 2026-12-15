@@ -83,3 +83,19 @@ test('session Store 与请求桥接双向同步，过期或退出时清空内存
   assert.equal(readToken(), '')
   assert.equal(appFlow.roomNeedRefresh, false)
 })
+
+test('销售管理员和销售角色均可分析跟进历史，管理员身份独立判断', () => {
+  const session = getSessionStore()
+  session.setToken('test-token')
+  for (const roleCode of ['ADMIN', 'APP_SUPER_ADMIN', 'BOSS']) {
+    session.setProfile({ roleCode })
+    assert.equal(session.isSalesAdmin, true, roleCode)
+    assert.equal(session.canUseFollowUpAi, true, roleCode)
+  }
+  for (const roleCode of ['SALES', 'SALES_MANAGER']) {
+    session.setProfile({ roleCode })
+    assert.equal(session.isSalesAdmin, false, roleCode)
+    assert.equal(session.canUseFollowUpAi, true, roleCode)
+  }
+  expireSession()
+})

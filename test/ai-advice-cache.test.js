@@ -52,6 +52,31 @@ test('AI 分析缓存按租户与用户严格隔离，并支持过期淘汰与 L
   )
 })
 
+test('刚查看的分析在重启并写满缓存后仍可复用，读取不延长 24 小时有效期', () => {
+  clearMemoryStorageFallback()
+  clearAiCacheMemory()
+  const scope = { tenantId: 'T1', userId: 'U1' }
+  const now = 1_700_000_000_000
+  for (let i = 0; i < AI_CACHE_MAX_ENTRIES; i++) {
+    setCachedAiResult(scope, `k-${i}`, { i }, now + i)
+  }
+  assert.deepEqual(getCachedAiResult(scope, 'k-0', now + 100), { i: 0 })
+  clearAiCacheMemory()
+  setCachedAiResult(scope, 'new', { i: 30 }, now + 100)
+  assert.equal(getCachedAiResult(scope, 'k-1', now + 110), null)
+  assert.deepEqual(getCachedAiResult(scope, 'k-0', now + 110), { i: 0 })
+  assert.equal(getCachedAiResult(scope, 'k-0', now + AI_CACHE_TTL_MS + 1), null)
+})
+
+test('跟进记录乱序或换行风格变化不影响命中，等长修改使旧分析失效', () => {
+  const a = { id: '1', notes: '咨询\r\n房间', issueSummary: '价格' }
+  const b = { id: '2', notes: '到店' }
+  const fingerprint = buildFollowUpLogsFingerprint([a, b])
+  assert.equal(fingerprint, buildFollowUpLogsFingerprint([b, { ...a, notes: '咨询\n房间' }]))
+  assert.notEqual(fingerprint, buildFollowUpLogsFingerprint([{ ...a, issueSummary: '服务' }, b]))
+  assert.notEqual(fingerprint, buildFollowUpLogsFingerprint([a, { ...b, notes: '电话' }]))
+})
+
 test('客资缓存键随跟进记录指纹变化自动失效', () => {
   const fp1 = buildFollowUpLogsFingerprint([
     { id: '1', followUpDate: '2026-12-08', notes: '首次到店参观', issueSummary: '房型对比' },

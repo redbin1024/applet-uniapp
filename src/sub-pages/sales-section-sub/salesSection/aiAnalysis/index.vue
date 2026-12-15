@@ -649,8 +649,8 @@ onReachBottom(() => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14rpx;
-  padding: 22rpx 12rpx 20rpx;
+  gap: 18rpx;
+  padding: 30rpx 12rpx 26rpx;
   border-radius: 22rpx;
   background: #ffffff;
   border: 1rpx solid #e6edf7;
@@ -665,9 +665,9 @@ onReachBottom(() => {
 
 .ai-tile-icon {
   position: relative;
-  width: 72rpx;
-  height: 72rpx;
-  border-radius: 20rpx;
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 26rpx;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -684,8 +684,8 @@ onReachBottom(() => {
 }
 
 .tile-svg {
-  width: 40rpx;
-  height: 40rpx;
+  width: 54rpx;
+  height: 54rpx;
   background-color: #ffffff;
   -webkit-mask-size: cover;
   mask-size: cover;
@@ -708,13 +708,13 @@ onReachBottom(() => {
   border-radius: 999rpx;
   background: #ede9fe;
   color: #6d28d9;
-  font-size: 18rpx;
+  font-size: 20rpx;
   font-weight: 700;
-  line-height: 24rpx;
+  line-height: 28rpx;
 }
 
 .ai-tile-title {
-  font-size: 23rpx;
+  font-size: 28rpx;
   font-weight: 600;
   color: #1e293b;
   line-height: 1.3;

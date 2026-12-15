@@ -45,6 +45,30 @@ function mockRequest(t, sdkVersion) {
 }
 
 for (const sdkVersion of ['2.0.0', '3.0.0']) {
+  test(`跟进记录跨页面重开时命中本地缓存且不再发请求（基础库 ${sdkVersion}）`, async t => {
+    clearMemoryStorageFallback()
+    clearAiCacheMemory()
+    const requests = mockRequest(t, sdkVersion)
+    const first = useFollowUpAiAdvice(() => '1', { publicMode: true })
+    const input = { content: '到店\r\n了解服务', issueSummary: '护理服务' }
+    first.openFollowUpAnalysis(input)
+    assert.equal(first.followUpReport.value.fromCache, false)
+    requests[0].success(success)
+    await Promise.resolve()
+    first.closeFollowUpPanel()
+    clearAiCacheMemory()
+
+    const next = useFollowUpAiAdvice(() => '1', { publicMode: true })
+    t.after(() => next.closeFollowUpPanel())
+    next.openFollowUpAnalysis({ ...input, content: '到店\n了解服务', context: '跟进历史' })
+    assert.equal(next.followUpReport.value.fromCache, true)
+    assert.equal(requests.length, 1)
+    next.closeFollowUpPanel()
+    next.openFollowUpAnalysis({ ...input, issueSummary: '房间价格' })
+    assert.equal(next.followUpReport.value.fromCache, false)
+    assert.equal(requests.length, 2)
+  })
+
   test(`跟进面板点击重新分析时清除本地缓存、保持原请求体并重新请求（基础库 ${sdkVersion}）`, async t => {
     clearMemoryStorageFallback()
     clearAiCacheMemory()
@@ -63,6 +87,7 @@ for (const sdkVersion of ['2.0.0', '3.0.0']) {
     assert.ok(getCachedAiResult(scope, originalCacheKey), '首次分析完成后应写入原始输入对应的本地缓存')
 
     ai.refreshFollowUpAnalysis()
+    assert.equal(ai.followUpReport.value.fromCache, false)
     assert.equal(getCachedAiResult(scope, originalCacheKey), null, '点击重新分析时应立即清除旧缓存')
     ai.refreshFollowUpAnalysis() // 分析中重复点击不能额外发起请求
     assert.equal(requests.length, 2)

@@ -81,7 +81,7 @@
       </template>
 
       <!-- AI 销售建议入口（未成交客户显示） -->
-      <view v-if="!detail.isContract" class="ai-entry" @tap="openAiAnalysis">
+      <view v-if="detailReady && !detail.isContract" class="ai-entry" @tap="openAiAnalysis">
         <view class="ai-entry-badge">
           <view class="icon-svg icon-robot ai-entry-robot"></view>
         </view>
@@ -139,6 +139,7 @@
       id="customer-analysis"
       :show="aiPanelVisible"
       mode="analysis"
+      :from-cache="analysisFromCache && expertFromCache"
       :customer-status="wholeExpertStatus"
       :customer-error="wholeExpertError"
       :customer-analysis="wholeRationale"
@@ -226,6 +227,7 @@ const session = useSessionStore()
 
 const customerId = ref('')
 const detail = ref({})
+const detailReady = ref(false)
 
 const followUpLogs = computed(() =>
   Array.isArray(detail.value.followUpLogs) ? detail.value.followUpLogs : [],
@@ -250,6 +252,8 @@ const {
 // 整体客资 AI 分析面板状态
 const aiPanelVisible = ref(false)
 const aiPanelStatus = ref('idle')
+const analysisFromCache = ref(false)
+const expertFromCache = ref(false)
 const aiMeta = ref('读取最近跟进记录生成分析')
 const aiLoading = ref(false)
 const aiError = ref('')
@@ -479,6 +483,7 @@ function loadWholeExpert(id, { forceRefresh = false } = {}) {
   const gen = wholeGeneration
   wholeTask?.abort?.()
   wholeExpertStatus.value = 'streaming'
+  expertFromCache.value = false
   wholeExpertError.value = ''
   wholeExpertPlans.value = []
   wholeExpertTalkTracks.value = []
@@ -529,6 +534,7 @@ function loadWholeExpert(id, { forceRefresh = false } = {}) {
   } else {
     const cached = getCachedAiResult(scope, expertCacheKey)
     if (cached) {
+      expertFromCache.value = true
       wholeTask = replayCustomerExpert(cached, {
         onSection: applySection,
         onResult: report => finish(report, { fromCache: true }),
@@ -578,6 +584,7 @@ function loadAiAnalysis(id, { forceRefresh = false } = {}) {
   aiRawResult = {}
   aiThinkingFull = ''
   aiPanelStatus.value = 'streaming'
+  analysisFromCache.value = false
   aiMeta.value = 'AI 正在生成，内容实时更新'
   aiLoading.value = true
   aiError.value = ''
@@ -610,6 +617,8 @@ function loadAiAnalysis(id, { forceRefresh = false } = {}) {
   } else {
     const cached = getCachedAiResult(scope, analysisCacheKey)
     if (cached) {
+      analysisFromCache.value = true
+      aiMeta.value = expertFromCache.value ? '正在回放缓存' : '综合分析已缓存，正在获取专家建议'
       aiStreaming.value = true
       aiTask = replayCustomerAnalysis(cached, {
         onSection: (field, value) => {
@@ -751,8 +760,11 @@ function handleJumpEdit() {
  */
 async function loadDetail() {
   if (!customerId.value) return
+  // 等跟进记录返回后再开放综合分析，避免用空列表生成缓存键。
+  detailReady.value = false
   try {
     detail.value = await fetchCustomerDetail(customerId.value)
+    detailReady.value = true
   } catch (err) {
     uni.showToast({ title: err?.message || '获取客户详情失败', icon: 'none' })
   }

@@ -1,18 +1,6 @@
 <template>
-  <!-- 「其他功能」页：业务管理系统中收起的菜单（搭建配置可用，其余暂未开放） -->
+  <!-- 「其他功能」页：业务管理系统中暂未开放的菜单 -->
   <view v-if="mode === 'others'" class="tenant-grid">
-    <view
-      class="tenant-card"
-      :class="{ 'is-disabled': !isAdmin }"
-      @tap="onMenuClick('setup_config')"
-    >
-      <view v-if="!isAdmin" class="lock-badge"><view class="icon-lock"></view></view>
-      <view class="icon-wrapper" :class="isAdmin ? 'grad-indigo' : 'disabled-bg'">
-        <view class="icon-svg icon-settings" :class="{ 'disabled-icon': !isAdmin }"></view>
-      </view>
-      <view class="card-title">搭建配置</view>
-      <view class="card-desc">{{ isAdmin ? '房间配置与员工配置' : '需要管理员权限' }}</view>
-    </view>
     <view
       v-for="item in othersMenus"
       :key="item.title"
@@ -87,7 +75,7 @@
       <view class="card-title">房态管理</view>
       <view class="card-desc">智能化业务管理系统</view>
     </view>
-    <view class="tenant-card" @tap="onMenuClick('ai_customer_analysis')">
+    <view class="tenant-card training-card" @tap="onMenuClick('ai_customer_analysis')">
       <view class="icon-wrapper grad-indigo">
         <view class="icon-svg icon-sparkles"></view>
         <text class="ai-badge">AI</text>
@@ -131,7 +119,7 @@
       <view class="card-title">房态管理</view>
       <view class="card-desc">智能化业务管理系统</view>
     </view>
-    <view class="tenant-card" @tap="onMenuClick('ai_customer_analysis')">
+    <view class="tenant-card training-card" @tap="onMenuClick('ai_customer_analysis')">
       <view class="icon-wrapper grad-indigo">
         <view class="icon-svg icon-sparkles"></view>
         <text class="ai-badge">AI</text>
@@ -144,8 +132,20 @@
       <view class="card-title">门店系统</view>
       <view class="card-desc">打开门店小程序</view>
     </view>
+    <view
+      class="tenant-card"
+      :class="{ 'is-disabled': !isAdmin }"
+      @tap="onMenuClick('setup_config')"
+    >
+      <view v-if="!isAdmin" class="lock-badge"><view class="icon-lock"></view></view>
+      <view class="icon-wrapper" :class="isAdmin ? 'grad-indigo' : 'disabled-bg'">
+        <view class="icon-svg icon-settings" :class="{ 'disabled-icon': !isAdmin }"></view>
+      </view>
+      <view class="card-title">搭建配置</view>
+      <view class="card-desc">{{ isAdmin ? '房间配置与员工配置' : '需要管理员权限' }}</view>
+    </view>
     <view class="tenant-card" @tap="onMenuClick('other')">
-      <view class="icon-wrapper grad-violet"><view class="icon-svg icon-settings"></view></view>
+      <view class="icon-wrapper grad-violet"><view class="icon-svg icon-grid"></view></view>
       <view class="card-title">其他功能</view>
       <view class="card-desc">更多功能入口</view>
     </view>
@@ -211,7 +211,7 @@
       <view class="card-title">物料库存</view>
       <view class="card-desc">库存出库与预警查询</view>
     </view>
-    <view class="tenant-card" @tap="onMenuClick('ai_customer_analysis')">
+    <view class="tenant-card training-card" @tap="onMenuClick('ai_customer_analysis')">
       <view class="icon-wrapper grad-indigo">
         <view class="icon-svg icon-sparkles"></view>
         <text class="ai-badge">AI</text>
@@ -445,6 +445,12 @@ onShow(() => {
   padding: 10rpx 0;
 }
 
+/* 经营数据看板按权限显示，训练入口始终占首页第二格。 */
+.training-card {
+  grid-row: 1;
+  grid-column: 2;
+}
+
 .tenant-card {
   position: relative;
   background: rgba(255, 255, 255, 0.8);
@@ -558,6 +564,9 @@ onShow(() => {
 }
 .icon-mappin {
   -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E");
+}
+.icon-grid {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'/%3E%3C/svg%3E");
 }
 .icon-settings {
   -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");

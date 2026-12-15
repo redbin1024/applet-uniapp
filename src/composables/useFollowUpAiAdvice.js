@@ -222,7 +222,7 @@ function adviceFromResult(raw) {
  * @returns {Record<string, any>} 初始报告对象
  */
 function createEmptyReport() {
-  return { status: 'idle', data: null, feedbackPlan: null, thinking: '', error: '' }
+  return { status: 'idle', fromCache: false, data: null, feedbackPlan: null, thinking: '', error: '' }
 }
 
 /**
@@ -497,6 +497,7 @@ export function useFollowUpAiAdvice(getCustomerId = () => '', config = {}) {
     } else {
       const cached = getCachedAiResult(cacheScope, cacheKey)
       if (cached) {
+        followUpReport.value.fromCache = true
         run.request = replayFollowUpAdvice(cached, {
           onSection: applySection,
           onResult: res => finish(res, { fromCache: true }),

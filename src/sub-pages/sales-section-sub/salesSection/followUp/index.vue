@@ -3,109 +3,9 @@
   <view class="page-container">
     <PageNavigation background="#ffffff" color="#1e293b" title="跟进记录" :back="true" />
 
-    <view class="main-content">
-      <!-- 意向度 -->
-      <view class="card">
-        <view class="card-header">
-          <text class="required">*</text>
-          <view class="card-title">意向度</view>
-        </view>
-        <view class="chip-group">
-          <view
-            v-for="(item, index) in intentionList"
-            :key="index"
-            :class="intentionActive === index ? 'chip chip-active' : 'chip'"
-            @tap="intentionActive = index"
-          >
-            {{ item }}
-          </view>
-        </view>
-      </view>
-
-      <!-- 到店情况 -->
-      <view class="card">
-        <view class="card-header">
-          <text class="required">*</text>
-          <view class="card-title">到店情况</view>
-        </view>
-        <view class="chip-group">
-          <view
-            v-for="(item, index) in reachList"
-            :key="index"
-            :class="reachIndex === index ? 'chip chip-active' : 'chip'"
-            @tap="handleSelectReach(index, item.index)"
-          >
-            {{ item.name }}
-          </view>
-        </view>
-      </view>
-
-      <!-- 是否有效客户 -->
-      <view class="card">
-        <view class="card-header">
-          <view class="card-title">是否有效客户</view>
-        </view>
-        <view class="chip-group">
-          <view
-            v-for="(item, index) in validList"
-            :key="index"
-            :class="validIndex === index ? 'chip chip-active' : 'chip'"
-            @tap="validIndex = index"
-          >
-            {{ item }}
-          </view>
-        </view>
-      </view>
-
-      <!-- 到店次数 -->
-      <view v-if="isToStore === 1" class="card">
-        <view class="card-header">
-          <text class="required">*</text>
-          <view class="card-title">到店次数</view>
-        </view>
-        <view class="chip-group">
-          <view
-            v-for="(item, index) in numberList"
-            :key="index"
-            :class="numberIndex === index ? 'chip chip-active' : 'chip'"
-            @tap="handleSelectNumber(index, item.name)"
-          >
-            {{ item.name }}
-          </view>
-        </view>
-      </view>
-
-      <!-- 客户标签 -->
-      <view class="card">
-        <view class="card-header">
-          <text class="required">*</text>
-          <view class="card-title">客户标签</view>
-        </view>
-        <view v-if="labelList.length > 0" class="chip-group">
-          <view
-            v-for="(item, index) in labelList"
-            :key="item.id || index"
-            :class="listId == item.id ? 'chip chip-active' : 'chip'"
-            @tap="listId = item.id"
-          >
-            {{ item.tagName }}
-          </view>
-        </view>
-        <view class="addTag">
-          <view v-if="addTagVisible" class="addTag_2">
-            <input v-model="tagName" type="text" placeholder="请填写标签" />
-          </view>
-          <view v-if="!addTagVisible" class="addTag_1" @tap="addTagVisible = true">+ 新增标签</view>
-          <view v-else class="addTag_1 addTag_confirm" @tap="handleConfirmAddTag">确 定</view>
-        </view>
-        <view v-if="recoverList.length > 5" class="expand" @tap="toggleExpandTags">
-          <text>{{ isExpant ? '展开更多' : '收起' }}</text>
-          <view class="expand-icon" :class="isExpant ? 'icon-chevron-down' : 'icon-chevron-up'"></view>
-        </view>
-      </view>
-
+    <view class="main-content" :class="{ 'history-only': session.isSalesAdmin }">
       <!-- 写跟进 -->
-      <view id="follow-input-card" class="card">
+      <view v-if="!session.isSalesAdmin" class="card">
         <view class="card-header">
           <view class="card-title">写跟进</view>
         </view>
@@ -144,7 +44,10 @@
         <view class="card-header">
           <view class="card-title">跟进历史</view>
         </view>
-        <view class="timeline">
+        <view v-if="!stepList.length" class="history-status">
+          {{ historyLoading ? '加载中…' : historyError || '暂无跟进记录' }}
+        </view>
+        <view v-else class="timeline">
           <view v-for="(item, index) in stepList" :key="index" class="step">
             <view class="item_left">
               <view class="iconbox"><view class="circle"></view></view>
@@ -167,7 +70,7 @@
       </view>
     </view>
 
-    <view class="submit-bar">
+    <view v-if="!session.isSalesAdmin" class="submit-bar">
       <button class="btn_class" :disabled="savingFollowUp" @tap="handleSubmit">
         {{ savingFollowUp ? '保存中…' : '保存' }}
       </button>
@@ -205,7 +108,7 @@
 
 <script setup>
 import { ref, getCurrentInstance } from 'vue'
-import { onLoad, onReady, onHide, onUnload, onReachBottom } from '@dcloudio/uni-app'
+import { onLoad, onHide, onUnload, onReachBottom } from '@dcloudio/uni-app'
 import PageNavigation from '../../../../ui/PageNavigation.vue'
 import AiAdvicePanel from '../../../../ui/AiAdvicePanel.vue'
 import FollowUpSummary from '../../../../ui/FollowUpSummary.vue'
@@ -213,45 +116,12 @@ import {
   useFollowUpAiAdvice,
   followUpSaveFields,
 } from '../../../../composables/useFollowUpAiAdvice.js'
-import {
-  fetchTagsList,
-  fetchFollowedLogs,
-  saveCustomerTag,
-  submitCustomerOperate,
-} from '../../api.js'
+import { getSessionStore } from '../../../../stores/session.js'
+import { fetchFollowedLogs, submitCustomerOperate } from '../../api.js'
 
 const instance = getCurrentInstance()
-
-const intentionList = ['高意向', '中意向', '低意向']
-const validList = ['有效', '无效', '不变更']
-const reachList = [
-  { name: '是', index: 1 },
-  { name: '否', index: 0 },
-]
-const numberList = [
-  { name: '第一次到店' },
-  { name: '第二次到店' },
-  { name: '第三次到店' },
-  { name: '第四次到店' },
-  { name: '第五次到店' },
-]
-
+const session = getSessionStore()
 const customerId = ref('')
-const listId = ref('')
-const intentionActive = ref(-1)
-const reachIndex = ref(-1)
-const isToStore = ref('')
-const validIndex = ref(-1)
-const numberIndex = ref(-1)
-const arrivedAtStoreNumber = ref('')
-
-const labelList = ref([])
-const followList = ref([])
-const recoverList = ref([])
-const isExpant = ref(true)
-const addTagVisible = ref(false)
-const tagName = ref('')
-
 const followContent = ref('')
 const issueSummary = ref('')
 const savingFollowUp = ref(false)
@@ -259,12 +129,10 @@ const savingFollowUp = ref(false)
 const stepList = ref([])
 const historyTotal = ref(0)
 const historyLoading = ref(false)
+const historyError = ref('')
 const pageNum = ref(0)
 const pageSize = 10
 
-let scrollToAiEntry = false
-let aiScrollUntil = 0
-let aiScrollTimer = null
 let lastAnalyzedDraft = ''
 
 const {
@@ -275,7 +143,6 @@ const {
   updateFollowUpAiPermission,
   abortFollowUpAnalysis,
   openFollowUpAnalysis,
-  generateFollowUpAnalysis,
   refreshFollowUpAnalysis,
   closeFollowUpPanel,
   onFollowUpBackClose,
@@ -283,75 +150,6 @@ const {
   queueFollowUpAnalysis,
   cancelQueuedFollowUpAnalysis,
 } = useFollowUpAiAdvice(() => customerId.value)
-
-/**
- * 滚至写跟进输入卡片区域（留出顶部安全呼吸间距）。
- *
- * @returns {void}
- */
-function scrollToAdviceInput() {
-  const query = uni.createSelectorQuery()
-  query.select('#follow-input-card').boundingClientRect()
-  query.selectViewport().scrollOffset()
-  query.exec((res) => {
-    const rect = res && res[0]
-    const viewport = res && res[1]
-    if (!rect || !viewport) return
-    uni.pageScrollTo({
-      scrollTop: Math.max(0, viewport.scrollTop + rect.top - 24),
-      duration: 300,
-    })
-  })
-}
-
-/**
- * 在进入页面的 3 秒窗口内防抖重排滚至跟进输入区。
- *
- * @returns {void}
- */
-function scheduleScrollToAdviceInput() {
-  if (!scrollToAiEntry || !aiScrollUntil || Date.now() > aiScrollUntil) return
-  if (aiScrollTimer) clearTimeout(aiScrollTimer)
-  aiScrollTimer = setTimeout(() => {
-    aiScrollTimer = null
-    scrollToAdviceInput()
-  }, 150)
-}
-
-/**
- * 选择到店情况。
- *
- * @param {number} idx 选项索引
- * @param {number} val 到店标识（1 是，0 否）
- * @returns {void}
- */
-function handleSelectReach(idx, val) {
-  reachIndex.value = idx
-  isToStore.value = val
-}
-
-/**
- * 选择到店次数。
- *
- * @param {number} idx 选项索引
- * @param {string} name 到店次数文案
- * @returns {void}
- */
-function handleSelectNumber(idx, name) {
-  numberIndex.value = idx
-  arrivedAtStoreNumber.value = name
-}
-
-/**
- * 展开/收起标签列表。
- *
- * @returns {void}
- */
-function toggleExpandTags() {
-  const expand = isExpant.value
-  isExpant.value = !expand
-  labelList.value = expand ? recoverList.value : followList.value
-}
 
 /**
  * 响应跟进原文输入并关闭正在展示的旧 AI 面板。
@@ -384,7 +182,7 @@ function handleFollowSummaryInput(e) {
  * @returns {void}
  */
 function startDraftAnalysis({ automatic = false } = {}) {
-  if (followUpPanelVisible.value || savingFollowUp.value) return
+  if (session.isSalesAdmin || followUpPanelVisible.value || savingFollowUp.value) return
   const checked = followUpSaveFields(followContent.value, issueSummary.value)
   if (!checked.ok) {
     if (!automatic) uni.showToast({ title: checked.message, icon: 'none' })
@@ -426,29 +224,12 @@ function handleAnalyzeDraft() {
  */
 function runRecordAdvice(record) {
   cancelQueuedFollowUpAnalysis()
-  if (!record) return
+  if (!record?.notes) return
   openFollowUpAnalysis({
     content: record.notes,
     issueSummary: record.issueSummary,
     context: record.followUpDate || '历史跟进记录',
   })
-}
-
-/**
- * 加载客户标签列表。
- *
- * @returns {Promise<void>}
- */
-async function loadTags() {
-  try {
-    const list = await fetchTagsList()
-    recoverList.value = list
-    followList.value = list.slice(0, 5)
-    labelList.value = isExpant.value ? followList.value : recoverList.value
-    scheduleScrollToAdviceInput()
-  } catch (err) {
-    // 静默忽略标签加载异常
-  }
 }
 
 /**
@@ -461,6 +242,7 @@ async function loadTags() {
 async function loadFollowedLogs(targetCustomerId, targetPage) {
   if (historyLoading.value || !targetCustomerId) return
   historyLoading.value = true
+  historyError.value = ''
   try {
     const { rows, total } = await fetchFollowedLogs({
       customerId: targetCustomerId,
@@ -471,34 +253,13 @@ async function loadFollowedLogs(targetCustomerId, targetPage) {
     pageNum.value = targetPage
     stepList.value = targetPage === 1 ? rows : stepList.value.concat(rows)
     historyTotal.value = total
-    scheduleScrollToAdviceInput()
   } catch (err) {
     if (customerId.value === targetCustomerId) {
-      uni.showToast({ title: err?.message || '跟进记录加载失败', icon: 'none' })
+      historyError.value = err?.message || '跟进记录加载失败'
+      if (stepList.value.length) uni.showToast({ title: historyError.value, icon: 'none' })
     }
   } finally {
     historyLoading.value = false
-  }
-}
-
-/**
- * 新增自定义客户标签。
- *
- * @returns {Promise<void>}
- */
-async function handleConfirmAddTag() {
-  if (!tagName.value.trim()) {
-    uni.showToast({ title: '请填写标签', icon: 'none' })
-    return
-  }
-  try {
-    await saveCustomerTag({ tagName: tagName.value.trim() })
-    uni.showToast({ title: '新增成功', icon: 'none' })
-    tagName.value = ''
-    addTagVisible.value = false
-    loadTags()
-  } catch (err) {
-    uni.showToast({ title: err?.message || '新增标签失败', icon: 'none' })
   }
 }
 
@@ -509,7 +270,7 @@ async function handleConfirmAddTag() {
  */
 async function handleSubmit() {
   cancelQueuedFollowUpAnalysis()
-  if (savingFollowUp.value) return
+  if (session.isSalesAdmin || savingFollowUp.value) return
   if (!customerId.value) {
     uni.showToast({ title: '缺少客资标识', icon: 'none' })
     return
@@ -526,12 +287,6 @@ async function handleSubmit() {
     ...checked.body,
     customerId: customerId.value,
   }
-  const level = intentionList[intentionActive.value]
-  if (level) payload.intentLeve = level
-  if (listId.value) payload.customerTagId = listId.value
-  if (isToStore.value !== '') payload.isToStore = isToStore.value
-  if (validIndex.value === 0 || validIndex.value === 1) payload.isValid = validIndex.value === 0
-  if (isToStore.value === 1) payload.arrivedAtStoreNumber = arrivedAtStoreNumber.value
 
   savingFollowUp.value = true
   try {
@@ -563,20 +318,12 @@ async function handleSubmit() {
 
 onLoad((options = {}) => {
   updateFollowUpAiPermission()
-  scrollToAiEntry = options.scrollToAi === '1'
-  listId.value = options.customerTagId || ''
   customerId.value = options.customerId ? String(options.customerId) : ''
-  const idx = intentionList.indexOf(options.intentLeve)
-  if (idx !== -1) intentionActive.value = idx
-  loadTags()
-  loadFollowedLogs(customerId.value, 1)
-})
-
-onReady(() => {
-  if (scrollToAiEntry) {
-    aiScrollUntil = Date.now() + 3000
-    scheduleScrollToAdviceInput()
+  if (!customerId.value) {
+    historyError.value = '缺少客资标识'
+    return
   }
+  loadFollowedLogs(customerId.value, 1)
 })
 
 onHide(() => {
@@ -586,7 +333,6 @@ onHide(() => {
 onUnload(() => {
   abortFollowUpAnalysis()
   cancelQueuedFollowUpAnalysis()
-  if (aiScrollTimer) clearTimeout(aiScrollTimer)
 })
 
 onReachBottom(() => {
@@ -658,93 +404,15 @@ onReachBottom(() => {
   box-shadow: 0 0 12rpx rgba(99, 102, 241, 0.5);
 }
 
-.required {
-  color: #ef4444;
-  margin-right: 6rpx;
-  font-size: 32rpx;
-  line-height: 1;
+.main-content.history-only {
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
-.chip-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20rpx;
-}
-
-.chip {
-  font-size: 28rpx;
-  font-weight: 500;
-  color: #4b5563;
-  padding: 16rpx 40rpx;
-  background: linear-gradient(180deg, #f8f9fe 0%, #eef1f9 100%);
-  border: 1rpx solid rgba(99, 102, 241, 0.1);
-  border-radius: 100rpx;
-}
-
-.chip-active {
-  color: #ffffff;
-  border-color: transparent;
-  background: linear-gradient(135deg, #4f7cff 0%, #7c5cff 58%, #22d3ee 150%);
-  box-shadow: 0 10rpx 26rpx -10rpx rgba(79, 124, 255, 0.9), inset 0 1rpx 0 rgba(255, 255, 255, 0.35);
-}
-
-.expand {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8rpx;
-  font-size: 28rpx;
-  font-weight: 500;
-  color: #4f7cff;
-  margin-top: 24rpx;
-}
-
-.expand-icon {
-  width: 28rpx;
-  height: 28rpx;
-  background-color: currentColor;
-}
-
-.addTag {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20rpx;
-  margin-top: 24rpx;
-}
-
-.addTag_2 {
-  flex: 1;
-  background: linear-gradient(180deg, #f8f9fe 0%, #eff2fa 100%);
-  border: 1rpx solid rgba(99, 102, 241, 0.12);
-  border-radius: 16rpx;
-}
-
-.addTag_2 input {
-  height: 72rpx;
-  line-height: 72rpx;
-  padding: 0 24rpx;
-  font-size: 28rpx;
-}
-
-.addTag_1 {
-  min-width: 200rpx;
-  height: 72rpx;
-  line-height: 72rpx;
+.history-status {
+  padding: 32rpx 0;
   text-align: center;
-  background: linear-gradient(180deg, #f8f9fe 0%, #eef1f9 100%);
-  border: 1rpx solid rgba(99, 102, 241, 0.1);
-  border-radius: 100rpx;
-  font-size: 28rpx;
-  font-weight: 500;
-  color: #4b5563;
-  padding: 0 32rpx;
-}
-
-.addTag_confirm {
-  color: #ffffff;
-  border-color: transparent;
-  background: linear-gradient(135deg, #4f7cff 0%, #7c5cff 100%);
+  color: #55617f;
+  font-size: 26rpx;
 }
 
 .follow-textarea {
@@ -901,17 +569,5 @@ onReachBottom(() => {
 
 .btn_class::after {
   display: none;
-}
-
-.icon-chevron-down {
-  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-  -webkit-mask-size: cover;
-  mask-size: cover;
-}
-
-.icon-chevron-up {
-  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='18 15 12 9 6 15'/%3E%3C/svg%3E");
-  -webkit-mask-size: cover;
-  mask-size: cover;
 }
 </style>

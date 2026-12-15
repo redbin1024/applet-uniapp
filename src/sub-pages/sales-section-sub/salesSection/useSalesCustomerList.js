@@ -223,9 +223,9 @@ export function useSalesCustomerList() {
    * @returns {void}
    */
   function initRoleFlags() {
-    const roleCode = getSessionStore().role
-    isSalesRole.value = roleCode === 'SALES'
-    isAdmin.value = ['ADMIN', 'APP_SUPER_ADMIN', 'BOSS'].includes(roleCode)
+    const session = getSessionStore()
+    isSalesRole.value = session.role === 'SALES'
+    isAdmin.value = session.isSalesAdmin
   }
 
   /**
@@ -641,25 +641,7 @@ export function useSalesCustomerList() {
    */
   function handleGoFollowUp(item) {
     uni.navigateTo({
-      url: `/sub-pages/sales-section-sub/salesSection/followUp/index?customerId=${item.customerId}&intentLeve=${item.intentLeve || ''}&customerTagId=${item.customerTagId || ''}`,
-      events: {
-        refresh: () => {
-          pageNum.value = 1
-          loadList()
-        },
-      },
-    })
-  }
-
-  /**
-   * 点击“AI 分析”进入跟进页并自动滚动定位到 AI 点评区。
-   *
-   * @param {Record<string, any>} item 客户对象
-   * @returns {void}
-   */
-  function handleGoAiAnalysis(item) {
-    uni.navigateTo({
-      url: `/sub-pages/sales-section-sub/salesSection/followUp/index?customerId=${item.customerId}&intentLeve=${item.intentLeve || ''}&customerTagId=${item.customerTagId || ''}&scrollToAi=1`,
+      url: `/sub-pages/sales-section-sub/salesSection/followUp/index?customerId=${item.customerId}`,
       events: {
         refresh: () => {
           pageNum.value = 1
@@ -851,7 +833,7 @@ export function useSalesCustomerList() {
     handleSendBack,
     handleQuickItemAction,
     handleGoFollowUp,
-    handleGoAiAnalysis,
+    handleGoAiAnalysis: handleGoFollowUp,
     resetExportForm,
     handleExportFollowerChange,
     handleExportDateShortcut,

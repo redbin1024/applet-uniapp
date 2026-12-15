@@ -100,6 +100,9 @@ export const useSessionStore = defineStore('session', {
     isBusinessRole() {
       return businessRoles.has(this.role)
     },
+    isSalesAdmin() {
+      return ['ADMIN', 'APP_SUPER_ADMIN', 'BOSS'].includes(this.role)
+    },
     canUseFollowUpAi() {
       return Boolean(this.token) && aiFollowUpRoles.has(this.role)
     },
