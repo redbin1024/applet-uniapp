@@ -9,11 +9,12 @@
         <view class="exp-hero-head">
           <view class="exp-hero-badge">AI</view>
           <text class="exp-hero-title">即时体验客资智能分析</text>
+          <AiGeneratedLabel />
         </view>
         <view class="exp-hero-steps">
-          <text class="exp-hero-step">1. 客户跟踪备注</text>
-          <text class="exp-hero-step">2. 与客户沟通交流后总结一下核心问题</text>
-          <text class="exp-hero-step">3. 点击提交，实时生成 AI 分析建议与话术</text>
+          <text class="exp-hero-step">1. 备注与客户电话或见面后的基本情况</text>
+          <text class="exp-hero-step">2. 总结出与客户交流后的核心问题或核心矛盾</text>
+          <text class="exp-hero-step">3. 点击提交，实时生成</text>
         </view>
         <view class="exp-preset-wrap">
           <text class="exp-preset-label">快捷示例</text>
@@ -117,6 +118,7 @@ import { computed, ref } from 'vue'
 import { onPageScroll, onUnload } from '@dcloudio/uni-app'
 import PageNavigation from '../../../ui/PageNavigation.vue'
 import AiAdvicePanel from '../../../ui/AiAdvicePanel.vue'
+import AiGeneratedLabel from '../../../ui/AiGeneratedLabel.vue'
 import { useFollowUpAiAdvice } from '../../../composables/useFollowUpAiAdvice.js'
 import { useShare } from '../../../composables/useShare.js'
 
@@ -275,6 +277,7 @@ onUnload(() => {
 
 .exp-hero-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 12rpx;
 }
@@ -289,6 +292,7 @@ onUnload(() => {
 }
 
 .exp-hero-title {
+  margin-right: auto;
   font-size: 30rpx;
   font-weight: 700;
   line-height: 1.35;
