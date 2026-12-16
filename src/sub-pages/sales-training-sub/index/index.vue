@@ -1,7 +1,9 @@
 <script setup>
 import { computed, nextTick, ref } from 'vue'
-import { onLoad, onReady } from '@dcloudio/uni-app'
+import { onLoad, onReady, onUnload } from '@dcloudio/uni-app'
 import dataset from '../cards.js'
+import { useTrainingAdvice } from '../useTrainingAdvice.js'
+import AiGeneratedLabel from '../../../ui/AiGeneratedLabel.vue'
 import { useShare } from '../../../composables/useShare.js'
 import { useSessionStore } from '../../../stores/session.js'
 
@@ -12,34 +14,30 @@ const scenes = meta.scenes || []
 const total = cards.length
 const systemTotal = cards.filter(card => card.sys).length
 const cardsById = new Map(cards.map(card => [card.id, card]))
-const searchEntries = cards.map(card => ({
-  summary: {
-    id: card.id,
-    title: card.title,
-    quote: card.quote,
-    scene: card.scene,
-    isSystem: Boolean(card.sys),
-    isNew: Boolean(card.isNew || card.newAt),
-  },
-  keywords: Object.values(card).join(' ').toLowerCase(),
-}))
-
-const keyword = ref('')
+const { question, submittedQuestion, streaming, answers, error, ask, clear, retry } = useTrainingAdvice()
+const collapsedAnswers = ref({})
 const scene = ref('')
 const systemOnly = ref(false)
 const expandedIds = ref({})
 let initialCardId = ''
 
 const visibleCards = computed(() => {
-  const query = keyword.value.trim().toLowerCase()
-  return searchEntries
-    .filter(({ summary, keywords }) => (!scene.value || summary.scene === scene.value)
-      && (!systemOnly.value || summary.isSystem)
-      && (!query || keywords.includes(query)))
-    .map(({ summary }) => ({
-      ...summary,
-      detail: expandedIds.value[summary.id] ? cardsById.get(summary.id) : null,
-    }))
+  const showingAnswers = Boolean(submittedQuestion.value)
+  const items = showingAnswers
+    ? answers.value
+    : cards.filter(card => (!scene.value || card.scene === scene.value) && (!systemOnly.value || card.sys))
+  return items.map(card => {
+    const expanded = showingAnswers ? !collapsedAnswers.value[card.id] : expandedIds.value[card.id]
+    return {
+      id: card.id,
+      title: card.title,
+      quote: card.quote,
+      scene: card.scene,
+      isSystem: Boolean(card.sys),
+      isNew: Boolean(card.isNew || card.newAt),
+      detail: expanded ? card : null,
+    }
+  })
 })
 
 onLoad((options = {}) => {
@@ -56,16 +54,15 @@ onReady(() => {
   }
 })
 
-/** 输入搜索关键词并重置已展开卡片 */
-function onSearchInput(event) {
-  keyword.value = event.detail.value
-  expandedIds.value = {}
+onUnload(clear)
+
+function onQuestionInput(event) {
+  question.value = event.detail.value
+  if (!question.value && submittedQuestion.value) clear()
 }
 
-/** 清空搜索关键词并重置展开状态 */
-function onClearSearch() {
-  keyword.value = ''
-  expandedIds.value = {}
+function onAsk() {
+  if (ask()) collapsedAnswers.value = {}
 }
 
 /** 按销售场景筛选卡片 */
@@ -84,10 +81,8 @@ function onToggleSystem() {
 
 /** 展开或收起指定卡片详情 */
 function onToggleCard(id) {
-  const next = { ...expandedIds.value }
-  if (next[id]) delete next[id]
-  else next[id] = true
-  expandedIds.value = next
+  const toggles = submittedQuestion.value ? collapsedAnswers.value : expandedIds.value
+  toggles[id] = !toggles[id]
 }
 
 /** 跳转到关联卡片，若当前被筛选隐藏则先清除筛选再展开定位 */
@@ -96,7 +91,6 @@ async function onOpenRelated(id) {
   if (!card) return
   const alreadyVisible = visibleCards.value.some(item => item.id === id)
   if (!alreadyVisible) {
-    keyword.value = ''
     scene.value = ''
     systemOnly.value = false
     expandedIds.value = { [id]: true }
@@ -121,19 +115,27 @@ function scrollToCard(id) {
     </view>
 
     <view class="training-toolbar">
-      <view class="search-field">
-        <view class="search-icon" />
+      <view class="ask-field">
         <input
-          class="search-input"
-          :value="keyword"
-          placeholder="搜索客户原话、场景或话术"
-          placeholder-class="search-placeholder"
-          confirm-type="search"
-          @input="onSearchInput"
+          class="ask-input"
+          :value="question"
+          :maxlength="2000"
+          placeholder="输入客户原话或销售问题"
+          placeholder-class="ask-placeholder"
+          confirm-type="send"
+          @input="onQuestionInput"
+          @confirm="onAsk"
         />
-        <button v-if="keyword" class="clear-search" aria-label="清空搜索" @tap="onClearSearch">×</button>
+        <button v-if="question" class="clear-question" aria-label="清空问题" @tap="clear">×</button>
+        <button class="ask-button" :disabled="streaming || !question.trim()" @tap="onAsk">
+          {{ streaming ? '生成中' : '提问' }}
+        </button>
       </view>
-      <view class="scene-filters">
+      <view v-if="submittedQuestion" class="answer-header">
+        <AiGeneratedLabel />
+        <button class="filter-button" @tap="clear">返回卡片库</button>
+      </view>
+      <view v-else class="scene-filters">
         <button
           class="filter-button"
           :class="{ 'is-selected': !scene && !systemOnly }"
@@ -154,8 +156,14 @@ function scrollToCard(id) {
       </view>
     </view>
 
-    <view class="result-count">{{ visibleCards.length }} 张卡片</view>
-    <view v-if="!visibleCards.length" class="empty-result">没有匹配的卡片</view>
+    <view v-if="submittedQuestion" class="answer-question">提问：{{ submittedQuestion }}</view>
+    <view v-if="error" class="answer-error">
+      <text>{{ error }}</text>
+      <button class="filter-button" @tap="retry">重试</button>
+    </view>
+    <view v-else-if="streaming" class="result-count">正在生成实战建议…</view>
+    <view v-else class="result-count">{{ visibleCards.length }} 张卡片</view>
+    <view v-if="!submittedQuestion && !visibleCards.length" class="empty-result">没有匹配的卡片</view>
     <view
       v-for="item in visibleCards"
       :key="item.id"
@@ -181,7 +189,7 @@ function scrollToCard(id) {
       </view>
 
       <view v-if="item.detail" class="card-detail">
-        <view class="detail-section">
+        <view v-if="item.detail.core" class="detail-section">
           <view class="detail-heading">一句话应对</view>
           <view class="detail-box core-box"><text selectable>{{ item.detail.core }}</text></view>
         </view>
@@ -212,7 +220,7 @@ function scrollToCard(id) {
           <view class="detail-box warn-box"><text selectable>{{ item.detail.taboo }}</text></view>
         </view>
         <view v-if="item.detail.solution" class="detail-section">
-          <view class="detail-heading system-heading">小叮当 · 系统方案</view>
+          <view class="detail-heading system-heading">{{ submittedQuestion ? '对应解决方案' : '小叮当 · 系统方案' }}</view>
           <view class="detail-box system-box"><text selectable>{{ item.detail.solution }}</text></view>
         </view>
         <view v-if="item.detail.manual" class="detail-section">
@@ -230,7 +238,7 @@ function scrollToCard(id) {
             >{{ refId }} ›</button>
           </view>
         </view>
-        <view class="card-meta">
+        <view v-if="!submittedQuestion" class="card-meta">
           <view>{{ item.detail.id }}<text v-if="item.detail.newAt"> · {{ item.detail.newAt }} 上新</text></view>
           <view v-if="item.detail.source">出处：{{ item.detail.source }}</view>
         </view>
@@ -271,63 +279,83 @@ function scrollToCard(id) {
   margin-top: 24rpx;
 }
 
-.search-field {
+.ask-field {
   display: flex;
   align-items: center;
   min-height: 84rpx;
-  padding: 0 22rpx;
+  padding: 0 10rpx 0 22rpx;
   border: 1rpx solid #dbeafe;
   border-radius: 18rpx;
   background: #fff;
 }
 
-.search-icon {
-  position: relative;
+.ask-button {
   flex: none;
-  width: 24rpx;
-  height: 24rpx;
-  margin-right: 20rpx;
-  border: 3rpx solid #64748b;
-  border-radius: 50%;
+  margin: 0;
+  padding: 0 26rpx;
+  border-radius: 14rpx;
+  background: #1d4ed8;
+  color: #fff;
+  font-size: 26rpx;
+  line-height: 64rpx;
 }
 
-.search-icon::after {
-  position: absolute;
-  right: -8rpx;
-  bottom: -4rpx;
-  width: 12rpx;
-  height: 3rpx;
-  border-radius: 3rpx;
-  background: #64748b;
-  transform: rotate(45deg);
-  content: '';
+.ask-button[disabled] {
+  background: #e2e8f0;
+  color: #475569;
 }
 
-.search-input {
+.answer-header,
+.answer-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  margin: 20rpx 0;
+}
+
+.answer-header .filter-button,
+.answer-error .filter-button {
+  flex: none;
+}
+
+.answer-question,
+.answer-error {
+  font-size: 26rpx;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.answer-error {
+  color: #b91c1c;
+}
+
+.ask-input {
   flex: 1;
   min-width: 0;
   height: 80rpx;
   font-size: 27rpx;
 }
 
-.search-placeholder {
+.ask-placeholder {
   color: #64748b;
 }
 
-.clear-search,
+.clear-question,
 .filter-button,
 .related-button {
   margin: 0;
   font-weight: 400;
 }
 
-.clear-search::after,
+.ask-button::after,
+.clear-question::after,
 .filter-button::after,
 .related-button::after {
   border: 0;
 }
 
-.clear-search {
+.clear-question {
   width: 64rpx;
   height: 64rpx;
   padding: 0;
@@ -392,6 +420,7 @@ function scrollToCard(id) {
 }
 
 .training-card {
+  overflow-wrap: anywhere;
   margin-bottom: 16rpx;
   border: 1rpx solid #e2e8f0;
   border-radius: 26rpx;

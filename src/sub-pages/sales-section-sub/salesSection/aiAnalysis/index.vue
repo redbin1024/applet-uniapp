@@ -3,22 +3,21 @@
   <view class="page-container">
     <PageNavigation :background="bgColor" :color="wzColor" title="AI 客资分析" :back="true" />
 
-    <!-- 顶部功能豆腐块：体验 AI 赋能 / 销售实战训练 -->
+    <!-- 客资分析快捷菜单 -->
     <view class="ai-tile-section">
       <view class="ai-tile-grid">
-        <view class="ai-tile-card" @tap="handleOpenAiExperience">
-          <view class="ai-tile-icon tile-grad-blue">
+        <view class="ai-tile-card tile-grad-blue" @tap="handleOpenAiExperience">
+          <view class="ai-tile-icon">
             <view class="tile-svg tile-svg-bolt"></view>
-            <text class="tile-ai-badge">AI</text>
           </view>
-          <text class="ai-tile-title">体验 AI 赋能</text>
+          <text class="ai-tile-title">AI 客资分析测试</text>
         </view>
 
-        <view class="ai-tile-card" @tap="handleOpenSalesTraining">
-          <view class="ai-tile-icon tile-grad-teal">
+        <view class="ai-tile-card tile-grad-teal" @tap="handleOpenSalesTraining">
+          <view class="ai-tile-icon">
             <view class="tile-svg tile-svg-clipboard"></view>
           </view>
-          <text class="ai-tile-title">销售实战训练</text>
+          <text class="ai-tile-title">客资分析成品</text>
         </view>
       </view>
     </view>
@@ -644,7 +643,6 @@ onReachBottom(() => {
 }
 
 .ai-tile-card {
-  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -652,9 +650,6 @@ onReachBottom(() => {
   gap: 18rpx;
   padding: 30rpx 12rpx 26rpx;
   border-radius: 22rpx;
-  background: #ffffff;
-  border: 1rpx solid #e6edf7;
-  box-shadow: 0 4rpx 14rpx rgba(15, 23, 42, 0.04);
   transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
 
@@ -664,7 +659,7 @@ onReachBottom(() => {
 }
 
 .ai-tile-icon {
-  position: relative;
+  background: rgba(255, 255, 255, 0.16);
   width: 96rpx;
   height: 96rpx;
   border-radius: 26rpx;
@@ -674,13 +669,13 @@ onReachBottom(() => {
 }
 
 .tile-grad-teal {
-  background: linear-gradient(135deg, #14b8a6 0%, #0f766e 100%);
-  box-shadow: 0 8rpx 18rpx rgba(20, 184, 166, 0.24);
+  background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+  box-shadow: 0 8rpx 18rpx rgba(15, 118, 110, 0.2);
 }
 
 .tile-grad-blue {
-  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-  box-shadow: 0 8rpx 18rpx rgba(37, 99, 235, 0.24);
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
+  box-shadow: 0 8rpx 18rpx rgba(29, 78, 216, 0.2);
 }
 
 .tile-svg {
@@ -699,24 +694,10 @@ onReachBottom(() => {
   -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 2 3 14h9l-1 8 10-12h-9l1-8z'/%3E%3C/svg%3E");
 }
 
-.tile-ai-badge {
-  position: absolute;
-  top: -8rpx;
-  right: -12rpx;
-  padding: 0 8rpx;
-  border: 2rpx solid #ffffff;
-  border-radius: 999rpx;
-  background: #ede9fe;
-  color: #6d28d9;
-  font-size: 20rpx;
-  font-weight: 700;
-  line-height: 28rpx;
-}
-
 .ai-tile-title {
-  font-size: 28rpx;
-  font-weight: 600;
-  color: #1e293b;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #ffffff;
   line-height: 1.3;
   text-align: center;
   white-space: nowrap;

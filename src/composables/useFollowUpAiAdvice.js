@@ -281,12 +281,13 @@ function requestExpertAdviceSync(body, options = {}) {
  * 单条跟进记录 AI 专家分析组合式函数，封装流式 SSE 接收、同步兜底与 page-container 返回拦截。
  *
  * @param {() => string} [getCustomerId] 获取当前客户 ID 的回调（用于切换客资时隔离异步结果）
- * @param {{ publicMode?: boolean, requireSummary?: boolean }} [config={}] 可选运行模式配置
+ * @param {{ publicMode?: boolean, requireSummary?: boolean, useLocalCache?: boolean }} [config={}] 可选运行模式配置
  * @returns {Record<string, any>} AI 面板响应式状态与控制方法
  */
 export function useFollowUpAiAdvice(getCustomerId = () => '', config = {}) {
   const publicMode = config?.publicMode === true
   const requireSummary = config?.requireSummary === true
+  const useLocalCache = config?.useLocalCache !== false
   const followUpAiEnabled = ref(publicMode ? true : canUseFollowUpAi())
   const followUpPanelVisible = ref(false)
   const followUpReport = ref(createEmptyReport())
@@ -451,7 +452,7 @@ export function useFollowUpAiAdvice(getCustomerId = () => '', config = {}) {
       if (resolvedSummary && !data.issueSummary) {
         data.issueSummary = resolvedSummary
       }
-      if (!fromCache && data.hasContent) {
+      if (useLocalCache && !fromCache && data.hasContent) {
         setCachedAiResult(cacheScope, cacheKey, {
           ...(result && typeof result === 'object' ? result : {}),
           ...(resolvedSummary ? { issueSummary: resolvedSummary } : {}),
@@ -486,7 +487,7 @@ export function useFollowUpAiAdvice(getCustomerId = () => '', config = {}) {
       }
     }
 
-    if (forceRefresh) {
+    if (useLocalCache && forceRefresh) {
       removeCachedAiResult(cacheScope, cacheKey)
       if (previousResolvedSummary && previousResolvedSummary !== (body.issueSummary || '')) {
         removeCachedAiResult(
@@ -494,7 +495,7 @@ export function useFollowUpAiAdvice(getCustomerId = () => '', config = {}) {
           buildFollowUpCacheKey({ content: body.content, issueSummary: previousResolvedSummary }),
         )
       }
-    } else {
+    } else if (useLocalCache) {
       const cached = getCachedAiResult(cacheScope, cacheKey)
       if (cached) {
         followUpReport.value.fromCache = true
