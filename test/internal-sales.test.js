@@ -107,3 +107,77 @@ test('公司快照能渲染全部 19 种预设和分组明细', () => {
     assert.ok(chart.option && chart.details.length, metric)
   }
 })
+
+import {
+  dashboardPeriods,
+  comparisonParams,
+  comparisonRows,
+  reportScope,
+} from '../src/sub-pages/analysis-sub/components/internalReport.js'
+import { dateRange, withMonth, withDates } from '../src/sub-pages/internal/filters.js'
+
+test('原版分析页沿用总览月份，上方单人或渠道筛选不影响全员对比', () => {
+  const { leads, periods, upper, lower } = dashboardPeriods('2027-01-31', '2025-11', 'sales')
+  assert.equal(leads[upper].name, '2025-11')
+  assert.equal(periods[lower].name, '2025-11')
+  assert.equal(leads[1].name, '当天')
+  assert.deepEqual(reportScope('2027-01', 'employee', { id: '101' }), {
+    year: 2027,
+    month: 0,
+    queryPeriod: 1,
+    salesId: '101',
+  })
+  assert.deepEqual(reportScope('历史', 'channel', { source: '转介绍' }), { queryPeriod: 1, source: '转介绍' })
+  assert.deepEqual(reportScope('历史', 'channel', { name: '全部' }), { queryPeriod: 1 })
+  assert.deepEqual(comparisonParams('employee', '自定义', '2026-12-31', '2027-01-01'), {
+    queryPeriod: 5,
+    start: '2026-12-31',
+    end: '2027-01-01',
+    group: 'employee',
+  })
+})
+
+test('原版七列对比表保留同名员工、精确金额及按人去重的汇总', () => {
+  const row = {
+    label: '李明',
+    newLeads: 3,
+    followedNewLeads: 2,
+    convertedNewLeads: 1,
+    dealCustomers: 2,
+    signedAmount: 100,
+  }
+  const table = comparisonRows({
+    ...row,
+    dealCustomers: 3,
+    signedAmount: 120.01,
+    rows: [
+      { ...row, salesId: '11' },
+      { ...row, salesId: '12', newLeads: 0, convertedNewLeads: 0, followedNewLeads: 0, signedAmount: 20.01 },
+    ],
+  })
+  assert.notEqual(table[0].salesperson, table[1].salesperson)
+  assert.equal(table[1].orderRate, '—')
+  assert.deepEqual(table[2], {
+    salesperson: '汇总',
+    dispatched: 3,
+    arrived: 2,
+    completed: 3,
+    transactionAmount: '120.01',
+    storeRate: '66.7',
+    orderRate: '33.3',
+  })
+})
+
+test('订单月份、客资日期互切时清空旧区间并保留零值状态和筛选', () => {
+  const filter = { canceled: 0, valid: false, salesId: '21', keyword: '中心' }
+  const month = withMonth(filter, '2027-01')
+  assert.deepEqual(month, { ...filter, year: 2027, month: 0, queryPeriod: 1 })
+  const days = withDates(month, '2026-12-30', '2027-01-01')
+  assert.deepEqual(days, { ...filter, queryPeriod: 5, start: '2026-12-30', end: '2027-01-01' })
+  assert.deepEqual(withMonth(days), filter)
+  assert.throws(() => withDates(filter, '2027-02-01', '2027-01-01'))
+  assert.throws(() => withDates(filter, '2027-01-01'))
+  assert.equal(dateRange('2027-01-31', '历史').start, '2026-11-01')
+  assert.equal(dateRange('2027-01-01', '本周').start, '2026-12-28')
+  assert.equal(dateRange('2028-02-29', '本月').start, '2028-02-01')
+})

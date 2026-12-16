@@ -1,13 +1,9 @@
 <template>
   <view class="analysis-page">
     <PageNavigation :title="pageTitle" back />
-    <InternalDashboard v-if="session.internal" :mode="mode" :month="month">
-      <template #income-chart="{ option }"><slot name="income-chart" :option="option" /></template>
-      <template #amount-chart="{ option }"><slot name="amount-chart" :option="option" /></template>
-      <template #bar-chart="{ option }"><slot name="bar-chart" :option="option" /></template>
-    </InternalDashboard>
-    <view v-else class="main">
-      <view class="mains">
+    <view class="main" :class="{ company }">
+      <view v-if="company && !today" class="hint" @tap="initCompany">{{ initError || '加载中…' }}</view>
+      <view v-else class="mains">
         <scroll-view v-if="showTabs" class="tab-bar-container" scroll-x>
           <view class="tab-bar">
             <view
@@ -17,7 +13,7 @@
               class="tab-item-btn"
               @tap="selectTab(index)"
             >
-              <view>{{ mode === 'channel' ? item : item.name }}</view>
+              <view>{{ !company && mode === 'channel' ? item : item.name }}</view>
               <view v-if="index === tabIndex" class="underline"></view>
             </view>
           </view>
@@ -52,7 +48,8 @@
             </view>
           </view>
 
-          <view class="threadData1_5">
+          <view v-if="company && !statsReady" class="hint" @tap="loadCompanyStats">{{ statsError || '加载中…' }}</view>
+          <view v-else class="threadData1_5">
             <view class="threadData1" @tap="openGuestList('mkList/mkList')">
               <image
                 src="http://cdn.xiaodingdang1.com/2025/01/13/354d3aa08f9a4e299a025e76e19c5645.png"
@@ -61,7 +58,7 @@
               <view class="threadData1_4">
                 <view class="threadData1_2">{{ customerStats.leads ?? 0 }}</view>
                 <view class="threadData1_1">
-                  <view class="threadData1_3">毛客</view>
+                  <view class="threadData1_3">{{ company ? '新增客资' : '毛客' }}</view>
                   <image
                     src="http://cdn.xiaodingdang1.com/2025/01/13/d2c389aa792047a08ae99d21d5e73312.png"
                     class="metric-chevron"
@@ -78,7 +75,7 @@
               <view class="threadData1_4">
                 <view class="threadData1_2">{{ customerStats.validLeads ?? 0 }}</view>
                 <view class="threadData1_1">
-                  <view class="threadData1_3">有效</view>
+                  <view class="threadData1_3">{{ company ? '有效客资' : '有效' }}</view>
                   <image
                     src="http://cdn.xiaodingdang1.com/2025/01/13/d2c389aa792047a08ae99d21d5e73312.png"
                     class="metric-chevron"
@@ -95,7 +92,7 @@
               <view class="threadData1_4">
                 <view class="threadData1_2">{{ customerStats.arrivals ?? 0 }}</view>
                 <view class="threadData1_1">
-                  <view class="threadData1_3">到店</view>
+                  <view class="threadData1_3">{{ company ? '已跟进' : '到店' }}</view>
                   <image
                     src="http://cdn.xiaodingdang1.com/2025/01/13/d2c389aa792047a08ae99d21d5e73312.png"
                     class="metric-chevron"
@@ -112,7 +109,7 @@
               <view class="threadData1_4">
                 <view class="threadData1_2">{{ customerStats.deals ?? 0 }}</view>
                 <view class="threadData1_1">
-                  <view class="threadData1_3">成交</view>
+                  <view class="threadData1_3">{{ company ? '成交客户' : '成交' }}</view>
                   <image
                     src="http://cdn.xiaodingdang1.com/2025/01/13/d2c389aa792047a08ae99d21d5e73312.png"
                     class="metric-chevron"
@@ -121,7 +118,7 @@
               </view>
             </view>
 
-            <view class="threadData1">
+            <view class="threadData1" @tap="company && openMetric('amount')">
               <image
                 src="http://cdn.xiaodingdang1.com/2025/01/13/7f1882ed4db842999dd0175e4ae46e94.png"
                 class="metric-icon"
@@ -129,17 +126,25 @@
               <view class="threadData1_4">
                 <view class="threadData1_2">{{ customerStats.amount ?? 0 }}</view>
                 <view class="threadData1_1">
-                  <view class="threadData1_3">金额</view>
+                  <view class="threadData1_3">{{ company ? '签约金额' : '金额' }}</view>
                 </view>
               </view>
             </view>
+          </view>
+          <view v-if="company && statsReady">
+            <view class="rates">
+              <text @tap="openMetric('followed')">跟进率 {{ rate(customerStats.arrivals, customerStats.leads) }} ›</text>
+              <text @tap="openMetric('converted')">新客签约率 {{ rate(customerStats.converted, customerStats.leads) }} ›</text>
+            </view>
+            <view class="hint">前三项按本期新增统计，成交按签约客户去重，金额含续签与增购。</view>
           </view>
         </view>
 
         <!-- 渠道收入 -->
         <view class="threadData">
-          <view class="threadData_2">渠道收入</view>
-          <view class="chart-wrap">
+          <view class="threadData_2">{{ company ? '签约金额构成' : '渠道收入' }}</view>
+          <view v-if="company && !incomeOption" class="hint">{{ statsReady ? '本期暂无签约产品' : statsError || '加载中…' }}</view>
+          <view v-else class="chart-wrap">
             <slot name="income-chart" :option="incomeOption" />
           </view>
           <view class="legend">
@@ -157,7 +162,7 @@
         </view>
 
         <!-- 标签分类（仅渠道分析展示） -->
-        <view v-if="mode === 'channel'" class="threadData">
+        <view v-if="!company && mode === 'channel'" class="threadData">
           <view class="threadData_2">标签分类</view>
           <view class="tag">
             <view
@@ -184,14 +189,15 @@
 
         <!-- 套餐统计 -->
         <view class="threadData">
-          <view class="threadData_2">套餐统计</view>
+          <view class="threadData_2">{{ company ? '产品签约单数' : '套餐统计' }}</view>
+          <view v-if="company && !packageList.length" class="hint">{{ statsReady ? '本期暂无签约产品' : statsError || '加载中…' }}</view>
           <view v-for="(item, index) in packageList" :key="index" class="statistics">
             <view class="tcstatistics">
               <view>{{ item.packageName }}</view>
               <view>{{ item.num }}</view>
             </view>
             <progress
-              :percent="Number(item.num) || 0"
+              :percent="item.percent ?? (Number(item.num) || 0)"
               background-color="rgba(37,99,235,0.10)"
               :active-color="packageBarColor(index)"
               stroke-width="10"
@@ -237,7 +243,7 @@
 
           <view class="timeSel">
             <view class="dateSel1">
-              <picker mode="date" :value="date1" @change="handleStartDateChange">
+              <picker mode="date" :end="company ? today : undefined" :value="date1" @change="handleStartDateChange">
                 <view class="picker">
                   <view class="pickerTitle">{{ date1 || '请选择时间' }}</view>
                   <image
@@ -249,7 +255,7 @@
             </view>
             <view class="zjx">---</view>
             <view class="dateSel1">
-              <picker mode="date" :value="date2" @change="handleEndDateChange">
+              <picker mode="date" :end="company ? today : undefined" :value="date2" @change="handleEndDateChange">
                 <view class="picker">
                   <view class="pickerTitle">{{ date2 || '请选择时间' }}</view>
                   <image
@@ -262,15 +268,18 @@
             <view class="sel" @tap="handleDateRangeQuery">查询</view>
           </view>
 
-          <view v-if="tabsIndex === 0" class="table">
+          <view v-if="company && !tableList.length" class="hint" @tap="loadCompanyComparison">
+            {{ compareError || '加载中…' }}
+          </view>
+          <view v-else-if="tabsIndex === 0" class="table">
             <view class="table-row">
               <view class="table-cell table-head">{{ firstColumnTitle }}</view>
-              <view class="table-cell table-head">客资人数</view>
-              <view class="table-cell table-head">到店人数</view>
+              <view class="table-cell table-head">{{ company ? '新增人数' : '客资人数' }}</view>
+              <view class="table-cell table-head">{{ company ? '已跟进人数' : '到店人数' }}</view>
               <view class="table-cell table-head">成交人数</view>
-              <view class="table-cell table-head">金额(元)</view>
-              <view class="table-cell table-head">到店率(%)</view>
-              <view class="table-cell table-head">签单率(%)</view>
+              <view class="table-cell table-head">{{ company ? '签约金额(元)' : '金额(元)' }}</view>
+              <view class="table-cell table-head">{{ company ? '跟进率(%)' : '到店率(%)' }}</view>
+              <view class="table-cell table-head">{{ company ? '新客签约率(%)' : '签单率(%)' }}</view>
             </view>
             <view v-for="(row, index) in displayedTableList" :key="index" class="table-row">
               <view class="table-cell">{{ row.salesperson ?? row.source ?? '' }}</view>
@@ -283,6 +292,7 @@
             </view>
           </view>
 
+          <view v-else-if="company && !compareLabels.length" class="hint">本期暂无数据</view>
           <view v-else class="compare-charts">
             <view class="chart-wrap">
               <slot name="amount-chart" :option="amountOption" />
@@ -290,6 +300,10 @@
             <view class="chart-wrap">
               <slot name="bar-chart" :option="barOption" />
             </view>
+          </view>
+          <view v-if="company && tableList.length" class="rates">
+            <text>全部{{ firstColumnTitle }}对比，汇总按客户去重</text>
+            <text v-if="compareLabels.length" @tap="exportComparison">导出表格</text>
           </view>
         </view>
       </view>
@@ -313,9 +327,10 @@ import {
   fetchTagGroup,
 } from '../api.js'
 
-import InternalDashboard from './InternalDashboard.vue'
+import { internalApi, drill, rate, download, feedback } from '../../../api/internal.js'
+import { dashboardPeriods, reportScope, comparisonParams, comparisonRows } from './internalReport.js'
 import { useSessionStore } from '../../../stores/session.js'
-const session=useSessionStore()
+const company = useSessionStore().internal
 const props = defineProps({
   month: String,
   mode: {
@@ -369,7 +384,7 @@ const comparePeriodLabel = computed(() => comparePeriod.value.name)
 
 const visibleTagGroup = computed(() => (showTag.value ? tagGroup.value : tagGroup.value.slice(0, 5)))
 const displayedTableList = computed(() =>
-  props.mode === 'sales' ? tableList.value.slice(0, 5) : tableList.value,
+  !company && props.mode === 'sales' ? tableList.value.slice(0, 5) : tableList.value,
 )
 
 const incomeOption = computed(() => {
@@ -380,7 +395,7 @@ const incomeOption = computed(() => {
     legend: { show: false },
     series: [
       {
-        name: '渠道收入',
+        name: company ? '签约金额构成' : '渠道收入',
         type: 'pie',
         radius: ['60%', '95%'],
         avoidLabelOverlap: false,
@@ -398,6 +413,7 @@ const amountOption = computed(() => {
   return {
     animation: false,
     textStyle: { color: '#64748b' },
+    ...(company ? { tooltip: { trigger: 'axis' } } : {}),
     xAxis: {
       type: 'category',
       boundaryGap: false,
@@ -408,7 +424,7 @@ const amountOption = computed(() => {
     yAxis: [
       {
         type: 'value',
-        name: '单位:万/元',
+        name: company ? '签约金额（万元）' : '单位:万/元',
         nameTextStyle: { color: '#64748b' },
         axisLabel: { formatter: '{value}', color: '#64748b', interval: 0, rotate: -30 },
         axisLine: { lineStyle: { color: '#cbd5e1' } },
@@ -426,6 +442,8 @@ const amountOption = computed(() => {
   }
 })
 
+const leadLabel = company ? '新增人数' : '客资人数'
+const contactLabel = company ? '已跟进人数' : '到店人数'
 const barOption = computed(() => {
   if (!compareLabels.value.length) return null
   return {
@@ -433,7 +451,7 @@ const barOption = computed(() => {
     textStyle: { color: '#64748b' },
     tooltip: { trigger: 'none' },
     legend: {
-      data: ['客资人数', '到店人数', '成交人数'],
+      data: [leadLabel, contactLabel, '成交人数'],
       orient: 'horizontal',
       x: 'right',
       y: 'top',
@@ -460,8 +478,8 @@ const barOption = computed(() => {
       },
     ],
     series: [
-      { name: '客资人数', type: 'bar', data: compareDispatched.value, itemStyle: { color: '#3b82f6', borderRadius: [2, 2, 2, 2] } },
-      { name: '到店人数', type: 'bar', data: compareArrived.value, itemStyle: { color: '#06b6d4', borderRadius: [2, 2, 2, 2] } },
+      { name: leadLabel, type: 'bar', data: compareDispatched.value, itemStyle: { color: '#3b82f6', borderRadius: [2, 2, 2, 2] } },
+      { name: contactLabel, type: 'bar', data: compareArrived.value, itemStyle: { color: '#06b6d4', borderRadius: [2, 2, 2, 2] } },
       { name: '成交人数', type: 'bar', data: compareCompleted.value, itemStyle: { color: '#8b5cf6', borderRadius: [2, 2, 2, 2] } },
     ],
   }
@@ -669,6 +687,7 @@ async function bootstrapDashboard() {
  */
 function selectTab(index) {
   tabIndex.value = index
+  if (company) return loadCompanyStats()
   if (props.mode === 'channel') {
     selectedSource.value = tabList.value[index] || ''
   } else {
@@ -692,6 +711,7 @@ function handleLeadPeriodChange(event) {
   if (!item) return
   leadPeriodIndex.value = index
   leadPeriod.value = { ...item }
+  if (company) return loadCompanyStats()
   loadLeadStats()
   loadIncomeStats()
 }
@@ -709,6 +729,7 @@ function handleComparePeriodChange(event) {
   comparePeriod.value = { ...item }
   date1.value = ''
   date2.value = ''
+  if (company) return loadCompanyComparison()
   loadCompareTable()
   loadCompareBars()
 }
@@ -735,6 +756,11 @@ function handleEndDateChange(event) {
  * 按自定义日期区间重新查询对比表格与对比图表。
  */
 function handleDateRangeQuery() {
+  if (company) {
+    if (!date1.value || !date2.value || date1.value > date2.value) return feedback('请选择有效起止日期')
+    comparePeriod.value = { name: '自定义' }
+    return loadCompanyComparison()
+  }
   loadCompareTable()
   loadCompareBars()
 }
@@ -746,7 +772,7 @@ function handleDateRangeQuery() {
  */
 function switchViewTab(index) {
   tabsIndex.value = index
-  if (index === 1) {
+  if (!company && index === 1) {
     loadCompareBars()
   }
 }
@@ -764,6 +790,10 @@ function toggleTagExpand() {
  * @param {string} targetPath 相对 `guest-capital-sub` 的目标路径
  */
 function openGuestList(targetPath) {
+  if (company) return openMetric({
+    'mkList/mkList': 'new', 'effective/effective': 'valid',
+    'ddList/ddList': 'followed', 'transaction/transaction': 'deal',
+  }[targetPath])
   const query = [
     `newMonth=${encodeURIComponent(String(leadPeriod.value.month))}`,
     `year=${encodeURIComponent(String(leadPeriod.value.year || ''))}`,
@@ -787,9 +817,91 @@ function openTagClassify(tag) {
   })
 }
 
-onMounted(() => {
-  if (!session.internal) bootstrapDashboard()
-})
+// 自营沿用同一个模板和图表，只转换数据和明细入口。
+const today = ref('')
+const initError = ref('')
+const statsError = ref('')
+const compareError = ref('')
+const statsReady = ref(false)
+const appliedComparison = ref(null)
+let statsVersion = 0
+let compareVersion = 0
+async function initCompany() {
+  initError.value = ''
+  try {
+    const opts = await internalApi('options')
+    tabList.value = [{ name: '全部' }, ...(props.mode === 'channel'
+      ? opts.sources.map(s => ({ name: s.name, source: s.name }))
+      : opts.sales)]
+    const { periods, leads, upper, lower } = dashboardPeriods(opts.today, props.month, props.mode)
+    periodList.value = periods
+    leadPeriodList.value = leads
+    leadPeriodIndex.value = upper
+    comparisonPeriodIndex.value = lower
+    leadPeriod.value = leads[upper]
+    comparePeriod.value = periods[lower]
+    today.value = opts.today
+    loadCompanyStats()
+    loadCompanyComparison()
+  } catch (e) {
+    initError.value = e.message + ' · 点击重试'
+  }
+}
+
+const scope = computed(() => reportScope(leadPeriodLabel.value, props.mode, tabList.value[tabIndex.value]))
+function openMetric(metric) {
+  if (statsReady.value) drill(metric, scope.value, leadPeriodLabel.value + ' · ' + tabList.value[tabIndex.value].name)
+}
+async function loadCompanyStats() {
+  const version = ++statsVersion
+  statsReady.value = false
+  statsError.value = ''
+  customerStatsIncome.value = []
+  packageList.value = []
+  try {
+    const data = await internalApi('stats', scope.value)
+    if (version !== statsVersion) return
+    customerStats.value = {
+      leads: data.newLeads, validLeads: data.validLeads, arrivals: data.followedNewLeads,
+      deals: data.dealCustomers, amount: data.signedAmount, converted: data.convertedNewLeads,
+    }
+    customerStatsIncome.value = data.products.map((p, i) => ({
+      name: p.productName, value: Number(p.signedAmount), itemStyle: { color: packageBarColor(i) },
+    }))
+    packageList.value = data.products.map(p => ({
+      packageName: p.productName, num: p.orders, percent: data.signedOrders ? 100 * p.orders / data.signedOrders : 0,
+    }))
+    statsReady.value = true
+  } catch (e) {
+    if (version === statsVersion) statsError.value = e.message + ' · 点击重试'
+  }
+}
+
+async function loadCompanyComparison() {
+  const version = ++compareVersion
+  compareError.value = ''
+  tableList.value = []
+  const params = comparisonParams(props.mode, comparePeriodLabel.value, date1.value, date2.value)
+  try {
+    const data = await internalApi('stats', params)
+    if (version !== compareVersion) return
+    appliedComparison.value = params
+    tableList.value = comparisonRows(data)
+    const rows = tableList.value.slice(0, -1)
+    compareLabels.value = rows.map(r => r.salesperson)
+    compareAmounts.value = rows.map(r => Number(r.transactionAmount) / 10000)
+    compareDispatched.value = rows.map(r => r.dispatched)
+    compareArrived.value = rows.map(r => r.arrived)
+    compareCompleted.value = rows.map(r => r.completed)
+  } catch (e) {
+    if (version === compareVersion) compareError.value = e.message + ' · 点击重试'
+  }
+}
+function exportComparison() {
+  download('stats', appliedComparison.value)
+}
+
+onMounted(() => company ? initCompany() : bootstrapDashboard())
 </script>
 
 <style scoped>
@@ -1204,4 +1316,14 @@ onMounted(() => {
 .compare-charts {
   margin-top: 20rpx;
 }
+
+.company .threadData1:last-child { width: calc((200% - 16rpx) / 3); }
+.company .threadData1_2 { font-size: 30rpx; }
+.company .metric-icon { width: 48rpx; height: 48rpx; }
+.company .threadData1_3 { font-size: 22rpx; white-space: nowrap; }
+.company .metric-chevron { width: 16rpx; margin-left: 0; }
+.company .legend_1, .company .table-cell { overflow-wrap: anywhere; min-width: 0; }
+.company .table-row:last-child { font-weight: bold; }
+.rates, .hint { margin-top: 24rpx; color: #64748b; font-size: 23rpx; line-height: 1.6; }
+.rates { display: flex; justify-content: space-between; color: #2563eb; }
 </style>

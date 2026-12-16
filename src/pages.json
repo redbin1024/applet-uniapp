@@ -313,7 +313,7 @@
           "path": "leads",
           "style": {
             "navigationBarTitleText": "客资管理",
-            "navigationStyle": "default",
+            "navigationStyle": "custom",
             "navigationBarBackgroundColor": "#ffffff",
             "navigationBarTextStyle": "black",
             "backgroundColor": "#f5f8fd"

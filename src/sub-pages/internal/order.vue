@@ -1,24 +1,24 @@
 <template>
-  <view class="screen">
+  <view class="min-h-screen bg-gradient-wrapper">
     <view v-if="error" class="empty" @tap="init">{{ error }} · 点击重试</view>
     <template v-else-if="options">
       <template v-if="!lead">
-        <view class="panel">
-          <view class="row">
-            <text class="title">选择签约客资</text>
+        <view class="form-card">
+          <view class="form_group">
+            <text class="form_label">选择签约客资</text>
             <text class="link" @tap="openInternal('lead', { forOrder: 1 })">＋ 新建客资</text>
           </view>
-          <view class="row field">
+          <view class="form_group">
             <input
               v-model="keyword"
-              class="grow"
+              class="grow search"
               placeholder="搜索中心、联系人或电话"
               confirm-type="search"
               @confirm="search(1)"
             />
             <text class="btn" @tap="search(1)">搜索</text>
           </view>
-          <view v-for="c in results" :key="c.customerId" class="line" @tap="choose(c)">
+          <view v-for="c in results" :key="c.customerId" class="form_group flex-col" @tap="choose(c)">
             <view>{{ c.centerName }}　{{ c.name }}</view>
             <view class="small">{{ c.tel || '' }} · {{ c.source }} · {{ c.salesName }}</view>
           </view>
@@ -36,66 +36,151 @@
         </view>
       </template>
       <template v-else>
-        <view class="band">
-          <view class="row">
-            <text class="title">{{ lead.centerName }}</text>
-            <text v-if="!id" @tap="reset">重新选择</text>
-            <text v-else-if="Number(order?.canEdit)" @tap="openInternal('lead', { id: order.customerId })">
-              查看客资 ›
-            </text>
+        <view class="form-card">
+          <view class="form_group">
+            <view class="form_con"><view class="form_label">姓名</view></view>
+            <view class="form_input">{{ lead.name }}</view>
           </view>
-          <view>{{ lead.name }}　{{ lead.tel || '' }}</view>
-          <view class="small">{{ lead.source }} · {{ id ? '签约销售' : '负责人' }} {{ lead.salesName }}</view>
+          <view class="form_group">
+            <view class="form_con"><view class="form_label">月子中心</view></view>
+            <view class="form_input">{{ lead.centerName }}</view>
+          </view>
+          <view class="form_group">
+            <view class="form_con"><view class="form_label">线索来源</view></view>
+            <view class="form_input">{{ lead.source }}</view>
+          </view>
+
+          <view v-if="lead.tel" class="form_group">
+            <view class="form_label">联系方式</view>
+            <text>{{ lead.tel }}</text>
+          </view>
+          <view v-if="!id || Number(order?.canEdit)" class="form_group">
+            <text v-if="!id" class="link" @tap="reset">重新选择客资 ›</text>
+            <text v-else class="link" @tap="openInternal('lead', { id: order.customerId })">查看客资 ›</text>
+          </view>
         </view>
-        <view v-if="editing" class="panel">
-          <view class="field">
-            产品或服务 *
-            <input v-model="form.product" maxlength="100" placeholder="例如 管理系统年费" />
+        <view v-if="editing" class="form-card mt-card">
+          <view class="form_group">
+            <view class="form_con">
+              <text class="icon">*</text>
+              <view class="form_label">签约产品</view>
+            </view>
+            <view class="form_input">
+              <input
+                v-model="form.product"
+                class="weui-input"
+                maxlength="100"
+                placeholder="请输入产品或服务"
+              />
+            </view>
           </view>
-          <view class="field">
-            签约金额（元）*
-            <input v-model="form.amount" type="digit" maxlength="15" placeholder="最终金额，精确到分" />
+          <view class="form_group">
+            <view class="form_con">
+              <text class="icon">*</text>
+              <view class="form_label">签约金额（元）</view>
+            </view>
+            <view class="form_input">
+              <input
+                v-model="form.amount"
+                class="weui-input"
+                type="digit"
+                maxlength="15"
+                placeholder="请输入最终金额"
+              />
+            </view>
           </view>
-          <picker mode="date" :start="earliest" :end="options.today" @change="form.signed = $event.detail.value">
-            签约日期 *
-            <view class="select">{{ form.signed }}　⌄</view>
-          </picker>
-          <picker
-            class="field"
-            :range="options.sales"
-            range-key="name"
-            @change="form.salesId = options.sales[$event.detail.value].id"
-          >
-            签约销售 *
-            <view class="select">{{ seller || '选择在职销售' }}　⌄</view>
-          </picker>
+          <view class="form_group">
+            <view class="form_con">
+              <text class="icon">*</text>
+              <view class="form_label">签约日期</view>
+            </view>
+            <view class="form_input">
+              <picker
+                class="picker-wrapper"
+                mode="date"
+                :value="form.signed"
+                :start="earliest"
+                :end="options.today"
+                @change="form.signed = $event.detail.value"
+              >
+                <view class="picker">{{ form.signed }} ›</view>
+              </picker>
+            </view>
+          </view>
+          <view class="form_group">
+            <view class="form_con">
+              <text class="icon">*</text>
+              <view class="form_label">签约销售</view>
+            </view>
+            <view class="form_input">
+              <picker
+                class="picker-wrapper"
+                :range="options.sales"
+                :value="Math.max(0, sellerIndex)"
+                range-key="name"
+                @change="form.salesId = options.sales[$event.detail.value].id"
+              >
+                <view class="picker">{{ seller || '选择在职销售' }} ›</view>
+              </picker>
+            </view>
+          </view>
+
           <view v-if="!options.sales.length" class="small">请先在员工管理中添加销售或销售主管。</view>
-          <view class="field">
-            订单备注
-            <textarea v-model="form.notes" maxlength="500" placeholder="选填" />
+          <view class="form_group flex-col">
+            <view class="form_label">订单备注</view>
+            <textarea v-model="form.notes" class="weui-textarea mt-2" maxlength="500" placeholder="选填" />
           </view>
-          <button class="btn save" :loading="busy" @tap="save">{{ id ? '保存修改' : '确认签约' }}</button>
+          <view class="btn-area">
+            <button class="btn_class" :loading="busy" @tap="save">
+              {{ id ? '保存修改' : '确认签约' }}
+            </button>
+          </view>
           <view v-if="id" class="empty" @tap="editing = false">放弃修改</view>
         </view>
         <template v-else-if="order">
-          <view class="panel">
-            <view class="row">
-              <text class="title">{{ order.product }}</text>
-              <text class="price">{{ money(order.amount) }}</text>
+          <view class="form-card mt-card">
+            <view class="form_group">
+              <view class="form_con"><view class="form_label">签约产品</view></view>
+              <view class="form_input">{{ order.product }}</view>
             </view>
-            <view class="small">{{ order.orderNo }}</view>
-            <view class="line">{{ order.signed }} · {{ Number(order.canceled) ? '已取消' : '有效签约' }}</view>
-            <view>{{ order.notes || '暂无备注' }}</view>
-            <view v-if="order.reason">取消原因　{{ order.reason }}</view>
-            <view v-if="Number(order?.canEdit)" class="wrap line">
+            <view class="form_group">
+              <view class="form_con"><view class="form_label">签约金额</view></view>
+              <view class="form_input">{{ money(order.amount) }}</view>
+            </view>
+            <view class="form_group">
+              <view class="form_con"><view class="form_label">签约销售</view></view>
+              <view class="form_input">{{ order.salesName }}</view>
+            </view>
+            <view class="form_group">
+              <view class="form_con"><view class="form_label">签约日期</view></view>
+              <view class="form_input">{{ order.signed }}</view>
+            </view>
+            <view class="form_group">
+              <view class="form_con"><view class="form_label">订单号</view></view>
+              <view class="form_input">{{ order.orderNo }}</view>
+            </view>
+            <view class="form_group">
+              <view class="form_con"><view class="form_label">订单状态</view></view>
+              <view class="form_input">{{ Number(order.canceled) ? '已取消' : '有效签约' }}</view>
+            </view>
+            <view class="form_group">
+              <view class="form_con"><view class="form_label">订单备注</view></view>
+              <view class="form_input">{{ order.notes || '--' }}</view>
+            </view>
+
+            <view v-if="order.reason" class="form_group">
+              <view class="form_label">取消原因</view>
+              <view class="form_input">{{ order.reason }}</view>
+            </view>
+            <view v-if="Number(order?.canEdit)" class="form_group wrap">
               <text class="btn" @tap="openInternal('order', { customerId: order.customerId })">再次购买</text>
               <text v-if="!Number(order.canceled)" class="chip" @tap="choose(order)">编辑</text>
               <text v-if="!Number(order.canceled)" class="chip danger" @tap="cancel">取消订单</text>
             </view>
           </view>
-          <view class="panel">
-            <text class="title">操作记录</text>
-            <view v-for="(event, index) in order.events" :key="index" class="line">
+          <view class="form-card mt-card">
+            <view class="form_group form_label">操作记录</view>
+            <view v-for="(event, index) in order.events" :key="index" class="form_group flex-col">
               <view>{{ event.action }}</view>
               <view class="small">{{ event.actor || event.actorId }} · {{ event.eventTime }}</view>
             </view>
@@ -124,12 +209,15 @@ const page = ref(0),
   busy = ref(false),
   editing = ref(false)
 const earliest = computed(() => lead.value?.entered?.slice(0, 10))
-const seller = computed(() => options.value?.sales.find((s) => s.id == form.value.salesId)?.name)
-let cid = '',
+const sellerIndex = computed(() => options.value?.sales.findIndex((s) => s.id == form.value.salesId))
+const seller = computed(() => options.value?.sales[sellerIndex.value]?.name)
+let editOnLoad = false,
+  cid = '',
   version = 0
 onLoad((p) => {
   id.value = p.id || ''
   cid = p.customerId || ''
+  editOnLoad = p.edit === '1'
 })
 onShow(() => {
   if (!editing.value) init()
@@ -141,6 +229,8 @@ async function init() {
     if (id.value) {
       order.value = await internalApi('orders/' + id.value)
       lead.value = order.value
+      if (editOnLoad && Number(order.value.canEdit) && !Number(order.value.canceled)) choose(order.value)
+      editOnLoad = false
     } else if (cid) {
       const row = (await internalApi('leads', { customerId: cid })).rows[0]
       if (!row) throw new Error('无法查看此客资')
@@ -225,3 +315,21 @@ async function cancel() {
 }
 </script>
 <style scoped src="../../styles/internal.css"></style>
+
+<style lang="scss" scoped>
+@import '../../styles/order-form.scss';
+.bg-gradient-wrapper {
+  color: #374151;
+  font-size: 28rpx;
+  overflow-wrap: anywhere;
+}
+.form_input {
+  font-weight: 600;
+  min-width: 0;
+  text-align: right;
+}
+.search {
+  height: 68rpx;
+  font-size: 28rpx;
+}
+</style>

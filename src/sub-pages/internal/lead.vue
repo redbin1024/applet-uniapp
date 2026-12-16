@@ -1,59 +1,124 @@
 <template>
-  <view class="screen">
+  <view class="main">
     <view v-if="error" class="empty" @tap="refresh">{{ error }} · 点击重试</view>
     <view v-else-if="!options" class="empty">正在读取客资…</view>
-    <view v-else-if="editing" class="panel">
-      <view class="title">{{ id ? '编辑' : '新增' }}客资</view>
-      <view class="field">
-        客户姓名 *
-        <input v-model="form.name" maxlength="100" placeholder="请输入姓名或称呼" />
+
+    <template v-else-if="editing">
+      <view class="section-card">
+        <view class="section-title">基本信息</view>
+        <view class="form-row">
+          <view class="form-label">
+            <text class="required-star">*</text>
+            客户姓名
+          </view>
+          <view class="form-input">
+            <input v-model="form.name" maxlength="100" class="weui-input" placeholder="请输入客户姓名" />
+          </view>
+        </view>
+        <view class="form-row">
+          <view class="form-label">联系方式</view>
+          <view class="form-input">
+            <input
+              v-model="form.tel"
+              maxlength="11"
+              type="number"
+              class="weui-input"
+              placeholder="请输入手机号"
+            />
+          </view>
+        </view>
+        <view class="form-row">
+          <view class="form-label">
+            <text class="required-star">*</text>
+            线索来源
+          </view>
+          <view class="form-input">
+            <picker
+              :range="options.sources"
+              range-key="name"
+              :value="Math.max(0, sourceIndex)"
+              @change="form.channelId = options.sources[$event.detail.value].id"
+            >
+              <view class="picker">{{ source || '选择线索来源' }} ›</view>
+            </picker>
+          </view>
+        </view>
+        <view class="form-row">
+          <view class="form-label">
+            <text class="required-star">*</text>
+            月子中心名称
+          </view>
+          <view class="form-input">
+            <input
+              v-model="form.centerName"
+              maxlength="100"
+              class="weui-input"
+              placeholder="请输入月子中心名称"
+            />
+          </view>
+        </view>
       </view>
-      <view class="field">
-        手机号
-        <input v-model="form.tel" maxlength="11" type="number" placeholder="选填，便于联系和查重" />
+      <view class="section-card">
+        <view class="section-title">备注</view>
+        <view class="textarea-wrap">
+          <textarea
+            class="form-textarea"
+            v-model="form.notes"
+            maxlength="255"
+            placeholder="选填，备注不会计入跟进"
+          />
+        </view>
       </view>
-      <view class="field">
-        线索来源 *
-        <picker
-          :range="options.sources"
-          range-key="name"
-          @change="form.channelId = options.sources[$event.detail.value].id"
-        >
-          <view class="select">{{ source || '选择来源' }}　⌄</view>
-        </picker>
-      </view>
-      <view class="field">
-        月子中心名称 *
-        <input v-model="form.centerName" maxlength="100" placeholder="请输入月子中心名称" />
-      </view>
-      <view class="field">
-        备注
-        <textarea v-model="form.notes" maxlength="255" placeholder="选填，备注不会计入跟进" />
-      </view>
-      <button class="btn save" :loading="busy" @tap="save">保存客资</button>
       <view v-if="id" class="empty" @tap="editing = false">放弃修改</view>
-    </view>
+      <view class="btn-area"><button class="btn_class" :loading="busy" @tap="save">保存客资</button></view>
+    </template>
     <template v-else-if="lead">
-      <view class="panel">
-        <view class="row">
-          <text class="title">{{ lead.centerName }}</text>
-          <text class="link" @tap="edit">编辑</text>
+      <view class="info-card">
+        <view class="list">
+          <view class="list1">姓名</view>
+          <view class="list2">{{ lead.name }}</view>
         </view>
-        <view class="field">
-          {{ lead.name }}　
-          <text v-if="lead.tel" class="link" @tap="call">{{ lead.tel }} ↗</text>
+        <view class="fgx"></view>
+        <view class="list">
+          <view class="list1">联系方式</view>
+          <view class="list2">
+            <text v-if="lead.tel" class="highlight-label" @tap="call">{{ lead.tel }}</text>
+            <text v-else>--</text>
+          </view>
         </view>
-        <view class="small">{{ lead.source }} · {{ lead.entered }} 录入</view>
-        <view class="line">{{ lead.notes || '暂无备注' }}</view>
-      </view>
-      <view class="panel">
-        <view class="row">
-          <text>负责人 · {{ lead.salesName }}</text>
-          <picker v-if="session.role !== 'SALES'" :range="options.sales" range-key="name" @change="assign">
-            <text class="chip">{{ lead.salesId ? '转交' : '分配' }}</text>
-          </picker>
+        <view class="fgx"></view>
+        <view class="list">
+          <view class="list1">线索来源</view>
+          <view class="list2">{{ lead.source }}</view>
         </view>
+        <view class="fgx"></view>
+        <view class="list">
+          <view class="list1">月子中心名称</view>
+          <view class="list2">{{ lead.centerName }}</view>
+        </view>
+        <view class="fgx"></view>
+        <view class="list">
+          <view class="list1">录入时间</view>
+          <view class="list2">{{ lead.entered }}</view>
+        </view>
+        <view class="fgx"></view>
+        <view class="list">
+          <view class="list1">备注</view>
+          <view class="list2">{{ lead.notes || '--' }}</view>
+        </view>
+        <view class="fgx"></view>
+        <view class="list">
+          <view class="list1">业务负责人</view>
+          <view class="list2">
+            {{ lead.salesName }}
+            <picker v-if="session.role !== 'SALES'" :range="options.sales" range-key="name" @change="assign">
+              <text class="highlight-label">{{ lead.salesId ? '转交' : '分配' }} ›</text>
+            </picker>
+          </view>
+        </view>
+
         <view class="wrap line">
+          <text class="chip" @tap="edit">编辑</text>
           <picker :range="intents" @change="change('state', { intent: intents[$event.detail.value] })">
             <text class="chip">{{ lead.intent }} ⌄</text>
           </picker>
@@ -68,9 +133,9 @@
           </text>
         </view>
       </view>
-      <view class="panel">
+      <view class="log-card">
         <view class="row">
-          <text class="title">跟进与提醒</text>
+          <text class="log-title">跟进与提醒</text>
           <text class="link" @tap="reminding = !reminding">{{ reminding ? '收起' : '设置提醒' }}</text>
         </view>
         <view class="small">最近跟进　{{ lead.lastFollow || '暂无' }}</view>
@@ -87,7 +152,7 @@
               <view class="chip">{{ time }}</view>
             </picker>
           </view>
-          <input v-model="description" maxlength="255" placeholder="填写待办事项" />
+          <input class="reminder" v-model="description" maxlength="255" placeholder="填写待办事项" />
           <text class="chip" @tap="remind">保存本次提醒</text>
         </view>
         <view class="wrap line">
@@ -101,9 +166,11 @@
         </view>
         <view v-if="suggestion" class="line" style="white-space: pre-wrap">{{ suggestion }}</view>
       </view>
-      <button class="btn save" @tap="openInternal('order', { customerId: id })">
-        {{ Number(lead.contracted) ? '续签 / 增购' : '发起签约' }}
-      </button>
+      <view class="btn-area">
+        <button class="btn_class" @tap="openInternal('order', { customerId: id })">
+          {{ Number(lead.contracted) ? '续签 / 增购' : '发起签约' }}
+        </button>
+      </view>
     </template>
   </view>
 </template>
@@ -126,12 +193,15 @@ const reminding = ref(false),
   description = ref(''),
   suggestion = ref('')
 const intents = ['高意向', '中意向', '低意向']
-const source = computed(() => options.value?.sources.find((s) => s.id == form.value.channelId)?.name)
+const sourceIndex = computed(() => options.value?.sources.findIndex((s) => s.id == form.value.channelId))
+const source = computed(() => options.value?.sources[sourceIndex.value]?.name)
 let version = 0,
-  forOrder = false
+  forOrder = false,
+  initialAction = ''
 onLoad((p) => {
   id.value = p.id || ''
   forOrder = !!p.forOrder
+  initialAction = p.action
   editing.value = !id.value
   if (!id.value) uni.setNavigationBarTitle({ title: '新增客资' })
 })
@@ -147,6 +217,12 @@ async function refresh() {
     options.value = data
     lead.value = row
     suggestion.value = ''
+    if (row && initialAction === 'remind') {
+      reminding.value = true
+      description.value = row.description || ''
+    }
+    if (row && initialAction === 'advice') advice()
+    initialAction = ''
   } catch (e) {
     if (v === version) error.value = e.message
   }
@@ -223,3 +299,29 @@ async function advice() {
 }
 </script>
 <style scoped src="../../styles/internal.css"></style>
+
+<style lang="scss" scoped>
+@import '../../styles/customer-form.scss';
+@import '../../styles/customer-detail.scss';
+.main {
+  font-size: 28rpx;
+  color: #374151;
+}
+.info-card,
+.log-card {
+  padding-bottom: 28rpx;
+}
+.log-card {
+  padding-top: 28rpx;
+}
+.form-input {
+  min-width: 0;
+  word-break: break-all;
+}
+.reminder {
+  padding: 18rpx;
+  margin: 16rpx 0;
+  background: #eff6ff;
+  border-radius: 12rpx;
+}
+</style>

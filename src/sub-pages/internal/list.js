@@ -1,5 +1,5 @@
 import { ref, reactive } from 'vue'
-import { onLoad, onShow, onReachBottom } from '@dcloudio/uni-app'
+import { onLoad, onShow, onReachBottom, onUnload } from '@dcloudio/uni-app'
 import { internalApi, feedback, openInternal } from '../../api/internal.js'
 import { useSessionStore } from '../../stores/session.js'
 
@@ -25,6 +25,7 @@ export function useList(resource) {
     page = 0
   onLoad((params) => {
     caption.value = decode(params.caption || '')
+    if (resource === 'leads' && !caption.value) filter.queryPeriod = 0
     for (const key of [
       'customerId',
       'metric',
@@ -41,7 +42,9 @@ export function useList(resource) {
     }
   })
   async function load(more = false) {
-    if (more && (busy.value || rows.value.length >= total.value)) return
+    if (more && (timer || busy.value || rows.value.length >= total.value)) return
+    clearTimeout(timer)
+    timer = null
     const version = ++epoch
     if (!more) {
       rows.value = []
@@ -62,6 +65,25 @@ export function useList(resource) {
       if (version === epoch) busy.value = false
     }
   }
+  let timer
+  function search(event, immediate = false) {
+    clearTimeout(timer)
+    epoch++
+    const value = event.detail.value.trim()
+    if (value) filter.keyword = value
+    else delete filter.keyword
+    if (immediate) return load()
+    timer = setTimeout(() => load(), 350)
+  }
+  onUnload(() => {
+    clearTimeout(timer)
+    epoch++
+  })
+  function replace(next) {
+    Object.keys(filter).forEach((key) => delete filter[key])
+    Object.assign(filter, next)
+    load()
+  }
   function set(key, value) {
     if (value === undefined || value === '') delete filter[key]
     else filter[key] = value
@@ -77,21 +99,6 @@ export function useList(resource) {
     load()
   })
   onReachBottom(() => load(true))
-  function selectSales(e) {
-    set('salesId', options.value.sales[e.detail.value - 1]?.id)
-  }
-  function selectDate(key, e) {
-    filter.queryPeriod = 5
-    filter.start ||= e.detail.value
-    filter.end ||= e.detail.value
-    filter[key] = e.detail.value
-    if (filter.start > filter.end) filter[key === 'start' ? 'end' : 'start'] = e.detail.value
-    load()
-  }
-  function clear() {
-    Object.keys(filter).forEach((k) => delete filter[k])
-    load()
-  }
   return {
     session,
     rows,
@@ -103,9 +110,8 @@ export function useList(resource) {
     options,
     load,
     set,
-    selectSales,
-    selectDate,
-    clear,
+    replace,
+    search,
     openInternal,
   }
 }
