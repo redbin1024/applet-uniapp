@@ -1,7 +1,12 @@
 <template>
   <view class="analysis-page">
     <PageNavigation :title="pageTitle" back />
-    <view class="main">
+    <InternalDashboard v-if="session.internal" :mode="mode" :month="month">
+      <template #income-chart="{ option }"><slot name="income-chart" :option="option" /></template>
+      <template #amount-chart="{ option }"><slot name="amount-chart" :option="option" /></template>
+      <template #bar-chart="{ option }"><slot name="bar-chart" :option="option" /></template>
+    </InternalDashboard>
+    <view v-else class="main">
       <view class="mains">
         <scroll-view v-if="showTabs" class="tab-bar-container" scroll-x>
           <view class="tab-bar">
@@ -308,7 +313,11 @@ import {
   fetchTagGroup,
 } from '../api.js'
 
+import InternalDashboard from './InternalDashboard.vue'
+import { useSessionStore } from '../../../stores/session.js'
+const session=useSessionStore()
 const props = defineProps({
+  month: String,
   mode: {
     type: String,
     required: true,
@@ -779,7 +788,7 @@ function openTagClassify(tag) {
 }
 
 onMounted(() => {
-  bootstrapDashboard()
+  if (!session.internal) bootstrapDashboard()
 })
 </script>
 

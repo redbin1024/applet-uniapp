@@ -13,7 +13,8 @@ import { showFeedback, useTask } from '../../../composables/useTask.js'
 import { useSessionStore } from '../../../stores/session.js'
 import PageNavigation from '../../../ui/PageNavigation.vue'
 
-useShare(useSessionStore())
+const session = useSessionStore()
+useShare(session)
 
 const RIGHT_ICON = 'http://cdn.xiaodingdang1.com/2024/11/11/67084cedd9794657a40521718f0972a5.png'
 const TIP_ICON = 'http://cdn.xiaodingdang1.com/2025/03/04/30d25a2928224bc7991a28e1d43cbc3e.png'
@@ -36,7 +37,7 @@ const form = reactive({
 })
 
 const pageTitle = computed(() => (modeType.value === '1' ? '修改员工' : '新增员工'))
-const needsRooms = computed(() => roleCode.value === 'NURSE' || roleCode.value === 'POSTPARTUM')
+const needsRooms = computed(() => !session.internal && ['NURSE','POSTPARTUM'].includes(roleCode.value))
 
 const saveTask = useTask(async (payload) => {
   if (modeType.value === '1') {
@@ -105,7 +106,7 @@ async function loadEmployeeDetail(employeeId) {
       form.roleCode = data.roleCode
       roleCode.value = data.roleCode
     }
-    await loadRooms(data.rooms || [])
+    if (!session.internal) await loadRooms(data.rooms || [])
   } catch (err) {
     showFeedback(err?.message || '获取员工详情失败')
   }
@@ -119,7 +120,7 @@ onLoad((options = {}) => {
   if (modeType.value === '1' && options.employeeId) {
     loadEmployeeDetail(options.employeeId)
   } else {
-    loadRooms()
+    if (!session.internal) loadRooms()
   }
 })
 
@@ -161,7 +162,7 @@ function handleSubmit() {
     showFeedback('请填写联系方式')
     return
   }
-  if (form.phone.trim().length !== 11) {
+  if (form.phone.trim().length !== 11 && !(session.internal && form.phone === employeeDetail.value.phone)) {
     showFeedback('请填写11位联系方式')
     return
   }

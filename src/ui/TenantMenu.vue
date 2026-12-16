@@ -1,6 +1,13 @@
 <template>
+  <view v-if="session.internal" class="tenant-grid company-grid">
+    <view v-for="item in companyMenu" :key="item.path" class="tenant-card" @tap="goCompany(item.path)">
+      <view class="icon-wrapper" :class="item.color"><view class="icon-svg" :class="item.icon" /></view>
+      <view class="card-title">{{ item.title }}</view>
+      <view class="card-desc">{{ item.desc }}</view>
+    </view>
+  </view>
   <!-- 「其他功能」页：业务管理系统中暂未开放的菜单 -->
-  <view v-if="mode === 'others'" class="tenant-grid">
+  <view v-else-if="mode === 'others'" class="tenant-grid">
     <view
       v-for="item in othersMenus"
       :key="item.title"
@@ -256,6 +263,13 @@ const roleCode = computed(() => session.role || '')
 const isRoomSystem = computed(() => session.isRoomSystem)
 const isAdmin = computed(() => ['ADMIN', 'APP_SUPER_ADMIN', 'BOSS'].includes(roleCode.value))
 const canViewBusinessDashboard = computed(() => REPORT_ROLES.includes(roleCode.value))
+const companyMenu = computed(() => [
+  canViewBusinessDashboard.value && { title: '经营数据看板', desc: '查看销售表现', path: 'sub-pages/analysis-sub/overview/index', icon: 'icon-business-dashboard', color: 'grad-rose' },
+  { title: '客资管理', desc: '记录沟通和提醒', path: 'sub-pages/internal/leads', icon: 'icon-users', color: 'grad-blue' },
+  { title: '订单管理', desc: '管理产品签约', path: 'sub-pages/internal/orders', icon: 'icon-clipboard', color: 'grad-emerald' },
+  isAdmin.value && { title: '员工管理', desc: '管理人员和权限', path: 'pages/newLogin/employeeManagement/employeeManagement', icon: 'icon-settings', color: 'grad-indigo' },
+].filter(Boolean))
+function goCompany(path) { uni.navigateTo({ url: '/' + path }) }
 const canAccessSalesKnowledge = computed(() => session.canAccessSalesKnowledge)
 
 /**
@@ -438,6 +452,7 @@ onShow(() => {
 </script>
 
 <style scoped lang="scss">
+.tenant-grid.company-grid { grid-template-columns: repeat(2, 1fr); }
 .tenant-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

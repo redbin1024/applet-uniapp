@@ -428,6 +428,7 @@ export function useFollowUpAiAdvice(getCustomerId = () => '', config = {}) {
     const previousResolvedSummary = String(followUpReport.value?.data?.issueSummary || '').trim()
     followUpReport.value = { ...createEmptyReport(), status: 'streaming', data: createEmptyAdvice() }
     const { body } = checked
+    if (session?.internal && snapshotCustomerId) body.customerId = snapshotCustomerId
     const cacheKey = buildFollowUpCacheKey(body)
 
     const applySection = (field, value) => {

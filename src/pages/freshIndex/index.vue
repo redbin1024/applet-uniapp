@@ -17,7 +17,8 @@ const { statusBarHeight } = useNavigationMetrics()
 const { customers: nurseList, stats: nurseStats, keyword, search, refresh } = useNursingDashboard()
 const selectedCustomer = ref(null)
 const aiAssistantEnabled = false
-const ready = computed(() => !!session.token)
+const profileError = ref(false)
+const ready = computed(() => !!session.token && !!session.profile.businessType)
 const pageTitle = computed(() => {
   if (session.role === 'NURSE') return '护理中心'
   if (session.role === 'CHEF') return '厨师工作台'
@@ -26,10 +27,20 @@ const pageTitle = computed(() => {
 useShare(session, () => pageTitle.value)
 
 let birthdayTemplateToken = ''
-onShow(() => {
+onShow(initHome)
+async function initHome() {
   session.restore()
   if (!session.token) {
     expireSession()
+    return
+  }
+  if (!session.profile.businessType) {
+    profileError.value = false
+    try { await session.refreshEmployee() } catch { profileError.value = true }
+    if (!session.profile.businessType) { profileError.value = true; return }
+  }
+  if (session.internal) {
+    uni.hideShareMenu?.({ menus: ['shareAppMessage', 'shareTimeline'] })
     return
   }
   if (session.role === 'NURSE') refresh()
@@ -41,7 +52,7 @@ onShow(() => {
   }).catch(() => {
     if (birthdayTemplateToken === token) birthdayTemplateToken = ''
   })
-})
+}
 
 function onCardTap({ customerId, customerName, startDate, endDate }) {
   selectedCustomer.value = { customerId, customerName, startDate, endDate }
@@ -69,6 +80,10 @@ const { run: onQuitTap } = useTask(async () => {
 </script>
 
 <template>
+  <view v-if="profileError && !ready" class="page-container">
+    <button @tap="initHome">员工资料加载失败，点击重试</button>
+    <button @tap="onQuitTap">退出登录</button>
+  </view>
   <view v-if="ready" class="fresh-root">
   <view class="header" :style="{ paddingTop: (statusBarHeight + 40) + 'px' }">
     <view class="header-left">
@@ -79,7 +94,7 @@ const { run: onQuitTap } = useTask(async () => {
       <text class="header-title">{{ pageTitle }}</text>
     </view>
     <view class="header-right">
-      <button open-type="share" class="header-btn share-btn-reset">
+      <button v-if="!session.internal" open-type="share" class="header-btn share-btn-reset">
         <text class="header-btn-text">分享</text>
       </button>
       <view v-if="session.isBusinessRole" class="header-btn" @tap="onInstallTap">
@@ -96,8 +111,9 @@ const { run: onQuitTap } = useTask(async () => {
     <view class="hero-section">
       <view class="hero-card">
         <view class="hero-content">
-          <view class="hero-title">{{ session.isRoomSystem ? '业务管理系统' : '宝妈小叮当' }}</view>
-          <view class="hero-subtitle" v-if="!session.isRoomSystem">
+          <view class="hero-title">{{ session.internal ? '公司销售管理' : session.isRoomSystem ? '业务管理系统' : '宝妈小叮当' }}</view>
+          <view class="hero-subtitle" v-if="session.internal">跟进客户，管理签约</view>
+          <view class="hero-subtitle" v-else-if="!session.isRoomSystem">
             <text class="text-highlight">助力宝妈</text>轻松安居，<text class="text-highlight">打造贴心</text>服务
           </view>
           <view class="hero-subtitle" v-else>
@@ -117,7 +133,7 @@ const { run: onQuitTap } = useTask(async () => {
       <TenantMenu id="staff-tenant-menu" />
     </view>
 
-    <view class="footer">
+    <view v-if="!session.internal" class="footer">
       <view class="footer-text">有任何问题，随时联系我们</view>
       <button show-message-card="true" open-type="contact" class="contact-btn">
         <text>联系我们</text>

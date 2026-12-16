@@ -123,6 +123,10 @@ export function createGlobalShareMixin() {
   return {
     onLoad() {
       if (this?.$mpType && this.$mpType !== 'page') return
+      if (getSessionStore().internal) {
+        uni.hideShareMenu?.({ menus: ['shareAppMessage', 'shareTimeline'] })
+        return
+      }
       if (typeof wx !== 'undefined' && typeof wx.showShareMenu === 'function') {
         wx.showShareMenu({
           withShareTicket: true,

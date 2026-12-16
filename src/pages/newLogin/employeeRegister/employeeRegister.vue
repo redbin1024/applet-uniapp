@@ -35,7 +35,7 @@ async function onTenantInput(event) {
 function handleNext() {
   if (merchantDetail.value?.companyName && tenantId.value) {
     uni.navigateTo({
-      url: `/pages/newLogin/employeeRegisters/employeeRegisters?tenantId=${tenantId.value}`,
+      url: `/pages/newLogin/employeeRegisters/employeeRegisters?tenantId=${tenantId.value}&businessType=${merchantDetail.value.businessType || ''}`,
     })
     return
   }

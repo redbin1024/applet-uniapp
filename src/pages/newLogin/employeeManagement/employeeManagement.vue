@@ -49,7 +49,7 @@ const passwordFocus = ref('')
 const showNewPassword = ref(false)
 const showConfirmPassword = ref(false)
 
-const tabList = computed(() => baseTabs.map(tab => ({
+const tabList = computed(() => baseTabs.filter(tab => !session.internal || tab.isAudit || ROOM_SYSTEM_EMPLOYEE_ROLES.includes(tab.type)).map(tab => ({
   ...tab,
   disabled: isRoomSystem.value && !ROOM_SYSTEM_EMPLOYEE_ROLES.includes(tab.type),
 })))
@@ -104,7 +104,7 @@ async function checkGuideRecord() {
 onLoad(() => {
   isRoomSystem.value = session.isRoomSystem
   roleCode.value = 'ADMIN'
-  checkGuideRecord()
+  if (!session.internal) checkGuideRecord()
 })
 
 onShow(() => {
@@ -232,7 +232,7 @@ function dismissHintOverlay() {
         </view>
       </scroll-view>
 
-      <view v-if="currentIndex === 0" class="hint-bar">
+      <view v-if="currentIndex === 0 && !session.internal" class="hint-bar">
         <view class="icon-svg icon-info hint-icon" />
         <text class="hint-text">管理员创建完成后都可以进行创建角色与房间</text>
       </view>

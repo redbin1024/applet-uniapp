@@ -54,7 +54,7 @@
               <view v-show="index !== stepList.length - 1" class="line"></view>
             </view>
             <view class="item_right">
-              <view v-show="item.followUpDate" class="item_title">{{ item.followUpDate }}</view>
+              <view v-show="item.followUpDate" class="item_title">{{ item.followUpDate }} {{ item.author || '' }}</view>
               <view class="item_content">
                 <view v-show="item.notes" class="cntext">{{ item.notes }}</view>
                 <view class="record-issue-summary">
@@ -117,6 +117,7 @@ import {
   followUpSaveFields,
 } from '../../../../composables/useFollowUpAiAdvice.js'
 import { getSessionStore } from '../../../../stores/session.js'
+import { internalApi } from '../../../../api/internal.js'
 import { fetchFollowedLogs, submitCustomerOperate } from '../../api.js'
 
 const instance = getCurrentInstance()
@@ -244,7 +245,9 @@ async function loadFollowedLogs(targetCustomerId, targetPage) {
   historyLoading.value = true
   historyError.value = ''
   try {
-    const { rows, total } = await fetchFollowedLogs({
+    const { rows, total } = session.internal
+      ? await internalApi('leads/' + targetCustomerId + '/follow', { pageNum: targetPage })
+      : await fetchFollowedLogs({
       customerId: targetCustomerId,
       pageNum: targetPage,
       pageSize,
@@ -290,7 +293,9 @@ async function handleSubmit() {
 
   savingFollowUp.value = true
   try {
-    const res = await submitCustomerOperate(payload)
+    const res = session.internal
+      ? await internalApi('leads/' + customerId.value + '/follow', checked.body, 'POST')
+      : await submitCustomerOperate(payload)
     if (res && res.data === false) {
       throw new Error(res.msg || '保存失败，请重试')
     }

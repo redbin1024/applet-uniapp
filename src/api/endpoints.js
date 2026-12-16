@@ -3,6 +3,7 @@ export function createEndpoints(baseUrl) {
   const myappid = 'wx05f19dcaa257242c'
   return {
     BaseUrl,
+    internal: baseUrl + 'mp/internal/',
     myappid: myappid,
     login_wx: baseUrl + "auth/login_wx", // 登录获取token
     clubName: baseUrl + "mp/club/name", // 获取当前会所名称

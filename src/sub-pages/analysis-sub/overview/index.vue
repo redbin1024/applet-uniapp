@@ -3,17 +3,17 @@
     <view v-if="!allowed" class="panel state">请使用有报表权限的员工账号查看经营数据</view>
     <template v-else>
       <view v-if="salesOverview" class="analysis-menu">
-        <navigator url="../dataAnalysis/index" class="menu-tile menu-tile-employee" hover-class="menu-tile-pressed">
+        <navigator :url="'../dataAnalysis/index' + (company ? '?month='+selectedMonth : '')"  class="menu-tile menu-tile-employee" hover-class="menu-tile-pressed">
           <view class="menu-icon sales-icon"></view>
           <text class="menu-title">销售数据分析</text>
         </navigator>
       </view>
       <view v-else class="analysis-menu analysis-menu-pair">
-        <navigator url="../employeeAnalysis/index" class="menu-tile menu-tile-employee" hover-class="menu-tile-pressed">
+        <navigator :url="'../employeeAnalysis/index' + (company ? '?month='+selectedMonth : '')"  class="menu-tile menu-tile-employee" hover-class="menu-tile-pressed">
           <view class="menu-icon employee-icon"></view>
           <text class="menu-title">员工分析</text>
         </navigator>
-        <navigator url="../channelAnalys/index" class="menu-tile menu-tile-channel" hover-class="menu-tile-pressed">
+        <navigator :url="'../channelAnalys/index' + (company ? '?month='+selectedMonth : '')"  class="menu-tile menu-tile-channel" hover-class="menu-tile-pressed">
           <view class="menu-icon channel-icon"></view>
           <text class="menu-title">渠道分析</text>
         </navigator>
@@ -91,6 +91,7 @@
             <text v-if="chartLabel">{{ chartLabel }}</text>
             <text class="muted">{{ dateRange }}</text>
           </view>
+          <view v-if="company" class="muted">签约金额按有效订单的签约日统计，含增购与续签，不代表实际到账。</view>
           <view class="muted">统计范围：{{ scopeLabel || '当前账号全部授权数据' }}</view>
           <view v-if="chartNote" class="chart-answer">{{ chartNote }}</view>
           <report-chart v-if="chartOption" :option="chartOption" canvas-id="overviewInterpretPlot" height="390rpx" />
@@ -164,8 +165,8 @@
       </view>
 
       <!-- 预设问题图表与经营指标 -->
-      <template v-if="showChart">
-        <template v-if="!interpreted">
+      <template v-if="showChart || (company && hasReportData)">
+        <template v-if="showChart && !interpreted">
           <view class="panel chart-panel">
             <view class="chart-question">{{ activeView?.question }}</view>
             <view class="chart-heading">
@@ -188,7 +189,8 @@
                 <text>{{ item.display }}</text>
               </view>
               <view class="muted">
-                订单按签约日期统计。金额为优惠后合同金额。新增客资签约率为当月新增客资中已签约人数占比。
+                <text v-if="company">签约金额按有效订单的签约日统计，含增购与续签，不代表实际到账。</text>
+                <text v-else>订单按签约日期统计。金额为优惠后合同金额。新增客资签约率为当月新增客资中已签约人数占比。</text>
               </view>
             </view>
           </view>
@@ -196,6 +198,7 @@
 
         <view v-if="hasReportData" class="panel summary-panel">
           <view class="section-title">经营指标</view>
+          <view v-if="company" class="muted">签约金额按有效订单的签约日统计，含增购与续签，不代表实际到账。新增按联系人统计。</view>
           <view class="kpi-grid">
             <view v-for="item in kpis" :key="item.label" class="kpi" :class="{ 'kpi-highlight': item.highlight }">
               <view class="kpi-label">{{ item.label }}</view>
@@ -210,7 +213,7 @@
             </view>
           </view>
           <view v-if="summary?.missingAmounts" class="amount-warning">
-            {{ summary.missingAmounts }} 笔订单缺少优惠后金额，合同额、客单价和最大单笔暂不展示。
+            {{ summary.missingAmounts }} 笔订单缺少{{ company ? '签约金额，签约金额、平均每单金额' : '优惠后金额，合同额、客单价' }}和最大单笔暂不展示。
           </view>
         </view>
       </template>
@@ -232,6 +235,14 @@ import { filterBuckets, formatMoney, formatRate, getScopeOptions, summarizeBucke
 import { buildInterpretationChart, buildMetric, getMetricView, getQuestionPages } from './metrics.js'
 import AiGeneratedLabel from '../../../ui/AiGeneratedLabel.vue'
 
+import { useSessionStore } from '../../../stores/session.js'
+const sessionStore=useSessionStore()
+const company=computed(()=>sessionStore.internal)
+function companyText(label) {
+  if (!company.value || !label) return label
+  return label.replaceAll('平均合同金额','平均每单金额').replaceAll('合同金额','签约金额')
+    .replaceAll('合同额','签约金额').replaceAll('客单价','平均每单金额').replaceAll('未签新客资','新增未签客资')
+}
 useShare()
 
 const MONTH_PATTERN = /^\d{4}-(0[1-9]|1[0-2])$/
@@ -330,7 +341,7 @@ function ensureSnapshot(report, requestedMonth) {
  * @returns {string} 截止日期字符串
  */
 function getReportThrough(view, snapshot) {
-  if (view?.usesAnalysisThrough && isDateInMonth(snapshot?.analysisThrough, snapshot?.month)) {
+  if ((view?.usesAnalysisThrough || (company.value && view?.key === 'staleFollowUp')) && isDateInMonth(snapshot?.analysisThrough, snapshot?.month)) {
     return snapshot.analysisThrough
   }
   return snapshot?.through || ''
@@ -354,6 +365,9 @@ function parseInterpretation(result, question, monthLimit) {
   const label = [source && `渠道：${source}`, advisor && `销售：${advisor}`].filter(Boolean).join(' · ')
   const base = { view: { key: result.metric, question }, month, scopeLabel: label }
   if (result.chart === undefined) return { ...base, legacyScope: { source, advisor } }
+  if (company.value && result.metric === 'advisorBacklogAge' && from == null && isDateInMonth(through, month)) {
+    return { ...base, from: '', through, chart: buildInterpretationChart(result.chart) }
+  }
   if (!isDateInMonth(from, month) || !isDateInMonth(through, month) || from > through) {
     throw new Error('自由提问的统计日期无效。')
   }
@@ -444,7 +458,8 @@ function recomputeReportState() {
     (view && snapshot && action.value !== 'loading' && (hasPresetData || view.group === 'global')
       ? buildMetric(view, buckets, getScopeOptions(buckets), snapshot)
       : {})
-  const nextSummary = interpretation?.summary || (hasPresetData ? summarizeBuckets(buckets) : null)
+  const showSummary = hasPresetData || (company.value && !interpretation && snapshot && action.value !== 'loading')
+  const nextSummary = interpretation?.summary || (showSummary ? summarizeBuckets(buckets) : null)
   const nextKpis = nextSummary
     ? [
         { label: '签约订单', value: `${nextSummary.orders} 单`, highlight: true },
@@ -462,15 +477,22 @@ function recomputeReportState() {
   scopeLabel.value = interpretation?.scopeLabel || ''
   hasReportData.value = Boolean(nextSummary)
   summary.value = nextSummary
-  kpis.value = nextKpis
+  kpis.value = company.value ? nextKpis.map(item=>({...item,label:item.label==='未签客资'?'新增未签客资':companyText(item.label)})) : nextKpis
   selectedMonth.value = monthVal
   canSelectPreset.value = Boolean(snapshot || interpretation)
   showChart.value = Boolean(view && (snapshot || interpretation) && action.value !== 'loading')
   dateRange.value = through ? `${from} 至 ${through}` : ''
+  if (company.value && through && view?.key === 'advisorBacklogAge') dateRange.value = '截至 ' + through
+  if (company.value && view?.key === 'channelLeadTrend') {
+    const [year, month] = monthVal.split('-').map(Number)
+    const previous = offset => new Date(Date.UTC(year, month-1-offset, 1)).toISOString().slice(0,7)
+    dateRange.value = previous(3) + ' 至 ' + previous(1)
+  }
   chartOption.value = chart.option || null
   details.value = chart.details || []
-  chartLabel.value = chart.label || ''
-  chartNote.value = chart.note || ''
+  chartLabel.value = companyText(chart.label) || ''
+  chartNote.value = companyText(chart.note) || ''
+  if (company.value && view?.key === 'unsignedReason') chartNote.value = '按新增未签客资最近一次非空跟进归类，仅供跟进参考。'
   chartEmpty.value = chart.empty || '当前月份暂无数据'
   conclusion.value = nextSummary
     ? `签约 ${nextSummary.orders} 单，新增客资 ${nextSummary.leads} 人，其中 ${nextSummary.converted} 人已签约。`

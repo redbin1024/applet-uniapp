@@ -1,0 +1,130 @@
+.screen {
+  min-height: 100vh;
+  background: #f4f7fc;
+  padding: 26rpx 24rpx 100rpx;
+  box-sizing: border-box;
+  font-size: 27rpx;
+  color: #20344f;
+  line-height: 1.6;
+}
+.panel,
+.band {
+  padding: 28rpx;
+  border-radius: 26rpx;
+  background: #fff;
+  margin-bottom: 22rpx;
+  box-shadow: 0 6rpx 24rpx rgba(27, 74, 136, 0.05);
+  overflow-wrap: anywhere;
+}
+.band {
+  background: linear-gradient(120deg, #1554bc, #2984ee);
+  color: white;
+}
+.row,
+.wrap {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+.row {
+  justify-content: space-between;
+}
+.wrap {
+  flex-wrap: wrap;
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+.title {
+  font-weight: 650;
+  font-size: 33rpx;
+  line-height: 1.45;
+}
+.small {
+  color: #6b7f99;
+  font-size: 24rpx;
+}
+.band .small {
+  color: #deedff;
+}
+.link,
+.price {
+  color: #1768da;
+  font-weight: 600;
+}
+.price {
+  font-size: 34rpx;
+  font-variant-numeric: tabular-nums;
+}
+.chip,
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25rpx;
+  padding: 12rpx 20rpx;
+  line-height: 1.5;
+  border-radius: 16rpx;
+  background: #edf4ff;
+  color: #155fcb;
+  margin: 0;
+}
+.btn,
+.active {
+  background: #1665de;
+  color: #fff;
+}
+.danger {
+  background: #fff1ef;
+  color: #bd433d;
+}
+.line {
+  padding-top: 20rpx;
+  margin-top: 20rpx;
+  border-top: 1px solid #edf1f6;
+}
+.field {
+  margin: 18rpx 0;
+}
+.screen input,
+.screen textarea,
+.select {
+  box-sizing: border-box;
+  width: 100%;
+  background: #f4f7fc;
+  border-radius: 15rpx;
+  padding: 18rpx 20rpx;
+  height: 82rpx;
+  font-size: 28rpx;
+  color: #213752;
+  margin: 8rpx 0;
+}
+.screen textarea {
+  height: 180rpx;
+}
+.save {
+  display: flex;
+  width: 100%;
+  padding: 22rpx 0;
+  border-radius: 20rpx;
+  font-size: 30rpx;
+}
+.empty {
+  text-align: center;
+  padding: 36rpx 12rpx;
+  color: #627898;
+}
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 16rpx 0;
+}
+.metric {
+  width: 33.33%;
+  padding: 14rpx 0;
+  box-sizing: border-box;
+}
+.metric:last-child {
+  width: 60%;
+}

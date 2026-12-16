@@ -1,6 +1,7 @@
 <script setup>
 import { computed, reactive, ref } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
+import { internalApi } from '../../api/internal.js'
 import { getEmployee, resetPassword, updateEmployee } from '../../api/employee.js'
 import { useSessionStore } from '../../stores/session.js'
 import { useShare } from '../../composables/useShare.js'
@@ -28,7 +29,10 @@ const avatarChar = computed(() => {
 const companyName = computed(() => session.profile?.companyName || '')
 
 async function loadProfile() {
+  const token = session.token
   const employee = await getEmployee()
+  if (session.token !== token) return
+  session.setProfile(employee)
   for (const { key } of fields) profile[key] = employee[key] ?? ''
   profile.employeeId = employee.employeeId ?? null
 }
@@ -56,7 +60,9 @@ const { pending: resetting, run: changePassword } = useTask(async () => {
   if (!password.value) return showFeedback(null, '请填写新密码')
   if (!confirmation.value) return showFeedback(null, '请填写确认密码')
   if (password.value !== confirmation.value) return showFeedback(null, '两次密码不一致')
-  await resetPassword({ employeeId: profile.employeeId, newPassword: password.value })
+  if (session.internal) {
+    await internalApi('account', { newPassword: password.value }, 'POST')
+  } else await resetPassword({ employeeId: profile.employeeId, newPassword: password.value })
   showPassword.value = false
   password.value = ''
   confirmation.value = ''
@@ -95,7 +101,7 @@ const { pending: resetting, run: changePassword } = useTask(async () => {
           class="field-input"
           placeholder-class="field-placeholder"
           :placeholder="field.placeholder"
-          :disabled="loading || profile.employeeId == null"
+          :disabled="session.internal || loading || profile.employeeId == null"
         />
       </view>
     </view>
@@ -123,7 +129,8 @@ const { pending: resetting, run: changePassword } = useTask(async () => {
     </view>
 
     <!-- 底部主按钮 -->
-    <view class="submit-wrap">
+    <navigator v-if="session.internal && session.isSalesAdmin" class="card-panel form-row" url="/sub-pages/internal/settings">维护线索来源 ›</navigator>
+    <view v-if="!session.internal" class="submit-wrap">
       <button
         v-if="!loading && profile.employeeId == null"
         class="primary-btn"

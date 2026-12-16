@@ -12,13 +12,13 @@ useShare(useSessionStore())
 const ARROW_ICON = 'http://cdn.xiaodingdang1.com/2024/10/09/ce85f4a71f134db089186576c7946706.png'
 const PHONE_REGEX = /^1[3-9]\d{9}$/
 
-const roleOptions = [
+const roleOptions = reactive([
   { name: '销售', type: 'SALES' },
   { name: '护理', type: 'NURSE' },
   { name: '产康', type: 'POSTPARTUM' },
   { name: '厨师', type: 'CHEF' },
   { name: '月嫂', type: 'MATERNITY_NANNY' },
-]
+])
 
 const roleIndex = ref(-1)
 const form = reactive({
@@ -39,6 +39,7 @@ const submitTask = useTask(async (payload) => {
 })
 
 onLoad((options = {}) => {
+  if (options.businessType === 'INTERNAL_SALES') roleOptions.splice(1)
   form.tenantId = options.tenantId || ''
 })
 

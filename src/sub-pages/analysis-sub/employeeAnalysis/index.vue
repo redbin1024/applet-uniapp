@@ -1,5 +1,5 @@
 <template>
-  <AnalysisDashboard mode="employee">
+  <AnalysisDashboard :month="month" mode="employee">
     <template #income-chart="{ option }">
       <report-chart v-if="option" :option="option" canvas-id="empIncomePie" height="400rpx" />
     </template>
@@ -13,6 +13,10 @@
 </template>
 
 <script setup>
+import { ref } from 'vue'
+import { onLoad } from '@dcloudio/uni-app'
+const month=ref('')
+onLoad(options=>{month.value=options.month || ''})
 import { useShare } from '../../../composables/useShare.js'
 import AnalysisDashboard from '../components/AnalysisDashboard.vue'
 

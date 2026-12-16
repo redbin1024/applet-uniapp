@@ -95,6 +95,7 @@ export const useSessionStore = defineStore('session', {
     companyName: state => state.profile.companyName || '',
     phone: state => state.profile.phone || '',
     permissions: state => normalizeProfilePermissions(state.profile),
+    internal: state => state.profile.businessType === 'INTERNAL_SALES',
     isRoomSystem: state => [true, 'true'].includes(state.profile.isRoomSystem),
     isLoggedIn: state => Boolean(state.token),
     isBusinessRole() {
@@ -177,6 +178,12 @@ export const useSessionStore = defineStore('session', {
       writeUserInfo(next)
     },
 
+    /** 旧版本会话在显示首页前补全业务类型。 */
+    async refreshEmployee() {
+      const token = this.token
+      const employee = await getEmployee(token)
+      if (token && this.token === token) this.setProfile(employee)
+    },
     /**
      * 使用手机号与密码完成员工端登录并拉取员工资料。
      *
@@ -196,6 +203,8 @@ export const useSessionStore = defineStore('session', {
         this.logout()
         throw error
       }
+      this.setBirthdayTemplateId('')
+      getAppFlowStore().reset()
       this.token = token
       this.profile = profile
     },

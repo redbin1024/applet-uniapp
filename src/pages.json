@@ -307,6 +307,61 @@
   ],
   "subPackages": [
     {
+      "root": "sub-pages/internal",
+      "pages": [
+        {
+          "path": "leads",
+          "style": {
+            "navigationBarTitleText": "客资管理",
+            "navigationStyle": "default",
+            "navigationBarBackgroundColor": "#ffffff",
+            "navigationBarTextStyle": "black",
+            "backgroundColor": "#f5f8fd"
+          }
+        },
+        {
+          "path": "lead",
+          "style": {
+            "navigationBarTitleText": "客资详情",
+            "navigationStyle": "default",
+            "navigationBarBackgroundColor": "#ffffff",
+            "navigationBarTextStyle": "black",
+            "backgroundColor": "#f5f8fd"
+          }
+        },
+        {
+          "path": "orders",
+          "style": {
+            "navigationBarTitleText": "订单管理",
+            "navigationStyle": "default",
+            "navigationBarBackgroundColor": "#ffffff",
+            "navigationBarTextStyle": "black",
+            "backgroundColor": "#f5f8fd"
+          }
+        },
+        {
+          "path": "order",
+          "style": {
+            "navigationBarTitleText": "签约订单",
+            "navigationStyle": "default",
+            "navigationBarBackgroundColor": "#ffffff",
+            "navigationBarTextStyle": "black",
+            "backgroundColor": "#f5f8fd"
+          }
+        },
+        {
+          "path": "settings",
+          "style": {
+            "navigationBarTitleText": "线索来源",
+            "navigationStyle": "default",
+            "navigationBarBackgroundColor": "#ffffff",
+            "navigationBarTextStyle": "black",
+            "backgroundColor": "#f5f8fd"
+          }
+        }
+      ]
+    },
+    {
       "root": "sub-pages/sales-training-sub",
       "pages": [
         {
