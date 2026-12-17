@@ -5,6 +5,14 @@
       <view class="card-title">{{ item.title }}</view>
       <view class="card-desc">{{ item.desc }}</view>
     </view>
+    <navigator v-if="session.canManageChannels" class="tenant-card channel-card" url="/sub-pages/internal/settings">
+      <view class="icon-wrapper grad-amber"><view class="icon-svg icon-globe" /></view>
+      <view class="channel-info">
+        <view class="card-title">渠道配置</view>
+        <view class="card-desc">查看和添加客资来源</view>
+      </view>
+      <view class="channel-arrow" />
+    </navigator>
   </view>
   <!-- 「其他功能」页：业务管理系统中暂未开放的菜单 -->
   <view v-else-if="mode === 'others'" class="tenant-grid">
@@ -483,6 +491,38 @@ onShow(() => {
 .tenant-card:active {
   transform: scale(0.95);
   box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.tenant-card.channel-card {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  text-align: left;
+  padding: 24rpx 32rpx;
+}
+.channel-card .icon-wrapper {
+  width: 76rpx;
+  height: 76rpx;
+  border-radius: 22rpx;
+  margin: 0 24rpx 0 0;
+}
+.channel-card .icon-svg {
+  width: 44rpx;
+  height: 44rpx;
+}
+.channel-info {
+  flex: 1;
+}
+.channel-info .card-desc {
+  height: auto;
+  font-size: 23rpx;
+  color: #667992;
+}
+.channel-arrow {
+  width: 14rpx;
+  height: 14rpx;
+  border-right: 3rpx solid #94a3b8;
+  border-bottom: 3rpx solid #94a3b8;
+  transform: rotate(-45deg);
 }
 
 .tenant-card.is-disabled {

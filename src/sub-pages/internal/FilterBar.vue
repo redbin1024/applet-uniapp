@@ -80,6 +80,7 @@
   </view>
 </template>
 <script setup>
+import { intentLevels } from './leadForm.js'
 import { computed, ref } from 'vue'
 import { dateRange, withDates } from './filters.js'
 import { feedback } from '../../api/internal.js'
@@ -132,7 +133,7 @@ const fields = [
   {
     key: 'intent',
     title: '意向度',
-    choices: [any, ...['高意向', '中意向', '低意向'].map((name) => ({ name, value: name }))],
+    choices: [any, ...intentLevels.map((name) => ({ name, value: name }))],
   },
 ]
 function choose(key, value) {

@@ -9,7 +9,8 @@
     "libVersion": "3.6.6",
     "setting": {
       "urlCheck": true,
-      "es6": true,
+      "es6": false,
+      "enhance": false,
       "minified": true
     },
     "usingComponents": true,

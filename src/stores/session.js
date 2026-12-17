@@ -104,6 +104,9 @@ export const useSessionStore = defineStore('session', {
     isSalesAdmin() {
       return ['ADMIN', 'APP_SUPER_ADMIN', 'BOSS'].includes(this.role)
     },
+    canManageChannels() {
+      return this.internal && (this.isSalesAdmin || ['SUPERADMIN', 'superadmin'].includes(this.role))
+    },
     canUseFollowUpAi() {
       return Boolean(this.token) && aiFollowUpRoles.has(this.role)
     },

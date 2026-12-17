@@ -1028,7 +1028,7 @@
 }
 
 /* 时间筛选已并入上方线索数据，这里只剩一个 picker，撑满整行 */
-.filter-row picker {
+.filter-row .filter-selector {
   flex: 1;
   min-width: 0;
 }

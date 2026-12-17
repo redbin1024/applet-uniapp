@@ -105,35 +105,38 @@
         </view>
 
         <!-- ④ 快捷操作（按角色区分） -->
-        <view v-if="session.isSalesAdmin" class="quick-actions">
-          <view class="action-btn" @tap="analysis('employeeAnalysis')">
+        <view
+          class="quick-actions"
+          :class="{
+            'admin-actions': session.isSalesAdmin && session.canManageChannels,
+            'actions-count-2': !session.isSalesAdmin && !session.canManageChannels,
+          }"
+        >
+          <view v-if="session.isSalesAdmin" class="action-btn" @tap="analysis('employeeAnalysis')">
             <view class="action-icon-wrapper grad-emerald-teal">
               <view class="icon-svg icon-user-check text-white"></view>
             </view>
             <text class="action-title">员工分析</text>
           </view>
-          <view class="action-btn" @tap="analysis('channelAnalys')">
+          <view v-if="session.isSalesAdmin" class="action-btn" @tap="analysis('channelAnalys')">
             <view class="action-icon-wrapper grad-violet-purple">
               <view class="icon-svg icon-barchart text-white"></view>
             </view>
             <text class="action-title">渠道分析</text>
           </view>
+          <view v-if="session.canManageChannels" class="action-btn" @tap="openInternal('settings')">
+            <view class="action-icon-wrapper grad-amber-orange">
+              <view class="icon-svg icon-clipboard text-white"></view>
+            </view>
+            <text class="action-title">渠道配置</text>
+          </view>
           <view class="action-btn" @tap="openInternal('lead')">
             <view class="action-icon-wrapper grad-blue-indigo">
               <view class="icon-svg icon-user-plus text-white"></view>
             </view>
             <text class="action-title">客资录入</text>
           </view>
-        </view>
-
-        <view v-else class="quick-actions actions-count-2">
-          <view class="action-btn" @tap="openInternal('lead')">
-            <view class="action-icon-wrapper grad-blue-indigo">
-              <view class="icon-svg icon-user-plus text-white"></view>
-            </view>
-            <text class="action-title">客资录入</text>
-          </view>
-          <view class="action-btn" @tap="openInternal('orders')">
+          <view v-if="!session.isSalesAdmin" class="action-btn" @tap="openInternal('orders')">
             <view class="action-icon-wrapper grad-emerald-teal">
               <view class="icon-svg icon-clipboard text-white"></view>
             </view>
@@ -366,6 +369,7 @@
 </template>
 
 <script setup>
+import { intentLevels } from './leadForm.js'
 import { computed, ref, watch } from 'vue'
 import { onShow, onUnload } from '@dcloudio/uni-app'
 import PageNavigation from '../../ui/PageNavigation.vue'
@@ -398,7 +402,7 @@ const tabs = [
   ['overdue', '逾期'],
 ]
 if (!isSalesRole.value) tabs.push(['unassigned', '待分配'])
-const tabList = ['高意向', '中意向', '低意向', '全部'].map((name) => ({
+const tabList = [...intentLevels, '全部'].map((name) => ({
   name,
   value: name === '全部' ? undefined : name,
 }))
@@ -566,6 +570,20 @@ function detail(row) {
 </script>
 <style scoped lang="scss">
 @import '../sales-section-sub/salesSection/sales-list.scss';
+.admin-actions {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14rpx;
+}
+.admin-actions .action-btn {
+  padding: 24rpx 4rpx;
+}
+.admin-actions .action-icon-wrapper {
+  width: 82rpx;
+  height: 82rpx;
+}
+.admin-actions .action-title {
+  font-size: 26rpx;
+}
 .tag-chip.selected {
   background: #2563eb;
 }

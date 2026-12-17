@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite'
+import { wxWatch } from './build/wx-watch.mjs'
 import uniPlugin from '@dcloudio/vite-plugin-uni'
 import { shareRuntimeHooks } from './build/share-runtime-hooks.mjs'
 import { wxChartSubpackage } from './build/wx-chart-subpackage.mjs'
@@ -28,5 +29,6 @@ export default defineConfig({
     }),
     shareRuntimeHooks(),
     wxChartSubpackage(),
+    wxWatch(),
   ],
 })

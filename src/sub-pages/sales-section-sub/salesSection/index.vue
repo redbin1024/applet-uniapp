@@ -273,6 +273,7 @@
             </view>
             <view class="filter-row">
               <picker
+                class="filter-selector"
                 mode="selector"
                 :value="choiceIndex1 >= 0 ? choiceIndex1 : 0"
                 :range="userPage"
@@ -307,7 +308,7 @@
               </view>
             </view>
             <view class="filter-row">
-              <picker :value="remindIndex" :range="remindList" @change="handleSelectRemind">
+              <picker class="filter-selector" :value="remindIndex" :range="remindList" @change="handleSelectRemind">
                 <view class="filter-picker-btn">
                   <text class="filter-label">提醒:</text>
                   <text class="filter-value">{{ remindList[remindIndex] }}</text>

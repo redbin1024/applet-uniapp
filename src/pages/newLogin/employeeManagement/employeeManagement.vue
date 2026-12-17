@@ -13,31 +13,22 @@ import { useShare } from '../../../composables/useShare.js'
 import { showFeedback, useTask } from '../../../composables/useTask.js'
 import { useSessionStore } from '../../../stores/session.js'
 import { formatRoleCode } from '../../../utils/formatters.js'
+import { employeeQuery, employeeTabs } from './tabs.js'
 
 const session = useSessionStore()
 useShare(session)
 
-const ROOM_SYSTEM_EMPLOYEE_ROLES = ['ADMIN', 'SALES_MANAGER', 'SALES']
 const hintList = [
   'http://cdn.xiaodingdang1.com/2025/03/04/324373cd0ed4415ca9fabe2e9192e9c3.png',
   'http://cdn.xiaodingdang1.com/2025/03/04/137f9b04b164489fa762d2119783c509.png',
   'http://cdn.xiaodingdang1.com/2025/03/04/0e0ae9401b584876ad9d68227740f5cf.png',
   'http://cdn.xiaodingdang1.com/2025/03/04/0eb82bbb452740d6a19dcbf627c7b928.png',
 ]
-const baseTabs = [
-  { name: '管理员录入', type: 'ADMIN' },
-  { name: '销售主管录入', type: 'SALES_MANAGER' },
-  { name: '销售录入', type: 'SALES' },
-  { name: '护理录入', type: 'NURSE' },
-  { name: '产康录入', type: 'POSTPARTUM' },
-  { name: '员工审核', isAudit: true },
-  { name: '厨师录入', type: 'CHEF' },
-]
 
-const isRoomSystem = ref(false)
+const tabList = computed(() => employeeTabs(session))
 const currentIndex = ref(0)
-const roleCode = ref('ADMIN')
-const isAuditTab = ref(false)
+const roleCode = computed(() => tabList.value[currentIndex.value]?.code || 'ADMIN')
+const isAuditTab = computed(() => roleCode.value === 'AUDIT')
 const keyword = ref('')
 const hintShow = ref(false)
 
@@ -49,22 +40,8 @@ const passwordFocus = ref('')
 const showNewPassword = ref(false)
 const showConfirmPassword = ref(false)
 
-const tabList = computed(() => baseTabs.filter(tab => !session.internal || tab.isAudit || ROOM_SYSTEM_EMPLOYEE_ROLES.includes(tab.type)).map(tab => ({
-  ...tab,
-  disabled: isRoomSystem.value && !ROOM_SYSTEM_EMPLOYEE_ROLES.includes(tab.type),
-})))
-
 const { items: employeeList, loading, hasMore, error, loadMore, refresh } = usePagination(
-  (pageNum, pageSize) => {
-    const params = { pageSize, pageNum }
-    if (keyword.value.trim()) params.keyword = keyword.value.trim()
-    if (isAuditTab.value) {
-      params.auditStatus = 0
-    } else if (roleCode.value) {
-      params.roleCode = roleCode.value
-    }
-    return getEmployeePage(params)
-  },
+  (pageNum, pageSize) => getEmployeePage(employeeQuery(roleCode.value, keyword.value, pageNum, pageSize)),
   { pageSize: 10, key: 'employeeId' },
 )
 
@@ -102,8 +79,6 @@ async function checkGuideRecord() {
 }
 
 onLoad(() => {
-  isRoomSystem.value = session.isRoomSystem
-  roleCode.value = 'ADMIN'
   if (!session.internal) checkGuideRecord()
 })
 
@@ -118,12 +93,10 @@ function handleTabClick(index) {
   const tab = tabList.value[index]
   if (!tab) return
   if (tab.disabled) {
-    showFeedback('当前系统仅开放管理员、销售主管和销售录入')
+    showFeedback(null, '当前系统仅开放管理员、销售主管和销售录入')
     return
   }
   currentIndex.value = index
-  isAuditTab.value = tab.isAudit === true
-  roleCode.value = tab.type || ''
   refresh()
 }
 
@@ -211,14 +184,14 @@ function dismissHintOverlay() {
 
 <template>
   <page-meta :page-style="passwordModalVisible || hintShow ? 'overflow: hidden;' : ''" />
-  <view class="page-container">
+  <view v-if="tabList.length" class="page-container">
     <!-- 顶部吸附式角色导航 -->
     <view class="top-bar">
       <scroll-view scroll-x class="tabs-scroll">
         <view class="tabs-inner">
           <view
             v-for="(item, idx) in tabList"
-            :key="item.name"
+            :key="item.code"
             class="tab-item"
             :class="{
               'tab-item-active': currentIndex === idx,
@@ -453,11 +426,16 @@ function dismissHintOverlay() {
     <!-- 操作引导提示图 -->
     <view v-if="hintShow" class="hint-swiper-wrap">
       <swiper class="hint-swiper" :duration="500">
-        <swiper-item v-for="img in hintList" :key="img" @tap="dismissHintOverlay">
+        <swiper-item v-for="(img, index) in hintList" :key="index" @tap="dismissHintOverlay">
           <image :src="img" class="hint-slide-img" />
         </swiper-item>
       </swiper>
     </view>
+  </view>
+  <!-- 小程序首次绑定数据前保留原生重新进入入口，无需依赖页面 JS 事件。 -->
+  <view v-else class="empty-state">
+    <text class="empty-title">正在打开员工管理…</text>
+    <navigator class="search-btn" open-type="redirect" url="/pages/newLogin/employeeManagement/employeeManagement">重新打开</navigator>
   </view>
 </template>
 

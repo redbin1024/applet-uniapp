@@ -128,8 +128,19 @@ const { pending: resetting, run: changePassword } = useTask(async () => {
       未能获取员工资料，请点击下方按钮重试
     </view>
 
-    <!-- 底部主按钮 -->
-    <navigator v-if="session.internal && session.isSalesAdmin" class="card-panel form-row" url="/sub-pages/internal/settings">维护线索来源 ›</navigator>
+    <template v-if="session.internal">
+      <view class="section-label">客资管理</view>
+      <navigator class="card-panel security-row" url="/sub-pages/internal/settings">
+        <view class="security-left">
+          <text class="security-title">{{ session.canManageChannels ? '渠道配置' : '客资渠道' }}</text>
+          <text class="security-desc">录入客资时可选的线索来源</text>
+        </view>
+        <view class="security-action">
+          <text class="security-action-text">{{ session.canManageChannels ? '去配置' : '查看' }}</text>
+          <text class="security-arrow">›</text>
+        </view>
+      </navigator>
+    </template>
     <view v-if="!session.internal" class="submit-wrap">
       <button
         v-if="!loading && profile.employeeId == null"
@@ -364,6 +375,10 @@ const { pending: resetting, run: changePassword } = useTask(async () => {
 
 .security-row:active {
   opacity: 0.72;
+}
+
+.card-panel.security-row {
+  padding: 28rpx 30rpx;
 }
 
 .security-left {

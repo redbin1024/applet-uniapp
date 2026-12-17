@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { Script } from 'node:vm'
 
 const root = resolve(process.argv[2] || 'dist/build/mp-weixin')
 const projectRoot = fileURLToPath(new URL('../', import.meta.url))
@@ -148,6 +149,16 @@ assert(
 
 for (const file of files.filter(path => path.endsWith('.json'))) {
   checkComponents(file)
+}
+
+// 微信按普通脚本加载主包和分包，直接复制的原生组件也不能残留 ES 模块语法。
+for (const file of files.filter(path => path.endsWith('.js'))) {
+  const path = relative(root, file)
+  try {
+    new Script(readFileSync(file, 'utf8'), { filename: path })
+  } catch (error) {
+    failures.push(`微信小程序脚本语法错误 ${path} ${error.message}`)
+  }
 }
 
 const mainSize = files.reduce((total, file) => {

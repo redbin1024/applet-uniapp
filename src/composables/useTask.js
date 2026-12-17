@@ -1,8 +1,11 @@
 import { ref } from 'vue'
 
-export function showFeedback(error, fallback = '操作失败') {
-  if (error?.sessionExpired) return
-  uni.showToast({ title: error?.message || error?.errMsg || fallback, icon: 'none' })
+export function showFeedback(messageOrError, fallback = '操作失败') {
+  if (messageOrError?.sessionExpired) return
+  const message = typeof messageOrError === 'string'
+    ? messageOrError
+    : messageOrError?.message || messageOrError?.errMsg
+  uni.showToast({ title: message || fallback, icon: 'none' })
 }
 
 export function useTask(task) {

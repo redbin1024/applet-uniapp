@@ -1,4 +1,4 @@
-export default class WxCanvas {
+class WxCanvas {
   constructor(ctx, canvasId, isNew, canvasNode) {
     this.ctx = ctx;
     this.canvasId = canvasId;
@@ -35,6 +35,10 @@ export default class WxCanvas {
 
   addEventListener() {
     // noop
+  }
+
+  removeEventListener() {
+    // 触摸事件由微信组件转发，ECharts 销毁时无需解绑 DOM 事件。
   }
 
   attachEvent() {
@@ -109,3 +113,5 @@ export default class WxCanvas {
     return 0
   }
 }
+
+module.exports = WxCanvas;

@@ -1,6 +1,6 @@
 <script setup>
 import { computed, reactive, ref, shallowRef } from 'vue'
-import { onLoad } from '@dcloudio/uni-app'
+import { onLoad, onUnload } from '@dcloudio/uni-app'
 import {
   createEmployee,
   getCurrentMerchantDetail,
@@ -39,18 +39,25 @@ const form = reactive({
 const pageTitle = computed(() => (modeType.value === '1' ? '修改员工' : '新增员工'))
 const needsRooms = computed(() => !session.internal && ['NURSE','POSTPARTUM'].includes(roleCode.value))
 
-const saveTask = useTask(async (payload) => {
-  if (modeType.value === '1') {
-    await updateEmployee(payload)
-    showFeedback('修改成功')
-  } else {
-    await createEmployee(payload)
-    showFeedback('新增成功')
-  }
-  setTimeout(() => {
-    uni.navigateBack({ delta: 1 })
-  }, 1500)
+const saved = ref(false)
+let unloaded = false
+let backTimer
+onUnload(() => {
+  unloaded = true
+  clearTimeout(backTimer)
 })
+
+const saveTask = useTask(async (payload) => {
+  const editing = modeType.value === '1'
+  const result = await (editing ? updateEmployee(payload) : createEmployee(payload))
+  if (unloaded) return
+  // 接口用 R.ok 包装布尔值，data 为 false 时外层提示仍可能是“操作成功”。
+  if (result.data === false) throw new Error('员工信息未保存，请重试')
+  saved.value = true
+  showFeedback(editing ? '修改成功' : '新增成功')
+  backTimer = setTimeout(handleBack, 1500)
+})
+const locked = computed(() => saveTask.pending.value || saved.value)
 
 /** 将房间接口返回结果扁平化为标准房间选项数组 */
 function flattenRooms(raw) {
@@ -72,7 +79,7 @@ async function loadCurrentMerchant() {
   try {
     currentDetail.value = await getCurrentMerchantDetail()
   } catch (err) {
-    showFeedback(err?.message || '获取企业信息失败')
+    showFeedback(err, '获取企业信息失败')
   }
 }
 
@@ -89,7 +96,7 @@ async function loadRooms(boundRooms = []) {
     selectedRoomIds.value = flattened.filter(item => item.checked).map(item => item.roomId)
     selectedRoomNumbers.value = flattened.filter(item => item.checked).map(item => item.roomNumber)
   } catch (err) {
-    showFeedback(err?.message || '获取房间列表失败')
+    showFeedback(err, '获取房间列表失败')
   }
 }
 
@@ -108,7 +115,7 @@ async function loadEmployeeDetail(employeeId) {
     }
     if (!session.internal) await loadRooms(data.rooms || [])
   } catch (err) {
-    showFeedback(err?.message || '获取员工详情失败')
+    showFeedback(err, '获取员工详情失败')
   }
 }
 
@@ -126,6 +133,7 @@ onLoad((options = {}) => {
 
 /** 打开多选房间号底部弹窗 */
 function openRoomPopup() {
+  if (locked.value) return
   const idSet = new Set(selectedRoomIds.value.map(String))
   roomList.value = roomList.value.map(item => ({
     ...item,
@@ -154,6 +162,7 @@ function confirmRoomSelection() {
 
 /** 校验表单并保存员工档案 */
 function handleSubmit() {
+  if (locked.value) return
   if (!form.name.trim()) {
     showFeedback('请填写姓名')
     return
@@ -185,8 +194,9 @@ function handleSubmit() {
   saveTask.run(payload)
 }
 
-/** 取消操作并返回上一页 */
-function handleCancel() {
+/** 用户提前返回时，取消保存成功后的自动返回。 */
+function handleBack() {
+  clearTimeout(backTimer)
   uni.navigateBack({ delta: 1 })
 }
 </script>
@@ -214,21 +224,21 @@ function handleCancel() {
           <view class="content2">
             <view class="content1_1">姓名</view>
             <view class="content2_1">
-              <input v-model="form.name" type="text" placeholder="请输入姓名" />
+              <input v-model="form.name" :disabled="locked" type="text" placeholder="请输入姓名" />
             </view>
           </view>
 
           <view class="content2">
             <view class="content1_1">联系方式</view>
             <view class="content2_1">
-              <input v-model="form.phone" type="number" maxlength="11" placeholder="请输入联系方式" />
+              <input v-model="form.phone" :disabled="locked" type="number" maxlength="11" placeholder="请输入联系方式" />
             </view>
           </view>
 
           <view class="content2">
             <view class="content1_1">职位</view>
             <view class="content2_1">
-              <input v-model="form.postDescription" type="text" placeholder="请输入职位" />
+              <input v-model="form.postDescription" :disabled="locked" type="text" placeholder="请输入职位" />
             </view>
           </view>
 
@@ -248,10 +258,10 @@ function handleCancel() {
             <view class="hintTitle">手机号码为登录账号，默认登录密码为123456</view>
           </view>
 
-          <view class="logBtn" @tap="handleSubmit">
-            {{ saveTask.pending.value ? '保存中...' : '保存' }}
+          <view class="logBtn" :aria-disabled="locked" @tap="handleSubmit">
+            {{ saved ? '已保存' : locked ? '保存中...' : '保存' }}
           </view>
-          <view class="cancel" @tap="handleCancel">取消</view>
+          <view class="cancel" @tap="handleBack">{{ saved ? '返回' : '取消' }}</view>
         </view>
       </view>
     </view>
