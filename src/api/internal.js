@@ -23,6 +23,20 @@ export async function internalApi(path, data = {}, method = 'GET') {
   return result.data
 }
 
+export function callLead({ customerId, tel }) {
+  const session = getSessionStore()
+  const { token, tenantId } = session
+  uni.makePhoneCall({
+    phoneNumber: tel,
+    success() {
+      if (session.isInternalAdmin || session.token !== token || session.tenantId !== tenantId) return
+      return internalApi('leads/' + customerId + '/call', {}, 'POST').catch(() => {
+        if (session.token === token && session.tenantId === tenantId) feedback('拨号记录保存失败')
+      })
+    },
+  })
+}
+
 export function openInternal(page, params = {}) {
   const query = Object.entries(params)
     .filter(([, v]) => v !== '' && v != null)

@@ -12,7 +12,7 @@
             <view class="decor-2"></view>
             <view class="banner-content">
               <text class="banner-subtitle">公司自营</text>
-              <text class="banner-title">高效客资跟进</text>
+              <text class="banner-title">自营客资管理</text>
               <text class="banner-desc">智能化客资管理，提升转化效率</text>
             </view>
             <view class="banner-icon-bg">
@@ -76,12 +76,11 @@
               <view class="funnel-grid">
                 <view v-for="cell in funnel" :key="cell.key" class="funnel-cell" @tap="openStats(cell.key)">
                   <view class="funnel-head">
-                    <text class="funnel-step">{{ cell.step }}</text>
                     <text class="funnel-label">{{ cell.label }}</text>
-                    <text class="funnel-pct">{{ cell.pct }}</text>
                     <view class="icon-svg icon-chevron-right funnel-arrow"></view>
                   </view>
                   <text class="funnel-value" :class="cell.text">{{ cell.count }}</text>
+                  <text class="funnel-pct">{{ cell.pct }}</text>
                   <view class="funnel-bar">
                     <view class="funnel-fill" :class="cell.fill" :style="{ width: cell.width }"></view>
                   </view>
@@ -99,44 +98,19 @@
                   </text>
                 </view>
               </view>
-              <view class="scope-note">前三项看本期新增，成交按本期签约客户去重，含老客。</view>
+              <view class="scope-note">有效客资按本期新增统计，成交客户按本期签约去重，含老客。</view>
             </template>
           </view>
         </view>
 
-        <!-- ④ 快捷操作（按角色区分） -->
-        <view
-          class="quick-actions"
-          :class="{
-            'admin-actions': session.isSalesAdmin && session.canManageChannels,
-            'actions-count-2': !session.isSalesAdmin && !session.canManageChannels,
-          }"
-        >
-          <view v-if="session.isSalesAdmin" class="action-btn" @tap="analysis('employeeAnalysis')">
-            <view class="action-icon-wrapper grad-emerald-teal">
-              <view class="icon-svg icon-user-check text-white"></view>
-            </view>
-            <text class="action-title">员工分析</text>
-          </view>
-          <view v-if="session.isSalesAdmin" class="action-btn" @tap="analysis('channelAnalys')">
-            <view class="action-icon-wrapper grad-violet-purple">
-              <view class="icon-svg icon-barchart text-white"></view>
-            </view>
-            <text class="action-title">渠道分析</text>
-          </view>
-          <view v-if="session.canManageChannels" class="action-btn" @tap="openInternal('settings')">
-            <view class="action-icon-wrapper grad-amber-orange">
-              <view class="icon-svg icon-clipboard text-white"></view>
-            </view>
-            <text class="action-title">渠道配置</text>
-          </view>
+        <view v-if="session.canEditInternalLeads" class="quick-actions actions-count-2">
           <view class="action-btn" @tap="openInternal('lead')">
             <view class="action-icon-wrapper grad-blue-indigo">
               <view class="icon-svg icon-user-plus text-white"></view>
             </view>
             <text class="action-title">客资录入</text>
           </view>
-          <view v-if="!session.isSalesAdmin" class="action-btn" @tap="openInternal('orders')">
+          <view class="action-btn" @tap="openInternal('orders')">
             <view class="action-icon-wrapper grad-emerald-teal">
               <view class="icon-svg icon-clipboard text-white"></view>
             </view>
@@ -235,7 +209,7 @@
                   <view class="user-details">
                     <view class="user-name-phone">
                       <text class="user-name">{{ item.name }}</text>
-                      <view v-if="item.tel" class="phone-wrap" @tap.stop="call(item)">
+                      <view v-if="item.tel" class="phone-wrap" @tap.stop="callLead(item)">
                         <view class="icon-svg icon-phone"></view>
                         <text class="user-phone">
                           {{ isSalesRole ? maskPhone(item.tel) : item.tel }}
@@ -279,6 +253,9 @@
                 </view>
               </view>
 
+              <view v-if="session.canViewTrajectory" class="last-operation">
+                最近操作：{{ item.lastOperationTime || '暂无记录' }}
+              </view>
               <view v-if="item.orders" class="item-footer">
                 <text class="sales-name">签约 {{ item.orders }} 单</text>
                 <text class="text-amber-600">{{ money(item.amount) }} ›</text>
@@ -316,12 +293,12 @@
                       <text>AI 分析</text>
                     </view>
                     <view class="footer-tag-btn btn-follow" @tap.stop="follow(item)">
-                      {{ session.isSalesAdmin ? '跟进历史' : '写跟进' }}
+                      {{ session.isInternalAdmin ? '跟进历史' : '写跟进' }}
                     </view>
                   </view>
                 </view>
-                <view v-if="isSalesRole" class="item-actions">
-                  <view v-if="item.tel" class="action-item" @tap.stop="call(item)">
+                <view v-if="session.canEditInternalLeads" class="item-actions">
+                  <view v-if="item.tel" class="action-item" @tap.stop="callLead(item)">
                     <view class="icon-svg action-icon icon-phone text-blue-600"></view>
                     <text class="action-text">打电话</text>
                   </view>
@@ -331,6 +308,13 @@
                   >
                     <view class="icon-svg action-icon icon-bell text-amber-600"></view>
                     <text class="action-text">{{ item.due ? '修改提醒' : '创建提醒' }}</text>
+                  </view>
+                  <view
+                    class="action-item"
+                    @tap.stop="openInternal('lead', { id: item.customerId, action: 'edit' })"
+                  >
+                    <view class="icon-svg action-icon edit-icon text-blue-600"></view>
+                    <text class="action-text">修改客资</text>
                   </view>
                   <view class="action-item">
                     <view class="icon-svg action-icon icon-eye text-gray-500"></view>
@@ -374,7 +358,7 @@ import { computed, ref, watch } from 'vue'
 import { onShow, onUnload } from '@dcloudio/uni-app'
 import PageNavigation from '../../ui/PageNavigation.vue'
 import { formatWan, maskPhone } from '../../utils/formatters.js'
-import { internalApi, cards, drill, money, rate, download } from '../../api/internal.js'
+import { internalApi, cards, drill, money, rate, download, callLead } from '../../api/internal.js'
 import { useList } from './list.js'
 import { dateRange, withDates } from './filters.js'
 import FilterBar from './FilterBar.vue'
@@ -469,12 +453,6 @@ function apply(params) {
   if (drawer.value === 'export') download('leads', params)
   else replace(params)
 }
-function analysis(page) {
-  uni.navigateTo({ url: '/sub-pages/analysis-sub/' + page + '/index' })
-}
-function call(item) {
-  uni.makePhoneCall({ phoneNumber: item.tel })
-}
 function follow(item) {
   uni.navigateTo({
     url: '/sub-pages/sales-section-sub/salesSection/followUp/index?customerId=' + item.customerId,
@@ -499,17 +477,16 @@ const conditions = computed(() => {
 })
 const funnel = computed(() => {
   if (!stats.value) return []
-  return cards.slice(0, 4).map(([key, label, field], i) => {
+  return cards.filter(([key]) => ['new', 'valid', 'deal'].includes(key)).map(([key, label, field], i) => {
     const count = Number(stats.value[field])
-    const base = i === 3 ? Number(stats.value.signedOrders) : Number(stats.value.newLeads)
+    const base = key === 'deal' ? Number(stats.value.signedOrders) : Number(stats.value.newLeads)
     return {
       key,
       label,
       count,
-      step: '①②③④'[i],
-      text: ['text-blue-600', 'text-emerald-600', 'text-violet-600', 'text-rose-600'][i],
-      fill: ['fill-blue', 'fill-emerald', 'fill-violet', 'fill-rose'][i],
-      pct: i === 3 ? stats.value.signedOrders + '单' : rate(count, base),
+      text: ['text-blue-600', 'text-emerald-600', 'text-rose-600'][i],
+      fill: ['fill-blue', 'fill-emerald', 'fill-rose'][i],
+      pct: key === 'deal' ? stats.value.signedOrders + '单' : rate(count, base),
       width: base ? (100 * count) / base + '%' : '0%',
     }
   })
@@ -570,19 +547,24 @@ function detail(row) {
 </script>
 <style scoped lang="scss">
 @import '../sales-section-sub/salesSection/sales-list.scss';
-.admin-actions {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+.funnel-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14rpx;
 }
-.admin-actions .action-btn {
-  padding: 24rpx 4rpx;
+.funnel-cell {
+  padding: 20rpx 16rpx;
 }
-.admin-actions .action-icon-wrapper {
-  width: 82rpx;
-  height: 82rpx;
+.funnel-value {
+  font-size: 46rpx;
+  overflow-wrap: anywhere;
 }
-.admin-actions .action-title {
-  font-size: 26rpx;
+.edit-icon {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7'/%3E%3Cpath d='M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z'/%3E%3C/svg%3E");
+}
+.last-operation {
+  margin-bottom: 18rpx;
+  font-size: 24rpx;
+  color: #556780;
 }
 .tag-chip.selected {
   background: #2563eb;
@@ -602,7 +584,6 @@ function detail(row) {
   color: #d97706;
 }
 .item-footer,
-.funnel-head,
 .item-meta-row {
   flex-wrap: wrap;
 }
@@ -622,6 +603,8 @@ function detail(row) {
   white-space: nowrap;
 }
 .funnel-pct {
+  display: block;
+  margin-top: 8rpx;
   font-size: 22rpx;
 }
 </style>

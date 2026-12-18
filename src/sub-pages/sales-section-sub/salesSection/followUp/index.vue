@@ -3,9 +3,9 @@
   <view class="page-container">
     <PageNavigation background="#ffffff" color="#1e293b" title="跟进记录" :back="true" />
 
-    <view class="main-content" :class="{ 'history-only': session.isSalesAdmin }">
+    <view class="main-content" :class="{ 'history-only': readOnly }">
       <!-- 写跟进 -->
-      <view v-if="!session.isSalesAdmin" class="card">
+      <view v-if="!readOnly" class="card">
         <view class="card-header">
           <view class="card-title">写跟进</view>
         </view>
@@ -70,7 +70,7 @@
       </view>
     </view>
 
-    <view v-if="!session.isSalesAdmin" class="submit-bar">
+    <view v-if="!readOnly" class="submit-bar">
       <button class="btn_class" :disabled="savingFollowUp" @tap="handleSubmit">
         {{ savingFollowUp ? '保存中…' : '保存' }}
       </button>
@@ -107,7 +107,7 @@
 </template>
 
 <script setup>
-import { ref, getCurrentInstance } from 'vue'
+import { computed, ref, getCurrentInstance } from 'vue'
 import { onLoad, onHide, onUnload, onReachBottom } from '@dcloudio/uni-app'
 import PageNavigation from '../../../../ui/PageNavigation.vue'
 import AiAdvicePanel from '../../../../ui/AiAdvicePanel.vue'
@@ -122,6 +122,7 @@ import { fetchFollowedLogs, submitCustomerOperate } from '../../api.js'
 
 const instance = getCurrentInstance()
 const session = getSessionStore()
+const readOnly = computed(() => session.internal ? session.isInternalAdmin : session.isSalesAdmin)
 const customerId = ref('')
 const followContent = ref('')
 const issueSummary = ref('')
@@ -183,7 +184,7 @@ function handleFollowSummaryInput(e) {
  * @returns {void}
  */
 function startDraftAnalysis({ automatic = false } = {}) {
-  if (session.isSalesAdmin || followUpPanelVisible.value || savingFollowUp.value) return
+  if (readOnly.value || followUpPanelVisible.value || savingFollowUp.value) return
   const checked = followUpSaveFields(followContent.value, issueSummary.value)
   if (!checked.ok) {
     if (!automatic) uni.showToast({ title: checked.message, icon: 'none' })
@@ -273,7 +274,7 @@ async function loadFollowedLogs(targetCustomerId, targetPage) {
  */
 async function handleSubmit() {
   cancelQueuedFollowUpAnalysis()
-  if (session.isSalesAdmin || savingFollowUp.value) return
+  if (readOnly.value || savingFollowUp.value) return
   if (!customerId.value) {
     uni.showToast({ title: '缺少客资标识', icon: 'none' })
     return

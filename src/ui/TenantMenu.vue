@@ -5,14 +5,6 @@
       <view class="card-title">{{ item.title }}</view>
       <view class="card-desc">{{ item.desc }}</view>
     </view>
-    <navigator v-if="session.canManageChannels" class="tenant-card channel-card" url="/sub-pages/internal/settings">
-      <view class="icon-wrapper grad-amber"><view class="icon-svg icon-globe" /></view>
-      <view class="channel-info">
-        <view class="card-title">渠道配置</view>
-        <view class="card-desc">查看和添加客资来源</view>
-      </view>
-      <view class="channel-arrow" />
-    </navigator>
   </view>
   <!-- 「其他功能」页：业务管理系统中暂未开放的菜单 -->
   <view v-else-if="mode === 'others'" class="tenant-grid">
@@ -275,7 +267,9 @@ const companyMenu = computed(() => [
   canViewBusinessDashboard.value && { title: '经营数据看板', desc: '查看销售表现', path: 'sub-pages/analysis-sub/overview/index', icon: 'icon-business-dashboard', color: 'grad-rose' },
   { title: '客资管理', desc: '记录沟通和提醒', path: 'sub-pages/internal/leads', icon: 'icon-users', color: 'grad-blue' },
   { title: '订单管理', desc: '管理产品签约', path: 'sub-pages/internal/orders', icon: 'icon-clipboard', color: 'grad-emerald' },
+  session.canViewTrajectory && { title: '销售轨迹', desc: '查看销售操作记录', path: 'sub-pages/internal/trajectory', icon: 'icon-history', color: 'grad-cyan' },
   isAdmin.value && { title: '员工管理', desc: '管理人员和权限', path: 'pages/newLogin/employeeManagement/employeeManagement', icon: 'icon-settings', color: 'grad-indigo' },
+  session.canManageChannels && { title: '渠道配置', desc: '查看和添加客资来源', path: 'sub-pages/internal/settings', icon: 'icon-globe', color: 'grad-amber' },
 ].filter(Boolean))
 function goCompany(path) { uni.navigateTo({ url: '/' + path }) }
 const canAccessSalesKnowledge = computed(() => session.canAccessSalesKnowledge)
@@ -493,38 +487,6 @@ onShow(() => {
   box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
 }
 
-.tenant-card.channel-card {
-  grid-column: 1 / -1;
-  flex-direction: row;
-  text-align: left;
-  padding: 24rpx 32rpx;
-}
-.channel-card .icon-wrapper {
-  width: 76rpx;
-  height: 76rpx;
-  border-radius: 22rpx;
-  margin: 0 24rpx 0 0;
-}
-.channel-card .icon-svg {
-  width: 44rpx;
-  height: 44rpx;
-}
-.channel-info {
-  flex: 1;
-}
-.channel-info .card-desc {
-  height: auto;
-  font-size: 23rpx;
-  color: #667992;
-}
-.channel-arrow {
-  width: 14rpx;
-  height: 14rpx;
-  border-right: 3rpx solid #94a3b8;
-  border-bottom: 3rpx solid #94a3b8;
-  transform: rotate(-45deg);
-}
-
 .tenant-card.is-disabled {
   background: rgba(249, 250, 251, 0.8);
   border-color: rgba(229, 231, 235, 0.5);
@@ -640,6 +602,9 @@ onShow(() => {
 }
 .icon-globe {
   -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M2 12h20'/%3E%3Cpath d='M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'/%3E%3C/svg%3E");
+}
+.icon-history {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 2.6-6.4L3 8M3 3v5h5M12 7v5l3 2'/%3E%3C/svg%3E");
 }
 .icon-calendar {
   -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='4' rx='2' ry='2'/%3E%3Cline x1='16' x2='16' y1='2' y2='6'/%3E%3Cline x1='8' x2='8' y1='2' y2='6'/%3E%3Cline x1='3' x2='21' y1='10' y2='10'/%3E%3C/svg%3E");

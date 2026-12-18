@@ -141,7 +141,7 @@
         <view class="card-footer">
           <view class="action-btn-group">
             <view
-              v-if="Number(item.canEdit) && !Number(item.canceled)"
+              v-if="!session.isInternalAdmin && Number(item.canEdit) && !Number(item.canceled)"
               class="action-btn modify-btn"
               @tap.stop="detail(item, true)"
             >
@@ -173,7 +173,7 @@
 
     <!-- 悬浮球体：新增订单录入 -->
     <view
-      v-if="!caption"
+      v-if="!caption && !session.isInternalAdmin"
       class="add-order-fab"
       hover-class="add-order-fab-pressed"
       aria-label="新增订单录入"

@@ -91,6 +91,7 @@ export function useList(resource) {
   }
   onShow(() => {
     if (session.token !== token) return uni.reLaunch({ url: '/pages/freshIndex/index' })
+    if (resource === 'trajectory' && !session.canViewTrajectory) return
     internalApi('options')
       .then((v) => {
         options.value = v

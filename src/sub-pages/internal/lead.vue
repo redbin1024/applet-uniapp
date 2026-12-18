@@ -1,216 +1,320 @@
 <template>
   <view class="lead-page">
-    <view v-if="error" class="empty" @tap="refresh">{{ error }} · 点击重试</view>
+    <view v-if="!id && !session.canEditInternalLeads" class="empty">管理员仅可查看客资</view>
+    <view v-else-if="error" class="empty" @tap="refresh">{{ error }} · 点击重试</view>
     <view v-else-if="!options" class="empty">正在读取客资…</view>
 
-    <template v-else-if="editing">
-      <view class="panel">
-        <view class="heading">基本信息</view>
-        <view class="field-row">
-          <text class="label required">客户姓名</text>
-          <input v-model="form.name" :disabled="busy" class="value" maxlength="100" placeholder="请输入姓名" />
-        </view>
-        <view class="field-row">
-          <text class="label">联系方式</text>
-          <input v-model="form.tel" :disabled="busy" class="value" maxlength="11" type="number" placeholder="请输入手机号" />
-        </view>
-        <view class="field-row">
-          <text class="label required">月子中心</text>
-          <input v-model="form.centerName" :disabled="busy" class="value" maxlength="100" placeholder="请输入月子中心名称" />
-        </view>
-      </view>
-      <view class="panel">
-        <view class="row">
-          <text class="heading">线索信息</text>
-          <view v-if="session.canManageChannels && options.sources.length" class="action" @tap="configureChannels">
-            渠道配置<view class="chevron" />
-          </view>
-        </view>
-        <view class="field-row">
-          <text class="label required">线索来源</text>
-          <picker
-            v-if="options.sources.length"
-            class="value"
-            :disabled="busy"
-            :range="options.sources"
-            range-key="name"
-            :value="Math.max(0, sourceIndex)"
-            @change="form.channelId = options.sources[$event.detail.value].id"
-          >
-            <view class="picker-label" :class="{ muted: !source }">
-              {{ source || '请选择渠道' }}<view class="chevron" />
-            </view>
-          </picker>
-          <view v-else-if="session.canManageChannels" class="value">
-            <view class="picker-label action" @tap="configureChannels">＋ 新增渠道</view>
-          </view>
-          <text v-else class="value small">暂无渠道，请联系管理员添加</text>
-        </view>
-        <view class="label intent-label">意向等级</view>
-        <view class="intent-options">
-          <view
-            v-for="level in intents"
-            :key="level"
-            class="intent-option"
-            :class="[intentClass(level), { selected: form.intent === level }]"
-            role="radio"
-            :aria-checked="form.intent === level"
-            :aria-disabled="busy"
-            @tap="!busy && (form.intent = level)"
-          >
-            <view class="radio-mark" />
-            {{ level }}
-          </view>
-        </view>
-      </view>
-      <view class="panel">
-        <view class="row">
-          <text class="heading">备注</text>
-          <text class="small">{{ form.notes.length }}/255</text>
-        </view>
-        <textarea
-          class="notes"
-          v-model="form.notes"
-          :disabled="busy"
-          maxlength="255"
-          placeholder="选填，备注不会计入跟进"
-          :cursor-spacing="100"
-        />
-      </view>
-      <view class="footer">
-        <button v-if="id" class="secondary" :disabled="busy" @tap="cancelEdit">取消</button>
-        <button class="primary" :loading="busy" :disabled="busy" @tap="save">
-          {{ id ? '保存修改' : '保存客资' }}
-        </button>
-      </view>
-    </template>
-
-    <template v-else-if="lead">
-      <view class="panel contact">
-        <view class="row">
-          <view class="avatar">{{ initial }}</view>
-          <view class="grow">
-            <view class="name">{{ lead.name }}</view>
-            <view class="center">{{ lead.centerName }}</view>
-          </view>
-          <picker :range="intents" :value="intentIndex" :disabled="busy" @change="changeIntent">
-            <view class="intent-badge" :class="intentClass(lead.intent)">
-              {{ lead.intent || '设置意向' }}<view class="chevron down" />
-            </view>
-          </picker>
-        </view>
-        <view v-if="lead.tel" class="row phone-row" @tap="call">
-          <text class="phone">{{ lead.tel }}</text>
-          <view class="call"><view class="icon-svg icon phone-icon" />拨打电话</view>
-        </view>
-        <view v-else class="row phone-row">
-          <text class="muted">暂未填写联系方式</text>
-          <text class="action" @tap="edit">补充电话</text>
-        </view>
-      </view>
-
-      <view class="panel">
-        <view class="row section-head">
-          <text class="heading">客资信息</text>
-          <view class="action" @tap="edit"><view class="icon-svg icon edit-icon" />编辑</view>
-        </view>
-        <view class="detail-row">
-          <text class="label">线索来源</text>
-          <text class="value">{{ lead.source }}</text>
-        </view>
-        <view class="detail-row">
-          <text class="label">业务负责人</text>
-          <text class="value">{{ lead.salesName || '未分配' }}</text>
-          <picker
-            v-if="session.role !== 'SALES' && options.sales.length"
-            :range="options.sales"
-            range-key="name"
-            :value="salesIndex"
-            @change="assign"
-          >
-            <view class="action">{{ lead.salesId ? '转交' : '分配' }}<view class="chevron" /></view>
-          </picker>
-          <text v-else-if="session.role !== 'SALES'" class="small">暂无可选销售</text>
-        </view>
-        <view class="detail-row">
-          <text class="label">有效状态</text>
-          <view class="value status" :class="{ valid: Number(lead.valid) }">
-            {{ Number(lead.valid) ? '有效' : '无效' }}
-          </view>
-          <text class="action" @tap="toggleValid">{{ Number(lead.valid) ? '标为无效' : '恢复有效' }}</text>
-        </view>
-        <view class="detail-row">
-          <text class="label">签约状态</text>
-          <text class="value">{{ Number(lead.contracted) ? '已签约' : '未签约' }}</text>
-          <view class="action" @tap="openInternal('orders', { customerId: id, caption: lead.centerName + ' · 签约订单' })">
-            查看订单<view class="chevron" />
-          </view>
-        </view>
-        <view class="detail-row">
-          <text class="label">录入时间</text>
-          <text class="value">{{ lead.entered }}</text>
-        </view>
-        <view class="detail-row note-row">
-          <text class="label">备注</text>
-          <text class="value" :class="{ muted: !lead.notes }">{{ lead.notes || '暂无备注' }}</text>
-        </view>
-      </view>
-
-      <view class="panel">
-        <view class="row section-head">
-          <text class="heading">跟进与提醒</text>
-          <view class="action" @tap="toggleReminder">
-            <view class="icon-svg icon bell-icon" />{{ reminding ? '收起' : lead.due ? '修改提醒' : '设置提醒' }}
-          </view>
-        </view>
-        <view class="detail-row">
-          <text class="label">最近跟进</text>
-          <text class="value" :class="{ muted: !lead.lastFollow }">{{ lead.lastFollow || '暂无跟进记录' }}</text>
-        </view>
-        <view v-if="lead.due && !reminding" class="row reminder-card">
-          <view class="grow">
-            <view class="due">{{ lead.due }}</view>
-            <view>{{ lead.description }}</view>
-          </view>
-          <text class="action" @tap="change('done', {})">完成</text>
-        </view>
-        <view v-if="reminding" class="reminder-card">
+    <template v-else>
+      <template v-if="editing && session.canEditInternalLeads">
+        <view class="panel">
           <view class="row">
-            <picker class="grow" mode="date" :start="options.today" :value="day" @change="day = $event.detail.value">
-              <view class="picker-label">{{ day || '提醒日期' }}<view class="chevron down" /></view>
+            <text class="heading">基本信息</text>
+            <text class="small"><text class="required-mark">*</text> 为必填项</text>
+          </view>
+          <view class="field-row">
+            <text class="label">客户姓名<text class="required-mark">*</text></text>
+            <input v-model="form.name" :disabled="busy" class="value" maxlength="100" placeholder="请输入姓名" />
+          </view>
+          <view class="field-row">
+            <text class="label">联系方式</text>
+            <input v-model="form.tel" :disabled="busy" class="value" maxlength="11" type="number" placeholder="请输入手机号" />
+          </view>
+          <view class="field-row">
+            <text class="label">月子中心<text class="required-mark">*</text></text>
+            <input v-model="form.centerName" :disabled="busy" class="value" maxlength="100" placeholder="请输入月子中心名称" />
+          </view>
+          <view class="field-row">
+            <text class="label">省市区</text>
+            <picker class="value" mode="region" :value="region" :disabled="busy" @change="setRegion($event.detail.value)">
+              <view class="picker-label" :class="{ muted: !region.length }">
+                {{ region.join(' ') || '选填，请选择' }}<view class="chevron" />
+              </view>
             </picker>
-            <picker class="grow" mode="time" :value="time" @change="time = $event.detail.value">
-              <view class="picker-label">{{ time }}<view class="chevron down" /></view>
+            <text v-if="region.length && !busy" class="action" @tap="setRegion([])">清空</text>
+          </view>
+        </view>
+        <view class="panel">
+          <view class="heading">线索信息</view>
+          <view class="field-row">
+            <text class="label">线索来源<text class="required-mark">*</text></text>
+            <picker
+              v-if="options.sources.length"
+              class="value"
+              :disabled="busy"
+              :range="options.sources"
+              range-key="name"
+              :value="Math.max(0, sourceIndex)"
+              @change="form.channelId = options.sources[$event.detail.value].id"
+            >
+              <view class="picker-label" :class="{ muted: !source }">
+                {{ source || '请选择渠道' }}<view class="chevron" />
+              </view>
+            </picker>
+            <text v-else class="value small">暂无渠道，请联系管理员添加</text>
+          </view>
+          <view class="label intent-label">意向等级</view>
+          <view class="intent-options">
+            <view
+              v-for="level in intents"
+              :key="level"
+              class="intent-option"
+              :class="[intentClass(level), { selected: form.intent === level }]"
+              role="radio"
+              :aria-checked="form.intent === level"
+              :aria-disabled="busy"
+              @tap="!busy && (form.intent = level)"
+            >
+              <view class="radio-mark" />
+              {{ level }}
+            </view>
+          </view>
+        </view>
+        <view class="panel">
+          <view class="row">
+            <text class="heading">客户方向<text class="required-mark">*</text></text>
+            <text class="small">可多选</text>
+          </view>
+          <checkbox-group class="row choices" @change="form.directions = $event.detail.value">
+            <label v-for="item in directions" :key="item" class="choice">
+              <checkbox :value="item" :checked="form.directions.includes(item)" :disabled="busy" color="#2563eb" />
+              {{ item }}
+            </label>
+          </checkbox-group>
+          <view class="row">
+            <text class="heading">基本情况备注<text class="required-mark">*</text></text>
+            <text class="small">{{ form.basicNotes.length }}/1000</text>
+          </view>
+          <textarea
+            class="notes"
+            v-model="form.basicNotes"
+            :disabled="busy"
+            maxlength="1000"
+            placeholder="请填写客户的基本情况和需求"
+            :cursor-spacing="100"
+          />
+        </view>
+      </template>
+      <template v-else-if="lead">
+        <view class="panel contact">
+          <view class="row">
+            <view class="avatar">{{ initial }}</view>
+            <view class="grow">
+              <view class="name">{{ lead.name }}<text class="required-mark">*</text></view>
+              <view class="center">{{ lead.centerName }}<text class="required-mark">*</text></view>
+            </view>
+            <view v-if="!session.canEditInternalLeads" class="intent-badge" :class="intentClass(lead.intent)">
+              {{ lead.intent || '意向未填' }}
+            </view>
+            <picker v-else :range="intents" :value="intentIndex" :disabled="busy" @change="changeIntent">
+              <view class="intent-badge" :class="intentClass(lead.intent)">
+                {{ lead.intent || '设置意向' }}<view class="chevron down" />
+              </view>
             </picker>
           </view>
-          <input class="reminder-input" v-model="description" maxlength="255" placeholder="填写待办事项" />
-          <view class="action" @tap="remind">保存提醒</view>
-        </view>
-        <view class="advice">
-          <view class="row" @tap="advice">
-            <view class="action"><view class="icon-svg icon icon-sparkles" />AI 综合建议</view>
-            <view class="action">{{ suggestion ? '重新分析' : '查看建议' }}<view class="chevron" /></view>
+          <view v-if="lead.tel" class="row phone-row" @tap="callLead(lead)">
+            <text class="phone">{{ lead.tel }}</text>
+            <view class="call"><view class="icon-svg icon phone-icon" />拨打电话</view>
           </view>
-          <view v-if="suggestion" class="suggestion">{{ suggestion }}</view>
+          <view v-else class="row phone-row">
+            <text class="muted">暂未填写联系方式</text>
+            <text v-if="session.canEditInternalLeads" class="action" @tap="edit()">补充电话</text>
+          </view>
+          <view v-if="session.canViewTrajectory" class="row line">
+            <text class="label">最近操作时间</text>
+            <text class="value">{{ lead.lastOperationTime || '暂无操作记录' }}</text>
+          </view>
+        </view>
+
+        <view class="panel">
+          <view class="row section-head">
+            <text class="heading">客资信息</text>
+            <text class="small"><text class="required-mark">*</text> 为必填项</text>
+          </view>
+          <view class="detail-row">
+            <text class="label">省市区</text>
+            <text class="value">{{ region.join(' ') || '未填写' }}</text>
+          </view>
+          <view class="detail-row">
+            <text class="label">线索来源<text class="required-mark">*</text></text>
+            <text class="value">{{ lead.source }}</text>
+          </view>
+          <view class="detail-row">
+            <text class="label">业务负责人</text>
+            <text class="value">{{ lead.salesName || '未分配' }}</text>
+            <picker
+              v-if="session.role === 'SALES_MANAGER' && options.sales.length"
+              :range="options.sales"
+              range-key="name"
+              :value="salesIndex"
+              @change="assign"
+            >
+              <view class="action">{{ lead.salesId ? '转交' : '分配' }}<view class="chevron" /></view>
+            </picker>
+            <text v-else-if="session.role === 'SALES_MANAGER'" class="small">暂无可选销售</text>
+          </view>
+          <view class="detail-row">
+            <text class="label">有效状态</text>
+            <view class="value status" :class="{ valid: Number(lead.valid) }">
+              {{ Number(lead.valid) ? '有效' : '无效' }}
+            </view>
+            <text v-if="session.canEditInternalLeads" class="action" @tap="toggleValid">
+              {{ Number(lead.valid) ? '标为无效' : '恢复有效' }}
+            </text>
+          </view>
+          <view class="detail-row">
+            <text class="label">签约状态</text>
+            <text class="value">{{ Number(lead.contracted) ? '已签约' : '未签约' }}</text>
+            <view class="action" @tap="openInternal('orders', { customerId: id, caption: lead.centerName + ' · 签约订单' })">
+              查看订单<view class="chevron" />
+            </view>
+          </view>
+          <view class="detail-row">
+            <text class="label">录入时间</text>
+            <text class="value">{{ lead.entered }}</text>
+          </view>
+          <view class="detail-row">
+            <text class="label">客户方向<text class="required-mark">*</text></text>
+            <text class="value">{{ lead.directions.join('、') || '未填写' }}</text>
+          </view>
+          <view class="line">
+            <text class="label">基本情况备注<text class="required-mark">*</text></text>
+            <view class="note-content">{{ lead.basicNotes || '未填写' }}</view>
+          </view>
+          <view v-if="lead.notes" class="line">
+            <text class="label">其他备注</text>
+            <view class="note-content">{{ lead.notes }}</view>
+          </view>
+        </view>
+      </template>
+
+      <view v-if="answers" id="business-questions" class="panel">
+        <view class="row">
+          <text class="heading">业务沟通</text>
+          <text v-if="session.canEditInternalLeads" class="small">选“是”后需填写备注</text>
+        </view>
+        <view v-for="item in businesses" :key="item.discussed" class="discussion" :class="{ 'read-only': !session.canEditInternalLeads }">
+          <view class="row">
+            <text class="label">{{ item.label }}是否沟通<text class="required-mark">*</text></text>
+            <radio-group
+              v-if="session.canEditInternalLeads"
+              class="row"
+              @change="chooseAnswer(item, $event.detail.value)"
+            >
+              <label class="choice">
+                <radio value="yes" :checked="answers[item.discussed] === true" :disabled="busy" color="#2563eb" />是
+              </label>
+              <label class="choice">
+                <radio value="no" :checked="answers[item.discussed] === false" :disabled="busy" color="#2563eb" />否
+              </label>
+            </radio-group>
+            <text v-else class="value" :class="{ muted: answers[item.discussed] == null }">
+              {{ answers[item.discussed] == null ? '未选择' : answers[item.discussed] ? '是' : '否' }}
+            </text>
+          </view>
+          <view v-if="answers[item.discussed] === true">
+            <view class="row">
+              <text class="label">{{ item.label }}沟通备注<text class="required-mark">*</text></text>
+              <text v-if="editing" class="small">{{ form[item.remark].length }}/500</text>
+            </view>
+            <textarea
+              v-if="editing"
+              class="notes"
+              v-model="form[item.remark]"
+              :disabled="busy"
+              maxlength="500"
+              :placeholder="'请填写' + item.label + '的沟通情况'"
+              :cursor-spacing="100"
+            />
+            <view v-else class="note-content">{{ lead[item.remark] || '未填写' }}</view>
+          </view>
         </view>
       </view>
-      <view class="footer">
-        <navigator class="secondary" :url="'/sub-pages/sales-section-sub/salesSection/followUp/index?customerId=' + id">
-          {{ session.isSalesAdmin ? '跟进历史' : '写跟进 / 历史' }}
-        </navigator>
-        <button class="primary" @tap="openInternal('order', { customerId: id })">
-          {{ Number(lead.contracted) ? '续签 / 增购' : '发起签约' }}
-        </button>
-      </view>
+
+      <template v-if="editing && session.canEditInternalLeads">
+        <view class="panel">
+          <view class="row">
+            <text class="heading">其他备注</text>
+            <text class="small">{{ form.notes.length }}/255</text>
+          </view>
+          <textarea
+            class="notes"
+            v-model="form.notes"
+            :disabled="busy"
+            maxlength="255"
+            placeholder="选填，可补充其他信息"
+            :cursor-spacing="100"
+          />
+        </view>
+        <view class="footer">
+          <button v-if="id" class="secondary" :disabled="busy" @tap="cancelEdit">取消</button>
+          <button class="primary" :loading="busy" :disabled="busy" @tap="save">
+            {{ id ? '保存修改' : '保存客资' }}
+          </button>
+        </view>
+      </template>
+      <template v-else-if="lead">
+        <view class="panel">
+          <view class="row section-head">
+            <text class="heading">跟进与提醒</text>
+            <view v-if="session.canEditInternalLeads" class="action" @tap="toggleReminder">
+              <view class="icon-svg icon bell-icon" />{{ reminding ? '收起' : lead.due ? '修改提醒' : '设置提醒' }}
+            </view>
+          </view>
+          <view class="detail-row">
+            <text class="label">最近跟进</text>
+            <text class="value" :class="{ muted: !lead.lastFollow }">{{ lead.lastFollow || '暂无跟进记录' }}</text>
+          </view>
+          <view v-if="lead.due && !reminding" class="row reminder-card">
+            <view class="grow">
+              <view class="due">{{ lead.due }}</view>
+              <view>{{ lead.description }}</view>
+            </view>
+            <text v-if="session.canEditInternalLeads" class="action" @tap="change('done', {})">完成</text>
+          </view>
+          <view v-if="reminding && session.canEditInternalLeads" class="reminder-card">
+            <view class="label">提醒时间<text class="required-mark">*</text></view>
+            <view class="row">
+              <picker class="grow" mode="date" :start="options.today" :value="day" @change="day = $event.detail.value">
+                <view class="picker-label">{{ day || '提醒日期' }}<view class="chevron down" /></view>
+              </picker>
+              <picker class="grow" mode="time" :value="time" @change="time = $event.detail.value">
+                <view class="picker-label">{{ time }}<view class="chevron down" /></view>
+              </picker>
+            </view>
+            <view class="label">待办事项<text class="required-mark">*</text></view>
+            <input class="reminder-input" v-model="description" maxlength="255" placeholder="填写待办事项" />
+            <view class="action" @tap="remind">保存提醒</view>
+          </view>
+          <view class="advice">
+            <view class="row" @tap="advice">
+              <view class="action"><view class="icon-svg icon icon-sparkles" />AI 综合建议</view>
+              <view class="action">{{ suggestion ? '重新分析' : '查看建议' }}<view class="chevron" /></view>
+            </view>
+            <view v-if="suggestion" class="suggestion">{{ suggestion }}</view>
+          </view>
+        </view>
+        <view class="footer" :class="{ 'sales-footer': session.canEditInternalLeads }">
+          <button v-if="session.canEditInternalLeads" class="secondary" :disabled="busy" @tap="edit()">修改客资</button>
+          <navigator
+            :class="!session.canEditInternalLeads ? 'primary' : 'secondary'"
+            :url="'/sub-pages/sales-section-sub/salesSection/followUp/index?customerId=' + id"
+          >
+            {{ !session.canEditInternalLeads ? '跟进历史' : '写跟进 / 历史' }}
+          </navigator>
+          <button v-if="session.canEditInternalLeads" class="primary" @tap="openInternal('order', { customerId: id })">
+            {{ Number(lead.contracted) ? '续签 / 增购' : '发起签约' }}
+          </button>
+        </view>
+      </template>
     </template>
   </view>
 </template>
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, nextTick, ref } from 'vue'
 import { onLoad, onShow } from '@dcloudio/uni-app'
 import { useSessionStore } from '../../stores/session.js'
-import { internalApi, feedback, openInternal } from '../../api/internal.js'
-import { intentLevels, leadForm, saveLead } from './leadForm.js'
+import { internalApi, feedback, openInternal, callLead } from '../../api/internal.js'
+import { businesses, directions, intentLevels, leadForm, saveLead } from './leadForm.js'
 
 const session = useSessionStore()
 const id = ref('')
@@ -220,6 +324,7 @@ const editing = ref(false)
 const error = ref('')
 const busy = ref(false)
 const form = ref(leadForm())
+const answers = computed(() => editing.value && session.canEditInternalLeads ? form.value : lead.value)
 const reminding = ref(false)
 const day = ref('')
 const time = ref('10:00')
@@ -231,6 +336,10 @@ const initial = computed(() => Array.from(lead.value?.name || '客')[0].toUpperC
 const salesIndex = computed(() => Math.max(0, options.value.sales.findIndex((s) => s.id == lead.value.salesId)))
 const sourceIndex = computed(() => options.value?.sources.findIndex((s) => s.id == form.value.channelId))
 const source = computed(() => options.value?.sources[sourceIndex.value]?.name)
+const region = computed(() => {
+  const data = editing.value ? form.value : lead.value
+  return [data?.province, data?.city, data?.district].filter(Boolean)
+})
 
 let version = 0
 let forOrder = false
@@ -241,11 +350,12 @@ onLoad((p) => {
   id.value = p.id || ''
   forOrder = !!p.forOrder
   initialAction = p.action
-  editing.value = !id.value
-  if (!id.value) uni.setNavigationBarTitle({ title: '新增客资' })
+  editing.value = !id.value && session.canEditInternalLeads
+  if (editing.value) uni.setNavigationBarTitle({ title: '新增客资' })
 })
 onShow(refresh)
 async function refresh() {
+  if (!id.value && !session.canEditInternalLeads) return
   error.value = ''
   const v = ++version
   try {
@@ -254,8 +364,9 @@ async function refresh() {
     if (v !== version) return
     if (id.value && !row) throw new Error('客资不存在或已转交')
     options.value = data
-    lead.value = row
+    lead.value = row ? { ...row, ...leadForm(row) } : null
     suggestion.value = ''
+    if (row && initialAction === 'edit') edit()
     if (row && initialAction === 'remind') toggleReminder()
     if (row && initialAction === 'advice') advice()
     initialAction = ''
@@ -270,38 +381,35 @@ function changeIntent(event) {
   const intent = intents.value[event.detail.value]
   if (intent && intent !== lead.value.intent) change('state', { intent })
 }
-function configureChannels() {
-  if (busy.value || !session.canManageChannels) return
-  uni.navigateTo({
-    url: '/sub-pages/internal/settings?pick=1',
-    events: {
-      channelSelected(id) {
-        form.value.channelId = id
-      },
-    },
-  })
+function setRegion([province = '', city = '', district = '']) {
+  Object.assign(form.value, { province, city, district })
 }
-function edit() {
+function edit(focusBusiness = false) {
+  if (!session.canEditInternalLeads || busy.value || !lead.value) return
   form.value = leadForm(lead.value)
   originalIntent = form.value.intent
   editing.value = true
   uni.setNavigationBarTitle({ title: '编辑客资' })
+  nextTick(() => {
+    const target = focusBusiness ? { selector: '#business-questions' } : { scrollTop: 0 }
+    uni.pageScrollTo({ ...target, duration: 0 })
+  })
+}
+function chooseAnswer(item, answer) {
+  if (busy.value || !session.canEditInternalLeads || !['yes', 'no'].includes(answer)) return
+  if (!editing.value) edit(true)
+  form.value[item.discussed] = answer === 'yes'
 }
 function cancelEdit() {
   editing.value = false
   uni.setNavigationBarTitle({ title: '客资详情' })
 }
-function call() {
-  uni.makePhoneCall({ phoneNumber: lead.value.tel })
-}
 async function save() {
+  if (busy.value || !session.canEditInternalLeads) return
   const f = form.value
-  if (!options.value.sources.length) {
-    return feedback(session.canManageChannels ? '请先新增渠道' : '请联系管理员添加渠道')
-  }
+  if (!options.value.sources.length) return feedback('请联系管理员添加渠道')
   if (!f.name.trim() || !f.centerName.trim() || !source.value) return feedback('请填写姓名、来源和月子中心')
   if (f.tel && !/^1[3-9]\d{9}$/.test(f.tel)) return feedback('请填写正确手机号')
-  if (busy.value) return
   busy.value = true
   try {
     const { customerId, intentError } = await saveLead(internalApi, {
@@ -340,7 +448,7 @@ async function save() {
   }
 }
 async function change(action, data) {
-  if (busy.value) return
+  if (busy.value || !session.canEditInternalLeads) return
   busy.value = true
   try {
     await internalApi('leads/' + id.value + '/' + action, data, 'POST')
@@ -367,6 +475,7 @@ async function assign(e) {
   if (result.confirm) change('state', { salesId: person.id })
 }
 function toggleReminder() {
+  if (!session.canEditInternalLeads) return
   reminding.value = !reminding.value
   if (!reminding.value) return
   const { due, description: note } = lead.value

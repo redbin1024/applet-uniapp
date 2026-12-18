@@ -1,6 +1,7 @@
 <template>
   <view class="min-h-screen bg-gradient-wrapper">
-    <view v-if="error" class="empty" @tap="init">{{ error }} · 点击重试</view>
+    <view v-if="session.isInternalAdmin && !id" class="empty">管理员仅可查看订单</view>
+    <view v-else-if="error" class="empty" @tap="init">{{ error }} · 点击重试</view>
     <template v-else-if="options">
       <template v-if="!lead">
         <view class="form-card">
@@ -54,7 +55,7 @@
             <view class="form_label">联系方式</view>
             <text>{{ lead.tel }}</text>
           </view>
-          <view v-if="!id || Number(order?.canEdit)" class="form_group">
+          <view v-if="!id || session.isInternalAdmin || Number(order?.canEdit)" class="form_group">
             <text v-if="!id" class="link" @tap="reset">重新选择客资 ›</text>
             <text v-else class="link" @tap="openInternal('lead', { id: order.customerId })">查看客资 ›</text>
           </view>
@@ -172,7 +173,7 @@
               <view class="form_label">取消原因</view>
               <view class="form_input">{{ order.reason }}</view>
             </view>
-            <view v-if="Number(order?.canEdit)" class="form_group wrap">
+            <view v-if="!session.isInternalAdmin && Number(order?.canEdit)" class="form_group wrap">
               <text class="btn" @tap="openInternal('order', { customerId: order.customerId })">再次购买</text>
               <text v-if="!Number(order.canceled)" class="chip" @tap="choose(order)">编辑</text>
               <text v-if="!Number(order.canceled)" class="chip danger" @tap="cancel">取消订单</text>
@@ -195,6 +196,9 @@
 import { computed, ref } from 'vue'
 import { onLoad, onShow } from '@dcloudio/uni-app'
 import { internalApi, feedback, money, openInternal } from '../../api/internal.js'
+import { useSessionStore } from '../../stores/session.js'
+
+const session = useSessionStore()
 const id = ref(''),
   lead = ref(null),
   options = ref(null),
@@ -223,6 +227,7 @@ onShow(() => {
   if (!editing.value) init()
 })
 async function init() {
+  if (session.isInternalAdmin && !id.value) return
   error.value = ''
   try {
     options.value = await internalApi('options')
@@ -257,6 +262,7 @@ async function search(n) {
   }
 }
 function choose(row) {
+  if (session.isInternalAdmin) return
   lead.value = row
   editing.value = true
   form.value = {
@@ -276,7 +282,7 @@ function reset() {
   search(1)
 }
 async function save() {
-  if (busy.value) return
+  if (session.isInternalAdmin || busy.value) return
   const f = form.value
   if (!seller.value || !f.product.trim()) return feedback('请填写产品和签约销售')
   if (!/^\d{1,12}(\.\d{1,2})?$/.test(f.amount) || Number(f.amount) <= 0)
@@ -293,7 +299,7 @@ async function save() {
   }
 }
 async function cancel() {
-  if (busy.value) return
+  if (session.isInternalAdmin || busy.value) return
   const { confirm, content } = await uni.showModal({
     title: '确认取消此单？',
     editable: true,

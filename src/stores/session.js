@@ -99,13 +99,22 @@ export const useSessionStore = defineStore('session', {
     isRoomSystem: state => [true, 'true'].includes(state.profile.isRoomSystem),
     isLoggedIn: state => Boolean(state.token),
     isBusinessRole() {
-      return businessRoles.has(this.role)
+      return businessRoles.has(this.role) || this.isInternalAdmin
     },
     isSalesAdmin() {
       return ['ADMIN', 'APP_SUPER_ADMIN', 'BOSS'].includes(this.role)
     },
-    canManageChannels() {
+    isInternalAdmin() {
       return this.internal && (this.isSalesAdmin || ['SUPERADMIN', 'superadmin'].includes(this.role))
+    },
+    canManageChannels() {
+      return this.isInternalAdmin
+    },
+    canEditInternalLeads() {
+      return this.internal && ['SALES', 'SALES_MANAGER'].includes(this.role)
+    },
+    canViewTrajectory() {
+      return this.isInternalAdmin || (this.internal && this.role === 'SALES_MANAGER')
     },
     canUseFollowUpAi() {
       return Boolean(this.token) && aiFollowUpRoles.has(this.role)

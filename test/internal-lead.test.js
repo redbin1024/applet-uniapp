@@ -1,9 +1,93 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { intentLevels, leadForm, saveLead } from '../src/sub-pages/internal/leadForm.js'
+import { directions, intentLevels, leadForm, saveLead } from '../src/sub-pages/internal/leadForm.js'
+import { getSessionStore } from '../src/stores/session.js'
 
 const customerId = '1999999999999999999'
-const profile = { name: '张女士', tel: '', centerName: '测试中心', channelId: '12', notes: '' }
+const profile = {
+  name: '张女士', tel: '', centerName: '测试中心', channelId: '12', notes: '',
+  province: '', city: '', district: '', directions: ['系统', '直播'], basicNotes: '门店即将开业',
+  trafficDiscussed: false, trafficRemark: '',
+  systemDiscussed: true, systemRemark: '需要演示',
+  fullPlanDiscussed: false, fullPlanRemark: '',
+}
+
+test('销售和销售主管能修改自营客资，管理员仅能查看', () => {
+  const session = getSessionStore()
+  for (const roleCode of ['SALES', 'SALES_MANAGER', 'ADMIN', 'BOSS', 'APP_SUPER_ADMIN', 'SUPERADMIN', 'superadmin', '']) {
+    session.setProfile({ roleCode, businessType: 'INTERNAL_SALES' })
+    assert.equal(session.canEditInternalLeads, ['SALES', 'SALES_MANAGER'].includes(roleCode), roleCode)
+    session.setProfile({ roleCode, businessType: 'CENTER' })
+    assert.equal(session.canEditInternalLeads, false)
+  }
+})
+
+test('修改时三项业务分别选是才要求对应备注，改为否时提交会清空对应备注', async () => {
+  for (const key of ['traffic', 'system', 'fullPlan']) {
+    const discussed = key + 'Discussed'
+    const remark = key + 'Remark'
+    const form = leadForm({ ...profile, systemDiscussed: false, [discussed]: true, [remark]: '原沟通内容' })
+    const payloads = []
+    const api = async (...args) => payloads.push(args)
+    const submit = () => saveLead(api, { id: customerId, form, options: { intentLevels } })
+    form[remark] = ' '
+    await assert.rejects(submit(), /沟通备注/)
+    form[remark] = ' 新沟通内容 '
+    await submit()
+    form[discussed] = false
+    await submit()
+    assert.equal(payloads.length, 2)
+    assert.equal(payloads[0][0], 'leads/' + customerId)
+    assert.equal(payloads[0][1][remark], '新沟通内容')
+    assert.equal(payloads[1][1][discussed], false)
+    assert.equal(payloads[1][1][remark], '')
+  }
+})
+
+test('录入和旧客资不预选沟通状态，编辑回显数值、布尔值、方向与省市区', () => {
+  assert.deepEqual(directions, ['系统', '流量', '直播', '全案'])
+  for (const row of [undefined, { notes: '原备注' }]) {
+    const form = leadForm(row)
+    assert.deepEqual(form.directions, [])
+    assert.equal(form.basicNotes, '')
+    assert.equal(form.trafficDiscussed, null)
+    assert.equal(form.systemDiscussed, null)
+    assert.equal(form.fullPlanDiscussed, null)
+    assert.equal(form.notes, row?.notes || '')
+  }
+  const region = { province: '湖南省', city: '长沙市', district: '岳麓区' }
+  const form = leadForm({ ...profile, ...region, trafficDiscussed: 0, systemDiscussed: 1, fullPlanRemark: '过期内容' })
+  assert.deepEqual(form, { ...profile, ...region, intent: '' })
+  assert.notEqual(form.directions, profile.directions)
+})
+
+test('客户方向与基本情况必填，三种业务均需明确选择，选是后不能缺少对应沟通备注', async () => {
+  const api = () => assert.fail('校验失败不能提交客资')
+  const submit = (patch) => saveLead(api, { form: { ...profile, ...patch }, options: { intentLevels } })
+  await assert.rejects(submit({ directions: [] }), /客户方向/)
+  await assert.rejects(submit({ directions: ['无效'] }), /客户方向/)
+  await assert.rejects(submit({ directions: ['系统', '系统'] }), /客户方向/)
+  await assert.rejects(submit({ basicNotes: '  \n' }), /基本情况备注/)
+  await assert.rejects(submit({ basicNotes: '字'.repeat(1001) }), /1000/)
+  for (const [field, name] of [['traffic', '流量'], ['system', '系统'], ['fullPlan', '全案']]) {
+    const discussed = field + 'Discussed'
+    const remark = field + 'Remark'
+    const missing = new RegExp(name + '业务是否沟通')
+    for (const answer of [null, undefined, '', 'false']) {
+      await assert.rejects(submit({ [discussed]: answer }), missing)
+    }
+    await assert.rejects(submit({ [discussed]: true, [remark]: '  ' }), new RegExp(name + '业务沟通备注'))
+    await assert.rejects(submit({ [discussed]: true, [remark]: '字'.repeat(501) }), /500/)
+  }
+})
+
+test('三项都选否且未选省市区可以保存，改选否不会带入旧备注', async () => {
+  const form = { ...profile, systemDiscussed: false, trafficRemark: '流量', fullPlanRemark: '全案' }
+  let saved
+  await saveLead(async (_, data) => { saved = data }, { form, options: {} })
+  assert.deepEqual(saved, { ...profile, systemDiscussed: false, systemRemark: '' })
+  assert.equal(form.systemRemark, '需要演示')
+})
 
 test('录入与编辑使用相同的三档意向，并保留历史客资的空意向', () => {
   assert.deepEqual(intentLevels, ['高意向', '中意向', '低意向'])
