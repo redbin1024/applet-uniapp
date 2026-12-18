@@ -7,8 +7,7 @@ import { useNursingDashboard } from '../../composables/useNursingDashboard.js'
 import { useShare } from '../../composables/useShare.js'
 import { useTask } from '../../composables/useTask.js'
 import { useSessionStore } from '../../stores/session.js'
-import { expireSession, LOGIN_PATH, readToken } from '../../stores/session-storage.js'
-import AiAssistant from '../../ui/AiAssistant.vue'
+import { expireSession, LOGIN_PATH } from '../../stores/session-storage.js'
 import CustomMenu from '../../ui/CustomMenu.vue'
 import TenantMenu from '../../ui/TenantMenu.vue'
 
@@ -16,8 +15,8 @@ const session = useSessionStore()
 const { statusBarHeight } = useNavigationMetrics()
 const { customers: nurseList, stats: nurseStats, keyword, search, refresh } = useNursingDashboard()
 const selectedCustomer = ref(null)
-const aiAssistantEnabled = false
 const profileError = ref(false)
+const loadingProfile = ref(false)
 const ready = computed(() => !!session.token && !!session.profile.businessType)
 const pageTitle = computed(() => {
   if (session.role === 'NURSE') return '护理中心'
@@ -29,6 +28,7 @@ useShare(session, () => pageTitle.value)
 let birthdayTemplateToken = ''
 onShow(initHome)
 async function initHome() {
+  if (loadingProfile.value) return
   session.restore()
   if (!session.token) {
     expireSession()
@@ -36,8 +36,19 @@ async function initHome() {
   }
   if (!session.profile.businessType) {
     profileError.value = false
-    try { await session.refreshEmployee() } catch { profileError.value = true }
-    if (!session.profile.businessType) { profileError.value = true; return }
+    loadingProfile.value = true
+    try {
+      await session.refreshEmployee()
+    } catch {
+      profileError.value = Boolean(session.token)
+      return
+    } finally {
+      loadingProfile.value = false
+    }
+    if (!ready.value) {
+      profileError.value = Boolean(session.token)
+      return
+    }
   }
   if (session.internal) {
     uni.hideShareMenu?.({ menus: ['shareAppMessage', 'shareTimeline'] })
@@ -80,9 +91,17 @@ const { run: onQuitTap } = useTask(async () => {
 </script>
 
 <template>
-  <view v-if="profileError && !ready" class="page-container">
-    <button @tap="initHome">员工资料加载失败，点击重试</button>
-    <button @tap="onQuitTap">退出登录</button>
+  <view v-if="!ready" class="page-container home-startup">
+    <template v-if="!session.token">
+      <text>正在前往登录页…</text>
+      <button class="startup-action" @tap="initHome">前往登录</button>
+    </template>
+    <template v-else-if="profileError">
+      <text>员工资料加载失败</text>
+      <button class="startup-action" @tap="initHome">重新加载</button>
+      <button @tap="onQuitTap">退出登录</button>
+    </template>
+    <text v-else>正在加载员工资料…</text>
   </view>
   <view v-if="ready" class="fresh-root">
   <view class="header" :style="{ paddingTop: (statusBarHeight + 40) + 'px' }">
@@ -256,7 +275,6 @@ const { run: onQuitTap } = useTask(async () => {
 
   </view>
   </view>
-  <AiAssistant v-if="ready && aiAssistantEnabled" />
 </template>
 
 <style lang="scss" src="./index.scss"></style>

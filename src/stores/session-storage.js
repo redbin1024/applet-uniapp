@@ -49,7 +49,9 @@ export function writeToken(token) {
  * @returns {Record<string, any>} 员工资料字典
  */
 export function readProfile() {
-  return Object.fromEntries(profileKeys.map(key => [key, getStorageItem(key, '')]))
+  const profile = {}
+  for (const key of profileKeys) profile[key] = getStorageItem(key, '')
+  return profile
 }
 
 /**
@@ -126,7 +128,8 @@ export function expireSession() {
   clearSession()
   sessionResetHandler?.()
   if (typeof getCurrentPages !== 'function' || typeof uni === 'undefined') return
-  const current = getCurrentPages().at(-1)?.route
+  const pages = getCurrentPages()
+  const current = pages[pages.length - 1]?.route
   if (navigatingToLogin || '/' + current === LOGIN_PATH) return
   navigatingToLogin = true
   uni.reLaunch({

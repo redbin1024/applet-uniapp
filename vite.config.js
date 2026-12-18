@@ -17,6 +17,8 @@ function isNativeWxComponent(tag) {
 }
 
 export default defineConfig({
+  // 微信开发者工具关闭了二次转译，上传前先转换可选链和空值合并语法。
+  build: { target: 'es2019' },
   plugins: [
     (uniPlugin.default ?? uniPlugin)({
       vueOptions: {

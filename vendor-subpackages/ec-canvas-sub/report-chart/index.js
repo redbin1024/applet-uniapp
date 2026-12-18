@@ -21,7 +21,7 @@ Component({
         canvas.setChart(chart);
         this.chart = chart;
         chart.on('click', ({ data }) => {
-          if (data?.scope) this.triggerEvent('drill', data.scope);
+          if (data && data.scope) this.triggerEvent('drill', data.scope);
         });
         if (this.data.option) chart.setOption(this.data.option);
         return chart;

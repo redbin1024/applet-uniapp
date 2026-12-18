@@ -193,7 +193,8 @@ export const useSessionStore = defineStore('session', {
     /** 旧版本会话在显示首页前补全业务类型。 */
     async refreshEmployee() {
       const token = this.token
-      const employee = await getEmployee(token)
+      // 当前会话走统一的 401 处理，只有登录验证新凭证时才显式传 token。
+      const employee = await getEmployee()
       if (token && this.token === token) this.setProfile(employee)
     },
     /**

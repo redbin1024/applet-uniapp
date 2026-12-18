@@ -99,3 +99,54 @@ test('销售管理员和销售角色均可分析跟进历史，管理员身份�
   }
   expireSession()
 })
+
+test('首页补全旧员工资料遇到 401 时，兼容没有 Array.at 的环境并跳转登录页', async t => {
+  const session = getSessionStore()
+  const previousUni = globalThis.uni
+  const previousPages = globalThis.getCurrentPages
+  t.after(() => {
+    if (previousUni === undefined) delete globalThis.uni
+    else globalThis.uni = previousUni
+    if (previousPages === undefined) delete globalThis.getCurrentPages
+    else globalThis.getCurrentPages = previousPages
+    session.logout()
+  })
+  const routes = []
+  globalThis.getCurrentPages = () => Object.assign([{ route: 'pages/freshIndex/index' }], { at: undefined })
+  globalThis.uni = {
+    request(options) {
+      assert.equal(options.header.Authorization, 'Bearer expired')
+      options.success({ statusCode: 200, data: { code: 401 } })
+    },
+    reLaunch(options) {
+      routes.push(options.url)
+      options.complete()
+    },
+  }
+  session.setToken('expired')
+  session.setProfile({ roleCode: 'SALES' })
+  await assert.rejects(session.refreshEmployee(), { kind: 'unauthorized', sessionExpired: true })
+  assert.equal(readToken(), '')
+  assert.deepEqual(routes, ['/pages/newLogin/login/login'])
+})
+
+test('首页补全员工资料遇到网络错误保留会话，重试成功后可恢复业务类型', async t => {
+  const session = getSessionStore()
+  const previousUni = globalThis.uni
+  t.after(() => {
+    if (previousUni === undefined) delete globalThis.uni
+    else globalThis.uni = previousUni
+    session.logout()
+  })
+  session.setToken('valid')
+  session.setProfile({ roleCode: 'SALES' })
+  globalThis.uni = { request: options => options.fail({ errMsg: 'network error' }) }
+  await assert.rejects(session.refreshEmployee(), { kind: 'network' })
+  assert.equal(readToken(), 'valid')
+  globalThis.uni.request = options => options.success({
+    statusCode: 200, data: { code: 200, data: { businessType: 'INTERNAL_SALES', roleCode: 'SALES' } },
+  })
+  await session.refreshEmployee()
+  session.restore()
+  assert.equal(session.internal, true)
+})

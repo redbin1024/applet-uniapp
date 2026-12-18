@@ -11,6 +11,24 @@
   box-sizing: border-box;
 }
 
+.home-startup {
+  justify-content: center;
+  align-items: center;
+  gap: 28rpx;
+  padding: 48rpx;
+  color: #475569;
+  font-size: 28rpx;
+}
+
+.home-startup .startup-action {
+  padding: 0 48rpx;
+  border-radius: 20rpx;
+  background: #2563eb;
+  color: #fff;
+  font-size: 30rpx;
+  line-height: 88rpx;
+}
+
 /* Header Styles */
 .header {
   display: flex;
