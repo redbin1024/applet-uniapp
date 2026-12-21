@@ -1,5 +1,6 @@
 export const intentLevels = ['高意向', '中意向', '低意向']
 export const defaultIntent = '低意向'
+export const internalSources = ['魏宁', '小马哥']
 export const directions = ['系统', '流量', '直播', '全案']
 export const businesses = [
   { label: '流量业务', discussed: 'trafficDiscussed', remark: 'trafficRemark' },
@@ -37,11 +38,11 @@ export function leadForm(row) {
 
 export async function saveLead(api, { id, form, originalIntent, originalSourcePerson = '', options }) {
   const { intent, sourcePerson, ...profile } = form
-  // 未修改时省略，避免编辑其他资料时覆盖来源人。主动清空时传空串。
+  // 未修改时省略，保留历史客资中不在下拉选项里的内部来源。主动清空时传空串。
   const person = sourcePerson?.trim()
-  if (person != null && person !== originalSourcePerson) {
-    if (!options.supportsSourcePerson) throw new Error('当前服务暂不支持保存来源人，请刷新后重试')
-    if (person.length > 100) throw new Error('来源人最多 100 个字')
+  if (person != null && person !== originalSourcePerson.trim()) {
+    if (!options.supportsSourcePerson) throw new Error('当前服务暂不支持保存内部来源，请刷新后重试')
+    if (person && !internalSources.includes(person)) throw new Error('请选择有效的内部来源')
     profile.sourcePerson = person
   }
   if (!Array.isArray(profile.directions) || !profile.directions.length) throw new Error('请至少选择一个客户方向')

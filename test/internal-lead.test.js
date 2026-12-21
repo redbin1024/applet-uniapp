@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { directions, intentLevels, leadForm, saveLead } from '../src/sub-pages/internal/leadForm.js'
+import { directions, intentLevels, internalSources, leadForm, saveLead } from '../src/sub-pages/internal/leadForm.js'
 import { getSessionStore } from '../src/stores/session.js'
 
 const customerId = '1999999999999999999'
@@ -98,7 +98,7 @@ test('录入与编辑使用相同的三档意向，并保留历史客资的空�
   }
 })
 
-test('来源人与渠道、负责人独立，支持回显、修改、清空，编辑其他字段不覆盖来源人', async () => {
+test('内部来源与渠道、负责人独立，回显并保留历史姓名，支持改选和清空', async () => {
   const options = { intentLevels, supportsSourcePerson: true }
   const calls = []
   const api = async (...args) => { calls.push(args); return customerId }
@@ -107,15 +107,15 @@ test('来源人与渠道、负责人独立，支持回显、修改、清空，�
   const edit = () => saveLead(api, { id: customerId, form, options, originalSourcePerson: '介绍人乙' })
   await edit()
   assert.deepEqual(calls.pop(), ['leads/' + customerId, profile, 'POST'])
-  form.sourcePerson = ' 介绍人丙 '
+  form.sourcePerson = ' 小马哥 '
   await edit()
-  assert.deepEqual(calls.pop(), ['leads/' + customerId, { ...profile, sourcePerson: '介绍人丙' }, 'POST'])
+  assert.deepEqual(calls.pop(), ['leads/' + customerId, { ...profile, sourcePerson: '小马哥' }, 'POST'])
   form.sourcePerson = '  '
   await edit()
   assert.deepEqual(calls.pop(), ['leads/' + customerId, { ...profile, sourcePerson: '' }, 'POST'])
 })
 
-test('录入来源人可留空，限制 100 字，旧服务不误报保存成功', async () => {
+test('新增内部来源按导入模板选填，只接收魏宁或小马哥，旧服务不误报保存成功', async () => {
   const form = leadForm(profile)
   const calls = []
   const api = async (...args) => { calls.push(args); return customerId }
@@ -123,12 +123,15 @@ test('录入来源人可留空，限制 100 字，旧服务不误报保存成功
   assert.equal(leadForm().sourcePerson, '')
   await add({})
   assert.deepEqual(calls.pop(), ['leads', profile, 'POST'])
-  form.sourcePerson = '字'.repeat(100)
-  await add({ supportsSourcePerson: true })
-  assert.deepEqual(calls.pop(), ['leads', { ...profile, sourcePerson: form.sourcePerson }, 'POST'])
-  await assert.rejects(add({}), /暂不支持保存来源人/)
-  form.sourcePerson += '字'
-  await assert.rejects(add({ supportsSourcePerson: true }), /来源人最多 100/)
+  assert.deepEqual(internalSources, ['魏宁', '小马哥'])
+  for (const sourcePerson of internalSources) {
+    form.sourcePerson = sourcePerson
+    await add({ supportsSourcePerson: true })
+    assert.deepEqual(calls.pop(), ['leads', { ...profile, sourcePerson }, 'POST'])
+    await assert.rejects(add({}), /暂不支持保存内部来源/)
+  }
+  form.sourcePerson = '展会'
+  await assert.rejects(add({ supportsSourcePerson: true }), /请选择有效的内部来源/)
   assert.equal(calls.length, 0)
 })
 

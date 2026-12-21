@@ -273,7 +273,7 @@
                     {{ item.source }}
                   </view>
                   <view v-if="item.sourcePerson" class="meta-tag">
-                    <text class="meta-label">来源人：</text>
+                    <text class="meta-label">内部来源：</text>
                     <text class="source-person">{{ item.sourcePerson }}</text>
                   </view>
                   <view class="meta-tag">

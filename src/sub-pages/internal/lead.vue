@@ -53,9 +53,23 @@
             </picker>
             <text v-else class="value small">暂无渠道，请联系管理员添加</text>
           </view>
-          <view v-if="options.supportsSourcePerson" class="field-row">
-            <text class="label">来源人</text>
-            <input v-model="form.sourcePerson" :disabled="busy" class="value" maxlength="100" placeholder="选填，提供线索的人" />
+          <view class="field-row">
+            <text class="label">内部来源</text>
+            <picker
+              class="value"
+              :disabled="busy"
+              :range="internalSources"
+              :value="Math.max(0, internalSources.indexOf(form.sourcePerson))"
+              @change="form.sourcePerson = internalSources[$event.detail.value]"
+            >
+              <view class="picker-label" :class="{ muted: !form.sourcePerson }">
+                {{ form.sourcePerson || '选填，请选择' }}<view class="chevron" />
+              </view>
+            </picker>
+            <text v-if="form.sourcePerson && !busy" class="action" @tap="form.sourcePerson = ''">清空</text>
+          </view>
+          <view v-if="!options.supportsSourcePerson && form.sourcePerson && !originalSourcePerson" class="small">
+            当前服务暂不支持保存内部来源，清空后可保存其他信息。
           </view>
           <view class="label intent-label">意向等级</view>
           <view class="intent-options">
@@ -143,8 +157,8 @@
             <text class="label">线索来源<text class="required-mark">*</text></text>
             <text class="value">{{ lead.source }}</text>
           </view>
-          <view v-if="options.supportsSourcePerson || lead.sourcePerson" class="detail-row">
-            <text class="label">来源人</text>
+          <view class="detail-row">
+            <text class="label">内部来源</text>
             <text class="value">{{ lead.sourcePerson || '未填写' }}</text>
           </view>
           <view class="detail-row">
@@ -380,7 +394,7 @@ import { usePagination } from '../../composables/usePagination.js'
 import { useFollowUpAiAdvice } from '../../composables/useFollowUpAiAdvice.js'
 import AiAdvicePanel from '../../ui/AiAdvicePanel.vue'
 import { internalApi, feedback, openInternal, callLead, fetchInternalFollowUps } from '../../api/internal.js'
-import { businesses, directions, intentLevels, leadForm, saveLead } from './leadForm.js'
+import { businesses, directions, intentLevels, internalSources, leadForm, saveLead } from './leadForm.js'
 
 const session = useSessionStore()
 const id = ref('')
