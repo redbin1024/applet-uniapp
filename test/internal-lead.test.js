@@ -57,7 +57,7 @@ test('录入和旧客资不预选沟通状态，编辑回显数值、布尔值�
   }
   const region = { province: '湖南省', city: '长沙市', district: '岳麓区' }
   const form = leadForm({ ...profile, ...region, trafficDiscussed: 0, systemDiscussed: 1, fullPlanRemark: '过期内容' })
-  assert.deepEqual(form, { ...profile, ...region, intent: '' })
+  assert.deepEqual(form, { ...profile, ...region, sourcePerson: '', intent: '' })
   assert.notEqual(form.directions, profile.directions)
 })
 
@@ -94,8 +94,42 @@ test('录入与编辑使用相同的三档意向，并保留历史客资的空�
   assert.equal(leadForm().intent, '低意向')
   assert.equal(leadForm({ ...profile, intent: null }).intent, '')
   for (const intent of intentLevels) {
-    assert.deepEqual(leadForm({ ...profile, intent, salesId: 1, customerId }), { ...profile, intent })
+    assert.deepEqual(leadForm({ ...profile, intent, salesId: 1, customerId }), { ...profile, sourcePerson: '', intent })
   }
+})
+
+test('来源人与渠道、负责人独立，支持回显、修改、清空，编辑其他字段不覆盖来源人', async () => {
+  const options = { intentLevels, supportsSourcePerson: true }
+  const calls = []
+  const api = async (...args) => { calls.push(args); return customerId }
+  const form = leadForm({ ...profile, source: '展会', salesName: '销售甲', sourcePerson: '介绍人乙' })
+  assert.equal(form.sourcePerson, '介绍人乙')
+  const edit = () => saveLead(api, { id: customerId, form, options, originalSourcePerson: '介绍人乙' })
+  await edit()
+  assert.deepEqual(calls.pop(), ['leads/' + customerId, profile, 'POST'])
+  form.sourcePerson = ' 介绍人丙 '
+  await edit()
+  assert.deepEqual(calls.pop(), ['leads/' + customerId, { ...profile, sourcePerson: '介绍人丙' }, 'POST'])
+  form.sourcePerson = '  '
+  await edit()
+  assert.deepEqual(calls.pop(), ['leads/' + customerId, { ...profile, sourcePerson: '' }, 'POST'])
+})
+
+test('录入来源人可留空，限制 100 字，旧服务不误报保存成功', async () => {
+  const form = leadForm(profile)
+  const calls = []
+  const api = async (...args) => { calls.push(args); return customerId }
+  const add = (options) => saveLead(api, { form, options })
+  assert.equal(leadForm().sourcePerson, '')
+  await add({})
+  assert.deepEqual(calls.pop(), ['leads', profile, 'POST'])
+  form.sourcePerson = '字'.repeat(100)
+  await add({ supportsSourcePerson: true })
+  assert.deepEqual(calls.pop(), ['leads', { ...profile, sourcePerson: form.sourcePerson }, 'POST'])
+  await assert.rejects(add({}), /暂不支持保存来源人/)
+  form.sourcePerson += '字'
+  await assert.rejects(add({ supportsSourcePerson: true }), /来源人最多 100/)
+  assert.equal(calls.length, 0)
 })
 
 test('支持意向的接口一次提交完整客资，未改变意向的编辑不覆盖后台新值', async () => {

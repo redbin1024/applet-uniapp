@@ -1,4 +1,5 @@
 <template>
+  <page-meta :page-style="followUpPanelVisible ? 'overflow: hidden;' : 'overflow: auto;'" />
   <view class="lead-page">
     <view v-if="!id && !session.canEditInternalLeads" class="empty">管理员仅可查看客资</view>
     <view v-else-if="error" class="empty" @tap="refresh">{{ error }} · 点击重试</view>
@@ -51,6 +52,10 @@
               </view>
             </picker>
             <text v-else class="value small">暂无渠道，请联系管理员添加</text>
+          </view>
+          <view v-if="options.supportsSourcePerson" class="field-row">
+            <text class="label">来源人</text>
+            <input v-model="form.sourcePerson" :disabled="busy" class="value" maxlength="100" placeholder="选填，提供线索的人" />
           </view>
           <view class="label intent-label">意向等级</view>
           <view class="intent-options">
@@ -137,6 +142,10 @@
           <view class="detail-row">
             <text class="label">线索来源<text class="required-mark">*</text></text>
             <text class="value">{{ lead.source }}</text>
+          </view>
+          <view v-if="options.supportsSourcePerson || lead.sourcePerson" class="detail-row">
+            <text class="label">来源人</text>
+            <text class="value">{{ lead.sourcePerson || '未填写' }}</text>
           </view>
           <view class="detail-row">
             <text class="label">业务负责人</text>
@@ -260,10 +269,6 @@
               <view class="icon-svg icon bell-icon" />{{ reminding ? '收起' : lead.due ? '修改提醒' : '设置提醒' }}
             </view>
           </view>
-          <view class="detail-row">
-            <text class="label">最近跟进</text>
-            <text class="value" :class="{ muted: !lead.lastFollow }">{{ lead.lastFollow || '暂无跟进记录' }}</text>
-          </view>
           <view v-if="lead.due && !reminding" class="row reminder-card">
             <view class="grow">
               <view class="due">{{ lead.due }}</view>
@@ -285,6 +290,42 @@
             <input class="reminder-input" v-model="description" maxlength="255" placeholder="填写待办事项" />
             <view class="action" @tap="remind">保存提醒</view>
           </view>
+          <view v-if="historyRows.length" class="row history-toggle" role="button" @tap="expanded = !expanded">
+            <text>跟进详情（{{ historyCount }} 条）</text>
+            <view class="action">
+              {{ expanded ? '收起' : '展开' }}<view class="chevron" :class="expanded ? 'up' : 'down'" />
+            </view>
+          </view>
+          <view v-if="!expanded && historyRows.length" class="row detail-row" @tap="expanded = true">
+            <text class="label">最近跟进</text>
+            <text>{{ historyTime(historyRows[0].displayDate) }}</text>
+          </view>
+          <template v-else>
+            <view class="history-list" v-if="historyRows.length">
+              <view v-for="(item, index) in historyRows" :key="index" class="history-entry">
+                <view class="row history-meta">
+                  <text>{{ historyTime(item.displayDate) }}</text>
+                  <text>{{ item.author }}</text>
+                </view>
+                <view class="note-content">{{ item.displayNotes || item.issueSummary || '未填写跟进内容' }}</view>
+                <button
+                  v-if="session.canUseFollowUpAi && item.displayNotes"
+                  class="analyze-follow"
+                  @tap.stop="analyzeRecord(item, index)"
+                >
+                  <view class="icon-svg icon icon-sparkles" />分析跟进
+                </button>
+              </view>
+            </view>
+            <view v-if="historyError" class="history-status" @tap="loadHistory">
+              {{ historyError.message || '跟进记录加载失败' }} · 点击重试
+            </view>
+            <view v-else-if="historyLoading" class="history-status">正在读取跟进记录…</view>
+            <view v-else-if="!historyRows.length" class="history-status">暂无跟进记录</view>
+            <view v-else-if="moreHistory" class="action" @tap="loadHistory">
+              查看更早跟进（剩余 {{ historyCount - historyRows.length }} 条）<view class="chevron down" />
+            </view>
+          </template>
           <view class="advice">
             <view class="row" @tap="advice">
               <view class="action"><view class="icon-svg icon icon-sparkles" />AI 综合建议</view>
@@ -297,7 +338,7 @@
           <button v-if="session.canEditInternalLeads" class="secondary" :disabled="busy" @tap="edit()">修改客资</button>
           <navigator
             :class="!session.canEditInternalLeads ? 'primary' : 'secondary'"
-            :url="'/sub-pages/sales-section-sub/salesSection/followUp/index?customerId=' + id"
+            :url="historyUrl"
           >
             {{ !session.canEditInternalLeads ? '跟进历史' : '写跟进 / 历史' }}
           </navigator>
@@ -307,19 +348,55 @@
         </view>
       </template>
     </template>
+    <AiAdvicePanel
+      id="record-analysis"
+      :show="followUpPanelVisible"
+      :status="followUpReport.status"
+      :follow-up-report="followUpReport"
+      title="跟进 AI 分析"
+      :refreshable="true"
+      :context="analysisContext"
+      @retry="refreshFollowUpAnalysis"
+      @refresh="refreshFollowUpAnalysis"
+      @close="closeFollowUpPanel"
+    />
+    <page-container
+      :show="followUpPanelVisible"
+      :duration="100"
+      :overlay="false"
+      position="bottom"
+      :close-on-slide-down="false"
+      custom-style="height: 0; min-height: 0; overflow: hidden; background: transparent; pointer-events: none;"
+      @beforeleave="onFollowUpBackClose"
+      @afterleave="onFollowUpAfterLeave"
+    />
   </view>
 </template>
 <script setup>
 import { computed, nextTick, ref } from 'vue'
-import { onLoad, onShow } from '@dcloudio/uni-app'
+import { onLoad, onShow, onHide, onUnload } from '@dcloudio/uni-app'
 import { useSessionStore } from '../../stores/session.js'
-import { internalApi, feedback, openInternal, callLead } from '../../api/internal.js'
+import { usePagination } from '../../composables/usePagination.js'
+import { useFollowUpAiAdvice } from '../../composables/useFollowUpAiAdvice.js'
+import AiAdvicePanel from '../../ui/AiAdvicePanel.vue'
+import { internalApi, feedback, openInternal, callLead, fetchInternalFollowUps } from '../../api/internal.js'
 import { businesses, directions, intentLevels, leadForm, saveLead } from './leadForm.js'
 
 const session = useSessionStore()
 const id = ref('')
 const options = ref(null)
 const lead = ref(null)
+const expanded = ref(true)
+const {
+  items: historyRows, totalCount: historyCount, loading: historyLoading,
+  error: historyError, hasMore: moreHistory, loadMore: loadHistory, refresh: refreshHistory,
+} = usePagination(page => fetchInternalFollowUps(id.value, page))
+const {
+  followUpPanelVisible, followUpReport, analysisContext, openFollowUpAnalysis,
+  refreshFollowUpAnalysis, closeFollowUpPanel, abortFollowUpAnalysis,
+  onFollowUpBackClose, onFollowUpAfterLeave,
+} = useFollowUpAiAdvice(() => id.value)
+const historyUrl = computed(() => '/sub-pages/sales-section-sub/salesSection/followUp/index?customerId=' + id.value)
 const editing = ref(false)
 const error = ref('')
 const busy = ref(false)
@@ -345,6 +422,7 @@ let version = 0
 let forOrder = false
 let initialAction = ''
 let originalIntent
+let originalSourcePerson
 let savedId
 onLoad((p) => {
   id.value = p.id || ''
@@ -354,6 +432,10 @@ onLoad((p) => {
   if (editing.value) uni.setNavigationBarTitle({ title: '新增客资' })
 })
 onShow(refresh)
+onHide(() => {
+  if (followUpPanelVisible.value) closeFollowUpPanel()
+})
+onUnload(abortFollowUpAnalysis)
 async function refresh() {
   if (!id.value && !session.canEditInternalLeads) return
   error.value = ''
@@ -365,6 +447,7 @@ async function refresh() {
     if (id.value && !row) throw new Error('客资不存在或已转交')
     options.value = data
     lead.value = row ? { ...row, ...leadForm(row) } : null
+    if (row) refreshHistory()
     suggestion.value = ''
     if (row && initialAction === 'edit') edit()
     if (row && initialAction === 'remind') toggleReminder()
@@ -373,6 +456,18 @@ async function refresh() {
   } catch (e) {
     if (v === version) error.value = e.message
   }
+}
+// 导入时只有日期的跟进使用零点占位，详情中只展示日期。
+function historyTime(value) {
+  return value.replace(/[ T]00:00:00(?:\.0+)?$/, '')
+}
+function analyzeRecord(item, index) {
+  if (followUpPanelVisible.value || !session.canUseFollowUpAi || !item.notes) return
+  openFollowUpAnalysis({
+    content: item.notes,
+    issueSummary: item.issueSummary,
+    context: [historyTime(item.displayDate), '第' + (historyCount.value - index) + '次跟进'].filter(Boolean).join(' · '),
+  })
 }
 function intentClass(level) {
   return { 高意向: 'high', 中意向: 'medium', 低意向: 'low' }[level] || ''
@@ -388,6 +483,7 @@ function edit(focusBusiness = false) {
   if (!session.canEditInternalLeads || busy.value || !lead.value) return
   form.value = leadForm(lead.value)
   originalIntent = form.value.intent
+  originalSourcePerson = form.value.sourcePerson
   editing.value = true
   uni.setNavigationBarTitle({ title: '编辑客资' })
   nextTick(() => {
@@ -416,10 +512,12 @@ async function save() {
       id: id.value || savedId,
       form: f,
       originalIntent,
+      originalSourcePerson,
       options: options.value,
     })
     // 即使保存后跳转失败，重试也只更新这条已建档的客资。
     savedId = customerId
+    originalSourcePerson = f.sourcePerson.trim()
     if (intentError) {
       // 旧接口超时不能确定意向是否已写入，重试时始终发送当前选择。
       originalIntent = undefined

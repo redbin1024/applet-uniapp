@@ -2,6 +2,7 @@ import { ref, shallowRef } from 'vue'
 
 export function usePagination(fetchPage, { pageSize = 10, key } = {}) {
   const items = shallowRef([])
+  const totalCount = ref(null)
   const loading = ref(false)
   const hasMore = ref(true)
   const error = shallowRef(null)
@@ -20,6 +21,7 @@ export function usePagination(fetchPage, { pageSize = 10, key } = {}) {
       const combined = items.value.concat(rows)
       items.value = key ? [...new Map(combined.map(item => [item[key], item])).values()] : combined
       const knownTotal = total == null || total === '' ? NaN : Number(total)
+      totalCount.value = Number.isFinite(knownTotal) ? knownTotal : null
       hasMore.value = rows.length > 0 && (Number.isFinite(knownTotal)
         ? (nextPage - 1) * pageSize + rows.length < knownTotal
         : rows.length === pageSize)
@@ -35,10 +37,11 @@ export function usePagination(fetchPage, { pageSize = 10, key } = {}) {
     generation++
     nextPage = 1
     items.value = []
+    totalCount.value = null
     hasMore.value = true
     loading.value = false
     return loadMore()
   }
 
-  return { items, loading, hasMore, error, loadMore, refresh }
+  return { items, totalCount, loading, hasMore, error, loadMore, refresh }
 }

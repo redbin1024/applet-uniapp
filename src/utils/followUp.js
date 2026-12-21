@@ -9,6 +9,21 @@ export function normalizeFollowUpText(content) {
   return typeof content === 'string' ? content.trim() : ''
 }
 
+/** 导入的工作日志仅精确到日。只在展示时去掉与记录日期相同的日志前缀，保留原文供分析。 */
+export function formatInternalFollowUp(row) {
+  const notes = normalizeFollowUpText(row.notes)
+  const date = row.followUpDate || ''
+  const day = /^(\d{4}-(\d{2})-(\d{2}))(?:[ T]00:00:00(?:\.0+)?)?$/.exec(date)
+  const prefix = /^(\d{1,2})([.-])(\d{1,2})(?:\s*工作日志[：:]\s*|\s+)/.exec(notes)
+  if (day && prefix && Number(day[2]) === Number(prefix[1]) && Number(day[3]) === Number(prefix[3])) {
+    const content = notes.slice(prefix[0].length)
+    if (content && (prefix[2] === '-' || prefix[0].includes('工作日志'))) {
+      return { ...row, displayDate: day[1], displayNotes: content }
+    }
+  }
+  return { ...row, displayDate: date, displayNotes: notes }
+}
+
 /** 校验跟进原文与核心问题总结长度及必填约束 */
 export function validateFollowUp(
   content,

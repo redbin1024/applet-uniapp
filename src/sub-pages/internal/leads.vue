@@ -269,8 +269,12 @@
                 </view>
                 <view class="item-meta-row">
                   <view class="meta-tag">
-                    <text class="meta-label">来源：</text>
+                    <text class="meta-label">渠道：</text>
                     {{ item.source }}
+                  </view>
+                  <view v-if="item.sourcePerson" class="meta-tag">
+                    <text class="meta-label">来源人：</text>
+                    <text class="source-person">{{ item.sourcePerson }}</text>
                   </view>
                   <view class="meta-tag">
                     <text class="meta-label">有效：</text>
@@ -586,6 +590,12 @@ function detail(row) {
 .item-footer,
 .item-meta-row {
   flex-wrap: wrap;
+}
+.source-person {
+  max-width: 200rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .item-tracking,
 .user-sales,

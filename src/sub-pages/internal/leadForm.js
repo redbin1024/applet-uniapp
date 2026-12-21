@@ -22,6 +22,7 @@ export function leadForm(row) {
     city: row?.city || '',
     district: row?.district || '',
     channelId: row?.channelId ?? null,
+    sourcePerson: row?.sourcePerson || '',
     directions: directions.filter((item) => row?.directions?.includes(item)),
     basicNotes: row?.basicNotes || '',
     notes: row?.notes || '',
@@ -34,8 +35,15 @@ export function leadForm(row) {
   return form
 }
 
-export async function saveLead(api, { id, form, originalIntent, options }) {
-  const { intent, ...profile } = form
+export async function saveLead(api, { id, form, originalIntent, originalSourcePerson = '', options }) {
+  const { intent, sourcePerson, ...profile } = form
+  // 未修改时省略，避免编辑其他资料时覆盖来源人。主动清空时传空串。
+  const person = sourcePerson?.trim()
+  if (person != null && person !== originalSourcePerson) {
+    if (!options.supportsSourcePerson) throw new Error('当前服务暂不支持保存来源人，请刷新后重试')
+    if (person.length > 100) throw new Error('来源人最多 100 个字')
+    profile.sourcePerson = person
+  }
   if (!Array.isArray(profile.directions) || !profile.directions.length) throw new Error('请至少选择一个客户方向')
   if (new Set(profile.directions).size !== profile.directions.length || profile.directions.some((item) => !directions.includes(item))) {
     throw new Error('请选择有效的客户方向')

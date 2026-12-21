@@ -30,8 +30,33 @@ test('刷新发起的新请求优先于尚未返回的旧请求', async () => {
 
   const oldPage = page.loadMore()
   await page.refresh()
-  finishOldPage({ rows: ['旧数据'] })
+  finishOldPage({ rows: ['旧数据'], total: 99 })
   await oldPage
   assert.deepEqual(page.items.value, ['新数据'])
+  assert.equal(page.totalCount.value, 1)
   assert.equal(page.loading.value, false)
+})
+
+test('同日多次跟进分别展示，翻页失败保留已读记录与总数，重试后补齐', async () => {
+  const calls = []
+  const rows = Array.from({ length: 11 }, (_, i) => ({
+    followUpDate: '2026-12-10 00:00:00', notes: '第' + (11 - i) + '次跟进',
+  }))
+  const history = usePagination(async number => {
+    calls.push(number)
+    if (calls.length === 2) throw new Error('网络异常')
+    return { rows: number === 1 ? rows.slice(0, 10) : rows.slice(10), total: '11' }
+  })
+  await history.refresh()
+  assert.equal(history.totalCount.value, 11)
+  assert.equal(history.hasMore.value, true)
+  await Promise.all([history.loadMore(), history.loadMore()])
+  assert.equal(history.error.value.message, '网络异常')
+  assert.equal(history.totalCount.value, 11)
+  assert.deepEqual(history.items.value, rows.slice(0, 10))
+  await history.loadMore()
+  assert.equal(history.error.value, null)
+  assert.deepEqual(history.items.value, rows)
+  assert.equal(history.hasMore.value, false)
+  assert.deepEqual(calls, [1, 2, 2])
 })

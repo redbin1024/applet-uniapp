@@ -493,7 +493,7 @@ export function useFollowUpAiAdvice(getCustomerId = () => '', config = {}) {
       if (previousResolvedSummary && previousResolvedSummary !== (body.issueSummary || '')) {
         removeCachedAiResult(
           cacheScope,
-          buildFollowUpCacheKey({ content: body.content, issueSummary: previousResolvedSummary }),
+          buildFollowUpCacheKey({ ...body, issueSummary: previousResolvedSummary }),
         )
       }
     } else if (useLocalCache) {

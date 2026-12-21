@@ -7,6 +7,7 @@ import {
   getCachedAiResult,
 } from '../src/utils/aiAdviceCache.js'
 import { clearMemoryStorageFallback } from '../src/stores/storage.js'
+import { getSessionStore } from '../src/stores/session.js'
 import {
   analyzeCustomer,
   analyzeCustomerExpertAdvice,
@@ -43,6 +44,39 @@ function mockRequest(t, sdkVersion) {
   })
   return requests
 }
+
+test('自营客资详情按当前客资分析原文，同文跟进不串用其他客资的结果', async t => {
+  const requests = mockRequest(t, '2.0.0')
+  const session = getSessionStore()
+  const { token, profile } = session
+  session.token = 'test'
+  session.profile = { tenantId: 'test', userId: 'sales', businessType: 'INTERNAL_SALES', roleCode: 'ADMIN' }
+  let id = '1999999999999999998'
+  const ai = useFollowUpAiAdvice(() => id)
+  t.after(() => {
+    ai.closeFollowUpPanel()
+    session.token = token
+    session.profile = profile
+    clearAiCacheMemory()
+    clearMemoryStorageFallback()
+  })
+  const input = { content: '12.10 工作日志：电话未接', issueSummary: '未接听' }
+  assert.equal(ai.openFollowUpAnalysis(input), true)
+  assert.deepEqual(requests[0].data, { ...input, customerId: id })
+  requests[0].success(success)
+  await Promise.resolve()
+  ai.closeFollowUpPanel()
+  id = '1999999999999999999'
+  assert.equal(ai.openFollowUpAnalysis(input), true)
+  assert.equal(requests.length, 2)
+  assert.deepEqual(requests[1].data, { ...input, customerId: id })
+  requests[1].success(success)
+  await Promise.resolve()
+  ai.closeFollowUpPanel()
+  ai.openFollowUpAnalysis(input)
+  assert.equal(ai.followUpReport.value.fromCache, true)
+  assert.equal(requests.length, 2)
+})
 
 for (const sdkVersion of ['2.0.0', '3.0.0']) {
   test(`跟进记录跨页面重开时命中本地缓存且不再发请求（基础库 ${sdkVersion}）`, async t => {

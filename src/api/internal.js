@@ -1,6 +1,7 @@
 import { clientConfig } from './environment.js'
 import { apiRequest, endpoints } from './client.js'
 import { getSessionStore } from '../stores/session.js'
+import { formatInternalFollowUp } from '../utils/followUp.js'
 
 export async function internalApi(path, data = {}, method = 'GET') {
   const session = getSessionStore()
@@ -21,6 +22,11 @@ export async function internalApi(path, data = {}, method = 'GET') {
     }
   }
   return result.data
+}
+
+export async function fetchInternalFollowUps(customerId, pageNum = 1) {
+  const { rows, total } = await internalApi('leads/' + customerId + '/follow', { pageNum })
+  return { rows: rows.map(formatInternalFollowUp), total: Number(total) || rows.length }
 }
 
 export function callLead({ customerId, tel }) {

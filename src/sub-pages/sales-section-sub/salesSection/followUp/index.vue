@@ -54,9 +54,9 @@
               <view v-show="index !== stepList.length - 1" class="line"></view>
             </view>
             <view class="item_right">
-              <view v-show="item.followUpDate" class="item_title">{{ item.followUpDate }} {{ item.author || '' }}</view>
+              <view class="item_title">{{ item.displayDate || item.followUpDate }} {{ item.author || '' }}</view>
               <view class="item_content">
-                <view v-show="item.notes" class="cntext">{{ item.notes }}</view>
+                <view class="cntext">{{ (item.displayNotes ?? item.notes) || '未填写跟进内容' }}</view>
                 <view class="record-issue-summary">
                   核心问题总结：{{ item.issueSummary || '未填写' }}
                 </view>
@@ -117,7 +117,7 @@ import {
   followUpSaveFields,
 } from '../../../../composables/useFollowUpAiAdvice.js'
 import { getSessionStore } from '../../../../stores/session.js'
-import { internalApi } from '../../../../api/internal.js'
+import { internalApi, fetchInternalFollowUps } from '../../../../api/internal.js'
 import { fetchFollowedLogs, submitCustomerOperate } from '../../api.js'
 
 const instance = getCurrentInstance()
@@ -247,12 +247,8 @@ async function loadFollowedLogs(targetCustomerId, targetPage) {
   historyError.value = ''
   try {
     const { rows, total } = session.internal
-      ? await internalApi('leads/' + targetCustomerId + '/follow', { pageNum: targetPage })
-      : await fetchFollowedLogs({
-      customerId: targetCustomerId,
-      pageNum: targetPage,
-      pageSize,
-    })
+      ? await fetchInternalFollowUps(targetCustomerId, targetPage)
+      : await fetchFollowedLogs({ customerId: targetCustomerId, pageNum: targetPage, pageSize })
     if (customerId.value !== targetCustomerId) return
     pageNum.value = targetPage
     stepList.value = targetPage === 1 ? rows : stepList.value.concat(rows)
@@ -481,6 +477,7 @@ onReachBottom(() => {
 
 .item_right {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   margin-left: 16rpx;
@@ -500,8 +497,9 @@ onReachBottom(() => {
 }
 
 .cntext {
-  font-size: 26rpx;
-  color: #55617f;
+  font-size: 28rpx;
+  color: #20344f;
+  white-space: pre-wrap;
   line-height: 1.6;
   background: linear-gradient(180deg, #f8f9fe 0%, #f2f5fc 100%);
   border: 1rpx solid rgba(99, 102, 241, 0.08);
