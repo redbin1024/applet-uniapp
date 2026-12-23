@@ -1,5 +1,5 @@
-import { ref } from 'vue'
-import { getAiAdviceRequestUrl } from '../utils/aiAdviceRequest.js'
+import { nextTick, ref } from 'vue'
+import { canReadStoredCard, getAiAdviceRequestUrl } from '../utils/aiAdviceRequest.js'
 import { endpoints } from '../api/client.js'
 import { clientConfig } from '../api/environment.js'
 import {
@@ -22,6 +22,15 @@ const REQUEST_TIMEOUT = 120000
 const MAX_CONTENT_CHARS = 2000
 const MAX_FOLLOW_UP_LOG = 1000
 const MAX_ISSUE_SUMMARY = 500
+const CARD_VIEW = 'followup-card-v2'
+const ANALYSIS_ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+const CARD_PHASES = new Map([
+  ['preparing', '正在核对跟进内容'],
+  ['generating', '正在生成跟进建议'],
+  ['reviewing', '正在核对分析结果'],
+  ['matching', '正在匹配相关经验'],
+  ['retrying', '正在重新生成建议'],
+])
 const ALLOWED_ROLES = ['BOSS', 'ADMIN', 'SALES_MANAGER', 'APP_SUPER_ADMIN', 'SUPERADMIN', 'SALES']
 const ADVICE_FIELDS = [
   'issuePlans',
@@ -225,6 +234,37 @@ function createEmptyReport() {
   return { status: 'idle', fromCache: false, data: null, feedbackPlan: null, thinking: '', error: '' }
 }
 
+function hasCardPlans(plans) {
+  return Array.isArray(plans) && plans.some(plan => typeof plan?.title === 'string' && plan.title.trim())
+}
+
+function hasStoredAdvice(result) {
+  return hasCardPlans(result?.issuePlans) ||
+    (typeof result?.expertAnswer === 'string' && result.expertAnswer.trim()) ||
+    (Array.isArray(result?.talkTracks) && result.talkTracks.some(track => typeof track?.content === 'string' && track.content.trim()))
+}
+
+// 仅接收已审核的行动建议、完整方案和旧版正文。其他字段以最终 result 为准。
+function cardSectionReport(report, field, value) {
+  const { card } = report
+  if (field === 'phase') {
+    if (!CARD_PHASES.has(value)) return
+    return { ...report, card: { ...card, phaseText: CARD_PHASES.get(value) } }
+  }
+  const data = createEmptyAdvice()
+  if (field === 'issuePlans') {
+    if (!hasCardPlans(value)) return
+    data.issuePlans = value
+  } else {
+    if (typeof value !== 'string' || !value.trim() || (!card.previous && report.data.hasContent)) return
+    if (field === 'quickAdvice') return { ...report, card: { ...card, quickAdvice: value.trim() } }
+    if (field !== 'expertAnswer') return
+    data.expertAnswer = value.trim()
+  }
+  data.hasContent = true
+  return { ...report, data, card: { ...card, previous: false, quickAdvice: field === 'issuePlans' ? card.quickAdvice : '' } }
+}
+
 /**
  * 同步调用单条跟进专家建议接口（用于不支持分块接收的低版本基础库兜底）。
  *
@@ -281,13 +321,14 @@ function requestExpertAdviceSync(body, options = {}) {
  * 单条跟进记录 AI 专家分析组合式函数，封装流式 SSE 接收、同步兜底与 page-container 返回拦截。
  *
  * @param {() => string} [getCustomerId] 获取当前客户 ID 的回调（用于切换客资时隔离异步结果）
- * @param {{ publicMode?: boolean, requireSummary?: boolean, useLocalCache?: boolean }} [config={}] 可选运行模式配置
+ * @param {{ publicMode?: boolean, requireSummary?: boolean, useLocalCache?: boolean, cardMode?: boolean }} [config={}] 可选运行模式配置
  * @returns {Record<string, any>} AI 面板响应式状态与控制方法
  */
 export function useFollowUpAiAdvice(getCustomerId = () => '', config = {}) {
   const publicMode = config?.publicMode === true
   const requireSummary = config?.requireSummary === true
   const useLocalCache = config?.useLocalCache !== false
+  const cardMode = config?.cardMode === true
   const followUpAiEnabled = ref(publicMode ? true : canUseFollowUpAi())
   const followUpPanelVisible = ref(false)
   const followUpReport = ref(createEmptyReport())
@@ -296,9 +337,24 @@ export function useFollowUpAiAdvice(getCustomerId = () => '', config = {}) {
   const analysisContext = ref('')
 
   let currentRun = null
+  let cardOwner = null
   let queuedTimer = null
   let programmaticClosing = false
   let ignoreBackUntil = 0
+
+  function ownsCard() {
+    const session = getSessionStore()
+    const record = cardOwner?.record
+    return cardOwner &&
+      cardOwner.customerId === getCustomerId() &&
+      cardOwner.token === session.token &&
+      cardOwner.userId === session.userId &&
+      cardOwner.tenantId === session.tenantId &&
+      (!record || (canReadStoredCard(session) && cardOwner.followUpId === String(record.id) &&
+        (record.customerId == null || String(record.customerId) === String(cardOwner.customerId)) &&
+        String(record.notes || '').trim() === analysisContent.value &&
+        String(record.issueSummary || '').trim() === analysisSummary.value))
+  }
 
   /**
    * 取消已排队的自动触发 AI 分析定时任务。
@@ -331,6 +387,7 @@ export function useFollowUpAiAdvice(getCustomerId = () => '', config = {}) {
    */
   function updateFollowUpAiPermission() {
     followUpAiEnabled.value = publicMode ? true : canUseFollowUpAi()
+    if (cardOwner && (!followUpAiEnabled.value || !ownsCard())) closeFollowUpPanel()
   }
 
   /**
@@ -351,6 +408,7 @@ export function useFollowUpAiAdvice(getCustomerId = () => '', config = {}) {
     const fromBack = options?.fromBack === true
     const wasVisible = followUpPanelVisible.value
     abortFollowUpAnalysis()
+    cardOwner = null
     if (wasVisible && !fromBack) {
       programmaticClosing = true
     } else if (fromBack) {
@@ -390,14 +448,17 @@ export function useFollowUpAiAdvice(getCustomerId = () => '', config = {}) {
 
   /**
    * 发起单条跟进记录的 AI 专家分析请求：
-   * - 未强制刷新且命中本地缓存时，以流式回放快速展示；
+   * - 未强制刷新且命中本地缓存时，卡片直接展示，其他入口保留流式回放；
    * - 未命中缓存或用户主动刷新时，走真实流式 SSE（低版本回退同步）并写入缓存。
    *
    * @param {{ forceRefresh?: boolean }} [options={}] 请求选项
    */
   function generateFollowUpAnalysis(options = {}) {
-    const forceRefresh = options?.forceRefresh === true
+    // 重新分析中断后的重试应继续生成新报告，不能把旧缓存当成刷新成功。
+    const forceRefresh = options?.forceRefresh === true ||
+      (followUpReport.value.status === 'error' && followUpReport.value.card?.retryRefresh === true)
     if (!followUpPanelVisible.value || followUpReport.value.status === 'streaming') return
+    if (cardMode && !ownsCard()) return closeFollowUpPanel()
     if (!publicMode && !canUseFollowUpAi()) {
       uni.showToast({ title: '当前账号无 AI 分析权限', icon: 'none' })
       return
@@ -412,11 +473,12 @@ export function useFollowUpAiAdvice(getCustomerId = () => '', config = {}) {
       return
     }
     abortFollowUpAnalysis()
-    const run = {}
+    const run = { startedAt: Date.now() }
     currentRun = run
     const session = getSessionStore()
     const snapshotCustomerId = getCustomerId()
     const snapshotToken = session.token
+    const owner = cardOwner
     const cacheScope = publicMode && !session.token
       ? { tenantId: 'public-trial', userId: 'guest' }
       : { tenantId: session.tenantId, userId: session.userId }
@@ -424,16 +486,59 @@ export function useFollowUpAiAdvice(getCustomerId = () => '', config = {}) {
       currentRun === run &&
       followUpPanelVisible.value &&
       getCustomerId() === snapshotCustomerId &&
+      (!cardMode || ownsCard()) &&
       (publicMode || getSessionStore().token === snapshotToken)
 
-    const previousResolvedSummary = String(followUpReport.value?.data?.issueSummary || '').trim()
-    followUpReport.value = { ...createEmptyReport(), status: 'streaming', data: createEmptyAdvice() }
+    // 只在本机记录真实内容提交到视图的时间，不记录原文、分析结果或账号标识。
+    const firstAdvice = source => {
+      if (!cardMode || run.measured) return
+      run.measured = true
+      nextTick(() => {
+        if (owner !== cardOwner || !ownsCard()) return
+        console.info('[跟进 AI 分析]', {
+          firstAdviceMs: Date.now() - run.startedAt,
+          source,
+          ...(run.analysisId && { analysisId: run.analysisId }),
+        })
+      })
+    }
+
+    const previous = followUpReport.value
+    const previousResolvedSummary = String(previous.data?.issueSummary || '').trim()
+    const keepPrevious = cardMode && (previous.status === 'done' || previous.card?.previous)
     const { body } = checked
-    if (session?.internal && snapshotCustomerId) body.customerId = snapshotCustomerId
-    const cacheKey = buildFollowUpCacheKey(body)
+    followUpReport.value = {
+      ...createEmptyReport(),
+      status: 'streaming',
+      data: keepPrevious ? previous.data : createEmptyAdvice(),
+      ...(cardMode && {
+        card: {
+          source: body.issueSummary || body.content,
+          sourceLabel: body.issueSummary ? '核心问题总结' : '跟进原文',
+          phaseText: CARD_PHASES.get('preparing'),
+          previous: Boolean(keepPrevious),
+          quickAdvice: '',
+        },
+      }),
+    }
+    if (owner?.followUpId) {
+      body.customerId = String(snapshotCustomerId)
+      body.followUpId = owner.followUpId
+    } else if (session?.internal && snapshotCustomerId) body.customerId = snapshotCustomerId
+    const keyOf = input => cardMode
+      ? `${CARD_VIEW}:${buildFollowUpCacheKey({ ...input, customerId: snapshotCustomerId })}`
+      : buildFollowUpCacheKey(input)
+    const cacheKey = keyOf(body)
 
     const applySection = (field, value) => {
       if (!isCurrent()) return
+      if (cardMode) {
+        const report = cardSectionReport(followUpReport.value, field, value)
+        if (!report) return
+        followUpReport.value = report
+        if (field !== 'phase') firstAdvice(field)
+        return
+      }
       const merged = withDerived({
         ...(followUpReport.value.data || createEmptyAdvice()),
         ...normalizeSection(field, value),
@@ -445,22 +550,40 @@ export function useFollowUpAiAdvice(getCustomerId = () => '', config = {}) {
       }
     }
 
-    const finish = (result, { fromCache = false } = {}) => {
+    const finish = (result, { fromCache = false, fromRecord = false } = {}) => {
       if (!isCurrent()) return
-      currentRun = null
       const data = adviceFromResult(result)
+      if (cardMode && !hasCardPlans(data.issuePlans)) {
+        data.expertAnswer = typeof result?.expertAnswer === 'string' ? result.expertAnswer.trim() : ''
+        if (!data.expertAnswer && !data.talkTracks.some(track => track.content)) {
+          if (fromCache) removeCachedAiResult(cacheScope, cacheKey)
+          fail(new Error('本次没有生成有效的跟进建议，请重试'))
+          return
+        }
+        data.hasContent = true
+      }
+      if (cardMode && typeof result?.advisedAt === 'string') data.advisedAt = result.advisedAt
+      // 仅保留当前请求中已核验且随完整方案到达的首步建议，断流和独立兜底回答不沿用。
+      const quickAdvice = cardMode && hasCardPlans(data.issuePlans)
+        ? (fromCache || fromRecord ? result.quickAdvice : followUpReport.value.card?.quickAdvice)
+        : ''
+      currentRun = null
       const resolvedSummary = (data.issueSummary || body.issueSummary || '').trim()
       if (resolvedSummary && !data.issueSummary) {
         data.issueSummary = resolvedSummary
       }
-      if (useLocalCache && !fromCache && data.hasContent) {
-        setCachedAiResult(cacheScope, cacheKey, {
+      if ((useLocalCache || owner?.record) && !fromCache && data.hasContent) {
+        const snapshot = {
           ...(result && typeof result === 'object' ? result : {}),
           ...(resolvedSummary ? { issueSummary: resolvedSummary } : {}),
-        })
+          ...(quickAdvice ? { quickAdvice } : {}),
+        }
+        if (useLocalCache) setCachedAiResult(cacheScope, cacheKey, snapshot)
+        // 仅完整结果可以替换本页的预载报告，阶段事件、失败及已取消的请求都不能写回。
+        if (owner?.record && !fromRecord) owner.record.cardAdvice = snapshot
       }
       let feedbackPlan = null
-      if (data.hasContent && !data.issuePlans.length) {
+      if (data.hasContent && !data.issuePlans.length && !data.expertAnswer) {
         const suggestion = data.suggestions.find(item => item.action && item.action.length <= 2000)
         feedbackPlan = {
           title: (resolvedSummary || data.summary || '跟进分析反馈')
@@ -474,7 +597,11 @@ export function useFollowUpAiAdvice(getCustomerId = () => '', config = {}) {
           solution: suggestion?.action || '',
         }
       }
-      followUpReport.value = { ...followUpReport.value, status: 'done', data, feedbackPlan, thinking: '' }
+      followUpReport.value = {
+        ...createEmptyReport(), status: 'done', fromCache: fromCache || fromRecord, data, feedbackPlan,
+        ...(cardMode && { card: { quickAdvice: quickAdvice || '' } }),
+      }
+      firstAdvice(fromRecord ? 'record' : fromCache ? 'cache' : 'result')
     }
 
     const fail = error => {
@@ -482,23 +609,32 @@ export function useFollowUpAiAdvice(getCustomerId = () => '', config = {}) {
       currentRun = null
       followUpReport.value = {
         ...followUpReport.value,
+        ...(owner?.record && keepPrevious && {
+          data: previous.data,
+          card: { previous: true, quickAdvice: '', retryRefresh: forceRefresh },
+        }),
         status: 'error',
         error: error?.message || '分析中断，请重试',
         thinking: '',
       }
     }
 
-    if (useLocalCache && forceRefresh) {
+    // 只在打开记录时优先读同一行附带的结果。重试和重新分析都要真正发出请求。
+    if (!forceRefresh && previous.status === 'idle' && hasStoredAdvice(owner?.record?.cardAdvice)) {
+      return finish(owner.record.cardAdvice, { fromRecord: true })
+    }
+    if (useLocalCache && forceRefresh && !owner?.record) {
       removeCachedAiResult(cacheScope, cacheKey)
       if (previousResolvedSummary && previousResolvedSummary !== (body.issueSummary || '')) {
         removeCachedAiResult(
           cacheScope,
-          buildFollowUpCacheKey({ ...body, issueSummary: previousResolvedSummary }),
+          keyOf({ ...body, issueSummary: previousResolvedSummary }),
         )
       }
-    } else if (useLocalCache) {
+    } else if (useLocalCache && !forceRefresh && !(owner?.record && previous.status === 'error')) {
       const cached = getCachedAiResult(cacheScope, cacheKey)
       if (cached) {
+        if (cardMode) return finish(cached, { fromCache: true })
         followUpReport.value.fromCache = true
         run.request = replayFollowUpAdvice(cached, {
           onSection: applySection,
@@ -510,14 +646,17 @@ export function useFollowUpAiAdvice(getCustomerId = () => '', config = {}) {
 
     if (supportsChunkedRequest()) {
       run.request = openSseStream({
-        url: getAiAdviceRequestUrl(endpoints.customerFollowUpExpertAdviceStream, forceRefresh),
+        url: getAiAdviceRequestUrl(endpoints.customerFollowUpExpertAdviceStream, forceRefresh, cardMode ? CARD_VIEW : ''),
         data: body,
         header: buildAiHeaders(true),
         redirectOnAuthError: !publicMode,
         requestTimeout: REQUEST_TIMEOUT,
         onEvent(evt) {
           if (!isCurrent()) return false
-          if (evt.event === 'thinking' && evt.data?.text) {
+          if (cardMode && evt.event === 'start') {
+            const id = evt.data?.analysisId
+            if (typeof id === 'string' && ANALYSIS_ID_PATTERN.test(id)) run.analysisId = id
+          } else if (!cardMode && evt.event === 'thinking' && evt.data?.text) {
             followUpReport.value = {
               ...followUpReport.value,
               thinking: `${followUpReport.value.thinking}${evt.data.text}`.slice(-200),
@@ -555,10 +694,11 @@ export function useFollowUpAiAdvice(getCustomerId = () => '', config = {}) {
   /**
    * 校验跟进内容后打开分析面板并立即发起 AI 分析。
    *
-   * @param {{ content: string, issueSummary?: string, context?: string }} payload 待分析的跟进记录
+   * @param {{ content: string, issueSummary?: string, context?: string, cardRecord?: object }} payload 待分析的跟进记录
    * @returns {boolean} 是否成功打开面板
    */
-  function openFollowUpAnalysis({ content, issueSummary, context = '' }) {
+  function openFollowUpAnalysis({ content, issueSummary, context = '', cardRecord = null }) {
+    if (cardOwner && !ownsCard()) closeFollowUpPanel()
     if (!publicMode && !canUseFollowUpAi()) {
       uni.showToast({ title: '当前账号无 AI 分析权限', icon: 'none' })
       return false
@@ -570,6 +710,15 @@ export function useFollowUpAiAdvice(getCustomerId = () => '', config = {}) {
     if (!checked.ok) {
       uni.showToast({ title: checked.message, icon: 'none' })
       return false
+    }
+    if (cardMode) {
+      const session = getSessionStore()
+      const record = canReadStoredCard(session) && cardRecord?.id && getCustomerId() ? cardRecord : null
+      const followUpId = record ? String(record.id) : ''
+      if (ownsCard() && currentRun && cardOwner.followUpId === followUpId && analysisContent.value === checked.body.content &&
+        analysisSummary.value === summary && analysisContext.value === context) return true
+      const { tenantId, userId, token } = session
+      cardOwner = { tenantId, userId, token, customerId: getCustomerId(), followUpId, record }
     }
     const reopeningDuringLeave = programmaticClosing
     programmaticClosing = false

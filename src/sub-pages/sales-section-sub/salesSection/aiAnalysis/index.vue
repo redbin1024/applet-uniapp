@@ -154,7 +154,7 @@
       :immersive="true"
       :floating-exit="true"
       :context="analysisContext"
-      @retry="refreshFollowUpAnalysis"
+      @retry="generateFollowUpAnalysis"
       @refresh="refreshFollowUpAnalysis"
       @close="closeFollowUpPanel"
     />
@@ -180,14 +180,17 @@ import PageNavigation from '../../../../ui/PageNavigation.vue'
 import AiAdvicePanel from '../../../../ui/AiAdvicePanel.vue'
 import { useNavigationMetrics } from '../../../../composables/useNavigationMetrics.js'
 import { useFollowUpAiAdvice } from '../../../../composables/useFollowUpAiAdvice.js'
+import { canReadStoredCard } from '../../../../utils/aiAdviceRequest.js'
 import { useSessionStore } from '../../../../stores/session.js'
 import AiCustomerCardList from './components/AiCustomerCardList.vue'
+import { findCardRecord, includeCardAdvice } from './cardAdvice.js'
 import { useSalesCustomerList } from '../useSalesCustomerList.js'
 import { fetchFollowedLogs } from '../../api.js'
 
 const LOG_PAGE_SIZE = 10
 
 const session = useSessionStore()
+let listSession = null
 
 const selectedMonth = ref('')
 const currentMonth = ref('')
@@ -212,7 +215,7 @@ const {
   closeFollowUpPanel,
   onFollowUpBackClose,
   onFollowUpAfterLeave,
-} = useFollowUpAiAdvice(() => activeAiCustomerId.value)
+} = useFollowUpAiAdvice(() => activeAiCustomerId.value, { cardMode: true })
 
 const {
   isSalesRole,
@@ -222,6 +225,7 @@ const {
   types,
   toLoad,
   myPageList,
+  userId: followerId,
   choiceIndex1,
   nickname,
   userPage,
@@ -293,6 +297,9 @@ function setFollowUpState(id, patch) {
  * @returns {void}
  */
 function resetExpandedState() {
+  if (followUpPanelVisible.value) closeFollowUpPanel()
+  // 重查第一页期间不让上一组客户沿用新筛选的前五名资格。
+  if (canReadStoredCard(session)) myPageList.value = []
   expandedIds.value = {}
   followUpMap.value = {}
   logRequestTokens.clear()
@@ -325,6 +332,7 @@ async function loadCustomerFollowUps(rawId, targetPage = 1) {
       customerId: id,
       pageNum: targetPage,
       pageSize: LOG_PAGE_SIZE,
+      ...(includeCardAdvice(session, currentIndex.value, myPageList.value, id) && { withCardAdvice: true }),
     })
     if (logRequestTokens.get(id) !== token) return
     const prevRows = targetPage === 1 ? [] : followUpMap.value[id]?.rows || []
@@ -405,12 +413,20 @@ function handleLoadMoreLogs(rawId) {
  */
 function handleAnalyzeRecord({ customer, record }) {
   if (!record || !record.notes) return
-  activeAiCustomerId.value = idKeyOf(customer?.customerId)
+  const id = idKeyOf(customer?.customerId)
+  if (!expandedIds.value[id] || !followUpMap.value[id]?.loaded) return
+  let cardRecord = null
+  if (record.id && includeCardAdvice(session, currentIndex.value, myPageList.value, id)) {
+    cardRecord = findCardRecord(followUpMap.value[id]?.rows, id, record)
+    if (!cardRecord) return
+  }
+  activeAiCustomerId.value = id
   const contextParts = [customer?.name, record.followUpDate || '历史跟进记录'].filter(Boolean)
   openFollowUpAnalysis({
     content: record.notes,
     issueSummary: record.issueSummary,
     context: contextParts.join(' · '),
+    cardRecord,
   })
 }
 
@@ -423,6 +439,7 @@ function handleAnalyzeRecord({ customer, record }) {
 function onGoFollowUp(item) {
   const id = idKeyOf(item?.customerId)
   if (id && followUpMap.value[id]) {
+    logRequestTokens.delete(id)
     const next = { ...followUpMap.value }
     delete next[id]
     followUpMap.value = next
@@ -439,6 +456,7 @@ function onGoFollowUp(item) {
 function onGoAiAnalysis(item) {
   const id = idKeyOf(item?.customerId)
   if (id && followUpMap.value[id]) {
+    logRequestTokens.delete(id)
     const next = { ...followUpMap.value }
     delete next[id]
     followUpMap.value = next
@@ -589,6 +607,20 @@ onLoad(() => {
 onShow(() => {
   session.restore()
   updateFollowUpAiPermission()
+  const { tenantId, userId, token } = session
+  if (listSession && (listSession.tenantId !== tenantId || listSession.userId !== userId || listSession.token !== token)) {
+    resetExpandedState()
+    myPageList.value = []
+    myStats.value = {}
+    followerId.value = ''
+    userPage.value = []
+    choiceIndex1.value = -1
+    nickname.value = '负责人'
+    initRoleFlags()
+    loadUserOptions()
+    needRefreshOnShow = true
+  }
+  listSession = { tenantId, userId, token }
   loadMyStats()
   if (needRefreshOnShow) {
     needRefreshOnShow = false

@@ -94,7 +94,7 @@ function persistBucket(bucketKey, bucket) {
 /**
  * 生成单条跟进 AI 分析缓存键。
  *
- * @param {{ customerId?: string, content?: string, issueSummary?: string }} body 跟进分析请求体
+ * @param {{ customerId?: string, followUpId?: string, content?: string, issueSummary?: string }} body 跟进分析请求体
  * @returns {string} 缓存键
  */
 export function buildFollowUpCacheKey(body = {}) {
@@ -102,7 +102,8 @@ export function buildFollowUpCacheKey(body = {}) {
   const summary = normalizeCacheText(body?.issueSummary)
   // 自营分析会带客资上下文，其他客户的同文记录不能命中这份结果。
   const scope = body?.customerId ? `customer:${body.customerId}:` : ''
-  return `followup:${scope}${hashText(content)}:${hashText(summary)}:${content.length}`
+  const record = body?.followUpId ? `record:${body.followUpId}:` : ''
+  return `followup:${scope}${record}${hashText(content)}:${hashText(summary)}:${content.length}`
 }
 
 function normalizeCacheText(value) {

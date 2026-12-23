@@ -93,6 +93,29 @@
             <button class="aa-retry-btn" @tap="onRetry">重试</button>
           </view>
 
+          <template v-if="followUpCard">
+            <view v-if="isCached && followUpReport.data?.advisedAt" class="aa-previous-label">
+              生成于 {{ followUpReport.data.advisedAt }}
+            </view>
+            <view v-if="status === 'streaming'" class="aa-loading-stage aa-record-stage">
+              <view v-if="!followUpReport.data?.hasContent" class="aa-record-source">
+                <text class="ai-summary-label">{{ followUpCard.sourceLabel }}</text>
+                <text class="ai-summary-text aa-record-excerpt">{{ followUpCard.source }}</text>
+              </view>
+              <view class="aa-stream-cursor">
+                <view class="aa-stream-bar"></view>
+                <text>{{ followUpCard.phaseText }}…</text>
+              </view>
+            </view>
+            <view v-if="followUpCard.quickAdvice" class="ai-summary aa-record-advice">
+              <view class="ai-summary-head">
+                <text class="ai-summary-label">建议先这样做</text>
+              </view>
+              <text class="ai-summary-text" selectable>{{ followUpCard.quickAdvice }}</text>
+            </view>
+            <view v-if="followUpCard.previous" class="aa-previous-label">上次分析结果</view>
+          </template>
+
           <view v-if="issueEntries.length" class="aa-issue-list">
             <IssuePlans
               v-for="entry in issueEntries"
@@ -101,7 +124,10 @@
               :missing-details="followUpReport.status === 'done' && !entry.hasDetails"
             />
           </view>
-          <view v-else-if="followUpReport.status === 'done'" class="aa-no-issues">
+          <view v-else-if="followUpReport.data?.expertAnswer" class="ai-summary aa-record-advice">
+            <text class="ai-summary-text" selectable>{{ followUpReport.data.expertAnswer }}</text>
+          </view>
+          <view v-else-if="followUpReport.status === 'done' && !(followUpCard && reportTalkTracks.length)" class="aa-no-issues">
             本次分析未返回问题方案
           </view>
 
@@ -136,7 +162,7 @@
           />
 
           <view v-if="isFollowUpInitialLoading && !isCached" class="aa-loading-stage">
-            <view class="aa-loading-head">
+            <view v-if="!followUpCard" class="aa-loading-head">
               <view class="aa-spinner aa-spinner-sm"></view>
               <view class="aa-loading-head-text">
                 <text class="aa-loading-active">{{ currentLoadingStageText }}…</text>
@@ -148,7 +174,7 @@
               {{ followUpReport.thinking }}
             </view>
 
-            <view class="aa-stage-list">
+            <view v-if="!followUpCard" class="aa-stage-list">
               <view
                 v-for="(label, idx) in AI_LOADING_STAGES"
                 :key="label"
@@ -172,7 +198,7 @@
             </view>
           </view>
 
-          <view v-else-if="followUpReport.status === 'streaming'" class="aa-stream-cursor">
+          <view v-else-if="!followUpCard && followUpReport.status === 'streaming'" class="aa-stream-cursor">
             <view class="aa-stream-bar"></view>
             <text>{{ followUpReport.thinking || `${currentLoadingStageText}…` }}</text>
           </view>
@@ -615,6 +641,8 @@ const isCached = computed(() =>
   props.mode === 'followup' ? Boolean(props.followUpReport?.fromCache) : props.fromCache,
 )
 
+const followUpCard = computed(() => props.mode === 'followup' ? props.followUpReport?.card : null)
+
 const statusLabel = computed(() => {
   if (isCached.value) return isStreaming.value ? '缓存回放' : '来自缓存'
   if (props.status === 'streaming') return '分析中'
@@ -625,6 +653,8 @@ const statusLabel = computed(() => {
 const showGeneratedNotice = computed(() =>
   Boolean(
     props.thinking ||
+      followUpCard.value?.quickAdvice ||
+      props.followUpReport?.data?.expertAnswer ||
       issueEntries.value.length ||
       reportTalkTracks.value.length ||
       (props.mode === 'followup'
@@ -668,6 +698,8 @@ const currentLoadingStageText = computed(() => isCached.value ? '正在回放缓
 const isFollowUpInitialLoading = computed(() =>
   Boolean(
     props.followUpReport?.status === 'streaming' &&
+      !followUpCard.value?.quickAdvice &&
+      !props.followUpReport?.data?.expertAnswer &&
       !issueEntries.value.length &&
       !reportTalkTracks.value.length,
   ),
@@ -697,7 +729,7 @@ function startLoadingStageCycle() {
 }
 
 watch(
-  isStreaming,
+  () => isStreaming.value && !followUpCard.value,
   (streaming) => {
     if (streaming) {
       startLoadingStageCycle()
@@ -1188,6 +1220,39 @@ onMounted(() => {
 .aa-loading-stage-fill {
   width: 100%;
   box-sizing: border-box;
+}
+
+.aa-record-stage {
+  gap: 0;
+}
+
+.aa-record-source {
+  padding: 22rpx 26rpx;
+  background: #fff;
+  border: 1rpx solid #e2e8f0;
+  border-radius: 22rpx;
+}
+
+.aa-record-excerpt.ai-summary-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  margin-top: 10rpx;
+  word-break: break-all;
+}
+
+.aa-record-advice.ai-summary {
+  margin: 0 0 20rpx;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.aa-previous-label {
+  margin-bottom: 16rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #64748b;
 }
 
 .aa-loading-head {
