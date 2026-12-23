@@ -243,15 +243,19 @@ function storedRecord(id, cardAdvice = null) {
   return { id, notes: note.content, issueSummary: note.issueSummary, cardAdvice }
 }
 
-test('仅指定租户各意向页当前筛选结果的前五位客户附带分析，追加分页不改变范围', () => {
+test('仅指定租户各意向页前 20 位客户附带分析，第二页可用，第三页不重置排名', () => {
   const session = { tenantId: '484683', canUseFollowUpAi: true }
-  const customers = Array.from({ length: 20 }, (_, i) => ({ customerId: String(i + 1) }))
+  const customers = Array.from({ length: 30 }, (_, i) => ({ customerId: String(i + 1) }))
   for (const tab of [0, 1, 2]) {
-    assert.equal(includeCardAdvice(session, tab, customers, '1'), true)
-    assert.equal(includeCardAdvice(session, tab, customers, '5'), true)
-    assert.equal(includeCardAdvice(session, tab, customers, '6'), false)
-    assert.equal(includeCardAdvice(session, tab, customers, '11'), false)
-    assert.equal(includeCardAdvice(session, tab, customers.slice(10), '11'), true)
+    const firstPage = customers.slice(0, 10)
+    assert.equal(includeCardAdvice(session, tab, firstPage, '10'), true)
+    assert.equal(includeCardAdvice(session, tab, firstPage, '11'), false)
+    for (const rank of [1, 5, 6, 10, 11, 19, 20]) {
+      assert.equal(includeCardAdvice(session, tab, customers, String(rank)), true)
+    }
+    assert.equal(includeCardAdvice(session, tab, customers, '21'), false)
+    assert.equal(includeCardAdvice(session, tab, customers, '30'), false)
+    assert.equal(includeCardAdvice(session, tab, customers.slice(10), '21'), true)
     assert.equal(includeCardAdvice(session, tab, customers.slice(10), '1'), false)
   }
   assert.equal(includeCardAdvice(session, 3, customers, '1'), false)

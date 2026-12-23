@@ -298,7 +298,7 @@ function setFollowUpState(id, patch) {
  */
 function resetExpandedState() {
   if (followUpPanelVisible.value) closeFollowUpPanel()
-  // 重查第一页期间不让上一组客户沿用新筛选的前五名资格。
+  // 重新查询第一页时，避免沿用上一组客户的排名。
   if (canReadStoredCard(session)) myPageList.value = []
   expandedIds.value = {}
   followUpMap.value = {}
