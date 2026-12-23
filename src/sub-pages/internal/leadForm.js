@@ -36,14 +36,22 @@ export function leadForm(row) {
   return form
 }
 
-export async function saveLead(api, { id, form, originalIntent, originalSourcePerson = '', options }) {
+// 页面返回前台时会重新读取服务能力，保留用户尚未提交的选择，允许单独撤销。
+export function sourcePersonField(options, sourcePerson, originalSourcePerson = '') {
+  const value = sourcePerson?.trim()
+  const editable = options?.supportsSourcePerson === true
+  const changed = value != null && value !== originalSourcePerson.trim()
+  return { editable, changed, value }
+}
+
+export async function saveLead(api, { id, form, originalIntent, originalSourcePerson, options }) {
   const { intent, sourcePerson, ...profile } = form
   // 未修改时省略，保留历史客资中不在下拉选项里的内部来源。主动清空时传空串。
-  const person = sourcePerson?.trim()
-  if (person != null && person !== originalSourcePerson.trim()) {
-    if (!options.supportsSourcePerson) throw new Error('当前服务暂不支持保存内部来源，请刷新后重试')
-    if (person && !internalSources.includes(person)) throw new Error('请选择有效的内部来源')
-    profile.sourcePerson = person
+  const person = sourcePersonField(options, sourcePerson, originalSourcePerson)
+  if (person.changed) {
+    if (!person.editable) throw new Error('暂不支持保存内部来源，请先撤销该项修改')
+    if (person.value && !internalSources.includes(person.value)) throw new Error('请选择有效的内部来源')
+    profile.sourcePerson = person.value
   }
   if (!Array.isArray(profile.directions) || !profile.directions.length) throw new Error('请至少选择一个客户方向')
   if (new Set(profile.directions).size !== profile.directions.length || profile.directions.some((item) => !directions.includes(item))) {

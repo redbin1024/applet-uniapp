@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { directions, intentLevels, internalSources, leadForm, saveLead } from '../src/sub-pages/internal/leadForm.js'
+import { directions, intentLevels, internalSources, leadForm, saveLead, sourcePersonField } from '../src/sub-pages/internal/leadForm.js'
 import { getSessionStore } from '../src/stores/session.js'
 
 const customerId = '1999999999999999999'
@@ -133,6 +133,41 @@ test('新增内部来源按导入模板选填，只接收魏宁或小马哥，�
   form.sourcePerson = '展会'
   await assert.rejects(add({ supportsSourcePerson: true }), /请选择有效的内部来源/)
   assert.equal(calls.length, 0)
+})
+
+test('旧服务下内部来源只读，新增和编辑其他资料都不提交来源人', async () => {
+  const calls = []
+  const api = async (...args) => { calls.push(args); return customerId }
+  for (const options of [{}, { supportsSourcePerson: false }]) {
+    for (const [id, originalSourcePerson] of [[undefined, ''], [customerId, ''], [customerId, '历史介绍人']]) {
+      const form = leadForm({ ...profile, sourcePerson: originalSourcePerson })
+      const field = sourcePersonField(options, form.sourcePerson, originalSourcePerson)
+      assert.equal(field.editable, false)
+      assert.equal(field.changed, false)
+      form.notes = '补充备注'
+      await saveLead(api, { id, form, options, originalSourcePerson })
+      assert.deepEqual(calls.shift(), [id ? 'leads/' + id : 'leads', { ...profile, notes: '补充备注' }, 'POST'])
+    }
+  }
+})
+
+test('编辑期间服务不再支持内部来源，改选和清空都可单独撤销，其他改动保留', async () => {
+  const calls = []
+  const api = async (...args) => { calls.push(args); return customerId }
+  for (const [originalSourcePerson, sourcePerson] of [['', '小马哥'], ['历史介绍人', '魏宁'], ['历史介绍人', '']]) {
+    const form = leadForm({ ...profile, sourcePerson, basicNotes: '修改后的备注' })
+    assert.equal(sourcePersonField({ supportsSourcePerson: true }, sourcePerson, originalSourcePerson).editable, true)
+    const options = {}
+    const field = sourcePersonField(options, form.sourcePerson, originalSourcePerson)
+    assert.equal(field.editable, false)
+    assert.equal(field.changed, true)
+    const edit = () => saveLead(api, { id: customerId, form, options, originalSourcePerson })
+    await assert.rejects(edit(), /撤销该项修改/)
+    assert.equal(calls.length, 0)
+    form.sourcePerson = originalSourcePerson
+    await edit()
+    assert.deepEqual(calls.shift(), ['leads/' + customerId, { ...profile, basicNotes: '修改后的备注' }, 'POST'])
+  }
 })
 
 test('支持意向的接口一次提交完整客资，未改变意向的编辑不覆盖后台新值', async () => {

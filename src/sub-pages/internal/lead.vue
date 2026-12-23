@@ -56,6 +56,7 @@
           <view class="field-row">
             <text class="label">内部来源</text>
             <picker
+              v-if="personField.editable"
               class="value"
               :disabled="busy"
               :range="internalSources"
@@ -66,10 +67,15 @@
                 {{ form.sourcePerson || '选填，请选择' }}<view class="chevron" />
               </view>
             </picker>
-            <text v-if="form.sourcePerson && !busy" class="action" @tap="form.sourcePerson = ''">清空</text>
+            <template v-else-if="personField.changed">
+              <text class="value">{{ form.sourcePerson || '已清空' }}（未保存）</text>
+              <text v-if="!busy" class="action" @tap="form.sourcePerson = originalSourcePerson">撤销修改</text>
+            </template>
+            <text v-else class="value small">{{ form.sourcePerson ? form.sourcePerson + '（只读）' : '暂不可填写' }}</text>
+            <text v-if="personField.editable && form.sourcePerson && !busy" class="action" @tap="form.sourcePerson = ''">清空</text>
           </view>
-          <view v-if="!options.supportsSourcePerson && form.sourcePerson && !originalSourcePerson" class="small">
-            当前服务暂不支持保存内部来源，清空后可保存其他信息。
+          <view v-if="!personField.editable && personField.changed" class="small">
+            当前服务无法保存内部来源，撤销此项修改后可保存其他信息。
           </view>
           <view class="label intent-label">意向等级</view>
           <view class="intent-options">
@@ -394,7 +400,7 @@ import { usePagination } from '../../composables/usePagination.js'
 import { useFollowUpAiAdvice } from '../../composables/useFollowUpAiAdvice.js'
 import AiAdvicePanel from '../../ui/AiAdvicePanel.vue'
 import { internalApi, feedback, openInternal, callLead, fetchInternalFollowUps } from '../../api/internal.js'
-import { businesses, directions, intentLevels, internalSources, leadForm, saveLead } from './leadForm.js'
+import { businesses, directions, intentLevels, internalSources, leadForm, saveLead, sourcePersonField } from './leadForm.js'
 
 const session = useSessionStore()
 const id = ref('')
@@ -415,6 +421,8 @@ const editing = ref(false)
 const error = ref('')
 const busy = ref(false)
 const form = ref(leadForm())
+const originalSourcePerson = ref('')
+const personField = computed(() => sourcePersonField(options.value, form.value.sourcePerson, originalSourcePerson.value))
 const answers = computed(() => editing.value && session.canEditInternalLeads ? form.value : lead.value)
 const reminding = ref(false)
 const day = ref('')
@@ -436,7 +444,6 @@ let version = 0
 let forOrder = false
 let initialAction = ''
 let originalIntent
-let originalSourcePerson
 let savedId
 onLoad((p) => {
   id.value = p.id || ''
@@ -497,7 +504,7 @@ function edit(focusBusiness = false) {
   if (!session.canEditInternalLeads || busy.value || !lead.value) return
   form.value = leadForm(lead.value)
   originalIntent = form.value.intent
-  originalSourcePerson = form.value.sourcePerson
+  originalSourcePerson.value = form.value.sourcePerson
   editing.value = true
   uni.setNavigationBarTitle({ title: '编辑客资' })
   nextTick(() => {
@@ -526,12 +533,12 @@ async function save() {
       id: id.value || savedId,
       form: f,
       originalIntent,
-      originalSourcePerson,
+      originalSourcePerson: originalSourcePerson.value,
       options: options.value,
     })
     // 即使保存后跳转失败，重试也只更新这条已建档的客资。
     savedId = customerId
-    originalSourcePerson = f.sourcePerson.trim()
+    originalSourcePerson.value = f.sourcePerson.trim()
     if (intentError) {
       // 旧接口超时不能确定意向是否已写入，重试时始终发送当前选择。
       originalIntent = undefined
