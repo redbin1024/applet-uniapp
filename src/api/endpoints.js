@@ -488,6 +488,7 @@ export function createEndpoints(baseUrl) {
     customerFollowUpIssueSummary: baseUrl + "mp/ai/customer-follow-up/issue-summary",
     salesKnowledgeSupplements: baseUrl + "mp/ai/customer-sales-knowledge/supplements",
     salesKnowledgeEntries: baseUrl + "mp/ai/customer-sales-knowledge/entries",
+    salesTrainingCards: baseUrl + "mp/ai/customer-sales-knowledge/training-cards",
     customerFollowUpAdvice: baseUrl + "mp/ai/customer-follow-up/advice",
     customerFollowUpAdviceStream: baseUrl + "mp/ai/customer-follow-up/advice/stream",
     customerFollowUpExpertAdvice: baseUrl + "mp/ai/customer-follow-up/expert-advice",

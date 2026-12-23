@@ -1,7 +1,7 @@
 <script setup>
-import { computed, nextTick, ref } from 'vue'
+import { computed, ref } from 'vue'
 import { onLoad, onReady, onUnload } from '@dcloudio/uni-app'
-import dataset from '../cards.js'
+import { useTrainingCards } from '../useTrainingCards.js'
 import { useTrainingAdvice } from '../useTrainingAdvice.js'
 import AiGeneratedLabel from '../../../ui/AiGeneratedLabel.vue'
 import { useShare } from '../../../composables/useShare.js'
@@ -9,23 +9,16 @@ import { useSessionStore } from '../../../stores/session.js'
 
 useShare(useSessionStore())
 
-const { meta, cards } = dataset
-const scenes = meta.scenes || []
-const total = cards.length
-const systemTotal = cards.filter(card => card.sys).length
-const cardsById = new Map(cards.map(card => [card.id, card]))
 const { question, submittedQuestion, streaming, answers, error, ask, clear, retry } = useTrainingAdvice()
+const {
+  total, systemTotal, scenes, scene, systemOnly, filteredCards, expandedIds, loading, loadError,
+  loadCards, pageReady, dispose, onSelectScene, onToggleSystem, onOpenRelated,
+} = useTrainingCards(submittedQuestion)
 const collapsedAnswers = ref({})
-const scene = ref('')
-const systemOnly = ref(false)
-const expandedIds = ref({})
-let initialCardId = ''
 
 const visibleCards = computed(() => {
   const showingAnswers = Boolean(submittedQuestion.value)
-  const items = showingAnswers
-    ? answers.value
-    : cards.filter(card => (!scene.value || card.scene === scene.value) && (!systemOnly.value || card.sys))
+  const items = showingAnswers ? answers.value : filteredCards.value
   return items.map(card => {
     const expanded = showingAnswers ? !collapsedAnswers.value[card.id] : expandedIds.value[card.id]
     return {
@@ -41,20 +34,14 @@ const visibleCards = computed(() => {
 })
 
 onLoad((options = {}) => {
-  const card = cardsById.get(options.id)
-  if (card) {
-    initialCardId = card.id
-    expandedIds.value = { [card.id]: true }
-  }
+  loadCards(options.id)
 })
 
-onReady(() => {
-  if (initialCardId) {
-    scrollToCard(initialCardId)
-  }
+onReady(pageReady)
+onUnload(() => {
+  dispose()
+  clear()
 })
-
-onUnload(clear)
 
 function onQuestionInput(event) {
   question.value = event.detail.value
@@ -65,53 +52,21 @@ function onAsk() {
   if (ask()) collapsedAnswers.value = {}
 }
 
-/** 按销售场景筛选卡片 */
-function onSelectScene(nextScene) {
-  scene.value = nextScene
-  systemOnly.value = false
-  expandedIds.value = {}
-}
-
-/** 切换仅看系统能力卡片筛选 */
-function onToggleSystem() {
-  scene.value = ''
-  systemOnly.value = !systemOnly.value
-  expandedIds.value = {}
-}
-
 /** 展开或收起指定卡片详情 */
 function onToggleCard(id) {
   const toggles = submittedQuestion.value ? collapsedAnswers.value : expandedIds.value
   toggles[id] = !toggles[id]
 }
 
-/** 跳转到关联卡片，若当前被筛选隐藏则先清除筛选再展开定位 */
-async function onOpenRelated(id) {
-  const card = cardsById.get(id)
-  if (!card) return
-  const alreadyVisible = visibleCards.value.some(item => item.id === id)
-  if (!alreadyVisible) {
-    scene.value = ''
-    systemOnly.value = false
-    expandedIds.value = { [id]: true }
-  } else {
-    expandedIds.value = { ...expandedIds.value, [id]: true }
-  }
-  await nextTick()
-  scrollToCard(id)
-}
-
-/** 滚动页面定位到指定卡片 */
-function scrollToCard(id) {
-  wx.pageScrollTo({ selector: `#card-${id}`, duration: 260 })
-}
 </script>
 
 <template>
   <view class="training-page">
     <view class="training-hero">
       <view class="hero-title">月子中心销售实战知识库</view>
-      <view class="hero-stats">{{ total }} 张实战卡 · {{ scenes.length }} 个销售场景 · {{ systemTotal }} 张系统能力卡</view>
+      <view v-if="!loading && !loadError" class="hero-stats">
+        {{ total }} 张实战卡 · {{ scenes.length }} 个销售场景<text v-if="systemTotal"> · {{ systemTotal }} 张系统能力卡</text>
+      </view>
     </view>
 
     <view class="training-toolbar">
@@ -149,6 +104,7 @@ function scrollToCard(id) {
           @tap="onSelectScene(item)"
         >{{ item }}</button>
         <button
+          v-if="systemTotal"
           class="filter-button system-filter"
           :class="{ 'is-selected': systemOnly }"
           @tap="onToggleSystem"
@@ -157,13 +113,20 @@ function scrollToCard(id) {
     </view>
 
     <view v-if="submittedQuestion" class="answer-question">提问：{{ submittedQuestion }}</view>
-    <view v-if="error" class="answer-error">
+    <view v-if="!submittedQuestion && loadError" class="answer-error">
+      <text>{{ loadError }}</text>
+      <button class="filter-button" @tap="loadCards()">重试</button>
+    </view>
+    <view v-else-if="!submittedQuestion && loading" class="result-count">正在加载实战卡…</view>
+    <view v-else-if="error" class="answer-error">
       <text>{{ error }}</text>
       <button class="filter-button" @tap="retry">重试</button>
     </view>
     <view v-else-if="streaming" class="result-count">正在生成实战建议…</view>
     <view v-else class="result-count">{{ visibleCards.length }} 张卡片</view>
-    <view v-if="!submittedQuestion && !visibleCards.length" class="empty-result">没有匹配的卡片</view>
+    <view v-if="!submittedQuestion && !loading && !loadError && !visibleCards.length" class="empty-result">
+      {{ total ? '没有匹配的卡片' : '暂无实战卡' }}
+    </view>
     <view
       v-for="item in visibleCards"
       :key="item.id"
