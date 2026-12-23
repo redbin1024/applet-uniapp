@@ -114,7 +114,42 @@ import {
   comparisonRows,
   reportScope,
 } from '../src/sub-pages/analysis-sub/components/internalReport.js'
-import { dateRange, withMonth, withDates } from '../src/sub-pages/internal/filters.js'
+import { dateRange, leadCategories, withLeadCategory, withMonth, withDates } from '../src/sub-pages/internal/filters.js'
+
+test('仅 818801 用销售人员作为客资标签，按 ID 区分同名人员，普通销售只看本人', () => {
+  const sales = [
+    { id: 52, name: '小李（52）' },
+    { id: '1999999999999999999', name: '小李（1999999999999999999）' },
+  ]
+  const all = { id: '', name: '全部' }
+  for (const tenantId of [818801, '818801']) {
+    const session = { tenantId, role: 'ADMIN' }
+    assert.deepEqual(leadCategories(session, []).tabs, [all])
+    assert.deepEqual(leadCategories(session, sales), {
+      field: 'salesId', tabs: [all, { id: '52', name: sales[0].name }, sales[1]],
+    })
+    const personal = leadCategories({ tenantId, role: 'SALES', userId: '52' }, sales)
+    assert.deepEqual(personal.tabs.map(tab => tab.id), ['', '52'])
+  }
+  const other = leadCategories({ tenantId: '881801', role: 'SALES_MANAGER' }, sales)
+  assert.equal(other.field, 'metric')
+  assert.deepEqual(other.tabs.map(tab => tab.id), ['', 'today', 'overdue', 'unassigned'])
+  assert.deepEqual(leadCategories({ role: 'SALES' }, sales).tabs.map(tab => tab.id), ['', 'today', 'overdue'])
+})
+
+test('按销售切换和恢复全部保留搜索、意向、有效状态及日期，不带旧待办条件', () => {
+  const filter = { keyword: '中心', intent: '高意向', valid: false, queryPeriod: 5, start: '2026-12-01', end: '2026-12-12' }
+  const previous = { ...filter, metric: 'today', salesId: '1' }
+  const next = withLeadCategory(previous, 'salesId', '1999999999999999999', { queryPeriod: 0 })
+  assert.deepEqual(next, { ...filter, salesId: '1999999999999999999' })
+  assert.deepEqual(withLeadCategory(next, 'salesId', '', { queryPeriod: 0 }), filter)
+  assert.equal(previous.salesId, '1')
+  const todo = withLeadCategory(next, 'metric', 'overdue', { queryPeriod: 0 })
+  assert.deepEqual(todo, { keyword: '中心', intent: '高意向', valid: false, salesId: next.salesId, metric: 'overdue' })
+  assert.deepEqual(withLeadCategory(todo, 'metric', '', { queryPeriod: 2 }), {
+    keyword: '中心', intent: '高意向', valid: false, salesId: next.salesId, queryPeriod: 2,
+  })
+})
 
 test('原版分析页沿用总览月份，上方单人或渠道筛选不影响全员对比', () => {
   const { leads, periods, upper, lower } = dashboardPeriods('2027-01-31', '2025-11', 'sales')

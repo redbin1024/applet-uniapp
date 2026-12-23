@@ -24,3 +24,27 @@ export function withMonth(filter, value) {
   const [year, month] = value.split('-').map(Number)
   return { ...rest, queryPeriod: 1, year, month: month - 1 }
 }
+
+export function leadCategories(session, sales) {
+  const tabs = [{ id: '', name: '全部' }]
+  if (String(session.tenantId) === '818801') {
+    for (const person of sales) {
+      if (session.role === 'SALES' && String(person.id) !== String(session.userId)) continue
+      tabs.push({ id: String(person.id), name: person.name })
+    }
+    return { field: 'salesId', tabs }
+  }
+  tabs.push({ id: 'today', name: '今日待办' }, { id: 'overdue', name: '逾期' })
+  if (session.role !== 'SALES') tabs.push({ id: 'unassigned', name: '待分配' })
+  return { field: 'metric', tabs }
+}
+
+export function withLeadCategory(filter, field, value, period) {
+  // 按人筛选保留录入区间，待办则按提醒时间查询。
+  const params = field === 'salesId' ? { ...filter } : withDates(filter)
+  delete params.metric
+  if (value !== '') params[field] = value
+  else if (field === 'salesId') delete params.salesId
+  else Object.assign(params, period)
+  return params
+}

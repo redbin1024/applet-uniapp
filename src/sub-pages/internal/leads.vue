@@ -120,16 +120,16 @@
 
         <view class="tags-section">
           <view class="tags-card">
-            <text class="tags-title">客资分类</text>
+            <text class="tags-title">{{ categories.field === 'salesId' ? '销售人员' : '客资分类' }}</text>
             <view class="tags-list">
               <view
-                v-for="tab in tabs"
-                :key="tab[1]"
+                v-for="tab in categories.tabs"
+                :key="tab.id"
                 class="tag-chip"
-                :class="{ selected: (filter.metric || '') === tab[0] }"
-                @tap="selectCategory(tab[0])"
+                :class="{ selected: activeCategory === tab.id }"
+                @tap="selectCategory(tab.id)"
               >
-                <text class="tag-label">{{ tab[1] }}</text>
+                <text class="tag-label">{{ tab.name }}</text>
               </view>
             </view>
           </view>
@@ -208,7 +208,7 @@
                   </view>
                   <view class="user-details">
                     <view class="user-name-phone">
-                      <text class="user-name">{{ item.name }}</text>
+                      <text class="user-name">{{ item.name || item.centerName }}</text>
                       <view v-if="item.tel" class="phone-wrap" @tap.stop="callLead(item)">
                         <view class="icon-svg icon-phone"></view>
                         <text class="user-phone">
@@ -217,7 +217,9 @@
                       </view>
                     </view>
 
-                    <view class="user-sales">{{ item.centerName }}</view>
+                    <view v-if="item.name && item.centerName && item.centerName !== item.name" class="user-sales">
+                      {{ item.centerName }}
+                    </view>
                     <view v-if="!isSalesRole && !item.orders" class="user-sales">
                       <view class="icon-svg icon-user-small"></view>
                       <text>业务负责人：</text>
@@ -235,7 +237,7 @@
                   </view>
                 </view>
 
-                <view class="intent-badge-group">
+                <view v-if="item.intent || Number(item.contracted)" class="intent-badge-group">
                   <view
                     v-if="item.intent"
                     class="intent-badge"
@@ -253,20 +255,18 @@
                 </view>
               </view>
 
-              <view v-if="session.canViewTrajectory" class="last-operation">
-                最近操作：{{ item.lastOperationTime || '暂无记录' }}
+              <view v-if="session.canViewTrajectory || !item.orders" class="item-tracking">
+                <view v-if="session.canViewTrajectory">最近操作：{{ item.lastOperationTime || '暂无记录' }}</view>
+                <template v-if="!item.orders">
+                  <view>最近跟进：{{ item.lastFollow || '暂无' }}</view>
+                  <view v-if="item.due" class="due">提醒：{{ item.due }} {{ item.description }}</view>
+                </template>
               </view>
               <view v-if="item.orders" class="item-footer">
                 <text class="sales-name">签约 {{ item.orders }} 单</text>
                 <text class="text-amber-600">{{ money(item.amount) }} ›</text>
               </view>
               <template v-else>
-                <view class="item-tracking">
-                  <view class="tracking-log">
-                    <text class="log-note">最近跟进：{{ item.lastFollow || '暂无' }}</text>
-                  </view>
-                  <view v-if="item.due" class="due">提醒：{{ item.due }} {{ item.description }}</view>
-                </view>
                 <view class="item-meta-row">
                   <view class="meta-tag">
                     <text class="meta-label">渠道：</text>
@@ -364,7 +364,7 @@ import PageNavigation from '../../ui/PageNavigation.vue'
 import { formatWan, maskPhone } from '../../utils/formatters.js'
 import { internalApi, cards, drill, money, rate, download, callLead } from '../../api/internal.js'
 import { useList } from './list.js'
-import { dateRange, withDates } from './filters.js'
+import { dateRange, leadCategories, withDates, withLeadCategory } from './filters.js'
 import FilterBar from './FilterBar.vue'
 
 const {
@@ -384,12 +384,8 @@ const {
 } = useList('leads')
 const drawer = ref('')
 const isSalesRole = computed(() => session.role === 'SALES')
-const tabs = [
-  ['', '全部'],
-  ['today', '今日待办'],
-  ['overdue', '逾期'],
-]
-if (!isSalesRole.value) tabs.push(['unassigned', '待分配'])
+const categories = computed(() => leadCategories(session, options.value.sales))
+const activeCategory = computed(() => String(filter[categories.value.field] ?? ''))
 const tabList = [...intentLevels, '全部'].map((name) => ({
   name,
   value: name === '全部' ? undefined : name,
@@ -439,15 +435,8 @@ watch(busy, async (loading) => {
   }
 })
 
-// 待办按提醒时间筛选，不受录入月份限制。
-function selectCategory(metric) {
-  const params = withDates(filter)
-  if (metric) params.metric = metric
-  else {
-    delete params.metric
-    Object.assign(params, conditions.value)
-  }
-  replace(params)
+function selectCategory(value) {
+  replace(withLeadCategory(filter, categories.value.field, value, conditions.value))
 }
 function exportList() {
   if (caption.value) return download('leads', filter)
@@ -565,10 +554,10 @@ function detail(row) {
 .edit-icon {
   -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7'/%3E%3Cpath d='M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z'/%3E%3C/svg%3E");
 }
-.last-operation {
-  margin-bottom: 18rpx;
-  font-size: 24rpx;
-  color: #556780;
+.tag-chip {
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
 }
 .tag-chip.selected {
   background: #2563eb;
@@ -582,14 +571,55 @@ function detail(row) {
   text-align: center;
   color: #64748b;
 }
-.due {
-  margin-top: 8rpx;
-  font-size: 24rpx;
-  color: #d97706;
+.item-user-info {
+  align-items: flex-start;
+  gap: 16rpx;
 }
-.item-footer,
+.avatar-bg {
+  width: 64rpx;
+  height: 64rpx;
+}
+.user-name-phone {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8rpx;
+}
+.user-name {
+  font-size: 30rpx;
+  line-height: 1.45;
+}
+.intent-badge,
+.contract-badge {
+  padding: 6rpx 14rpx;
+  white-space: nowrap;
+}
+/* 自营客资的头像只属于头部，下面的记录、渠道和操作共用整行宽度。 */
+.item-tracking {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  margin: 0 0 16rpx;
+  padding: 16rpx 20rpx;
+  background: #f1f5fb;
+  font-size: 24rpx;
+  color: #475569;
+}
+.due {
+  color: #b45309;
+}
 .item-meta-row {
-  flex-wrap: wrap;
+  margin-left: 0;
+  padding: 0 0 20rpx;
+  gap: 10rpx 20rpx;
+}
+.meta-tag {
+  max-width: 100%;
+}
+.meta-label {
+  flex-shrink: 0;
+}
+.item-footer {
+  padding-left: 0;
 }
 .source-person {
   max-width: 200rpx;
