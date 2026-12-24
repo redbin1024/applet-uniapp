@@ -3,6 +3,10 @@ import { apiRequest, endpoints } from './client.js'
 import { getSessionStore } from '../stores/session.js'
 import { formatInternalFollowUp } from '../utils/followUp.js'
 
+// 多层页面都能感知写入，例如详情进入跟进页后再逐级返回。
+let leadRevision = 0
+export const getLeadRevision = () => leadRevision
+
 export async function internalApi(path, data = {}, method = 'GET') {
   const session = getSessionStore()
   const { token, tenantId } = session
@@ -13,6 +17,9 @@ export async function internalApi(path, data = {}, method = 'GET') {
     headers: { 'X-Tenant-ID': tenantId },
   })
   if (token !== session.token || tenantId !== session.tenantId) throw new Error('登录身份已变更')
+  if (method === 'POST' && /^(leads|orders)(\/|$)/.test(path) && !path.endsWith('/advice')) {
+    leadRevision++
+  }
   if (path === 'options') {
     const sales = result.data.sales
     const names = new Map()

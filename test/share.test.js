@@ -131,6 +131,41 @@ test('全局 Mixin 的 onLoad 仅在页面实例调用 wx.showShareMenu', () => 
   }
 })
 
+test('内部销售仅在首页开放分享，按钮和微信菜单都转发到不带账号参数的首页', t => {
+  const session = getSessionStore()
+  const originalProfile = session.profile
+  const originalWx = globalThis.wx
+  const originalUni = globalThis.uni
+  t.after(() => {
+    session.profile = originalProfile
+    if (originalWx === undefined) delete globalThis.wx
+    else globalThis.wx = originalWx
+    if (originalUni === undefined) delete globalThis.uni
+    else globalThis.uni = originalUni
+  })
+
+  const calls = []
+  globalThis.wx = { showShareMenu: ({ menus }) => calls.push(['show', menus]) }
+  globalThis.uni = { hideShareMenu: ({ menus }) => calls.push(['hide', menus]) }
+  session.profile = { businessType: 'INTERNAL_SALES', tenantId: '818801', companyName: '测试公司' }
+  const mixin = createGlobalShareMixin()
+  const home = { $: {}, $mpType: 'page', $scope: { route: HOME_PATH.slice(1) } }
+  useShare(session, () => session.companyName, home.$)
+  mixin.onLoad.call(home)
+  for (const from of ['button', 'menu']) {
+    assert.deepEqual(mixin.onShareAppMessage.call(home, { from }), {
+      title: '测试公司',
+      path: HOME_PATH,
+      imageUrl: SHARE_COVER,
+    })
+  }
+
+  mixin.onLoad.call({ $mpType: 'page', $scope: { route: 'sub-pages/internal/leads' } })
+  mixin.onLoad.call({ $mpType: 'page' })
+  const menus = ['shareAppMessage', 'shareTimeline']
+  assert.deepEqual(calls, [['show', menus], ['hide', menus], ['hide', menus]])
+})
+
 test('shareRuntimeHooks 插件仅对 pages.json 中的页面 SFC 按位或注入分享钩子标记', () => {
   const plugin = shareRuntimeHooks()
   plugin.buildStart()

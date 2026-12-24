@@ -50,10 +50,7 @@ async function initHome() {
       return
     }
   }
-  if (session.internal) {
-    uni.hideShareMenu?.({ menus: ['shareAppMessage', 'shareTimeline'] })
-    return
-  }
+  if (session.internal) return
   if (session.role === 'NURSE') refresh()
   const token = session.token
   if (birthdayTemplateToken === token || session.birthdayTemplateId) return
@@ -113,7 +110,7 @@ const { run: onQuitTap } = useTask(async () => {
       <text class="header-title">{{ pageTitle }}</text>
     </view>
     <view class="header-right">
-      <button v-if="!session.internal" open-type="share" class="header-btn share-btn-reset">
+      <button open-type="share" class="header-btn share-btn-reset">
         <text class="header-btn-text">分享</text>
       </button>
       <view v-if="session.isBusinessRole" class="header-btn" @tap="onInstallTap">

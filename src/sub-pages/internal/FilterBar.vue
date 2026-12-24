@@ -47,11 +47,11 @@
             {{ label }}
           </view>
         </view>
-        <view class="export-date-row">
+        <view v-if="orders || shortcut === '自定义'" class="export-date-row">
           <picker
             mode="date"
             :value="start"
-            :end="options.today"
+            :end="orders ? options.today : end || options.today"
             @change="changeDate('start', $event.detail.value)"
           >
             <view class="export-date-btn">
@@ -80,9 +80,9 @@
   </view>
 </template>
 <script setup>
-import { intentLevels } from './leadForm.js'
+import { directions, intentLevels } from './leadForm.js'
 import { computed, ref } from 'vue'
-import { dateRange, withDates } from './filters.js'
+import { dateRange, leadPeriod, leadPeriodLabel, leadPeriods, withDates, withLeadPeriod } from './filters.js'
 import { feedback } from '../../api/internal.js'
 const props = defineProps({
   filter: Object,
@@ -95,22 +95,21 @@ const emit = defineEmits(['apply', 'close'])
 const draft = ref({ ...props.filter })
 const start = ref(props.filter.start || '')
 const end = ref(props.filter.end || '')
-const shortcut = ref(
-  props.filter.year
-    ? '所选月份'
-    : props.filter.queryPeriod === 0
-      ? '本月'
-      : props.filter.queryPeriod === 2
-        ? '当日'
-        : '',
-)
-if (shortcut.value && !props.filter.year && props.options.today) {
+function initialShortcut() {
+  if (!props.orders) return leadPeriodLabel(props.filter)
+  if (props.filter.year) return '所选月份'
+  if (props.filter.queryPeriod === 0) return '本月'
+  if (props.filter.queryPeriod === 2) return '当日'
+  return ''
+}
+const shortcut = ref(initialShortcut())
+if (props.orders && shortcut.value && !props.filter.year && props.options.today) {
   const range = dateRange(props.options.today, shortcut.value)
   start.value = range.start
   end.value = range.end
 }
-const shortcuts = ['不限', '当日', '本周', '本月']
-if (props.filter.year) shortcuts.unshift('所选月份')
+const shortcuts = props.orders ? ['不限', '当日', '本周', '本月'] : leadPeriods
+if (props.orders && props.filter.year) shortcuts.unshift('所选月份')
 const people = computed(() => [{ name: '不限' }, ...props.options.sales])
 const salesIndex = computed(() =>
   Math.max(
@@ -120,6 +119,11 @@ const salesIndex = computed(() =>
 )
 const any = { name: '不限' }
 const fields = [
+  {
+    key: 'direction',
+    title: '客户方向',
+    choices: [any, ...directions.map((name) => ({ name, value: name }))],
+  },
   {
     key: 'valid',
     title: '有效状态',
@@ -141,11 +145,16 @@ function choose(key, value) {
   else draft.value[key] = value
 }
 function changeDate(key, value) {
-  shortcut.value = ''
+  shortcut.value = props.orders ? '' : '自定义'
   if (key === 'start') start.value = value
   else end.value = value
 }
 function selectDate(label) {
+  if (!props.orders) {
+    shortcut.value = label
+    delete draft.value.metric
+    return
+  }
   if (!props.options.today) return feedback('日期加载中，请稍后再试')
   shortcut.value = label
   const range = label === '不限' || label === '所选月份' ? {} : dateRange(props.options.today, label)
@@ -153,15 +162,26 @@ function selectDate(label) {
   end.value = range.end || ''
 }
 function reset() {
-  for (const key of ['salesId', 'valid', 'contracted', 'intent']) delete draft.value[key]
-  selectDate('不限')
+  for (const key of ['salesId', 'valid', 'contracted', 'intent', 'direction']) delete draft.value[key]
+  if (!props.orders) {
+    delete draft.value.metric
+    start.value = ''
+    end.value = ''
+  }
+  selectDate(props.orders ? '不限' : '全部')
 }
 function apply() {
   try {
-    let params = withDates(draft.value, start.value, end.value)
-    if (shortcut.value === '所选月份') params = draft.value
-    if (shortcut.value === '本月' || shortcut.value === '当日') {
+    let params
+    if (!props.orders) {
+      const period = leadPeriod(shortcut.value, start.value, end.value)
+      params = draft.value.metric ? withDates(draft.value) : withLeadPeriod(draft.value, period)
+    } else if (shortcut.value === '所选月份') {
+      params = draft.value
+    } else if (shortcut.value === '本月' || shortcut.value === '当日') {
       params = { ...withDates(draft.value), queryPeriod: shortcut.value === '本月' ? 0 : 2 }
+    } else {
+      params = withDates(draft.value, start.value, end.value)
     }
     emit('apply', params)
     emit('close')
@@ -174,5 +194,8 @@ function apply() {
 @import '../sales-section-sub/salesSection/sales-list.scss';
 .filters {
   max-height: 66vh;
+}
+.export-date-row picker {
+  flex: 1;
 }
 </style>

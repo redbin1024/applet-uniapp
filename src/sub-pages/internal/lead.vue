@@ -1,9 +1,18 @@
 <template>
   <page-meta :page-style="followUpPanelVisible ? 'overflow: hidden;' : 'overflow: auto;'" />
   <view class="lead-page">
-    <view v-if="!id && !session.canEditInternalLeads" class="empty">管理员仅可查看客资</view>
+    <view v-if="id === '' && !session.canEditInternalLeads" class="empty">管理员仅可查看客资</view>
     <view v-else-if="error" class="empty" @tap="refresh">{{ error }} · 点击重试</view>
-    <view v-else-if="!options" class="empty">正在读取客资…</view>
+    <view v-else-if="!ready && !lead" class="panel contact loading-contact">
+      <view class="row">
+        <view class="avatar"></view>
+        <view class="grow">
+          <view class="loading-line"></view>
+          <view class="loading-line secondary-line"></view>
+        </view>
+      </view>
+      <view class="row phone-row small">正在读取客资…</view>
+    </view>
 
     <template v-else>
       <template v-if="editing && session.canEditInternalLeads">
@@ -127,7 +136,7 @@
               <view class="name">{{ lead.name }}<text class="required-mark">*</text></view>
               <view class="center">{{ lead.centerName }}<text class="required-mark">*</text></view>
             </view>
-            <view v-if="!session.canEditInternalLeads" class="intent-badge" :class="intentClass(lead.intent)">
+            <view v-if="!ready || !session.canEditInternalLeads" class="intent-badge" :class="intentClass(lead.intent)">
               {{ lead.intent || '意向未填' }}
             </view>
             <picker v-else :range="intents" :value="intentIndex" :disabled="busy" @change="changeIntent">
@@ -136,13 +145,13 @@
               </view>
             </picker>
           </view>
-          <view v-if="lead.tel" class="row phone-row" @tap="callLead(lead)">
+          <view v-if="lead.tel" class="row phone-row" @tap="ready && callLead(lead)">
             <text class="phone">{{ lead.tel }}</text>
-            <view class="call"><view class="icon-svg icon phone-icon" />拨打电话</view>
+            <view v-if="ready" class="call"><view class="icon-svg icon phone-icon" />拨打电话</view>
           </view>
           <view v-else class="row phone-row">
             <text class="muted">暂未填写联系方式</text>
-            <text v-if="session.canEditInternalLeads" class="action" @tap="edit()">补充电话</text>
+            <text v-if="ready && session.canEditInternalLeads" class="action" @tap="edit()">补充电话</text>
           </view>
           <view v-if="session.canViewTrajectory" class="row line">
             <text class="label">最近操作时间</text>
@@ -150,7 +159,7 @@
           </view>
         </view>
 
-        <view class="panel">
+        <view v-if="ready" class="panel">
           <view class="row section-head">
             <text class="heading">客资信息</text>
             <text class="small"><text class="required-mark">*</text> 为必填项</text>
@@ -216,7 +225,7 @@
         </view>
       </template>
 
-      <view v-if="answers" id="business-questions" class="panel">
+      <view v-if="ready && answers" id="business-questions" class="panel">
         <view class="row">
           <text class="heading">业务沟通</text>
           <text v-if="session.canEditInternalLeads" class="small">选“是”后需填写备注</text>
@@ -281,7 +290,7 @@
           </button>
         </view>
       </template>
-      <template v-else-if="lead">
+      <template v-else-if="lead && ready">
         <view class="panel">
           <view class="row section-head">
             <text class="heading">跟进与提醒</text>
@@ -340,7 +349,7 @@
             <view v-if="historyError" class="history-status" @tap="loadHistory">
               {{ historyError.message || '跟进记录加载失败' }} · 点击重试
             </view>
-            <view v-else-if="historyLoading" class="history-status">正在读取跟进记录…</view>
+            <view v-else-if="historyLoading || historyCount == null" class="history-status">正在读取跟进记录…</view>
             <view v-else-if="!historyRows.length" class="history-status">暂无跟进记录</view>
             <view v-else-if="moreHistory" class="action" @tap="loadHistory">
               查看更早跟进（剩余 {{ historyCount - historyRows.length }} 条）<view class="chevron down" />
@@ -393,18 +402,21 @@
   </view>
 </template>
 <script setup>
-import { computed, nextTick, ref } from 'vue'
+import { computed, getCurrentInstance, nextTick, ref } from 'vue'
 import { onLoad, onShow, onHide, onUnload } from '@dcloudio/uni-app'
 import { useSessionStore } from '../../stores/session.js'
 import { usePagination } from '../../composables/usePagination.js'
 import { useFollowUpAiAdvice } from '../../composables/useFollowUpAiAdvice.js'
 import AiAdvicePanel from '../../ui/AiAdvicePanel.vue'
-import { internalApi, feedback, openInternal, callLead, fetchInternalFollowUps } from '../../api/internal.js'
+import { internalApi, feedback, openInternal, callLead, fetchInternalFollowUps, getLeadRevision } from '../../api/internal.js'
 import { businesses, directions, intentLevels, internalSources, leadForm, saveLead, sourcePersonField } from './leadForm.js'
 
 const session = useSessionStore()
-const id = ref('')
+const { token, tenantId } = session
+const instance = getCurrentInstance()
+const id = ref(null)
 const options = ref(null)
+const ready = computed(() => !!options.value)
 const lead = ref(null)
 const expanded = ref(true)
 const {
@@ -441,6 +453,7 @@ const region = computed(() => {
 })
 
 let version = 0
+let historyRevision = -1
 let forOrder = false
 let initialAction = ''
 let originalIntent
@@ -451,24 +464,43 @@ onLoad((p) => {
   initialAction = p.action
   editing.value = !id.value && session.canEditInternalLeads
   if (editing.value) uni.setNavigationBarTitle({ title: '新增客资' })
+  if (id.value && !initialAction) {
+    // 只预览列表中展示过的联系信息，等接口确认最新资料后再开放操作。
+    instance.proxy.getOpenerEventChannel?.()?.once?.('leadPreview', row => {
+      if (lead.value || error.value || String(row.customerId) !== String(id.value)) return
+      lead.value = row
+    })
+  }
 })
 onShow(refresh)
 onHide(() => {
   if (followUpPanelVisible.value) closeFollowUpPanel()
 })
-onUnload(abortFollowUpAnalysis)
+onUnload(() => {
+  version++
+  abortFollowUpAnalysis()
+})
 async function refresh() {
+  if (session.token !== token || session.tenantId !== tenantId) return uni.reLaunch({ url: '/pages/freshIndex/index' })
   if (!id.value && !session.canEditInternalLeads) return
   error.value = ''
   const v = ++version
+  const revision = getLeadRevision()
   try {
-    const data = await internalApi('options')
-    const row = id.value ? (await internalApi('leads', { customerId: id.value })).rows[0] : null
+    const [data, result] = await Promise.all([
+      internalApi('options'),
+      id.value ? internalApi('leads', { customerId: id.value }) : null,
+    ])
     if (v !== version) return
+    const row = result?.rows[0]
     if (id.value && !row) throw new Error('客资不存在或已转交')
+    const historyChanged = historyRevision !== revision || historyCount.value == null || lead.value?.lastFollow !== row?.lastFollow
     options.value = data
     lead.value = row ? { ...row, ...leadForm(row) } : null
-    if (row) refreshHistory()
+    if (row && historyChanged) {
+      historyRevision = revision
+      refreshHistory()
+    }
     suggestion.value = ''
     if (row && initialAction === 'edit') edit()
     if (row && initialAction === 'remind') toggleReminder()

@@ -115,7 +115,7 @@ export function useShare(sessionOrConfig, getTitle, targetInstance = getCurrentI
 }
 
 /**
- * 创建全局分享 Mixin，在 main.js 中挂载后为所有页面统一开启转发菜单并接管转发好友/朋友圈回调。
+ * 创建全局分享 Mixin，统一管理转发菜单和分享回调。内部销售账号仅允许分享首页。
  *
  * @returns {Record<string, Function>} Vue 全局 Mixin 对象
  */
@@ -123,7 +123,8 @@ export function createGlobalShareMixin() {
   return {
     onLoad() {
       if (this?.$mpType && this.$mpType !== 'page') return
-      if (getSessionStore().internal) {
+      const isHome = this?.$scope?.route === HOME_PATH.slice(1)
+      if (getSessionStore().internal && !isHome) {
         uni.hideShareMenu?.({ menus: ['shareAppMessage', 'shareTimeline'] })
         return
       }

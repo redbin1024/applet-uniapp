@@ -34,6 +34,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 16rpx;
   padding: 0 40rpx 30rpx;
   background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(20px);
@@ -44,10 +45,12 @@
 .header-left {
   display: flex;
   align-items: center;
+  min-width: 0;
   gap: 20rpx;
 }
 .logo-wrapper {
   position: relative;
+  flex-shrink: 0;
   width: 80rpx;
   height: 80rpx;
   border-radius: 20rpx;
@@ -75,6 +78,12 @@
   flex-direction: column;
 }
 .header-title {
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
   font-size: 36rpx;
   font-weight: bold;
   color: #1e293b;
@@ -85,6 +94,8 @@
 }
 .header-right {
   display: flex;
+  flex-shrink: 0;
+  white-space: nowrap;
   align-items: center;
   gap: 16rpx;
 }

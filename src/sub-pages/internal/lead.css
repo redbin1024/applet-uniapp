@@ -37,6 +37,21 @@
   font-size: 40rpx;
   font-weight: 600;
 }
+.loading-contact .avatar,
+.loading-line {
+  height: 90rpx;
+  background: #e8eef8;
+}
+.loading-line {
+  width: 42%;
+  height: 32rpx;
+  border-radius: 8rpx;
+}
+.secondary-line {
+  margin-top: 14rpx;
+  width: 72%;
+  height: 24rpx;
+}
 .center {
   margin-top: 6rpx;
   color: #556883;

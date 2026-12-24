@@ -1,0 +1,331 @@
+@use 'sass:list';
+@use '../sales-section-sub/salesSection/sales-list.scss';
+
+.filter-tabs {
+  gap: 22rpx;
+}
+.direction-filter {
+  display: flex;
+  gap: 8rpx;
+  align-items: center;
+  font-size: 24rpx;
+  color: #475569;
+}
+.direction-label {
+  font-weight: 600;
+  margin-right: 6rpx;
+}
+.direction-tab {
+  flex: 1;
+  padding: 14rpx 0;
+  text-align: center;
+  border-radius: 16rpx;
+  background: #f5f7fb;
+}
+.direction-tab.selected {
+  color: #1d4ed8;
+  background: #e4efff;
+  font-weight: 600;
+}
+.caption {
+  flex: 1;
+  color: #64748b;
+  font-size: 24rpx;
+}
+.funnel-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14rpx;
+}
+.funnel-cell {
+  padding: 20rpx 16rpx;
+}
+.funnel-value {
+  font-size: 46rpx;
+  overflow-wrap: anywhere;
+}
+.tag-chip {
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.tag-chip.selected {
+  background: #2563eb;
+}
+.tag-chip.selected .tag-label {
+  color: white;
+}
+.list-hint {
+  padding: 40rpx 12rpx;
+  font-size: 26rpx;
+  text-align: center;
+  color: #64748b;
+}
+.scope-note {
+  margin-top: 18rpx;
+  font-size: 22rpx;
+  color: #64748b;
+}
+.funnel-label {
+  font-size: 24rpx;
+  white-space: nowrap;
+}
+.funnel-pct {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 22rpx;
+}
+
+.custom-date-row {
+  height: 74rpx;
+  box-sizing: border-box;
+}
+.stats-body {
+  position: relative;
+}
+.stats-retry {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, .94);
+  color: #a84608;
+  font-size: 26rpx;
+}
+.updating {
+  pointer-events: none;
+  position: relative;
+}
+// 短请求无需闪过加载提示，较慢的查询在原内容上方提示。
+.updating::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4rpx;
+  border-radius: 4rpx;
+  background: #81aaff;
+  opacity: 0;
+  animation: show-progress .15s .25s forwards;
+}
+@keyframes show-progress {
+  to { opacity: 1; }
+}
+
+.list-section {
+  padding: 24rpx 24rpx 0;
+  // 结果不足一屏也保留筛选区的滚动空间。
+  min-height: 100vh;
+}
+.list-card {
+  background: white;
+  border: 1rpx solid #e6eef9;
+  border-radius: 28rpx;
+}
+.intent-tabs {
+  padding: 24rpx 18rpx 6rpx;
+  gap: 10rpx;
+  border-bottom: none;
+}
+.intent-tab {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  height: 74rpx;
+  padding: 0;
+  border: 0;
+  border-radius: 999rpx;
+  gap: 3rpx;
+  transition: none;
+  white-space: nowrap;
+}
+.intent-name {
+  font-size: 26rpx;
+  font-weight: 700;
+}
+.intent-count {
+  margin-top: 0;
+  font-size: 22rpx;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+$intents: (
+  high: (#204fc5, #e6efff),
+  medium: (#af4708, #fff0df),
+  low: (#05734e, #ddf7ed),
+  all: (#384b68, #eff3f9),
+);
+@each $key, $colors in $intents {
+  .intent-tab.#{$key} {
+    color: list.nth($colors, 1);
+    background: list.nth($colors, 2);
+  }
+  .intent-tab.#{$key}.active, .intent-tag.#{$key} {
+    color: white;
+    background: list.nth($colors, 1);
+  }
+}
+
+.customer-list {
+  gap: 24rpx;
+  padding-top: 24rpx;
+}
+.lead-card {
+  overflow: hidden;
+  background: white;
+  border-radius: 28rpx;
+  border: 1rpx solid #e6eef9;
+  box-shadow: 0 8rpx 24rpx rgba(15, 39, 81, .045);
+  color: #17233c;
+  font-size: 24rpx;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.lead-main {
+  padding: 26rpx 26rpx 18rpx;
+}
+.lead-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+}
+.lead-avatar {
+  flex: none;
+  width: 78rpx;
+  line-height: 78rpx;
+  text-align: center;
+  background: linear-gradient(135deg, #e5f0ff, #dce7ff);
+  border-radius: 23rpx;
+  font-size: 34rpx;
+  color: #204fc5;
+  font-weight: 700;
+}
+.lead-info {
+  flex: 1;
+  min-width: 0;
+}
+.lead-identity, .lead-meta, .lead-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8rpx 12rpx;
+}
+.lead-name {
+  font-size: 32rpx;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.lead-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 6rpx;
+  padding: 4rpx 12rpx;
+  background: #f1f5f9;
+  color: #455673;
+  border-radius: 999rpx;
+  font-size: 23rpx;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.lead-phone .icon-phone {
+  width: 22rpx;
+  height: 22rpx;
+  color: #3975d6;
+}
+.lead-meta, .lead-center {
+  color: #62718a;
+  margin-top: 8rpx;
+  font-size: 23rpx;
+}
+.meta-time {
+  white-space: nowrap;
+}
+.meta-time::before {
+  content: '·';
+  margin-right: 12rpx;
+  color: #94a3b8;
+}
+.followed { color: #05734e; }
+.pending { color: #ad4b0f; }
+.lead-badges {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  flex-shrink: 0;
+  align-items: flex-end;
+}
+.intent-tag, .signed-tag {
+  padding: 6rpx 16rpx;
+  border-radius: 999rpx;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.signed-tag {
+  color: #05734e;
+  background: #e4f9f0;
+  font-size: 22rpx;
+}
+.lead-due {
+  margin-top: 14rpx;
+  background: #fff7ea;
+  color: #9a450d;
+  border-radius: 14rpx;
+  padding: 12rpx 16rpx;
+}
+.lead-toolbar, .lead-actions, .reminder-link, .lead-btn {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  white-space: nowrap;
+}
+.lead-toolbar {
+  margin-top: 18rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #edf2f7;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.detail-link, .reminder-link {
+  font-size: 24rpx;
+  line-height: 56rpx;
+  font-weight: 500;
+  color: #43526b;
+}
+.reminder-link {
+  color: #965013;
+  gap: 4rpx;
+}
+.reminder-link .icon-svg, .lead-btn .icon-svg {
+  width: 24rpx;
+  height: 24rpx;
+}
+.lead-actions {
+  margin-left: auto;
+}
+.lead-btn {
+  gap: 6rpx;
+  border-radius: 999rpx;
+  padding: 0 19rpx;
+  height: 56rpx;
+  border: 1rpx solid #c6d9fc;
+  background: #eff5ff;
+  font-weight: 600;
+  color: #204fc5;
+}
+.lead-btn.ai {
+  border-color: transparent;
+  background: linear-gradient(125deg, #4078f5, #5656e5);
+  color: white;
+  box-shadow: 0 6rpx 12rpx rgba(61, 99, 233, .18);
+}
+.lead-facts {
+  gap: 6rpx 20rpx;
+  font-size: 23rpx;
+  line-height: 1.55;
+  color: #516380;
+}
+.lead-facts view {
+  flex-basis: 100%;
+}

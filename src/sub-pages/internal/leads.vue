@@ -29,50 +29,55 @@
               <view class="stats-filters">
                 <view class="filter-tabs">
                   <view
-                    v-for="(item, index) in timeTabList"
-                    :key="index"
+                    v-for="label in leadPeriods"
+                    :key="label"
                     class="filter-tab"
-                    :class="{ active: timeTabIndex === index }"
-                    @tap="handleSwitchTimeTab(index)"
+                    :class="{ active: activePeriod === label }"
+                    @tap="selectPeriod(label)"
                   >
-                    <text>{{ item.name }}</text>
+                    <text>{{ label }}</text>
                     <view class="filter-tab-line"></view>
                   </view>
                 </view>
               </view>
             </view>
 
-            <!-- 本月固定区间展示 -->
-            <view v-if="timeTabIndex === 1" class="custom-date-row">
+            <!-- 各个时间选项保留同样的日期行高度。 -->
+            <view v-if="activePeriod === '本月'" class="custom-date-row">
               <view class="date-picker-box">{{ monthStartDate }}</view>
               <text class="date-sep">至</text>
               <view class="date-picker-box">{{ monthEndDate }}</view>
             </view>
 
-            <!-- 历史自定义区间选择器 -->
-            <view v-if="timeTabIndex === 2" class="custom-date-row">
+            <view v-else-if="activePeriod === '自定义'" class="custom-date-row">
               <picker
                 mode="date"
-                :end="endDate || options.today"
-                :value="startDate"
-                @change="handleStartDateChange"
+                :end="period.end || options.today"
+                :value="period.start"
+                @change="selectPeriod('自定义', $event.detail.value, period.end)"
               >
-                <view class="date-picker-box">{{ startDate || '开始日期' }}</view>
+                <view class="date-picker-box">{{ period.start }}</view>
               </picker>
               <text class="date-sep">至</text>
               <picker
                 mode="date"
-                :start="startDate"
+                :start="period.start"
                 :end="options.today"
-                :value="endDate"
-                @change="handleEndDateChange"
+                :value="period.end"
+                @change="selectPeriod('自定义', period.start, $event.detail.value)"
               >
-                <view class="date-picker-box">{{ endDate || '结束日期' }}</view>
+                <view class="date-picker-box">{{ period.end }}</view>
               </picker>
             </view>
 
+            <view v-else class="custom-date-row">
+              <text class="date-picker-box">录入时间</text>
+              <text class="date-picker-box">{{ activePeriod === '本日' ? options.today : '全部日期' }}</text>
+            </view>
+
             <view v-if="!stats" class="list-hint" @tap="refreshStats">{{ statsError || '加载中…' }}</view>
-            <template v-else>
+            <view v-else class="stats-body" :class="{ updating: statsPending }">
+              <view v-if="statsError" class="stats-retry" @tap="refreshStats">{{ statsError }}</view>
               <view class="funnel-grid">
                 <view v-for="cell in funnel" :key="cell.key" class="funnel-cell" @tap="openStats(cell.key)">
                   <view class="funnel-head">
@@ -99,7 +104,7 @@
                 </view>
               </view>
               <view class="scope-note">有效客资按本期新增统计，成交客户按本期签约去重，含老客。</view>
-            </template>
+            </view>
           </view>
         </view>
 
@@ -142,206 +147,143 @@
           <view v-if="!caption" class="intent-tabs">
             <view
               v-for="(item, index) in tabList"
-              :key="index"
+              :key="item.name"
               class="intent-tab"
-              :class="[
-                index === 0
-                  ? 'intent-high'
-                  : index === 1
-                    ? 'intent-medium'
-                    : index === 2
-                      ? 'intent-low'
-                      : 'intent-all',
-                { active: currentIndex === index },
-              ]"
+              :class="[intentClass(item.name), { active: currentIndex === index }]"
+              :aria-selected="currentIndex === index"
               @tap="set('intent', item.value)"
             >
               <text class="intent-name">{{ item.name }}</text>
-              <text class="intent-count" :style="{ opacity: currentIndex === index ? 1 : 0.6 }">
-                ({{ counts[index] ?? '–' }})
-              </text>
-              <view v-if="currentIndex === index" class="active-line"></view>
+              <text class="intent-count">({{ error ? '–' : counts[index] ?? '–' }})</text>
             </view>
           </view>
 
           <view class="list-filters-col">
+            <view v-if="!caption" class="direction-filter">
+              <text class="direction-label">客户方向</text>
+              <view
+                v-for="direction in directionTabs"
+                :key="direction"
+                class="direction-tab"
+                :class="{ selected: (filter.direction || '全部') === direction }"
+                @tap="set('direction', direction === '全部' ? '' : direction)"
+              >{{ direction }}</view>
+            </view>
+            <view v-if="showSearch" class="search-wrap">
+              <view class="icon-svg icon-search search-icon"></view>
+              <input
+                type="text"
+                placeholder="中心、联系人或电话"
+                class="search-input"
+                confirm-type="search"
+                :value="filter.keyword || ''"
+                @input="search($event)"
+                @confirm="search($event, true)"
+              />
+            </view>
             <view class="search-export-row">
-              <view class="search-wrap">
-                <view class="icon-svg icon-search search-icon"></view>
-                <input
-                  type="text"
-                  placeholder="中心、联系人或电话"
-                  class="search-input"
-                  confirm-type="search"
-                  :value="filter.keyword || ''"
-                  @input="search($event)"
-                  @confirm="search($event, true)"
-                />
+              <view v-if="!caption" class="filter-picker-btn" @tap="drawer = 'filter'">
+                <text class="filter-label">筛选</text>
+                <text class="filter-value">{{ filterLabel }}</text>
+                <view class="icon-svg icon-chevron-down"></view>
               </view>
+              <text v-else class="caption">{{ caption }} · {{ total }} 人</text>
               <view v-if="filter.metric !== 'deal'" class="export-btn" @tap="exportList">
                 <view class="icon-svg icon-download"></view>
                 <text>导出客资</text>
               </view>
             </view>
-            <view v-if="!caption" class="filter-row">
-              <view class="filter-picker-btn" @tap="drawer = 'filter'">
-                <text class="filter-label">筛选:</text>
-                <text class="filter-value">{{ filterLabel }}</text>
-                <view class="icon-svg icon-chevron-down"></view>
-              </view>
-            </view>
-            <text v-else class="filter-label">{{ caption }} · {{ total }} 人</text>
           </view>
+        </view>
 
-          <view class="customer-list">
-            <view
-              v-for="(item, index) in rows"
-              :key="item.customerId || index"
-              class="customer-item"
-              @tap="detail(item)"
-            >
-              <!-- 顶部：头像 + 姓名电话 + 意向徽章 -->
-              <view class="item-header">
-                <view class="item-user-info">
-                  <view class="avatar-bg">
-                    <view class="icon-svg icon-user text-blue-600"></view>
-                  </view>
-                  <view class="user-details">
-                    <view class="user-name-phone">
-                      <text class="user-name">{{ item.name || item.centerName }}</text>
-                      <view v-if="item.tel" class="phone-wrap" @tap.stop="callLead(item)">
-                        <view class="icon-svg icon-phone"></view>
-                        <text class="user-phone">
-                          {{ isSalesRole ? maskPhone(item.tel) : item.tel }}
-                        </text>
-                      </view>
-                    </view>
-
-                    <view v-if="item.name && item.centerName && item.centerName !== item.name" class="user-sales">
-                      {{ item.centerName }}
-                    </view>
-                    <view v-if="!isSalesRole && !item.orders" class="user-sales">
-                      <view class="icon-svg icon-user-small"></view>
-                      <text>业务负责人：</text>
-                      <text class="sales-name">{{ item.salesName || '未分配' }}</text>
-                    </view>
-
-                    <view v-if="isSalesRole && !item.orders" class="user-sales">
-                      <view
-                        class="follow-status-tag"
-                        :class="item.lastFollow ? 'tag-followed' : 'tag-not-followed'"
-                      >
-                        {{ item.lastFollow ? '已跟进' : '未跟进' }}
-                      </view>
+        <view class="customer-list" :class="{ updating: replacing }">
+          <view
+            v-for="(item, index) in rows"
+            :key="item.customerId || index"
+            class="lead-card"
+          >
+            <view class="lead-main" @tap="detail(item)">
+              <view class="lead-head">
+                <view class="lead-avatar">{{ cardLabels[index].avatar }}</view>
+                <view class="lead-info">
+                  <view class="lead-identity">
+                    <text class="lead-name">{{ cardLabels[index].title }}</text>
+                    <view v-if="item.tel" class="lead-phone" @tap.stop="callLead(item)">
+                      <view class="icon-svg icon-phone"></view>
+                      <text>{{ isSalesRole ? maskPhone(item.tel) : item.tel }}</text>
                     </view>
                   </view>
-                </view>
-
-                <view v-if="item.intent || Number(item.contracted)" class="intent-badge-group">
-                  <view
-                    v-if="item.intent"
-                    class="intent-badge"
-                    :class="
-                      item.intent === '高意向'
-                        ? 'intent-high'
-                        : item.intent === '中意向'
-                          ? 'intent-medium'
-                          : 'intent-low'
-                    "
-                  >
-                    {{ item.intent }}
-                  </view>
-                  <view v-if="Number(item.contracted)" class="contract-badge">已成交</view>
-                </view>
-              </view>
-
-              <view v-if="session.canViewTrajectory || !item.orders" class="item-tracking">
-                <view v-if="session.canViewTrajectory">最近操作：{{ item.lastOperationTime || '暂无记录' }}</view>
-                <template v-if="!item.orders">
-                  <view>最近跟进：{{ item.lastFollow || '暂无' }}</view>
-                  <view v-if="item.due" class="due">提醒：{{ item.due }} {{ item.description }}</view>
-                </template>
-              </view>
-              <view v-if="item.orders" class="item-footer">
-                <text class="sales-name">签约 {{ item.orders }} 单</text>
-                <text class="text-amber-600">{{ money(item.amount) }} ›</text>
-              </view>
-              <template v-else>
-                <view class="item-meta-row">
-                  <view class="meta-tag">
-                    <text class="meta-label">渠道：</text>
-                    {{ item.source }}
-                  </view>
-                  <view v-if="item.sourcePerson" class="meta-tag">
-                    <text class="meta-label">内部来源：</text>
-                    <text class="source-person">{{ item.sourcePerson }}</text>
-                  </view>
-                  <view class="meta-tag">
-                    <text class="meta-label">有效：</text>
-                    <text class="meta-val" :class="Number(item.valid) ? 'meta-yes' : 'meta-muted'">
-                      {{ Number(item.valid) ? '是' : '否' }}
+                  <view v-if="!item.orders" class="lead-meta">
+                    <text v-if="isSalesRole" :class="item.lastFollow ? 'followed' : 'pending'">
+                      {{ item.lastFollow ? '已跟进' : '未跟进' }}
                     </text>
+                    <text v-else>负责人：{{ item.salesName || '未分配' }}</text>
+                    <text v-if="item.entered" class="meta-time">{{ item.entered.slice(0, 16) }}</text>
+                  </view>
+                  <view v-if="cardLabels[index].subtitle" class="lead-center">
+                    {{ cardLabels[index].subtitle }}
                   </view>
                 </view>
-                <view class="item-footer">
-                  <view class="created-time">
-                    <view class="icon-svg icon-clock"></view>
-                    <text>{{ item.entered }}</text>
-                  </view>
-                  <view class="footer-btns">
-                    <view
-                      class="ai-analysis-btn"
-                      @tap.stop="openInternal('lead', { id: item.customerId, action: 'advice' })"
-                    >
-                      <view class="icon-svg icon-sparkles ai-analysis-icon"></view>
-                      <text>AI 分析</text>
-                    </view>
-                    <view class="footer-tag-btn btn-follow" @tap.stop="follow(item)">
-                      {{ session.isInternalAdmin ? '跟进历史' : '写跟进' }}
-                    </view>
-                  </view>
+                <view v-if="item.intent || Number(item.contracted)" class="lead-badges">
+                  <text v-if="item.intent" class="intent-tag" :class="intentClass(item.intent)">{{ item.intent }}</text>
+                  <text v-if="Number(item.contracted)" class="signed-tag">已成交</text>
                 </view>
-                <view v-if="session.canEditInternalLeads" class="item-actions">
-                  <view v-if="item.tel" class="action-item" @tap.stop="callLead(item)">
-                    <view class="icon-svg action-icon icon-phone text-blue-600"></view>
-                    <text class="action-text">打电话</text>
-                  </view>
+              </view>
+              <template v-if="item.orders">
+                <view v-if="session.canViewTrajectory" class="lead-meta">最近操作：{{ item.lastOperationTime || '暂无记录' }}</view>
+                <view class="lead-toolbar">
+                  <text>签约 {{ item.orders }} 单</text>
+                  <text class="text-amber-600">{{ money(item.amount) }} ›</text>
+                </view>
+              </template>
+              <template v-else>
+                <view v-if="item.due" class="lead-due">提醒：{{ item.due }} {{ item.description }}</view>
+                <view class="lead-toolbar">
+                  <view class="detail-link" @tap.stop="detail(item)">客户详情 ›</view>
                   <view
-                    class="action-item"
+                    v-if="session.canEditInternalLeads"
+                    class="reminder-link"
                     @tap.stop="openInternal('lead', { id: item.customerId, action: 'remind' })"
                   >
-                    <view class="icon-svg action-icon icon-bell text-amber-600"></view>
-                    <text class="action-text">{{ item.due ? '修改提醒' : '创建提醒' }}</text>
+                    <view class="icon-svg icon-bell"></view>
+                    {{ item.due ? '修改提醒' : '提醒' }}
                   </view>
-                  <view
-                    class="action-item"
-                    @tap.stop="openInternal('lead', { id: item.customerId, action: 'edit' })"
-                  >
-                    <view class="icon-svg action-icon edit-icon text-blue-600"></view>
-                    <text class="action-text">修改客资</text>
-                  </view>
-                  <view class="action-item">
-                    <view class="icon-svg action-icon icon-eye text-gray-500"></view>
-                    <text class="action-text">查看</text>
+                  <view class="lead-actions">
+                    <view class="lead-btn ai" @tap.stop="openInternal('lead', { id: item.customerId, action: 'advice' })">
+                      <view class="icon-svg icon-sparkles"></view>AI 分析
+                    </view>
+                    <view class="lead-btn" @tap.stop="follow(item)">
+                      {{ session.isInternalAdmin ? '跟进历史' : '写跟进' }}
+                    </view>
+                    <view
+                      v-if="session.canEditInternalLeads"
+                      class="lead-btn"
+                      @tap.stop="openInternal('lead', { id: item.customerId, action: 'edit' })"
+                    >修改</view>
                   </view>
                 </view>
               </template>
             </view>
-          </view>
-          <view class="list-hint" @tap="load(!!rows.length)">
-            {{
-              error
-                ? error + ' · 重试'
-                : busy
-                  ? '加载中…'
-                  : !total
-                    ? '暂无客资'
-                    : rows.length >= total
-                      ? '没有更多数据了'
-                      : '加载更多'
-            }}
+            <LeadFollowUps
+              v-if="!item.orders && item.customerId"
+              :customer-id="item.customerId"
+              :last-follow="item.lastFollow"
+              :revision="revision"
+            >
+              <view class="lead-facts">
+                <text>渠道：{{ item.source || '未填写' }}</text>
+                <text v-if="item.directions?.length">
+                  方向：{{ Array.isArray(item.directions) ? item.directions.join('、') : item.directions }}
+                </text>
+                <text v-if="item.sourcePerson">内部来源：{{ item.sourcePerson }}</text>
+                <text>{{ Number(item.valid) ? '有效客资' : '无效客资' }}</text>
+                <view v-if="session.canViewTrajectory">最近操作：{{ item.lastOperationTime || '暂无记录' }}</view>
+                <view>最近跟进：{{ item.lastFollow || '暂无' }}</view>
+              </view>
+            </LeadFollowUps>
           </view>
         </view>
+        <view class="list-hint" @tap="!busy && load(total == null || !!rows.length)">{{ listHint }}</view>
       </view>
     </view>
     <FilterBar
@@ -357,21 +299,31 @@
 </template>
 
 <script setup>
-import { intentLevels } from './leadForm.js'
-import { computed, ref, watch } from 'vue'
-import { onShow, onUnload } from '@dcloudio/uni-app'
+import { directions, intentLevels } from './leadForm.js'
+import { computed, ref } from 'vue'
+import { onLoad, onUnload } from '@dcloudio/uni-app'
 import PageNavigation from '../../ui/PageNavigation.vue'
 import { formatWan, maskPhone } from '../../utils/formatters.js'
-import { internalApi, cards, drill, money, rate, download, callLead } from '../../api/internal.js'
+import { internalApi, cards, drill, money, rate, download, callLead, feedback, getLeadRevision } from '../../api/internal.js'
 import { useList } from './list.js'
-import { dateRange, leadCategories, withDates, withLeadCategory } from './filters.js'
+import { directionTotal, matchesDirection } from './listPages.js'
+import {
+  dateRange, isSalesFilterTenant, leadCardIdentity, leadCategories, leadPeriod, leadPeriodLabel, leadPeriods,
+  withLeadCategory, withLeadPeriod,
+} from './filters.js'
 import FilterBar from './FilterBar.vue'
+import LeadFollowUps from './LeadFollowUps.vue'
+
+function intentClass(value) {
+  return { 高意向: 'high', 中意向: 'medium', 低意向: 'low' }[value] || 'all'
+}
 
 const {
   session,
   rows,
   total,
   busy,
+  replacing,
   error,
   caption,
   filter,
@@ -381,7 +333,18 @@ const {
   replace,
   search,
   openInternal,
-} = useList('leads')
+} = useList('leads', { onRefresh: refreshStats, onLoaded: updateCounts })
+const { token, tenantId } = session
+const cardLabels = computed(() => rows.value.map(item => leadCardIdentity(session.tenantId, item)))
+const showSearch = computed(() => !isSalesFilterTenant(session.tenantId))
+const directionTabs = ['全部', ...directions]
+const listHint = computed(() => {
+  if (error.value) return error.value + ' · 重试'
+  if (busy.value) return '加载中…'
+  if (total.value == null) return rows.value.length ? '加载更多' : '暂未匹配，点击继续查找'
+  if (!total.value) return '暂无客资'
+  return rows.value.length >= total.value ? '没有更多数据了' : '加载更多'
+})
 const drawer = ref('')
 const isSalesRole = computed(() => session.role === 'SALES')
 const categories = computed(() => leadCategories(session, options.value.sales))
@@ -392,59 +355,81 @@ const tabList = [...intentLevels, '全部'].map((name) => ({
 }))
 const currentIndex = computed(() => tabList.findIndex((item) => item.value === filter.intent))
 const counts = ref([])
+const revision = ref(getLeadRevision())
 const filterLabel = computed(
   () =>
     [
+      filter.direction,
       options.value.sales.find((s) => s.id == filter.salesId)?.name,
       filter.valid == null ? '' : filter.valid ? '有效' : '无效',
       filter.contracted == null ? '' : filter.contracted ? '已签约' : '未签约',
       filter.start && filter.start + ' 至 ' + filter.end,
-      filter.queryPeriod === 2 && '今日录入',
-      filter.queryPeriod === 0 && '本月录入',
+      Number(filter.queryPeriod) === 2 && '本日录入',
+      Number(filter.queryPeriod) === 0 && '本月录入',
     ]
       .filter(Boolean)
       .join(' · ') || '全部',
 )
 
-let countVersion = 0
-onUnload(() => {
-  countVersion++
-})
-watch(busy, async (loading) => {
-  const version = ++countVersion
-  if (loading || caption.value || error.value || rows.value.length > 20) return
-  const { intent, ...base } = filter
+let countScope
+async function updateCounts({ params, preserve, current }) {
+  revision.value = getLeadRevision()
+  if (caption.value) return
+  const { intent, ...base } = params
+  const scope = JSON.stringify(base, Object.keys(base).sort())
+  if (total.value == null) {
+    counts.value = []
+    return
+  }
   if (!intent && total.value === rows.value.length) {
+    countScope = scope
     counts.value = tabList.map((tab) =>
       tab.value ? rows.value.filter((row) => row.intent === tab.value).length : total.value,
     )
     return
   }
-  counts.value = []
-  for (const [i, item] of tabList.entries()) {
-    if (item.value === intent) counts.value[i] = total.value
-    else {
-      try {
-        const data = await internalApi('leads', item.value ? { ...base, intent: item.value } : base)
-        if (version !== countVersion || busy.value) return
-        counts.value[i] = data.total
-      } catch {
-        // 计数请求失败不阻塞名单，保持该项为占位符。
-      }
+  // 只切换意向时复用相同范围的计数，其余情况等各项都就绪后一起更新。
+  if (!preserve && scope === countScope && counts.value[currentIndex.value] === total.value &&
+      counts.value.filter(Number.isFinite).length === tabList.length) return
+  const next = await Promise.all(tabList.map(async item => {
+    if (item.value === intent) return total.value
+    try {
+      const data = await internalApi('leads', item.value ? { ...base, intent: item.value } : base)
+      return directionTotal(data, base.direction)
+    } catch {
+      return null
     }
+  }))
+  if (current()) {
+    countScope = scope
+    counts.value = next
   }
-})
+}
 
 function selectCategory(value) {
-  replace(withLeadCategory(filter, categories.value.field, value, conditions.value))
+  replace(withLeadCategory(filter, categories.value.field, value, period.value))
 }
 function exportList() {
   if (caption.value) return download('leads', filter)
   drawer.value = 'export'
 }
-function apply(params) {
-  if (drawer.value === 'export') download('leads', params)
-  else replace(params)
+async function apply(params) {
+  if (drawer.value === 'export') {
+    // 旧服务可能忽略方向参数，避免把未筛选的客资作为筛选结果导出。
+    if (params.direction) {
+      try {
+        const data = await internalApi('leads', { ...params, pageNum: 1 })
+        if (data.rows.some(row => !matchesDirection(row, params.direction))) {
+          return feedback('当前服务暂不支持按客户方向导出')
+        }
+      } catch (error) {
+        return feedback(error)
+      }
+    }
+    return download('leads', params)
+  }
+  if (!params.metric) syncPeriod(leadPeriod(leadPeriodLabel(params), params.start, params.end))
+  replace(params)
 }
 function follow(item) {
   uni.navigateTo({
@@ -452,22 +437,28 @@ function follow(item) {
   })
 }
 
-const timeTabIndex = ref(1)
-const timeTabList = [{ name: '今日' }, { name: '本月' }, { name: '历史' }]
+// 待办按提醒时间筛选，单独保留上次选择的录入时间，切回全部时恢复。
+const period = ref(leadPeriod('本月'))
+const activePeriod = computed(() => leadPeriodLabel(period.value))
+let customRange
+onLoad(() => {
+  if (caption.value || filter.metric) return
+  if (Number(filter.queryPeriod) === 5 && (!filter.start || !filter.end || filter.start > filter.end)) {
+    Object.assign(filter, period.value)
+    delete filter.start
+    delete filter.end
+  }
+  period.value = leadPeriod(leadPeriodLabel(filter), filter.start, filter.end)
+})
 const monthStartDate = computed(() => (options.value.today ? options.value.today.slice(0, 8) + '01' : ''))
 const monthEndDate = computed(() => {
   if (!options.value.today) return ''
   const [year, month] = options.value.today.split('-').map(Number)
   return options.value.today.slice(0, 8) + new Date(year, month, 0).getDate()
 })
-const startDate = ref('')
-const endDate = ref('')
 const stats = ref(null)
 const statsError = ref('')
-const conditions = computed(() => {
-  if (timeTabIndex.value === 2) return { queryPeriod: 5, start: startDate.value, end: endDate.value }
-  return { queryPeriod: timeTabIndex.value === 0 ? 2 : 0 }
-})
+const statsPending = ref(false)
 const funnel = computed(() => {
   if (!stats.value) return []
   return cards.filter(([key]) => ['new', 'valid', 'deal'].includes(key)).map(([key, label, field], i) => {
@@ -485,50 +476,62 @@ const funnel = computed(() => {
   })
 })
 function openStats(key) {
-  const range =
-    timeTabIndex.value === 2 ? startDate.value + ' 至 ' + endDate.value : timeTabList[timeTabIndex.value].name
-  drill(key, conditions.value, range)
+  const range = activePeriod.value === '自定义' ? period.value.start + ' 至 ' + period.value.end : activePeriod.value
+  drill(key, period.value, range)
 }
-function handleSwitchTimeTab(index) {
-  if (index === 2 && !startDate.value) {
-    if (!options.value.today) return
-    const range = dateRange(options.value.today, '历史')
-    startDate.value = range.start
-    endDate.value = range.end
-  }
-  timeTabIndex.value = index
-  applyPeriod()
-}
-function handleStartDateChange(e) {
-  startDate.value = e.detail.value
-  applyPeriod()
-}
-function handleEndDateChange(e) {
-  endDate.value = e.detail.value
-  applyPeriod()
-}
-function applyPeriod() {
-  const params = withDates(filter)
-  delete params.metric
-  replace({ ...params, ...conditions.value })
+function syncPeriod(next) {
+  const { queryPeriod, start, end } = period.value
+  if (next.queryPeriod === queryPeriod && next.start === start && next.end === end) return
+  if (activePeriod.value === '自定义') customRange = { start, end }
+  period.value = next
   refreshStats()
 }
+function selectPeriod(label, start, end) {
+  if (label === activePeriod.value && !filter.metric && !start && !end) return
+  if (label === '自定义' && !start && !end) {
+    if (!options.value.today) return feedback('日期加载中，请稍后再试')
+    const range = customRange || dateRange(options.value.today, '历史')
+    start = range.start
+    end = range.end
+  }
+  try {
+    const next = leadPeriod(label, start, end)
+    syncPeriod(next)
+    replace(withLeadPeriod(filter, next))
+  } catch (e) {
+    feedback(e)
+  }
+}
 let version = 0
+onUnload(() => { version++ })
 async function refreshStats() {
   if (caption.value) return
   const current = ++version
-  stats.value = null
+  statsPending.value = true
   statsError.value = ''
   try {
-    const data = await internalApi('stats', conditions.value)
+    const data = await internalApi('stats', period.value)
     if (current === version) stats.value = data
   } catch (e) {
     if (current === version) statsError.value = e.message + ' · 重试'
+  } finally {
+    if (current === version) statsPending.value = false
   }
 }
-onShow(refreshStats)
 function detail(row) {
-  if (!row.orders) return openInternal('lead', { id: row.customerId })
+  if (!row.orders) {
+    const { customerId, name, centerName, tel, intent, lastOperationTime } = row
+    return uni.navigateTo({
+      url: '/sub-pages/internal/lead?id=' + encodeURIComponent(customerId),
+      success({ eventChannel }) {
+        if (session.token !== token || session.tenantId !== tenantId) return
+        eventChannel?.emit('leadPreview', {
+          customerId, name, centerName, intent, lastOperationTime,
+          tel: isSalesRole.value ? maskPhone(tel) : tel,
+        })
+      },
+    })
+  }
   const { keyword, metric, ...period } = filter
   openInternal('orders', {
     ...period,
@@ -538,113 +541,4 @@ function detail(row) {
   })
 }
 </script>
-<style scoped lang="scss">
-@import '../sales-section-sub/salesSection/sales-list.scss';
-.funnel-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14rpx;
-}
-.funnel-cell {
-  padding: 20rpx 16rpx;
-}
-.funnel-value {
-  font-size: 46rpx;
-  overflow-wrap: anywhere;
-}
-.edit-icon {
-  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7'/%3E%3Cpath d='M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z'/%3E%3C/svg%3E");
-}
-.tag-chip {
-  max-width: 100%;
-  box-sizing: border-box;
-  overflow-wrap: anywhere;
-}
-.tag-chip.selected {
-  background: #2563eb;
-}
-.tag-chip.selected .tag-label {
-  color: white;
-}
-.list-hint {
-  padding: 40rpx 12rpx;
-  font-size: 26rpx;
-  text-align: center;
-  color: #64748b;
-}
-.item-user-info {
-  align-items: flex-start;
-  gap: 16rpx;
-}
-.avatar-bg {
-  width: 64rpx;
-  height: 64rpx;
-}
-.user-name-phone {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8rpx;
-}
-.user-name {
-  font-size: 30rpx;
-  line-height: 1.45;
-}
-.intent-badge,
-.contract-badge {
-  padding: 6rpx 14rpx;
-  white-space: nowrap;
-}
-/* 自营客资的头像只属于头部，下面的记录、渠道和操作共用整行宽度。 */
-.item-tracking {
-  display: flex;
-  flex-direction: column;
-  gap: 8rpx;
-  margin: 0 0 16rpx;
-  padding: 16rpx 20rpx;
-  background: #f1f5fb;
-  font-size: 24rpx;
-  color: #475569;
-}
-.due {
-  color: #b45309;
-}
-.item-meta-row {
-  margin-left: 0;
-  padding: 0 0 20rpx;
-  gap: 10rpx 20rpx;
-}
-.meta-tag {
-  max-width: 100%;
-}
-.meta-label {
-  flex-shrink: 0;
-}
-.item-footer {
-  padding-left: 0;
-}
-.source-person {
-  max-width: 200rpx;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.item-tracking,
-.user-sales,
-.meta-tag,
-.user-name {
-  overflow-wrap: anywhere;
-}
-.scope-note {
-  margin-top: 18rpx;
-  font-size: 22rpx;
-  color: #64748b;
-}
-.funnel-label {
-  font-size: 24rpx;
-  white-space: nowrap;
-}
-.funnel-pct {
-  display: block;
-  margin-top: 8rpx;
-  font-size: 22rpx;
-}
-</style>
+<style scoped lang="scss" src="./leads.scss"></style>

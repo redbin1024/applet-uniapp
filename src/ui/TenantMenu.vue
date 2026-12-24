@@ -25,6 +25,11 @@
 
   <!-- POSTPARTUM 产康专属菜单 -->
   <view v-else-if="roleCode === 'POSTPARTUM'" class="tenant-grid">
+    <view class="tenant-card" @tap="onMenuClick('customer')">
+      <view class="icon-wrapper grad-blue"><view class="icon-svg icon-users"></view></view>
+      <view class="card-title">客资管理</view>
+      <view class="card-desc">智能化帮您成交</view>
+    </view>
     <view class="tenant-card" @tap="onMenuClick('partum')">
       <view class="icon-wrapper grad-pink"><view class="icon-svg icon-heart"></view></view>
       <view class="card-title">产康项目</view>
@@ -34,11 +39,6 @@
       <view class="icon-wrapper grad-violet"><view class="icon-svg icon-calendar"></view></view>
       <view class="card-title">产康请假</view>
       <view class="card-desc">产康客户预约服务</view>
-    </view>
-    <view class="tenant-card" @tap="onMenuClick('customer')">
-      <view class="icon-wrapper grad-blue"><view class="icon-svg icon-users"></view></view>
-      <view class="card-title">客资管理</view>
-      <view class="card-desc">智能化帮您成交</view>
     </view>
     <view class="tenant-card" @tap="onMenuClick('service_record')">
       <view class="icon-wrapper grad-emerald"><view class="icon-svg icon-clipboard"></view></view>
@@ -59,6 +59,11 @@
 
   <!-- SALES_MANAGER 销售主管专属菜单 -->
   <view v-else-if="roleCode === 'SALES_MANAGER'" class="tenant-grid">
+    <view class="tenant-card" @tap="onMenuClick('customer')">
+      <view class="icon-wrapper grad-blue"><view class="icon-svg icon-users"></view></view>
+      <view class="card-title">客资管理</view>
+      <view class="card-desc">智能化帮您更快成交</view>
+    </view>
     <view v-if="canViewBusinessDashboard" class="tenant-card" @tap="onMenuClick('analytics')">
       <view class="icon-wrapper grad-rose">
         <view class="icon-svg icon-business-dashboard"></view>
@@ -66,11 +71,6 @@
       </view>
       <view class="card-title">经营数据看板</view>
       <view class="card-desc">多维度数据驾驶舱</view>
-    </view>
-    <view class="tenant-card" @tap="onMenuClick('customer')">
-      <view class="icon-wrapper grad-blue"><view class="icon-svg icon-users"></view></view>
-      <view class="card-title">客资管理</view>
-      <view class="card-desc">智能化帮您更快成交</view>
     </view>
     <view class="tenant-card" @tap="onMenuClick('order')">
       <view class="icon-wrapper grad-emerald"><view class="icon-svg icon-clipboard"></view></view>
@@ -103,6 +103,11 @@
 
   <!-- 业务管理系统菜单 -->
   <view v-else-if="isRoomSystem" class="tenant-grid">
+    <view class="tenant-card" @tap="onMenuClick('customer')">
+      <view class="icon-wrapper grad-blue"><view class="icon-svg icon-users"></view></view>
+      <view class="card-title">客资管理</view>
+      <view class="card-desc">智能化帮您更快成交</view>
+    </view>
     <view v-if="canViewBusinessDashboard" class="tenant-card" @tap="onMenuClick('analytics')">
       <view class="icon-wrapper grad-rose">
         <view class="icon-svg icon-business-dashboard"></view>
@@ -110,11 +115,6 @@
       </view>
       <view class="card-title">经营数据看板</view>
       <view class="card-desc">多维度数据驾驶舱</view>
-    </view>
-    <view class="tenant-card" @tap="onMenuClick('customer')">
-      <view class="icon-wrapper grad-blue"><view class="icon-svg icon-users"></view></view>
-      <view class="card-title">客资管理</view>
-      <view class="card-desc">智能化帮您更快成交</view>
     </view>
     <view class="tenant-card" @tap="onMenuClick('order')">
       <view class="icon-wrapper grad-emerald"><view class="icon-svg icon-clipboard"></view></view>
@@ -160,6 +160,11 @@
 
   <!-- 其他角色通用菜单网格 -->
   <view v-else class="tenant-grid">
+    <view class="tenant-card" @tap="onMenuClick('customer')">
+      <view class="icon-wrapper grad-blue"><view class="icon-svg icon-users"></view></view>
+      <view class="card-title">客资管理</view>
+      <view class="card-desc">智能化帮您更快成交</view>
+    </view>
     <view v-if="canViewBusinessDashboard" class="tenant-card" @tap="onMenuClick('analytics')">
       <view class="icon-wrapper grad-rose">
         <view class="icon-svg icon-business-dashboard"></view>
@@ -167,11 +172,6 @@
       </view>
       <view class="card-title">经营数据看板</view>
       <view class="card-desc">多维度数据驾驶舱</view>
-    </view>
-    <view class="tenant-card" @tap="onMenuClick('customer')">
-      <view class="icon-wrapper grad-blue"><view class="icon-svg icon-users"></view></view>
-      <view class="card-title">客资管理</view>
-      <view class="card-desc">智能化帮您更快成交</view>
     </view>
     <view class="tenant-card" @tap="onMenuClick('order')">
       <view class="icon-wrapper grad-emerald"><view class="icon-svg icon-clipboard"></view></view>
@@ -264,8 +264,8 @@ const isRoomSystem = computed(() => session.isRoomSystem)
 const isAdmin = computed(() => ['ADMIN', 'APP_SUPER_ADMIN', 'BOSS'].includes(roleCode.value))
 const canViewBusinessDashboard = computed(() => REPORT_ROLES.includes(roleCode.value))
 const companyMenu = computed(() => [
-  canViewBusinessDashboard.value && { title: '经营数据看板', desc: '查看销售表现', path: 'sub-pages/analysis-sub/overview/index', icon: 'icon-business-dashboard', color: 'grad-rose' },
   { title: '客资管理', desc: '记录沟通和提醒', path: 'sub-pages/internal/leads', icon: 'icon-users', color: 'grad-blue' },
+  canViewBusinessDashboard.value && { title: '经营数据看板', desc: '查看销售表现', path: 'sub-pages/analysis-sub/overview/index', icon: 'icon-business-dashboard', color: 'grad-rose' },
   { title: '订单管理', desc: '管理产品签约', path: 'sub-pages/internal/orders', icon: 'icon-clipboard', color: 'grad-emerald' },
   session.canViewTrajectory && { title: '销售轨迹', desc: '查看销售操作记录', path: 'sub-pages/internal/trajectory', icon: 'icon-history', color: 'grad-cyan' },
   isAdmin.value && { title: '员工管理', desc: '管理人员和权限', path: 'pages/newLogin/employeeManagement/employeeManagement', icon: 'icon-settings', color: 'grad-indigo' },
