@@ -329,3 +329,27 @@ $intents: (
 .lead-facts view {
   flex-basis: 100%;
 }
+.period-tab {
+  padding: 12rpx 0;
+}
+.more-filters, .history-range, .status-label {
+  display: flex;
+  align-items: center;
+  font-size: 24rpx;
+  color: #475569;
+}
+.more-filters .icon-chevron-down {
+  width: 28rpx;
+  height: 28rpx;
+  background-color: #64748b;
+}
+.history-range {
+  justify-content: space-between;
+  padding: 14rpx 20rpx;
+  border-radius: 16rpx;
+  background: #f5f7fb;
+}
+.range-link {
+  color: #2458bf;
+  font-weight: 500;
+}

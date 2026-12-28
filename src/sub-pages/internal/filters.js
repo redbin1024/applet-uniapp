@@ -26,17 +26,19 @@ export function withMonth(filter, value) {
 }
 
 export const leadPeriods = ['本日', '本月', '全部', '自定义']
+export const historyPeriods = ['今日', '本月', '历史']
 
-export function leadPeriodLabel({ queryPeriod }) {
-  if (queryPeriod == null) return '全部'
-  if (Number(queryPeriod) === 2) return '本日'
-  if (Number(queryPeriod) === 0) return '本月'
+export function leadPeriodLabel({ queryPeriod }, historyMode = false) {
+  if (Number(queryPeriod) === 2) return historyMode ? '今日' : '本日'
+  if (queryPeriod != null && Number(queryPeriod) === 0) return '本月'
+  if (historyMode) return '历史'
   return Number(queryPeriod) === 5 ? '自定义' : '全部'
 }
 
 export function leadPeriod(label, start, end) {
   if (label === '全部') return { queryPeriod: 1 }
-  if (label === '本日') return { queryPeriod: 2 }
+  if (label === '历史' && !start && !end) return { queryPeriod: 1 }
+  if (label === '本日' || label === '今日') return { queryPeriod: 2 }
   if (label === '本月') return { queryPeriod: 0 }
   if (!start || !end) throw new Error('请选择有效起止日期')
   return withDates({}, start, end)

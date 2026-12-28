@@ -5,7 +5,7 @@
       <text class="export-panel-title">{{ exporting ? '导出客资' : orders ? '订单筛选' : '客资筛选' }}</text>
       <view class="icon-svg icon-x export-close" @tap="emit('close')"></view>
     </view>
-    <scroll-view scroll-y class="filters">
+    <scroll-view scroll-y class="filters" :scroll-into-view="shortcut === '历史' ? 'lead-dates' : ''">
       <view v-if="!orders" v-for="field in fields" :key="field.key" class="export-section">
         <text class="export-section-label">{{ field.title }}</text>
         <view class="export-chips">
@@ -34,7 +34,7 @@
           </view>
         </picker>
       </view>
-      <view class="export-section">
+      <view id="lead-dates" class="export-section">
         <text class="export-section-label">{{ orders ? '签约日期' : '创建日期' }}</text>
         <view class="export-chips export-date-shortcuts">
           <view
@@ -47,7 +47,11 @@
             {{ label }}
           </view>
         </view>
-        <view v-if="orders || shortcut === '自定义'" class="export-date-row">
+        <view v-if="shortcut === '历史'" class="history-range">
+          <text>{{ start || end ? '按时间段筛选' : '全部日期' }}</text>
+          <text v-if="start || end" class="clear-range" @tap="selectDate('历史')">清除日期</text>
+        </view>
+        <view v-if="orders || shortcut === '自定义' || shortcut === '历史'" class="export-date-row">
           <picker
             mode="date"
             :value="start"
@@ -82,13 +86,14 @@
 <script setup>
 import { directions, intentLevels } from './leadForm.js'
 import { computed, ref } from 'vue'
-import { dateRange, leadPeriod, leadPeriodLabel, leadPeriods, withDates, withLeadPeriod } from './filters.js'
+import { dateRange, historyPeriods, leadPeriod, leadPeriodLabel, leadPeriods, withDates, withLeadPeriod } from './filters.js'
 import { feedback } from '../../api/internal.js'
 const props = defineProps({
   filter: Object,
   options: Object,
   personal: Boolean,
   orders: Boolean,
+  historyMode: Boolean,
   exporting: Boolean,
 })
 const emit = defineEmits(['apply', 'close'])
@@ -96,7 +101,7 @@ const draft = ref({ ...props.filter })
 const start = ref(props.filter.start || '')
 const end = ref(props.filter.end || '')
 function initialShortcut() {
-  if (!props.orders) return leadPeriodLabel(props.filter)
+  if (!props.orders) return leadPeriodLabel(props.filter, props.historyMode)
   if (props.filter.year) return '所选月份'
   if (props.filter.queryPeriod === 0) return '本月'
   if (props.filter.queryPeriod === 2) return '当日'
@@ -108,7 +113,7 @@ if (props.orders && shortcut.value && !props.filter.year && props.options.today)
   start.value = range.start
   end.value = range.end
 }
-const shortcuts = props.orders ? ['不限', '当日', '本周', '本月'] : leadPeriods
+const shortcuts = props.orders ? ['不限', '当日', '本周', '本月'] : props.historyMode ? historyPeriods : leadPeriods
 if (props.orders && props.filter.year) shortcuts.unshift('所选月份')
 const people = computed(() => [{ name: '不限' }, ...props.options.sales])
 const salesIndex = computed(() =>
@@ -145,13 +150,17 @@ function choose(key, value) {
   else draft.value[key] = value
 }
 function changeDate(key, value) {
-  shortcut.value = props.orders ? '' : '自定义'
+  shortcut.value = props.orders ? '' : props.historyMode ? '历史' : '自定义'
   if (key === 'start') start.value = value
   else end.value = value
 }
 function selectDate(label) {
   if (!props.orders) {
     shortcut.value = label
+    if (props.historyMode) {
+      start.value = ''
+      end.value = ''
+    }
     delete draft.value.metric
     return
   }
@@ -168,7 +177,7 @@ function reset() {
     start.value = ''
     end.value = ''
   }
-  selectDate(props.orders ? '不限' : '全部')
+  selectDate(props.orders ? '不限' : props.historyMode ? '历史' : '全部')
 }
 function apply() {
   try {
@@ -194,6 +203,16 @@ function apply() {
 @import '../sales-section-sub/salesSection/sales-list.scss';
 .filters {
   max-height: 66vh;
+}
+.history-range {
+  display: flex;
+  justify-content: space-between;
+  color: #64748b;
+  font-size: 24rpx;
+  margin-bottom: 12rpx;
+}
+.clear-range {
+  color: #2563eb;
 }
 .export-date-row picker {
   flex: 1;

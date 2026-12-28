@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
-  isSalesFilterTenant, leadCardIdentity, leadCategories, leadPeriodLabel, leadPeriod, leadPeriods, withLeadPeriod, withLeadCategory,
+  isSalesFilterTenant, leadCardIdentity, leadCategories, leadPeriodLabel, leadPeriod, leadPeriods, historyPeriods, withLeadPeriod, withLeadCategory,
 } from '../src/sub-pages/internal/filters.js'
 import { directionTotal, isRecentReturn, readListPages } from '../src/sub-pages/internal/listPages.js'
 import { internalApi, getLeadRevision } from '../src/api/internal.js'
@@ -57,6 +57,35 @@ test('客资录入时间在本日、本月、全部和自定义间切换，保�
   assert.throws(() => leadPeriod('自定义'), /起止/)
   assert.throws(() => leadPeriod('自定义', dates.start), /起止/)
   assert.throws(() => leadPeriod('自定义', dates.end, dates.start), /起止/)
+})
+
+test('818801 今日、本月、历史在列表和筛选框回显一致，历史默认查全部', () => {
+  const mode = isSalesFilterTenant('818801')
+  assert.deepEqual(historyPeriods, ['今日', '本月', '历史'])
+  for (const [label, queryPeriod] of [['今日', 2], ['本月', 0], ['历史', 1]]) {
+    assert.deepEqual(leadPeriod(label), { queryPeriod })
+    assert.equal(leadPeriodLabel({ queryPeriod: String(queryPeriod) }, mode), label)
+  }
+  assert.equal(leadPeriodLabel({}, mode), '历史')
+  assert.equal(leadPeriodLabel({ queryPeriod: 5 }, mode), '历史')
+  assert.equal(leadPeriodLabel({ queryPeriod: 5 }, isSalesFilterTenant('881801')), '自定义')
+})
+
+test('历史可限定起止日期，清除区间或切换快捷日期时仅移除时间条件', () => {
+  const start = '2025-01-01', end = '2026-12-28'
+  const fixed = { direction: '系统', salesId: '101', intent: '高意向', contracted: false }
+  const range = leadPeriod('历史', start, end)
+  assert.deepEqual(range, { queryPeriod: 5, start, end })
+  assert.deepEqual(leadPeriod('历史', end, end), { queryPeriod: 5, start: end, end })
+  const filtered = withLeadPeriod({ ...fixed, queryPeriod: 1, year: 2025, month: 0 }, range)
+  assert.deepEqual(filtered, { ...fixed, ...range })
+  for (const label of historyPeriods) {
+    const period = leadPeriod(label)
+    assert.deepEqual(withLeadPeriod(filtered, period), { ...fixed, ...period })
+  }
+  assert.throws(() => leadPeriod('历史', start, ''), /起止/)
+  assert.throws(() => leadPeriod('历史', '', end), /起止/)
+  assert.throws(() => leadPeriod('历史', end, start), /起止/)
 })
 
 const active = () => true

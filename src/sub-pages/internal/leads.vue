@@ -29,7 +29,7 @@
               <view class="stats-filters">
                 <view class="filter-tabs">
                   <view
-                    v-for="label in leadPeriods"
+                    v-for="label in periodTabs"
                     :key="label"
                     class="filter-tab"
                     :class="{ active: activePeriod === label }"
@@ -47,6 +47,11 @@
               <view class="date-picker-box">{{ monthStartDate }}</view>
               <text class="date-sep">至</text>
               <view class="date-picker-box">{{ monthEndDate }}</view>
+            </view>
+
+            <view v-else-if="activePeriod === '历史'" class="custom-date-row history-range" @tap="drawer = 'filter'">
+              <text>{{ historyRange }}</text>
+              <text class="range-link">{{ period.start ? '修改' : '选择时间段' }} ›</text>
             </view>
 
             <view v-else-if="activePeriod === '自定义'" class="custom-date-row">
@@ -72,7 +77,7 @@
 
             <view v-else class="custom-date-row">
               <text class="date-picker-box">录入时间</text>
-              <text class="date-picker-box">{{ activePeriod === '本日' ? options.today : '全部日期' }}</text>
+              <text class="date-picker-box">{{ period.queryPeriod === 2 ? options.today : '全部日期' }}</text>
             </view>
 
             <view v-if="!stats" class="list-hint" @tap="refreshStats">{{ statsError || '加载中…' }}</view>
@@ -169,7 +174,7 @@
                 @tap="set('direction', direction === '全部' ? '' : direction)"
               >{{ direction }}</view>
             </view>
-            <view v-if="showSearch" class="search-wrap">
+            <view v-if="!isSalesTenant" class="search-wrap">
               <view class="icon-svg icon-search search-icon"></view>
               <input
                 type="text"
@@ -182,7 +187,20 @@
               />
             </view>
             <view class="search-export-row">
-              <view v-if="!caption" class="filter-picker-btn" @tap="drawer = 'filter'">
+              <template v-if="!caption && isSalesTenant">
+                <view
+                  v-for="label in periodTabs"
+                  :key="label"
+                  class="direction-tab period-tab"
+                  :class="{ selected: activePeriod === label }"
+                  :aria-selected="activePeriod === label"
+                  @tap="selectPeriod(label)"
+                >{{ label }}</view>
+                <view class="more-filters" @tap="drawer = 'filter'">
+                  筛选<view class="icon-svg icon-chevron-down"></view>
+                </view>
+              </template>
+              <view v-else-if="!caption" class="filter-picker-btn" @tap="drawer = 'filter'">
                 <text class="filter-label">筛选</text>
                 <text class="filter-value">{{ filterLabel }}</text>
                 <view class="icon-svg icon-chevron-down"></view>
@@ -192,6 +210,13 @@
                 <view class="icon-svg icon-download"></view>
                 <text>导出客资</text>
               </view>
+            </view>
+            <view v-if="!caption && activePeriod === '历史'" class="history-range" @tap="drawer = 'filter'">
+              <text>{{ historyRange }}</text>
+              <text class="range-link">{{ period.start ? '修改' : '选择时间段' }} ›</text>
+            </view>
+            <view v-if="!caption && isSalesTenant && statusLabel" class="status-label" @tap="drawer = 'filter'">
+              {{ statusLabel }}
             </view>
           </view>
         </view>
@@ -264,8 +289,13 @@
                 </view>
               </template>
             </view>
+            <LeadAnalysisNotes
+              v-if="isSalesTenant && !item.orders && item.customerId"
+              :basic-notes="item.basicNotes"
+              :notes="item.notes"
+            />
             <LeadFollowUps
-              v-if="!item.orders && item.customerId"
+              v-else-if="!item.orders && item.customerId"
               :customer-id="item.customerId"
               :last-follow="item.lastFollow"
               :revision="revision"
@@ -292,6 +322,7 @@
       :filter="filter"
       :options="options"
       :personal="isSalesRole"
+      :history-mode="isSalesTenant"
       @apply="apply"
       @close="drawer = ''"
     />
@@ -308,11 +339,12 @@ import { internalApi, cards, drill, money, rate, download, callLead, feedback, g
 import { useList } from './list.js'
 import { directionTotal, matchesDirection } from './listPages.js'
 import {
-  dateRange, isSalesFilterTenant, leadCardIdentity, leadCategories, leadPeriod, leadPeriodLabel, leadPeriods,
+  dateRange, historyPeriods, isSalesFilterTenant, leadCardIdentity, leadCategories, leadPeriod, leadPeriodLabel, leadPeriods,
   withLeadCategory, withLeadPeriod,
 } from './filters.js'
 import FilterBar from './FilterBar.vue'
 import LeadFollowUps from './LeadFollowUps.vue'
+import LeadAnalysisNotes from './LeadAnalysisNotes.vue'
 
 function intentClass(value) {
   return { 高意向: 'high', 中意向: 'medium', 低意向: 'low' }[value] || 'all'
@@ -336,7 +368,8 @@ const {
 } = useList('leads', { onRefresh: refreshStats, onLoaded: updateCounts })
 const { token, tenantId } = session
 const cardLabels = computed(() => rows.value.map(item => leadCardIdentity(session.tenantId, item)))
-const showSearch = computed(() => !isSalesFilterTenant(session.tenantId))
+const isSalesTenant = computed(() => isSalesFilterTenant(session.tenantId))
+const periodTabs = computed(() => isSalesTenant.value ? historyPeriods : leadPeriods)
 const directionTabs = ['全部', ...directions]
 const listHint = computed(() => {
   if (error.value) return error.value + ' · 重试'
@@ -356,13 +389,16 @@ const tabList = [...intentLevels, '全部'].map((name) => ({
 const currentIndex = computed(() => tabList.findIndex((item) => item.value === filter.intent))
 const counts = ref([])
 const revision = ref(getLeadRevision())
+const statusLabel = computed(() => [
+  filter.valid == null ? '' : filter.valid ? '有效' : '无效',
+  filter.contracted == null ? '' : filter.contracted ? '已签约' : '未签约',
+].filter(Boolean).join(' · '))
 const filterLabel = computed(
   () =>
     [
       filter.direction,
       options.value.sales.find((s) => s.id == filter.salesId)?.name,
-      filter.valid == null ? '' : filter.valid ? '有效' : '无效',
-      filter.contracted == null ? '' : filter.contracted ? '已签约' : '未签约',
+      statusLabel.value,
       filter.start && filter.start + ' 至 ' + filter.end,
       Number(filter.queryPeriod) === 2 && '本日录入',
       Number(filter.queryPeriod) === 0 && '本月录入',
@@ -439,7 +475,8 @@ function follow(item) {
 
 // 待办按提醒时间筛选，单独保留上次选择的录入时间，切回全部时恢复。
 const period = ref(leadPeriod('本月'))
-const activePeriod = computed(() => leadPeriodLabel(period.value))
+const activePeriod = computed(() => leadPeriodLabel(period.value, isSalesTenant.value))
+const historyRange = computed(() => period.value.start ? period.value.start + ' 至 ' + period.value.end : '全部日期')
 let customRange
 onLoad(() => {
   if (caption.value || filter.metric) return
@@ -476,7 +513,7 @@ const funnel = computed(() => {
   })
 })
 function openStats(key) {
-  const range = activePeriod.value === '自定义' ? period.value.start + ' 至 ' + period.value.end : activePeriod.value
+  const range = period.value.start ? historyRange.value : activePeriod.value
   drill(key, period.value, range)
 }
 function syncPeriod(next) {
@@ -487,7 +524,10 @@ function syncPeriod(next) {
   refreshStats()
 }
 function selectPeriod(label, start, end) {
-  if (label === activePeriod.value && !filter.metric && !start && !end) return
+  if (label === activePeriod.value && !filter.metric && !start && !end) {
+    if (label === '历史') drawer.value = 'filter'
+    return
+  }
   if (label === '自定义' && !start && !end) {
     if (!options.value.today) return feedback('日期加载中，请稍后再试')
     const range = customRange || dateRange(options.value.today, '历史')
