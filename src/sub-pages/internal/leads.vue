@@ -1,5 +1,5 @@
 <template>
-  <page-meta :page-style="drawer ? 'overflow: hidden;' : 'overflow: auto;'" />
+  <page-meta :page-style="drawer || analysis ? 'overflow: hidden;' : 'overflow: auto;'" />
   <view class="page-container">
     <PageNavigation :title="caption ? '客资明细' : '客资管理'" :back="true" />
 
@@ -274,7 +274,7 @@
                     {{ item.due ? '修改提醒' : '提醒' }}
                   </view>
                   <view class="lead-actions">
-                    <view class="lead-btn ai" @tap.stop="openInternal('lead', { id: item.customerId, action: 'advice' })">
+                    <view class="lead-btn ai" @tap.stop="analyzeLead(item)">
                       <view class="icon-svg icon-sparkles"></view>AI 分析
                     </view>
                     <view v-if="session.isInternalAdmin || !session.followUpHistoryOnly" class="lead-btn" @tap.stop="follow(item)">
@@ -316,6 +316,12 @@
         <view class="list-hint" @tap="!busy && load(total == null || !!rows.length)">{{ listHint }}</view>
       </view>
     </view>
+    <LeadNoteReport
+      v-if="isSalesTenant"
+      :analysis="analysis"
+      @retry="retryAnalysis"
+      @close="closeAnalysis"
+    />
     <FilterBar
       v-if="drawer"
       :exporting="drawer === 'export'"
@@ -332,7 +338,7 @@
 <script setup>
 import { directions, intentLevels } from './leadForm.js'
 import { computed, ref } from 'vue'
-import { onLoad, onUnload } from '@dcloudio/uni-app'
+import { onHide, onLoad, onUnload } from '@dcloudio/uni-app'
 import PageNavigation from '../../ui/PageNavigation.vue'
 import { formatWan, maskPhone } from '../../utils/formatters.js'
 import { internalApi, cards, drill, money, rate, download, callLead, feedback, getLeadRevision } from '../../api/internal.js'
@@ -345,6 +351,8 @@ import {
 import FilterBar from './FilterBar.vue'
 import LeadFollowUps from './LeadFollowUps.vue'
 import LeadAnalysisNotes from './LeadAnalysisNotes.vue'
+import LeadNoteReport from './LeadNoteReport.vue'
+import { useLeadAnalysis } from './useLeadAnalysis.js'
 
 function intentClass(value) {
   return { 高意向: 'high', 中意向: 'medium', 低意向: 'low' }[value] || 'all'
@@ -367,6 +375,9 @@ const {
   openInternal,
 } = useList('leads', { onRefresh: refreshStats, onLoaded: updateCounts })
 const { token, tenantId } = session
+const { analysis, analyzeLead, retryAnalysis, closeAnalysis } = useLeadAnalysis(session)
+onHide(closeAnalysis)
+onUnload(closeAnalysis)
 const cardLabels = computed(() => rows.value.map(item => leadCardIdentity(session.tenantId, item)))
 const isSalesTenant = computed(() => isSalesFilterTenant(session.tenantId))
 const periodTabs = computed(() => isSalesTenant.value ? historyPeriods : leadPeriods)
