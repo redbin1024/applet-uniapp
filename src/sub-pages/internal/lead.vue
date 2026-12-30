@@ -369,7 +369,7 @@
             :class="!session.canEditInternalLeads ? 'primary' : 'secondary'"
             :url="historyUrl"
           >
-            {{ !session.canEditInternalLeads ? '跟进历史' : '写跟进 / 历史' }}
+            {{ !session.canEditInternalLeads || session.followUpHistoryOnly ? '跟进历史' : '写跟进 / 历史' }}
           </navigator>
           <button v-if="session.canEditInternalLeads" class="primary" @tap="openInternal('order', { customerId: id })">
             {{ Number(lead.contracted) ? '续签 / 增购' : '发起签约' }}

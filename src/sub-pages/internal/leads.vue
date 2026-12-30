@@ -277,7 +277,7 @@
                     <view class="lead-btn ai" @tap.stop="openInternal('lead', { id: item.customerId, action: 'advice' })">
                       <view class="icon-svg icon-sparkles"></view>AI 分析
                     </view>
-                    <view class="lead-btn" @tap.stop="follow(item)">
+                    <view v-if="session.isInternalAdmin || !session.followUpHistoryOnly" class="lead-btn" @tap.stop="follow(item)">
                       {{ session.isInternalAdmin ? '跟进历史' : '写跟进' }}
                     </view>
                     <view

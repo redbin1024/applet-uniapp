@@ -144,6 +144,7 @@
         >
           <text class="state-text">该客户暂无跟进记录</text>
           <button
+            v-if="!historyOnly"
             class="state-action-btn"
             @tap.stop="emit('follow-up', item)"
           >
@@ -267,6 +268,7 @@ const props = defineProps({
     type: Object,
     default: () => ({}),
   },
+  historyOnly: Boolean,
   followUpAiEnabled: {
     type: Boolean,
     default: false,

@@ -22,6 +22,21 @@ test('销售和销售主管能修改自营客资，管理员仅能查看', () =>
   }
 })
 
+test('818801 仅查看跟进历史，保留客资编辑和已有跟进的 AI 分析权限', t => {
+  const session = getSessionStore()
+  const { profile, token } = session
+  t.after(() => { session.profile = profile; session.token = token })
+  session.token = 'test'
+  for (const roleCode of ['SALES', 'SALES_MANAGER', 'ADMIN']) {
+    for (const tenantId of [818801, '818801', '881801', '194338', undefined]) {
+      session.profile = { roleCode, tenantId, businessType: 'INTERNAL_SALES' }
+      assert.equal(session.followUpHistoryOnly, String(tenantId) === '818801')
+      assert.equal(session.canEditInternalLeads, roleCode !== 'ADMIN')
+      assert.equal(session.canUseFollowUpAi, true)
+    }
+  }
+})
+
 test('修改时三项业务分别选是才要求对应备注，改为否时提交会清空对应备注', async () => {
   for (const key of ['traffic', 'system', 'fullPlan']) {
     const discussed = key + 'Discussed'

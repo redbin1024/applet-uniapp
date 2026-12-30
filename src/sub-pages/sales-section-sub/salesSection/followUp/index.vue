@@ -122,7 +122,9 @@ import { fetchFollowedLogs, submitCustomerOperate } from '../../api.js'
 
 const instance = getCurrentInstance()
 const session = getSessionStore()
-const readOnly = computed(() => session.internal ? session.isInternalAdmin : session.isSalesAdmin)
+const readOnly = computed(() =>
+  session.followUpHistoryOnly || (session.internal ? session.isInternalAdmin : session.isSalesAdmin),
+)
 const customerId = ref('')
 const followContent = ref('')
 const issueSummary = ref('')

@@ -125,6 +125,7 @@
         :is-sales-role="isSalesRole"
         :expanded-ids="expandedIds"
         :follow-up-map="followUpMap"
+        :history-only="session.followUpHistoryOnly"
         :follow-up-ai-enabled="followUpAiEnabled"
         @toggle-expand="handleToggleExpand"
         @load-more-logs="handleLoadMoreLogs"

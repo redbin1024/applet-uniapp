@@ -113,6 +113,9 @@ export const useSessionStore = defineStore('session', {
     canEditInternalLeads() {
       return this.internal && ['SALES', 'SALES_MANAGER'].includes(this.role)
     },
+    followUpHistoryOnly() {
+      return String(this.tenantId) === '818801'
+    },
     canViewTrajectory() {
       return this.isInternalAdmin || (this.internal && this.role === 'SALES_MANAGER')
     },
